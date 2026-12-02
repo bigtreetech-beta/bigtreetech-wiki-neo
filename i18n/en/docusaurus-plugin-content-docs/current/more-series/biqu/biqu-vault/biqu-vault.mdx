@@ -1,0 +1,475 @@
+---
+title: BIQU Vault
+description: BIQU Vault app-connected filament storage and tracking system
+---
+
+# BIQU Vault
+
+<div class="div-table">
+
+<div class="div-table">
+
+## Product Overview
+
+</div>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-title.webp').default}
+    alt="Main rack - empty rack"
+    width="50%"
+/>
+
+BIQU Vault is an app-connected filament storage and tracking system designed for makers with growing filament collections, print studios, and small print farms. It combines RFID identification, filament weighing, and LED-guided slot locating to make filament storage, tracking, and retrieval easier. Its modular design supports up to three Ext. Racks, allowing you to expand storage as your collection grows. The intuitive touchscreen and BIQU HUB app make it easy to manage your filament collection.
+
+</div>
+
+## Key Features
+
+- **Smart RFID Identification**: Instantly recognizes supported filament tags, automatically retrieving brand, material, color, and other details to simplify inventory registration.
+- **Filament Weighing & Tracking**: Weighs each spool and links its weight to the filament record, helping you track remaining filament at a glance.
+- **LED-Guided Filament Locating**: Each storage slot has its own indicator light. Find your filament on the touchscreen/app and tap Locate to light up its slot for easy retrieval.
+- **Expandable Modular Storage**: Start with 46 slots and expand to 196 slots by adding up to three 50-slot ext. racks as your collection grows.
+- **Touchscreen & BIQU HUB App Control**: Manage filament locations, remaining quantities, materials, colors, and inventory status through the 5-inch touchscreen or BIQU HUB app.
+- **Reference Filament Library**: Browse filament information from the built-in library or create custom entries for filaments that aren't listed.
+- **Inventory Overview & Usage Insights**: View a summary of your filament inventory. The BIQU HUB app automatically analyzes filament consumption and provides cost estimates and estimated remaining inventory levels.
+- **Wide Slots for Flexible Storage**: Six wider slots on the second row accommodate BIQU BQDry Solo sealed containers and standard filament spools.
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Product name | BIQU Vault App-Connected Filament Storage & Tracking System |
+| System configuration | Modular Main Rack + Ext. Racks (up to three Ext. Racks per system) |
+| Storage capacity | L46: 46 slots (40 slots of 80 mm and 6 slots of 105 mm). F50: 50 slots of 80 mm. Ext. Racks must be connected to the main rack. |
+| Load capacity | 1.5 kg per slot; 70 kg per rack |
+| Weighing | Maximum 2 kg; 1 g resolution |
+| Tag recognition | 13.56 MHz NFC / RFID; OpenTag3D, OpenPrintTag, and supported RFID protocols from major filament manufacturers. More protocols are being added. |
+| Factory-tagged brands | Bambu Lab, Creality, ELEGOO, Prusa and other supported factory-tagged filaments; no tag writing required. |
+| Reference Filament Library | 20+ major brands and thousands of filament models. Untagged filament can be registered using the included blank tags and library or custom information. |
+| Filament location | Independent slot indicator lights |
+| Controls | TFT touchscreen + BIQU HUB |
+| Inventory management | Slot location, remaining quantity, material, color, and inventory status |
+| Power supply | 24 V DC, 1 A. Supports one Main Rack + two Ext. Racks; a higher-power supply is required for a third Ext. Rack. |
+| Frame materials | Powder-coated cold-rolled steel, anodized aluminum alloy, and injection-molded plastic |
+
+## Package Contents
+
+<ImageView
+    src={require('./img/biqu-vault-l46-package-contents-en.webp').default}
+    alt="image"
+    width="100%"
+/>
+
+## Assembly Guide
+
+:::warning[Warning]
+
+1. Clean the Metal Contacts: Before assembly, use the included alcohol wipes to clean the metal contacts on each module. Remove any adhesive residue or dust to ensure reliable electrical connections between modules.
+2. Secure the Four Leveling Casters: Apply threadlocker to the threaded studs of all four leveling casters during installation to prevent them from loosening over time. **Note**: Threadlocker may not be included with some early shipments. If it is not included, tighten the casters securely with a large adjustable wrench or purchase threadlocker separately.
+3. If you plan to store a large number of spools, drill holes in the wall at the positions shown, insert wall anchors, and secure the rack with the triangular brackets.
+
+:::
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-clean-module-contacts.webp').default}
+    alt="image"
+    width="40%"
+/>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-install-leveling-casters.webp').default}
+    alt="image"
+    width="41%"
+/>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-wall-mounting-bracket.webp').default}
+    alt="image"
+    width="40%"
+/>
+
+Main Rack L46 and Ext. Rack F50 Assembly Guide (PDF):
+
+[https://github.com/bigtreetech/BIQU-Vault/tree/master/Assembly-Guide](https://github.com/bigtreetech/BIQU-Vault/tree/master/Assembly-Guide)
+
+## Add BIQU Vault to BIQU HUB App
+
+Install BIQU HUB from Google Play or the App Store.
+
+On first startup, the pairing QR code appears automatically. Alternatively, go to **System Settings** (gear icon) > **Account** on the BIQU Vault touchscreen to view the QR code. Tap the **+** icon > **Scan to Add**, then scan the QR code to add BIQU Vault to your account. Once paired, your filament inventory can sync with the app.
+
+<ImageView
+    src={require('./img/biqu-vault-app-pairing-qr-en.webp').default}
+    alt="image"
+    width="66%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-app-device-list-en.webp').default}
+    alt="33cce4af430dee542e41dea46ee4f57c"
+    width="39%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-app-slot-statistics-en.webp').default}
+    alt="22db57b117b8b05bb1a0562da0ec60ec"
+    width="39%"
+/>
+
+## Add Your First Filament
+
+### Method 1 — Add Factory-Tagged Filament
+
+Place the spool on the weighing platform with its RFID tag aligned with the RFID reading area. When the system recognizes a supported tag, the New material detected prompt appears.
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-weighing-platform-rfid-area.webp').default}
+    alt="image"
+    width="42%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-new-filament-detected-en.webp').default}
+    alt="image"
+    width="53%"
+/>
+
+Select **Add to inventory** to add the filament to the Vault inventory. Available slots will flash green.
+
+Place the spool in any flashing green slot to complete loading.
+
+:::info[Info]
+
+Supported open-source tag protocols include OpenTag3D and OpenPrintTag, as well as supported mainstream filament-maker RFID protocols.
+
+Supported factory-tagged brands include Bambu, Creality, ELEGOO, Prusa, and others.
+
+:::
+
+### Method 2 — Add Untagged Filament
+
+For untagged filament, use a blank NTAG215 tag. Select the relevant filament information in the Vault system and write it to the tag.
+
+:::tip[Tip]
+
+1. Vault includes 50 blank NTAG215 tags. Blank tags can be written directly.
+
+2. Before new information is written, tags containing existing data from non-encrypted sources are erased.
+
+:::
+
+**Follow these steps**:
+
+1. On the BIQU Vault touchscreen, tap the **+** icon (Add Filament).
+
+    <ImageView
+        src={require('./img/biqu-vault-add-filament-screen-en.webp').default}
+        alt="image"
+        width="56%"
+    />
+
+2. Place a blank RFID tag on the reading area. Alternatively, attach the tag to the filament spool and place the spool on the weighing platform, ensuring the tag is aligned with the RFID reading area.
+
+    <ImageView
+        src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-place-rfid-tag.webp').default}
+        alt="image"
+        width="54%"
+    />
+
+3. Select the matching Brand, Material, Type, and Color for the spool.
+
+    <ImageView
+        src={require('./img/biqu-vault-select-filament-details-en.webp').default}
+        alt="image"
+        width="55%"
+    />
+
+4. Tap **Write Tag** to save the filament information to the tag.
+
+    <ImageView
+        src={require('./img/biqu-vault-tag-written-dialog-en.webp').default}
+        alt="image"
+        width="55%"
+    />
+
+5. Tap **Load**, then place the spool in any of the flashing green slots to complete loading.
+
+:::warning[Warning]
+
+1. If several tags are needed for one spool, use **Write Again**. Duplicate tags may be recognized as the same filament identity.
+
+2. If that filament is already stored, the system may reject an attempt to load it again.
+
+:::
+
+<ImageView
+    src={require('./img/biqu-vault-duplicate-spool-warning-en.webp').default}
+    alt="RAK1260901J3IR9KWEQG926HC17ULDMI_1795418666717"
+    width="56%"
+/>
+
+### Method 3 — Add Custom Filament
+
+If your filament is not listed in the built-in database, tap **Can't find your filament? Tap here** on the Add Filament page to create a custom entry.
+
+You can add a filament variant under an existing preset or edit the available fields to create a custom filament record.
+
+<ImageView
+    src={require('./img/biqu-vault-add-custom-filament-entry-en.webp').default}
+    alt="image"
+    width="55%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-custom-filament-form-en.webp').default}
+    alt="RAK1260901J3IR9KWEQG926HC17ULDMI_1795415518382"
+    width="55%"
+/>
+
+### Method 4 — Copy Existing Filament Information
+
+To register another spool of the same filament product, use one of the following methods. These methods are for separate spools with matching filament information, not for creating multiple identity tags for one spool.
+
+1. **For any supported tag**, even if the spool has not yet been added to Vault: On the Add Filament page, tap **Scan Tag** to read the filament information.
+
+    Place a blank tag on the weighing platform, then tap **Write Tag**.
+
+    <ImageView
+        src={require('./img/biqu-vault-scan-filament-tag-en.webp').default}
+        alt="image"
+        width="47%"
+    />
+
+    <ImageView
+        src={require('./img/biqu-vault-filament-info-imported-en.webp').default}
+        alt="image"
+        width="47%"
+    />
+
+2. **For filament already in Vault inventory**: After the tag is recognized, tap **Create another** to open Add Filament with the existing information filled in. Place a new blank tag on the weighing platform, then tap **Write Tag**.
+
+    <ImageView
+        src={require('./img/biqu-vault-copy-filament-info-en.webp').default}
+        alt="image"
+        width="56%"
+    />
+
+:::warning[Warning]
+
+1. Encrypted manufacturer RFID tags, such as those from Bambu Lab and Creality, cannot be erased or overwritten. To use the copied information within BIQU Vault, write it to a blank NTAG215 tag.
+
+2. Copied NTAG215 tags cannot be recognized by the original manufacturer's devices: For example, an NTAG215 tag containing copied Bambu Lab filament information cannot be recognized by the AMS.
+
+:::
+
+## Load and Unload Filament
+
+### Load Filament
+
+Place a previously registered spool on the weighing platform with its tag aligned with the RFID reader. When the recognition prompt appears, place the spool in any flashing green slot to complete loading.
+
+<ImageView
+    src={require('./img/biqu-vault-filament-recognized-en.webp').default}
+    alt="RAK1260901J3IR9KWEQG926HC17ULDMI_1795415139336"
+    width="47%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-filament-stored-en.webp').default}
+    alt="RAK1260901Z3DTNNC2HO5KUNY2EF5GIX_1795423821767"
+    width="47%"
+/>
+
+### Unload Filament
+
+Remove the spool you need from the rack. The slot sensor triggers a pop-up showing the removed filament information.
+
+During the countdown, return the spool to its original slot to cancel unloading without triggering an exception alert.
+
+<ImageView
+    src={require('./img/biqu-vault-filament-removing-en.webp').default}
+    alt="RAK1260901J3IR9KWEQG926HC17ULDMI_1795415193420"
+    width="58%"
+/>
+
+## Search Filament
+
+By default, the filament list is sorted by date added, with the newest entries first. Tap the Weight column header to sort by weight in ascending or descending order.
+
+<ImageView
+    src={require('./img/biqu-vault-inventory-weight-sort-en.webp').default}
+    alt="image"
+    width="58%"
+/>
+
+Tap **Filter**.
+
+<ImageView
+    src={require('./img/biqu-vault-inventory-filter-en.webp').default}
+    alt="image"
+    width="57%"
+/>
+
+Select the desired brand, material, and color, then tap **OK** to show matching filaments.
+
+To locate a spool, tap its slot-location button. The corresponding slot lights up yellow.
+
+<ImageView
+    src={require('./img/biqu-vault-locate-filament-slot-en.webp').default}
+    alt="image"
+    width="45%"
+/>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-slot-indicator-light.webp').default}
+    alt="image"
+    width="38%"
+/>
+
+:::tip[Tip]
+
+BIQU HUB can also locate filament stored in a rack.
+
+:::
+
+## Filament Overview
+
+The home screen displays connected Ext. Racks and inventory statistics.
+
+Tap the rack graphic to view how filament is distributed across the slots.
+
+<ImageView
+    src={require('./img/biqu-vault-rack-statistics-overview-en.webp').default}
+    alt="image"
+    width="48%"
+/>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-rack-slot-map.webp').default}
+    alt="image"
+    width="47%"
+/>
+
+:::tip[Tip]
+
+To reserve a slot for other items, tap **Disable Slots** in the upper-right corner and select the slots to disable.
+
+:::
+
+## System Settings
+
+<ImageView
+    src={require('./img/biqu-vault-system-settings-en.webp').default}
+    alt="RAK1260901J3IR9KWEQG926HC17ULDMI_1795415238548"
+    width="60%"
+/>
+
+**Spool unloading countdown**: Set the countdown displayed when a spool is removed.
+
+**Slot Indicator Timeout**: Set the timeout for the flashing slot indicator. After tapping the slot location button, the indicator will stop flashing automatically if no further action is taken within the specified time.
+
+**Spool Loading timeout**: Set how long the system waits for a spool to be placed in a flashing slot.
+
+<ImageView
+    src={require('./img/biqu-vault-unloading-countdown-en.webp').default}
+    alt="image"
+    width="32%"
+/>
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-slot-indicator-light.webp').default}
+    alt="image"
+    width="26%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-loading-countdown-en.webp').default}
+    alt="image"
+    width="31%"
+/>
+
+**OTA Firmware Update**: When connected to the internet, tap to check for new firmware. If an update is available, it will be installed automatically. Automatic update notifications via the BIQU HUB app are planned for a future release.
+
+**Update Firmware from USB Drive**: Import a valid firmware file from a USB drive.
+
+**Update filament library from USB drive**: If you use BIQU Vault offline and want to keep its built-in reference filament library up to date, download the latest library file from GitHub and place it in the root directory of a USB drive. Then tap this option to import the update.
+
+**Export Data to USB Drive**: Export inventory information and operation logs for a selected rack.
+
+## Connecting Ext. Racks
+
+### Electrical Connections
+
+Connect Ext. Racks to the main rack as illustrated in the wiring diagram.
+
+:::warning[Warning]
+
+The included 24 V / 1 A power supply supports one main rack and up to two Ext. Racks. To add a third Ext. Rack, connect an additional 24 V / 1 A adapter to an ext. rack DC input or replace the system power supply with a suitable 24 V adapter rated at 2 A or above.
+
+:::
+
+<ImageView
+    src={require('@site/docs/more-series/biqu/biqu-vault/img/biqu-vault-extension-rack-wiring.webp').default}
+    alt="11"
+    width="99%"
+/>
+
+### Connect an Ext. Rack to a New Main Rack
+
+If you connect an Ext. Rack to a different main rack, a prompt appears after you connect the data cable. Select one of the following options:
+
+<ImageView
+    src={require('./img/biqu-vault-new-extension-rack-dialog-en.webp').default}
+    alt="052527a5302de7e2cd0b1e2d73b116ad"
+    width="57%"
+/>
+
+1. **Use as a new device**: Treat the extension rack as a new rack and ignore its existing filament data. Previous filament records will not carry over.
+
+2. **Import filament data from USB drive**: This option checks the USB drive for previously exported filament inventory data from Ext. Racks. If matching data is found for the currently connected Ext. Rack, it is imported into the system to restore the rack's filament inventory.
+
+:::warning[Warning]
+
+Before connecting an Ext. Rack to a different main rack, export its filament inventory data to a USB drive by following the steps below.
+
+:::
+
+<ImageView
+    src={require('./img/biqu-vault-export-data-to-usb-en.webp').default}
+    alt="image"
+    width="49%"
+/>
+
+<ImageView
+    src={require('./img/biqu-vault-select-rack-to-export-en.webp').default}
+    alt="image"
+    width="49%"
+/>
+
+## Use as a Standalone Scale
+
+The status bar displays the weight measured by the weighing platform. You can use it to weigh filament or other items.
+
+<ImageView
+    src={require('./img/biqu-vault-standalone-scale-display-en.webp').default}
+    alt="image"
+    width="60%"
+/>
+
+:::warning[CAUTION]
+
+For everyday use, keep the filament weight within 2 kg. The overload-protection threshold is 3 kg.
+
+:::
+
+## Regulatory Information
+
+### FCC Compliance Statement
+
+This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions:
+
+1. This device may not cause harmful interference.
+
+2. This device must accept any interference received, including interference that may cause undesired operation.
+
+**Warning**: Changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate the equipment.
