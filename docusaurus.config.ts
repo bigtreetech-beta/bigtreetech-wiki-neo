@@ -169,6 +169,13 @@ const config: Config = {
 
         {
           type: 'docSidebar',
+          sidebarId: 'biquSidebar',
+          position: 'left',
+          label: 'BIQU',
+        },
+
+        {
+          type: 'docSidebar',
           sidebarId: 'moreSidebar',
           position: 'left',
           label: 'More Series',
