@@ -1,13 +1,9 @@
 ---
-sidebar_position: 1
+displayed_sidebar: moreSidebar
 ---
 
 # More Series
 
-## Pop Series
+import DocCardList from '@theme/DocCardList';
 
-[Pop Series Module](/docs/category/pop-series-module)
-
-## BQDry-Module
-
-[BQDry-Module](/docs/category/bqdry-module)
+<DocCardList />

@@ -1,7 +1,9 @@
 ---
-sidebar_position: 1
+displayed_sidebar: pandaSidebar
 ---
 
 # Panda Series
 
-##
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />

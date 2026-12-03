@@ -161,15 +161,15 @@ const config: Config = {
         },
 
         {
-          type: 'docSidebar',
-          sidebarId: 'pandaSidebar',
+          type: 'doc',
+          docId: 'panda-series',
           position: 'left',
           label: 'Panda Series',
         },
 
         {
-          type: 'docSidebar',
-          sidebarId: 'moreSidebar',
+          type: 'doc',
+          docId: 'more-series',
           position: 'left',
           label: 'More Series',
         },
