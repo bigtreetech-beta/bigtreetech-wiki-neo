@@ -3,8 +3,8 @@ import { useLocation } from '@docusaurus/router';
 import { useColorMode } from '@docusaurus/theme-common';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
-import MeowCommentsUI from 'meow-comment-ui';
-import 'meow-comment-ui/MeowCommentUI.css'
+import MeowCommentsUI from '@neko_vecter/meow-comment-ui';
+import '@neko_vecter/meow-comment-ui/MeowCommentUI.css'
 
 export default function ArtalkComments() {
     const location = useLocation();
