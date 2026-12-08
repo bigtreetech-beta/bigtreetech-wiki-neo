@@ -2,7 +2,7 @@
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-1.webp').default} width="50%" class="right-image"/>
+<ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-1.webp').default} width="50%" class="right-image"/>
 
 Product Link: [Buy Here](https://biqu.equipment/products/biqu-popcop-clear-acrylic-filament-drying-storage-box?_pos=1&_sid=ba19a1ee0&_ss=r&variant=42589800890466)
 
@@ -37,7 +37,7 @@ PopCap transforms your Snapmaker U1 into a fully enclosed printing environment â
 | Material     | Polycarbonate (PC)                                  |
 | Compatibility   | Designed for Snapmaker U1; includes reserved cable-routing holes for Panda Breath and PopStatus, and mounting holes for PopTouch.  |
 
-<ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-2.webp').default} width="70%"/>
+<ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-2.webp').default} width="70%"/>
 
 ## Package Contents
 
@@ -49,13 +49,13 @@ PopCap transforms your Snapmaker U1 into a fully enclosed printing environment â
 
 - Step 2: Install the handle: Use the included M4 x 6 screws and Phillips screwdriver to attach the handle to the hatch, as shown in the illustration. Then place the hatch onto the PopCap opening.
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-4.webp').default} width="70%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-4.webp').default} width="70%"/>
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-5.webp').default} width="70%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-5.webp').default} width="70%"/>
 
 - Step 3: Position PopCap directly on top of the Snapmaker U1. Installation is now complete.
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-6.webp').default} width="70%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-6.webp').default} width="70%"/>
 
 ## Recommended Sealing Method
 
@@ -69,31 +69,31 @@ Please note that once the foam tape is applied, it is difficult to remove cleanl
 
 - Step 1: Take out the included EVA foam tape and the PopCap.
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-8.webp').default} width="45%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-8.webp').default} width="45%"/>
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-9.webp').default} width="45%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-9.webp').default} width="45%"/>
 
 - Step 2: Apply the foam tape along the inner edge of the lower opening of the PopCap. Keep it as flat and smooth as possible, and avoid the cable routing hole.
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-11.webp').default} width="45%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-11.webp').default} width="45%"/>
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-12.webp').default} width="45%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-12.webp').default} width="45%"/>
 
 - Step 3: Place PopCap onto the top of Snapmaker U1, then press it down firmly.
 
-    <ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-6.webp').default} width="70%"/>
+    <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-6.webp').default} width="70%"/>
 
 ## Top Tool Tray
 
 PopCap has a rectangular recess on the top, designed as a tool storage tray. We have uploaded a [tool organizer model](https://makerworld.com/zh/models/2655780-popcap-tool-organizer#profileId-2936685) that can hold a scraper, liquid glue, and flush cutters. You can also design your own tool tray to store more tools. We recommend printing the tool tray with TPU, as it helps prevent the tools from sliding during printing.
 
-<ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-10.webp').default} width="70%"/>
+<ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-10.webp').default} width="70%"/>
 
 ## Accessory Installation
 
 ### Panda Breath Installation Guide
 
-<ImageView src={require('@site/docs/more-series/pop-module/pop-cap/img/pop-popcap-7.webp').default} width="70%"/>
+<ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-7.webp').default} width="70%"/>
 
 Panda Breath: [Buy Here](https://biqu.equipment/products/biqu-panda-breath-smart-air-filtration-and-heating?_pos=1&_sid=3a4ce2d06&_ss=r&variant=42353406279778)
 
