@@ -3,6 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import {default as custom_code_themes} from './src/theme/prism-custom-code-themes';
+import docRedirects from './src/data/docRedirects.json';
 
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -122,7 +123,7 @@ const config: Config = {
   ],
 
   plugins: [
-
+    ['@docusaurus/plugin-client-redirects', {redirects: docRedirects}],
   ],
 
   themeConfig: {
@@ -167,6 +168,12 @@ const config: Config = {
           label: 'Panda Series',
         },
 
+        {
+          type: 'doc',
+          docId: 'pop-series',
+          position: 'left',
+          label: 'Pop Series',
+        },
         {
           type: 'doc',
           docId: 'more-series',
