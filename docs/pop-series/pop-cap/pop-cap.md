@@ -99,4 +99,4 @@ PopCap 顶部有个矩形凹槽，这是我们特别设计的工具收纳槽，�
 
 Snapmaker U1 安装 Panda Breath 支架打印链接:[Panda Breath 适配 Snapmaker U1 支架](https://makerworld.com/zh/models/2574058-panda-breath-for-snapmaker-u1#profileId-2838106)
 
-您可以参考这篇文章 [Panda Breath 关于 Snapmaker U1 安装步骤](https://global.bttwiki.com/zh/Panda_Breath.html#_6)。
+您可以参考这篇文章 [Panda Breath 关于 Snapmaker U1 安装步骤](../../panda-series/module/panda-breath/panda-breath.mdx#snapmaker-u1-安装步骤)。

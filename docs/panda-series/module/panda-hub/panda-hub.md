@@ -4,17 +4,17 @@
 
 <ImageView src={require('./img/Panda_Hub_Title.webp').default} width="40%" class="right-image"/>
 
-## **产品简介**
+## 产品简介
 
 BIGTREETECH Panda Hub是BIGTREETECH 3D打印团队针对USB2.0扩展制作的一款HUB板子，可以将一个USB端口扩展为两个，满足扩展需求。专为P1P和P1S打印机设计，配备外壳模型，并通过安装螺丝轻松固定，保护原装USB端口，从而确保耐用性。
 
-## **产品特点**
+## 产品特点
 
 - 产品整体小巧，方便安装在更多位置；
 - 采用一出二的形式；
 - 提供专为P1P，P1S设计的 外壳模型和安装螺丝，能够牢固固定Panda Hub，有效防止原装USB端口因设备运行时的震动而磨损。
 
-## **产品参数**
+## 产品参数
 
 | 外观尺寸 | 33mm x 20mm                                |
 | -------- | ------------------------------------------ |
@@ -24,19 +24,19 @@ BIGTREETECH Panda Hub是BIGTREETECH 3D打印团队针对USB2.0扩展制作的一
 
 </div>
 
-## **产品尺寸**
+## 产品尺寸
 
 <ImageView src={require('./img/Panda_Hub_Dimensions.webp').default} width="80%"/>
 
 <ImageView src={require('./img/Panda_Hub_Dimensions1.webp').default} width="80%"/>
 
-## **接口介绍**
+## 接口介绍
 
 ### 端口说明
 
 <ImageView src={require('./img/Panda_Hub_Interface.webp').default} width="80%"/>
 
-## **注意事项**
+## 注意事项
 
 - 电流仍需符合P1P，P1S接口的输出要求：5V 1.5A;
 
@@ -45,69 +45,69 @@ BIGTREETECH Panda Hub是BIGTREETECH 3D打印团队针对USB2.0扩展制作的一
 - 如搭配 Panda Touch 在 P1P\P1S 上使用，Panda Hub 另一 USB接口，请使用 0.2A 以下电流的 USB 设备。
 
 
-## **安装指南**
+## 安装指南
 
 <ImageView src={require('./img/Panda_Hub_Installation.webp').default} width="80%"/>
 
 **Preparation:**
 
-1、下载并打印外壳: [https://bttwiki.com/Panda%20Hub.html] 
+1. 下载并打印外壳: [bigtreetech/Panda-Hub](https://github.com/bigtreetech/Panda-Hub/tree/master/3D/STL)
 
-2、所需工具及材料: 
+2. 所需工具及材料:
 
-M2.5x8热熔螺母 x2（配件包内含） 
+    M2.5x8热熔螺母 x2（配件包内含）
 
-M2.5x8螺丝 x2（配件包内含） 
+    M2.5x8螺丝 x2（配件包内含）
 
-2.0内六角螺丝刀（自备） 
+    2.0内六角螺丝刀（自备）
 
-电烙铁（自备）
+    电烙铁（自备）
 
-<ImageView src={require('./img/Panda_Hub_Preparation.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation.webp').default} width="80%"/>
 
 **安装步骤**
 
-1、嵌入热熔螺母
+1. 嵌入热熔螺母
 
-将两颗M2.5x8热熔螺母分别插入外壳正反两面的预留孔中，并用烙铁将其嵌入外壳打印件内，确保螺母与安装面齐平。 （如需如何使用烙铁嵌入热熔螺母的教程，请跳转至本教程末尾查看。）
+    将两颗M2.5x8热熔螺母分别插入外壳正反两面的预留孔中，并用烙铁将其嵌入外壳打印件内，确保螺母与安装面齐平。 （如需如何使用烙铁嵌入热熔螺母的教程，请跳转至本教程末尾查看。）
 
-<ImageView src={require('./img/Panda_Hub_Preparation1.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation1.webp').default} width="80%"/>
 
-<ImageView src={require('./img/Panda_Hub_Preparation2.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation2.webp').default} width="80%"/>
 
-2、安装Panda Hub
+2. 安装Panda Hub
 
-将Panda Hub放入外壳打印件中。
+    将Panda Hub放入外壳打印件中。
 
-<ImageView src={require('./img/Panda_Hub_Preparation3.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation3.webp').default} width="80%"/>
 
-盖上盖子，使用2.0螺丝刀  用M2.5x8螺丝将其固定。
+    盖上盖子，使用2.0螺丝刀  用M2.5x8螺丝将其固定。
 
-<ImageView src={require('./img/Panda_Hub_Preparation4.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation4.webp').default} width="80%"/>
 
-<ImageView src={require('./img/Panda_Hub_Preparation5.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation5.webp').default} width="80%"/>
 
-将组装好的Panda Hub插入打印机USB端口
+    将组装好的Panda Hub插入打印机USB端口
 
-<ImageView src={require('./img/Panda_Hub_Preparation6.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation6.webp').default} width="80%"/>
 
-取下屏幕，然后使用2.0六角螺丝刀拆下屏幕下方的螺丝 
+    取下屏幕，然后使用2.0六角螺丝刀拆下屏幕下方的螺丝
 
-<ImageView src={require('./img/Panda_Hub_Preparation7.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation7.webp').default} width="80%"/>
 
-<ImageView src={require('./img/Panda_Hub_Preparation8.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation8.webp').default} width="80%"/>
 
-将Panda Hub热熔螺母的螺纹孔与机器上刚取下的螺丝孔对准后，使用2.0六角螺丝刀，用M2.5x8螺丝将Panda Hub固定在机器上。
+    将Panda Hub热熔螺母的螺纹孔与机器上刚取下的螺丝孔对准后，使用2.0六角螺丝刀，用M2.5x8螺丝将Panda Hub固定在机器上。
 
-<ImageView src={require('./img/Panda_Hub_Preparation9.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation9.webp').default} width="80%"/>
 
-装回屏幕，完成安装。
+    装回屏幕，完成安装。
 
-<ImageView src={require('./img/Panda_Hub_Preparation10.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation10.webp').default} width="80%"/>
 
-将Panda Touch USB线/USB灯条插入Panda Hub即可使用。
+    将Panda Touch USB线/USB灯条插入Panda Hub即可使用。
 
-<ImageView src={require('./img/Panda_Hub_Preparation11.webp').default} width="80%"/>
+    <ImageView src={require('./img/Panda_Hub_Preparation11.webp').default} width="80%"/>
 
 **如何使用烙铁嵌入热熔螺母：**
 
