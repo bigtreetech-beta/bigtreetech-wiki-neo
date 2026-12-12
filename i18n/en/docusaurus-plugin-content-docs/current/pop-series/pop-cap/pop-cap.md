@@ -99,4 +99,4 @@ Panda Breath: [Buy Here](https://biqu.equipment/products/biqu-panda-breath-smart
 
 Panda Breath Mount for Snapmaker U1: [Download Here](https://makerworld.com/en/models/2574058-panda-breath-for-snapmaker-u1#profileId-2838106)
 
-You can refer to this article [Panda Breath: Installation Steps for Snapmaker U1](https://global.bttwiki.com/zh/Panda_Breath.html#_6)
+You can refer to this article [Panda Breath: Installation Steps for Snapmaker U1](../../panda-series/module/panda-breath/panda-breath.mdx#installation-steps-for-snapmaker-u1)
