@@ -7,7 +7,7 @@
 ## Product Overview
 
 Panda Alarm is a wireless monitoring system that synchronizes your 3D printing farm. It provides immediate, at-a-glance status updates for P-series printers through synchronized RGB lighting and customizable audio alerts.
-The plug-and-play device sends real-time notifications for print completion, failure, and filament depletion. Manage all alerts remotely via the web interface or mobile app for streamlined farm operation. Panda Alarm transforms monitoring into a seamless, easy-to-understand experience, keeping you informed of your printer’s status at all times.
+The plug-and-play device sends real-time notifications for print completion, failure, and filament depletion. Manage all alerts remotely via the web interface or mobile app for streamlined farm operation. Panda Alarm transforms monitoring into a seamless, easy-to-understand experience, keeping you informed of your printer's status at all times.
 
 ## Product Features
 
@@ -39,8 +39,8 @@ The plug-and-play device sends real-time notifications for print completion, fai
 | Speaker Power  | 3W                                                            |
 | Audio Format   | MP3 format supported                                          |
 | Communication  | 2.4G Wi-Fi (IEEE 802.11 b/g/n)                                |
-| Operating Temperature | 0℃ to +50℃                                                 |
-| Storage Temperature | -20℃ to +70℃                                               |
+| Operating Temperature | $0\,^\circ\mathrm{C}$ to $+50\,^\circ\mathrm{C}$                                                 |
+| Storage Temperature | $-20\,^\circ\mathrm{C}$ to $+70\,^\circ\mathrm{C}$                                               |
 
 </div>
 
@@ -76,7 +76,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
 #### Installation Steps
 
-- Remove the transparent Panda Alarm main unit from its packaging. Secure it to the control box using the two supplied **M3×8 countersunk self-tapping screws**.
+- Remove the transparent Panda Alarm main unit from its packaging. Secure it to the control box using the two supplied **$\mathrm{M3}\times 8$ countersunk self-tapping screws**.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/install_1.jpg').default} width="60%"/>
 
@@ -84,7 +84,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/install_2.jpg').default} width="60%"/>
 
-- lug the USB power cable into the printer's **USB-A port**, located in the upper groove of the P1 door panel. Access may require removing the printer's cover.
+- Plug the USB power cable into the printer's **USB-A port**, located in the upper groove of the P1 door panel. Access may require removing the printer's cover.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/install_3.jpg').default} width="60%"/>
 
@@ -116,7 +116,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
 - Connect to Panda Alarm's AP Hotspot
 
-    After the first startup or after executing the **Restore Factory Settings** command, the Panda Alarm will display a **blue marquee** light effect - indicating that the device has not yet been bound to a printer. To configure and bind the printer, you’ll need to connect to the Web UI. Follow these steps to manually connect to the Panda Alarm's AP Hotspot:
+    After the first startup or after executing the **Restore Factory Settings** command, the Panda Alarm will display a **blue marquee** light effect - indicating that the device has not yet been bound to a printer. To configure and bind the printer, you'll need to connect to the Web UI. Follow these steps to manually connect to the Panda Alarm's AP Hotspot:
 
     Example using an **iPhone**:
 
@@ -130,7 +130,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
     - After connecting, you will see a blue checkmark next to the network name and the Wi-Fi icon in the upper-right corner of the display.
 
-- Once connected, a message will appear saying **“Connected (Login/Authentication Required)”**. Tap this message to open the Web UI configuration page. If the page doesn't load right away, wait 10–20 seconds. If it still doesn’t load, manually enter **[192.168.254.1](http://192.168.254.1)** in your browser to access the Web UI.
+- Once connected, a message will appear saying **"Connected (Login/Authentication Required)"**. Tap this message to open the Web UI configuration page. If the page doesn't load right away, wait 10–20 seconds. If it still doesn't load, manually enter **[192.168.254.1](http://192.168.254.1)** in your browser to access the Web UI.
 
 ### Connect Panda Alarm to the same Wi-Fi as the printer
 
@@ -148,7 +148,11 @@ Panda Alarm is designed for installation on the P1 series printer.
 
 ### Bind Printer
 
-> **Note**: If the access code field is blank, the printer is likely in an unlinked cloud mode. Please configure the printer's network to "LAN Only Mode," or use Bambu Handy/Bambu Studio to complete the cloud account binding.
+:::note
+
+If the access code field is blank, the printer is likely in an unlinked cloud mode. Please configure the printer's network to "LAN Only Mode," or use Bambu Handy/Bambu Studio to complete the cloud account binding.
+
+:::
 
 #### Auto Scan
 
@@ -156,7 +160,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/printer.jpg').default} width="45%"/>
 
-- After scanning, select the printer you wish to connect to. The printer’s **SN** and **IP** will be automatically populated. Locate the **Access Code** on the printer and enter it into the **Printer Access Code** field on the Web UI.
+- After scanning, select the printer you wish to connect to. The printer's **SN** and **IP** will be automatically populated. Locate the **Access Code** on the printer and enter it into the **Printer Access Code** field on the Web UI.
 
     - P1 Series Printer 
 
@@ -197,7 +201,7 @@ Panda Alarm is designed for installation on the P1 series printer.
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_1_2_3.webp').default} width="600"/>
 
-            - 4 `IP`, ⑤ `Access Code`
+            - 4 `IP`, 5 `Access Code`
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_4_5.webp').default} width="600"/>
 
@@ -251,7 +255,11 @@ The following **7 printer statuses** share light effects and default **colors** 
 
     - a) Toggle **Preview Mode** on/off.
 
-        > **Note:** **Preview Mode** closes automatically if you exit the interface or log out.
+        :::note
+
+        **Preview Mode** closes automatically if you exit the interface or log out.
+
+        :::
 
 
     - b) Choose the **simulated state**. The device has the following **10 states**:
@@ -268,7 +276,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 
     - c) Set the **simulated print progress**. This setting is only applicable for the **Printing** and **Print Paused** states.
 
-4. Set the Device’s Light Effects
+4. Set the Device's Light Effects
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/light.jpg').default} width="45%"/>
 
@@ -284,30 +292,30 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/picker.jpg').default} width="45%"/>
 
-        - 1) **HSL Color Picker** ([What is HSL?](https://zh.wikipedia.org/wiki/HSL%E5%92%8CHSV%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4))
+        1. **HSL Color Picker** ([What is HSL?](https://zh.wikipedia.org/wiki/HSL%E5%92%8CHSV%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4))
 
-        - 2) HSL **Hue** parameter range: 0 ~ 360°
+        2. HSL **Hue** parameter range: $0^\circ$ – $360^\circ$
 
-        - 3) HSL **Saturation** parameter range: 0 ~ 100%
+        3. HSL **Saturation** parameter range: 0 ~ 100%
 
-        - 4) HSL **Lightness** parameter range: 0 ~ 100%
+        4. HSL **Lightness** parameter range: 0 ~ 100%
 
-        - 5) The corresponding **RGB** hexadecimal value, where each value ranges from 0 ~ 255 (0x00 ~ 0xFF). You can adjust these values to select the desired color. For example, **#FF5703** means:
+        5. The corresponding **RGB** hexadecimal value, where each value ranges from 0 ~ 255 (0x00 ~ 0xFF). You can adjust these values to select the desired color. For example, **#FF5703** means:
 
             - **R (Red):** 0xFF (255/255)
             - **G (Green):** 0x57 (87/255)
             - **B (Blue):** 0x03 (3/255)
 
-        - 6) The corresponding HSL values, **H (Hue):** 0 ~ 360°, **S (Saturation):** 0 ~ 100%, **L (Lightness):** 0 ~ 100%. For example, **hsl(20, 100%, 51%)** means:
-            - **H (Hue):** 20°
+        6. The corresponding HSL values, **H (Hue):** $0^\circ$ – $360^\circ$, **S (Saturation):** 0 ~ 100%, **L (Lightness):** 0 ~ 100%. For example, **hsl(20, 100%, 51%)** means:
+            - **H (Hue):** $20^\circ$
             - **S (Saturation):** 100%
             - **L (Lightness):** 51%
 
-        - 7) **Preview area** for the selected color.
+        7. **Preview area** for the selected color.
 
     - e) Set the **brightness** for the **Printer Idle**, **Printing**, **Print Paused**, and **Printer Error** light effects.
 
-5. Set the Device’s Sound Effects
+5. Set the Device's Sound Effects
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/sound.jpg').default} width="45%"/>
 
@@ -333,7 +341,11 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         e) Upload a custom **Error** MP3 file.
 
-        > **Note:** Custom sounds are only available when **User Custom Voice** is selected. Only **MP3 files** under **288KB** are supported.
+        :::note
+
+        Custom sounds are only available when **User Custom Voice** is selected. Only **MP3 files** under **288KB** are supported.
+
+        :::
 
     - f) Set the **volume percentage** for **sound effects**.
 
@@ -349,7 +361,11 @@ The following **7 printer statuses** share light effects and default **colors** 
 
 2. To reconfigure the Wi-Fi connection for Panda Alarm, click the **Wi-Fi Network Configuration** button to return to the Wi-Fi configuration screen.
 
-    > <font size="2">Tip: Changing the Panda Alarm's Wi-Fi network will change its IP address, interrupting communication with devices on the old network. To maintain access during configuration, first connect your device directly to the Panda Alarm's hotspot, then update the network settings.</font>
+    :::tip
+
+    Changing the Panda Alarm's Wi-Fi network will change its IP address, interrupting communication with devices on the old network. To maintain access during configuration, first connect your device directly to the Panda Alarm's hotspot, then update the network settings.
+
+    :::
 
 3. Once configured, ensure your devices are connected to the same Wi-Fi network as the Panda Alarm. Access the Web UI by entering its IP address in a browser. For convenience, bookmark this address.
 
@@ -419,11 +435,11 @@ Restoring Panda Alarm to factory settings will erase all configurations, includi
 
 ### Restore Factory Settings via Web UI
 
-- Enter ① the `Settings` interface, and click ② the `Restore Factory Settings` button.
+- Open `Settings` (1) and click `Restore Factory Settings` (2).
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/factory_1.jpg').default} width="45%"/>
 
-- A confirmation pop-up will appear. Click ③ `Yes` to confirm the restoration of factory settings, and Panda Alarm will restore to factory settings and reboot.
+- A confirmation pop-up will appear. Click `Yes` (3) to confirm the restoration of factory settings, and Panda Alarm will restore to factory settings and reboot.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/factory_2.jpg').default} width="45%"/>
 
@@ -447,17 +463,21 @@ To request new features for future firmware, please submit them to the Panda Ala
 
 - Visit the Web UI configuration interface.
 
-    > <font size="2">If Panda Alarm is already connected to Wi-Fi, you can connect the device to the same network and access the Web UI via IP to update the firmware. Alternatively, you can connect the device to Panda Alarm's AP hotspot to access the Web UI for the firmware update. You can choose either method.</font>
+    :::tip
+
+    If Panda Alarm is already connected to Wi-Fi, you can connect the device to the same network and access the Web UI via IP to update the firmware. Alternatively, you can connect the device to Panda Alarm's AP hotspot to access the Web UI for the firmware update. You can choose either method.
+
+    :::
 
     - Connect to the Wi-Fi network of Panda Alarm
 
         - Connect the device to the same Wi-Fi network as Panda Alarm (Wi-Fi or Ethernet).
 
-        - Enter Panda Alarm's IP or hostname in the device’s browser. The default hostname is `http://pandaalarm.local`. If using a VPN, the hostname access may not work; in which case, please use the IP to access the Web UI configuration page.
+        - Enter Panda Alarm's IP or hostname in the device's browser. The default hostname is `http://pandaalarm.local`. If using a VPN, the hostname access may not work; in which case, please use the IP to access the Web UI configuration page.
 
-    - Update via Panda Alarm’s AP Hotspot
+    - Update via Panda Alarm's AP Hotspot
 
-        - Connect the device to Panda Alarm’s AP hotspot.
+        - Connect the device to Panda Alarm's AP hotspot.
 
             Example using an `iPhone`:
 
@@ -467,21 +487,25 @@ To request new features for future firmware, please submit them to the Panda Ala
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/wlan.jpg').default} width="45%"/>
 
-            * Tap the network name starting with `Panda_Alarm`, and enter the default password: `987654321`.
+            - Tap the network name starting with `Panda_Alarm`, and enter the default password: `987654321`.
 
-            * After connecting to Panda Alarm’s Wi-Fi, a blue checkmark next to the network name and a Wi-Fi icon in the display's top-right corner will appear to confirm a successful connection.
+            - After connecting to Panda Alarm's Wi-Fi, a blue checkmark next to the network name and a Wi-Fi icon in the display's top-right corner will appear to confirm a successful connection.
 
 
 
-        * After connecting to the AP, the network status should show `Connected (Login/Authentication Required)`. Tap this message to enter the Web UI configuration page. If the Web UI does not load after waiting 10-20 seconds, you can manually enter [192.168.254.1](http://192.168.254.1) in your browser to access the Web UI configuration page.
+        - After connecting to the AP, the network status should show `Connected (Login/Authentication Required)`. Tap this message to enter the Web UI configuration page. If the Web UI does not load after waiting 10-20 seconds, you can manually enter [192.168.254.1](http://192.168.254.1) in your browser to access the Web UI configuration page.
 
-* In the Web UI configuration interface, go to ① `Settings`, click ② `Select .bin File`, then choose the firmware to update. After the update, the device will automatically reboot.
+- In the Web UI configuration interface, go to `Settings` (1), click `Select .bin File` (2), then choose the firmware to update. After the update, the device will automatically reboot.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/firmware.jpg').default} width="45%"/>
 
 #### Flash Download Tool (Type-C Flash)
 
-> <font size="2">Note: Panda Alarm should support OTA updates freely. This manual update method is only required if the standard OTA update fails.</font>
+:::note
+
+Panda Alarm supports OTA updates. Use this method only if you cannot update the firmware via OTA.
+
+:::
 
 - If your computer does not have the CH340 driver, please download and install it before continuing: [CH341SER.EXE](https://www.wch-ic.com/downloads/CH341SER_EXE.html)
 
@@ -517,7 +541,7 @@ To request new features for future firmware, please submit them to the Panda Ala
         - `panda_alarm_v1.0.0.bin` to `0x10000`
         - `panda_alarm_v1.0.0.img` to `0x350000` (audio file)
 
-    2. Set the COM port to Panda Alarm’s actual port (viewable in your computer's `Device Manager` -> `Ports`), and set an appropriate baud rate. We recommend using `460800`.
+    2. Set the COM port to Panda Alarm's actual port (viewable in your computer's `Device Manager` -> `Ports`), and set an appropriate baud rate. We recommend using `460800`.
 
     3. Click `START` to begin flashing. Wait for the process to complete, then turn the device off and on to restart.
 
@@ -526,11 +550,11 @@ To request new features for future firmware, please submit them to the Panda Ala
 
 #### [V1.0.0](https://github.com/bigtreetech/PandaAlarm/tree/master/Firmware/v1.0.0)
 
-* Initial factory release.
+- Initial factory release.
 
 ## FAQ
 
-* Q: How is the `Printer Error` status recognized?  
+- Q: How is the `Printer Error` status recognized?
     A:  The system monitors the `HMS` and `print_error`  fields in the MQTT data frame. An error is reported when their values match the following criteria:
 
     - `HMS`：
