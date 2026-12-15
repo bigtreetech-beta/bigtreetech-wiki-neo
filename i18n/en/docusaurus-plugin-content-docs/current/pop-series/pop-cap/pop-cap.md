@@ -95,7 +95,7 @@ PopCap has a rectangular recess on the top, designed as a tool storage tray. We 
 
 <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-7.webp').default} width="70%"/>
 
-Panda Breath: [Buy Here](https://biqu.equipment/products/biqu-panda-breath-smart-air-filtration-and-heating?_pos=1&_sid=3a4ce2d06&_ss=r&variant=42353406279778)
+Panda Breath: [Buy Here](https://biqu.equipment/products/biqu-panda-breath-v1-1-2?_pos=1&_sid=be3a2fd30&_ss=r)
 
 Panda Breath Mount for Snapmaker U1: [Download Here](https://makerworld.com/en/models/2574058-panda-breath-for-snapmaker-u1#profileId-2838106)
 
