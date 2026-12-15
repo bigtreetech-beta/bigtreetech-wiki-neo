@@ -4,18 +4,18 @@
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Title.webp').default} width="40%" class="right-image"/>
 
-## **Introduction**
+## Introduction
 
 The BIQU Panda Claw is an extruder gear set, designed with golden RNC nano-coated hardened steel gears and aluminum CNC idler arm. It is tailored to improve the performance and durability of extrusion systems in the X1, P1, and A1 series printers, offering an upgrade that enhances filament flow and printing precision.
 
-## **Feature Highlights**
+## Feature Highlights
 
 - Abrasive-Resistant: Made from hardened steel with RNC nano-coating, the Panda Claw is highly resistant to wear-and-tear from abrasive filament.
 - Enhanced Stability and Durability: The lightweight, high-strength, ultra-tight tolerance idler arm eliminates unwanted movement, ensuring stable feeding, while the brass spur gear provides self-lubricating properties for a longer lifespan.
 - Precision: The five-spoke lightweight design minimizes moving mass, ensuring exceptional accuracy for perfect prints.
 - Compatibility: The Panda Claw is compatible with Bambu Lab X1/P1/A1 series printers.
 
-## **Packaging List**
+## Packaging List
 
 | Item        | Qty  |
 | ----------- | ---- |
@@ -25,7 +25,7 @@ The BIQU Panda Claw is an extruder gear set, designed with golden RNC nano-coate
 
 </div>
 
-## **Replacement Guide**
+## Replacement Guide
 
 In this guide, you will learn how to replace the stock extruder gear with Panda Claw on the P1.
 
@@ -33,7 +33,7 @@ In this guide, you will learn how to replace the stock extruder gear with Panda 
 
 Begin by gently detaching the wires of the extruder and hotend as illustrated in the following image.
 
-It's important to carefully handle the filament sensor ribbon cable (marked with ‘1’).
+It's important to carefully handle the filament sensor ribbon cable (marked with 1).
 
 This cable is delicate and prone to damage.
 
@@ -47,7 +47,7 @@ Once the screw is loosened, carefully release the filament cutter.
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide1.webp').default} width="80%"/>
 
-Once the lever is released, start by removing the first three screws that secure the extruder. Next, lightly loosen screws numbered ‘4’ and ‘5’ to free the filament guide.
+Once the lever is released, start by removing the first three screws that secure the extruder. Next, lightly loosen screws numbered 4 and 5 to free the filament guide.
 
 Push the filament guide toward the extruder to allow the PTFE tube to be removed.
 
@@ -61,11 +61,11 @@ The entire extruder assembly can now be detached from the printer.
 
 Once the extruder is removed from the printer, begin disassembling it.
 
-Start by unscrewing the screws numbered ‘1’ to ‘4’, as indicated in the image below.
+Start by unscrewing the screws numbered 1 to 4, as indicated in the image below.
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide4.webp').default} width="80%"/>
 
-Screw number ‘5’, which secures the idler gear, should be loosened halfway at this stage to relieve the spring tension.
+Screw number 5, which secures the idler gear, should be loosened halfway at this stage to relieve the spring tension.
 
 You can then pull the yellow gear towards you to remove it. The idler can be removed in the same manner.
 
@@ -81,11 +81,11 @@ Before replacing with Panda Claw and re-assembling the extruder, it is crucial t
 
 Before assembling the Panda Claw to the extruder, it is recommended to apply lubrication to the gears.
 
-Add a small amount of lubricant on the idler extruder gear, and the sides as shown in the image below. 
+Add a small amount of lubricant on the idler extruder gear, and the sides as shown in the image below.
 
-:::note
+:::warning
 
-Make sure you don’t get any grease on the filament gear teeth (highlighted in blue in the image below). If you do, just wiping it off won’t help. You’ll need to wash the gear with soap to remove the grease and then apply new grease after that.
+Make sure you don't get any grease on the filament gear teeth (highlighted in blue in the image below). If you do, just wiping it off won't help. You'll need to wash the gear with soap to remove the grease and then apply new grease after that.
 
 :::
 
@@ -99,7 +99,7 @@ Finally, install the Panda Claw gear onto the extruder body and apply a small am
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide17.webp').default} width="80%"/>
 
-After applying the lubricant, reinstall the back cover of the extruder and manually rotate the hollow extruder gear a few times to evenly distribute the lubricant and verify that everything is functioning smoothly. 
+After applying the lubricant, reinstall the back cover of the extruder and manually rotate the hollow extruder gear a few times to evenly distribute the lubricant and verify that everything is functioning smoothly.
 
 Be sure to securely tighten the four extruder screws along with the idler tensioner screw to prepare it for installing it onto the printer.
 
@@ -107,7 +107,7 @@ Be sure to securely tighten the four extruder screws along with the idler tensio
 
 ### Step 5: Re-installing the Extruder onto the Printer
 
-Now you can re-install the extruder onto the printer. Begin by securing the extruder in place with screws numbered ‘1’, ‘2’, and ‘3’. Next, insert the PTFE tube into the top of the extruder, raise the filament guide, and tighten screws ‘4’ and ‘5’.
+Now you can re-install the extruder onto the printer. Begin by securing the extruder in place with screws numbered 1, 2, and 3. Next, insert the PTFE tube into the top of the extruder, raise the filament guide, and tighten screws 4 and 5.
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide11.webp').default} width="80%"/>
 
@@ -119,8 +119,8 @@ Lastly, reconnect all the extruder and hotend wires to the board. Take extra car
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide13.webp').default} width="80%"/>
 
-### Step 6: Post-Operation Calibration
+### Step 6: Check Filament Loading and Unloading {/* #step-6-post-operation-calibration */}
 
-We recommend performing a full calibration of the printer after this operation, to ensure smooth functioning.
+Turn on the printer, then manually load and unload the filament once. If both operations complete without any issues or error messages, the extruder is installed correctly.
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Guide14.webp').default} width="80%"/>

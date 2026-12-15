@@ -10,9 +10,9 @@ The BIGTREETECH Panda Hub is a compact device that turns one USB port into two, 
 
 ## Feature Highlights
 
-- The compact size of the Panda Hub enables seamless integration into various locations. 
-- Features a one-to-two port, effectively doubling your USB access. 
-- The included printable mounting case is designed for the P1P and P1S; it secures the Panda Hub with the provided mounting hardware, shielding the USB port from vibrations and wear to enhance durability. 
+- The compact size of the Panda Hub enables seamless integration into various locations.
+- Features a one-to-two port, effectively doubling your USB access.
+- The included printable mounting case is designed for the P1P and P1S; it secures the Panda Hub with the provided mounting hardware, shielding the USB port from vibrations and wear to enhance durability.
 
 ## Specifications
 
@@ -38,7 +38,7 @@ The BIGTREETECH Panda Hub is a compact device that turns one USB port into two, 
 
 ## Important Notes
 
-Total current must not exceed `5V 1.5A` as per **P1P** and **P1S** port specifications. 
+Total current must not exceed `5V 1.5A` as per **P1P** and **P1S** port specifications.
 
 The Panda Hub has been designed specifically for power supply and does not have standard USB communication functionality.
 
@@ -50,18 +50,18 @@ When using the **Panda Touch** with the **P1P** / **P1S**, ensure that any devic
 
 ### Preparation
 
-1. Download and print the case: [MakerWorld/@bigtreetech](https://makerworld.com/en/models/502942-bigtreetech-panda-hub-mounting-case)
+1. Download and print the case: [GitHub](https://github.com/bigtreetech/Panda-Hub/tree/master/3D/STL) or [MakerWorld](https://makerworld.com/en/models/502942-bigtreetech-panda-hub-mounting-case)
 
-2. Tool Required: 
+2. Tools and materials:
 
-    Included in the Accessory Pack: 
-    
-    - M2.5x8 heat-set inserts x2  
-    - M2.5x8 screws x2 
+    Included in the Accessory Pack:
 
-    Not Included (Self-Provided): 
+    - M2.5x8 heat-set inserts x2
+    - M2.5x8 screws x2
 
-    - 2.0 hex key 
+    Not Included (Self-Provided):
+
+    - Hex key (2.0 mm)
     - Soldering iron
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation.webp').default} width="80%"/>
@@ -75,7 +75,7 @@ When using the **Panda Touch** with the **P1P** / **P1S**, ensure that any devic
     Using a soldering iron, embed the inserts into the case making sure that they are flush with the mounting surface. (For instructions on how to embed heat-set inserts using a soldering iron, refer to the end of this guide.)
 
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation1.webp').default} width="60%"/>
-    
+
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation2.webp').default} width="60%"/>
 
 2. Install the Panda Hub
@@ -90,17 +90,17 @@ When using the **Panda Touch** with the **P1P** / **P1S**, ensure that any devic
 
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation5.webp').default} width="60%"/>
 
-    Connect the Assembled Panda Hub to the Printer. 
+    Connect the Assembled Panda Hub to the Printer.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation6.webp').default} width="60%"/>
 
-    Remove the screen and unscrew the screws located below the screen using a 2.0mm hex screwdriver. 
+    Remove the screen and unscrew the screws located below the screen using a 2.0mm hex screwdriver.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation7.webp').default} width="60%"/>
 
     <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation8.webp').default} width="60%"/>
 
-    Align the threaded hole of the Panda Hub’s heat-set insert with the hole on the printer.
+    Align the threaded hole of the Panda Hub's heat-set insert with the hole on the printer.
 
     Secure the Panda Hub to the printer using M2.5x8 screw and a 2.0mm hex screwdriver.
 
@@ -128,20 +128,20 @@ Heat the soldering iron and apply gentle pressure. Ensure you push in a directio
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation14.webp').default} width="80%"/>
 
-Allow the heat-set insert to slowly melt into the part. Be patient; the slower the insert melts in, the stronger the bond between the metal and plastic will be.  
+Allow the heat-set insert to slowly melt into the part. Be patient; the slower the insert melts in, the stronger the bond between the metal and plastic will be.
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation15.webp').default} width="80%"/>
 
-Once the top of the insert is flush with the part, pull the iron back out and let it cool down. 
+Once the top of the insert is flush with the part, pull the iron back out and let it cool down.
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation16.webp').default} width="80%"/>
 
-Finished! 
+Finished!
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Preparation17.webp').default} width="80%"/>
 
 :::warning
 
-Use caution when handling a heated soldering iron to avoid burns. Perform the melting process slowly for optimal results. 
+Use caution when handling a heated soldering iron to avoid burns. Perform the melting process slowly for optimal results.
 
 :::

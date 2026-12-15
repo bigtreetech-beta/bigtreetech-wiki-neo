@@ -4,18 +4,18 @@
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_Title.webp').default} width="40%" class="right-image"/>
 
-## **产品简介**
+## 产品简介
 
-与E3D共同开发的Panda Revo具有无需工具、30秒喷嘴更换和Revo™HF喷嘴，可实现高达40mm³/s的燃烧流速，以及强大的60W加热器核心。与Bambu实验室的P1打印机完全兼容。提升您的打印体验！
+与 E3D 共同开发的 Panda Revo 支持 30 秒免工具更换喷嘴，配备 Revo™ HF 喷嘴和 60W 加热器核心，最大体积流量可达 40mm³/s。与 Bambu Lab 的 P1 打印机完全兼容。提升您的打印体验！
 
-## **功能亮点**
+## 功能亮点
 
-- 与E3D共同开发，集成E3D RapidChange Revo™生态系统，与除Revo™皮带喷嘴外的所有Revo™喷嘴兼容。
-- 采用E3D定制的NTC100k热敏电阻的60W加热器芯，满足高速高流量打印的功率要求。
-- 配有0.4mm Revo™高流量喷嘴，超高流量。
-- 徒手快速更换喷嘴30秒。
-- 可更换喷嘴，无需更换整个喷嘴。
-- 与Bambu实验室的P1系列打印机兼容。
+- 与 E3D 共同开发，集成 E3D RapidChange Revo™ 生态系统，与除 Revo™ 皮带喷嘴外的所有 Revo™ 喷嘴兼容。
+- 采用 E3D 定制的 NTC100k 热敏电阻的 60W 加热器芯，满足高速高流量打印的功率要求。
+- 配有 0.4mm Revo™ 高流量喷嘴，超高流量。
+- 徒手快速更换喷嘴 30 秒。
+- 可单独更换喷嘴，无需更换整个热端。
+- 与 Bambu Lab 的 P1 系列打印机兼容。
 
 </div>
 
@@ -23,24 +23,24 @@
 
 在使用和冷却过程中，有可能烫伤你的手。
 
-您的HotEnd和打印机由您负责。我们不对因使用、误用或滥用我们的产品而造成的损害负责。
+您的 HotEnd 和打印机由您负责。我们不对因使用，误用或滥用我们的产品而造成的损害负责。
 
-Revo喷嘴应在不使用工具的情况下用手固定，在开始打印之前，确保喷嘴完全拧紧
+Revo 喷嘴应在不使用工具的情况下用手固定，在开始打印之前，确保喷嘴完全拧紧。
 
-Revo喷嘴必须在室温下固定，以避免烧伤。
+Revo 喷嘴必须在室温下固定，以避免烧伤。
 
 :::
 
-## **规格**
+## 规格
 
 | 长度           | 47.3mm                |
 | -------------- | --------------------- |
 | **包装尺寸**   | **95x66x28mm**        |
-| **最高温度**   | **300℃**              |
+| **最高温度**   | **$300\,^\circ\mathrm{C}$**              |
 | **最大流量**   | **40mm³/s**           |
 | **喷嘴材料**   | **黄铜**              |
 | **喷嘴直径**   | **0.4mm**             |
-| **喷嘴型号**   | **E3D Revo™高流量**   |
+| **喷嘴型号**   | **E3D Revo™ 高流量**   |
 | **加热棒电压** | **24V**               |
 | **加热棒功率** | **60W**               |
 | **热敏电阻**   | **NTC100k**           |
@@ -49,9 +49,9 @@ Revo喷嘴必须在室温下固定，以避免烧伤。
 | 包装清单                             | 数量  |
 | ------------------------------------ | ----- |
 | **散热器**                           | **1** |
-| **P1的加热棒芯组件（带弹簧和套筒）** | **1** |
-| **0.4mm Revo™高流量喷嘴**            | **1** |
-| **BIQU X E3D贴纸**                   | **1** |
+| **P1 的加热棒芯组件（带弹簧和套筒）** | **1** |
+| **0.4mm Revo™ 高流量喷嘴**            | **1** |
+| **BIQU X E3D 贴纸**                   | **1** |
 
 :::info[3D 模型]
 
@@ -61,17 +61,19 @@ https://github.com/bigtreetech/Panda_Revo/tree/master/3D
 
 ## 安装指南
 
-###  P1的安装视频教程
+### P1的安装视频教程
 
- https://www.youtube.com/watch?v=wyYv6dBOpak
+[在 YouTube 上观看安装视频](https://www.youtube.com/watch?v=wyYv6dBOpak)
 
 ### 完整的热端组件
 
-（不包括冷却风扇）用于P1系列打印机。
+（不包括冷却风扇）用于 P1 系列打印机。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In1.webp').default} width="80%"/>
 
-该图像显示P1系列打印机的“完整热端部件”，不包括冷却风扇以供后续部件参考。
+该图像显示 P1 系列打印机的"完整热端部件"，不包括冷却风扇以供后续部件参考。
+
+### 安全警示
 
 :::warning
 
@@ -81,73 +83,73 @@ https://github.com/bigtreetech/Panda_Revo/tree/master/3D
 
 ### 所需的工具和零件
 
-- H2.0六角扳手
+- H2.0 六角扳手
 - 常备的热端冷却风扇
 - 常备的安装螺钉（用于散热器和冷却风扇）
 
 ### 准备工作
 
-用切割杆手动切割灯丝，确保喷嘴温度已冷却至50℃以下，并关闭打印机电源。
+用切割杆手动切割灯丝，确保喷嘴温度已冷却至 $50\,^\circ\mathrm{C}$ 以下，并关闭打印机电源。
 
 ### 拆卸
 
-**步骤1-拆卸前壳体**
+**步骤 1：拆卸前壳体**
 
 断开风扇连接器，完全拆下前壳体总成。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In2.webp').default} width="80%"/>
 
-**步骤2-断开电缆**
+**步骤 2：断开电缆**
 
-断开hotend风扇和加热器连接器与板的连接，然后将电线从下图所示的夹子中滑出（用红色箭头指示），将其拆下。
+断开 hotend 风扇和加热器连接器与板的连接，然后将电线从下图所示的夹子中滑出（用红色箭头指示），将其拆下。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In3.webp').default} width="80%"/>
 
-**步骤3-拆除热端组件**
+**步骤 3：拆除热端组件**
 
-用H2.0六角扳手拆下2个螺钉，然后轻轻向下拉，继续拆下杆和组件。
+用 H2.0 六角扳手拆下 2 个螺钉，然后轻轻向下拉，取下热端组件。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In4.webp').default} width="80%"/>
 
-**步骤4–转移散热器风扇**
+**步骤 4：转移散热器风扇**
 
 拧松固定风扇的两个螺钉以卸下散热器风扇。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In5.webp').default} width="80%"/>
 
-并将其安装到您的全新Panda Revo上。
+并将其安装到您的全新 Panda Revo 上。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In6.webp').default} width="80%"/>
 
-确保根据图片将电缆放置在电缆导槽中，使HeaterCore套管的平面与散热器的侧面平行。
+确保根据图片将电缆放置在电缆导槽中，使 HeaterCore 套管的平面与散热器的侧面平行。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In7.webp').default} width="80%"/>
 
-下图显示了“完整的热端组件”，供您参考。
+下图显示了"完整的热端组件"，供您参考。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In8.webp').default} width="80%"/>
 
 ### 装配
 
-**步骤1-安装Panda Revo Hotend**
+**步骤 1：安装 Panda Revo Hotend**
 
-将Panda Revo hotend组件插入挤出机，然后拧紧2个螺钉。
+将 Panda Revo hotend 组件插入挤出机，然后拧紧 2 个螺钉。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In9.webp').default} width="80%"/>
 
 :::info
 
-确保使用H2.0六角扳手牢固地拧紧热端螺钉，避免过度拧紧。
+确保使用 H2.0 六角扳手牢固地拧紧热端螺钉，避免过度拧紧。
 
 :::
 
-**步骤2-连接热端电缆**
+**步骤 2：连接热端电缆**
 
-将电线重新插入夹子（将连接器重新插入板上加热器的下部插槽和hotend风扇的中间插槽）。
+将电线重新插入夹子（将连接器重新插入板上加热器的下部插槽和 hotend 风扇的中间插槽）。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In10.webp').default} width="80%"/>
 
-**步骤3-安装前壳体**
+**步骤 3：安装前壳体**
 
 通过将风扇连接器重新连接到板上（最上面的插槽）来连接外壳组件，然后关闭前外壳组件盖。
 
@@ -163,16 +165,15 @@ https://github.com/bigtreetech/Panda_Revo/tree/master/3D
 
 **喷嘴尺寸参数**
 
-请在此处找到更详细的切片机设置指南:
-https://e3d-online.zendesk.com/hc/en-us/articles/4777443097757-Filament-Starter-Settings
+[E3D Revo 体积流量参考](https://e3d-online.com/pages/revo-support-volumetric-flow-rates)
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_Nozzle.webp').default} width="80%"/>
 
-单击“编辑图标”并输入断料检测设置。
+单击编辑图标，打开耗材设置。
 
 <ImageView src={require('./img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_In13.webp').default} width="80%"/>
 
-将“耗材”下的“最大体积速度”更改为35-40左右，具体取决于您使用的耗材。
+将 **耗材** 下的 **最大体积速度**更改为 35-40 左右，具体取决于您使用的耗材。
 
 如果观察到挤出不足的迹象，请降低此数字，直到恢复打印质量。
 
