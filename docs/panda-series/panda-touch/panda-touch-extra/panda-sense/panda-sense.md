@@ -4,27 +4,27 @@ Panda Sense 环境温度传感器
 
 <ImageView src={require('./img/panda_sense_title.png').default} alt="" width="600" />
 
-## **规格参数**
+## 规格参数
 
 | 传感器模块           | AHT30                                   |
 | -------------------- | --------------------------------------- |
 | 连接接口             | PH2.0 4-pin                             |
 | 工作电压             | 3.3V                                    |
-| 温度检测范围和精度   | -40℃ - 120℃, ±0.5℃ (10℃ - 60℃)       |
-| 湿度检测范围和精度   | 0-100%RH, ±3% (within 20%RH - 80%RH) |
+| 温度检测范围和精度   | $-40\,^\circ\mathrm{C}$ – $120\,^\circ\mathrm{C}$, $\pm 0.5\,^\circ\mathrm{C}$ ($10\,^\circ\mathrm{C}$ – $60\,^\circ\mathrm{C}$)       |
+| 湿度检测范围和精度   | 0–100%RH，$\pm 3\%$（20%RH 至 80%RH 范围内） |
 | 产品尺寸             | 27.98 x 27.95 x 11mm                    |
 | 连接线长             | 800mm                                   |
 | Panda Touch 固件支持 | V1.0.6 及以上版本                       |
 
-## **产品尺寸**
+## 产品尺寸
 
 <ImageView src={require('./img/panda_sense_dimensions.png').default} alt="" width="600" />
 
-## **接口**
+## 接口
 
 <ImageView src={require('./img/panda_sense_interfaces.png').default} alt="" width="600" />
 
-## **指示灯说明**
+## 指示灯说明
 
 绿色：设备正常上电
 
@@ -78,4 +78,6 @@ Panda Touch 的固件需使用 V1.0.6 及以上版本。
 
 打印机打印中
 
-<ImageView src={require('./img/panda_sense_installation8.png').default} alt="" width="600" />
+<ImageView src={require('./img/panda_sense_installation9.png').default} alt="" width="600" />
+
+温度/轴移动页面
