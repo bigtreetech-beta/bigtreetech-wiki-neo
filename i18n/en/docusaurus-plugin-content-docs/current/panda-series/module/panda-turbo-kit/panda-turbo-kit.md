@@ -2,244 +2,258 @@
 
 <div class="div-table">
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_title.webp').default} width="40%" class="right-image"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_title.webp').default} width="40%" class="right-image"/>
 
-产品链接: https://bit.ly/4mVyx10
+- [Product link](https://bit.ly/4mVyx10)
 
-GitHub: https://github.com/bigtreetech/Panda-Turbo-Kit
+- [GitHub repository](https://github.com/bigtreetech/Panda-Turbo-Kit)
 
-Wiki: https://bttwiki.com/Panda-Turbo-Kit.html
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Introduction
 
-## 产品简介
-
-BIQU Panda Turbo Kit采用医疗设备供应商 Wonsmart 提供的高品质高性能鼓风机与驱动，结合我们自主研发的电路板，转速高达 45,000 RPM，风量为原厂配置的三倍，带来即插即用的强劲冷却性能，稳定支持高速打印与高负载任务。
+The BIQU Panda Turbo Kit combines a high-performance Wonsmart blower and driver—proven in medical-grade applications—with a custom-designed PCB for unmatched cooling power. With speeds up to 45,000 RPM and triple the airflow of the stock setup, this plug-and-play upgrade delivers exceptional cooling performance for high-speed printing and demanding scenarios.
 
 </div>
 
-## 产品特点
+## <span id="产品特点" style={{scrollMarginTop: "inherit"}} />Feature Highlights
 
-三倍风量提升，采用转速高达 45,000 RPM 的 Wonsmart （医疗设备供应商）高性能WS7040鼓风机及驱动，轻松应对高速打印任务。
+**Triple Airflow Boost:** Powered by the Wonsmart WS7040 blower (medical-grade supplier), capable of up to 45,000 RPM, it handles high-speed printing effortlessly.
 
-- 45,000 最大转速；
-- 6.6 Kpa 最大静压；
-- 14.7 CFM 最大流量；
-- 即插即用，安装过程不超过 10 分钟。（*不含所需打印件打印时间。）
-- 最大风量旋钮调参，免调切片软件。
-- 内外循环无极调节，满足不同耗材需求。
-- 外壳采用拓竹ABS-GF耗材打印，抗热不变形，轻松承受高温封箱打印环境。
+- Maximum speed of 45,000 RPM.
+- Maximum static pressure of 6.6 kPa.
+- Maximum flow rate of 14.7 CFM.
 
-## 电机规格
+**Plug & Play Setup:** Installs in just 10 minutes. (Print time for installation parts not included)
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification.webp').default} width="60%"/>
+**Easy Max Fan Speed Adjustment:** Adjust max fan speed without slicer modifications.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification1.webp').default} width="60%"/>
+**Airflow Perfection:** Switch between internal/external circulation and fine-tune airflow strength for optimal material cooling.
 
-## 驱动规格
+**ABS-GF High-Strength Shell:** Engineered with Bambu Lab ABS-GF material, the Panda Turbo Kit withstands intense heat and maintains structural integrity – ideal for enclosed, high-temperature printing environments.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification2.webp').default} width="60%"/>
+## <span id="电机规格" style={{scrollMarginTop: "inherit"}} />Motor Specification
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification3.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification.webp').default} width="60%"/>
 
-## 尺寸图
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification1.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions.webp').default} width="60%"/>
+## <span id="驱动规格" style={{scrollMarginTop: "inherit"}} />Driver Specification
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions1.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification2.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions2.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_specification3.webp').default} width="60%"/>
 
-## 安装指南
+## <span id="尺寸图" style={{scrollMarginTop: "inherit"}} />Dimensions
 
-### 1.准备工作
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions.webp').default} width="60%"/>
 
-打印并安装增高支架
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions1.webp').default} width="60%"/>
 
-请使用3D打印机打印增高支架，并安装至打印机顶部。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_dimensions2.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation.webp').default} width="60%"/>
+## <span id="安装指南" style={{scrollMarginTop: "inherit"}} />Installation Guide
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation1.webp').default} width="60%"/>
+### <span id="1准备工作" style={{scrollMarginTop: "inherit"}} />Preparation {/* #1preparation */}
 
-### 2.P1 系列安装步骤
+Print the riser and install it on top of the printer.
 
-步骤 1：关闭电源并拆下工具头前盖
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation.webp').default} width="60%"/>
 
-- 关闭打印机主电源，确保操作安全。
-- 拆下工具头前盖，断开风扇接口连接（如下图红圈所示）。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation1.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation2.webp').default} width="60%"/>
+### <span id="2p1-系列安装步骤" style={{scrollMarginTop: "inherit"}} />Installation Steps for P1 Series {/* #2installation-steps-for-p1-series */}
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation3.webp').default} width="60%"/>
+#### Step 1: Power Off & Remove the Front Cover
 
-步骤 2：导风嘴安装
+- Turn off and unplug the printer for safety.
+- Open the toolhead front cover.
+- Disconnect the fan connector circled in red, then remove the front cover.
 
-- 使用 H2.0 内六角扳手，拆卸原装风扇。（请妥善放置，后续步骤将需将原厂风扇安装至 Panda Turbo Kit 上）
-- 装入套件包含的导风嘴，并使用原螺丝固定锁紧。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation2.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation4.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation3.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation5.webp').default} width="60%"/>
+#### Step 2: Install Air Duct
 
-步骤 3：连接风管
+- Use a 2.0 mm hex key to remove the stock fan. Keep it for installation in the Panda Turbo Kit.
+- Secure the new air duct with the original screws.
 
-- 将风管按照螺纹方向旋入导风嘴接口上。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation4.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation6.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation5.webp').default} width="60%"/>
 
-步骤 4：连接风管至 Panda Turbo Kit
+#### Step 3: Connect the Air Hose
 
-- 将风管另一端旋入 Panda Turbo Kit 出风口。
+- Thread the air hose into the air duct.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation7.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation6.webp').default} width="60%"/>
 
-步骤 5：信号线缆连接至工具头
+#### Step 4: Connect the Air Hose to the Panda Turbo Kit
 
-- 将信号线插头插入工具头内对应接口。
-- 沿拖链布局收纳整理线缆。
+- Thread the opposite end of the hose into the Panda Turbo Kit's air outlet.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation8.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation7.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation9.webp').default} width="60%"/>
+#### Step 5: Signal Cable Connection
 
-步骤 6：安装改装后的工具头前盖
+- Plug the signal cable into the matching port in the toolhead.
+- Route the signal cable along the cable chain.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation10.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation8.webp').default} width="60%"/>
 
-- 扣上引磁板，增强前盖板稳定性并防止脱落。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation9.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation11.webp').default} width="60%"/>
+#### Step 6: Reattach the modified front toolhead cover {/* #p1-step-6 */}
 
-步骤 7：整理线材与风管长度
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation10.webp').default} width="60%"/>
 
-- 将工具头滑动至最前端位置，预留适当风管与线材长度，避免拉扯或干涉运行轨迹。
+- Snap on the magnet bracket to secure the cover.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation12.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation11.webp').default} width="60%"/>
 
-步骤 8：安装原厂风扇至 Panda Turbo Kit 主体
+#### Step 7: Cable and Air Hose Management
 
-- 将从工具头前该拆下的原厂风扇装入 Panda Turbo Kit 主体内部。
-- 将风扇插头插入对应端口。
-- 使用 2 颗 M3×15 螺丝将风扇固定。
+- Move the toolhead to the frontmost position.
+- Ensure enough slack in the hose and cable to prevent tension during movement.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation13.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation12.webp').default} width="60%"/>
 
-步骤 9：信号线连接至 Panda Turbo Kit
+#### Step 8: Install Stock Fan
 
-- 将信号线另一端插入 Panda Turbo Kit 主体上对应接口。
-- 将Panda Turbo Kit主体吸附于打印机背部出风口位置。
+- Place the stock fan in the Panda Turbo Kit.
+- Plug the fan into the corresponding port.
+- Secure with two M3x15 screws.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation14.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation13.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation15.webp').default} width="60%"/>
+#### Step 9: Connect the Panda Turbo Kit
 
-步骤 10：连接电源
+- Plug the other end of the signal cable into the corresponding port of the Panda Turbo Kit.
+- Magnetically mount the Panda Turbo Kit to the rear exhaust (Printer rear location).
 
-- 接入 24V 电源即可供电。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation14.webp').default} width="60%"/>
 
-*供电方式：支持 24V 电源供电（电源适配器需另购），或使用套件内含转接头进行改制供电。*
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation15.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation16.webp').default} width="60%"/>
+#### Step 10: Power Connection
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation17.webp').default} width="60%"/>
+- Connect the kit to a 24V power source.
 
-步骤 11：安装顶部组件
+You can use a compatible 24V power adapter (sold separately) or adapt the power supply using the included connector.
 
-- 安装打印完成的风管固定块并用2颗M3x10沉头螺丝（需自备） 以固定风管。
-- 盖上打印机顶盖，即完成安装。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation16.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation18.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation17.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation19.webp').default} width="60%"/>
+#### Step 11: Final Assembly
 
-恭喜您，Panda Turbo Kit 已成功安装！
+- Secure the air hose with the printed rear tube clamp and two M3x10 countersunk screws (not included).
+- Close the printer's top cover.
 
-即刻体验原厂三倍风量带来的强劲散热，助力每一次高效、稳定的打印。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation18.webp').default} width="60%"/>
 
-### 3.X1C安装步骤
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation19.webp').default} width="60%"/>
 
-步骤 1：关闭电源并拆下工具头前盖
+**Installation complete!**
 
-- 关闭打印机主电源，确保操作安全。
-- 拆下工具头前盖，断开风扇接口连接（如下图红圈所示）。
+	Your Panda Turbo Kit is ready—delivering 3X stronger airflow for ultra-stable cooling at high speeds.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation20.webp').default} width="60%"/>
+**Print faster. Cool smarter.**
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation21.webp').default} width="60%"/>
+### <span id="3x1c安装步骤" style={{scrollMarginTop: "inherit"}} />Installation Steps for X1C Printer {/* #3installation-steps-for-x1c-printer */}
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation22.webp').default} width="60%"/>
+#### Step 1: Power Off & Remove the Front Cover
 
-步骤 2：导风嘴安装
+- Turn off and unplug the printer for safety.
+- Open the toolhead front cover.
+- Disconnect the toolhead LED cable from the light board on the front cover as circled in red, then remove the cover.
 
-- 使用 H2.0，H2.5内六角扳手，拆卸原装风扇及PCBA。（请妥善放置原装风扇，后续步骤将需将其安装至 Panda Turbo Kit 上。）
-- 装入套件包含的导风嘴，并使用原螺丝固定锁紧。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation20.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation23.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation21.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation24.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation22.webp').default} width="60%"/>
 
-步骤 3：连接风管
+#### Step 2: Install Air Duct
 
-- 将风管按照螺纹方向旋入导风嘴接口上。
+- Remove the stock fan and PCBA using 2.0 mm and 2.5 mm hex keys. Keep the fan for installation in the Panda Turbo Kit.
+- Secure new air duct with original screws.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation25.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation23.webp').default} width="60%"/>
 
-步骤 4：连接风管至 Panda Turbo Kit
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation24.webp').default} width="60%"/>
 
-- 将风管另一端旋入 Panda Turbo Kit 出风口。
+#### Step 3: Connect the Air Hose
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation26.webp').default} width="60%"/>
+- Thread the air hose into the air duct.
 
-步骤 5：信号线缆连接
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation25.webp').default} width="60%"/>
 
-- 请将刚刚从原风扇断开的工具头线缆，与套件中的信号线连接（如下图红圈所示）。
-- 沿拖链布局收纳整理线缆。
+#### Step 4: Connect the Air Hose to the Panda Turbo Kit
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation27.webp').default} width="60%"/>
+- Thread the opposite end of the hose into the Panda Turbo Kit's air outlet.
 
-步骤 6：安装改装后的工具头前盖
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation26.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation28.webp').default} width="60%"/>
+#### Step 5: Signal Cable Connection
 
-注意：从该步骤开始，X1C 与 P1 系列打印机的安装流程相同。请跳转至 P1 系列安装步骤的步骤 6 继续操作，即可完成安装。
+- Connect the toolhead cable you unplugged from the front cover light board in step 1 to the signal cable in the kit, as circled in red below.
+- Route the signal cable along the cable chain.
 
-### 功能说明
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation27.webp').default} width="60%"/>
 
-最大风量设置
+#### Step 6: Reattach the modified front toolhead cover
 
-Panda Turbo Kit上方的风量旋钮可以方便您在无需改动固件的情况下，调整风扇的最大风量，逆时针旋转到头为原厂风量（约30%功率） 顺时针旋转到头为最大风量（100%）。
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation28.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation29.webp').default} width="60%"/>
+:::note
 
-### 内外循环模式
+The remaining installation steps are the same for the X1C and P1 series. Continue from [step 6 of the P1 series instructions](#p1-step-6).
 
-Panda Turbo Kit 支持内循环与外循环两种气流模式，并可通过拨动调节阀实现无级切换，以适应不同的打印场景，进一步优化冷却效率与打印质量。
+:::
 
-### 内循环模式
+### <span id="功能说明" style={{scrollMarginTop: "inherit"}} />Functionality
 
-当调节阀向下拨动时，进风口朝向打印机内部，此时Panda Turbo Kit将机箱内的空气吸入，并通过风管引导至打印头区域，实现模型内部的有效冷却（内循环模式）。
+**Manual Max Fan Speed Control**
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation30.webp').default} width="60%"/>
+Easily adjust the max fan speed with the top-mounted knob:
 
-### 外循环模式
+- Turn counterclockwise for quiet operation (~30% power, stock-like)
+- Turn clockwise for maximum cooling (100% power)
 
-当调节阀向右拨动时，进风口朝向打印机外部，Panda Turbo Kit吸入外部新鲜空气，经由风管输送至打印头，实现外部空气冷却（外循环模式）。
+No firmware tweaks needed - instant control at your fingertips.
 
-<img src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation31.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation29.webp').default} width="60%"/>
 
-## 购买链接
+### <span id="内外循环模式" style={{scrollMarginTop: "inherit"}} />Internal and External Airflow Modes
 
-https://bit.ly/4mVyx10 
+The Panda Turbo Kit lets you switch between internal and external airflow and easily adjust the strength using the lever.
 
-如果您在使用产品过程中遇到任何问题，请提交支持工单：
+### <span id="内循环模式" style={{scrollMarginTop: "inherit"}} />Internal Circulation
+
+Toggle the lever downward to draw internal air from the chamber — ideal for ABS, PETG, and high-temp materials. Minimize warping and enhance filtration efficiency with boosted airflow.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation30.webp').default} width="60%"/>
+
+### <span id="外循环模式" style={{scrollMarginTop: "inherit"}} />External Circulation
+
+Toggle the lever rightward to draw cool external air—reducing heat buildup for sharper details and warp-free results.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation31.webp').default} width="60%"/>
+
+## <span id="购买链接" style={{scrollMarginTop: "inherit"}} />Product Purchase Link
+
+https://bit.ly/4mVyx10
+
+If you have any issues with the product, please submit a support ticket.
 
 https://biqu3d.com/pages/submit-a-ticket
 
-## 网站导航
+## <span id="网站导航" style={{scrollMarginTop: "inherit"}} />Navigation
 
-**BIQU 官网:** http://biqu3d.com
+**BIQU Official Website:** http://biqu3d.com
 
-**BIGTREETECH 官网:** http://bigtree-tech.com
+**BIGTREETECH Official Website:** http://bigtree-tech.com
 
-**在线商城:** https://biqu.equipment
+**Online Store:** https://biqu.equipment
 
-**社区:** https://community.biqu3d.com
+**Community:** https://community.biqu3d.com

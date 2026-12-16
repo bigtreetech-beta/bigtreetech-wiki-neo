@@ -2,51 +2,55 @@
 
 <div class="div-table">
 
-<img src={require('./img/panda_lux_rgb_px_title.webp').default} width="40%" class="right-image"/>
+<ImageView src={require('./img/panda_lux_rgb_px_title.webp').default} width="40%" class="right-image"/>
 
-- 产品链接: [点击购买](https://bit.ly/3Iejmk0) 
-- GitHub: [固件](https://github.com/bigtreetech/Panda-Lux-RGB)  
-- MakerWorld: [前往 MakerWorld 获取打印文件](https://makerworld.com/en/models/1795232-panda-lux-rgb-mounting-shell#profileId-1913824 )  
+- 产品链接: [点击购买](https://bit.ly/3Iejmk0)
+- GitHub: [固件](https://github.com/bigtreetech/Panda-Lux-RGB)
+- MakerWorld: [前往 MakerWorld 获取打印文件](https://makerworld.com/en/models/1795232-panda-lux-rgb-mounting-shell#profileId-1913824)
 
 ## 修订历史
 
 | 版本号   | 日期              | 更新内容   |
 |:---------|:------------------|:-----------|
-| v1.00    | 2025年9月8日      | 初始版本   |
+| v1.00 | 2025 年 9 月 8 日 | 初始版本 |
 
 </div>
 
 ## 产品简介
-Panda Lux RGB PX，专为 Bambu Lab P1/X1 系列设计，集明亮白光 LED 与可自定义 RGB 灯效，前者用于提供清晰的打印过程查看，后者可实现状态提醒及美学增强。 
+
+Panda Lux RGB PX，专为 Bambu Lab P1/X1 系列设计，集明亮白光 LED 与可自定义 RGB 灯效，前者用于提供清晰的打印过程查看，后者可实现状态提醒及美学增强。
 
 ## 产品特点
 
-- 高亮度照明: 为打印区域提供清晰、稳定的光源支持。
+- 高亮度照明: 为打印区域提供清晰，稳定的光源支持。
 
-- 智能亮灯/自动开关: 内置ESP32芯片连接网络，可自动跟随打印机灯光开闭。
+- 智能亮灯/自动开关: 内置 ESP32 芯片连接网络，可自动跟随打印机灯光开闭。
 
 - 多种灯光效果: 1600 万色随心切换，轻松融入你的工作空间风格。
 
-- Web UI 无线控制: 通过简洁直观的网页控制面板，轻松调节灯效、颜色、亮度、速度，赋予您更高的操作自由度与便捷体验。
+- Web UI 无线控制: 通过简洁直观的网页控制面板，轻松调节灯效，颜色，亮度，速度，赋予您更高的操作自由度与便捷体验。
 
 ## 产品参数
 
 - 产品名称： BIQU Panda Lux RGB PX
 
-- 色温： 全彩RGB + 6000K白光
+- 色温： 全彩 RGB + 6000K 白光
 
-- Web UI + BIQU APP控制: √
+- 灯效：恒亮，呼吸，闪烁，流水，跑马灯，七彩循环，幻彩，高温警告，H2D 风格。
+
+- Web UI + BIQU APP 控制: √
 
 - 原厂屏幕 & APP 控制（Bambu Handy + Bambu Studio）:  √
 
+- 材质：铝合金
 
 - 磁吸式安装： √
 
-- LED数量： 16颗高亮RGBW LED
+- LED 数量： 16 颗高亮 RGBW LED
 
 - 电压： 5V
 
-- 电流： 待机0.07A，峰值0.71A
+- 电流： 待机 0.07A，峰值 0.71A
 
 - 是否防水：否
 
@@ -70,278 +74,279 @@ Panda Lux RGB PX，专为 Bambu Lab P1/X1 系列设计，集明亮白光 LED 与
 
 - USB-C to USB-C： Panda Hub Plus，Panda Branch Plus
 
-## **安装指南**
+## 安装指南
 
-### 在P1系列打印机上安装
+### 在 P1 系列打印机上安装 {/* #在p1系列打印机上安装 */}
 
-* 打印好控制板打印件，将控制板放入打印件内，用螺丝固定。
+1. 打印好控制板打印件，将控制板放入打印件内，用螺丝固定。
 
-<img src={require('./img/panda_lux_rgb_px_install1.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install1.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install2.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install2.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install3.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install3.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install4.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install4.webp').default} width="60%"/>
 
-* 插入附带的USB-A转USB-C线。
+2. 插入附带的 USB-A 转 USB-C 线。
 
-<img src={require('./img/panda_lux_rgb_px_install5.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install5.webp').default} width="60%"/>
 
-* 将Panda LUX RGB PX磁吸安装在打印机机舱内。
+3. 将 Panda Lux RGB PX 磁吸安装在打印机机舱内。
 
-<img src={require('./img/panda_lux_rgb_px_install6.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install6.webp').default} width="60%"/>
 
-* 将控制板的USB-A口插入打印机的USB-A口。
+4. 将控制板的 USB-A 口插入打印机的 USB-A 口。
 
-<img src={require('./img/panda_lux_rgb_px_install7.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install7.webp').default} width="60%"/>
 
-* 将打印机上的胶带部分取下，按照图示走线，将Panda LUX RGB PX的电源线引卡机器内部。
+5. 将打印机上的胶带部分取下，按照图示走线，将 Panda Lux RGB PX 的电源线引入机器内部。
 
-<img src={require('./img/panda_lux_rgb_px_install8.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install8.webp').default} width="60%"/>
 
-* 将Panda LUX RGB PX的电源线插入控制板，并将控制板卡入机器内，完成安装。
+6. 将 Panda Lux RGB PX 的电源线插入控制板，并将控制板卡入机器内，完成安装。
 
-<img src={require('./img/panda_lux_rgb_px_install9.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install9.webp').default} width="60%"/>
 
-### 在X1系列打印机上安装
+### 在 X1 系列打印机上安装 {/* #在x1系列打印机上安装 */}
 
-* 打印好控制板打印件，将控制板放入打印件内，用螺丝固定。
+1. 打印好控制板打印件，将控制板放入打印件内，用螺丝固定。
 
-<img src={require('./img/panda_lux_rgb_px_install1.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install1.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install2.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install2.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install3.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install3.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install4.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install4.webp').default} width="60%"/>
 
-* 插入2m USB-A转USB-C线(需另购)。
+2. 插入 2m USB-A 转 USB-C 线（需另购）。
 
-<img src={require('./img/panda_lux_rgb_px_install14.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install14.webp').default} width="60%"/>
 
-* 将Panda Lux RGB PX 磁吸安装在打印机机舱内。 将Panda Lux RGB PX的电源线插入控制板，并将控制板卡入机舱内，如图所示
+3. 将 Panda Lux RGB PX 磁吸安装在打印机机舱内。将 Panda Lux RGB PX 的电源线插入控制板，并将控制板卡入机舱内，如图所示。
 
-<img src={require('./img/panda_lux_rgb_px_install11.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install11.webp').default} width="60%"/>
 
-* 将USB-A转USB-C线沿着机器框架布线，松开盖板背部螺丝并掀起盖板，穿过出线孔，使用Panda Branch供电，或者另行配置5V USB电源适配器。
+4. 将 USB-A 转 USB-C 线沿着机器框架布线，松开盖板背部螺丝并掀起盖板，穿过出线孔，使用 Panda Branch 供电，或者另行配置 5V USB 电源适配器。
 
-<img src={require('./img/panda_lux_rgb_px_install12.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install12.webp').default} width="60%"/>
 
-<img src={require('./img/panda_lux_rgb_px_install13.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_install13.webp').default} width="60%"/>
 
 ## 用户首次连接指南 {/* #first-connection */}
 
-首次连接电源后或执行“恢复出厂设置”命令后，您将看到蓝色跑马灯，代表此时Panda_Lux_RGB PX 没有绑定打印机。
+首次通电或恢复出厂设置后，蓝色跑马灯表示 Panda Lux RGB PX 尚未绑定打印机。
 
-### 连接设备WiFi_AP热点 {/* #ap-connect */}
+### 连接设备热点 {/* #ap-connect */}
 
-连接上Panda_Lux_RGB PX 发出来的AP热点: `Panda_Lux_RGB_XXXXXXXXXX`. 默认密码是 `987654321`.
+连接 Panda Lux RGB PX 的热点 `Panda_Lux_RGB_XXXXXXXXXX`，默认密码为 `987654321`。
 
-<img src={require('./img/panda_lux_rgb_px_guide1.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide1.webp').default} width="60%"/>
 
-### 连接设备WiFi_AP热点 {/* #ap-connect */}
+### 打开 Web UI 并选择语言
 
-连接上Panda_Lux_RGB PX 发出来的AP热点: `Panda_Lux_RGB_XXXXXXXXXX`. 默认密码是 `987654321`.
+连接热点后，在电脑浏览器中输入设备的默认 IP 地址 `192.168.254.1`。手机通常会自动打开 Web UI。若未自动打开，请在手机浏览器中输入同一地址。
 
-<img src={require('./img/panda_lux_rgb_px_guide2.webp').default} width="60%"/>
+选择语言（默认为英文），然后点击 `下一步`。
 
-### WiFi连接界面 {/* #wifi-connect */}
+<ImageView src={require('./img/panda_lux_rgb_px_guide2.webp').default} width="60%"/>
 
-- 首次出厂或恢复出厂设置后，进入此页面会自动扫描周围WiFi，或者手动点击扫描。
+### 连接 Wi-Fi {/* #wifi-connect */}
 
-    <img src={require('./img/panda_lux_rgb_px_guide3.webp').default} width="60%"/>
+1. 首次使用或恢复出厂设置后，设备会自动扫描附近的 Wi-Fi 网络。也可以点击扫描按钮手动扫描。
 
-- 扫描完成后会弹出`扫描完成`弹窗提示，点击OK关闭提示。
+   <ImageView src={require('./img/panda_lux_rgb_px_guide3.webp').default} width="60%"/>
 
-    <img src={require('./img/panda_lux_rgb_px_guide4.webp').default} width="60%"/>
+2. 扫描完成后，点击 `OK` 关闭提示。
 
-- 点击Wi-Fi下方的选项，选择想要连接的WiFi
+   <ImageView src={require('./img/panda_lux_rgb_px_guide4.webp').default} width="60%"/>
 
-    <img src={require('./img/panda_lux_rgb_px_guide5.webp').default} width="60%"/>
+3. 选择要连接的 Wi-Fi 网络。
 
-- 输入密码，可点击密码框内右侧的`眼睛`图标来显示输入的密码
+   <ImageView src={require('./img/panda_lux_rgb_px_guide5.webp').default} width="60%"/>
 
-    <img src={require('./img/panda_lux_rgb_px_guide6.webp').default} width="60%"/>
+4. 输入密码。点击密码框右侧的眼睛图标可查看已输入的密码。
 
-- 点击连接，界面会自动跳转到操作界面中的`WiFi`界面, 并显示WiFi连接中
+   <ImageView src={require('./img/panda_lux_rgb_px_guide6.webp').default} width="60%"/>
 
-    <img src={require('./img/panda_lux_rgb_px_guide7.webp').default} width="60%"/>
+5. 点击连接，页面将切换到 Wi-Fi 界面并显示连接状态。
 
-- 等待连接一段时间后，会弹出WiFi连接的状态弹窗
+   <ImageView src={require('./img/panda_lux_rgb_px_guide7.webp').default} width="60%"/>
 
-    - 连接失败:
+6. 等待连接结果。
 
-        <img src={require('./img/panda_lux_rgb_px_guide8.webp').default} width="60%"/>
+   **连接失败**
 
-    - 连接成功，可选择点击[绑定打印机](#printer-bind)跳转到`打印机界面`，也可点击`取消`，继续待在`WiFi界面`
+   <ImageView src={require('./img/panda_lux_rgb_px_guide8.webp').default} width="60%"/>
 
-        <img src={require('./img/panda_lux_rgb_px_guide9.webp').default} width="60%"/>
+   **连接成功** 后，可点击 [绑定打印机](#printer-bind) 进入打印机界面，或点击 `取消` 留在 Wi-Fi 界面。
+
+   <ImageView src={require('./img/panda_lux_rgb_px_guide9.webp').default} width="60%"/>
 
 ### 绑定打印机 {/* #printer-bind */}
 
-- 功能介绍
+**功能介绍**
 
-    <img src={require('./img/panda_lux_rgb_px_guide10.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide10.webp').default} width="60%"/>
 
-    - 1.选择打印机界面，点击后聚焦为红色图标，跳转至打印机界面
+1. 选择打印机界面，点击后聚焦为红色图标，跳转至打印机界面
 
-    - 2.扫描周围同一局域网下的打印机
+2. 扫描周围同一局域网下的打印机
 
-    - 3.选择扫描到的打印机
+3. 选择扫描到的打印机
 
-    - 4.输入打印机的SN码
+4. 输入打印机的 SN 码
 
-    - 5.输入打印机的访问码
+5. 输入打印机的访问码
 
-    - 6.输入打印机的IP
+6. 输入打印机的 IP
 
-    - 7.确定绑定此打印机
+7. 确定绑定此打印机
 
-- 如何绑定打印机
+**如何绑定打印机**
 
-    - 点击扫描一段时间后，会出现`扫描成功`的弹窗
+1. 点击扫描，等待 `扫描成功` 提示。
 
-        <img src={require('./img/panda_lux_rgb_px_guide11.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide11.webp').default} width="60%"/>
 
-    - 选择扫描出的打印机，可以看到选择打印机后，会自动输入打印机的SN码和IP
+2. 从列表中选择打印机。设备会自动填入打印机的 SN 码和 IP 地址。
 
-        <img src={require('./img/panda_lux_rgb_px_guide12.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide12.webp').default} width="60%"/>
 
-    - 输入打印机的`访问码`
+3. 输入打印机的访问码。
 
-        * 在打印机上找到`配对码` (这里以 P1 系列打印机为例)
+   在打印机上找到 `配对码`（以 P1 系列为例）。
 
-            <img src={require('./img/panda_lux_rgb_px_guide13.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide13.webp').default} width="60%"/>
 
-            <img src={require('./img/panda_lux_rgb_px_guide14.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide14.webp').default} width="60%"/>
 
-        * 将 `配对码` 输入到 `访问码` 框内,点击绑定即可开始绑定打印机。
+   将配对码输入 `访问码` 框，点击绑定。
 
-            <img src={require('./img/panda_lux_rgb_px_guide15.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide15.webp').default} width="60%"/>
 
-            <img src={require('./img/panda_lux_rgb_px_guide16.webp').default} width="60%"/>
-
+   <ImageView src={require('./img/panda_lux_rgb_px_guide16.webp').default} width="60%"/>
 
 ## 用户界面说明
 
-### WiFi界面
+### Wi-Fi 界面 {/* #wifi界面 */}
 
-<img src={require('./img/panda_lux_rgb_px_guide17.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide17.webp').default} width="60%"/>
 
-- 1.WiFi界面选择，点击后聚焦为红色图标，跳转至WiFi界面。
+1. 点击 Wi-Fi 图标进入 Wi-Fi 界面，当前选中的图标显示为红色。
 
-- 2.当前WiFi的连接状态。
+2. 当前 Wi-Fi 的连接状态。
 
-- 3.IP地址的相关问题弹窗提示，如果 IP 地址 文本框未显示 IP, 请确保 Panda Lux RGB PX 网络状态显示为 连接成功。如果显示为 未连接, 请配置网络设置。
+3. 点击 IP 地址旁的图标查看提示。如果 IP 地址为空，请检查 Panda Lux RGB PX 的网络连接状态。若显示未连接，请重新配置网络。
 
-- 4.IP地址显示(在同一局域网下，浏览器输入此IP也可访问Web网页)。
+4. 在同一局域网的浏览器中输入此 IP 地址，即可访问 Web UI。
 
-- 5.WiFi网络配置按钮，点击可跳转到 [WiFi连接界面](#wifi-connect)
+5. 点击网络配置按钮，进入 [Wi-Fi 连接界面](#wifi-connect)。
 
-- 6.主机名显示，您可以使用主机名访问 Web UI。默认主机名为: PandaLuxRGB。如果您不记得 IP 地址，可以在浏览器地址栏中输入主机名加上 .local 访问 Web UI (例如: http://PandaLuxRGB.local)。点击文本框可以编辑主机名, 点击 设置主机名 按钮确认修改
+6. 默认主机名为 `PandaLuxRGB`。忘记 IP 地址时，可在浏览器中输入主机名加 `.local`，例如 [http://PandaLuxRGB.local](http://PandaLuxRGB.local)。点击文本框可以编辑主机名。
 
-- 7.确认修改主机名
+7. 点击设置主机名按钮确认修改。
 
-### AP界面
+### AP 界面 {/* #ap界面 */}
 
-<img src={require('./img/panda_lux_rgb_px_guide18.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide18.webp').default} width="60%"/>
 
-- 1.AP界面选择，点击后聚焦为红色图标，跳转至WiFi界面
+1. 点击 AP 图标进入 AP 界面，当前选中的图标显示为红色。
 
-- 2.AP热点的开关
+2. AP 热点的开关
 
-- 3.AP热点名称，默认为 `Panda_Lux_RGB_XXXXXXXXXX`
+3. AP 热点名称，默认为 `Panda_Lux_RGB_XXXXXXXXXX`
 
-- 4.AP热点密码，默认为 `987654321`
+4. AP 热点密码，默认为 `987654321`
 
-- 5.热点IP(默认的热点 IP 为: 192.168.254.1, 如果您自己路由器的 IP 号段也为 192.168.254.xxx, Panda Lux RGB PX 与路由器的 IP 号段相同就会产生冲突, 并且导致 Panda Lux RGB PX 无法正常绑定到打印机, 请手动修改 Panda Lux RGB PX 的热点 IP 使其与路由器使用不同的 IP 号段)
+5. 热点的默认 IP 地址为 `192.168.254.1`。如果路由器也使用 `192.168.254.xxx` 网段，地址冲突可能导致无法绑定打印机。请将设备热点的 IP 地址改到其他网段。
 
-- 6.点击确认会重启设备，重启完成后可连接ap热点。([如何连接ap热点](#ap-connect))
+6. 点击确认后设备会重启。重启后可重新 [连接设备热点](#ap-connect)。
 
 ### 设置界面
 
-<img src={require('./img/panda_lux_rgb_px_guide19.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide19.webp').default} width="60%"/>
 
-- 1.设置界面选择，点击后聚焦为红色图标，跳转至设置界面。
+1. 设置界面选择，点击后聚焦为红色图标，跳转至设置界面。
 
-- 2.选择网页中英文(默认英文)。
+2. 选择网页中英文（默认英文）。
 
-- 3.显示当前的固件版本。
+3. 显示当前的固件版本。
 
-- 4.固件OTA更新选择`.bin`文件。
+4. 通过 OTA 更新固件。
 
-    - 点击`选择.bin文件`按钮，选择需要ota的bin文件。
+   点击 `选择 .bin 文件`，选择要上传的 `.bin` 固件文件。
 
-        <img src={require('./img/panda_lux_rgb_px_guide20.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide20.webp').default} width="60%"/>
 
-    - 等待ota进度，完成后弹窗自动重启。
+   等待更新完成，设备会自动重启。
 
-        <img src={require('./img/panda_lux_rgb_px_guide21.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide21.webp').default} width="60%"/>
 
-        <img src={require('./img/panda_lux_rgb_px_guide22.webp').default} width="60%"/>
-  
-- 5.点击后，按下确定 [恢复出厂设置](#first-connection)
+   <ImageView src={require('./img/panda_lux_rgb_px_guide22.webp').default} width="60%"/>
+
+5. 点击 [恢复出厂设置](#first-connection) 并确认。
 
 ### 控制面板界面
 
-- 功能介绍
+**功能介绍**
 
-    <img src={require('./img/panda_lux_rgb_px_guide23.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide23.webp').default} width="60%"/>
 
-    - 1.控制面板界面选择，点击后聚焦为红色图标，跳转至控制面板界面
+1. 控制面板界面选择，点击后聚焦为红色图标，跳转至控制面板界面
 
-    - 2.当前设备名称
+2. 当前设备名称
 
-    - 3.单击“切换”以打开和关闭RGB灯光效果
+3. 打开或关闭 RGB 灯效。
 
-    - 4.打印机库存灯亮起后，自动打开和关闭RGB效果
+4. 让 RGB 灯效跟随打印机原装灯的开关状态。
 
-    - 5.当打印机处于错误状态时，单击开关以覆盖红色闪烁警告灯
+5. 当打印机处于错误状态时，单击开关以覆盖红色闪烁警告灯
 
-    - 6.选择照明效果和当前效果
+6. 选择照明效果和当前效果
 
-    - 7.灯光颜色设置
+7. 灯光颜色设置
 
-    - 8.亮度
+8. 亮度
 
-    - 9.速度
+9. 速度
 
-- 设备灯效模式
+**设备灯效模式**
 
-    <img src={require('./img/panda_lux_rgb_px_guide24.webp').default} width="60%"/>
+<ImageView src={require('./img/panda_lux_rgb_px_guide24.webp').default} width="60%"/>
 
-    - 1-7.选择后，相应的灯光效果将直接显示。
+- **选项 1 至 7**：选中后立即显示对应的灯效。
 
-    - 8.光线的颜色可以根据打印机的温度进行调整。您可以在“安全效果”和“危险效果”下选择两种照明效果，静态或闪光。
+- **选项 8**：灯光颜色随打印机温度变化。可分别为安全效果和高温效果选择恒亮或闪烁。
 
-        <img src={require('./img/panda_lux_rgb_px_guide25.webp').default} width="60%"/>
+  <ImageView src={require('./img/panda_lux_rgb_px_guide25.webp').default} width="60%"/>
 
-    - 9.选择后，可以根据打印机调整灯光的颜色。您可以在打印中选择静态或彩虹照明效果。
+- **选项 9**：灯光随打印机状态变化。打印时可选择恒亮或幻彩灯效。
 
-        <img src={require('./img/panda_lux_rgb_px_guide26.webp').default} width="60%"/>
+  <ImageView src={require('./img/panda_lux_rgb_px_guide26.webp').default} width="60%"/>
 
-- 自定义灯光颜色（以静态模式为例）
+**自定义灯光颜色（以恒亮模式为例）**
 
-    - 点击颜色设置选项，您将被引导到颜色选择页面。
+1. 点击颜色设置选项，进入颜色选择页面。
 
-        <img src={require('./img/panda_lux_rgb_px_guide27.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide27.webp').default} width="60%"/>
 
-    - 选择想要的颜色。
+2. 选择所需颜色。
 
-        <img src={require('./img/panda_lux_rgb_px_guide28.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide28.webp').default} width="60%"/>
 
-        - 1.厂默认预设颜色。
+   1. 出厂预设颜色。
 
-        - 2.自定义颜色。点击后会出现一个取色盘，可以设置此自定义颜色的颜色值
+   2. 自定义颜色。点击后可在取色盘中设置颜色。
 
-            <img src={require('./img/panda_lux_rgb_px_guide29.webp').default} width="60%"/>
+      <ImageView src={require('./img/panda_lux_rgb_px_guide29.webp').default} width="60%"/>
 
-    - 选择一个`预置`或`颜色定义`(自定义)色块后。单击`确认`，则可以将RGB灯设置为您的所选颜色。
+3. 选择预置或自定义色块后，点击 `确认` 应用所选颜色。
 
-        <img src={require('./img/panda_lux_rgb_px_guide30.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide30.webp').default} width="60%"/>
 
-        <img src={require('./img/panda_lux_rgb_px_guide31.webp').default} width="60%"/>
+   <ImageView src={require('./img/panda_lux_rgb_px_guide31.webp').default} width="60%"/>
 
 ## 固件历史记录
 
@@ -351,4 +356,4 @@ Panda Lux RGB PX，专为 Bambu Lab P1/X1 系列设计，集明亮白光 LED 与
 
 ## 功能请求
 
-如果您希望在即将发布的固件中看到一些内容，请在官方 github repo上记录功能请求，让我们知道。[请求功能](https://github.com/bigtreetech/Panda-Lux-RGB/issues)
+如需在后续固件中添加新功能，请在 [GitHub 上提交功能请求](https://github.com/bigtreetech/Panda-Lux-RGB/issues)。

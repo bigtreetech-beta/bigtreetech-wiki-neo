@@ -10,6 +10,8 @@ import rehypeKatex from 'rehype-katex';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const productNames = new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
+
 const config: Config = {
   title: 'Bigtreetech WiKi NEO',
   tagline: 'WiKi 试运行中...',
@@ -72,6 +74,33 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const sidebar = await defaultSidebarItemsGenerator(args);
+
+            function sortProductLists(items: typeof sidebar, sortHere: boolean) {
+              const slots: number[] = [];
+              const products = [];
+              for (const [index, item] of items.entries()) {
+                if (item.type !== 'category') continue;
+                sortProductLists(item.items, item.link?.type === 'generated-index');
+
+                // Product folders link to their overview, even for single-page guides.
+                // Leave subcategories, shared reference pages and chapters in place.
+                if (sortHere && item.link?.type === 'doc') {
+                  slots.push(index);
+                  products.push(item);
+                }
+              }
+              products.sort((a, b) => productNames.compare(a.label, b.label));
+              products.forEach((product, i) => {
+                items[slots[i]] = product;
+              });
+            }
+
+            // Pop lists products directly. Other series start with ordered categories.
+            sortProductLists(sidebar, args.item.dirName === 'pop-series');
+            return sidebar;
+          },
 
           // math
           remarkPlugins: [remarkMath],

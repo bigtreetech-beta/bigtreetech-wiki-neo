@@ -2,27 +2,32 @@
 
 <div class="div-table">
 
-<img src={require('@site/docs/panda-series/module/panda-ptfree/img/panda_ptfree.webp').default} width="50%" class="right-image"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/panda-ptfree.webp').default} width="50%" class="right-image"/>
 
-- 产品链接: [点击购买](https://bit.ly/42q5Oc0)
+- **Product Link**: [Click to buy](https://bit.ly/42q5Oc0)
 
+## <span id="修订历史" style={{scrollMarginTop: "inherit"}} />Revision Log
 
-## 修订历史
-| 版本号   | 日期              | 更新内容   |
-|:---------|:------------------|:-----------|
-| v1.00    | 2025年9月10日      | 初始版本   |
+| Version | Date         | Update Notes    |
+| :------ | :----------- | :-------------- |
+| v1.00   | Sept 10, 2025 | Initial Release |
 
 </div>
 
-## 产品简介
-Panda PTFree 是为 3D 打印设计的小帮手，让你拆 PTFE 管更快更轻松。
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Introduction
 
-## 产品参数
+Panda PTFree is a handy tool designed for making PTFE tube removal faster and easier.
 
-<img src={require('@site/docs/panda-series/module/panda-ptfree/img/size.webp').default} width="60%"/>
+## <span id="产品参数" style={{scrollMarginTop: "inherit"}} />Specifications
 
-## 使用指南
+<ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/size.webp').default} width="60%"/>
 
-<img src={require('@site/docs/panda-series/module/panda-ptfree/img/usage_1.webp').default} width="60%"/>
+## <span id="使用指南" style={{scrollMarginTop: "inherit"}} />How to Use
 
-<img src={require('@site/docs/panda-series/module/panda-ptfree/img/usage_2.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/usage-1.webp').default} width="60%"/>
+
+<ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/usage-2.webp').default} width="60%"/>
+
+## Technical Support
+
+Was this page helpful? If you have any questions about product usage or encounter issues, please contact our after-sales team at [service001@biqu3d.com](mailto:service001@biqu3d.com).
