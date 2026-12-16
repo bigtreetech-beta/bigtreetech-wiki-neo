@@ -1,0 +1,873 @@
+---
+description: Learn how to connect Panda PWR V2 to Wi-Fi, bind a printer, set a shutdown timer, control power with Home Assistant and Panda Touch, and update the firmware.
+---
+
+# Panda PWR V2
+
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-title.webp').default}
+    alt=""
+    width="55%"
+    class="right-image"
+/>
+
+## Product Overview
+
+Panda PWR V2 is a smart power-control module for FDM 3D printers with IEC C14 power inlets, including compatible Bambu Lab and Voron models. Support for printer integration features varies by printer model and firmware version. Its upgraded hardware and software provide overcurrent, overvoltage, and short-circuit protection. When integrated with Panda Touch (firmware V1.0.8.1 or later) and your local network, it enables power monitoring and intelligent shutdown control for a safer, more convenient printing experience.
+
+## Specifications
+
+| Panda PWR V2 | Specifications |
+| --- | --- |
+| MCU | ESP32-C3 |
+| Input Voltage | 100–240 V AC |
+| Output Voltage | 100–240 V AC |
+| USB-A | 5 V DC, 1.5 A peak; switchable |
+| USB-C | 5 V DC, 1.5 A peak; switchable |
+| Firmware Update Port | Side USB-C port; for firmware updates only |
+| Logic Voltage | 3.3 V |
+| Certifications | CE, FCC |
+| Dimensions | $184 \times 49 \times 34$ mm |
+
+## Product Features
+
+- **Smart Remote Control**: Monitor voltage, current, and cumulative energy consumption in real time over your local network. Customize shutdown settings and control your printer's power remotely.
+- **Flame Detection Response**: Once you bind a compatible H2 series printer and enable "Shutdown upon Fire", Panda PWR V2 turns off only the AC output when it receives a new fire alarm from the printer. It does not turn off either USB port.
+- **Automatic Post-Print Shutdown**: With "Shutdown after complete" enabled, Panda PWR V2 turns off the AC output when it detects that the bound printer has finished printing, saving energy.
+- **Independent USB Power Control**: Control the USB-A and USB-C ports independently to manage accessory power more flexibly.
+- **Upgraded Performance & Protection**: Enhanced hardware and software improve performance and provide built-in overcurrent, overvoltage, and short-circuit protection for reliable operation.
+- **Panda Touch Integration**: Requires Panda Touch firmware V1.0.8.1 or later.
+
+## Button Functions
+
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-buttons.webp').default}
+    alt="image"
+    width="85%"
+/>
+
+| Button | Action | Function |
+| --- | --- | --- |
+| USB-A | Press | Turns the USB-A output on or off |
+| USB-C | Press | Turns the USB-C output on or off |
+| AC (Power) | Press | Turns on the AC output |
+| AC (Power) | Press twice | Turns off the AC output |
+| SET | Press and hold for about 3 seconds, then release when the LED starts pulsing blue | Enables Panda Touch pairing. The device must already be connected to Wi-Fi and have an IP address. |
+| SET | Press and hold for about 8 seconds | Restores factory settings |
+
+:::warning[Startup and Restart Precautions]
+
+With the current firmware, the AC, USB-A, and USB-C outputs turn on by default whenever the device powers on or restarts. Before updating the firmware, restoring factory settings, or performing any other operation that requires a restart, make sure the connected equipment can safely receive power again.
+
+:::
+
+## RGB Status LED
+
+<ImageView
+    src={require('./img/panda-pwr-v2-rgb-indicator-en.webp').default}
+    alt="image"
+    width="85%"
+/>
+
+| LED Pattern | Indication |
+| --- | --- |
+| Steady blue | Waiting for a connection after startup or unpairing |
+| Pulsing blue | Ready to pair with Panda Touch. |
+| Steady green | Communicating normally with Panda Touch |
+| Flashing green | A previously established connection to Panda Touch has been interrupted |
+| Pulsing orange | Firmware update in progress |
+| Pulsing red | A factory reset has been triggered using the SET button |
+| Steady red | Device error; check the device status |
+
+:::note
+
+The green LED indicates the communication status between Panda PWR V2 and Panda Touch. Check the Wi-Fi, Printer, and Home Assistant pages to view the connection status of those services.
+
+:::
+
+## Initial Setup
+
+### Access the Web UI
+
+1. Power on Panda PWR V2 and wait for it to start.
+
+2. Open the Wi-Fi settings on your phone or computer and connect to the Panda PWR V2 access point (AP). On first use or after a factory reset, use these default settings:
+
+    - Wi-Fi Name: `Panda_PWR_V2_XXXXXXXXXXXX`
+    - Wi-Fi Password: `987654321`
+    - Default Address: [`http://192.168.254.1`](http://192.168.254.1)
+
+    Note: `XXXXXXXXXXXX` is an identifier based on the device's MAC address. If multiple devices are nearby, make sure you connect to the correct access point.
+
+    <ImageView
+        src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-connect-to-ap.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '21rem'}}
+    />
+
+3. After connecting to the access point, tap the sign-in or authentication notification on your phone, if one appears, to open the Web UI. If the page does not open automatically, enter [`http://192.168.254.1`](http://192.168.254.1) in your browser's address bar.
+
+:::tip
+
+The device's Wi-Fi access point lets you access and configure Panda PWR V2. Your phone may indicate that the network has no internet access. Stay connected to it during setup. If your phone automatically switches to another Wi-Fi network, reconnect to the device's access point.
+
+:::
+
+### Select a Language and Connect to Wi-Fi
+
+1. When you open the Web UI for the first time, select Simplified Chinese or English, then tap Next.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-select-language-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+2. On the Wi-Fi page, select the network you want Panda PWR V2 to connect to. For printer integration, connect Panda PWR V2 to the same local network as the printer.
+
+3. If your network does not appear in the list, tap Scan. Wait for the scan to finish, then select your network.
+
+4. Enter the Wi-Fi password and tap Connect.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-wifi-setup-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+5. Wait for the Wi-Fi connection confirmation. Tap Binding to open the Printer page, or tap Cancel to remain on the Wi-Fi page.
+
+6. On the Wi-Fi page, note the IP address assigned to Panda PWR V2. You can use this address to access the device later from a phone or computer on the same local network.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-wifi-connected-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::tip[Connection Failed]
+
+If the password is incorrect, enter it again. If the connection times out, check that your router is working and that Panda PWR V2 is within Wi-Fi range, then try connecting again.
+
+:::
+
+### Bind a Bambu Lab Printer
+
+1. Make sure the printer is powered on and connected to the network. Panda PWR V2 must also be able to communicate with the printer over the local network.
+
+2. At the bottom of the Web UI, tap Printer to open the Bind to Bambu Printer page.
+
+3. Tap Scan and wait for the list to update. Then select your printer from the Printer Select list.
+
+4. Check the automatically populated Printer SN and Printer IP fields. Then enter the printer's access code in the Access Code field. If any information is incorrect or has changed, update the relevant field.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-printer-binding-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+5. Tap Bind and wait for the Binding successful message. When binding is complete, the button changes to Unbind.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-printer-binding-success-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::tip[Access Code and Scanning]
+
+Find the printer's access code in its network or LAN settings. This is not the router's Wi-Fi password. The menu location may vary depending on the printer model and firmware version.
+
+If the scan does not find the printer, make sure both devices are on the same local network and that your router allows them to communicate. Then scan again.
+
+:::
+
+### Access the Device after Setup
+
+After connecting Panda PWR V2 to Wi-Fi, you can access the Web UI using any of the following methods:
+
+| Access Method | Instructions |
+| --- | --- |
+| Local IP Address | Connect your phone or computer to the same local network as Panda PWR V2, then enter the IP address shown on the Wi-Fi page in your browser. |
+| Host Name | If you are using the default host name, open [`http://pandapwrV2.local`](http://pandapwrV2.local) |
+| Access Point (AP) | If the access point is enabled, connect to it and open its IP address. The default is [`http://192.168.254.1`](http://192.168.254.1) |
+
+If the host name does not work, use the IP address instead. If you have changed the host name or access point IP address, use the updated value.
+
+## Power
+
+### View Power Data
+
+| Measurement | Unit |
+| --- | --- |
+| Voltage | V |
+| Current | A |
+| Power | W |
+| Energy Consumption | kWh |
+
+Energy consumption is measured in kilowatt-hours (kWh). The Web UI, Dashboard, and Panda Touch PWR data pages display three decimal places (for example, 1.234 kWh).
+
+<ImageView
+    src={require('./img/panda-pwr-v2-power-dashboard-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### Output Control
+
+- Tap the Power icon to control the AC output. When you turn it off, the "Turn off the power?" confirmation dialog appears. Tap Yes to confirm.
+- Tap the A-1 icon to turn the USB-A output on or off.
+- Tap the C-1 icon to turn the USB-C output on or off.
+
+After each action, wait for the status on the page to update, then verify the actual output state.
+
+:::warning[Manually Turning Off the AC Output]
+
+Turning off the AC output manually immediately cuts power to the connected printer; the device does not wait for the print to finish. Before doing so, make sure the printer or other connected equipment can safely be powered off.
+
+:::
+
+### Reset Energy Consumption
+
+On the Control page, tap "Reset usage" and follow the on-screen instructions. The energy counter resets to zero and starts measuring energy consumption again.
+
+### Timed Shutdown
+
+1. Make sure the AC output is on.
+
+2. Tap Start shutdown timer. In the Shutdown timer dialog, set the countdown in hours, minutes, and seconds. The default duration is 30 minutes. Any value below 1 minute is automatically adjusted to 1 minute.
+
+3. Tap Start, then return to the Dashboard to view the countdown.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-setup-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+4. While the timer is running, tap the Pause icon to pause the countdown. Tap the Resume icon to continue from the remaining time.
+
+5. Tap the Stop icon to cancel the current countdown. To set a new one, tap Start shutdown timer again.
+
+6. When the countdown reaches zero, Panda PWR V2 turns off the AC output and stops the timer.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-running-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-paused-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::note[Closing vs. Canceling]
+
+Close on the time-settings page exits the page. To cancel an active countdown, tap the Stop icon on the Dashboard.
+
+:::
+
+When Panda PWR V2 runs the countdown locally, the following states also determine whether the remaining time decreases. If you use temperature-based automatic power-off through Panda Touch, the requirements in "Temperature-Based Automatic Power-Off" also apply.
+
+| Status | Countdown Behavior |
+| --- | --- |
+| No valid printer connection settings are configured | Counts down from the set time while AC is on and the timer is running; turns AC off when the time reaches zero |
+| A printer is configured and online, with no job preparing, printing, or paused | Continues counting down when the other countdown conditions are met |
+| A printer is configured, but its connection is interrupted | Pauses the remaining time; resumes when communication is restored and the conditions are met |
+| The printer is preparing a job, printing, or has a paused print | Pauses the remaining time |
+| AC is off, or the user has paused the countdown | Pauses the remaining time |
+
+:::warning[Countdown Conditions]
+
+When no printer is configured, the device cannot delay countdown shutdown based on print status. Make sure the connected equipment can be powered off when the countdown ends.
+
+To keep the printer powered on for a set period after printing is complete, use Shutdown timer and disable Shutdown after complete. Otherwise, the latter feature may turn off the power first. The Shutdown timer feature does not use nozzle or chamber temperature to determine when to begin the countdown. For temperature-based control, use the Panda Touch automatic power-off feature described later in this manual.
+
+:::
+
+:::note[Countdown Synchronization]
+
+The Web UI, Home Assistant, and Panda Touch share the same countdown settings and status. Changing the target time in any interface resets the remaining time. Pausing or stopping the countdown also updates the other interfaces. Stopping the countdown also disables automatic power-off.
+
+When Panda PWR is enabled on Panda Touch and communication between the devices is maintained, Panda Touch also manages the countdown based on print status and temperature conditions. When using temperature-based automatic power-off, configure and manage the countdown directly through Panda Touch. Avoid starting, resuming, or adjusting the countdown through the Web UI or Home Assistant at the same time.
+
+:::
+
+## Printer Integration
+
+### Shutdown after Printing
+
+1. First, bind a Bambu Lab printer and confirm that the connection is working.
+
+2. Enable Shutdown after complete on the Control page.
+
+3. Keep Panda PWR V2 connected to the printer. When it detects that printing is complete, Panda PWR V2 automatically turns off the AC output.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-after-print-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::warning[Cooling and Connectivity]
+
+This feature is triggered by the print-complete status reported by the printer. It does not wait for the nozzle or chamber to reach a specified temperature. To allow time for cooling, disable this feature and use an appropriate Timed Shutdown setting.
+
+Keep Panda PWR V2 connected so it can monitor the print. If you connect to the printer for the first time after a job has finished, Panda PWR V2 will not have detected that job's completion. Network interruptions may also prevent it from receiving the completion status.
+
+:::
+
+### Automatic Power-Off on Printer Fire Alarm
+
+1. Bind Panda PWR V2 to a printer that supports fire alarm reporting.
+
+2. If the Shutdown upon Fire switch appears on the Control page, enable it before starting a job.
+
+3. Keep Panda PWR V2 connected to the printer throughout the job. When it receives a new fire alarm from the printer, Panda PWR V2 turns off only the AC output. Any USB-A or USB-C port that was on continues to supply power.
+
+The page currently displays this switch when an H2 series model is detected. The option is hidden if the model is not recognized or is outside this range.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-on-fire-alarm-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::note[Alarm Source]
+
+This feature relies on alarm information reported by the printer and on working communication between the devices. Panda PWR V2 does not independently detect flames.
+
+:::
+
+## Wi-Fi
+
+Use the Wi-Fi page to view the device's current IP address, change its Wi-Fi network, and modify its host name.
+
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### Change Wi-Fi Networks
+
+1. Tap Configure Wi-Fi.
+
+2. Select the new network, enter its password, and tap Connect.
+
+3. Once connected, record the device's IP address again.
+
+4. Connect your phone or computer to the new local network and use the new IP address to access the Web UI.
+
+:::tip
+
+Changing Wi-Fi networks may interrupt your browser connection. To maintain access during setup, you can connect to the Panda PWR V2 AP hotspot before changing networks. If you use printer integration, make sure Panda PWR V2 can still communicate with the printer after the network change.
+
+:::
+
+### Change the Host Name
+
+1. Enter a new name in the Host Name field. Use letters, numbers, and hyphens.
+
+2. Tap Set Hostname.
+
+3. When the success message appears, tap OK to restart the device as prompted.
+
+4. After the device restarts, reconnect using the updated host name (for example, `http://my-panda-pwr.local`) or its IP address.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-hostname-confirmation-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+## AP
+
+The AP is a hotspot that Panda PWR V2 provides for direct connection from a phone or computer.
+
+<ImageView
+    src={require('./img/panda-pwr-v2-ap-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+| Setting | Description |
+| --- | --- |
+| Always ON | Keeps the hotspot available when enabled. After connecting the device to your router, you can disable this switch and use the local IP address or host name to access the device. |
+| AP Name | Changes the hotspot name broadcast by the device |
+| AP Password | Changes the password used by a phone or computer to connect to the hotspot |
+| Hotspot IP | Changes the address used to access the Web UI through the device's hotspot |
+
+After changing the name, password, or hotspot IP, tap Confirm and follow the on-screen instructions. If you change the hotspot IP, record the new address, then restart and reconnect as prompted.
+
+:::note[Record Your Access Details]
+
+When you access the Web UI through the AP, disabling the hotspot or changing its name, password, or IP address may disconnect you. Before changing these settings, make sure you can access the device through its local network IP address.
+
+To avoid address conflicts, the device's hotspot and the router's network should use different subnets.
+
+:::
+
+## Printer
+
+For initial binding, see "Bind a Bambu Lab Printer" under "Initial Setup".
+
+To change printers, tap Unbind on the Printer page and confirm. Then scan again, select the new printer, and enter its access code.
+
+Unbinding retains the saved printer connection settings. After a restart, Panda PWR V2 uses these settings to try to reconnect.
+
+If the message Printer binding failed appears, check the IP address, serial number (SN), and access code as prompted. If the printer's IP address has changed, scan again and verify the updated address.
+
+## Settings
+
+### Language
+
+Select Simplified Chinese or English on the Settings page to change the Web UI language.
+
+<ImageView
+    src={require('./img/panda-pwr-v2-language-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### High Security Mode
+
+When High Security is enabled, you must log in to access Web UI controls and update the firmware through a browser.
+
+**Enable:**
+
+1. Turn on High Security on the Settings page.
+
+2. Enter the same password in New Password and Confirm New Password, then tap Enable.
+
+3. After the page reloads, log in using the new password when prompted.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-enable-high-security-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+**Log In:**
+
+1. Enter your password on the Web UI Login page.
+
+2. Tap Login to open the control interface.
+
+3. If a message indicates that your session has expired, log in again.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-web-ui-login-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-web-ui-incorrect-password-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+**Change the Password:**
+
+1. After logging in, tap Change Password on the Settings page.
+
+2. Enter and confirm the new password, then tap Save.
+
+3. After the page reloads, log in using the new password when prompted.
+
+**Disable:**
+
+After logging in, turn off High Security. Then tap Disable in the confirmation dialog.
+
+:::note[Password Requirements]
+
+The Web UI password is separate from the Wi-Fi password and the device's AP password. It must be 8 to 64 bytes long. For example, if you use only English letters, digits, and ASCII symbols, each character takes up one byte, so you can enter 8 to 64 characters.
+
+If a message indicates that there have been too many failed login attempts, wait one minute before trying again. If you forget the Web UI password and cannot log in, use the SET button to restore the factory settings. This also clears other configuration data, so read the Factory Reset section first.
+
+:::
+
+## Control with Home Assistant
+
+### Prepare the MQTT Connection
+
+1. Complete Wi-Fi setup on Panda PWR V2, and make sure an MQTT broker is available for the device to connect to.
+
+2. In Home Assistant, go to Settings → Devices & Services and add or open the MQTT integration. Make sure Home Assistant and Panda PWR V2 connect to the same broker. Keep MQTT discovery enabled and set the discovery topic prefix to `homeassistant`.
+
+3. For MQTT integration setup instructions, see [MQTT - Home Assistant](https://www.home-assistant.io/integrations/mqtt/).
+
+4. Have the broker's IPv4 address, port, and any required username and password ready. Enter the broker details here. If the MQTT broker and Home Assistant run on different hosts, use the broker's address.
+
+### Bind Panda PWR V2
+
+1. Tap HA at the bottom of the Web UI.
+
+2. Enter the MQTT broker's IP address and port.
+
+3. If the broker requires authentication, enter the corresponding username and password.
+
+4. Tap Bind and wait for the Binding successful message.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-mqtt-broker-setup-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-mqtt-broker-connected-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+(Note: The IP address, username, and password shown are examples. Replace them with your MQTT broker's actual details. The "Binding successful" message confirms that Panda PWR V2 has connected to the broker. You must still confirm that the device and its data appear in Home Assistant.)
+
+:::note[Connection Type]
+
+This page uses MQTT over TCP and defaults to port 1883. Enter the port specified by your broker. Changing the port to a TLS port does not automatically enable TLS.
+
+If authentication fails, verify the username and password. If the connection fails, check the IP address and port, and make sure the broker allows connections from devices on the local network.
+
+:::
+
+### Use in Home Assistant
+
+Once connected, open Settings → Devices & Services → MQTT in Home Assistant. Find `panda_pwr_v2` in the device list and open its device page. If you have renamed the device, look for the updated name.
+
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-mqtt-devices-en.webp').default}
+    alt="image"
+    width="100%"
+/>
+
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-controls-en.webp').default}
+    alt="image"
+    width="100%"
+    style={{maxWidth: '55rem'}}
+/>
+
+The device provides 11 entities. Their default names begin with `panda_pwr_v2_`. Use each name's suffix to identify its function. If a name is truncated, select the entity to view its details.
+
+| Item | Name Suffix | Function |
+| --- | --- | --- |
+| AC Switch | `ac` | Controls the AC output |
+| USB-A Switch | `usba` | Controls the USB-A output |
+| USB-C Switch | `usbc` | Controls the USB-C output |
+| Reset Energy Consumption | `reset_usage` | Resets the device's cumulative energy consumption to zero |
+| Countdown Controls | `countdown_config` | Select `start`, `pause`, or `stop` |
+| Countdown Target Time | `countdown_target_s` | Set the target duration in seconds |
+| Countdown Remaining Time | `countdown_current_s` | View the remaining time in seconds |
+| Voltage | `voltage` | View the voltage in V |
+| Current | `current` | View the current in A |
+| Power | `power` | View the power in W |
+| Energy Consumption | `eng_usage` | View cumulative energy consumption in kWh |
+
+**Using the countdown:**
+
+1. Set the target duration in `countdown_target_s`. For example, 1800 equals 30 minutes. Wait for the displayed value to update before continuing.
+
+2. Select `start` in `countdown_config` to start the countdown.
+
+3. Select `pause` to pause the countdown. Select `start` to resume from the remaining time.
+
+4. Select `stop` to cancel the countdown. The remaining time resets to the target duration, and automatic power-off is disabled.
+
+Changing the target duration resets the remaining time. The countdown follows the same operating conditions as in the Web UI and shares its settings and status with the Web UI and Panda Touch. See "Countdown Conditions" and "Countdown Synchronization" in the "Timed Shutdown" section.
+
+When connected, the status and readings update approximately every 5 seconds. After performing an operation, wait for the device to report its status, then verify the output state or remaining time.
+
+:::warning[Confirming Control and Status]
+
+Turning off the AC output through Home Assistant cuts power immediately; it does not wait for printing to finish or temperatures to fall. Before proceeding, make sure the connected equipment can safely be powered off.
+
+After Panda PWR V2 disconnects, Home Assistant may continue to display the last readings. If the readings stop updating or the controls do not respond, check the device's network and MQTT connections. Displayed readings alone do not confirm that the device is online.
+
+:::
+
+If Panda PWR V2 reports a successful connection but does not appear in Home Assistant, make sure both are connected to the same MQTT broker, MQTT discovery is enabled in Home Assistant, and the discovery topic prefix is set to `homeassistant`.
+
+### Disconnect
+
+On the HA page in Panda PWR V2, tap Unbind and confirm to disconnect the current MQTT connection. To use a different broker, enter its details and bind again.
+
+Unbinding retains the saved broker settings. After restarting, Panda PWR V2 uses these settings to try to reconnect. This action does not automatically remove discovered devices or entities from Home Assistant.
+
+## Control with Panda Touch
+
+The example below shows one printer. The printer name, IP address, and readings are examples; use your own device information during setup.
+
+### Before Pairing
+
+- Panda PWR V2 is connected to your router's Wi-Fi network, and its IP address is displayed on the Wi-Fi page.
+- Panda Touch and Panda PWR V2 are on the same local network and can communicate with each other.
+- Panda Touch is running compatible firmware that supports this pairing method.
+- The target printer has been added to Panda Touch with the correct serial number (SN). Select this printer before adding Panda PWR V2.
+- If a printer is already bound in the Web UI, select that same printer in Panda Touch. Pairing with Panda Touch and binding a printer in the Web UI are separate configuration steps.
+
+### Enable and Pair
+
+1. On Panda Touch, open Settings and turn on Panda PWR. Confirm the restart when prompted. Skip this step if Panda PWR is already enabled.
+
+    <ImageView
+        src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-enable.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+2. After the restart, select the target printer, open its control page from the left, and tap the Panda PWR tab at the top.
+
+3. Tap the plus icon in the Add Panda PWR area to start searching.
+
+    <ImageView
+        src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-add-device.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+4. On Panda PWR V2, press and hold the SET button for about 3 seconds. Release it when the indicator starts pulsing blue.
+
+5. When Panda Touch displays "Do you accept binding from Panda PWR?", tap Confirm.
+
+    <ImageView
+        src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-confirm-pairing.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+6. Wait for Panda Touch to display the voltage, current, power, and energy-consumption readings. The RGB LED on Panda PWR V2 remains steady green while the device is communicating normally with Panda Touch.
+
+:::tip[Pairing Time Limit]
+
+The search window on Panda Touch and the pairing window on Panda PWR V2 each remain open for about 90 seconds. If either window times out, tap Add Panda PWR again on Panda Touch, then press and hold the SET button on Panda PWR V2 again. The pairing window cannot open until Panda PWR V2 is connected to Wi-Fi and has an IP address.
+
+Panda PWR V2 pairs with Panda Touch over the local network. Keep both devices connected to the same local network. They do not need to be physically close to each other.
+
+Release the SET button as soon as the pairing window opens. Holding it for about 8 seconds triggers a factory reset.
+
+:::
+
+### View Data and Outputs
+
+After pairing, open the Panda PWR V2 page to view power readings and connection information.
+
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-dashboard.webp').default}
+    alt="image"
+    width="100%"
+/>
+
+| Control | Function |
+| --- | --- |
+| Power | Control the AC output; confirm when prompted to turn it off |
+| A-1 | Control the USB-A output |
+| C-1 | Control the USB-C output |
+| RST Usage | Tap and confirm to reset energy consumption to zero and start accumulating again |
+
+After performing an operation, wait for the data to refresh. Manually turning off the AC output cuts power to the printer immediately. If a prompt indicates that the printer is printing, its temperatures are high, or it is offline, first make sure it can safely be powered off.
+
+### Sync USB with Printer Light
+
+1. Make sure Panda Touch, Panda PWR V2, and the target printer are all online.
+
+2. On the PWR page, tap USB 1 Follow Printer Light and select On. The A-1 output will then follow the printer light.
+
+3. To make C-1 follow the printer light as well, set Type-C 1 Follow Printer Light to On.
+
+4. When the printer light turns on, the corresponding USB output also turns on. When the printer light turns off, the output turns off.
+
+5. To control a USB port manually, set its corresponding Follow Printer Light option to Off.
+
+:::note[Requirements for Light Sync]
+
+Panda Touch controls this function based on the printer light's status and must maintain communication with both the printer and Panda PWR V2. If Panda Touch is turned off or communication is interrupted, the USB output may stop following the light. Check the actual output state.
+
+:::
+
+### Temperature-Based Automatic Power-Off
+
+:::warning
+
+If the AC output is off, enabling Auto Power-off causes Panda Touch to send a command to turn it on. Make sure the printer can safely receive power before enabling this feature.
+
+:::
+
+1. Turn off Shutdown after complete in the Web UI to prevent it from cutting power before the temperature conditions are met.
+
+2. Keep Panda Touch connected to the target printer and Panda PWR V2. On the PWR page in Panda Touch, turn on Auto Power-off and confirm when prompted.
+
+3. Tap the time beside the hourglass icon to set the countdown in minutes.
+
+4. Select the nozzle or chamber temperature conditions as needed, then tap each temperature value to set its threshold. Only enabled conditions are checked.
+
+5. Panda Touch starts or resumes the countdown when the printer is online, no print job is in progress, and all enabled temperature conditions are met. Each temperature must be below its threshold. For example, a threshold of 50 degrees Celsius requires the temperature to fall below 50 degrees Celsius.
+
+6. If Panda Touch detects that these conditions are no longer met, it pauses the countdown and resumes it when the conditions are met again. When the remaining time reaches zero, Panda PWR V2 turns off the AC output.
+
+7. To cancel automatic power-off, turn off Auto Power-off on the Panda Touch page.
+
+    <ImageView
+        src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-auto-power-off.webp').default}
+        alt="image"
+        width="100%"
+    />
+
+:::note[Automatic Power-Off Requirements]
+
+This function checks the printer's current status and temperatures. If the printer is already idle and meets the configured conditions, the countdown starts immediately; you do not need to wait for another print to finish.
+
+Panda Touch monitors the temperatures, so keep it running and connected. If Panda Touch disconnects, a countdown that has already started on Panda PWR V2 may continue. If you manually pause the countdown in the Web UI or Home Assistant, you must resume it manually from that same interface; Panda Touch will not resume a manually paused countdown automatically.
+
+:::
+
+### Unpair
+
+1. Make sure Panda Touch and Panda PWR V2 are online. On the target printer's PWR page, tap the trash icon.
+
+2. When prompted to unbind Panda PWR, tap Confirm.
+
+3. Wait for Panda Touch to return to the Add Panda PWR page. To pair again, repeat the pairing procedure above.
+
+If Panda PWR V2 is offline during unpairing, removing its local record from Panda Touch does not confirm that Panda PWR V2 received the unpairing request. When the device is back online, reopen the pairing window and complete the pairing process again.
+
+Pressing and holding the SET button for about 3 seconds opens the pairing window only; it does not unpair the devices.
+
+## Factory Reset
+
+:::warning[What Is Reset]
+
+A factory reset restores the default language, Wi-Fi details, host name, AP settings, printer and Home Assistant connection settings, and linked power-control and countdown settings. It also resets energy consumption, Panda Touch pairing information, and the Web UI High Security password.
+
+The device restarts, and all power outputs return to their default ON state. Before resetting, record any information you need to keep and make sure the connected equipment can safely receive power again. A factory reset does not roll back the firmware to an earlier version.
+
+:::
+
+### Reset via Web UI
+
+1. Open the Settings page.
+
+2. Tap Factory Reset.
+
+3. Tap YES in the confirmation dialog.
+
+4. Wait for the device to restart. Reconnect to its default hotspot, then follow the initial setup procedure.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-factory-reset-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+### Reset with SET Button
+
+1. While Panda PWR V2 is powered on, press and hold the SET button for about 8 seconds.
+
+2. Release the button when the indicator starts pulsing red. Wait for the reset and restart to complete.
+
+3. Reconnect to the `Panda_PWR_V2_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+
+4. Open [`http://192.168.254.1`](http://192.168.254.1) and configure the device again.
+
+## Firmware Update
+
+### OTA Update
+
+1. Prepare the application firmware `.bin` file that matches your Panda PWR V2 hardware version.
+
+2. Make sure the power supply and network connection are stable, and allow any active print jobs to finish.
+
+3. Open Settings in the Web UI. If High Security is enabled, log in first.
+
+4. Under Firmware Update, click Select `.bin` file and choose the prepared file. The upload and update process begins as soon as you select it.
+
+5. Wait for the "Update Successful!" message. The device will then restart automatically.
+
+6. Open the Web UI again and check the firmware version on the Settings page.
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-firmware-update-en.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::warning[During the Update]
+
+Keep the power supply and network connection stable during the update. Do not close the page or upload the file again. Use the Panda PWR V2 application firmware; do not select Panda Touch firmware or a full-flash recovery image.
+
+All power outputs turn on by default after the device restarts. Record any important settings before updating. Check the release notes for the relevant firmware version to see whether settings are retained when upgrading from your current version.
+
+:::
+
+### If the Update Fails
+
+If Update Failed! appears:
+
+1. Make sure the file is a complete application firmware file for your device.
+
+2. Check the network connection between your browser and Panda PWR V2.
+
+3. Make sure the previous update attempt has ended, then reopen the page. Log in if required and try again.
+
+4. If the device does not start normally or can no longer be updated through the Web UI, contact official technical support for recovery instructions specific to your hardware version.
+
+## Troubleshooting
+
+### Cannot Open the Page after Connecting to the Hotspot
+
+Make sure your phone or computer is still connected to the device's hotspot. Then enter the full address, [`http://192.168.254.1`](http://192.168.254.1), in your browser's address bar. If you changed the hotspot IP address, use the new one. If your phone displays a "No Internet" message, remain connected to the hotspot.
+
+### Cannot Find the Device after Wi-Fi Setup
+
+Make sure your phone or computer is connected to the same local network as Panda PWR V2. Access the device using its current host name or IP address. If the previous IP address no longer works, find the device in your router's device list. Alternatively, if the device's hotspot is enabled, connect to it and check the Wi-Fi page.
+
+### Cannot Discover or Bind the Printer
+
+Make sure the printer is powered on, both devices are connected to the same local network, and your router allows them to communicate. Then scan again. If the printer is found but binding fails, follow the prompts to check the serial number (SN), IP address, and access code.
+
+### Countdown Is Enabled but the Time Does Not Decrease
+
+Make sure the AC output is on and the countdown has not been paused manually. If a printer is configured, check that it is connected and is not preparing a job, printing, or paused. If you are using automatic power-off through Panda Touch, also make sure Panda Touch is online and all enabled temperature conditions are met. The countdown decreases only when all applicable operating conditions are met.
+
+### Why Is the Shutdown upon Fire Switch Missing?
+
+This option appears only for supported, recognized printer models. Make sure you have scanned for and bound the correct printer. The current detection range covers H2 series models.
+
+### Forgot the Web UI Password
+
+Use the SET button to restore the factory settings, then configure the device again. A reset also clears other settings and resets energy consumption. Read the Factory Reset section before proceeding.
+
+### Holding SET Does Not Start Pairing
+
+Make sure Panda PWR V2 is connected to Wi-Fi and has an IP address. Press and hold the SET button for about 3 seconds. Release it as soon as the indicator starts pulsing blue. Holding SET for a total of about 8 seconds triggers a factory reset.
+
+### Previously Disabled Outputs Turn On after an Update or Restart
+
+With the current firmware, the AC, USB-A, and USB-C outputs turn on by default at startup and after a restart. If needed, use the corresponding buttons or the Web UI to turn them off again.

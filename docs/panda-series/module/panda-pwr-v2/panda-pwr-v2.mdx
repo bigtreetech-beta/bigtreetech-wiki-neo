@@ -1,0 +1,873 @@
+---
+description: 了解如何为 Panda PWR V2 配网并绑定打印机，设置定时关机，使用 Home Assistant 和 Panda Touch 控制电源，以及更新固件。
+---
+
+# Panda PWR V2
+
+<ImageView
+    src={require('./img/panda-pwr-v2-title.webp').default}
+    alt="产品主图"
+    width="55%"
+    class="right-image"
+/>
+
+## 产品简介
+
+Panda PWR V2 是一款专为 FDM 3D 打印机设计的智能电源控制模块，适用于采用 IEC C14 电源接口的拓竹和 Voron 等主流机型。打印机联动功能的支持情况因机型和固件版本而异。产品软硬件对比初代全面迭代升级，内置工业级过流，过压，短路等多重保护。深度联动 Panda Touch 智能大屏（固件 V1.0.8.1 及以上）与局域网生态，实现全方位用电监测与智能断电策略，助力每一场高品质打印在最安全，最省心的环境下完美呈现。
+
+## 技术规格
+
+| Panda PWR V2 | 规格 |
+| --- | --- |
+| MCU | ESP32-C3 |
+| 输入电压 | AC 100–240 V |
+| 输出电压 | AC 100–240 V |
+| USB-A | DC 5 V，峰值 1.5 A，可控 |
+| USB-C | DC 5 V，峰值 1.5 A，可控 |
+| 固件端口 | 侧边 USB-C，仅用于固件更新 |
+| 逻辑电压 | 3.3 V |
+| 认证 | CE，FCC |
+| 产品尺寸 | $184 \times 49 \times 34$ mm |
+
+## 产品特点
+
+- **远程控制**：监控局域网络上的电压，电流及累计能耗。配置打印机的关机策略并远程控制电源。
+- **火焰报警联动**：绑定支持火焰报警的 H2 系列打印机并开启"着火时关机"后，Panda PWR V2 收到打印机上报的新火焰报警时只会关闭 AC 输出，不会关闭 USB-A 或 USB-C 输出。
+- **打印后关机**：开启"打完关机"后，Panda PWR V2 会在检测到已绑定的打印机完成打印时自动关闭 AC 输出，节省能源。
+- **独立 USB 供电控制**：支持分别控制 USB-A 和 USB-C 输出，方便灵活地管理打印机配件的供电。
+- **多重保护，性能增强**：与 Panda PWR 相比，硬件和软件均进行了升级，内置过流，过压和短路保护，带来更佳的用户体验。
+- **Panda Touch 集成**：需要 Panda Touch 固件 V1.0.8.1 或更高版本。
+
+## 按键功能描述
+
+<ImageView
+    src={require('./img/panda-pwr-v2-buttons.webp').default}
+    alt="image"
+    width="85%"
+/>
+
+| 按键 | 操作 | 功能 |
+| --- | --- | --- |
+| USB-A | 短按 | 切换 USB-A 输出的开关状态 |
+| USB-C | 短按 | 切换 USB-C 输出的开关状态 |
+| AC（电源） | 短按 | 开启 AC 输出 |
+| AC（电源） | 双击 | 关闭 AC 输出 |
+| SET | 长按约 3 秒，蓝灯开始呼吸后松开 | 开启 Panda Touch 配对窗口；需要设备已连接 Wi-Fi 并获得 IP 地址 |
+| SET | 持续按住约 8 秒 | 触发恢复出厂设置 |
+
+:::warning[上电和重启]
+
+当前固件在设备上电或重启后默认开启 AC，USB-A，USB-C 输出。执行固件更新，恢复出厂设置或其他需要重启的操作前，请确认连接的设备可以接受重新通电。
+
+:::
+
+## RGB 状态指示灯
+
+<ImageView
+    src={require('./img/panda-pwr-v2-rgb-indicator.webp').default}
+    alt="image"
+    width="85%"
+/>
+
+| 灯效 | 含义 |
+| --- | --- |
+| 蓝色常亮 | 启动后或解除配对后的待连接状态 |
+| 蓝色呼吸 | Panda Touch 配对窗口已开启 |
+| 绿色常亮 | 正在与 Panda Touch 正常通信 |
+| 绿色闪烁 | 已建立过的 Panda Touch 通信中断 |
+| 橙色呼吸 | 固件更新状态 |
+| 红色呼吸 | 通过按键触发恢复出厂设置 |
+| 红色常亮 | 设备异常提示，需要检查设备状态 |
+
+:::note
+
+绿色灯效反映的是 Panda Touch 通信状态。Wi-Fi，打印机和 Home Assistant 的连接情况，请分别在对应页面查看。
+
+:::
+
+## 首次配置说明
+
+### 访问 Web UI
+
+1. 为 Panda PWR V2 上电，等待设备启动。
+
+2. 在手机或电脑的 Wi-Fi 设置中，连接 Panda PWR V2 的 AP 热点。首次使用或恢复出厂设置后，默认信息如下：
+
+    - Wi-Fi 名称：`Panda_PWR_V2_XXXXXXXXXXXX`
+    - Wi-Fi 密码：`987654321`
+    - 默认访问地址：[`http://192.168.254.1`](http://192.168.254.1)
+
+    `XXXXXXXXXXXX` 为设备 MAC 地址对应的标识。附近有多台设备时，请核对所连接的热点。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-connect-to-ap.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '21rem'}}
+    />
+
+3. 连接热点后，如果手机提示需要登录或认证，点击提示打开 Web UI。如果没有自动弹出页面，请在浏览器地址栏输入 [`http://192.168.254.1`](http://192.168.254.1)。
+
+:::tip
+
+设备热点用于访问 Panda PWR V2，手机可能提示此 Wi-Fi 无法访问互联网。配置期间请保持连接该热点；如果手机自动切换了网络，请重新连接。
+
+:::
+
+### 选择语言并连接 Wi-Fi
+
+1. 首次进入 Web UI 后，选择"简体中文"或"English"，点击"下一步"。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-select-language.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+2. 在 Wi-Fi 页面中，选择 Panda PWR V2 要连接的 Wi-Fi。需要使用打印机联动时，请将设备连接到与打印机相同的局域网。
+
+3. 如果列表中没有目标网络，点击"扫描"，等待扫描结束后重新选择。
+
+4. 输入 Wi-Fi 密码，点击"连接"。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-wifi-setup.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+5. 等到出现 Wi-Fi 连接成功提示。点击"绑定打印机"进入打印机页面，或点击"取消"留在 Wi-Fi 页面。
+
+6. 在 Wi-Fi 页面记录设备获得的 IP 地址，后续可以使用同一局域网中的手机或电脑访问该地址。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-wifi-connected.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::tip[连接失败时]
+
+如果提示密码错误，请重新输入密码；如果提示连接超时，请检查路由器是否正常，设备是否处于信号覆盖范围内，再重新连接。
+
+:::
+
+### 绑定拓竹打印机
+
+1. 确认打印机已开机并接入网络，Panda PWR V2 与打印机之间可以正常进行局域网通信。
+
+2. 在 Web UI 底部点击打印机，进入"绑定拓竹打印机"页面。
+
+3. 点击"扫描"，等待列表更新，然后在"选择打印机"中选择目标打印机。
+
+4. 核对自动填入的"打印机 SN 码"和"打印机 IP"，填写该打印机的"打印机访问码"。如信息有变化，请先修正对应输入框。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-printer-binding.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+5. 点击"绑定"，等待"绑定成功"提示。成功后，操作按钮会变为"解绑"。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-printer-binding-success.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::tip[访问码和扫描]
+
+打印机访问码应从对应打印机的网络或局域网设置中确认，它不是路由器的 Wi-Fi 密码。打印机上具体菜单位置可能随型号和固件版本而有差异。
+
+如果扫描不到打印机，请先检查两台设备是否处于同一局域网，以及路由器是否限制了设备之间的通信，再重新扫描。
+
+:::
+
+### 配置完成后访问设备
+
+完成配网后，可以通过以下方式访问 Web UI：
+
+| 访问方式 | 操作 |
+| --- | --- |
+| 局域网 IP | 手机或电脑与 Panda PWR V2 处于同一局域网，在浏览器中输入 Wi-Fi 页面显示的 IP 地址 |
+| 主机名 | 使用默认主机名时，访问 [`http://pandapwrV2.local`](http://pandapwrV2.local) |
+| AP 热点 | 热点开启时，连接设备热点，再访问热点 IP；默认是 [`http://192.168.254.1`](http://192.168.254.1) |
+
+主机名无法访问时，请改用 IP 地址。已经修改过热点 IP 或主机名的设备，应使用修改后的地址。
+
+## 电源
+
+### 查看电源数据
+
+| 数据 | 单位 |
+| --- | --- |
+| 电压 | V |
+| 电流 | A |
+| 功率 | W |
+| 累计用电量 | kWh |
+
+累计用电量以 kWh（千瓦时）为单位。Web UI，看板和 Panda Touch 的 PWR 数据页面显示三位小数，例如 1.234 kWh。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-power-dashboard.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### 开关控制
+
+- 点击"电源"图标，控制 AC 输出。关闭时会弹出"是否要关闭电源？"，点击"是"执行。
+- 点击 A-1 图标，切换 USB-A 输出。
+- 点击 C-1 图标，切换 USB-C 输出。
+
+操作后，请等待页面状态更新并确认实际输出状态。
+
+:::warning[手动关闭 AC 输出]
+
+手动关闭 AC 会直接切断所连接设备的电源，不会等待打印任务结束。请先确认打印机或其他负载允许断电，再执行操作。
+
+:::
+
+### 重置用电量
+
+在"电源"页面点击"重置用电量"，按页面提示操作。重置后，累计用电量将清零并重新开始累计。
+
+### 定时关机
+
+1. 确认 AC 输出已开启。
+
+2. 点击"定时关机"，设置倒计时的小时数，分钟数和秒数。默认时间为 30 分钟，网页会将不足 1 分钟的输入调整为 1 分钟。
+
+3. 点击"开启"，返回看板查看剩余时间。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-setup.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+4. 运行过程中，点击暂停图标可以暂停计时；再次点击继续图标可继续剩余时间。
+
+5. 点击停止图标可以取消本次定时关机。需要重新设置时，再次进入"定时关机"。
+
+6. 当剩余时间减到零时，设备关闭 AC 输出并结束本次计时。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-running.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-timer-paused.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::note[关闭设置页面与取消倒计时]
+
+时间设置页面中的"关闭"用于退出设置页面。取消已经运行的倒计时，请使用看板上的停止图标。
+
+:::
+
+Panda PWR V2 本地执行倒计时时，是否继续减少还取决于以下状态。使用 Panda Touch 的温度条件自动断电时，还需要满足后文"按温度条件自动断电"的要求。
+
+| 状态 | 倒计时行为 |
+| --- | --- |
+| 未配置有效的打印机连接信息 | AC 开启且计时已启动时，按设定时间递减；到零后关闭 AC |
+| 已配置打印机，打印机在线且未处于准备，打印或暂停打印状态 | 满足其他计时条件时继续递减 |
+| 已配置打印机，但连接中断 | 剩余时间暂不递减，恢复通信并满足条件后继续 |
+| 打印机处于准备，打印或暂停打印状态 | 剩余时间暂不递减 |
+| AC 已关闭，或用户暂停了倒计时 | 剩余时间暂不递减 |
+
+:::warning[倒计时的运行条件]
+
+未配置打印机时，设备无法根据打印状态延后倒计时关机，请自行确认所连接设备允许在计时结束后断电。
+
+如果希望打印结束后继续保持一段通电时间，请使用定时关机，并关闭"打完关机"，避免另一个关机条件先触发。单独使用设备端的定时关机不以喷嘴或腔体温度作为开始计时条件；需要温度条件时，请使用后文介绍的 Panda Touch 自动断电功能。
+
+:::
+
+:::note[多个控制端共用倒计时]
+
+Web UI，Home Assistant 和 Panda Touch 共用同一组倒计时设置与状态。在任一端修改目标时间，都会重新设置剩余时间；暂停或停止也会影响其他端。停止倒计时会同时关闭自动断电。
+
+Panda Touch 已启用 Panda PWR 功能并保持通信时，也会根据打印状态和温度条件管理倒计时。使用 Panda Touch 的温度条件自动断电时，请在 Panda Touch 中完成设置，避免同时从 Web UI 或 Home Assistant 启动，继续或修改倒计时。
+
+:::
+
+## 打印机联动
+
+### 打完关机
+
+1. 先完成拓竹打印机绑定，并确认连接正常。
+
+2. 在"电源"页面开启"打完关机"。
+
+3. 保持 Panda PWR V2 与打印机正常通信。当设备监测到打印完成时，自动关闭 AC 输出。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-after-print.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::warning[冷却和连接]
+
+此功能依据打印机上报的打印完成触发状态，不会等待设定的喷嘴或腔体温度。需要保留冷却时间时，请关闭此功能，并使用合适的定时关机设置。
+
+使用时应让设备持续监测打印过程；首次在任务已经完成后连接打印机，不等同于设备已经检测到本次打印完成。网络中断也可能影响完成状态的接收。
+
+:::
+
+### 着火时关机
+
+1. 绑定支持相应报警上报的打印机，保持连接正常。
+
+2. 如果"电源"页面显示"着火时关机"开关，在开始打印前打开该开关。
+
+3. 保持设备与打印机正常通信。收到打印机上报的新火焰报警时，Panda PWR V2 只会关闭 AC 输出。已开启的 USB-A 和 USB-C 端口会继续供电。
+
+当前页面在识别到 H2 系列机型时显示此开关。机型未识别或不在上述范围时，页面会隐藏该选项。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-shutdown-on-fire-alarm.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::note[触发来源]
+
+此功能依赖打印机提供报警信息及设备之间的正常通信。Panda PWR V2 不会通过此功能独立检测火焰。
+
+:::
+
+## Wi-Fi
+
+在 Wi-Fi 页面可以查看当前 IP 地址，重新配置网络和修改主机名。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### 更换 Wi-Fi
+
+1. 点击"WiFi 网络配置"。
+
+2. 选择新网络，输入密码并点击"连接"。
+
+3. 连接成功后，重新记录设备的 IP 地址。
+
+4. 将手机或电脑连接到新的局域网，通过新 IP 访问 Web UI。
+
+:::tip
+
+更换 Wi-Fi 可能导致当前网页连接中断。操作前可先连接 Panda PWR V2 的 AP 热点，便于在换网过程中继续访问设备。需要打印机联动时，请确保换网后设备仍能与打印机通信。
+
+:::
+
+### 修改主机名
+
+1. 在"主机名"输入框中填写新的名称，建议使用字母，数字和连字符。
+
+2. 点击"设置主机名"。
+
+3. 出现设置成功提示后，按提示点击 OK 重启设备。
+
+4. 重启后，通过 `http://新主机名.local` 或设备 IP 地址重新访问。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-hostname-confirmation.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+## AP
+
+AP 是 Panda PWR V2 提供给手机或电脑直接连接的热点。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-ap-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+| 设置项 | 说明 |
+| --- | --- |
+| 保持开启 | 开启后保持热点可用；完成路由器配网后，可关闭此开关并改用局域网 IP 或主机名访问 |
+| AP 名称 | 修改设备广播的热点名称 |
+| AP 密码 | 修改手机或电脑连接热点时使用的密码 |
+| 热点 IP | 修改通过设备热点访问 Web UI 时使用的地址 |
+
+修改名称，密码或热点 IP 后，点击"确认"并按页面提示完成操作。修改热点 IP 后，应记录新地址，并按提示重启，重新连接。
+
+:::note[修改前先记录访问方式]
+
+通过 AP 访问网页时，关闭热点或修改热点名称，密码，IP 可能使当前连接断开。建议先确认局域网 IP 能正常访问设备，再修改 AP 设置。
+
+热点网络应与设备所连接路由器的网络使用不同网段，避免地址冲突。
+
+:::
+
+## 打印机
+
+首次绑定流程见"首次配置说明"中的"绑定拓竹打印机"。
+
+更换打印机时，在"打印机"页面点击"解绑"并确认，断开当前连接；随后重新扫描，选择新的打印机并填写其访问码。
+
+"解绑"会保留已保存的打印机连接参数。设备重启后会使用这些参数尝试重新连接。
+
+如果出现"打印机绑定失败"，请按提示核对 IP，SN 码以及访问码。打印机 IP 已变化时，可重新扫描并确认新 IP。
+
+## 设置
+
+### 语言
+
+在"设置"页面选择"简体中文"或"English"，修改 Web UI 的显示语言。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-language-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+
+### 高安全模式
+
+启用"高安全模式"后，通过浏览器访问 Web UI 控制功能及固件更新功能时需要登录。
+
+**启用：**
+
+1. 打开"设置"页面中的"高安全模式"开关。
+
+2. 在"新密码"和"确认新密码"中输入相同的密码，点击"启用"。
+
+3. 页面重新加载后，按提示使用新密码登录。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-enable-high-security.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+**登录：**
+
+1. 在"Web UI 登录"页面输入密码。
+
+2. 点击"登录"，成功后进入操作页面。
+
+3. 如果提示登录会话失效，请重新登录。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-web-ui-login.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-web-ui-incorrect-password.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+**修改密码：**
+
+1. 登录后，在"设置"页面点击"修改密码"。
+
+2. 输入并确认新密码，点击"保存"。
+
+3. 按重新加载后的提示，使用新密码登录。
+
+**关闭：**
+
+登录后关闭"高安全模式"开关，在确认界面点击"关闭"。
+
+:::note[密码注意事项]
+
+Web UI 密码与 Wi-Fi 密码和设备 AP 密码分开设置。Web UI 密码长度必须为 8 至 64 字节。例如，仅使用英文字母，数字和半角英文符号时，每个字符占 1 字节，因此可输入 8 至 64 个字符。
+
+如果提示失败次数过多，请等待一分钟后重试。忘记 Web UI 密码且无法登录时，可以通过 SET 按键恢复出厂设置；此操作还会清除其他配置数据，请先阅读恢复出厂设置章节。
+
+:::
+
+## 通过 Home Assistant 控制
+
+### 准备 MQTT 连接
+
+1. 先完成 Panda PWR V2 的 Wi-Fi 配置，并准备可供设备访问的 MQTT 代理服务器。
+
+2. 在 Home Assistant 中打开"设置 → 设备与服务"，添加或打开 MQTT 集成，使 Home Assistant 和 Panda PWR V2 连接到同一个代理服务器。保持 MQTT 自动发现启用，发现主题前缀使用 `homeassistant`。
+
+3. MQTT 集成的配置方法可参阅 [MQTT - Home Assistant](https://www.home-assistant.io/integrations/mqtt/)。
+
+4. 准备代理服务器的 IPv4 地址，端口，以及需要的用户名和密码。此处填写的是 MQTT 服务器信息；如果 MQTT 服务器与 Home Assistant 不在同一台主机上，应使用 MQTT 服务器的地址。
+
+### 在 Panda PWR V2 上绑定
+
+1. 在 Web UI 底部点击 HA。
+
+2. 填写 MQTT 代理服务器 IP 和端口。
+
+3. 代理服务器启用了账号验证时，同时填写对应用户名和密码。
+
+4. 点击"绑定"，等待绑定成功提示。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-mqtt-broker-setup.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-mqtt-broker-connected.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+图中的 IP，用户名和密码为填写示例，请替换为实际 MQTT 服务器的信息。"绑定成功"表示 Panda PWR V2 已连接到代理服务器，随后还需在 Home Assistant 中确认设备及数据是否出现。
+
+:::note[连接方式]
+
+当前页面使用 MQTT TCP 连接，端口默认为 1883；请填写服务器实际提供的端口。将端口改为 TLS 端口，不会自动启用 TLS。
+
+如果出现验证失败，请核对用户名和密码；连接失败时，请核对 IP，端口以及代理服务器是否允许局域网设备访问。
+
+:::
+
+### 在 Home Assistant 中使用
+
+连接成功后，在 Home Assistant 中打开"设置 → 设备与服务 → MQTT"，在设备列表中查找 `panda_pwr_v2`，并进入设备页面。如果已重命名设备，请使用修改后的名称查找。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-mqtt-devices.webp').default}
+    alt="image"
+    width="100%"
+/>
+
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-controls.webp').default}
+    alt="image"
+    width="100%"
+    style={{maxWidth: '32rem'}}
+/>
+
+设备提供 11 个实体。默认名称以 `panda_pwr_v2_` 开头，可根据名称末尾区分各项功能；名称显示不完整时，点击实体查看详情。
+
+| 项目 | 名称末尾 | 用途 |
+| --- | --- | --- |
+| AC 开关 | `ac` | 控制 AC 输出 |
+| USB-A 开关 | `usba` | 控制 USB-A 输出 |
+| USB-C 开关 | `usbc` | 控制 USB-C 输出 |
+| 重置用电量 | `reset_usage` | 清零设备的累计用电量 |
+| 倒计时操作 | `countdown_config` | 选择 `start`，`pause` 或 `stop` |
+| 倒计时目标时间 | `countdown_target_s` | 设置目标时间，单位为秒 |
+| 倒计时剩余时间 | `countdown_current_s` | 查看剩余秒数 |
+| 电压 | `voltage` | 查看电压，单位为 V |
+| 电流 | `current` | 查看电流，单位为 A |
+| 功率 | `power` | 查看功率，单位为 W |
+| 累计用电量 | `eng_usage` | 查看累计用电量，单位为 kWh |
+
+**使用倒计时：**
+
+1. 在 `countdown_target_s` 中设置目标倒计时时间，例如 1800 表示 30 分钟。等待显示值更新后，再进行下一步。
+
+2. 在 `countdown_config` 中选择 `start`，启动倒计时。
+
+3. 需要暂停时选择 `pause`；继续时选择 `start`，从剩余时间继续。
+
+4. 需要取消时选择 `stop`。停止后，剩余时间恢复为目标时间，并关闭自动断电。
+
+修改目标时间会重新设置剩余时间。倒计时的运行条件与 Web UI 一致，并与 Web UI 和 Panda Touch 共用设置及状态，详见"定时关机"中的运行条件和多个控制端使用注意事项。
+
+连接正常时，状态及读数约每 5 秒更新一次。操作后请等待设备上报，并核对输出状态或剩余时间的变化。
+
+:::warning[控制与状态确认]
+
+通过 HA 关闭 AC 会直接切断 AC 输出，不会等待打印完成或温度降低。操作前请确认所连接设备允许断电。
+
+设备断开连接后，HA 中可能仍显示上一次读数。读数停止更新或控制无响应时，请检查设备网络和 MQTT 连接，不要仅凭已有读数判断设备在线。
+
+:::
+
+如果 Panda PWR V2 显示绑定成功，但 Home Assistant 中没有出现设备，请确认两者连接到同一个 MQTT 服务器，且 Home Assistant 的 MQTT 自动发现已启用，发现主题前缀为 `homeassistant`。
+
+### 断开连接
+
+在 Panda PWR V2 的 HA 页面点击"解绑"，确认后断开当前 MQTT 连接。更换服务器时，重新填写服务器信息后绑定。
+
+"解绑"会保留已保存的服务器参数。设备重启后会使用这些参数尝试重新连接。此操作不会自动删除 Home Assistant 中已发现的设备和实体。
+
+## 通过 Panda Touch 控制
+
+以下以单台打印机为例。配图使用英文界面，操作步骤同时列出对应的中文名称。图中的打印机名称，IP 和读数为示例，配置时请使用实际设备信息。
+
+### 配对前准备
+
+- Panda PWR V2 已连接路由器 Wi-Fi，并在 Wi-Fi 页面获得 IP 地址。
+- Panda Touch 与 Panda PWR V2 处于可以互相通信的同一局域网。
+- Panda Touch 使用支持当前配对方式的配套固件。
+- Panda Touch 中已经添加目标打印机，且打印机信息包含正确的 SN 码。先选择这台打印机，再为它添加 Panda PWR V2。
+- 如已在 Web UI 中绑定打印机，请确保 Panda Touch 选择同一台打印机。Panda Touch 配对与 Web UI 的打印机绑定分别配置。
+
+### 启用 Panda PWR 并配对
+
+1. 进入 Panda Touch 的"设置"，将 Panda PWR 设为打开，按提示确认重启。已经启用时可跳过此步。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-panda-touch-enable.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+2. 重启后选择目标打印机，进入左侧控制页面，点击顶部 Panda PWR 标签。
+
+3. 点击"添加 Panda PWR"区域中的加号，开始搜索。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-panda-touch-add-device.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+4. 在 Panda PWR V2 上长按 SET 约 3 秒，看到蓝灯呼吸后松开。
+
+5. Panda Touch 出现"是否接受来自 Panda PWR 的绑定？"时，点击"确认"。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-panda-touch-confirm-pairing.webp').default}
+        alt="image"
+        width="90%"
+    />
+
+6. 等待 Panda Touch 显示电压，电流，功率和用电量；Panda PWR V2 与 Panda Touch 正常通信时，Panda PWR V2 的 RGB 指示灯为绿色常亮。
+
+:::tip[配对窗口]
+
+Panda Touch 搜索和 Panda PWR V2 配对窗口均约为 90 秒。超时后，在 Panda Touch 重新点击添加，并再次长按 Panda PWR V2 的 SET 按键。Panda PWR V2 未连接 Wi-Fi 或未获得 IP 时，无法开启配对窗口。
+
+Panda PWR V2 通过局域网与 Panda Touch 配对。两台设备保持在同一局域网，通信正常即可，无需互相贴近。
+
+长按 SET 开启窗口后即可松手；持续按住约 8 秒会触发恢复出厂设置。
+
+:::
+
+### 查看数据和输出
+
+配对成功后，在 Panda PWR V2 页面查看电源数据以及连接信息。
+
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-dashboard.webp').default}
+    alt="image"
+    width="100%"
+/>
+
+| 操作入口 | 功能 |
+| --- | --- |
+| 电源 | 控制 AC 输出；关闭时按页面提示确认 |
+| A-1 | 控制 USB-A 输出 |
+| C-1 | 控制 USB-C 输出 |
+| 清除用电量 | 点击后确认清零，重新累计用电量 |
+
+操作后等待数据刷新。手动关闭 AC 会切断打印机电源；出现打印中，温度较高或打印机离线提示时，应先确认打印机允许断电。
+
+### USB 跟随打印机灯光
+
+1. 保持 Panda Touch，Panda PWR V2 和目标打印机在线。
+
+2. 在 PWR 页面点击"USB 1 跟随打印机灯光"，选择"打开"，使 A-1 跟随打印机灯光。
+
+3. 需要 C-1 同步时，将"Type-C 1 跟随打印机灯光"也设为"打开"。
+
+4. 打印机灯光开启时，对应 USB 输出开启；灯光关闭时，对应输出关闭。
+
+5. 需要独立手动控制该端口时，将对应跟随选项设为"关闭"。
+
+:::note[跟随条件]
+
+此功能由 Panda Touch 根据打印机灯光状态控制，需要 Panda Touch 与打印机和 Panda PWR V2 正常通信。关闭 Panda Touch 或通信中断时，不保证 USB 输出继续跟随；请检查实际输出状态。
+
+:::
+
+### 按温度条件自动断电
+
+:::warning
+
+如果 AC 输出已关闭，开启"自动断电"时，Panda Touch 会发送开启 AC 输出的命令。请先确认打印机可以安全通电。
+
+:::
+
+1. 在 Web UI 中关闭"打完关机"，避免它先于温度条件触发断电。
+
+2. 保持 Panda Touch 与目标打印机和 Panda PWR V2 正常通信。在 Panda Touch 的 PWR 页面开启"自动断电"，按提示确认。
+
+3. 点击沙漏图标旁的时间，设置倒计时分钟数。
+
+4. 按需要勾选喷嘴或腔体温度条件，并点击对应温度值设置阈值。仅已启用的条件参与判断。
+
+5. 打印机在线，没有正在进行的打印任务，且已启用的温度条件均满足时，Panda Touch 启动或恢复倒计时。温度必须低于设定值，例如设置为 50 摄氏度时，需要降至 50 摄氏度以下。
+
+6. Panda Touch 检测到上述条件不再满足时，会暂停计时；条件重新满足后继续。剩余时间减到零时，Panda PWR V2 关闭 AC 输出。
+
+7. 需要取消自动断电时，关闭 Panda Touch 页面上的"自动断电"开关。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-panda-touch-auto-power-off.webp').default}
+        alt="image"
+        width="100%"
+    />
+
+:::note[自动断电的使用条件]
+
+此功能会根据当前打印状态和温度判断；打印机已经空闲且满足条件时，也会开始倒计时，不要求必须先完成一次新的打印。
+
+温度判断由 Panda Touch 执行。请保持 Panda Touch 运行及通信正常；Panda Touch 断开后，已启动的 Panda PWR V2 倒计时可能继续运行。通过 Web UI 或 Home Assistant 手动暂停后，需要在相应控制端手动继续；Panda Touch 不会自动恢复这种暂停。
+
+:::
+
+### 解除配对
+
+1. 保持 Panda Touch 与 Panda PWR V2 在线，在目标打印机的 PWR 页面点击垃圾桶图标。
+
+2. 出现"是否要解除与 Panda PWR 的绑定？"时，点击"确认"。
+
+3. 等待 Panda Touch 返回添加 Panda PWR 的页面。需要重新配对时，按前述流程重新添加。
+
+如果解绑时 Panda PWR V2 离线，Panda Touch 清除本地记录不代表 Panda PWR V2 已收到解绑请求。恢复联网后重新开启配对窗口，再完成配对。
+
+长按 SET 约 3 秒只开启配对窗口，不执行解绑。
+
+## 恢复出厂设置
+
+:::warning[恢复范围]
+
+恢复出厂设置会重置语言，Wi-Fi 连接信息，主机名，AP 配置，打印机和 Home Assistant 连接配置，电源联动与倒计时配置，累计用电量，Panda Touch 配对信息以及 Web UI 高安全模式密码。
+
+设备将重新启动，电源通道恢复默认开启状态。请先记录需要保留的信息，并确认连接的设备可以安全地重新通电。恢复出厂设置不会将固件退回到之前的版本。
+
+:::
+
+### 通过 Web UI 恢复
+
+1. 打开"设置"页面。
+
+2. 点击"恢复出厂设置"。
+
+3. 在确认弹窗中点击"是"。
+
+4. 等待设备重新启动，重新连接默认热点，按首次配置流程设置设备。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-factory-reset.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+### 通过按键恢复
+
+1. 保持 Panda PWR V2 通电，持续按住 SET 按键约 8 秒。
+
+2. 看到红色呼吸灯提示后松开，等待设备恢复设置并重新启动。
+
+3. 重新连接 `Panda_PWR_V2_XXXXXXXXXXXX` 热点，默认密码为 `987654321`。
+
+4. 打开 [`http://192.168.254.1`](http://192.168.254.1)，重新配置。
+
+## 固件更新
+
+### OTA 更新
+
+1. 准备适用于 Panda PWR V2 当前硬件版本的应用固件 `.bin` 文件。
+
+2. 确认设备供电和网络连接稳定，并结束正在运行的打印任务。
+
+3. 进入 Web UI 的"设置"页面。开启高安全模式的设备应先完成登录。
+
+4. 在"固件更新"下点击"选择 `.bin` 文件"，选择准备好的文件。选择后即开始上传更新。
+
+5. 等待页面提示"更新成功！"，设备随后自动重新启动。
+
+6. 重新访问 Web UI，在"设置"页面核对固件版本。
+
+    <ImageView
+        src={require('./img/panda-pwr-v2-firmware-update.webp').default}
+        alt="image"
+        width="90%"
+        style={{maxWidth: '22rem'}}
+    />
+
+:::warning[更新期间]
+
+更新过程中保持供电及网络连接，不要关闭页面或重复提交文件。更新使用的是 Panda PWR V2 的应用固件，请勿误选 Panda Touch 固件或用于整片恢复的镜像文件。
+
+设备重启后各电源通道默认开启。升级前应记录重要配置；跨版本升级是否保留全部配置，以对应版本的发布说明为准。
+
+:::
+
+### 更新失败时
+
+如果提示"更新失败！"：
+
+1. 核对文件是否为适用于当前设备的完整应用固件。
+
+2. 检查浏览器与设备的网络连接。
+
+3. 确认本次更新已经结束，重新打开页面；如需登录，先完成登录，再重试。
+
+4. 如果设备无法正常启动或已无法通过 Web UI 更新，请联系官方技术支持获取对应硬件版本的恢复方法。
+
+## 常见问题
+
+### 连接热点后打不开网页
+
+确认手机或电脑仍连接设备热点，在浏览器地址栏完整输入 [`http://192.168.254.1`](http://192.168.254.1)。如果此前修改过热点 IP，应使用修改后的地址。手机出现"无互联网"提示时，应保持连接该热点。
+
+### 配网后找不到设备
+
+确认手机或电脑与设备处于同一局域网。可以使用当前主机名或 IP 地址访问；旧 IP 失效时，从路由器设备列表查找，或在设备热点开启时连接热点查看 Wi-Fi 页面。
+
+### 无法扫描或绑定打印机
+
+依次检查打印机是否已开机，两台设备是否处于同一局域网，路由器是否允许设备互通，然后重新扫描。找到打印机但绑定失败时，按提示核对 SN 码，IP 和访问码。
+
+### 倒计时已经开启，但时间没有减少
+
+检查 AC 是否开启，倒计时是否被手动暂停。已配置打印机时，还要确认打印机连接正常，且没有处于准备，打印或暂停打印状态。使用 Panda Touch 自动断电时，还应确认 Panda Touch 在线，以及已启用的温度条件均被满足。满足运行条件后，剩余时间才会继续递减。
+
+### 为什么没有"着火时关机"开关
+
+当前页面会依据识别到的打印机型号显示该选项。请确认已扫描并绑定正确的打印机；当前识别范围为 H2 系列机型。
+
+### 忘记 Web UI 登录密码
+
+通过 SET 按键恢复出厂设置后重新配置。恢复操作同时清除其他配置和累计用电量，请先阅读恢复出厂设置章节。
+
+### 长按 SET 后没有进入配对状态
+
+先确认设备已连接 Wi-Fi 并已获得 IP 地址。长按 SET 约 3 秒，看到蓝灯开始呼吸时立即松开。从按下 SET 开始计时，持续按住约 8 秒会触发恢复出厂设置。
+
+### 更新或重启后，之前关闭的输出又开启了
+
+当前固件上电或重启后会默认开启 AC，USB-A 和 USB-C。需要关闭时，请使用相应按键或 Web UI 重新关闭。
