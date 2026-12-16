@@ -1,68 +1,63 @@
 ---
 sidebar_position: 1
-description: TFT 35 SPI 文档
+description: TFT35 SPI V2.1 接口与 CB1 系统配置
 ---
 
-# TFT 35 SPI
+# TFT35 SPI
 
-{/* import lib start */}
+## 产品简介
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+TFT35 SPI V2.1 是一款 3.5 英寸的 3D 打印机触摸显示屏。
 
-{/* import lib end */}
+## 功能亮点
+
+- 通过 SPI 传输显示数据，通过 I²C 传输触摸数据。
+- 可通过 FPC 排线或 XH2.54 端子连接主板。
 
 ## 规格
 
-| Specification   | TFT 35 SPI                                  |
-| --------------- | ------------------------------------------- |
-| 产品尺寸        | 98 x 56毫米                                 |
-| 安装尺寸        | 98 x 56毫米。有关更多详细信息，请阅读：尺寸 |
-| 输入电压        | DC 5V                                       |
-| 逻辑电压        | DC 3.3V                                     |
-| 屏幕尺寸        | 3.5英寸                                     |
-| 分辨率          | 480x320                                     |
-| SPI显示器驱动IC | ILI9488                                     |
-| 触摸驱动IC      | NS2009                                      |
+| 参数 | TFT35 SPI |
+| --- | --- |
+| 外形尺寸 | $98 \times 56$ mm |
+| 安装尺寸 | $98 \times 56$ mm，详见[尺寸图](#尺寸) |
+| 输入电压 | 5 V DC |
+| 逻辑电压 | 3.3 V DC |
+| 屏幕尺寸 | 3.5 英寸 |
+| 分辨率 | $480 \times 320$ |
+| SPI 显示驱动芯片 | ILI9488 |
+| 触摸驱动芯片 | NS2009 |
 
 ## 尺寸
 
-<ImageView src={require('./img/TFT35_SPI_Dimension.png').default} width="50%"/>
+<ImageView src={require('./img/tft35-spi-dimensions.webp').default} width="50%"/>
 
 ## 接口示意图
 
-<ImageView src={require('./img/TFT35_SPI_Interface.png').default} width="50%"/>
+<ImageView src={require('./img/tft35-spi-interface.webp').default} width="50%"/>
 
-## Pinout
+## 引脚定义 {/* #pinout */}
 
-<ImageView src={require('./img/TFT35_SPI_Pinout.png').default} width="50%"/>
+<ImageView src={require('./img/tft35-spi-pinout.webp').default} width="50%"/>
 
 ## 软件安装
 
-目前 TFT 35 SPI 只支持 CB1
+以下以 CB1 为例说明如何启用 TFT35 SPI。CB1 系统镜像 V2.2.0 及更早版本不支持该显示屏，请使用 V2.2.1 或更新版本。
 
-:::info[系统版本]
+从 [CB1 发布页](https://github.com/bigtreetech/CB1/releases) 下载系统镜像并写入 SD 卡。
 
-V2.2.0及更早版本的操作系统不支持 TFT35 SPI。需要使用 V2.2.1 及更高版本的操作系统。
+<ImageView src={require('./img/tft35-spi-cb1-release.webp').default} width="80%"/>
 
-:::
+打开 SD 卡上名为 `BOOT` 的 FAT32 分区，用 VS Code 等文本编辑器打开根目录中的 `BoardEnv.txt`。
 
-CB1 系统 img [bigtreetech/CB1/releases](https://github.com/bigtreetech/CB1/releases)
+<ImageView src={require('./img/tft35-spi-boot-partition.webp').default} width="80%"/>
 
-<ImageView src={require('./img/TFT35_SPI_Soft1.png').default} width="80%"/>
+找到 `#overlays=tft35_spi`，删除行首的 `#`。根据镜像版本，保留下面对应的一行并保存文件。
 
-操作系统写入SD卡后，有一个名为 `BOOT` 的 `FAT32` 分区，用 VSCode 打开 `BoardEnv.txt` 文件。
+| CB1 系统镜像 | 配置 | SPI 时钟频率 |
+| --- | --- | --- |
+| V2.2.1 | `overlays=tft35_spi25` | 使用 25 MHz，避免默认的 50 MHz 导致显示异常 |
+| V2.2.1 之后的版本 | `overlays=tft35_spi` | 系统默认使用更低且更稳定的频率 |
 
-取消注释覆盖 `=tft35_spi` 以启用 tft35 spi 屏幕
+下图所示为 V2.2.1 之后版本的配置。
 
-<ImageView src={require('./img/TFT35_SPI_Soft2.png').default} width="80%"/>
-
-:::warning[已知问题]
-
-如果使用 v2.2.1 版本的操作系统映像。设置为 `overlay=tft35_spi25` 而不是 `overlay=tft35_spi` 使用25Mhz的spi速度而不是默认的50Mhz，以避免显示异常。
-
-如果使用 V2.2.1 之后的操作系统映像，默认情况下操作系统将使用更低更稳定的速度。
-
-:::
-
-<ImageView src={require('./img/TFT35_SPI_Soft3.png').default} width="80%"/>
+<ImageView src={require('./img/tft35-spi-boardenv.webp').default} width="80%"/>
