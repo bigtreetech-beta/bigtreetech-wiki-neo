@@ -1,95 +1,106 @@
 ---
 sidebar_position: 1
-description: HDMI 7 V1.0 文档
+description: HDMI7 V1.0 connections, touch controls and Raspberry Pi display and audio setup
 ---
 
-# HDMI 7 V1.0
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
+# HDMI7 V1.0
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Title.png').default} width="45%" class="right-image"/>
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-title.webp').default} width="45%" class="right-image"/>
 
-## 产品规格
+## Product Profile
 
-| Specification | HDMI 7         |
-| ------------- | -------------- |
-| 产品尺寸      | 100 x 165mm    |
-| 安装尺寸      | 100 x 165mm    |
-| 电源输入      | DC 5V          |
-| 逻辑电压      | DC 3.3V        |
-| 屏幕尺寸      | 7英寸IPS显示屏 |
-| 屏幕分辨率    | 1024x600       |
-| 屏幕视角      | 160°           |
+HDMI7 V1.0 is a 7-inch IPS display with a capacitive touchscreen and a resolution of $1024 \times 600$. It works with a Raspberry Pi or a computer with HDMI output.
 
 </div>
 
-## 尺寸
+## Features
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Dimension.png').default} width="80%"/>
+- Supports up to five simultaneous touch points.
+- Decodes HDMI audio and outputs it through a 3.5 mm audio jack.
+- Onboard buttons adjust brightness and display orientation.
 
-## 接口示意图
+## <span id="产品规格" style={{scrollMarginTop: "inherit"}} />Specifications
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Interface.png').default} width="80%"/>
+| Parameter | HDMI7 V1.0 |
+| --- | --- |
+| Overall dimensions | $100 \times 165$ mm |
+| Mounting dimensions | $100 \times 165$ mm (see the [drawing](#dimensions) for mounting hole locations) |
+| Input voltage | 5 V DC |
+| Logic voltage | 3.3 V DC |
+| Screen size | 7-inch IPS display |
+| Resolution | $1024 \times 600$ |
+| Viewing angle | $160^\circ$ |
 
-## 硬件配置
+## <span id="尺寸" style={{scrollMarginTop: "inherit"}} />Dimensions
 
-### 连接到显示输出设备
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-dimensions.webp').default} width="80%"/>
 
-1. 使用 USB Type-C 连接 HDMI7 到显示输出设备（与Raspberry Pi/PC/其他支持HDMI显示输出的设备兼容）。当连接到电脑时，电脑会在正常情况下自动加载驱动程序。在加载驱动程序之后，可以识别触摸设备。
+## <span id="接口示意图" style={{scrollMarginTop: "inherit"}} />Interface Diagram
 
-2. 使用 HDMI 线连接 HDMI7 到显示输出设备。通常，连接HDMI电缆后，LCD可以在5秒内正常显示。
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-interface.webp').default} width="80%"/>
 
-### 音频输出
+## <span id="硬件配置" style={{scrollMarginTop: "inherit"}} />Hardware Configuration
 
-将3.5毫米耳机/扬声器插入AUDIO接口，实现音频输出。
+### <span id="连接到显示输出设备" style={{scrollMarginTop: "inherit"}} />Connecting the Display
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Audio.png').default} width="80%"/>
+1. Connect the display to your Raspberry Pi or computer with a USB Type-C data cable. This cable supplies power and carries touch data. The computer normally loads the driver and detects the touchscreen automatically.
+2. Connect the HDMI output on your device to the HDMI input on the display. The HDMI cable carries video and audio. The picture usually appears within 5 seconds.
 
-### 屏幕亮度调整
+### <span id="音频输出" style={{scrollMarginTop: "inherit"}} />Audio Output
 
-BIGTREETECH HDMI7 V1.0 支持亮度调节，可以通过 `Ks1` 按钮增加亮度，通过 `Ks3` 按钮降低亮度。
+Plug headphones or speakers with a 3.5 mm plug into the AUDIO OUT jack on the display. Select HDMI as the audio output on your Raspberry Pi or computer.
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Brightness.png').default} width="80%"/>
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-audio.webp').default} width="80%"/>
 
-### 显示方向调整
+### <span id="屏幕亮度调整" style={{scrollMarginTop: "inherit"}} />Screen Brightness
 
-BIGTREETECH HDMI7 V1.0 支持通过 `Ks2` 按钮进行水平显示方向调整。
+Press `KS1` to increase brightness or `KS3` to decrease it.
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Direction.png').default} width="80%"/>
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-brightness.webp').default} width="80%"/>
 
-### 指示灯
+### <span id="显示方向调整" style={{scrollMarginTop: "inherit"}} />Display Orientation
 
-当主板通电时：
+Press `KS2` on the HDMI7 V1.0 to adjust the horizontal orientation of the image.
 
-电源指示灯D11（电源）红灯亮起，表示电源工作正常。
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-direction.webp').default} width="80%"/>
 
-工作状态指示灯D12（状态）绿光闪烁，表示屏幕工作正常。
+### <span id="指示灯" style={{scrollMarginTop: "inherit"}} />Status LEDs
 
-## 软件配置
+- The red power LED (D11, Power) stays on when the display receives power.
+- The green status LED (D12, Status) flashes during normal operation.
 
-### HDMI显示输出 (树莓派)
+## <span id="软件配置" style={{scrollMarginTop: "inherit"}} />Software Configuration
 
-修改 `config.txt` 中的配置
+### <span id="hdmi显示输出-树莓派" style={{scrollMarginTop: "inherit"}} />HDMI Display Output
 
-```systemd title="config.txt"
-# uncomment to force a specific HDMI mode (this will force VGA)
+If your Raspberry Pi detects the display and uses $1024 \times 600$, you can skip manual resolution setup.
+
+#### Bookworm and Later
+
+Raspberry Pi OS Bookworm and later use KMS. Skip the legacy `config.txt` settings below on these releases.
+
+- On a desktop system, select $1024 \times 600$ in the display settings.
+- On a system without a desktop, you can set the resolution manually. Append a space followed by `video=HDMI-A-1:1024x600M@60` to the existing line in `/boot/firmware/cmdline.txt`. This example uses the first HDMI output. Adjust `HDMI-A-1` to match the port in use. Keep all existing parameters on the same line, save the file and restart the Raspberry Pi.
+
+#### Legacy Display Driver
+
+Use the following settings in `/boot/config.txt` only if your system uses the legacy firmware display driver. These settings do not apply to KMS.
+
+```ini
 hdmi_group=2
 hdmi_mode=87
-hdmi_cvt 1024 600 60 6 0 0 0
-# uncomment to force a HDMI mode rather than DVI. This can make audio work in
-# DMT (computer monitor) modes
-hdmi_drive=1
+hdmi_cvt=1024 600 60 6 0 0 0
+hdmi_drive=2
 ```
 
-### HDMI音频输出 (树莓派)
+Save the file and restart the Raspberry Pi. The setting `hdmi_drive=2` selects HDMI mode with audio support. The setting `hdmi_drive=1` selects DVI mode, which carries no audio.
 
-进入系统桌面后，右键单击右上角的音频源图标，然后选择HDMI。
+### <span id="hdmi音频输出-树莓派" style={{scrollMarginTop: "inherit"}} />HDMI Audio Output
 
-<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/HDMI7_Desktop.png').default} width="80%"/>
+Open the audio output menu on the Raspberry Pi desktop and select the HDMI port connected to the display. Choose HDMI even when headphones or speakers are plugged into the display.
+
+The screenshot shows the Raspberry Pi OS Bullseye desktop. Right-click the volume icon in the upper-right corner and select HDMI. The menu location may vary on other releases.
+
+<ImageView src={require('@site/docs/accessories-docs/display/HDMI7-v1-display/img/hdmi7-v1-0-desktop.webp').default} width="80%"/>
