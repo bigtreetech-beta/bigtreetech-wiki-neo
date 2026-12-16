@@ -1,0 +1,768 @@
+[metadata]
+
+[[block]]
+key = "2add01ab850b9aaf"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 了解如何在 Bambu Lab P2S 上安装 Panda Bridge P2 前盖模块和工具头模块，让前盖风扇在取下前盖时断电，装回后恢复供电。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Learn how to install Panda Bridge P2 on the Bambu Lab P2S so the fan loses power when you remove the front cover and regains power when you reinstall it.
+---
+'''
+
+[[block]]
+key = "fa87c9cc9dd81fcd"
+type = "heading"
+origin = '''
+# Panda Bridge P2
+'''
+translate = '''
+# Panda Bridge P2
+'''
+
+[[block]]
+key = "e3e551176318e73f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "09329a1284cb0400"
+type = "paragraph"
+origin = '''
+**Panda Bridge P2** 是一款专为 Bambu Lab P2S 设计的前盖风扇供电开关套件，采用弹簧触点（Pogo Pin）供电。
+'''
+translate = '''
+**Panda Bridge P2** is a power switch kit for the part-cooling fan in the front cover of the Bambu Lab P2S. It uses spring-loaded contacts (pogo pins) to supply power to the fan.
+'''
+
+[[block]]
+key = "75a1bfa8fa2435a8"
+type = "paragraph"
+origin = '''
+原装前盖取下后仍与风扇线缆相连，容易妨碍热端检修和故障排查。安装套件后，取下前盖时风扇自动断电，装回前盖后风扇恢复供电。维护时可将前盖放在一旁，无需反复插拔风扇线缆。
+'''
+translate = '''
+The stock fan cable keeps the cover attached to the toolhead during hotend maintenance or troubleshooting. With Panda Bridge P2 installed, removing the cover cuts power to the fan and reinstalling it restores power. You can set the cover aside without unplugging the fan cable.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Technical Specifications
+'''
+
+[[block]]
+key = "738497e21d9d730d"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 产品名称 | Panda Bridge P2 |
+| 重量 | 12.2 g |
+| 供电电压 | 24 V |
+| 兼容机型 | Bambu Lab P2S |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Product Name | Panda Bridge P2 |
+| Weight | 12.2 g |
+| Supply Voltage | 24 V |
+| Compatible Printer | Bambu Lab P2S |
+'''
+
+[[block]]
+key = "75b4c3afaaf15afe"
+type = "heading"
+origin = '''
+## 硬件安装
+'''
+translate = '''
+## Hardware Installation
+'''
+
+[[block]]
+key = "9385a83b2a372119"
+type = "heading"
+origin = '''
+### 安装前盖模块
+'''
+translate = '''
+### Install the Front Cover Module
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d"
+type = "list"
+composite = true
+origin = '''
+{{ea70c08a63fe9b7d-d7be7bf8934c07ef}}
+
+{{ea70c08a63fe9b7d-f8c8b9c518fc3cb6}}
+
+{{ea70c08a63fe9b7d-68ec54ac696adde2}}
+
+{{ea70c08a63fe9b7d-0d1d66033aed2f29}}
+
+{{ea70c08a63fe9b7d-a127462fc258ad90}}
+'''
+translate = '''
+{{ea70c08a63fe9b7d-d7be7bf8934c07ef}}
+
+{{ea70c08a63fe9b7d-f8c8b9c518fc3cb6}}
+
+{{ea70c08a63fe9b7d-68ec54ac696adde2}}
+
+{{ea70c08a63fe9b7d-0d1d66033aed2f29}}
+
+{{ea70c08a63fe9b7d-a127462fc258ad90}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-d7be7bf8934c07ef"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ea70c08a63fe9b7d-d7be7bf8934c07ef-99370539b01959fe}}
+
+    {{ea70c08a63fe9b7d-d7be7bf8934c07ef-ff9b1b096d593c0f}}
+'''
+translate = '''
+1. {{ea70c08a63fe9b7d-d7be7bf8934c07ef-99370539b01959fe}}
+
+    {{ea70c08a63fe9b7d-d7be7bf8934c07ef-ff9b1b096d593c0f}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-d7be7bf8934c07ef-99370539b01959fe"
+type = "paragraph"
+origin = '''
+关闭 P2S 打印机电源，然后拔下原装风扇的供电线插头。
+'''
+translate = '''
+Turn off the P2S, then unplug the stock fan's power cable.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-d7be7bf8934c07ef-ff9b1b096d593c0f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-disconnect-fan-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-disconnect-fan-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-f8c8b9c518fc3cb6"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ea70c08a63fe9b7d-f8c8b9c518fc3cb6-16902c30c346f0a0}}
+
+    {{ea70c08a63fe9b7d-f8c8b9c518fc3cb6-29791c8b4295dd52}}
+'''
+translate = '''
+2. {{ea70c08a63fe9b7d-f8c8b9c518fc3cb6-16902c30c346f0a0}}
+
+    {{ea70c08a63fe9b7d-f8c8b9c518fc3cb6-29791c8b4295dd52}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-f8c8b9c518fc3cb6-16902c30c346f0a0"
+type = "paragraph"
+origin = '''
+取下前盖，使用随附的 1.5 mm 螺丝刀拧下固定原装风扇的两颗螺丝，位置如图中红圈所示。
+'''
+translate = '''
+Remove the front cover. Use the included 1.5 mm screwdriver to remove the two fan mounting screws circled in red.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-f8c8b9c518fc3cb6-29791c8b4295dd52"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-remove-fan-screws.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-remove-fan-screws.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-68ec54ac696adde2"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ea70c08a63fe9b7d-68ec54ac696adde2-fa4a954b50fe627f}}
+
+    {{ea70c08a63fe9b7d-68ec54ac696adde2-4b0879a069fed4a6}}
+'''
+translate = '''
+3. {{ea70c08a63fe9b7d-68ec54ac696adde2-fa4a954b50fe627f}}
+
+    {{ea70c08a63fe9b7d-68ec54ac696adde2-4b0879a069fed4a6}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-68ec54ac696adde2-fa4a954b50fe627f"
+type = "paragraph"
+origin = '''
+按图示方向放置前盖模块，将原装风扇的线缆接头插入模块上对应的插座。
+'''
+translate = '''
+Position the front cover module as shown, then plug the stock fan cable into the matching socket on the module.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-68ec54ac696adde2-4b0879a069fed4a6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-connect-fan-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-connect-fan-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-0d1d66033aed2f29"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ea70c08a63fe9b7d-0d1d66033aed2f29-3f97353580b0ed28}}
+
+    {{ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b}}
+
+    {{ea70c08a63fe9b7d-0d1d66033aed2f29-8bfaf70626cee16b}}
+'''
+translate = '''
+4. {{ea70c08a63fe9b7d-0d1d66033aed2f29-3f97353580b0ed28}}
+
+    {{ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b}}
+
+    {{ea70c08a63fe9b7d-0d1d66033aed2f29-8bfaf70626cee16b}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-0d1d66033aed2f29-3f97353580b0ed28"
+type = "paragraph"
+origin = '''
+按图示方向将前盖模块压入前盖，确保模块平整贴合并安装到位。
+'''
+translate = '''
+Align the module as shown and press it into the front cover until it sits flush.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b-fb6916bfc71b29dc}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b-fb6916bfc71b29dc}}
+
+:::
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-0d1d66033aed2f29-5ad0509874d52f4b-fb6916bfc71b29dc"
+type = "paragraph"
+origin = '''
+安装时请勿过度按压黑色 PCBA 板。
+'''
+translate = '''
+Do not apply excessive pressure to the black circuit board during installation.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-0d1d66033aed2f29-8bfaf70626cee16b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-install-front-cover-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-install-front-cover-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-a127462fc258ad90"
+type = "listItem"
+composite = true
+origin = '''
+5. {{ea70c08a63fe9b7d-a127462fc258ad90-836470583854d423}}
+
+    {{ea70c08a63fe9b7d-a127462fc258ad90-908b729e6abdce05}}
+'''
+translate = '''
+5. {{ea70c08a63fe9b7d-a127462fc258ad90-836470583854d423}}
+
+    {{ea70c08a63fe9b7d-a127462fc258ad90-908b729e6abdce05}}
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-a127462fc258ad90-836470583854d423"
+type = "paragraph"
+origin = '''
+使用 1.5 mm 螺丝刀，将随附的 M1.6 $\times$ 6 mm 薄头内六角螺丝拧入原装风扇的固定螺丝孔，固定前盖模块。
+'''
+translate = '''
+Use the 1.5 mm screwdriver to install the included M1.6 $\times$ 6 mm low-profile hex socket screws in the original fan mounting holes to secure the front cover module.
+'''
+
+[[block]]
+key = "ea70c08a63fe9b7d-a127462fc258ad90-908b729e6abdce05"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-secure-front-cover-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-secure-front-cover-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "bc67ad54dcdbe35c"
+type = "heading"
+origin = '''
+### 安装工具头模块
+'''
+translate = '''
+### Install the Toolhead Module
+'''
+
+[[block]]
+key = "6ed20861e5e904dd"
+type = "list"
+composite = true
+origin = '''
+{{6ed20861e5e904dd-60ebe6b3933abed1}}
+
+{{6ed20861e5e904dd-2e9d231678f1fafe}}
+
+{{6ed20861e5e904dd-234b2fc2e4ce2d47}}
+
+{{6ed20861e5e904dd-f9521e1f32c742e6}}
+
+{{6ed20861e5e904dd-8b607d7fea10f237}}
+'''
+translate = '''
+{{6ed20861e5e904dd-60ebe6b3933abed1}}
+
+{{6ed20861e5e904dd-2e9d231678f1fafe}}
+
+{{6ed20861e5e904dd-234b2fc2e4ce2d47}}
+
+{{6ed20861e5e904dd-f9521e1f32c742e6}}
+
+{{6ed20861e5e904dd-8b607d7fea10f237}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-60ebe6b3933abed1"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6ed20861e5e904dd-60ebe6b3933abed1-c1345c5bc12c26a8}}
+
+    {{6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184}}
+
+    {{6ed20861e5e904dd-60ebe6b3933abed1-455a4de0580bd42e}}
+'''
+translate = '''
+1. {{6ed20861e5e904dd-60ebe6b3933abed1-c1345c5bc12c26a8}}
+
+    {{6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184}}
+
+    {{6ed20861e5e904dd-60ebe6b3933abed1-455a4de0580bd42e}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-60ebe6b3933abed1-c1345c5bc12c26a8"
+type = "paragraph"
+origin = '''
+使用随附的 1.5 mm 螺丝刀拧下图中红圈标出的两颗 P2S 原装螺丝。请保留这两颗螺丝，以便在第 5 步使用。
+'''
+translate = '''
+Use the included 1.5 mm screwdriver to remove the two stock P2S screws circled in red. Save both screws for step 5.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184-a0218ce1999dea7d}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184-a0218ce1999dea7d}}
+
+:::
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-60ebe6b3933abed1-3ab06756d4d8b184-a0218ce1999dea7d"
+type = "paragraph"
+origin = '''
+图中工具头的螺丝孔因多次拆装出现滑丝，因此使用了替换螺丝。原装螺丝的外观可能与图中不同。
+'''
+translate = '''
+The toolhead in the photo uses replacement screws because repeated disassembly stripped the mounting holes. Your original screws may look different.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-60ebe6b3933abed1-455a4de0580bd42e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-remove-toolhead-screws.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-remove-toolhead-screws.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-2e9d231678f1fafe"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6ed20861e5e904dd-2e9d231678f1fafe-8c6a22077f8fad8f}}
+
+    {{6ed20861e5e904dd-2e9d231678f1fafe-2f5dee67572a8d69}}
+'''
+translate = '''
+2. {{6ed20861e5e904dd-2e9d231678f1fafe-8c6a22077f8fad8f}}
+
+    {{6ed20861e5e904dd-2e9d231678f1fafe-2f5dee67572a8d69}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-2e9d231678f1fafe-8c6a22077f8fad8f"
+type = "paragraph"
+origin = '''
+将工具头模块的电源线插入 P2S 原装的 24 V 供电插座。
+'''
+translate = '''
+Plug the toolhead module's power cable into the stock 24 V socket on the P2S.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-2e9d231678f1fafe-2f5dee67572a8d69"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-connect-power-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-connect-power-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-234b2fc2e4ce2d47"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6ed20861e5e904dd-234b2fc2e4ce2d47-f9335378f119cb46}}
+
+    {{6ed20861e5e904dd-234b2fc2e4ce2d47-9be95a6e68294c13}}
+'''
+translate = '''
+3. {{6ed20861e5e904dd-234b2fc2e4ce2d47-f9335378f119cb46}}
+
+    {{6ed20861e5e904dd-234b2fc2e4ce2d47-9be95a6e68294c13}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-234b2fc2e4ce2d47-f9335378f119cb46"
+type = "paragraph"
+origin = '''
+按图示理顺线缆，避免安装模块时挤压线缆或让线缆挡住安装位置。
+'''
+translate = '''
+Route the cable as shown so it stays clear of the mounting area and does not get pinched when you install the module.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-234b2fc2e4ce2d47-9be95a6e68294c13"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-route-power-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-route-power-cable.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-f9521e1f32c742e6"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6ed20861e5e904dd-f9521e1f32c742e6-4c6a7ae0f9719639}}
+
+    {{6ed20861e5e904dd-f9521e1f32c742e6-ab6d4e20ee66ac4a}}
+'''
+translate = '''
+4. {{6ed20861e5e904dd-f9521e1f32c742e6-4c6a7ae0f9719639}}
+
+    {{6ed20861e5e904dd-f9521e1f32c742e6-ab6d4e20ee66ac4a}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-f9521e1f32c742e6-4c6a7ae0f9719639"
+type = "paragraph"
+origin = '''
+按图示方向将模块卡入工具头对应的安装位置，确保模块安装到位。
+'''
+translate = '''
+Align the module as shown and snap it into place on the toolhead. Make sure it is fully seated.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-f9521e1f32c742e6-ab6d4e20ee66ac4a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-install-toolhead-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-install-toolhead-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-8b607d7fea10f237"
+type = "listItem"
+composite = true
+origin = '''
+5. {{6ed20861e5e904dd-8b607d7fea10f237-cfa4ada5a037d97a}}
+
+    {{6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115}}
+
+    {{6ed20861e5e904dd-8b607d7fea10f237-eaaf59890f869782}}
+'''
+translate = '''
+5. {{6ed20861e5e904dd-8b607d7fea10f237-cfa4ada5a037d97a}}
+
+    {{6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115}}
+
+    {{6ed20861e5e904dd-8b607d7fea10f237-eaaf59890f869782}}
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-8b607d7fea10f237-cfa4ada5a037d97a"
+type = "paragraph"
+origin = '''
+使用第 1 步拆下的两颗 P2S 原装螺丝，按图示位置将模块固定在工具头上。
+'''
+translate = '''
+Use the two stock P2S screws you removed in step 1 to secure the module to the toolhead at the locations shown.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115"
+type = "admonition"
+composite = true
+origin = '''
+:::tip
+
+{{6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115-e2169cbbcb0a8b8c}}
+
+:::
+'''
+translate = '''
+:::tip
+
+{{6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115-e2169cbbcb0a8b8c}}
+
+:::
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-8b607d7fea10f237-d4e85d0028d90115-e2169cbbcb0a8b8c"
+type = "paragraph"
+origin = '''
+如果这两个位置的螺丝孔已经滑丝，请改用随附的两颗 M2 $\times$ 6 mm 薄头内六角自攻螺丝固定模块。
+'''
+translate = '''
+If the mounting holes are stripped, use the two included M2 $\times$ 6 mm low-profile hex socket self-tapping screws to secure the module instead.
+'''
+
+[[block]]
+key = "6ed20861e5e904dd-8b607d7fea10f237-eaaf59890f869782"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-secure-toolhead-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-secure-toolhead-module.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "d9069faa61ed7aca"
+type = "heading"
+origin = '''
+### 完成安装
+'''
+translate = '''
+### Finish Installation
+'''
+
+[[block]]
+key = "bfb6ae271b096294"
+type = "paragraph"
+origin = '''
+确认前盖模块和工具头模块均已安装牢固，两根线缆均已接好，然后装回前盖。
+'''
+translate = '''
+Make sure both modules are secure and both cables are properly connected. Then reinstall the front cover.
+'''
+
+[[block]]
+key = "75308f703087cf58"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-bridge-p2-reinstall-front-cover.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-bridge-p2/img/panda-bridge-p2-reinstall-front-cover.webp').default}
+    alt=""
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "9aa41a415fd2c295"
+type = "paragraph"
+origin = '''
+安装完成。感谢你的支持，祝你使用愉快！
+'''
+translate = '''
+Installation is complete. Thank you for your support. Enjoy using your Panda Bridge P2!
+'''
