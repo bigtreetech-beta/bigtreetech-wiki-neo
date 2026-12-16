@@ -1,42 +1,44 @@
 ---
 sidebar_position: 1
-description: TMC 5160 T Plus 简介
+description: TMC5160T Plus 步进电机驱动模块的规格与安装
 ---
 
-# TMC 5160 T Plus
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import DocCardList from '@theme/DocCardList';
-
-{/* import lib end */}
+# TMC5160T Plus
 
 <div class="div-table">
 
-<ImageView
-    src={require('./img/TMC5160TPlus_Title.png').default}
-    alt="" width="35%" class="right-image"
-/>
+<ImageView src={require('./img/tmc-5160-t-plus-title.webp').default} width="35%" class="right-image"/>
 
 ## 产品简介
 
-TMC 5160 T Plus 是一个外置步进电机驱动。使用大功率 MOSFET 最大电压为 56V。
-
-## Specifications
-
-| Specifications                 | TMC 5160 T Plus     |
-| ------------------------------ | ------------------- |
-| TMC5160T Plus 包括散热器的尺寸 | 64 x 56 x 32.55mm   |
-| TMC5160T Plus 板子尺寸         | 58 x 50 x 28mm      |
-| 驱动芯片                       | TMC5160-TA          |
-| 输入电压                       | 8V - 56V            |
-| 驱动电流                       | 10.6A RMS, 15A Peak |
-| 板载电容                       | 2 x $560uF$         |
-| 驱动模式                       | SPI, Step/DIR       |
-| 采样电阻                       | $22 m\Omega$        |
+TMC5160T Plus 是一款外置步进电机驱动模块，采用 8 个功率 MOSFET。电机由独立的 HVIN 端子供电。通过随附的转接板，可连接标准驱动插座或 EZ 驱动插座。
 
 </div>
 
-<DocCardList />
+## 产品规格 {/* #specifications */}
+
+| 参数 | TMC5160T Plus V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC5160-TA |
+| 电机供电电压 | HVIN 8–60 V DC |
+| 电流有效值 | 10.6 A |
+| 峰值电流 | 15 A |
+| 采样电阻 | $0.022 \Omega$ |
+| 最大细分 | 256 |
+| 工作模式 | SPI 或 STEP/DIR 独立模式 |
+| 带外壳尺寸 | $64 \times 56 \times 32.55\,\mathrm{mm}$ |
+| 不带外壳尺寸 | $58 \times 50 \times 28\,\mathrm{mm}$ |
+| 板载电容 | $2 \times 560\,\mu\mathrm{F}$ |
+
+:::warning
+
+8–60 V DC 仅适用于 HVIN。主板经转接板输出到驱动的电压不得超过 24 V。上电时，先接通驱动电源，再接通主板电源。电流超过 3 A 时必须主动散热。
+
+:::
+
+1. [硬件安装与接线](./tmc-5160-t-plus-hardware.md)
+2. [Klipper 和 Marlin 配置](./tmc-5160-t-plus-firmware.md)
+
+## 产品购买链接
+
+[TMC5160T Plus 官方购买链接](<https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322>)

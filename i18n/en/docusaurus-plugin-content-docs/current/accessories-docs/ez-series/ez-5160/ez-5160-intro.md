@@ -1,36 +1,42 @@
 ---
 sidebar_position: 1
-description: EZ 5160 Pro 驱动简介
+description: EZ5160 Pro stepper motor driver specifications and installation
 ---
 
-# EZ 5160 Pro intro
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
+# EZ5160 Pro
 
 <div class="div-table">
 
-import EZ5160Pro from "@site/docs/accessories-docs/ez-series/ez-5160/img/EZ5160_title.svg";
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-title.webp').default} width="35%" class="right-image"/>
 
-<EZ5160Pro class="right-image" width="30%" height="auto"/>
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Overview
 
-## 产品简介
-
-EZ 5160 Pro 使用 TMC 5160 步进电机控制芯片，外置 MOSFET，最大电压可以达到 48V。
+The EZ5160 Pro is a stepper motor driver with an edge connector for EZ driver sockets. Use SPI to set motor current and microstep resolution and to select stealthChop for quiet operation or spreadCycle for high speeds.
 
 </div>
 
-## Specification
+## Specifications {/* #specification */}
 
-| EZ 5160 Pro | Specification      |
-| ----------- | ------------------ |
-| 外观尺寸    | $18.5 mm * 20 mm$  |
-| 驱动芯片    | TMC5160-TA         |
-| 输入电压    | 8V-48V             |
-| 输出电流    | 2.5A RMS 3.0A Peak |
-| 最大细分    | 256                |
-| 工作模式    | SPI                |
+| Parameter | EZ5160 Pro V1.0 |
+| --- | --- |
+| Driver IC | TMC5160-TA |
+| Motor supply voltage | VM 8–48 V DC |
+| RMS current | 2.5 A |
+| Peak current | 3 A |
+| Sense resistance | $0.075 \Omega$ |
+| Maximum microsteps per full step | 256 |
+| Operating mode | SPI |
+| Dimensions | $18.5 \times 20\,\mathrm{mm}$ |
+
+:::warning
+
+The EZ socket is rated for a maximum of 3 A. Use active cooling, such as a fan, when the supply voltage exceeds 36 V or the current exceeds 1.5 A.
+
+:::
+
+1. [Installation and wiring](./ez-5160-hardware.md)
+2. [Klipper and Marlin configuration](./ez-5160-firmware.md)
+
+## Where to Buy
+
+[EZ5160 Pro on the BIQU store](<https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082>)
