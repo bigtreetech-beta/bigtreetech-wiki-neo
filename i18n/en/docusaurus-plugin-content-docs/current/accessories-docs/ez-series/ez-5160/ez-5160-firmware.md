@@ -1,29 +1,58 @@
 ---
 sidebar_position: 3
-description: EZ 5160 Pro 软件配置
+description: EZ5160 Pro stepper motor driver Klipper and Marlin configuration
 ---
 
-# EZ 5160 Pro Firmware
+# EZ5160 Pro Firmware Configuration
 
-{/* import lib start */}
+These examples use the X axis on an SKR 3 EZ. Disconnect the main supply and USB before wiring. For other boards, replace the chip select and SPI pins to match your wiring.
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+## SKR 3 EZ Pin Assignments
 
-{/* import lib end */}
+Each EZ socket has its own chip select pin. In SPI mode, use the pins in the UART column at the top right of the diagram for chip select.
 
-## Klipper 配置文件参考
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+
+All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Set the chip select pin for each socket as follows.
+
+| Socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+
+## <span id="klipper-配置文件参考" style={{scrollMarginTop: "inherit"}} />Klipper SPI Configuration
+
+Add or update the X driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
 
 ```klipper_cfg title="printer.cfg"
 [tmc5160 stepper_x]
-cs_pin: PD2
-spi_software_sclk_pin: PC6
-spi_software_mosi_pin: PC8
-spi_software_miso_pin: PC7
-diag1_pin: PF3
-run_current: 0.8
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
 sense_resistor: 0.075
 interpolate: False
 stealthchop_threshold: 0
-driver_SGT: 0
 ```
+
+`run_current` is the RMS current. The example uses 0.80 A, equivalent to 800 mA. Adjust it within the motor, driver and connector ratings. Never enter peak current. `sense_resistor` is the resistance of the sense resistor in ohms.
+
+`interpolate: False` disables internal interpolation. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+
+Save the configuration, verify power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. Register values such as `DRV_STATUS` confirm that Klipper can read the driver status.
+
+## Marlin Configuration
+
+SPI operation with the TMC5160 requires Marlin 2.0 or later. The steps below use Marlin 2.1.x.
+
+1. In `Configuration.h`, check that `MOTHERBOARD` matches the board and set `X_DRIVER_TYPE` to `TMC5160`.
+2. In the board pins file, verify `X_CS_PIN` is `PD5`, `TMC_SPI_SCK` is `PE14`, `TMC_SPI_MOSI` is `PE13` and `TMC_SPI_MISO` is `PE15`.
+3. Enable `TMC_USE_SW_SPI` in `Configuration_adv.h`. Set `X_RSENSE` to `0.075` and configure `X_CURRENT` (mA RMS) and `X_MICROSTEPS`.
+4. If you change microstepping, update the corresponding value in `DEFAULT_AXIS_STEPS_PER_UNIT` in `Configuration.h`. For example, increasing from 16 to 32 microsteps changes 80 steps/mm to 160 steps/mm.
+5. Enable `TMC_DEBUG` in `Configuration_adv.h`. Compile and flash the firmware, then send `M122`. The message `Testing X connection... OK` confirms communication with the X driver.
+
+## Troubleshooting SPI Communication
+
+If Klipper reports `Unable to write tmc spi` or Marlin reports `All HIGH` or `All LOW`, check motor power first. Disconnect power before inspecting the module orientation and wiring. Verify the chip select pin for the socket, then check the clock and data lines.
+
+[View the connector and power diagrams](./ez-5160-hardware.md)
