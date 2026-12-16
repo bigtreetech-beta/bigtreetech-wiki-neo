@@ -1,0 +1,5720 @@
+[metadata]
+
+[[block]]
+key = "ef98b245c9b5b713"
+type = "yaml"
+origin = '''
+---
+description: 了解如何为 Panda PWR V2 配网并绑定打印机，设置定时关机，使用 Home Assistant 和 Panda Touch 控制电源，以及更新固件。
+---
+'''
+translate = '''
+---
+description: Learn how to connect Panda PWR V2 to Wi-Fi, bind a printer, set a shutdown timer, control power with Home Assistant and Panda Touch, and update the firmware.
+---
+'''
+
+[[block]]
+key = "0d55d4d5209203c4"
+type = "heading"
+origin = '''
+# Panda PWR V2
+'''
+translate = '''
+# Panda PWR V2
+'''
+
+[[block]]
+key = "781f655ca13bbbe9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-title.webp').default}
+    alt="产品主图"
+    width="55%"
+    class="right-image"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-title.webp').default}
+    alt=""
+    width="55%"
+    class="right-image"
+/>
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "e54ff77435b64896"
+type = "paragraph"
+origin = '''
+Panda PWR V2 是一款专为 FDM 3D 打印机设计的智能电源控制模块，适用于采用 IEC C14 电源接口的拓竹和 Voron 等主流机型。打印机联动功能的支持情况因机型和固件版本而异。产品软硬件对比初代全面迭代升级，内置工业级过流，过压，短路等多重保护。深度联动 Panda Touch 智能大屏（固件 V1.0.8.1 及以上）与局域网生态，实现全方位用电监测与智能断电策略，助力每一场高品质打印在最安全，最省心的环境下完美呈现。
+'''
+translate = '''
+Panda PWR V2 is a smart power-control module for FDM 3D printers with IEC C14 power inlets, including compatible Bambu Lab and Voron models. Support for printer integration features varies by printer model and firmware version. Its upgraded hardware and software provide overcurrent, overvoltage, and short-circuit protection. When integrated with Panda Touch (firmware V1.0.8.1 or later) and your local network, it enables power monitoring and intelligent shutdown control for a safer, more convenient printing experience.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "c0270ae7320e2547"
+type = "table"
+origin = '''
+| Panda PWR V2 | 规格 |
+| --- | --- |
+| MCU | ESP32-C3 |
+| 输入电压 | AC 100–240 V |
+| 输出电压 | AC 100–240 V |
+| USB-A | DC 5 V，峰值 1.5 A，可控 |
+| USB-C | DC 5 V，峰值 1.5 A，可控 |
+| 固件端口 | 侧边 USB-C，仅用于固件更新 |
+| 逻辑电压 | 3.3 V |
+| 认证 | CE，FCC |
+| 产品尺寸 | $184 \times 49 \times 34$ mm |
+'''
+translate = '''
+| Panda PWR V2 | Specifications |
+| --- | --- |
+| MCU | ESP32-C3 |
+| Input Voltage | 100–240 V AC |
+| Output Voltage | 100–240 V AC |
+| USB-A | 5 V DC, 1.5 A peak; switchable |
+| USB-C | 5 V DC, 1.5 A peak; switchable |
+| Firmware Update Port | Side USB-C port; for firmware updates only |
+| Logic Voltage | 3.3 V |
+| Certifications | CE, FCC |
+| Dimensions | $184 \times 49 \times 34$ mm |
+'''
+
+[[block]]
+key = "c63454864ae0c430"
+type = "heading"
+origin = '''
+## 产品特点
+'''
+translate = '''
+## Product Features
+'''
+
+[[block]]
+key = "24dcbb9a684445a4"
+type = "list"
+composite = true
+origin = '''
+{{24dcbb9a684445a4-dbc06557ff8b5cee}}
+{{24dcbb9a684445a4-988a534c5ce13e2b}}
+{{24dcbb9a684445a4-7a2dc4c9a5cc7878}}
+{{24dcbb9a684445a4-a9b5168a6cc2e14b}}
+{{24dcbb9a684445a4-6761753126ad3631}}
+{{24dcbb9a684445a4-820d53d228981020}}
+'''
+translate = '''
+{{24dcbb9a684445a4-dbc06557ff8b5cee}}
+{{24dcbb9a684445a4-988a534c5ce13e2b}}
+{{24dcbb9a684445a4-7a2dc4c9a5cc7878}}
+{{24dcbb9a684445a4-a9b5168a6cc2e14b}}
+{{24dcbb9a684445a4-6761753126ad3631}}
+{{24dcbb9a684445a4-820d53d228981020}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-dbc06557ff8b5cee"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-dbc06557ff8b5cee-c5261d7108ff29e7}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-dbc06557ff8b5cee-c5261d7108ff29e7}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-dbc06557ff8b5cee-c5261d7108ff29e7"
+type = "paragraph"
+origin = '''
+**远程控制**：监控局域网络上的电压，电流及累计能耗。配置打印机的关机策略并远程控制电源。
+'''
+translate = '''
+**Smart Remote Control**: Monitor voltage, current, and cumulative energy consumption in real time over your local network. Customize shutdown settings and control your printer's power remotely.
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-988a534c5ce13e2b"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-988a534c5ce13e2b-48ecf6966488e23e}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-988a534c5ce13e2b-48ecf6966488e23e}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-988a534c5ce13e2b-48ecf6966488e23e"
+type = "paragraph"
+origin = '''
+**火焰报警联动**：绑定支持火焰报警的 H2 系列打印机并开启"着火时关机"后，Panda PWR V2 收到打印机上报的新火焰报警时只会关闭 AC 输出，不会关闭 USB-A 或 USB-C 输出。
+'''
+translate = '''
+**Flame Detection Response**: Once you bind a compatible H2 series printer and enable "Shutdown upon Fire", Panda PWR V2 turns off only the AC output when it receives a new fire alarm from the printer. It does not turn off either USB port.
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-7a2dc4c9a5cc7878"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-7a2dc4c9a5cc7878-6b6381d96260933d}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-7a2dc4c9a5cc7878-6b6381d96260933d}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-7a2dc4c9a5cc7878-6b6381d96260933d"
+type = "paragraph"
+origin = '''
+**打印后关机**：开启"打完关机"后，Panda PWR V2 会在检测到已绑定的打印机完成打印时自动关闭 AC 输出，节省能源。
+'''
+translate = '''
+**Automatic Post-Print Shutdown**: With "Shutdown after complete" enabled, Panda PWR V2 turns off the AC output when it detects that the bound printer has finished printing, saving energy.
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-a9b5168a6cc2e14b"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-a9b5168a6cc2e14b-c18f9361d06d2337}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-a9b5168a6cc2e14b-c18f9361d06d2337}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-a9b5168a6cc2e14b-c18f9361d06d2337"
+type = "paragraph"
+origin = '''
+**独立 USB 供电控制**：支持分别控制 USB-A 和 USB-C 输出，方便灵活地管理打印机配件的供电。
+'''
+translate = '''
+**Independent USB Power Control**: Control the USB-A and USB-C ports independently to manage accessory power more flexibly.
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-6761753126ad3631"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-6761753126ad3631-20edd7f300ec68db}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-6761753126ad3631-20edd7f300ec68db}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-6761753126ad3631-20edd7f300ec68db"
+type = "paragraph"
+origin = '''
+**多重保护，性能增强**：与 Panda PWR 相比，硬件和软件均进行了升级，内置过流，过压和短路保护，带来更佳的用户体验。
+'''
+translate = '''
+**Upgraded Performance & Protection**: Enhanced hardware and software improve performance and provide built-in overcurrent, overvoltage, and short-circuit protection for reliable operation.
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-820d53d228981020"
+type = "listItem"
+composite = true
+origin = '''
+- {{24dcbb9a684445a4-820d53d228981020-620ca8770fca3496}}
+'''
+translate = '''
+- {{24dcbb9a684445a4-820d53d228981020-620ca8770fca3496}}
+'''
+
+[[block]]
+key = "24dcbb9a684445a4-820d53d228981020-620ca8770fca3496"
+type = "paragraph"
+origin = '''
+**Panda Touch 集成**：需要 Panda Touch 固件 V1.0.8.1 或更高版本。
+'''
+translate = '''
+**Panda Touch Integration**: Requires Panda Touch firmware V1.0.8.1 or later.
+'''
+
+[[block]]
+key = "0758d0bfd4a480ee"
+type = "heading"
+origin = '''
+## 按键功能描述
+'''
+translate = '''
+## Button Functions
+'''
+
+[[block]]
+key = "93ea0581ef222ca7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-buttons.webp').default}
+    alt="image"
+    width="85%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-buttons.webp').default}
+    alt="image"
+    width="85%"
+/>
+'''
+
+[[block]]
+key = "4fcd9acbf9e791e7"
+type = "table"
+origin = '''
+| 按键 | 操作 | 功能 |
+| --- | --- | --- |
+| USB-A | 短按 | 切换 USB-A 输出的开关状态 |
+| USB-C | 短按 | 切换 USB-C 输出的开关状态 |
+| AC（电源） | 短按 | 开启 AC 输出 |
+| AC（电源） | 双击 | 关闭 AC 输出 |
+| SET | 长按约 3 秒，蓝灯开始呼吸后松开 | 开启 Panda Touch 配对窗口；需要设备已连接 Wi-Fi 并获得 IP 地址 |
+| SET | 持续按住约 8 秒 | 触发恢复出厂设置 |
+'''
+translate = '''
+| Button | Action | Function |
+| --- | --- | --- |
+| USB-A | Press | Turns the USB-A output on or off |
+| USB-C | Press | Turns the USB-C output on or off |
+| AC (Power) | Press | Turns on the AC output |
+| AC (Power) | Press twice | Turns off the AC output |
+| SET | Press and hold for about 3 seconds, then release when the LED starts pulsing blue | Enables Panda Touch pairing. The device must already be connected to Wi-Fi and have an IP address. |
+| SET | Press and hold for about 8 seconds | Restores factory settings |
+'''
+
+[[block]]
+key = "75316d8e6a9efd52"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[上电和重启]
+
+{{75316d8e6a9efd52-cbb01315f7f62aac}}
+
+:::
+'''
+translate = '''
+:::warning[Startup and Restart Precautions]
+
+{{75316d8e6a9efd52-cbb01315f7f62aac}}
+
+:::
+'''
+
+[[block]]
+key = "75316d8e6a9efd52-cbb01315f7f62aac"
+type = "paragraph"
+origin = '''
+当前固件在设备上电或重启后默认开启 AC，USB-A，USB-C 输出。执行固件更新，恢复出厂设置或其他需要重启的操作前，请确认连接的设备可以接受重新通电。
+'''
+translate = '''
+With the current firmware, the AC, USB-A, and USB-C outputs turn on by default whenever the device powers on or restarts. Before updating the firmware, restoring factory settings, or performing any other operation that requires a restart, make sure the connected equipment can safely receive power again.
+'''
+
+[[block]]
+key = "47e23cc1f92bab93"
+type = "heading"
+origin = '''
+## RGB 状态指示灯
+'''
+translate = '''
+## RGB Status LED
+'''
+
+[[block]]
+key = "7eda3927b83cbdef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-rgb-indicator.webp').default}
+    alt="image"
+    width="85%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-rgb-indicator-en.webp').default}
+    alt="image"
+    width="85%"
+/>
+'''
+
+[[block]]
+key = "cee02a83c4bea97d"
+type = "table"
+origin = '''
+| 灯效 | 含义 |
+| --- | --- |
+| 蓝色常亮 | 启动后或解除配对后的待连接状态 |
+| 蓝色呼吸 | Panda Touch 配对窗口已开启 |
+| 绿色常亮 | 正在与 Panda Touch 正常通信 |
+| 绿色闪烁 | 已建立过的 Panda Touch 通信中断 |
+| 橙色呼吸 | 固件更新状态 |
+| 红色呼吸 | 通过按键触发恢复出厂设置 |
+| 红色常亮 | 设备异常提示，需要检查设备状态 |
+'''
+translate = '''
+| LED Pattern | Indication |
+| --- | --- |
+| Steady blue | Waiting for a connection after startup or unpairing |
+| Pulsing blue | Ready to pair with Panda Touch. |
+| Steady green | Communicating normally with Panda Touch |
+| Flashing green | A previously established connection to Panda Touch has been interrupted |
+| Pulsing orange | Firmware update in progress |
+| Pulsing red | A factory reset has been triggered using the SET button |
+| Steady red | Device error; check the device status |
+'''
+
+[[block]]
+key = "64e9c0853a2200ef"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{64e9c0853a2200ef-b0b0f6274d38414f}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{64e9c0853a2200ef-b0b0f6274d38414f}}
+
+:::
+'''
+
+[[block]]
+key = "64e9c0853a2200ef-b0b0f6274d38414f"
+type = "paragraph"
+origin = '''
+绿色灯效反映的是 Panda Touch 通信状态。Wi-Fi，打印机和 Home Assistant 的连接情况，请分别在对应页面查看。
+'''
+translate = '''
+The green LED indicates the communication status between Panda PWR V2 and Panda Touch. Check the Wi-Fi, Printer, and Home Assistant pages to view the connection status of those services.
+'''
+
+[[block]]
+key = "4e219865a1c063d8"
+type = "heading"
+origin = '''
+## 首次配置说明
+'''
+translate = '''
+## Initial Setup
+'''
+
+[[block]]
+key = "4d53cb6cb4050af0"
+type = "heading"
+origin = '''
+### 访问 Web UI
+'''
+translate = '''
+### Access the Web UI
+'''
+
+[[block]]
+key = "a9f1931b8a359257"
+type = "list"
+composite = true
+origin = '''
+{{a9f1931b8a359257-24224953f611ee65}}
+
+{{a9f1931b8a359257-13c648278e6a209b}}
+
+{{a9f1931b8a359257-b794e65479075c97}}
+'''
+translate = '''
+{{a9f1931b8a359257-24224953f611ee65}}
+
+{{a9f1931b8a359257-13c648278e6a209b}}
+
+{{a9f1931b8a359257-b794e65479075c97}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-24224953f611ee65"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a9f1931b8a359257-24224953f611ee65-96d6f4739d82e593}}
+'''
+translate = '''
+1. {{a9f1931b8a359257-24224953f611ee65-96d6f4739d82e593}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-24224953f611ee65-96d6f4739d82e593"
+type = "paragraph"
+origin = '''
+为 Panda PWR V2 上电，等待设备启动。
+'''
+translate = '''
+Power on Panda PWR V2 and wait for it to start.
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a9f1931b8a359257-13c648278e6a209b-af75750611361357}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-0289711c0374ddaf}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-6d1ea2bb74f4d0b3}}
+'''
+translate = '''
+2. {{a9f1931b8a359257-13c648278e6a209b-af75750611361357}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-0289711c0374ddaf}}
+
+    {{a9f1931b8a359257-13c648278e6a209b-6d1ea2bb74f4d0b3}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-af75750611361357"
+type = "paragraph"
+origin = '''
+在手机或电脑的 Wi-Fi 设置中，连接 Panda PWR V2 的 AP 热点。首次使用或恢复出厂设置后，默认信息如下：
+'''
+translate = '''
+Open the Wi-Fi settings on your phone or computer and connect to the Panda PWR V2 access point (AP). On first use or after a factory reset, use these default settings:
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb"
+type = "list"
+composite = true
+origin = '''
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769}}
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e}}
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6}}
+'''
+translate = '''
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769}}
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e}}
+{{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769"
+type = "listItem"
+composite = true
+origin = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769-f6c912da424590b3}}
+'''
+translate = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769-f6c912da424590b3}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-adc9c9d1f149e769-f6c912da424590b3"
+type = "paragraph"
+origin = '''
+Wi-Fi 名称：`Panda_PWR_V2_XXXXXXXXXXXX`
+'''
+translate = '''
+Wi-Fi Name: `Panda_PWR_V2_XXXXXXXXXXXX`
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e"
+type = "listItem"
+composite = true
+origin = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e-48633f163efeb5bf}}
+'''
+translate = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e-48633f163efeb5bf}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-1e3a626807c94f0e-48633f163efeb5bf"
+type = "paragraph"
+origin = '''
+Wi-Fi 密码：`987654321`
+'''
+translate = '''
+Wi-Fi Password: `987654321`
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6"
+type = "listItem"
+composite = true
+origin = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6-ff7be49822056fb2}}
+'''
+translate = '''
+- {{a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6-ff7be49822056fb2}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-4d2fed09c8bc36cb-a0d0d60f89fe49f6-ff7be49822056fb2"
+type = "paragraph"
+origin = '''
+默认访问地址：[`http://192.168.254.1`](http://192.168.254.1)
+'''
+translate = '''
+Default Address: [`http://192.168.254.1`](http://192.168.254.1)
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-0289711c0374ddaf"
+type = "paragraph"
+origin = '''
+`XXXXXXXXXXXX` 为设备 MAC 地址对应的标识。附近有多台设备时，请核对所连接的热点。
+'''
+translate = '''
+Note: `XXXXXXXXXXXX` is an identifier based on the device's MAC address. If multiple devices are nearby, make sure you connect to the correct access point.
+'''
+
+[[block]]
+key = "a9f1931b8a359257-13c648278e6a209b-6d1ea2bb74f4d0b3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-connect-to-ap.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '21rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-connect-to-ap.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '21rem'}}
+/>
+'''
+
+[[block]]
+key = "a9f1931b8a359257-b794e65479075c97"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a9f1931b8a359257-b794e65479075c97-0155dbe31d17e13e}}
+'''
+translate = '''
+3. {{a9f1931b8a359257-b794e65479075c97-0155dbe31d17e13e}}
+'''
+
+[[block]]
+key = "a9f1931b8a359257-b794e65479075c97-0155dbe31d17e13e"
+type = "paragraph"
+origin = '''
+连接热点后，如果手机提示需要登录或认证，点击提示打开 Web UI。如果没有自动弹出页面，请在浏览器地址栏输入 [`http://192.168.254.1`](http://192.168.254.1)。
+'''
+translate = '''
+After connecting to the access point, tap the sign-in or authentication notification on your phone, if one appears, to open the Web UI. If the page does not open automatically, enter [`http://192.168.254.1`](http://192.168.254.1) in your browser's address bar.
+'''
+
+[[block]]
+key = "509c8a34e55ac436"
+type = "admonition"
+composite = true
+origin = '''
+:::tip
+
+{{509c8a34e55ac436-9475bc855d79b303}}
+
+:::
+'''
+translate = '''
+:::tip
+
+{{509c8a34e55ac436-9475bc855d79b303}}
+
+:::
+'''
+
+[[block]]
+key = "509c8a34e55ac436-9475bc855d79b303"
+type = "paragraph"
+origin = '''
+设备热点用于访问 Panda PWR V2，手机可能提示此 Wi-Fi 无法访问互联网。配置期间请保持连接该热点；如果手机自动切换了网络，请重新连接。
+'''
+translate = '''
+The device's Wi-Fi access point lets you access and configure Panda PWR V2. Your phone may indicate that the network has no internet access. Stay connected to it during setup. If your phone automatically switches to another Wi-Fi network, reconnect to the device's access point.
+'''
+
+[[block]]
+key = "464772bde49ac1a1"
+type = "heading"
+origin = '''
+### 选择语言并连接 Wi-Fi
+'''
+translate = '''
+### Select a Language and Connect to Wi-Fi
+'''
+
+[[block]]
+key = "f303bd34523f7233"
+type = "list"
+composite = true
+origin = '''
+{{f303bd34523f7233-05726845fd6294e5}}
+
+{{f303bd34523f7233-43eb11197bb66884}}
+
+{{f303bd34523f7233-ea894120627c8015}}
+
+{{f303bd34523f7233-bcdbd12d907f5373}}
+
+{{f303bd34523f7233-926440cecc494538}}
+
+{{f303bd34523f7233-b74381b467353b21}}
+'''
+translate = '''
+{{f303bd34523f7233-05726845fd6294e5}}
+
+{{f303bd34523f7233-43eb11197bb66884}}
+
+{{f303bd34523f7233-ea894120627c8015}}
+
+{{f303bd34523f7233-bcdbd12d907f5373}}
+
+{{f303bd34523f7233-926440cecc494538}}
+
+{{f303bd34523f7233-b74381b467353b21}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-05726845fd6294e5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f303bd34523f7233-05726845fd6294e5-6bb71fd44be51658}}
+
+    {{f303bd34523f7233-05726845fd6294e5-c6dcd5f091802acf}}
+'''
+translate = '''
+1. {{f303bd34523f7233-05726845fd6294e5-6bb71fd44be51658}}
+
+    {{f303bd34523f7233-05726845fd6294e5-c6dcd5f091802acf}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-05726845fd6294e5-6bb71fd44be51658"
+type = "paragraph"
+origin = '''
+首次进入 Web UI 后，选择"简体中文"或"English"，点击"下一步"。
+'''
+translate = '''
+When you open the Web UI for the first time, select Simplified Chinese or English, then tap Next.
+'''
+
+[[block]]
+key = "f303bd34523f7233-05726845fd6294e5-c6dcd5f091802acf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-select-language.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-select-language-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "f303bd34523f7233-43eb11197bb66884"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f303bd34523f7233-43eb11197bb66884-50b8eed51155f8c9}}
+'''
+translate = '''
+2. {{f303bd34523f7233-43eb11197bb66884-50b8eed51155f8c9}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-43eb11197bb66884-50b8eed51155f8c9"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面中，选择 Panda PWR V2 要连接的 Wi-Fi。需要使用打印机联动时，请将设备连接到与打印机相同的局域网。
+'''
+translate = '''
+On the Wi-Fi page, select the network you want Panda PWR V2 to connect to. For printer integration, connect Panda PWR V2 to the same local network as the printer.
+'''
+
+[[block]]
+key = "f303bd34523f7233-ea894120627c8015"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f303bd34523f7233-ea894120627c8015-faa89a84b0c246fe}}
+'''
+translate = '''
+3. {{f303bd34523f7233-ea894120627c8015-faa89a84b0c246fe}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-ea894120627c8015-faa89a84b0c246fe"
+type = "paragraph"
+origin = '''
+如果列表中没有目标网络，点击"扫描"，等待扫描结束后重新选择。
+'''
+translate = '''
+If your network does not appear in the list, tap Scan. Wait for the scan to finish, then select your network.
+'''
+
+[[block]]
+key = "f303bd34523f7233-bcdbd12d907f5373"
+type = "listItem"
+composite = true
+origin = '''
+4. {{f303bd34523f7233-bcdbd12d907f5373-6f34f47294e58c96}}
+
+    {{f303bd34523f7233-bcdbd12d907f5373-c556510c0b3dcee0}}
+'''
+translate = '''
+4. {{f303bd34523f7233-bcdbd12d907f5373-6f34f47294e58c96}}
+
+    {{f303bd34523f7233-bcdbd12d907f5373-c556510c0b3dcee0}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-bcdbd12d907f5373-6f34f47294e58c96"
+type = "paragraph"
+origin = '''
+输入 Wi-Fi 密码，点击"连接"。
+'''
+translate = '''
+Enter the Wi-Fi password and tap Connect.
+'''
+
+[[block]]
+key = "f303bd34523f7233-bcdbd12d907f5373-c556510c0b3dcee0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-setup.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-setup-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "f303bd34523f7233-926440cecc494538"
+type = "listItem"
+composite = true
+origin = '''
+5. {{f303bd34523f7233-926440cecc494538-5f3e74caa6260089}}
+'''
+translate = '''
+5. {{f303bd34523f7233-926440cecc494538-5f3e74caa6260089}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-926440cecc494538-5f3e74caa6260089"
+type = "paragraph"
+origin = '''
+等到出现 Wi-Fi 连接成功提示。点击"绑定打印机"进入打印机页面，或点击"取消"留在 Wi-Fi 页面。
+'''
+translate = '''
+Wait for the Wi-Fi connection confirmation. Tap Binding to open the Printer page, or tap Cancel to remain on the Wi-Fi page.
+'''
+
+[[block]]
+key = "f303bd34523f7233-b74381b467353b21"
+type = "listItem"
+composite = true
+origin = '''
+6. {{f303bd34523f7233-b74381b467353b21-265ed7cee757cb38}}
+
+    {{f303bd34523f7233-b74381b467353b21-2062eff721755dbc}}
+'''
+translate = '''
+6. {{f303bd34523f7233-b74381b467353b21-265ed7cee757cb38}}
+
+    {{f303bd34523f7233-b74381b467353b21-2062eff721755dbc}}
+'''
+
+[[block]]
+key = "f303bd34523f7233-b74381b467353b21-265ed7cee757cb38"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面记录设备获得的 IP 地址，后续可以使用同一局域网中的手机或电脑访问该地址。
+'''
+translate = '''
+On the Wi-Fi page, note the IP address assigned to Panda PWR V2. You can use this address to access the device later from a phone or computer on the same local network.
+'''
+
+[[block]]
+key = "f303bd34523f7233-b74381b467353b21-2062eff721755dbc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-connected.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-connected-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "29341d177bf25268"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[连接失败时]
+
+{{29341d177bf25268-63b560a989716203}}
+
+:::
+'''
+translate = '''
+:::tip[Connection Failed]
+
+{{29341d177bf25268-63b560a989716203}}
+
+:::
+'''
+
+[[block]]
+key = "29341d177bf25268-63b560a989716203"
+type = "paragraph"
+origin = '''
+如果提示密码错误，请重新输入密码；如果提示连接超时，请检查路由器是否正常，设备是否处于信号覆盖范围内，再重新连接。
+'''
+translate = '''
+If the password is incorrect, enter it again. If the connection times out, check that your router is working and that Panda PWR V2 is within Wi-Fi range, then try connecting again.
+'''
+
+[[block]]
+key = "1f31d3d3054057f7"
+type = "heading"
+origin = '''
+### 绑定拓竹打印机
+'''
+translate = '''
+### Bind a Bambu Lab Printer
+'''
+
+[[block]]
+key = "d33a87da296e0153"
+type = "list"
+composite = true
+origin = '''
+{{d33a87da296e0153-a833261cd0940d36}}
+
+{{d33a87da296e0153-72e21f99331b5fad}}
+
+{{d33a87da296e0153-515a22eefcc71941}}
+
+{{d33a87da296e0153-7804d73b7314fd2e}}
+
+{{d33a87da296e0153-7cd76d049f937e2b}}
+'''
+translate = '''
+{{d33a87da296e0153-a833261cd0940d36}}
+
+{{d33a87da296e0153-72e21f99331b5fad}}
+
+{{d33a87da296e0153-515a22eefcc71941}}
+
+{{d33a87da296e0153-7804d73b7314fd2e}}
+
+{{d33a87da296e0153-7cd76d049f937e2b}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-a833261cd0940d36"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d33a87da296e0153-a833261cd0940d36-3a98a8b1bbe961f5}}
+'''
+translate = '''
+1. {{d33a87da296e0153-a833261cd0940d36-3a98a8b1bbe961f5}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-a833261cd0940d36-3a98a8b1bbe961f5"
+type = "paragraph"
+origin = '''
+确认打印机已开机并接入网络，Panda PWR V2 与打印机之间可以正常进行局域网通信。
+'''
+translate = '''
+Make sure the printer is powered on and connected to the network. Panda PWR V2 must also be able to communicate with the printer over the local network.
+'''
+
+[[block]]
+key = "d33a87da296e0153-72e21f99331b5fad"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d33a87da296e0153-72e21f99331b5fad-cd8efc6ac7d19fc0}}
+'''
+translate = '''
+2. {{d33a87da296e0153-72e21f99331b5fad-cd8efc6ac7d19fc0}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-72e21f99331b5fad-cd8efc6ac7d19fc0"
+type = "paragraph"
+origin = '''
+在 Web UI 底部点击打印机，进入"绑定拓竹打印机"页面。
+'''
+translate = '''
+At the bottom of the Web UI, tap Printer to open the Bind to Bambu Printer page.
+'''
+
+[[block]]
+key = "d33a87da296e0153-515a22eefcc71941"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d33a87da296e0153-515a22eefcc71941-4401659fdd10e428}}
+'''
+translate = '''
+3. {{d33a87da296e0153-515a22eefcc71941-4401659fdd10e428}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-515a22eefcc71941-4401659fdd10e428"
+type = "paragraph"
+origin = '''
+点击"扫描"，等待列表更新，然后在"选择打印机"中选择目标打印机。
+'''
+translate = '''
+Tap Scan and wait for the list to update. Then select your printer from the Printer Select list.
+'''
+
+[[block]]
+key = "d33a87da296e0153-7804d73b7314fd2e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{d33a87da296e0153-7804d73b7314fd2e-a35d3b1bd3f82b9d}}
+
+    {{d33a87da296e0153-7804d73b7314fd2e-8db12f8c3efcd677}}
+'''
+translate = '''
+4. {{d33a87da296e0153-7804d73b7314fd2e-a35d3b1bd3f82b9d}}
+
+    {{d33a87da296e0153-7804d73b7314fd2e-8db12f8c3efcd677}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-7804d73b7314fd2e-a35d3b1bd3f82b9d"
+type = "paragraph"
+origin = '''
+核对自动填入的"打印机 SN 码"和"打印机 IP"，填写该打印机的"打印机访问码"。如信息有变化，请先修正对应输入框。
+'''
+translate = '''
+Check the automatically populated Printer SN and Printer IP fields. Then enter the printer's access code in the Access Code field. If any information is incorrect or has changed, update the relevant field.
+'''
+
+[[block]]
+key = "d33a87da296e0153-7804d73b7314fd2e-8db12f8c3efcd677"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-printer-binding.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-printer-binding-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "d33a87da296e0153-7cd76d049f937e2b"
+type = "listItem"
+composite = true
+origin = '''
+5. {{d33a87da296e0153-7cd76d049f937e2b-60e6d955fbec2241}}
+
+    {{d33a87da296e0153-7cd76d049f937e2b-7a57e82c4538d495}}
+'''
+translate = '''
+5. {{d33a87da296e0153-7cd76d049f937e2b-60e6d955fbec2241}}
+
+    {{d33a87da296e0153-7cd76d049f937e2b-7a57e82c4538d495}}
+'''
+
+[[block]]
+key = "d33a87da296e0153-7cd76d049f937e2b-60e6d955fbec2241"
+type = "paragraph"
+origin = '''
+点击"绑定"，等待"绑定成功"提示。成功后，操作按钮会变为"解绑"。
+'''
+translate = '''
+Tap Bind and wait for the Binding successful message. When binding is complete, the button changes to Unbind.
+'''
+
+[[block]]
+key = "d33a87da296e0153-7cd76d049f937e2b-7a57e82c4538d495"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-printer-binding-success.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-printer-binding-success-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "6b6284b132cc0b75"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[访问码和扫描]
+
+{{6b6284b132cc0b75-17c0576d5a801f03}}
+
+{{6b6284b132cc0b75-7e4503c82f78f6f4}}
+
+:::
+'''
+translate = '''
+:::tip[Access Code and Scanning]
+
+{{6b6284b132cc0b75-17c0576d5a801f03}}
+
+{{6b6284b132cc0b75-7e4503c82f78f6f4}}
+
+:::
+'''
+
+[[block]]
+key = "6b6284b132cc0b75-17c0576d5a801f03"
+type = "paragraph"
+origin = '''
+打印机访问码应从对应打印机的网络或局域网设置中确认，它不是路由器的 Wi-Fi 密码。打印机上具体菜单位置可能随型号和固件版本而有差异。
+'''
+translate = '''
+Find the printer's access code in its network or LAN settings. This is not the router's Wi-Fi password. The menu location may vary depending on the printer model and firmware version.
+'''
+
+[[block]]
+key = "6b6284b132cc0b75-7e4503c82f78f6f4"
+type = "paragraph"
+origin = '''
+如果扫描不到打印机，请先检查两台设备是否处于同一局域网，以及路由器是否限制了设备之间的通信，再重新扫描。
+'''
+translate = '''
+If the scan does not find the printer, make sure both devices are on the same local network and that your router allows them to communicate. Then scan again.
+'''
+
+[[block]]
+key = "7b702be8fd106ded"
+type = "heading"
+origin = '''
+### 配置完成后访问设备
+'''
+translate = '''
+### Access the Device after Setup
+'''
+
+[[block]]
+key = "a8a1a783dbccf56e"
+type = "paragraph"
+origin = '''
+完成配网后，可以通过以下方式访问 Web UI：
+'''
+translate = '''
+After connecting Panda PWR V2 to Wi-Fi, you can access the Web UI using any of the following methods:
+'''
+
+[[block]]
+key = "940fbbbc363588f5"
+type = "table"
+origin = '''
+| 访问方式 | 操作 |
+| --- | --- |
+| 局域网 IP | 手机或电脑与 Panda PWR V2 处于同一局域网，在浏览器中输入 Wi-Fi 页面显示的 IP 地址 |
+| 主机名 | 使用默认主机名时，访问 [`http://pandapwrV2.local`](http://pandapwrV2.local) |
+| AP 热点 | 热点开启时，连接设备热点，再访问热点 IP；默认是 [`http://192.168.254.1`](http://192.168.254.1) |
+'''
+translate = '''
+| Access Method | Instructions |
+| --- | --- |
+| Local IP Address | Connect your phone or computer to the same local network as Panda PWR V2, then enter the IP address shown on the Wi-Fi page in your browser. |
+| Host Name | If you are using the default host name, open [`http://pandapwrV2.local`](http://pandapwrV2.local) |
+| Access Point (AP) | If the access point is enabled, connect to it and open its IP address. The default is [`http://192.168.254.1`](http://192.168.254.1) |
+'''
+
+[[block]]
+key = "df637b12bd6587ef"
+type = "paragraph"
+origin = '''
+主机名无法访问时，请改用 IP 地址。已经修改过热点 IP 或主机名的设备，应使用修改后的地址。
+'''
+translate = '''
+If the host name does not work, use the IP address instead. If you have changed the host name or access point IP address, use the updated value.
+'''
+
+[[block]]
+key = "46bf399f57ad2399"
+type = "heading"
+origin = '''
+## 电源
+'''
+translate = '''
+## Power
+'''
+
+[[block]]
+key = "d37bccad6d214fa5"
+type = "heading"
+origin = '''
+### 查看电源数据
+'''
+translate = '''
+### View Power Data
+'''
+
+[[block]]
+key = "78e4be9c5a7632a5"
+type = "table"
+origin = '''
+| 数据 | 单位 |
+| --- | --- |
+| 电压 | V |
+| 电流 | A |
+| 功率 | W |
+| 累计用电量 | kWh |
+'''
+translate = '''
+| Measurement | Unit |
+| --- | --- |
+| Voltage | V |
+| Current | A |
+| Power | W |
+| Energy Consumption | kWh |
+'''
+
+[[block]]
+key = "df97fb85bfb5d9fe"
+type = "paragraph"
+origin = '''
+累计用电量以 kWh（千瓦时）为单位。Web UI，看板和 Panda Touch 的 PWR 数据页面显示三位小数，例如 1.234 kWh。
+'''
+translate = '''
+Energy consumption is measured in kilowatt-hours (kWh). The Web UI, Dashboard, and Panda Touch PWR data pages display three decimal places (for example, 1.234 kWh).
+'''
+
+[[block]]
+key = "2a142e54c779f609"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-power-dashboard.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-power-dashboard-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "98c5d6b4f76ff97d"
+type = "heading"
+origin = '''
+### 开关控制
+'''
+translate = '''
+### Output Control
+'''
+
+[[block]]
+key = "4da5c592b86e7b96"
+type = "list"
+composite = true
+origin = '''
+{{4da5c592b86e7b96-74410dfc701c7f47}}
+{{4da5c592b86e7b96-12aa43503dfbc0cf}}
+{{4da5c592b86e7b96-59cf224d8091b626}}
+'''
+translate = '''
+{{4da5c592b86e7b96-74410dfc701c7f47}}
+{{4da5c592b86e7b96-12aa43503dfbc0cf}}
+{{4da5c592b86e7b96-59cf224d8091b626}}
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-74410dfc701c7f47"
+type = "listItem"
+composite = true
+origin = '''
+- {{4da5c592b86e7b96-74410dfc701c7f47-eb453b2234315945}}
+'''
+translate = '''
+- {{4da5c592b86e7b96-74410dfc701c7f47-eb453b2234315945}}
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-74410dfc701c7f47-eb453b2234315945"
+type = "paragraph"
+origin = '''
+点击"电源"图标，控制 AC 输出。关闭时会弹出"是否要关闭电源？"，点击"是"执行。
+'''
+translate = '''
+Tap the Power icon to control the AC output. When you turn it off, the "Turn off the power?" confirmation dialog appears. Tap Yes to confirm.
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-12aa43503dfbc0cf"
+type = "listItem"
+composite = true
+origin = '''
+- {{4da5c592b86e7b96-12aa43503dfbc0cf-5b143f5a9ca96101}}
+'''
+translate = '''
+- {{4da5c592b86e7b96-12aa43503dfbc0cf-5b143f5a9ca96101}}
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-12aa43503dfbc0cf-5b143f5a9ca96101"
+type = "paragraph"
+origin = '''
+点击 A-1 图标，切换 USB-A 输出。
+'''
+translate = '''
+Tap the A-1 icon to turn the USB-A output on or off.
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-59cf224d8091b626"
+type = "listItem"
+composite = true
+origin = '''
+- {{4da5c592b86e7b96-59cf224d8091b626-a48be45c206f2656}}
+'''
+translate = '''
+- {{4da5c592b86e7b96-59cf224d8091b626-a48be45c206f2656}}
+'''
+
+[[block]]
+key = "4da5c592b86e7b96-59cf224d8091b626-a48be45c206f2656"
+type = "paragraph"
+origin = '''
+点击 C-1 图标，切换 USB-C 输出。
+'''
+translate = '''
+Tap the C-1 icon to turn the USB-C output on or off.
+'''
+
+[[block]]
+key = "9596e9fb7eb5b398"
+type = "paragraph"
+origin = '''
+操作后，请等待页面状态更新并确认实际输出状态。
+'''
+translate = '''
+After each action, wait for the status on the page to update, then verify the actual output state.
+'''
+
+[[block]]
+key = "4421b9c62a4c13d4"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[手动关闭 AC 输出]
+
+{{4421b9c62a4c13d4-257137a82330388a}}
+
+:::
+'''
+translate = '''
+:::warning[Manually Turning Off the AC Output]
+
+{{4421b9c62a4c13d4-257137a82330388a}}
+
+:::
+'''
+
+[[block]]
+key = "4421b9c62a4c13d4-257137a82330388a"
+type = "paragraph"
+origin = '''
+手动关闭 AC 会直接切断所连接设备的电源，不会等待打印任务结束。请先确认打印机或其他负载允许断电，再执行操作。
+'''
+translate = '''
+Turning off the AC output manually immediately cuts power to the connected printer; the device does not wait for the print to finish. Before doing so, make sure the printer or other connected equipment can safely be powered off.
+'''
+
+[[block]]
+key = "d02c9ccaf5c582f4"
+type = "heading"
+origin = '''
+### 重置用电量
+'''
+translate = '''
+### Reset Energy Consumption
+'''
+
+[[block]]
+key = "b8c91400cf225db8"
+type = "paragraph"
+origin = '''
+在"电源"页面点击"重置用电量"，按页面提示操作。重置后，累计用电量将清零并重新开始累计。
+'''
+translate = '''
+On the Control page, tap "Reset usage" and follow the on-screen instructions. The energy counter resets to zero and starts measuring energy consumption again.
+'''
+
+[[block]]
+key = "9b379f3c5bde3814"
+type = "heading"
+origin = '''
+### 定时关机
+'''
+translate = '''
+### Timed Shutdown
+'''
+
+[[block]]
+key = "585fb75e9551f240"
+type = "list"
+composite = true
+origin = '''
+{{585fb75e9551f240-024c032be9d2fde9}}
+
+{{585fb75e9551f240-2c37ba95c3bb4b60}}
+
+{{585fb75e9551f240-7f89329a6f51c323}}
+
+{{585fb75e9551f240-383c8d00e12ac8f0}}
+
+{{585fb75e9551f240-65bffa70a3a531f1}}
+
+{{585fb75e9551f240-4a2f4a3db9a42332}}
+'''
+translate = '''
+{{585fb75e9551f240-024c032be9d2fde9}}
+
+{{585fb75e9551f240-2c37ba95c3bb4b60}}
+
+{{585fb75e9551f240-7f89329a6f51c323}}
+
+{{585fb75e9551f240-383c8d00e12ac8f0}}
+
+{{585fb75e9551f240-65bffa70a3a531f1}}
+
+{{585fb75e9551f240-4a2f4a3db9a42332}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-024c032be9d2fde9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{585fb75e9551f240-024c032be9d2fde9-e48ce31457b3b477}}
+'''
+translate = '''
+1. {{585fb75e9551f240-024c032be9d2fde9-e48ce31457b3b477}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-024c032be9d2fde9-e48ce31457b3b477"
+type = "paragraph"
+origin = '''
+确认 AC 输出已开启。
+'''
+translate = '''
+Make sure the AC output is on.
+'''
+
+[[block]]
+key = "585fb75e9551f240-2c37ba95c3bb4b60"
+type = "listItem"
+composite = true
+origin = '''
+2. {{585fb75e9551f240-2c37ba95c3bb4b60-ab22a4e0340e784c}}
+'''
+translate = '''
+2. {{585fb75e9551f240-2c37ba95c3bb4b60-ab22a4e0340e784c}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-2c37ba95c3bb4b60-ab22a4e0340e784c"
+type = "paragraph"
+origin = '''
+点击"定时关机"，设置倒计时的小时数，分钟数和秒数。默认时间为 30 分钟，网页会将不足 1 分钟的输入调整为 1 分钟。
+'''
+translate = '''
+Tap Start shutdown timer. In the Shutdown timer dialog, set the countdown in hours, minutes, and seconds. The default duration is 30 minutes. Any value below 1 minute is automatically adjusted to 1 minute.
+'''
+
+[[block]]
+key = "585fb75e9551f240-7f89329a6f51c323"
+type = "listItem"
+composite = true
+origin = '''
+3. {{585fb75e9551f240-7f89329a6f51c323-fc033d9e3d84f710}}
+
+    {{585fb75e9551f240-7f89329a6f51c323-5c35169fe06e19ef}}
+'''
+translate = '''
+3. {{585fb75e9551f240-7f89329a6f51c323-fc033d9e3d84f710}}
+
+    {{585fb75e9551f240-7f89329a6f51c323-5c35169fe06e19ef}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-7f89329a6f51c323-fc033d9e3d84f710"
+type = "paragraph"
+origin = '''
+点击"开启"，返回看板查看剩余时间。
+'''
+translate = '''
+Tap Start, then return to the Dashboard to view the countdown.
+'''
+
+[[block]]
+key = "585fb75e9551f240-7f89329a6f51c323-5c35169fe06e19ef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-setup.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-setup-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "585fb75e9551f240-383c8d00e12ac8f0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{585fb75e9551f240-383c8d00e12ac8f0-67dcb5fa57d3a087}}
+'''
+translate = '''
+4. {{585fb75e9551f240-383c8d00e12ac8f0-67dcb5fa57d3a087}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-383c8d00e12ac8f0-67dcb5fa57d3a087"
+type = "paragraph"
+origin = '''
+运行过程中，点击暂停图标可以暂停计时；再次点击继续图标可继续剩余时间。
+'''
+translate = '''
+While the timer is running, tap the Pause icon to pause the countdown. Tap the Resume icon to continue from the remaining time.
+'''
+
+[[block]]
+key = "585fb75e9551f240-65bffa70a3a531f1"
+type = "listItem"
+composite = true
+origin = '''
+5. {{585fb75e9551f240-65bffa70a3a531f1-014407e607c144d0}}
+'''
+translate = '''
+5. {{585fb75e9551f240-65bffa70a3a531f1-014407e607c144d0}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-65bffa70a3a531f1-014407e607c144d0"
+type = "paragraph"
+origin = '''
+点击停止图标可以取消本次定时关机。需要重新设置时，再次进入"定时关机"。
+'''
+translate = '''
+Tap the Stop icon to cancel the current countdown. To set a new one, tap Start shutdown timer again.
+'''
+
+[[block]]
+key = "585fb75e9551f240-4a2f4a3db9a42332"
+type = "listItem"
+composite = true
+origin = '''
+6. {{585fb75e9551f240-4a2f4a3db9a42332-391368a4c9225698}}
+
+    {{585fb75e9551f240-4a2f4a3db9a42332-8185b6b31b591a5a}}
+
+    {{585fb75e9551f240-4a2f4a3db9a42332-3d84c0e5a3904f9a}}
+'''
+translate = '''
+6. {{585fb75e9551f240-4a2f4a3db9a42332-391368a4c9225698}}
+
+    {{585fb75e9551f240-4a2f4a3db9a42332-8185b6b31b591a5a}}
+
+    {{585fb75e9551f240-4a2f4a3db9a42332-3d84c0e5a3904f9a}}
+'''
+
+[[block]]
+key = "585fb75e9551f240-4a2f4a3db9a42332-391368a4c9225698"
+type = "paragraph"
+origin = '''
+当剩余时间减到零时，设备关闭 AC 输出并结束本次计时。
+'''
+translate = '''
+When the countdown reaches zero, Panda PWR V2 turns off the AC output and stops the timer.
+'''
+
+[[block]]
+key = "585fb75e9551f240-4a2f4a3db9a42332-8185b6b31b591a5a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-running.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-running-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "585fb75e9551f240-4a2f4a3db9a42332-3d84c0e5a3904f9a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-paused.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-timer-paused-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "858e533ddde71388"
+type = "admonition"
+composite = true
+origin = '''
+:::note[关闭设置页面与取消倒计时]
+
+{{858e533ddde71388-1ea893944e145469}}
+
+:::
+'''
+translate = '''
+:::note[Closing vs. Canceling]
+
+{{858e533ddde71388-1ea893944e145469}}
+
+:::
+'''
+
+[[block]]
+key = "858e533ddde71388-1ea893944e145469"
+type = "paragraph"
+origin = '''
+时间设置页面中的"关闭"用于退出设置页面。取消已经运行的倒计时，请使用看板上的停止图标。
+'''
+translate = '''
+Close on the time-settings page exits the page. To cancel an active countdown, tap the Stop icon on the Dashboard.
+'''
+
+[[block]]
+key = "db5816d5de808d8d"
+type = "paragraph"
+origin = '''
+Panda PWR V2 本地执行倒计时时，是否继续减少还取决于以下状态。使用 Panda Touch 的温度条件自动断电时，还需要满足后文"按温度条件自动断电"的要求。
+'''
+translate = '''
+When Panda PWR V2 runs the countdown locally, the following states also determine whether the remaining time decreases. If you use temperature-based automatic power-off through Panda Touch, the requirements in "Temperature-Based Automatic Power-Off" also apply.
+'''
+
+[[block]]
+key = "17694bcce9e07456"
+type = "table"
+origin = '''
+| 状态 | 倒计时行为 |
+| --- | --- |
+| 未配置有效的打印机连接信息 | AC 开启且计时已启动时，按设定时间递减；到零后关闭 AC |
+| 已配置打印机，打印机在线且未处于准备，打印或暂停打印状态 | 满足其他计时条件时继续递减 |
+| 已配置打印机，但连接中断 | 剩余时间暂不递减，恢复通信并满足条件后继续 |
+| 打印机处于准备，打印或暂停打印状态 | 剩余时间暂不递减 |
+| AC 已关闭，或用户暂停了倒计时 | 剩余时间暂不递减 |
+'''
+translate = '''
+| Status | Countdown Behavior |
+| --- | --- |
+| No valid printer connection settings are configured | Counts down from the set time while AC is on and the timer is running; turns AC off when the time reaches zero |
+| A printer is configured and online, with no job preparing, printing, or paused | Continues counting down when the other countdown conditions are met |
+| A printer is configured, but its connection is interrupted | Pauses the remaining time; resumes when communication is restored and the conditions are met |
+| The printer is preparing a job, printing, or has a paused print | Pauses the remaining time |
+| AC is off, or the user has paused the countdown | Pauses the remaining time |
+'''
+
+[[block]]
+key = "0d6f4f2b0439228e"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[倒计时的运行条件]
+
+{{0d6f4f2b0439228e-e928d88bb23cbed3}}
+
+{{0d6f4f2b0439228e-c0c2640149210cae}}
+
+:::
+'''
+translate = '''
+:::warning[Countdown Conditions]
+
+{{0d6f4f2b0439228e-e928d88bb23cbed3}}
+
+{{0d6f4f2b0439228e-c0c2640149210cae}}
+
+:::
+'''
+
+[[block]]
+key = "0d6f4f2b0439228e-e928d88bb23cbed3"
+type = "paragraph"
+origin = '''
+未配置打印机时，设备无法根据打印状态延后倒计时关机，请自行确认所连接设备允许在计时结束后断电。
+'''
+translate = '''
+When no printer is configured, the device cannot delay countdown shutdown based on print status. Make sure the connected equipment can be powered off when the countdown ends.
+'''
+
+[[block]]
+key = "0d6f4f2b0439228e-c0c2640149210cae"
+type = "paragraph"
+origin = '''
+如果希望打印结束后继续保持一段通电时间，请使用定时关机，并关闭"打完关机"，避免另一个关机条件先触发。单独使用设备端的定时关机不以喷嘴或腔体温度作为开始计时条件；需要温度条件时，请使用后文介绍的 Panda Touch 自动断电功能。
+'''
+translate = '''
+To keep the printer powered on for a set period after printing is complete, use Shutdown timer and disable Shutdown after complete. Otherwise, the latter feature may turn off the power first. The Shutdown timer feature does not use nozzle or chamber temperature to determine when to begin the countdown. For temperature-based control, use the Panda Touch automatic power-off feature described later in this manual.
+'''
+
+[[block]]
+key = "ad41dfbcaf4140b5"
+type = "admonition"
+composite = true
+origin = '''
+:::note[多个控制端共用倒计时]
+
+{{ad41dfbcaf4140b5-473aa80be6ae169f}}
+
+{{ad41dfbcaf4140b5-5b737493924c492e}}
+
+:::
+'''
+translate = '''
+:::note[Countdown Synchronization]
+
+{{ad41dfbcaf4140b5-473aa80be6ae169f}}
+
+{{ad41dfbcaf4140b5-5b737493924c492e}}
+
+:::
+'''
+
+[[block]]
+key = "ad41dfbcaf4140b5-473aa80be6ae169f"
+type = "paragraph"
+origin = '''
+Web UI，Home Assistant 和 Panda Touch 共用同一组倒计时设置与状态。在任一端修改目标时间，都会重新设置剩余时间；暂停或停止也会影响其他端。停止倒计时会同时关闭自动断电。
+'''
+translate = '''
+The Web UI, Home Assistant, and Panda Touch share the same countdown settings and status. Changing the target time in any interface resets the remaining time. Pausing or stopping the countdown also updates the other interfaces. Stopping the countdown also disables automatic power-off.
+'''
+
+[[block]]
+key = "ad41dfbcaf4140b5-5b737493924c492e"
+type = "paragraph"
+origin = '''
+Panda Touch 已启用 Panda PWR 功能并保持通信时，也会根据打印状态和温度条件管理倒计时。使用 Panda Touch 的温度条件自动断电时，请在 Panda Touch 中完成设置，避免同时从 Web UI 或 Home Assistant 启动，继续或修改倒计时。
+'''
+translate = '''
+When Panda PWR is enabled on Panda Touch and communication between the devices is maintained, Panda Touch also manages the countdown based on print status and temperature conditions. When using temperature-based automatic power-off, configure and manage the countdown directly through Panda Touch. Avoid starting, resuming, or adjusting the countdown through the Web UI or Home Assistant at the same time.
+'''
+
+[[block]]
+key = "da7b4efe3bd98bfe"
+type = "heading"
+origin = '''
+## 打印机联动
+'''
+translate = '''
+## Printer Integration
+'''
+
+[[block]]
+key = "c62cbb625257668a"
+type = "heading"
+origin = '''
+### 打完关机
+'''
+translate = '''
+### Shutdown after Printing
+'''
+
+[[block]]
+key = "8f5235bd914e4aff"
+type = "list"
+composite = true
+origin = '''
+{{8f5235bd914e4aff-8199ab161fbf89b2}}
+
+{{8f5235bd914e4aff-7dbbe1fd58ed5d80}}
+
+{{8f5235bd914e4aff-3c907bd5843b5ce7}}
+'''
+translate = '''
+{{8f5235bd914e4aff-8199ab161fbf89b2}}
+
+{{8f5235bd914e4aff-7dbbe1fd58ed5d80}}
+
+{{8f5235bd914e4aff-3c907bd5843b5ce7}}
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-8199ab161fbf89b2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8f5235bd914e4aff-8199ab161fbf89b2-8f3f25162dca7b8b}}
+'''
+translate = '''
+1. {{8f5235bd914e4aff-8199ab161fbf89b2-8f3f25162dca7b8b}}
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-8199ab161fbf89b2-8f3f25162dca7b8b"
+type = "paragraph"
+origin = '''
+先完成拓竹打印机绑定，并确认连接正常。
+'''
+translate = '''
+First, bind a Bambu Lab printer and confirm that the connection is working.
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-7dbbe1fd58ed5d80"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8f5235bd914e4aff-7dbbe1fd58ed5d80-4c1a0c4dc3701b4a}}
+'''
+translate = '''
+2. {{8f5235bd914e4aff-7dbbe1fd58ed5d80-4c1a0c4dc3701b4a}}
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-7dbbe1fd58ed5d80-4c1a0c4dc3701b4a"
+type = "paragraph"
+origin = '''
+在"电源"页面开启"打完关机"。
+'''
+translate = '''
+Enable Shutdown after complete on the Control page.
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-3c907bd5843b5ce7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8f5235bd914e4aff-3c907bd5843b5ce7-36262930f685686c}}
+
+    {{8f5235bd914e4aff-3c907bd5843b5ce7-825378d459020cae}}
+'''
+translate = '''
+3. {{8f5235bd914e4aff-3c907bd5843b5ce7-36262930f685686c}}
+
+    {{8f5235bd914e4aff-3c907bd5843b5ce7-825378d459020cae}}
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-3c907bd5843b5ce7-36262930f685686c"
+type = "paragraph"
+origin = '''
+保持 Panda PWR V2 与打印机正常通信。当设备监测到打印完成时，自动关闭 AC 输出。
+'''
+translate = '''
+Keep Panda PWR V2 connected to the printer. When it detects that printing is complete, Panda PWR V2 automatically turns off the AC output.
+'''
+
+[[block]]
+key = "8f5235bd914e4aff-3c907bd5843b5ce7-825378d459020cae"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-after-print.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-after-print-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "2f1045f955267488"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[冷却和连接]
+
+{{2f1045f955267488-ef917de14f30d57e}}
+
+{{2f1045f955267488-8b8c48b35f5b7e44}}
+
+:::
+'''
+translate = '''
+:::warning[Cooling and Connectivity]
+
+{{2f1045f955267488-ef917de14f30d57e}}
+
+{{2f1045f955267488-8b8c48b35f5b7e44}}
+
+:::
+'''
+
+[[block]]
+key = "2f1045f955267488-ef917de14f30d57e"
+type = "paragraph"
+origin = '''
+此功能依据打印机上报的打印完成触发状态，不会等待设定的喷嘴或腔体温度。需要保留冷却时间时，请关闭此功能，并使用合适的定时关机设置。
+'''
+translate = '''
+This feature is triggered by the print-complete status reported by the printer. It does not wait for the nozzle or chamber to reach a specified temperature. To allow time for cooling, disable this feature and use an appropriate Timed Shutdown setting.
+'''
+
+[[block]]
+key = "2f1045f955267488-8b8c48b35f5b7e44"
+type = "paragraph"
+origin = '''
+使用时应让设备持续监测打印过程；首次在任务已经完成后连接打印机，不等同于设备已经检测到本次打印完成。网络中断也可能影响完成状态的接收。
+'''
+translate = '''
+Keep Panda PWR V2 connected so it can monitor the print. If you connect to the printer for the first time after a job has finished, Panda PWR V2 will not have detected that job's completion. Network interruptions may also prevent it from receiving the completion status.
+'''
+
+[[block]]
+key = "1e839554056d890b"
+type = "heading"
+origin = '''
+### 着火时关机
+'''
+translate = '''
+### Automatic Power-Off on Printer Fire Alarm
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94"
+type = "list"
+composite = true
+origin = '''
+{{64f6e9aef0e87a94-a3f81698ea2f5a00}}
+
+{{64f6e9aef0e87a94-a8e7e1c9c880d523}}
+
+{{64f6e9aef0e87a94-da3a04b2683bdf6c}}
+'''
+translate = '''
+{{64f6e9aef0e87a94-a3f81698ea2f5a00}}
+
+{{64f6e9aef0e87a94-a8e7e1c9c880d523}}
+
+{{64f6e9aef0e87a94-da3a04b2683bdf6c}}
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-a3f81698ea2f5a00"
+type = "listItem"
+composite = true
+origin = '''
+1. {{64f6e9aef0e87a94-a3f81698ea2f5a00-029f496e66db6240}}
+'''
+translate = '''
+1. {{64f6e9aef0e87a94-a3f81698ea2f5a00-029f496e66db6240}}
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-a3f81698ea2f5a00-029f496e66db6240"
+type = "paragraph"
+origin = '''
+绑定支持相应报警上报的打印机，保持连接正常。
+'''
+translate = '''
+Bind Panda PWR V2 to a printer that supports fire alarm reporting.
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-a8e7e1c9c880d523"
+type = "listItem"
+composite = true
+origin = '''
+2. {{64f6e9aef0e87a94-a8e7e1c9c880d523-a08d2cb6b4524f80}}
+'''
+translate = '''
+2. {{64f6e9aef0e87a94-a8e7e1c9c880d523-a08d2cb6b4524f80}}
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-a8e7e1c9c880d523-a08d2cb6b4524f80"
+type = "paragraph"
+origin = '''
+如果"电源"页面显示"着火时关机"开关，在开始打印前打开该开关。
+'''
+translate = '''
+If the Shutdown upon Fire switch appears on the Control page, enable it before starting a job.
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-da3a04b2683bdf6c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{64f6e9aef0e87a94-da3a04b2683bdf6c-692a2e2a5fbda67e}}
+'''
+translate = '''
+3. {{64f6e9aef0e87a94-da3a04b2683bdf6c-692a2e2a5fbda67e}}
+'''
+
+[[block]]
+key = "64f6e9aef0e87a94-da3a04b2683bdf6c-692a2e2a5fbda67e"
+type = "paragraph"
+origin = '''
+保持设备与打印机正常通信。收到打印机上报的新火焰报警时，Panda PWR V2 只会关闭 AC 输出。已开启的 USB-A 和 USB-C 端口会继续供电。
+'''
+translate = '''
+Keep Panda PWR V2 connected to the printer throughout the job. When it receives a new fire alarm from the printer, Panda PWR V2 turns off only the AC output. Any USB-A or USB-C port that was on continues to supply power.
+'''
+
+[[block]]
+key = "d039c68de725649e"
+type = "paragraph"
+origin = '''
+当前页面在识别到 H2 系列机型时显示此开关。机型未识别或不在上述范围时，页面会隐藏该选项。
+'''
+translate = '''
+The page currently displays this switch when an H2 series model is detected. The option is hidden if the model is not recognized or is outside this range.
+'''
+
+[[block]]
+key = "ff1e39b8c362dde6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-on-fire-alarm.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-shutdown-on-fire-alarm-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "1f8b724cd7f20349"
+type = "admonition"
+composite = true
+origin = '''
+:::note[触发来源]
+
+{{1f8b724cd7f20349-e17dc56dd76949dc}}
+
+:::
+'''
+translate = '''
+:::note[Alarm Source]
+
+{{1f8b724cd7f20349-e17dc56dd76949dc}}
+
+:::
+'''
+
+[[block]]
+key = "1f8b724cd7f20349-e17dc56dd76949dc"
+type = "paragraph"
+origin = '''
+此功能依赖打印机提供报警信息及设备之间的正常通信。Panda PWR V2 不会通过此功能独立检测火焰。
+'''
+translate = '''
+This feature relies on alarm information reported by the printer and on working communication between the devices. Panda PWR V2 does not independently detect flames.
+'''
+
+[[block]]
+key = "6a9104bc63732cf0"
+type = "heading"
+origin = '''
+## Wi-Fi
+'''
+translate = '''
+## Wi-Fi
+'''
+
+[[block]]
+key = "08e7a1906a535435"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面可以查看当前 IP 地址，重新配置网络和修改主机名。
+'''
+translate = '''
+Use the Wi-Fi page to view the device's current IP address, change its Wi-Fi network, and modify its host name.
+'''
+
+[[block]]
+key = "41c67be1d78f5eec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-wifi-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "fa6aec2ca5c87b10"
+type = "heading"
+origin = '''
+### 更换 Wi-Fi
+'''
+translate = '''
+### Change Wi-Fi Networks
+'''
+
+[[block]]
+key = "15614a9ec6c4a652"
+type = "list"
+composite = true
+origin = '''
+{{15614a9ec6c4a652-ee8b16b5afc6d60c}}
+
+{{15614a9ec6c4a652-0d094657f54b51c9}}
+
+{{15614a9ec6c4a652-e7804707ed6a90b8}}
+
+{{15614a9ec6c4a652-f497255b293233b7}}
+'''
+translate = '''
+{{15614a9ec6c4a652-ee8b16b5afc6d60c}}
+
+{{15614a9ec6c4a652-0d094657f54b51c9}}
+
+{{15614a9ec6c4a652-e7804707ed6a90b8}}
+
+{{15614a9ec6c4a652-f497255b293233b7}}
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-ee8b16b5afc6d60c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{15614a9ec6c4a652-ee8b16b5afc6d60c-2d0a945b758bdd6c}}
+'''
+translate = '''
+1. {{15614a9ec6c4a652-ee8b16b5afc6d60c-2d0a945b758bdd6c}}
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-ee8b16b5afc6d60c-2d0a945b758bdd6c"
+type = "paragraph"
+origin = '''
+点击"WiFi 网络配置"。
+'''
+translate = '''
+Tap Configure Wi-Fi.
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-0d094657f54b51c9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{15614a9ec6c4a652-0d094657f54b51c9-c71cbac33c781b19}}
+'''
+translate = '''
+2. {{15614a9ec6c4a652-0d094657f54b51c9-c71cbac33c781b19}}
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-0d094657f54b51c9-c71cbac33c781b19"
+type = "paragraph"
+origin = '''
+选择新网络，输入密码并点击"连接"。
+'''
+translate = '''
+Select the new network, enter its password, and tap Connect.
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-e7804707ed6a90b8"
+type = "listItem"
+composite = true
+origin = '''
+3. {{15614a9ec6c4a652-e7804707ed6a90b8-25552a3a011c931b}}
+'''
+translate = '''
+3. {{15614a9ec6c4a652-e7804707ed6a90b8-25552a3a011c931b}}
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-e7804707ed6a90b8-25552a3a011c931b"
+type = "paragraph"
+origin = '''
+连接成功后，重新记录设备的 IP 地址。
+'''
+translate = '''
+Once connected, record the device's IP address again.
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-f497255b293233b7"
+type = "listItem"
+composite = true
+origin = '''
+4. {{15614a9ec6c4a652-f497255b293233b7-5494f02a8f26f28e}}
+'''
+translate = '''
+4. {{15614a9ec6c4a652-f497255b293233b7-5494f02a8f26f28e}}
+'''
+
+[[block]]
+key = "15614a9ec6c4a652-f497255b293233b7-5494f02a8f26f28e"
+type = "paragraph"
+origin = '''
+将手机或电脑连接到新的局域网，通过新 IP 访问 Web UI。
+'''
+translate = '''
+Connect your phone or computer to the new local network and use the new IP address to access the Web UI.
+'''
+
+[[block]]
+key = "37368bae2b26f7fa"
+type = "admonition"
+composite = true
+origin = '''
+:::tip
+
+{{37368bae2b26f7fa-4861e154bff431d1}}
+
+:::
+'''
+translate = '''
+:::tip
+
+{{37368bae2b26f7fa-4861e154bff431d1}}
+
+:::
+'''
+
+[[block]]
+key = "37368bae2b26f7fa-4861e154bff431d1"
+type = "paragraph"
+origin = '''
+更换 Wi-Fi 可能导致当前网页连接中断。操作前可先连接 Panda PWR V2 的 AP 热点，便于在换网过程中继续访问设备。需要打印机联动时，请确保换网后设备仍能与打印机通信。
+'''
+translate = '''
+Changing Wi-Fi networks may interrupt your browser connection. To maintain access during setup, you can connect to the Panda PWR V2 AP hotspot before changing networks. If you use printer integration, make sure Panda PWR V2 can still communicate with the printer after the network change.
+'''
+
+[[block]]
+key = "09e0452765a4fb34"
+type = "heading"
+origin = '''
+### 修改主机名
+'''
+translate = '''
+### Change the Host Name
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7"
+type = "list"
+composite = true
+origin = '''
+{{0e23dddce1b70ac7-f4f4ac5bce1ea4ac}}
+
+{{0e23dddce1b70ac7-c1138c10a23d779a}}
+
+{{0e23dddce1b70ac7-78f25d674f1c7643}}
+
+{{0e23dddce1b70ac7-97f3664102b2dc52}}
+'''
+translate = '''
+{{0e23dddce1b70ac7-f4f4ac5bce1ea4ac}}
+
+{{0e23dddce1b70ac7-c1138c10a23d779a}}
+
+{{0e23dddce1b70ac7-78f25d674f1c7643}}
+
+{{0e23dddce1b70ac7-97f3664102b2dc52}}
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-f4f4ac5bce1ea4ac"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0e23dddce1b70ac7-f4f4ac5bce1ea4ac-9e09b716737d77c7}}
+'''
+translate = '''
+1. {{0e23dddce1b70ac7-f4f4ac5bce1ea4ac-9e09b716737d77c7}}
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-f4f4ac5bce1ea4ac-9e09b716737d77c7"
+type = "paragraph"
+origin = '''
+在"主机名"输入框中填写新的名称，建议使用字母，数字和连字符。
+'''
+translate = '''
+Enter a new name in the Host Name field. Use letters, numbers, and hyphens.
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-c1138c10a23d779a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0e23dddce1b70ac7-c1138c10a23d779a-73cd58cc4fee7bd7}}
+'''
+translate = '''
+2. {{0e23dddce1b70ac7-c1138c10a23d779a-73cd58cc4fee7bd7}}
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-c1138c10a23d779a-73cd58cc4fee7bd7"
+type = "paragraph"
+origin = '''
+点击"设置主机名"。
+'''
+translate = '''
+Tap Set Hostname.
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-78f25d674f1c7643"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0e23dddce1b70ac7-78f25d674f1c7643-dfd8d896a07ae664}}
+'''
+translate = '''
+3. {{0e23dddce1b70ac7-78f25d674f1c7643-dfd8d896a07ae664}}
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-78f25d674f1c7643-dfd8d896a07ae664"
+type = "paragraph"
+origin = '''
+出现设置成功提示后，按提示点击 OK 重启设备。
+'''
+translate = '''
+When the success message appears, tap OK to restart the device as prompted.
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-97f3664102b2dc52"
+type = "listItem"
+composite = true
+origin = '''
+4. {{0e23dddce1b70ac7-97f3664102b2dc52-268a612652bc4f65}}
+
+    {{0e23dddce1b70ac7-97f3664102b2dc52-9c5fd6123fad1f18}}
+'''
+translate = '''
+4. {{0e23dddce1b70ac7-97f3664102b2dc52-268a612652bc4f65}}
+
+    {{0e23dddce1b70ac7-97f3664102b2dc52-9c5fd6123fad1f18}}
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-97f3664102b2dc52-268a612652bc4f65"
+type = "paragraph"
+origin = '''
+重启后，通过 `http://新主机名.local` 或设备 IP 地址重新访问。
+'''
+translate = '''
+After the device restarts, reconnect using the updated host name (for example, `http://my-panda-pwr.local`) or its IP address.
+'''
+
+[[block]]
+key = "0e23dddce1b70ac7-97f3664102b2dc52-9c5fd6123fad1f18"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-hostname-confirmation.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-hostname-confirmation-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "4242140c2981d179"
+type = "heading"
+origin = '''
+## AP
+'''
+translate = '''
+## AP
+'''
+
+[[block]]
+key = "a27bc6da6814a1b4"
+type = "paragraph"
+origin = '''
+AP 是 Panda PWR V2 提供给手机或电脑直接连接的热点。
+'''
+translate = '''
+The AP is a hotspot that Panda PWR V2 provides for direct connection from a phone or computer.
+'''
+
+[[block]]
+key = "d796784ac149a4f8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-ap-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-ap-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "5a9acbc429d74b77"
+type = "table"
+origin = '''
+| 设置项 | 说明 |
+| --- | --- |
+| 保持开启 | 开启后保持热点可用；完成路由器配网后，可关闭此开关并改用局域网 IP 或主机名访问 |
+| AP 名称 | 修改设备广播的热点名称 |
+| AP 密码 | 修改手机或电脑连接热点时使用的密码 |
+| 热点 IP | 修改通过设备热点访问 Web UI 时使用的地址 |
+'''
+translate = '''
+| Setting | Description |
+| --- | --- |
+| Always ON | Keeps the hotspot available when enabled. After connecting the device to your router, you can disable this switch and use the local IP address or host name to access the device. |
+| AP Name | Changes the hotspot name broadcast by the device |
+| AP Password | Changes the password used by a phone or computer to connect to the hotspot |
+| Hotspot IP | Changes the address used to access the Web UI through the device's hotspot |
+'''
+
+[[block]]
+key = "80e28f2ae746e266"
+type = "paragraph"
+origin = '''
+修改名称，密码或热点 IP 后，点击"确认"并按页面提示完成操作。修改热点 IP 后，应记录新地址，并按提示重启，重新连接。
+'''
+translate = '''
+After changing the name, password, or hotspot IP, tap Confirm and follow the on-screen instructions. If you change the hotspot IP, record the new address, then restart and reconnect as prompted.
+'''
+
+[[block]]
+key = "67aa7aff5256f44c"
+type = "admonition"
+composite = true
+origin = '''
+:::note[修改前先记录访问方式]
+
+{{67aa7aff5256f44c-a32529050b0588bd}}
+
+{{67aa7aff5256f44c-c77da88167686ea7}}
+
+:::
+'''
+translate = '''
+:::note[Record Your Access Details]
+
+{{67aa7aff5256f44c-a32529050b0588bd}}
+
+{{67aa7aff5256f44c-c77da88167686ea7}}
+
+:::
+'''
+
+[[block]]
+key = "67aa7aff5256f44c-a32529050b0588bd"
+type = "paragraph"
+origin = '''
+通过 AP 访问网页时，关闭热点或修改热点名称，密码，IP 可能使当前连接断开。建议先确认局域网 IP 能正常访问设备，再修改 AP 设置。
+'''
+translate = '''
+When you access the Web UI through the AP, disabling the hotspot or changing its name, password, or IP address may disconnect you. Before changing these settings, make sure you can access the device through its local network IP address.
+'''
+
+[[block]]
+key = "67aa7aff5256f44c-c77da88167686ea7"
+type = "paragraph"
+origin = '''
+热点网络应与设备所连接路由器的网络使用不同网段，避免地址冲突。
+'''
+translate = '''
+To avoid address conflicts, the device's hotspot and the router's network should use different subnets.
+'''
+
+[[block]]
+key = "ffa91c89ecedba23"
+type = "heading"
+origin = '''
+## 打印机
+'''
+translate = '''
+## Printer
+'''
+
+[[block]]
+key = "c444ebab60d0260b"
+type = "paragraph"
+origin = '''
+首次绑定流程见"首次配置说明"中的"绑定拓竹打印机"。
+'''
+translate = '''
+For initial binding, see "Bind a Bambu Lab Printer" under "Initial Setup".
+'''
+
+[[block]]
+key = "76a72fc3c29944fa"
+type = "paragraph"
+origin = '''
+更换打印机时，在"打印机"页面点击"解绑"并确认，断开当前连接；随后重新扫描，选择新的打印机并填写其访问码。
+'''
+translate = '''
+To change printers, tap Unbind on the Printer page and confirm. Then scan again, select the new printer, and enter its access code.
+'''
+
+[[block]]
+key = "9a3f19bc6fdfcc89"
+type = "paragraph"
+origin = '''
+"解绑"会保留已保存的打印机连接参数。设备重启后会使用这些参数尝试重新连接。
+'''
+translate = '''
+Unbinding retains the saved printer connection settings. After a restart, Panda PWR V2 uses these settings to try to reconnect.
+'''
+
+[[block]]
+key = "4e4f55b931353ba4"
+type = "paragraph"
+origin = '''
+如果出现"打印机绑定失败"，请按提示核对 IP，SN 码以及访问码。打印机 IP 已变化时，可重新扫描并确认新 IP。
+'''
+translate = '''
+If the message Printer binding failed appears, check the IP address, serial number (SN), and access code as prompted. If the printer's IP address has changed, scan again and verify the updated address.
+'''
+
+[[block]]
+key = "03277b64deef25a3"
+type = "heading"
+origin = '''
+## 设置
+'''
+translate = '''
+## Settings
+'''
+
+[[block]]
+key = "5fac4650b3ce0af5"
+type = "heading"
+origin = '''
+### 语言
+'''
+translate = '''
+### Language
+'''
+
+[[block]]
+key = "48352b242049d6fa"
+type = "paragraph"
+origin = '''
+在"设置"页面选择"简体中文"或"English"，修改 Web UI 的显示语言。
+'''
+translate = '''
+Select Simplified Chinese or English on the Settings page to change the Web UI language.
+'''
+
+[[block]]
+key = "2f550058326f6a0e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-language-settings.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-language-settings-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "712cfcc735f7810e"
+type = "heading"
+origin = '''
+### 高安全模式
+'''
+translate = '''
+### High Security Mode
+'''
+
+[[block]]
+key = "2151d7df5a8756bd"
+type = "paragraph"
+origin = '''
+启用"高安全模式"后，通过浏览器访问 Web UI 控制功能及固件更新功能时需要登录。
+'''
+translate = '''
+When High Security is enabled, you must log in to access Web UI controls and update the firmware through a browser.
+'''
+
+[[block]]
+key = "3f00f4b8f08c9cb0"
+type = "paragraph"
+origin = '''
+**启用：**
+'''
+translate = '''
+**Enable:**
+'''
+
+[[block]]
+key = "69a40083e1dc7a67"
+type = "list"
+composite = true
+origin = '''
+{{69a40083e1dc7a67-994743e94a4230f8}}
+
+{{69a40083e1dc7a67-4c52a80fab7f6bc7}}
+
+{{69a40083e1dc7a67-2e7b48c6ad2adb7b}}
+'''
+translate = '''
+{{69a40083e1dc7a67-994743e94a4230f8}}
+
+{{69a40083e1dc7a67-4c52a80fab7f6bc7}}
+
+{{69a40083e1dc7a67-2e7b48c6ad2adb7b}}
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-994743e94a4230f8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{69a40083e1dc7a67-994743e94a4230f8-486af317ddefd1ac}}
+'''
+translate = '''
+1. {{69a40083e1dc7a67-994743e94a4230f8-486af317ddefd1ac}}
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-994743e94a4230f8-486af317ddefd1ac"
+type = "paragraph"
+origin = '''
+打开"设置"页面中的"高安全模式"开关。
+'''
+translate = '''
+Turn on High Security on the Settings page.
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-4c52a80fab7f6bc7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{69a40083e1dc7a67-4c52a80fab7f6bc7-8ff6153a1bf80c3e}}
+'''
+translate = '''
+2. {{69a40083e1dc7a67-4c52a80fab7f6bc7-8ff6153a1bf80c3e}}
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-4c52a80fab7f6bc7-8ff6153a1bf80c3e"
+type = "paragraph"
+origin = '''
+在"新密码"和"确认新密码"中输入相同的密码，点击"启用"。
+'''
+translate = '''
+Enter the same password in New Password and Confirm New Password, then tap Enable.
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-2e7b48c6ad2adb7b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{69a40083e1dc7a67-2e7b48c6ad2adb7b-0e5988a8016a6bea}}
+
+    {{69a40083e1dc7a67-2e7b48c6ad2adb7b-35a3594018afa862}}
+'''
+translate = '''
+3. {{69a40083e1dc7a67-2e7b48c6ad2adb7b-0e5988a8016a6bea}}
+
+    {{69a40083e1dc7a67-2e7b48c6ad2adb7b-35a3594018afa862}}
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-2e7b48c6ad2adb7b-0e5988a8016a6bea"
+type = "paragraph"
+origin = '''
+页面重新加载后，按提示使用新密码登录。
+'''
+translate = '''
+After the page reloads, log in using the new password when prompted.
+'''
+
+[[block]]
+key = "69a40083e1dc7a67-2e7b48c6ad2adb7b-35a3594018afa862"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-enable-high-security.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-enable-high-security-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "edb0d95db7bde206"
+type = "paragraph"
+origin = '''
+**登录：**
+'''
+translate = '''
+**Log In:**
+'''
+
+[[block]]
+key = "d906917d53745c37"
+type = "list"
+composite = true
+origin = '''
+{{d906917d53745c37-84ca22a94c2e11b7}}
+
+{{d906917d53745c37-28d4e00106ddae8e}}
+
+{{d906917d53745c37-05530135abbf56d4}}
+'''
+translate = '''
+{{d906917d53745c37-84ca22a94c2e11b7}}
+
+{{d906917d53745c37-28d4e00106ddae8e}}
+
+{{d906917d53745c37-05530135abbf56d4}}
+'''
+
+[[block]]
+key = "d906917d53745c37-84ca22a94c2e11b7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d906917d53745c37-84ca22a94c2e11b7-f0440ee438f0b541}}
+'''
+translate = '''
+1. {{d906917d53745c37-84ca22a94c2e11b7-f0440ee438f0b541}}
+'''
+
+[[block]]
+key = "d906917d53745c37-84ca22a94c2e11b7-f0440ee438f0b541"
+type = "paragraph"
+origin = '''
+在"Web UI 登录"页面输入密码。
+'''
+translate = '''
+Enter your password on the Web UI Login page.
+'''
+
+[[block]]
+key = "d906917d53745c37-28d4e00106ddae8e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d906917d53745c37-28d4e00106ddae8e-3212a14403648ad8}}
+'''
+translate = '''
+2. {{d906917d53745c37-28d4e00106ddae8e-3212a14403648ad8}}
+'''
+
+[[block]]
+key = "d906917d53745c37-28d4e00106ddae8e-3212a14403648ad8"
+type = "paragraph"
+origin = '''
+点击"登录"，成功后进入操作页面。
+'''
+translate = '''
+Tap Login to open the control interface.
+'''
+
+[[block]]
+key = "d906917d53745c37-05530135abbf56d4"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d906917d53745c37-05530135abbf56d4-d4e2b8e1e4ef29d1}}
+
+    {{d906917d53745c37-05530135abbf56d4-5d20556a4c9edc0b}}
+
+    {{d906917d53745c37-05530135abbf56d4-1b34e3a23f540238}}
+'''
+translate = '''
+3. {{d906917d53745c37-05530135abbf56d4-d4e2b8e1e4ef29d1}}
+
+    {{d906917d53745c37-05530135abbf56d4-5d20556a4c9edc0b}}
+
+    {{d906917d53745c37-05530135abbf56d4-1b34e3a23f540238}}
+'''
+
+[[block]]
+key = "d906917d53745c37-05530135abbf56d4-d4e2b8e1e4ef29d1"
+type = "paragraph"
+origin = '''
+如果提示登录会话失效，请重新登录。
+'''
+translate = '''
+If a message indicates that your session has expired, log in again.
+'''
+
+[[block]]
+key = "d906917d53745c37-05530135abbf56d4-5d20556a4c9edc0b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-web-ui-login.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-web-ui-login-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "d906917d53745c37-05530135abbf56d4-1b34e3a23f540238"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-web-ui-incorrect-password.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-web-ui-incorrect-password-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "4c9db67aa18c111f"
+type = "paragraph"
+origin = '''
+**修改密码：**
+'''
+translate = '''
+**Change the Password:**
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11"
+type = "list"
+composite = true
+origin = '''
+{{6f8cd4fe9ef29e11-01ddd6ae13b70667}}
+
+{{6f8cd4fe9ef29e11-685b594be808fa1b}}
+
+{{6f8cd4fe9ef29e11-49d6bc290dbc9c5e}}
+'''
+translate = '''
+{{6f8cd4fe9ef29e11-01ddd6ae13b70667}}
+
+{{6f8cd4fe9ef29e11-685b594be808fa1b}}
+
+{{6f8cd4fe9ef29e11-49d6bc290dbc9c5e}}
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-01ddd6ae13b70667"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6f8cd4fe9ef29e11-01ddd6ae13b70667-417c752430876634}}
+'''
+translate = '''
+1. {{6f8cd4fe9ef29e11-01ddd6ae13b70667-417c752430876634}}
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-01ddd6ae13b70667-417c752430876634"
+type = "paragraph"
+origin = '''
+登录后，在"设置"页面点击"修改密码"。
+'''
+translate = '''
+After logging in, tap Change Password on the Settings page.
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-685b594be808fa1b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6f8cd4fe9ef29e11-685b594be808fa1b-fdffcfc21657208d}}
+'''
+translate = '''
+2. {{6f8cd4fe9ef29e11-685b594be808fa1b-fdffcfc21657208d}}
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-685b594be808fa1b-fdffcfc21657208d"
+type = "paragraph"
+origin = '''
+输入并确认新密码，点击"保存"。
+'''
+translate = '''
+Enter and confirm the new password, then tap Save.
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-49d6bc290dbc9c5e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6f8cd4fe9ef29e11-49d6bc290dbc9c5e-3198e4a3d389720d}}
+'''
+translate = '''
+3. {{6f8cd4fe9ef29e11-49d6bc290dbc9c5e-3198e4a3d389720d}}
+'''
+
+[[block]]
+key = "6f8cd4fe9ef29e11-49d6bc290dbc9c5e-3198e4a3d389720d"
+type = "paragraph"
+origin = '''
+按重新加载后的提示，使用新密码登录。
+'''
+translate = '''
+After the page reloads, log in using the new password when prompted.
+'''
+
+[[block]]
+key = "abad686e94e0cc98"
+type = "paragraph"
+origin = '''
+**关闭：**
+'''
+translate = '''
+**Disable:**
+'''
+
+[[block]]
+key = "53ab96c6dc100099"
+type = "paragraph"
+origin = '''
+登录后关闭"高安全模式"开关，在确认界面点击"关闭"。
+'''
+translate = '''
+After logging in, turn off High Security. Then tap Disable in the confirmation dialog.
+'''
+
+[[block]]
+key = "832c4024d846c740"
+type = "admonition"
+composite = true
+origin = '''
+:::note[密码注意事项]
+
+{{832c4024d846c740-5197432b70a01251}}
+
+{{832c4024d846c740-ea632ced353e5b35}}
+
+:::
+'''
+translate = '''
+:::note[Password Requirements]
+
+{{832c4024d846c740-5197432b70a01251}}
+
+{{832c4024d846c740-ea632ced353e5b35}}
+
+:::
+'''
+
+[[block]]
+key = "832c4024d846c740-5197432b70a01251"
+type = "paragraph"
+origin = '''
+Web UI 密码与 Wi-Fi 密码和设备 AP 密码分开设置。Web UI 密码长度必须为 8 至 64 字节。例如，仅使用英文字母，数字和半角英文符号时，每个字符占 1 字节，因此可输入 8 至 64 个字符。
+'''
+translate = '''
+The Web UI password is separate from the Wi-Fi password and the device's AP password. It must be 8 to 64 bytes long. For example, if you use only English letters, digits, and ASCII symbols, each character takes up one byte, so you can enter 8 to 64 characters.
+'''
+
+[[block]]
+key = "832c4024d846c740-ea632ced353e5b35"
+type = "paragraph"
+origin = '''
+如果提示失败次数过多，请等待一分钟后重试。忘记 Web UI 密码且无法登录时，可以通过 SET 按键恢复出厂设置；此操作还会清除其他配置数据，请先阅读恢复出厂设置章节。
+'''
+translate = '''
+If a message indicates that there have been too many failed login attempts, wait one minute before trying again. If you forget the Web UI password and cannot log in, use the SET button to restore the factory settings. This also clears other configuration data, so read the Factory Reset section first.
+'''
+
+[[block]]
+key = "c7f6d61ef07b053c"
+type = "heading"
+origin = '''
+## 通过 Home Assistant 控制
+'''
+translate = '''
+## Control with Home Assistant
+'''
+
+[[block]]
+key = "53636e8352be9326"
+type = "heading"
+origin = '''
+### 准备 MQTT 连接
+'''
+translate = '''
+### Prepare the MQTT Connection
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf"
+type = "list"
+composite = true
+origin = '''
+{{a5bd8f8ca0bafeaf-da9226144a8ce676}}
+
+{{a5bd8f8ca0bafeaf-5cad7b829f8e2f3e}}
+
+{{a5bd8f8ca0bafeaf-4d83634253311851}}
+
+{{a5bd8f8ca0bafeaf-ca94014d5756e781}}
+'''
+translate = '''
+{{a5bd8f8ca0bafeaf-da9226144a8ce676}}
+
+{{a5bd8f8ca0bafeaf-5cad7b829f8e2f3e}}
+
+{{a5bd8f8ca0bafeaf-4d83634253311851}}
+
+{{a5bd8f8ca0bafeaf-ca94014d5756e781}}
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-da9226144a8ce676"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a5bd8f8ca0bafeaf-da9226144a8ce676-9821f5beeef88d8c}}
+'''
+translate = '''
+1. {{a5bd8f8ca0bafeaf-da9226144a8ce676-9821f5beeef88d8c}}
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-da9226144a8ce676-9821f5beeef88d8c"
+type = "paragraph"
+origin = '''
+先完成 Panda PWR V2 的 Wi-Fi 配置，并准备可供设备访问的 MQTT 代理服务器。
+'''
+translate = '''
+Complete Wi-Fi setup on Panda PWR V2, and make sure an MQTT broker is available for the device to connect to.
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-5cad7b829f8e2f3e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a5bd8f8ca0bafeaf-5cad7b829f8e2f3e-acf3a8d5f3bb9555}}
+'''
+translate = '''
+2. {{a5bd8f8ca0bafeaf-5cad7b829f8e2f3e-acf3a8d5f3bb9555}}
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-5cad7b829f8e2f3e-acf3a8d5f3bb9555"
+type = "paragraph"
+origin = '''
+在 Home Assistant 中打开"设置 → 设备与服务"，添加或打开 MQTT 集成，使 Home Assistant 和 Panda PWR V2 连接到同一个代理服务器。保持 MQTT 自动发现启用，发现主题前缀使用 `homeassistant`。
+'''
+translate = '''
+In Home Assistant, go to Settings → Devices & Services and add or open the MQTT integration. Make sure Home Assistant and Panda PWR V2 connect to the same broker. Keep MQTT discovery enabled and set the discovery topic prefix to `homeassistant`.
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-4d83634253311851"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a5bd8f8ca0bafeaf-4d83634253311851-81b69f33414280ab}}
+'''
+translate = '''
+3. {{a5bd8f8ca0bafeaf-4d83634253311851-81b69f33414280ab}}
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-4d83634253311851-81b69f33414280ab"
+type = "paragraph"
+origin = '''
+MQTT 集成的配置方法可参阅 [MQTT - Home Assistant](https://www.home-assistant.io/integrations/mqtt/)。
+'''
+translate = '''
+For MQTT integration setup instructions, see [MQTT - Home Assistant](https://www.home-assistant.io/integrations/mqtt/).
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-ca94014d5756e781"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a5bd8f8ca0bafeaf-ca94014d5756e781-8b9925142df532f7}}
+'''
+translate = '''
+4. {{a5bd8f8ca0bafeaf-ca94014d5756e781-8b9925142df532f7}}
+'''
+
+[[block]]
+key = "a5bd8f8ca0bafeaf-ca94014d5756e781-8b9925142df532f7"
+type = "paragraph"
+origin = '''
+准备代理服务器的 IPv4 地址，端口，以及需要的用户名和密码。此处填写的是 MQTT 服务器信息；如果 MQTT 服务器与 Home Assistant 不在同一台主机上，应使用 MQTT 服务器的地址。
+'''
+translate = '''
+Have the broker's IPv4 address, port, and any required username and password ready. Enter the broker details here. If the MQTT broker and Home Assistant run on different hosts, use the broker's address.
+'''
+
+[[block]]
+key = "eb9e1657f5782118"
+type = "heading"
+origin = '''
+### 在 Panda PWR V2 上绑定
+'''
+translate = '''
+### Bind Panda PWR V2
+'''
+
+[[block]]
+key = "80b46790bfaec03e"
+type = "list"
+composite = true
+origin = '''
+{{80b46790bfaec03e-eaf6a759444f2f0a}}
+
+{{80b46790bfaec03e-b09e53cc862c7190}}
+
+{{80b46790bfaec03e-63e2c9efa1e7849c}}
+
+{{80b46790bfaec03e-4381c24b84bfbe79}}
+'''
+translate = '''
+{{80b46790bfaec03e-eaf6a759444f2f0a}}
+
+{{80b46790bfaec03e-b09e53cc862c7190}}
+
+{{80b46790bfaec03e-63e2c9efa1e7849c}}
+
+{{80b46790bfaec03e-4381c24b84bfbe79}}
+'''
+
+[[block]]
+key = "80b46790bfaec03e-eaf6a759444f2f0a"
+type = "listItem"
+composite = true
+origin = '''
+1. {{80b46790bfaec03e-eaf6a759444f2f0a-164590f8a5bfc334}}
+'''
+translate = '''
+1. {{80b46790bfaec03e-eaf6a759444f2f0a-164590f8a5bfc334}}
+'''
+
+[[block]]
+key = "80b46790bfaec03e-eaf6a759444f2f0a-164590f8a5bfc334"
+type = "paragraph"
+origin = '''
+在 Web UI 底部点击 HA。
+'''
+translate = '''
+Tap HA at the bottom of the Web UI.
+'''
+
+[[block]]
+key = "80b46790bfaec03e-b09e53cc862c7190"
+type = "listItem"
+composite = true
+origin = '''
+2. {{80b46790bfaec03e-b09e53cc862c7190-127fbcc55f4ceca9}}
+'''
+translate = '''
+2. {{80b46790bfaec03e-b09e53cc862c7190-127fbcc55f4ceca9}}
+'''
+
+[[block]]
+key = "80b46790bfaec03e-b09e53cc862c7190-127fbcc55f4ceca9"
+type = "paragraph"
+origin = '''
+填写 MQTT 代理服务器 IP 和端口。
+'''
+translate = '''
+Enter the MQTT broker's IP address and port.
+'''
+
+[[block]]
+key = "80b46790bfaec03e-63e2c9efa1e7849c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{80b46790bfaec03e-63e2c9efa1e7849c-2ec4aee6cc4ed518}}
+'''
+translate = '''
+3. {{80b46790bfaec03e-63e2c9efa1e7849c-2ec4aee6cc4ed518}}
+'''
+
+[[block]]
+key = "80b46790bfaec03e-63e2c9efa1e7849c-2ec4aee6cc4ed518"
+type = "paragraph"
+origin = '''
+代理服务器启用了账号验证时，同时填写对应用户名和密码。
+'''
+translate = '''
+If the broker requires authentication, enter the corresponding username and password.
+'''
+
+[[block]]
+key = "80b46790bfaec03e-4381c24b84bfbe79"
+type = "listItem"
+composite = true
+origin = '''
+4. {{80b46790bfaec03e-4381c24b84bfbe79-54a8b4c2d5ec62e6}}
+
+    {{80b46790bfaec03e-4381c24b84bfbe79-53a418f20edb8713}}
+
+    {{80b46790bfaec03e-4381c24b84bfbe79-9262f4493d09a202}}
+'''
+translate = '''
+4. {{80b46790bfaec03e-4381c24b84bfbe79-54a8b4c2d5ec62e6}}
+
+    {{80b46790bfaec03e-4381c24b84bfbe79-53a418f20edb8713}}
+
+    {{80b46790bfaec03e-4381c24b84bfbe79-9262f4493d09a202}}
+'''
+
+[[block]]
+key = "80b46790bfaec03e-4381c24b84bfbe79-54a8b4c2d5ec62e6"
+type = "paragraph"
+origin = '''
+点击"绑定"，等待绑定成功提示。
+'''
+translate = '''
+Tap Bind and wait for the Binding successful message.
+'''
+
+[[block]]
+key = "80b46790bfaec03e-4381c24b84bfbe79-53a418f20edb8713"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-mqtt-broker-setup.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-mqtt-broker-setup-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "80b46790bfaec03e-4381c24b84bfbe79-9262f4493d09a202"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-mqtt-broker-connected.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-mqtt-broker-connected-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "36269e05bfdf863b"
+type = "paragraph"
+origin = '''
+图中的 IP，用户名和密码为填写示例，请替换为实际 MQTT 服务器的信息。"绑定成功"表示 Panda PWR V2 已连接到代理服务器，随后还需在 Home Assistant 中确认设备及数据是否出现。
+'''
+translate = '''
+(Note: The IP address, username, and password shown are examples. Replace them with your MQTT broker's actual details. The "Binding successful" message confirms that Panda PWR V2 has connected to the broker. You must still confirm that the device and its data appear in Home Assistant.)
+'''
+
+[[block]]
+key = "62f3b84f8d6cf757"
+type = "admonition"
+composite = true
+origin = '''
+:::note[连接方式]
+
+{{62f3b84f8d6cf757-0369b4c80980d85d}}
+
+{{62f3b84f8d6cf757-c012b2558e0635c3}}
+
+:::
+'''
+translate = '''
+:::note[Connection Type]
+
+{{62f3b84f8d6cf757-0369b4c80980d85d}}
+
+{{62f3b84f8d6cf757-c012b2558e0635c3}}
+
+:::
+'''
+
+[[block]]
+key = "62f3b84f8d6cf757-0369b4c80980d85d"
+type = "paragraph"
+origin = '''
+当前页面使用 MQTT TCP 连接，端口默认为 1883；请填写服务器实际提供的端口。将端口改为 TLS 端口，不会自动启用 TLS。
+'''
+translate = '''
+This page uses MQTT over TCP and defaults to port 1883. Enter the port specified by your broker. Changing the port to a TLS port does not automatically enable TLS.
+'''
+
+[[block]]
+key = "62f3b84f8d6cf757-c012b2558e0635c3"
+type = "paragraph"
+origin = '''
+如果出现验证失败，请核对用户名和密码；连接失败时，请核对 IP，端口以及代理服务器是否允许局域网设备访问。
+'''
+translate = '''
+If authentication fails, verify the username and password. If the connection fails, check the IP address and port, and make sure the broker allows connections from devices on the local network.
+'''
+
+[[block]]
+key = "81ca2ed7836cde3d"
+type = "heading"
+origin = '''
+### 在 Home Assistant 中使用
+'''
+translate = '''
+### Use in Home Assistant
+'''
+
+[[block]]
+key = "bc785f15a19083db"
+type = "paragraph"
+origin = '''
+连接成功后，在 Home Assistant 中打开"设置 → 设备与服务 → MQTT"，在设备列表中查找 `panda_pwr_v2`，并进入设备页面。如果已重命名设备，请使用修改后的名称查找。
+'''
+translate = '''
+Once connected, open Settings → Devices & Services → MQTT in Home Assistant. Find `panda_pwr_v2` in the device list and open its device page. If you have renamed the device, look for the updated name.
+'''
+
+[[block]]
+key = "73d075bf04e1ab4c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-mqtt-devices.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-mqtt-devices-en.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "3d37c4a90305c8ce"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-controls.webp').default}
+    alt="image"
+    width="100%"
+    style={{maxWidth: '32rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-home-assistant-controls-en.webp').default}
+    alt="image"
+    width="100%"
+    style={{maxWidth: '55rem'}}
+/>
+'''
+
+[[block]]
+key = "0a9de931e7f762dc"
+type = "paragraph"
+origin = '''
+设备提供 11 个实体。默认名称以 `panda_pwr_v2_` 开头，可根据名称末尾区分各项功能；名称显示不完整时，点击实体查看详情。
+'''
+translate = '''
+The device provides 11 entities. Their default names begin with `panda_pwr_v2_`. Use each name's suffix to identify its function. If a name is truncated, select the entity to view its details.
+'''
+
+[[block]]
+key = "7b7578fd479e566c"
+type = "table"
+origin = '''
+| 项目 | 名称末尾 | 用途 |
+| --- | --- | --- |
+| AC 开关 | `ac` | 控制 AC 输出 |
+| USB-A 开关 | `usba` | 控制 USB-A 输出 |
+| USB-C 开关 | `usbc` | 控制 USB-C 输出 |
+| 重置用电量 | `reset_usage` | 清零设备的累计用电量 |
+| 倒计时操作 | `countdown_config` | 选择 `start`，`pause` 或 `stop` |
+| 倒计时目标时间 | `countdown_target_s` | 设置目标时间，单位为秒 |
+| 倒计时剩余时间 | `countdown_current_s` | 查看剩余秒数 |
+| 电压 | `voltage` | 查看电压，单位为 V |
+| 电流 | `current` | 查看电流，单位为 A |
+| 功率 | `power` | 查看功率，单位为 W |
+| 累计用电量 | `eng_usage` | 查看累计用电量，单位为 kWh |
+'''
+translate = '''
+| Item | Name Suffix | Function |
+| --- | --- | --- |
+| AC Switch | `ac` | Controls the AC output |
+| USB-A Switch | `usba` | Controls the USB-A output |
+| USB-C Switch | `usbc` | Controls the USB-C output |
+| Reset Energy Consumption | `reset_usage` | Resets the device's cumulative energy consumption to zero |
+| Countdown Controls | `countdown_config` | Select `start`, `pause`, or `stop` |
+| Countdown Target Time | `countdown_target_s` | Set the target duration in seconds |
+| Countdown Remaining Time | `countdown_current_s` | View the remaining time in seconds |
+| Voltage | `voltage` | View the voltage in V |
+| Current | `current` | View the current in A |
+| Power | `power` | View the power in W |
+| Energy Consumption | `eng_usage` | View cumulative energy consumption in kWh |
+'''
+
+[[block]]
+key = "eee9a252bc5ac570"
+type = "paragraph"
+origin = '''
+**使用倒计时：**
+'''
+translate = '''
+**Using the countdown:**
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9"
+type = "list"
+composite = true
+origin = '''
+{{6510dd99d62ed9a9-473b23f0169f0cbb}}
+
+{{6510dd99d62ed9a9-863d541d294e0d51}}
+
+{{6510dd99d62ed9a9-c68fd73047953840}}
+
+{{6510dd99d62ed9a9-520262377c54892a}}
+'''
+translate = '''
+{{6510dd99d62ed9a9-473b23f0169f0cbb}}
+
+{{6510dd99d62ed9a9-863d541d294e0d51}}
+
+{{6510dd99d62ed9a9-c68fd73047953840}}
+
+{{6510dd99d62ed9a9-520262377c54892a}}
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-473b23f0169f0cbb"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6510dd99d62ed9a9-473b23f0169f0cbb-6f5d3132d59ccfff}}
+'''
+translate = '''
+1. {{6510dd99d62ed9a9-473b23f0169f0cbb-6f5d3132d59ccfff}}
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-473b23f0169f0cbb-6f5d3132d59ccfff"
+type = "paragraph"
+origin = '''
+在 `countdown_target_s` 中设置目标倒计时时间，例如 1800 表示 30 分钟。等待显示值更新后，再进行下一步。
+'''
+translate = '''
+Set the target duration in `countdown_target_s`. For example, 1800 equals 30 minutes. Wait for the displayed value to update before continuing.
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-863d541d294e0d51"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6510dd99d62ed9a9-863d541d294e0d51-59386c5a89742aab}}
+'''
+translate = '''
+2. {{6510dd99d62ed9a9-863d541d294e0d51-59386c5a89742aab}}
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-863d541d294e0d51-59386c5a89742aab"
+type = "paragraph"
+origin = '''
+在 `countdown_config` 中选择 `start`，启动倒计时。
+'''
+translate = '''
+Select `start` in `countdown_config` to start the countdown.
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-c68fd73047953840"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6510dd99d62ed9a9-c68fd73047953840-06f8d2997b93e52d}}
+'''
+translate = '''
+3. {{6510dd99d62ed9a9-c68fd73047953840-06f8d2997b93e52d}}
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-c68fd73047953840-06f8d2997b93e52d"
+type = "paragraph"
+origin = '''
+需要暂停时选择 `pause`；继续时选择 `start`，从剩余时间继续。
+'''
+translate = '''
+Select `pause` to pause the countdown. Select `start` to resume from the remaining time.
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-520262377c54892a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6510dd99d62ed9a9-520262377c54892a-039c025148512e49}}
+'''
+translate = '''
+4. {{6510dd99d62ed9a9-520262377c54892a-039c025148512e49}}
+'''
+
+[[block]]
+key = "6510dd99d62ed9a9-520262377c54892a-039c025148512e49"
+type = "paragraph"
+origin = '''
+需要取消时选择 `stop`。停止后，剩余时间恢复为目标时间，并关闭自动断电。
+'''
+translate = '''
+Select `stop` to cancel the countdown. The remaining time resets to the target duration, and automatic power-off is disabled.
+'''
+
+[[block]]
+key = "fa11a65ccbcab96b"
+type = "paragraph"
+origin = '''
+修改目标时间会重新设置剩余时间。倒计时的运行条件与 Web UI 一致，并与 Web UI 和 Panda Touch 共用设置及状态，详见"定时关机"中的运行条件和多个控制端使用注意事项。
+'''
+translate = '''
+Changing the target duration resets the remaining time. The countdown follows the same operating conditions as in the Web UI and shares its settings and status with the Web UI and Panda Touch. See "Countdown Conditions" and "Countdown Synchronization" in the "Timed Shutdown" section.
+'''
+
+[[block]]
+key = "322d923aa3e52400"
+type = "paragraph"
+origin = '''
+连接正常时，状态及读数约每 5 秒更新一次。操作后请等待设备上报，并核对输出状态或剩余时间的变化。
+'''
+translate = '''
+When connected, the status and readings update approximately every 5 seconds. After performing an operation, wait for the device to report its status, then verify the output state or remaining time.
+'''
+
+[[block]]
+key = "17c7f245b8c18393"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[控制与状态确认]
+
+{{17c7f245b8c18393-4da228bde9601d31}}
+
+{{17c7f245b8c18393-b79fe7ec1e93365b}}
+
+:::
+'''
+translate = '''
+:::warning[Confirming Control and Status]
+
+{{17c7f245b8c18393-4da228bde9601d31}}
+
+{{17c7f245b8c18393-b79fe7ec1e93365b}}
+
+:::
+'''
+
+[[block]]
+key = "17c7f245b8c18393-4da228bde9601d31"
+type = "paragraph"
+origin = '''
+通过 HA 关闭 AC 会直接切断 AC 输出，不会等待打印完成或温度降低。操作前请确认所连接设备允许断电。
+'''
+translate = '''
+Turning off the AC output through Home Assistant cuts power immediately; it does not wait for printing to finish or temperatures to fall. Before proceeding, make sure the connected equipment can safely be powered off.
+'''
+
+[[block]]
+key = "17c7f245b8c18393-b79fe7ec1e93365b"
+type = "paragraph"
+origin = '''
+设备断开连接后，HA 中可能仍显示上一次读数。读数停止更新或控制无响应时，请检查设备网络和 MQTT 连接，不要仅凭已有读数判断设备在线。
+'''
+translate = '''
+After Panda PWR V2 disconnects, Home Assistant may continue to display the last readings. If the readings stop updating or the controls do not respond, check the device's network and MQTT connections. Displayed readings alone do not confirm that the device is online.
+'''
+
+[[block]]
+key = "86b36fdcc7e18836"
+type = "paragraph"
+origin = '''
+如果 Panda PWR V2 显示绑定成功，但 Home Assistant 中没有出现设备，请确认两者连接到同一个 MQTT 服务器，且 Home Assistant 的 MQTT 自动发现已启用，发现主题前缀为 `homeassistant`。
+'''
+translate = '''
+If Panda PWR V2 reports a successful connection but does not appear in Home Assistant, make sure both are connected to the same MQTT broker, MQTT discovery is enabled in Home Assistant, and the discovery topic prefix is set to `homeassistant`.
+'''
+
+[[block]]
+key = "e449fb775a3ed755"
+type = "heading"
+origin = '''
+### 断开连接
+'''
+translate = '''
+### Disconnect
+'''
+
+[[block]]
+key = "8b4af7611e34efec"
+type = "paragraph"
+origin = '''
+在 Panda PWR V2 的 HA 页面点击"解绑"，确认后断开当前 MQTT 连接。更换服务器时，重新填写服务器信息后绑定。
+'''
+translate = '''
+On the HA page in Panda PWR V2, tap Unbind and confirm to disconnect the current MQTT connection. To use a different broker, enter its details and bind again.
+'''
+
+[[block]]
+key = "097c30ddad4e98ba"
+type = "paragraph"
+origin = '''
+"解绑"会保留已保存的服务器参数。设备重启后会使用这些参数尝试重新连接。此操作不会自动删除 Home Assistant 中已发现的设备和实体。
+'''
+translate = '''
+Unbinding retains the saved broker settings. After restarting, Panda PWR V2 uses these settings to try to reconnect. This action does not automatically remove discovered devices or entities from Home Assistant.
+'''
+
+[[block]]
+key = "eb94ae2e8a11c554"
+type = "heading"
+origin = '''
+## 通过 Panda Touch 控制
+'''
+translate = '''
+## Control with Panda Touch
+'''
+
+[[block]]
+key = "30edd2164189b221"
+type = "paragraph"
+origin = '''
+以下以单台打印机为例。配图使用英文界面，操作步骤同时列出对应的中文名称。图中的打印机名称，IP 和读数为示例，配置时请使用实际设备信息。
+'''
+translate = '''
+The example below shows one printer. The printer name, IP address, and readings are examples; use your own device information during setup.
+'''
+
+[[block]]
+key = "5fc8c0d006ba7cc1"
+type = "heading"
+origin = '''
+### 配对前准备
+'''
+translate = '''
+### Before Pairing
+'''
+
+[[block]]
+key = "92110035c0898373"
+type = "list"
+composite = true
+origin = '''
+{{92110035c0898373-8b0eba23c39d9c6e}}
+{{92110035c0898373-99aef42065fd275c}}
+{{92110035c0898373-48e0d32289c88737}}
+{{92110035c0898373-d0aa266215aebf57}}
+{{92110035c0898373-0e7e5fc48540338e}}
+'''
+translate = '''
+{{92110035c0898373-8b0eba23c39d9c6e}}
+{{92110035c0898373-99aef42065fd275c}}
+{{92110035c0898373-48e0d32289c88737}}
+{{92110035c0898373-d0aa266215aebf57}}
+{{92110035c0898373-0e7e5fc48540338e}}
+'''
+
+[[block]]
+key = "92110035c0898373-8b0eba23c39d9c6e"
+type = "listItem"
+composite = true
+origin = '''
+- {{92110035c0898373-8b0eba23c39d9c6e-383c26785206129a}}
+'''
+translate = '''
+- {{92110035c0898373-8b0eba23c39d9c6e-383c26785206129a}}
+'''
+
+[[block]]
+key = "92110035c0898373-8b0eba23c39d9c6e-383c26785206129a"
+type = "paragraph"
+origin = '''
+Panda PWR V2 已连接路由器 Wi-Fi，并在 Wi-Fi 页面获得 IP 地址。
+'''
+translate = '''
+Panda PWR V2 is connected to your router's Wi-Fi network, and its IP address is displayed on the Wi-Fi page.
+'''
+
+[[block]]
+key = "92110035c0898373-99aef42065fd275c"
+type = "listItem"
+composite = true
+origin = '''
+- {{92110035c0898373-99aef42065fd275c-563bcf0987a412df}}
+'''
+translate = '''
+- {{92110035c0898373-99aef42065fd275c-563bcf0987a412df}}
+'''
+
+[[block]]
+key = "92110035c0898373-99aef42065fd275c-563bcf0987a412df"
+type = "paragraph"
+origin = '''
+Panda Touch 与 Panda PWR V2 处于可以互相通信的同一局域网。
+'''
+translate = '''
+Panda Touch and Panda PWR V2 are on the same local network and can communicate with each other.
+'''
+
+[[block]]
+key = "92110035c0898373-48e0d32289c88737"
+type = "listItem"
+composite = true
+origin = '''
+- {{92110035c0898373-48e0d32289c88737-92f724aaf94937f7}}
+'''
+translate = '''
+- {{92110035c0898373-48e0d32289c88737-92f724aaf94937f7}}
+'''
+
+[[block]]
+key = "92110035c0898373-48e0d32289c88737-92f724aaf94937f7"
+type = "paragraph"
+origin = '''
+Panda Touch 使用支持当前配对方式的配套固件。
+'''
+translate = '''
+Panda Touch is running compatible firmware that supports this pairing method.
+'''
+
+[[block]]
+key = "92110035c0898373-d0aa266215aebf57"
+type = "listItem"
+composite = true
+origin = '''
+- {{92110035c0898373-d0aa266215aebf57-2c7627a6cb788c71}}
+'''
+translate = '''
+- {{92110035c0898373-d0aa266215aebf57-2c7627a6cb788c71}}
+'''
+
+[[block]]
+key = "92110035c0898373-d0aa266215aebf57-2c7627a6cb788c71"
+type = "paragraph"
+origin = '''
+Panda Touch 中已经添加目标打印机，且打印机信息包含正确的 SN 码。先选择这台打印机，再为它添加 Panda PWR V2。
+'''
+translate = '''
+The target printer has been added to Panda Touch with the correct serial number (SN). Select this printer before adding Panda PWR V2.
+'''
+
+[[block]]
+key = "92110035c0898373-0e7e5fc48540338e"
+type = "listItem"
+composite = true
+origin = '''
+- {{92110035c0898373-0e7e5fc48540338e-fb8aed84d079c932}}
+'''
+translate = '''
+- {{92110035c0898373-0e7e5fc48540338e-fb8aed84d079c932}}
+'''
+
+[[block]]
+key = "92110035c0898373-0e7e5fc48540338e-fb8aed84d079c932"
+type = "paragraph"
+origin = '''
+如已在 Web UI 中绑定打印机，请确保 Panda Touch 选择同一台打印机。Panda Touch 配对与 Web UI 的打印机绑定分别配置。
+'''
+translate = '''
+If a printer is already bound in the Web UI, select that same printer in Panda Touch. Pairing with Panda Touch and binding a printer in the Web UI are separate configuration steps.
+'''
+
+[[block]]
+key = "93088058935020d0"
+type = "heading"
+origin = '''
+### 启用 Panda PWR 并配对
+'''
+translate = '''
+### Enable and Pair
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30"
+type = "list"
+composite = true
+origin = '''
+{{bf6633a20c1f5e30-ae6a78ef5fc69344}}
+
+{{bf6633a20c1f5e30-81feb636b4de4780}}
+
+{{bf6633a20c1f5e30-a0dce6e4e78b0798}}
+
+{{bf6633a20c1f5e30-53fd326ad92c2974}}
+
+{{bf6633a20c1f5e30-1a7bbf71fe251ea0}}
+
+{{bf6633a20c1f5e30-498dda885fcd381e}}
+'''
+translate = '''
+{{bf6633a20c1f5e30-ae6a78ef5fc69344}}
+
+{{bf6633a20c1f5e30-81feb636b4de4780}}
+
+{{bf6633a20c1f5e30-a0dce6e4e78b0798}}
+
+{{bf6633a20c1f5e30-53fd326ad92c2974}}
+
+{{bf6633a20c1f5e30-1a7bbf71fe251ea0}}
+
+{{bf6633a20c1f5e30-498dda885fcd381e}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-ae6a78ef5fc69344"
+type = "listItem"
+composite = true
+origin = '''
+1. {{bf6633a20c1f5e30-ae6a78ef5fc69344-4ddc76309d92ca79}}
+
+    {{bf6633a20c1f5e30-ae6a78ef5fc69344-f74023a3e25cf7f8}}
+'''
+translate = '''
+1. {{bf6633a20c1f5e30-ae6a78ef5fc69344-4ddc76309d92ca79}}
+
+    {{bf6633a20c1f5e30-ae6a78ef5fc69344-f74023a3e25cf7f8}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-ae6a78ef5fc69344-4ddc76309d92ca79"
+type = "paragraph"
+origin = '''
+进入 Panda Touch 的"设置"，将 Panda PWR 设为打开，按提示确认重启。已经启用时可跳过此步。
+'''
+translate = '''
+On Panda Touch, open Settings and turn on Panda PWR. Confirm the restart when prompted. Skip this step if Panda PWR is already enabled.
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-ae6a78ef5fc69344-f74023a3e25cf7f8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-enable.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-enable.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-81feb636b4de4780"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bf6633a20c1f5e30-81feb636b4de4780-70db898d24495320}}
+'''
+translate = '''
+2. {{bf6633a20c1f5e30-81feb636b4de4780-70db898d24495320}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-81feb636b4de4780-70db898d24495320"
+type = "paragraph"
+origin = '''
+重启后选择目标打印机，进入左侧控制页面，点击顶部 Panda PWR 标签。
+'''
+translate = '''
+After the restart, select the target printer, open its control page from the left, and tap the Panda PWR tab at the top.
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-a0dce6e4e78b0798"
+type = "listItem"
+composite = true
+origin = '''
+3. {{bf6633a20c1f5e30-a0dce6e4e78b0798-34072256ebdc361e}}
+
+    {{bf6633a20c1f5e30-a0dce6e4e78b0798-53067e9efa7179de}}
+'''
+translate = '''
+3. {{bf6633a20c1f5e30-a0dce6e4e78b0798-34072256ebdc361e}}
+
+    {{bf6633a20c1f5e30-a0dce6e4e78b0798-53067e9efa7179de}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-a0dce6e4e78b0798-34072256ebdc361e"
+type = "paragraph"
+origin = '''
+点击"添加 Panda PWR"区域中的加号，开始搜索。
+'''
+translate = '''
+Tap the plus icon in the Add Panda PWR area to start searching.
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-a0dce6e4e78b0798-53067e9efa7179de"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-add-device.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-add-device.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-53fd326ad92c2974"
+type = "listItem"
+composite = true
+origin = '''
+4. {{bf6633a20c1f5e30-53fd326ad92c2974-d0b26ea16c0c8e63}}
+'''
+translate = '''
+4. {{bf6633a20c1f5e30-53fd326ad92c2974-d0b26ea16c0c8e63}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-53fd326ad92c2974-d0b26ea16c0c8e63"
+type = "paragraph"
+origin = '''
+在 Panda PWR V2 上长按 SET 约 3 秒，看到蓝灯呼吸后松开。
+'''
+translate = '''
+On Panda PWR V2, press and hold the SET button for about 3 seconds. Release it when the indicator starts pulsing blue.
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-1a7bbf71fe251ea0"
+type = "listItem"
+composite = true
+origin = '''
+5. {{bf6633a20c1f5e30-1a7bbf71fe251ea0-b65fb6d36887ff3a}}
+
+    {{bf6633a20c1f5e30-1a7bbf71fe251ea0-e4ab321be6f06da4}}
+'''
+translate = '''
+5. {{bf6633a20c1f5e30-1a7bbf71fe251ea0-b65fb6d36887ff3a}}
+
+    {{bf6633a20c1f5e30-1a7bbf71fe251ea0-e4ab321be6f06da4}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-1a7bbf71fe251ea0-b65fb6d36887ff3a"
+type = "paragraph"
+origin = '''
+Panda Touch 出现"是否接受来自 Panda PWR 的绑定？"时，点击"确认"。
+'''
+translate = '''
+When Panda Touch displays "Do you accept binding from Panda PWR?", tap Confirm.
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-1a7bbf71fe251ea0-e4ab321be6f06da4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-confirm-pairing.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-confirm-pairing.webp').default}
+    alt="image"
+    width="90%"
+/>
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-498dda885fcd381e"
+type = "listItem"
+composite = true
+origin = '''
+6. {{bf6633a20c1f5e30-498dda885fcd381e-c23378f7b5ff016d}}
+'''
+translate = '''
+6. {{bf6633a20c1f5e30-498dda885fcd381e-c23378f7b5ff016d}}
+'''
+
+[[block]]
+key = "bf6633a20c1f5e30-498dda885fcd381e-c23378f7b5ff016d"
+type = "paragraph"
+origin = '''
+等待 Panda Touch 显示电压，电流，功率和用电量；Panda PWR V2 与 Panda Touch 正常通信时，Panda PWR V2 的 RGB 指示灯为绿色常亮。
+'''
+translate = '''
+Wait for Panda Touch to display the voltage, current, power, and energy-consumption readings. The RGB LED on Panda PWR V2 remains steady green while the device is communicating normally with Panda Touch.
+'''
+
+[[block]]
+key = "9487ff37998f29f7"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[配对窗口]
+
+{{9487ff37998f29f7-2d13c07f78ad550e}}
+
+{{9487ff37998f29f7-ec52ecccf8149823}}
+
+{{9487ff37998f29f7-86ea89f6b7c42865}}
+
+:::
+'''
+translate = '''
+:::tip[Pairing Time Limit]
+
+{{9487ff37998f29f7-2d13c07f78ad550e}}
+
+{{9487ff37998f29f7-ec52ecccf8149823}}
+
+{{9487ff37998f29f7-86ea89f6b7c42865}}
+
+:::
+'''
+
+[[block]]
+key = "9487ff37998f29f7-2d13c07f78ad550e"
+type = "paragraph"
+origin = '''
+Panda Touch 搜索和 Panda PWR V2 配对窗口均约为 90 秒。超时后，在 Panda Touch 重新点击添加，并再次长按 Panda PWR V2 的 SET 按键。Panda PWR V2 未连接 Wi-Fi 或未获得 IP 时，无法开启配对窗口。
+'''
+translate = '''
+The search window on Panda Touch and the pairing window on Panda PWR V2 each remain open for about 90 seconds. If either window times out, tap Add Panda PWR again on Panda Touch, then press and hold the SET button on Panda PWR V2 again. The pairing window cannot open until Panda PWR V2 is connected to Wi-Fi and has an IP address.
+'''
+
+[[block]]
+key = "9487ff37998f29f7-ec52ecccf8149823"
+type = "paragraph"
+origin = '''
+Panda PWR V2 通过局域网与 Panda Touch 配对。两台设备保持在同一局域网，通信正常即可，无需互相贴近。
+'''
+translate = '''
+Panda PWR V2 pairs with Panda Touch over the local network. Keep both devices connected to the same local network. They do not need to be physically close to each other.
+'''
+
+[[block]]
+key = "9487ff37998f29f7-86ea89f6b7c42865"
+type = "paragraph"
+origin = '''
+长按 SET 开启窗口后即可松手；持续按住约 8 秒会触发恢复出厂设置。
+'''
+translate = '''
+Release the SET button as soon as the pairing window opens. Holding it for about 8 seconds triggers a factory reset.
+'''
+
+[[block]]
+key = "c785b426e2f8ac2c"
+type = "heading"
+origin = '''
+### 查看数据和输出
+'''
+translate = '''
+### View Data and Outputs
+'''
+
+[[block]]
+key = "d124fa233fcd63ab"
+type = "paragraph"
+origin = '''
+配对成功后，在 Panda PWR V2 页面查看电源数据以及连接信息。
+'''
+translate = '''
+After pairing, open the Panda PWR V2 page to view power readings and connection information.
+'''
+
+[[block]]
+key = "98a4e4c5936b6313"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-dashboard.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-dashboard.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "7358630ca34c95a0"
+type = "table"
+origin = '''
+| 操作入口 | 功能 |
+| --- | --- |
+| 电源 | 控制 AC 输出；关闭时按页面提示确认 |
+| A-1 | 控制 USB-A 输出 |
+| C-1 | 控制 USB-C 输出 |
+| 清除用电量 | 点击后确认清零，重新累计用电量 |
+'''
+translate = '''
+| Control | Function |
+| --- | --- |
+| Power | Control the AC output; confirm when prompted to turn it off |
+| A-1 | Control the USB-A output |
+| C-1 | Control the USB-C output |
+| RST Usage | Tap and confirm to reset energy consumption to zero and start accumulating again |
+'''
+
+[[block]]
+key = "9849eb2d66cd6a35"
+type = "paragraph"
+origin = '''
+操作后等待数据刷新。手动关闭 AC 会切断打印机电源；出现打印中，温度较高或打印机离线提示时，应先确认打印机允许断电。
+'''
+translate = '''
+After performing an operation, wait for the data to refresh. Manually turning off the AC output cuts power to the printer immediately. If a prompt indicates that the printer is printing, its temperatures are high, or it is offline, first make sure it can safely be powered off.
+'''
+
+[[block]]
+key = "f9c2abbe4b91c046"
+type = "heading"
+origin = '''
+### USB 跟随打印机灯光
+'''
+translate = '''
+### Sync USB with Printer Light
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd"
+type = "list"
+composite = true
+origin = '''
+{{f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f}}
+
+{{f3aa73dd8ea1e6dd-a713005bff3fe510}}
+
+{{f3aa73dd8ea1e6dd-56eccdf27772927f}}
+
+{{f3aa73dd8ea1e6dd-b122ea24535f20a0}}
+
+{{f3aa73dd8ea1e6dd-1bdfe4fdde895721}}
+'''
+translate = '''
+{{f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f}}
+
+{{f3aa73dd8ea1e6dd-a713005bff3fe510}}
+
+{{f3aa73dd8ea1e6dd-56eccdf27772927f}}
+
+{{f3aa73dd8ea1e6dd-b122ea24535f20a0}}
+
+{{f3aa73dd8ea1e6dd-1bdfe4fdde895721}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f-ad8ebee12dc39ab7}}
+'''
+translate = '''
+1. {{f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f-ad8ebee12dc39ab7}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-7fbdb4d9c74a9f0f-ad8ebee12dc39ab7"
+type = "paragraph"
+origin = '''
+保持 Panda Touch，Panda PWR V2 和目标打印机在线。
+'''
+translate = '''
+Make sure Panda Touch, Panda PWR V2, and the target printer are all online.
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-a713005bff3fe510"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f3aa73dd8ea1e6dd-a713005bff3fe510-8b79abcdea2927b8}}
+'''
+translate = '''
+2. {{f3aa73dd8ea1e6dd-a713005bff3fe510-8b79abcdea2927b8}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-a713005bff3fe510-8b79abcdea2927b8"
+type = "paragraph"
+origin = '''
+在 PWR 页面点击"USB 1 跟随打印机灯光"，选择"打开"，使 A-1 跟随打印机灯光。
+'''
+translate = '''
+On the PWR page, tap USB 1 Follow Printer Light and select On. The A-1 output will then follow the printer light.
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-56eccdf27772927f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f3aa73dd8ea1e6dd-56eccdf27772927f-08027f18f16ba0b7}}
+'''
+translate = '''
+3. {{f3aa73dd8ea1e6dd-56eccdf27772927f-08027f18f16ba0b7}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-56eccdf27772927f-08027f18f16ba0b7"
+type = "paragraph"
+origin = '''
+需要 C-1 同步时，将"Type-C 1 跟随打印机灯光"也设为"打开"。
+'''
+translate = '''
+To make C-1 follow the printer light as well, set Type-C 1 Follow Printer Light to On.
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-b122ea24535f20a0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{f3aa73dd8ea1e6dd-b122ea24535f20a0-dc369f73f2b666d0}}
+'''
+translate = '''
+4. {{f3aa73dd8ea1e6dd-b122ea24535f20a0-dc369f73f2b666d0}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-b122ea24535f20a0-dc369f73f2b666d0"
+type = "paragraph"
+origin = '''
+打印机灯光开启时，对应 USB 输出开启；灯光关闭时，对应输出关闭。
+'''
+translate = '''
+When the printer light turns on, the corresponding USB output also turns on. When the printer light turns off, the output turns off.
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-1bdfe4fdde895721"
+type = "listItem"
+composite = true
+origin = '''
+5. {{f3aa73dd8ea1e6dd-1bdfe4fdde895721-26667b6ccf56202b}}
+'''
+translate = '''
+5. {{f3aa73dd8ea1e6dd-1bdfe4fdde895721-26667b6ccf56202b}}
+'''
+
+[[block]]
+key = "f3aa73dd8ea1e6dd-1bdfe4fdde895721-26667b6ccf56202b"
+type = "paragraph"
+origin = '''
+需要独立手动控制该端口时，将对应跟随选项设为"关闭"。
+'''
+translate = '''
+To control a USB port manually, set its corresponding Follow Printer Light option to Off.
+'''
+
+[[block]]
+key = "264b380c16e5c94e"
+type = "admonition"
+composite = true
+origin = '''
+:::note[跟随条件]
+
+{{264b380c16e5c94e-05318b15e89ebd5f}}
+
+:::
+'''
+translate = '''
+:::note[Requirements for Light Sync]
+
+{{264b380c16e5c94e-05318b15e89ebd5f}}
+
+:::
+'''
+
+[[block]]
+key = "264b380c16e5c94e-05318b15e89ebd5f"
+type = "paragraph"
+origin = '''
+此功能由 Panda Touch 根据打印机灯光状态控制，需要 Panda Touch 与打印机和 Panda PWR V2 正常通信。关闭 Panda Touch 或通信中断时，不保证 USB 输出继续跟随；请检查实际输出状态。
+'''
+translate = '''
+Panda Touch controls this function based on the printer light's status and must maintain communication with both the printer and Panda PWR V2. If Panda Touch is turned off or communication is interrupted, the USB output may stop following the light. Check the actual output state.
+'''
+
+[[block]]
+key = "f9949a957e801f08"
+type = "heading"
+origin = '''
+### 按温度条件自动断电
+'''
+translate = '''
+### Temperature-Based Automatic Power-Off
+'''
+
+[[block]]
+key = "d5fe6322d577a6dc"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{d5fe6322d577a6dc-4d371b14b8427565}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{d5fe6322d577a6dc-4d371b14b8427565}}
+
+:::
+'''
+
+[[block]]
+key = "d5fe6322d577a6dc-4d371b14b8427565"
+type = "paragraph"
+origin = '''
+如果 AC 输出已关闭，开启"自动断电"时，Panda Touch 会发送开启 AC 输出的命令。请先确认打印机可以安全通电。
+'''
+translate = '''
+If the AC output is off, enabling Auto Power-off causes Panda Touch to send a command to turn it on. Make sure the printer can safely receive power before enabling this feature.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78"
+type = "list"
+composite = true
+origin = '''
+{{ad6cd4a6920a1e78-eeb28e06fa5df601}}
+
+{{ad6cd4a6920a1e78-3b2cb21255276e5c}}
+
+{{ad6cd4a6920a1e78-40fe058c3da68352}}
+
+{{ad6cd4a6920a1e78-6d2e163539922ca0}}
+
+{{ad6cd4a6920a1e78-3816b514362a28b7}}
+
+{{ad6cd4a6920a1e78-8a433a13e4342690}}
+
+{{ad6cd4a6920a1e78-9c46ccfeaba02e11}}
+'''
+translate = '''
+{{ad6cd4a6920a1e78-eeb28e06fa5df601}}
+
+{{ad6cd4a6920a1e78-3b2cb21255276e5c}}
+
+{{ad6cd4a6920a1e78-40fe058c3da68352}}
+
+{{ad6cd4a6920a1e78-6d2e163539922ca0}}
+
+{{ad6cd4a6920a1e78-3816b514362a28b7}}
+
+{{ad6cd4a6920a1e78-8a433a13e4342690}}
+
+{{ad6cd4a6920a1e78-9c46ccfeaba02e11}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-eeb28e06fa5df601"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ad6cd4a6920a1e78-eeb28e06fa5df601-c3e0efd680c33af4}}
+'''
+translate = '''
+1. {{ad6cd4a6920a1e78-eeb28e06fa5df601-c3e0efd680c33af4}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-eeb28e06fa5df601-c3e0efd680c33af4"
+type = "paragraph"
+origin = '''
+在 Web UI 中关闭"打完关机"，避免它先于温度条件触发断电。
+'''
+translate = '''
+Turn off Shutdown after complete in the Web UI to prevent it from cutting power before the temperature conditions are met.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-3b2cb21255276e5c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ad6cd4a6920a1e78-3b2cb21255276e5c-6f03ef88593b4b9a}}
+'''
+translate = '''
+2. {{ad6cd4a6920a1e78-3b2cb21255276e5c-6f03ef88593b4b9a}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-3b2cb21255276e5c-6f03ef88593b4b9a"
+type = "paragraph"
+origin = '''
+保持 Panda Touch 与目标打印机和 Panda PWR V2 正常通信。在 Panda Touch 的 PWR 页面开启"自动断电"，按提示确认。
+'''
+translate = '''
+Keep Panda Touch connected to the target printer and Panda PWR V2. On the PWR page in Panda Touch, turn on Auto Power-off and confirm when prompted.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-40fe058c3da68352"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ad6cd4a6920a1e78-40fe058c3da68352-4efed6927039d299}}
+'''
+translate = '''
+3. {{ad6cd4a6920a1e78-40fe058c3da68352-4efed6927039d299}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-40fe058c3da68352-4efed6927039d299"
+type = "paragraph"
+origin = '''
+点击沙漏图标旁的时间，设置倒计时分钟数。
+'''
+translate = '''
+Tap the time beside the hourglass icon to set the countdown in minutes.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-6d2e163539922ca0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ad6cd4a6920a1e78-6d2e163539922ca0-8bdae64a1d154a3d}}
+'''
+translate = '''
+4. {{ad6cd4a6920a1e78-6d2e163539922ca0-8bdae64a1d154a3d}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-6d2e163539922ca0-8bdae64a1d154a3d"
+type = "paragraph"
+origin = '''
+按需要勾选喷嘴或腔体温度条件，并点击对应温度值设置阈值。仅已启用的条件参与判断。
+'''
+translate = '''
+Select the nozzle or chamber temperature conditions as needed, then tap each temperature value to set its threshold. Only enabled conditions are checked.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-3816b514362a28b7"
+type = "listItem"
+composite = true
+origin = '''
+5. {{ad6cd4a6920a1e78-3816b514362a28b7-2046132872454b3a}}
+'''
+translate = '''
+5. {{ad6cd4a6920a1e78-3816b514362a28b7-2046132872454b3a}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-3816b514362a28b7-2046132872454b3a"
+type = "paragraph"
+origin = '''
+打印机在线，没有正在进行的打印任务，且已启用的温度条件均满足时，Panda Touch 启动或恢复倒计时。温度必须低于设定值，例如设置为 50 摄氏度时，需要降至 50 摄氏度以下。
+'''
+translate = '''
+Panda Touch starts or resumes the countdown when the printer is online, no print job is in progress, and all enabled temperature conditions are met. Each temperature must be below its threshold. For example, a threshold of 50 degrees Celsius requires the temperature to fall below 50 degrees Celsius.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-8a433a13e4342690"
+type = "listItem"
+composite = true
+origin = '''
+6. {{ad6cd4a6920a1e78-8a433a13e4342690-78f0290f7de9559f}}
+'''
+translate = '''
+6. {{ad6cd4a6920a1e78-8a433a13e4342690-78f0290f7de9559f}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-8a433a13e4342690-78f0290f7de9559f"
+type = "paragraph"
+origin = '''
+Panda Touch 检测到上述条件不再满足时，会暂停计时；条件重新满足后继续。剩余时间减到零时，Panda PWR V2 关闭 AC 输出。
+'''
+translate = '''
+If Panda Touch detects that these conditions are no longer met, it pauses the countdown and resumes it when the conditions are met again. When the remaining time reaches zero, Panda PWR V2 turns off the AC output.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-9c46ccfeaba02e11"
+type = "listItem"
+composite = true
+origin = '''
+7. {{ad6cd4a6920a1e78-9c46ccfeaba02e11-4628db356e793688}}
+
+    {{ad6cd4a6920a1e78-9c46ccfeaba02e11-168f817f56e2f68b}}
+'''
+translate = '''
+7. {{ad6cd4a6920a1e78-9c46ccfeaba02e11-4628db356e793688}}
+
+    {{ad6cd4a6920a1e78-9c46ccfeaba02e11-168f817f56e2f68b}}
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-9c46ccfeaba02e11-4628db356e793688"
+type = "paragraph"
+origin = '''
+需要取消自动断电时，关闭 Panda Touch 页面上的"自动断电"开关。
+'''
+translate = '''
+To cancel automatic power-off, turn off Auto Power-off on the Panda Touch page.
+'''
+
+[[block]]
+key = "ad6cd4a6920a1e78-9c46ccfeaba02e11-168f817f56e2f68b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-panda-touch-auto-power-off.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/module/panda-pwr-v2/img/panda-pwr-v2-panda-touch-auto-power-off.webp').default}
+    alt="image"
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "f634e4a1d1fe4c74"
+type = "admonition"
+composite = true
+origin = '''
+:::note[自动断电的使用条件]
+
+{{f634e4a1d1fe4c74-5736ecf2227a84ff}}
+
+{{f634e4a1d1fe4c74-c4523b873ae00270}}
+
+:::
+'''
+translate = '''
+:::note[Automatic Power-Off Requirements]
+
+{{f634e4a1d1fe4c74-5736ecf2227a84ff}}
+
+{{f634e4a1d1fe4c74-c4523b873ae00270}}
+
+:::
+'''
+
+[[block]]
+key = "f634e4a1d1fe4c74-5736ecf2227a84ff"
+type = "paragraph"
+origin = '''
+此功能会根据当前打印状态和温度判断；打印机已经空闲且满足条件时，也会开始倒计时，不要求必须先完成一次新的打印。
+'''
+translate = '''
+This function checks the printer's current status and temperatures. If the printer is already idle and meets the configured conditions, the countdown starts immediately; you do not need to wait for another print to finish.
+'''
+
+[[block]]
+key = "f634e4a1d1fe4c74-c4523b873ae00270"
+type = "paragraph"
+origin = '''
+温度判断由 Panda Touch 执行。请保持 Panda Touch 运行及通信正常；Panda Touch 断开后，已启动的 Panda PWR V2 倒计时可能继续运行。通过 Web UI 或 Home Assistant 手动暂停后，需要在相应控制端手动继续；Panda Touch 不会自动恢复这种暂停。
+'''
+translate = '''
+Panda Touch monitors the temperatures, so keep it running and connected. If Panda Touch disconnects, a countdown that has already started on Panda PWR V2 may continue. If you manually pause the countdown in the Web UI or Home Assistant, you must resume it manually from that same interface; Panda Touch will not resume a manually paused countdown automatically.
+'''
+
+[[block]]
+key = "070ca9c957440e22"
+type = "heading"
+origin = '''
+### 解除配对
+'''
+translate = '''
+### Unpair
+'''
+
+[[block]]
+key = "5189535ab878051b"
+type = "list"
+composite = true
+origin = '''
+{{5189535ab878051b-e3ce42497f776d6f}}
+
+{{5189535ab878051b-a426a5820b7f1dbd}}
+
+{{5189535ab878051b-4efd34391c98f264}}
+'''
+translate = '''
+{{5189535ab878051b-e3ce42497f776d6f}}
+
+{{5189535ab878051b-a426a5820b7f1dbd}}
+
+{{5189535ab878051b-4efd34391c98f264}}
+'''
+
+[[block]]
+key = "5189535ab878051b-e3ce42497f776d6f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5189535ab878051b-e3ce42497f776d6f-9d0911ce9b4d2228}}
+'''
+translate = '''
+1. {{5189535ab878051b-e3ce42497f776d6f-9d0911ce9b4d2228}}
+'''
+
+[[block]]
+key = "5189535ab878051b-e3ce42497f776d6f-9d0911ce9b4d2228"
+type = "paragraph"
+origin = '''
+保持 Panda Touch 与 Panda PWR V2 在线，在目标打印机的 PWR 页面点击垃圾桶图标。
+'''
+translate = '''
+Make sure Panda Touch and Panda PWR V2 are online. On the target printer's PWR page, tap the trash icon.
+'''
+
+[[block]]
+key = "5189535ab878051b-a426a5820b7f1dbd"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5189535ab878051b-a426a5820b7f1dbd-d37ccb34eb452609}}
+'''
+translate = '''
+2. {{5189535ab878051b-a426a5820b7f1dbd-d37ccb34eb452609}}
+'''
+
+[[block]]
+key = "5189535ab878051b-a426a5820b7f1dbd-d37ccb34eb452609"
+type = "paragraph"
+origin = '''
+出现"是否要解除与 Panda PWR 的绑定？"时，点击"确认"。
+'''
+translate = '''
+When prompted to unbind Panda PWR, tap Confirm.
+'''
+
+[[block]]
+key = "5189535ab878051b-4efd34391c98f264"
+type = "listItem"
+composite = true
+origin = '''
+3. {{5189535ab878051b-4efd34391c98f264-4b383be587edd5e3}}
+'''
+translate = '''
+3. {{5189535ab878051b-4efd34391c98f264-4b383be587edd5e3}}
+'''
+
+[[block]]
+key = "5189535ab878051b-4efd34391c98f264-4b383be587edd5e3"
+type = "paragraph"
+origin = '''
+等待 Panda Touch 返回添加 Panda PWR 的页面。需要重新配对时，按前述流程重新添加。
+'''
+translate = '''
+Wait for Panda Touch to return to the Add Panda PWR page. To pair again, repeat the pairing procedure above.
+'''
+
+[[block]]
+key = "1794c6d4b517242f"
+type = "paragraph"
+origin = '''
+如果解绑时 Panda PWR V2 离线，Panda Touch 清除本地记录不代表 Panda PWR V2 已收到解绑请求。恢复联网后重新开启配对窗口，再完成配对。
+'''
+translate = '''
+If Panda PWR V2 is offline during unpairing, removing its local record from Panda Touch does not confirm that Panda PWR V2 received the unpairing request. When the device is back online, reopen the pairing window and complete the pairing process again.
+'''
+
+[[block]]
+key = "83bcee2f064ac093"
+type = "paragraph"
+origin = '''
+长按 SET 约 3 秒只开启配对窗口，不执行解绑。
+'''
+translate = '''
+Pressing and holding the SET button for about 3 seconds opens the pairing window only; it does not unpair the devices.
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory Reset
+'''
+
+[[block]]
+key = "0e97eeaa8ac923df"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[恢复范围]
+
+{{0e97eeaa8ac923df-ec17f6d01de91d6d}}
+
+{{0e97eeaa8ac923df-f4f84bac59019935}}
+
+:::
+'''
+translate = '''
+:::warning[What Is Reset]
+
+{{0e97eeaa8ac923df-ec17f6d01de91d6d}}
+
+{{0e97eeaa8ac923df-f4f84bac59019935}}
+
+:::
+'''
+
+[[block]]
+key = "0e97eeaa8ac923df-ec17f6d01de91d6d"
+type = "paragraph"
+origin = '''
+恢复出厂设置会重置语言，Wi-Fi 连接信息，主机名，AP 配置，打印机和 Home Assistant 连接配置，电源联动与倒计时配置，累计用电量，Panda Touch 配对信息以及 Web UI 高安全模式密码。
+'''
+translate = '''
+A factory reset restores the default language, Wi-Fi details, host name, AP settings, printer and Home Assistant connection settings, and linked power-control and countdown settings. It also resets energy consumption, Panda Touch pairing information, and the Web UI High Security password.
+'''
+
+[[block]]
+key = "0e97eeaa8ac923df-f4f84bac59019935"
+type = "paragraph"
+origin = '''
+设备将重新启动，电源通道恢复默认开启状态。请先记录需要保留的信息，并确认连接的设备可以安全地重新通电。恢复出厂设置不会将固件退回到之前的版本。
+'''
+translate = '''
+The device restarts, and all power outputs return to their default ON state. Before resetting, record any information you need to keep and make sure the connected equipment can safely receive power again. A factory reset does not roll back the firmware to an earlier version.
+'''
+
+[[block]]
+key = "37900444cb6c1ee4"
+type = "heading"
+origin = '''
+### 通过 Web UI 恢复
+'''
+translate = '''
+### Reset via Web UI
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9"
+type = "list"
+composite = true
+origin = '''
+{{77b1ec87c508c4d9-c85c68efbee07156}}
+
+{{77b1ec87c508c4d9-c465d1f7b8a9ce06}}
+
+{{77b1ec87c508c4d9-d6f657c80531815b}}
+
+{{77b1ec87c508c4d9-ceff29543a854cf8}}
+'''
+translate = '''
+{{77b1ec87c508c4d9-c85c68efbee07156}}
+
+{{77b1ec87c508c4d9-c465d1f7b8a9ce06}}
+
+{{77b1ec87c508c4d9-d6f657c80531815b}}
+
+{{77b1ec87c508c4d9-ceff29543a854cf8}}
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-c85c68efbee07156"
+type = "listItem"
+composite = true
+origin = '''
+1. {{77b1ec87c508c4d9-c85c68efbee07156-5f1459316801998e}}
+'''
+translate = '''
+1. {{77b1ec87c508c4d9-c85c68efbee07156-5f1459316801998e}}
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-c85c68efbee07156-5f1459316801998e"
+type = "paragraph"
+origin = '''
+打开"设置"页面。
+'''
+translate = '''
+Open the Settings page.
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-c465d1f7b8a9ce06"
+type = "listItem"
+composite = true
+origin = '''
+2. {{77b1ec87c508c4d9-c465d1f7b8a9ce06-369335a315dbadc0}}
+'''
+translate = '''
+2. {{77b1ec87c508c4d9-c465d1f7b8a9ce06-369335a315dbadc0}}
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-c465d1f7b8a9ce06-369335a315dbadc0"
+type = "paragraph"
+origin = '''
+点击"恢复出厂设置"。
+'''
+translate = '''
+Tap Factory Reset.
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-d6f657c80531815b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{77b1ec87c508c4d9-d6f657c80531815b-75e528d3b38ed07c}}
+'''
+translate = '''
+3. {{77b1ec87c508c4d9-d6f657c80531815b-75e528d3b38ed07c}}
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-d6f657c80531815b-75e528d3b38ed07c"
+type = "paragraph"
+origin = '''
+在确认弹窗中点击"是"。
+'''
+translate = '''
+Tap YES in the confirmation dialog.
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-ceff29543a854cf8"
+type = "listItem"
+composite = true
+origin = '''
+4. {{77b1ec87c508c4d9-ceff29543a854cf8-b7cd48c213008d1a}}
+
+    {{77b1ec87c508c4d9-ceff29543a854cf8-d423067452d1a367}}
+'''
+translate = '''
+4. {{77b1ec87c508c4d9-ceff29543a854cf8-b7cd48c213008d1a}}
+
+    {{77b1ec87c508c4d9-ceff29543a854cf8-d423067452d1a367}}
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-ceff29543a854cf8-b7cd48c213008d1a"
+type = "paragraph"
+origin = '''
+等待设备重新启动，重新连接默认热点，按首次配置流程设置设备。
+'''
+translate = '''
+Wait for the device to restart. Reconnect to its default hotspot, then follow the initial setup procedure.
+'''
+
+[[block]]
+key = "77b1ec87c508c4d9-ceff29543a854cf8-d423067452d1a367"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-factory-reset.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-factory-reset-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "26df12ed2e1b5dfa"
+type = "heading"
+origin = '''
+### 通过按键恢复
+'''
+translate = '''
+### Reset with SET Button
+'''
+
+[[block]]
+key = "f85dcea9647b3a46"
+type = "list"
+composite = true
+origin = '''
+{{f85dcea9647b3a46-61fac2698f3bd5d4}}
+
+{{f85dcea9647b3a46-be5802322f204118}}
+
+{{f85dcea9647b3a46-627f6c9c2f25a65c}}
+
+{{f85dcea9647b3a46-77c2093bd59edb12}}
+'''
+translate = '''
+{{f85dcea9647b3a46-61fac2698f3bd5d4}}
+
+{{f85dcea9647b3a46-be5802322f204118}}
+
+{{f85dcea9647b3a46-627f6c9c2f25a65c}}
+
+{{f85dcea9647b3a46-77c2093bd59edb12}}
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-61fac2698f3bd5d4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f85dcea9647b3a46-61fac2698f3bd5d4-1f70584960543cf6}}
+'''
+translate = '''
+1. {{f85dcea9647b3a46-61fac2698f3bd5d4-1f70584960543cf6}}
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-61fac2698f3bd5d4-1f70584960543cf6"
+type = "paragraph"
+origin = '''
+保持 Panda PWR V2 通电，持续按住 SET 按键约 8 秒。
+'''
+translate = '''
+While Panda PWR V2 is powered on, press and hold the SET button for about 8 seconds.
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-be5802322f204118"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f85dcea9647b3a46-be5802322f204118-8ce7aaf6900476a1}}
+'''
+translate = '''
+2. {{f85dcea9647b3a46-be5802322f204118-8ce7aaf6900476a1}}
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-be5802322f204118-8ce7aaf6900476a1"
+type = "paragraph"
+origin = '''
+看到红色呼吸灯提示后松开，等待设备恢复设置并重新启动。
+'''
+translate = '''
+Release the button when the indicator starts pulsing red. Wait for the reset and restart to complete.
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-627f6c9c2f25a65c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f85dcea9647b3a46-627f6c9c2f25a65c-17451da1f13e5ffd}}
+'''
+translate = '''
+3. {{f85dcea9647b3a46-627f6c9c2f25a65c-17451da1f13e5ffd}}
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-627f6c9c2f25a65c-17451da1f13e5ffd"
+type = "paragraph"
+origin = '''
+重新连接 `Panda_PWR_V2_XXXXXXXXXXXX` 热点，默认密码为 `987654321`。
+'''
+translate = '''
+Reconnect to the `Panda_PWR_V2_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-77c2093bd59edb12"
+type = "listItem"
+composite = true
+origin = '''
+4. {{f85dcea9647b3a46-77c2093bd59edb12-d7289ccb85cd3dac}}
+'''
+translate = '''
+4. {{f85dcea9647b3a46-77c2093bd59edb12-d7289ccb85cd3dac}}
+'''
+
+[[block]]
+key = "f85dcea9647b3a46-77c2093bd59edb12-d7289ccb85cd3dac"
+type = "paragraph"
+origin = '''
+打开 [`http://192.168.254.1`](http://192.168.254.1)，重新配置。
+'''
+translate = '''
+Open [`http://192.168.254.1`](http://192.168.254.1) and configure the device again.
+'''
+
+[[block]]
+key = "c7373143d946389e"
+type = "heading"
+origin = '''
+## 固件更新
+'''
+translate = '''
+## Firmware Update
+'''
+
+[[block]]
+key = "6fb28796d2a7d3c9"
+type = "heading"
+origin = '''
+### OTA 更新
+'''
+translate = '''
+### OTA Update
+'''
+
+[[block]]
+key = "a32ddb9471eac792"
+type = "list"
+composite = true
+origin = '''
+{{a32ddb9471eac792-4ea49d9213e05ba1}}
+
+{{a32ddb9471eac792-4c8f86188f80f72f}}
+
+{{a32ddb9471eac792-bb85440cd12e77b7}}
+
+{{a32ddb9471eac792-61ded333e39be62c}}
+
+{{a32ddb9471eac792-18bfc901088411b6}}
+
+{{a32ddb9471eac792-f35c3c0ab703e0f3}}
+'''
+translate = '''
+{{a32ddb9471eac792-4ea49d9213e05ba1}}
+
+{{a32ddb9471eac792-4c8f86188f80f72f}}
+
+{{a32ddb9471eac792-bb85440cd12e77b7}}
+
+{{a32ddb9471eac792-61ded333e39be62c}}
+
+{{a32ddb9471eac792-18bfc901088411b6}}
+
+{{a32ddb9471eac792-f35c3c0ab703e0f3}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-4ea49d9213e05ba1"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a32ddb9471eac792-4ea49d9213e05ba1-fb4378e8011f961b}}
+'''
+translate = '''
+1. {{a32ddb9471eac792-4ea49d9213e05ba1-fb4378e8011f961b}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-4ea49d9213e05ba1-fb4378e8011f961b"
+type = "paragraph"
+origin = '''
+准备适用于 Panda PWR V2 当前硬件版本的应用固件 `.bin` 文件。
+'''
+translate = '''
+Prepare the application firmware `.bin` file that matches your Panda PWR V2 hardware version.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-4c8f86188f80f72f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a32ddb9471eac792-4c8f86188f80f72f-f417c9a733e6d4d0}}
+'''
+translate = '''
+2. {{a32ddb9471eac792-4c8f86188f80f72f-f417c9a733e6d4d0}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-4c8f86188f80f72f-f417c9a733e6d4d0"
+type = "paragraph"
+origin = '''
+确认设备供电和网络连接稳定，并结束正在运行的打印任务。
+'''
+translate = '''
+Make sure the power supply and network connection are stable, and allow any active print jobs to finish.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-bb85440cd12e77b7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a32ddb9471eac792-bb85440cd12e77b7-936324ff049a96ef}}
+'''
+translate = '''
+3. {{a32ddb9471eac792-bb85440cd12e77b7-936324ff049a96ef}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-bb85440cd12e77b7-936324ff049a96ef"
+type = "paragraph"
+origin = '''
+进入 Web UI 的"设置"页面。开启高安全模式的设备应先完成登录。
+'''
+translate = '''
+Open Settings in the Web UI. If High Security is enabled, log in first.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-61ded333e39be62c"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a32ddb9471eac792-61ded333e39be62c-1cc5c6010aca2f8e}}
+'''
+translate = '''
+4. {{a32ddb9471eac792-61ded333e39be62c-1cc5c6010aca2f8e}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-61ded333e39be62c-1cc5c6010aca2f8e"
+type = "paragraph"
+origin = '''
+在"固件更新"下点击"选择 `.bin` 文件"，选择准备好的文件。选择后即开始上传更新。
+'''
+translate = '''
+Under Firmware Update, click Select `.bin` file and choose the prepared file. The upload and update process begins as soon as you select it.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-18bfc901088411b6"
+type = "listItem"
+composite = true
+origin = '''
+5. {{a32ddb9471eac792-18bfc901088411b6-3d0b43c7c5e72a42}}
+'''
+translate = '''
+5. {{a32ddb9471eac792-18bfc901088411b6-3d0b43c7c5e72a42}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-18bfc901088411b6-3d0b43c7c5e72a42"
+type = "paragraph"
+origin = '''
+等待页面提示"更新成功！"，设备随后自动重新启动。
+'''
+translate = '''
+Wait for the "Update Successful!" message. The device will then restart automatically.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-f35c3c0ab703e0f3"
+type = "listItem"
+composite = true
+origin = '''
+6. {{a32ddb9471eac792-f35c3c0ab703e0f3-2d8ac601fd04f17f}}
+
+    {{a32ddb9471eac792-f35c3c0ab703e0f3-75c9d7bff94b18c5}}
+'''
+translate = '''
+6. {{a32ddb9471eac792-f35c3c0ab703e0f3-2d8ac601fd04f17f}}
+
+    {{a32ddb9471eac792-f35c3c0ab703e0f3-75c9d7bff94b18c5}}
+'''
+
+[[block]]
+key = "a32ddb9471eac792-f35c3c0ab703e0f3-2d8ac601fd04f17f"
+type = "paragraph"
+origin = '''
+重新访问 Web UI，在"设置"页面核对固件版本。
+'''
+translate = '''
+Open the Web UI again and check the firmware version on the Settings page.
+'''
+
+[[block]]
+key = "a32ddb9471eac792-f35c3c0ab703e0f3-75c9d7bff94b18c5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-firmware-update.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/panda-pwr-v2-firmware-update-en.webp').default}
+    alt="image"
+    width="90%"
+    style={{maxWidth: '22rem'}}
+/>
+'''
+
+[[block]]
+key = "2da46e0b2b0c9427"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[更新期间]
+
+{{2da46e0b2b0c9427-3a782c8cff380641}}
+
+{{2da46e0b2b0c9427-a3b24491910c8fe0}}
+
+:::
+'''
+translate = '''
+:::warning[During the Update]
+
+{{2da46e0b2b0c9427-3a782c8cff380641}}
+
+{{2da46e0b2b0c9427-a3b24491910c8fe0}}
+
+:::
+'''
+
+[[block]]
+key = "2da46e0b2b0c9427-3a782c8cff380641"
+type = "paragraph"
+origin = '''
+更新过程中保持供电及网络连接，不要关闭页面或重复提交文件。更新使用的是 Panda PWR V2 的应用固件，请勿误选 Panda Touch 固件或用于整片恢复的镜像文件。
+'''
+translate = '''
+Keep the power supply and network connection stable during the update. Do not close the page or upload the file again. Use the Panda PWR V2 application firmware; do not select Panda Touch firmware or a full-flash recovery image.
+'''
+
+[[block]]
+key = "2da46e0b2b0c9427-a3b24491910c8fe0"
+type = "paragraph"
+origin = '''
+设备重启后各电源通道默认开启。升级前应记录重要配置；跨版本升级是否保留全部配置，以对应版本的发布说明为准。
+'''
+translate = '''
+All power outputs turn on by default after the device restarts. Record any important settings before updating. Check the release notes for the relevant firmware version to see whether settings are retained when upgrading from your current version.
+'''
+
+[[block]]
+key = "72101219abeb3db3"
+type = "heading"
+origin = '''
+### 更新失败时
+'''
+translate = '''
+### If the Update Fails
+'''
+
+[[block]]
+key = "f2a54d8f83dd82eb"
+type = "paragraph"
+origin = '''
+如果提示"更新失败！"：
+'''
+translate = '''
+If Update Failed! appears:
+'''
+
+[[block]]
+key = "fade8c0b052b1e79"
+type = "list"
+composite = true
+origin = '''
+{{fade8c0b052b1e79-f747ed5b325a30dd}}
+
+{{fade8c0b052b1e79-6adbb162bf0e6ba5}}
+
+{{fade8c0b052b1e79-ab860e2e28196078}}
+
+{{fade8c0b052b1e79-fdc5feb5d673940b}}
+'''
+translate = '''
+{{fade8c0b052b1e79-f747ed5b325a30dd}}
+
+{{fade8c0b052b1e79-6adbb162bf0e6ba5}}
+
+{{fade8c0b052b1e79-ab860e2e28196078}}
+
+{{fade8c0b052b1e79-fdc5feb5d673940b}}
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-f747ed5b325a30dd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{fade8c0b052b1e79-f747ed5b325a30dd-f6b6b88179eaadbf}}
+'''
+translate = '''
+1. {{fade8c0b052b1e79-f747ed5b325a30dd-f6b6b88179eaadbf}}
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-f747ed5b325a30dd-f6b6b88179eaadbf"
+type = "paragraph"
+origin = '''
+核对文件是否为适用于当前设备的完整应用固件。
+'''
+translate = '''
+Make sure the file is a complete application firmware file for your device.
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-6adbb162bf0e6ba5"
+type = "listItem"
+composite = true
+origin = '''
+2. {{fade8c0b052b1e79-6adbb162bf0e6ba5-f27d31e3ad5c2c2b}}
+'''
+translate = '''
+2. {{fade8c0b052b1e79-6adbb162bf0e6ba5-f27d31e3ad5c2c2b}}
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-6adbb162bf0e6ba5-f27d31e3ad5c2c2b"
+type = "paragraph"
+origin = '''
+检查浏览器与设备的网络连接。
+'''
+translate = '''
+Check the network connection between your browser and Panda PWR V2.
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-ab860e2e28196078"
+type = "listItem"
+composite = true
+origin = '''
+3. {{fade8c0b052b1e79-ab860e2e28196078-a7cfc2abcbb657f2}}
+'''
+translate = '''
+3. {{fade8c0b052b1e79-ab860e2e28196078-a7cfc2abcbb657f2}}
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-ab860e2e28196078-a7cfc2abcbb657f2"
+type = "paragraph"
+origin = '''
+确认本次更新已经结束，重新打开页面；如需登录，先完成登录，再重试。
+'''
+translate = '''
+Make sure the previous update attempt has ended, then reopen the page. Log in if required and try again.
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-fdc5feb5d673940b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{fade8c0b052b1e79-fdc5feb5d673940b-d0318d49b7d50f3f}}
+'''
+translate = '''
+4. {{fade8c0b052b1e79-fdc5feb5d673940b-d0318d49b7d50f3f}}
+'''
+
+[[block]]
+key = "fade8c0b052b1e79-fdc5feb5d673940b-d0318d49b7d50f3f"
+type = "paragraph"
+origin = '''
+如果设备无法正常启动或已无法通过 Web UI 更新，请联系官方技术支持获取对应硬件版本的恢复方法。
+'''
+translate = '''
+If the device does not start normally or can no longer be updated through the Web UI, contact official technical support for recovery instructions specific to your hardware version.
+'''
+
+[[block]]
+key = "3b30b685be5af364"
+type = "heading"
+origin = '''
+## 常见问题
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "35a917695069fc94"
+type = "heading"
+origin = '''
+### 连接热点后打不开网页
+'''
+translate = '''
+### Cannot Open the Page after Connecting to the Hotspot
+'''
+
+[[block]]
+key = "604ace64eb9f9cf3"
+type = "paragraph"
+origin = '''
+确认手机或电脑仍连接设备热点，在浏览器地址栏完整输入 [`http://192.168.254.1`](http://192.168.254.1)。如果此前修改过热点 IP，应使用修改后的地址。手机出现"无互联网"提示时，应保持连接该热点。
+'''
+translate = '''
+Make sure your phone or computer is still connected to the device's hotspot. Then enter the full address, [`http://192.168.254.1`](http://192.168.254.1), in your browser's address bar. If you changed the hotspot IP address, use the new one. If your phone displays a "No Internet" message, remain connected to the hotspot.
+'''
+
+[[block]]
+key = "faf55e579f02db8c"
+type = "heading"
+origin = '''
+### 配网后找不到设备
+'''
+translate = '''
+### Cannot Find the Device after Wi-Fi Setup
+'''
+
+[[block]]
+key = "ec49804fa0cc274a"
+type = "paragraph"
+origin = '''
+确认手机或电脑与设备处于同一局域网。可以使用当前主机名或 IP 地址访问；旧 IP 失效时，从路由器设备列表查找，或在设备热点开启时连接热点查看 Wi-Fi 页面。
+'''
+translate = '''
+Make sure your phone or computer is connected to the same local network as Panda PWR V2. Access the device using its current host name or IP address. If the previous IP address no longer works, find the device in your router's device list. Alternatively, if the device's hotspot is enabled, connect to it and check the Wi-Fi page.
+'''
+
+[[block]]
+key = "c945488b78f12d35"
+type = "heading"
+origin = '''
+### 无法扫描或绑定打印机
+'''
+translate = '''
+### Cannot Discover or Bind the Printer
+'''
+
+[[block]]
+key = "ae2435dd4d450986"
+type = "paragraph"
+origin = '''
+依次检查打印机是否已开机，两台设备是否处于同一局域网，路由器是否允许设备互通，然后重新扫描。找到打印机但绑定失败时，按提示核对 SN 码，IP 和访问码。
+'''
+translate = '''
+Make sure the printer is powered on, both devices are connected to the same local network, and your router allows them to communicate. Then scan again. If the printer is found but binding fails, follow the prompts to check the serial number (SN), IP address, and access code.
+'''
+
+[[block]]
+key = "f3ff973684509013"
+type = "heading"
+origin = '''
+### 倒计时已经开启，但时间没有减少
+'''
+translate = '''
+### Countdown Is Enabled but the Time Does Not Decrease
+'''
+
+[[block]]
+key = "9eeed8de9c922a13"
+type = "paragraph"
+origin = '''
+检查 AC 是否开启，倒计时是否被手动暂停。已配置打印机时，还要确认打印机连接正常，且没有处于准备，打印或暂停打印状态。使用 Panda Touch 自动断电时，还应确认 Panda Touch 在线，以及已启用的温度条件均被满足。满足运行条件后，剩余时间才会继续递减。
+'''
+translate = '''
+Make sure the AC output is on and the countdown has not been paused manually. If a printer is configured, check that it is connected and is not preparing a job, printing, or paused. If you are using automatic power-off through Panda Touch, also make sure Panda Touch is online and all enabled temperature conditions are met. The countdown decreases only when all applicable operating conditions are met.
+'''
+
+[[block]]
+key = "5322ba3ab7b30e51"
+type = "heading"
+origin = '''
+### 为什么没有"着火时关机"开关
+'''
+translate = '''
+### Why Is the Shutdown upon Fire Switch Missing?
+'''
+
+[[block]]
+key = "ba96d4f8224aee3d"
+type = "paragraph"
+origin = '''
+当前页面会依据识别到的打印机型号显示该选项。请确认已扫描并绑定正确的打印机；当前识别范围为 H2 系列机型。
+'''
+translate = '''
+This option appears only for supported, recognized printer models. Make sure you have scanned for and bound the correct printer. The current detection range covers H2 series models.
+'''
+
+[[block]]
+key = "5d5a2036e352969b"
+type = "heading"
+origin = '''
+### 忘记 Web UI 登录密码
+'''
+translate = '''
+### Forgot the Web UI Password
+'''
+
+[[block]]
+key = "52ff896b572b27c2"
+type = "paragraph"
+origin = '''
+通过 SET 按键恢复出厂设置后重新配置。恢复操作同时清除其他配置和累计用电量，请先阅读恢复出厂设置章节。
+'''
+translate = '''
+Use the SET button to restore the factory settings, then configure the device again. A reset also clears other settings and resets energy consumption. Read the Factory Reset section before proceeding.
+'''
+
+[[block]]
+key = "2fe8e069f937a7e0"
+type = "heading"
+origin = '''
+### 长按 SET 后没有进入配对状态
+'''
+translate = '''
+### Holding SET Does Not Start Pairing
+'''
+
+[[block]]
+key = "da9d739db4e2c76a"
+type = "paragraph"
+origin = '''
+先确认设备已连接 Wi-Fi 并已获得 IP 地址。长按 SET 约 3 秒，看到蓝灯开始呼吸时立即松开。从按下 SET 开始计时，持续按住约 8 秒会触发恢复出厂设置。
+'''
+translate = '''
+Make sure Panda PWR V2 is connected to Wi-Fi and has an IP address. Press and hold the SET button for about 3 seconds. Release it as soon as the indicator starts pulsing blue. Holding SET for a total of about 8 seconds triggers a factory reset.
+'''
+
+[[block]]
+key = "979b1a6feb189e40"
+type = "heading"
+origin = '''
+### 更新或重启后，之前关闭的输出又开启了
+'''
+translate = '''
+### Previously Disabled Outputs Turn On after an Update or Restart
+'''
+
+[[block]]
+key = "6bc7ca187d631b54"
+type = "paragraph"
+origin = '''
+当前固件上电或重启后会默认开启 AC，USB-A 和 USB-C。需要关闭时，请使用相应按键或 Web UI 重新关闭。
+'''
+translate = '''
+With the current firmware, the AC, USB-A, and USB-C outputs turn on by default at startup and after a restart. If needed, use the corresponding buttons or the Web UI to turn them off again.
+'''
