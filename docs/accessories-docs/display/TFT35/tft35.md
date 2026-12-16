@@ -1,56 +1,72 @@
 ---
 sidebar_position: 1
-description: TFT 35 文档
+description: TFT35 V3.0 双模式接线与固件升级
 ---
 
-# TFT 35
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
+# TFT35
 
 <div class="div-table">
 
-<ImageView src={require('./img/TFT35_V3.0_Title.png').default} width="45%" class="right-image"/>
+<ImageView src={require('./img/tft35-title.webp').default} width="45%" class="right-image"/>
 
-## 产品规格
+## 产品简介
 
-| Specification | TFT 35                                 |
-| ------------- | -------------------------------------- |
-| 尺寸          | 110x58mm                               |
-| 输入电压      | 5V DC                                  |
-| 安装尺寸      | 103.76*49.43 mm                        |
-| SD卡逻辑电压  | 3.3V或5V，支持MEGA2560主板，兼容性更高 |
+TFT35 V3.0 是一款双模式 3D 打印机显示屏，可替换标准 12864 液晶屏。
 
 </div>
 
-## 尺寸
+## 功能亮点
 
-<ImageView src={require('./img/TFT35_V3.0_Diagram.png').default} width="50%"/>
+- 支持 UART 串口触摸模式和 12864 模式。
+- 串口触摸模式支持从 SD 卡或 U 盘打印。
+- 可通过 SD 卡升级显示屏固件。
+- 可连接外置 Wi-Fi 模块，另有 UART3 和 UART4 两个扩展串口。
+- 预留断料检测接口（FIL-DET）和打印完成后自动关机接口（PS-ON）。
 
-## 接口示意图
+## 产品规格
 
-<ImageView src={require('./img/TFT35_V3.0_Interface.png').default} width="50%"/>
+| 参数 | TFT35 |
+| --- | --- |
+| 外形尺寸 | $110 \times 58$ mm |
+| 安装尺寸 | $103.76 \times 49.43$ mm |
+| 微控制器（STM32 版） | STM32F207VCT6 (Arm Cortex-M3, 120 MHz) |
+| 输入电压 | 5 V DC |
+| SD 卡逻辑电压 | 3.3 V 或 5 V，兼容 MEGA2560 主板 |
 
-:::info
+:::note[指示灯]
 
-1. 使用12864屏幕模式时，将端口EXP1和EXP2连接到主板。此模式下没有触摸功能。（使用SKR MINI E3或SKR E3 DIP，只需将EXP3连接到主板即可）
-
-2. 使用串口屏模式时，通过RS232与主板上的TFT或aux-2连接。此模式具有触摸功能。
-
-3. 一键切换两种工作模式。按下旋转编码器约3秒钟，直到出现模式选择页面，然后在选择模式后按下编码器。
+通电后，红色电源指示灯 D2 亮起。插入 SD 卡时，红色指示灯 D1 亮起，拔出后熄灭。
 
 :::
 
+## 尺寸
+
+<ImageView src={require('./img/tft35-dimensions.webp').default} width="50%"/>
+
+## 接口示意图
+
+<ImageView src={require('./img/tft35-interface.webp').default} width="50%"/>
+
+### 注意事项
+
+:::warning
+
+连接或拔下排线前，请先断电。通电前，请对照显示屏和主板的引脚定义，确认线序和插头方向正确，各接头均已插紧。
+
+:::
+
+### 接线与模式选择
+
+1. **12864 模式**不支持触摸。主板有 EXP1 和 EXP2 时，将显示屏的 EXP1 和 EXP2 分别连接到主板同名接口。如果 E3 主板只有一个 EXP 接口（如 SKR MINI E3 或 SKR E3 DIP），请将该接口连接到显示屏的 EXP3。
+2. **串口触摸模式**支持触摸。将显示屏的 RS232 接口连接到主板的 TFT 接口。如果主板的 AUX-2 接口支持串口屏且引脚匹配，也可使用该接口。
+3. **切换模式**时，按住旋转编码器约 3 秒，直到出现模式选择界面。旋转编码器选择模式，再按下编码器确认。
+
 ## 软件配置
 
-出厂已经包含固件，它可以直接使用。也可以按照以下方法进行升级
+显示屏已预装固件，可直接使用。如需升级，请按以下步骤操作。
 
-1. 从 GitHub repo [bigtreetech/BIGTREETECH-TouchScreenFirmware](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware) 下载固件
-2. 然后把固件复制进 SD 卡根目录
-3. 把 SD 卡插入板的SD卡插槽
-4. 重新给主板通电或按下重置键
-5. 等待10秒后更新完成
+1. 从 [BIGTREETECH-TouchScreenFirmware](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware#firmware-update) 下载与显示屏型号和硬件版本匹配的固件及资源文件。请选择标准版 `TFT35_V3.0`，文件名中不应含有 `_E3` 或 `_B1`。请勿混用 TFT35 标准版与 E3 或 B1 专用固件。
+2. 核对显示屏上的芯片型号。STM32 版选择以 `BIGTREE_TFT` 开头的 `.bin` 文件，GD 版选择以 `BIGTREE_GD_TFT` 开头的 `.bin` 文件。请保留原文件名及大小写。
+3. 准备一张容量不超过 8 GB 的 FAT32 空白 SD 卡。将选中的 `.bin` 文件，包含字体和图标的 `TFT35` 文件夹以及 `config.ini` 复制到卡的根目录。如需其他语言，可同时复制相应的 `language_*.ini` 文件。
+4. 断电后，将 SD 卡插入显示屏的卡槽。重新上电即可开始升级。如需重新启动升级，请复位显示屏。
+5. 等待屏幕提示升级完成。若出现校准提示，请按屏幕指引完成触摸校准。如有报错，请按提示补齐或更新相关文件后再使用。

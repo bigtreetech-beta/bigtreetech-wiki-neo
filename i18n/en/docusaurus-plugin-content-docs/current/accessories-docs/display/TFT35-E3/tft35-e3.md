@@ -1,69 +1,72 @@
 ---
 sidebar_position: 1
-description: TFT 35 E3 文档
+description: TFT35 E3 V3.0 wiring, display modes and firmware updates
 ---
 
-# TFT 35 E3
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
+# TFT35 E3
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/TFT35_E3_Title.png').default} width="45%" class="right-image"/>
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/tft35-e3-title.webp').default} width="45%" class="right-image"/>
 
-## 产品简介
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Introduction
 
-TFT35-E3 是一款中等尺寸、双模、超清晰的3D打印机显示器，可以直接替换Ender3打印机原有的液晶屏幕。
-
-## 规格
-
-| Specification | TFT 35 E3                                                           |
-| ------------- | ------------------------------------------------------------------- |
-| 外观尺寸      | 93*87mm                                                             |
-| 安装尺寸      | 完美替换Ender3打印机的原始LCD屏幕，详细信息请查看TFT35-E3 V3.0 尺寸 |
-| 微处理器      | STM32F207VCT6                                                       |
-| 电源输入      | DC 5V                                                               |
-| SD卡逻辑电压  | 3.3V和5V（如：支持MEGA2560主控芯片主板，兼容性更高）                |
+TFT35 E3 V3.0 is a dual-mode 3D printer display that directly replaces the original LCD on the Ender-3.
 
 </div>
 
-:::note
+## Features
 
-红灯D6为电源指示灯：红灯亮，表示正常供电；
+- Choose between UART touchscreen mode and 12864 mode.
+- Print from an SD card or USB flash drive in touchscreen mode.
+- Update the display firmware using an SD card.
+- The display has a port for an external Wi-Fi module and two expansion ports, UART3 and UART4.
+- Dedicated ports support filament runout detection (FIL-DET) and automatic shutdown after printing (PS-ON).
 
-绿色指示灯D3为SD卡检测指示灯：插入SD卡时D3常亮，拔出SD卡时D3熄灭。
+## <span id="规格" style={{scrollMarginTop: "inherit"}} />Specifications
+
+| Parameter | TFT35 E3 |
+| --- | --- |
+| Overall dimensions | $93 \times 87$ mm |
+| Mounting dimensions | Fits the original Ender-3 LCD mount. See the [drawing](#dimensions). |
+| Microcontroller (STM32 version) | STM32F207VCT6 (Arm Cortex-M3, 120 MHz) |
+| Input voltage | 5 V DC |
+| SD card logic voltage | 3.3 V or 5 V, compatible with MEGA2560 boards |
+
+:::note[Status LEDs]
+
+The red power LED (D6) lights up when the display receives power. The green SD card LED (D3) lights up when you insert a card and turns off when you remove it.
 
 :::
 
-## 尺寸
+## <span id="尺寸" style={{scrollMarginTop: "inherit"}} />Dimensions
 
-<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/TFT35_E3_Diagram.png').default} width="50%"/>
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/tft35-e3-dimensions.webp').default} width="50%"/>
 
-## 接口示意图
+## <span id="接口示意图" style={{scrollMarginTop: "inherit"}} />Interface Diagram
 
-:::info
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/tft35-e3-interface.webp').default} width="50%"/>
 
-1.使用12864屏幕模式时，将端口EXP1和EXP2连接到主板。此模式下没有触摸功能。
+### Precautions
 
-2.使用串口屏模式时，通过RS232与主板上的TFT或AUX-1连接。此模式具有触摸功能
+:::warning
 
-3.一键切换两种工作模式。按下编码器约3秒，直到出现模式选择页面，然后在选择模式后按下编码器。
+Turn off the power before connecting or disconnecting cables. Check the pinouts on both the display and the mainboard. Verify the wire order, connector orientation and fit before powering on.
 
 :::
 
-<ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/TFT35_E3_Interface.png').default} width="50%"/>
+### Wiring and Mode Selection
 
-## 软件配置
+1. **12864 mode** disables touch input. If the mainboard has EXP1 and EXP2, connect each to the matching port on the display. For an E3 mainboard with a single EXP connector, such as the SKR MINI E3 or SKR E3 DIP, connect it to EXP3 on the display.
+2. **UART touchscreen mode** enables touch input. Connect RS232 on the display to the TFT port on the mainboard. You can also use AUX-1 if it supports a serial display and the pinout matches.
+3. **To switch modes**, press and hold the rotary encoder for about 3 seconds until the mode selection screen appears. Turn the encoder to select a mode, then press it to confirm.
 
-出厂已经包含固件，它可以直接使用。也可以按照以下方法进行升级
+## <span id="软件配置" style={{scrollMarginTop: "inherit"}} />Software Configuration
 
-1. 从 GitHub repo [bigtreetech/BIGTREETECH-TouchScreenFirmware](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware) 下载固件
-2. 然后把固件复制进 SD 卡根目录
-3. 把 SD 卡插入板的SD卡插槽
-4. 重新给主板通电或按下重置键
-5. 等待10秒后更新完成
+The display ships with firmware installed and is ready to use. To update it, follow these steps.
+
+1. Download the firmware and resources for your display model and hardware revision from [BIGTREETECH-TouchScreenFirmware](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware#firmware-update). Choose a filename containing `TFT35_V3.0_E3`.The standard, E3 and B1 firmware files are not interchangeable.
+2. Check the chip on the display. For STM32, select the `.bin` file starting with `BIGTREE_TFT`. For GD, select the `.bin` file starting with `BIGTREE_GD_TFT`. Keep the original filename and capitalization.
+3. Use a blank FAT32 SD card no larger than 8 GB. Copy the selected `.bin` file, the `TFT35` folder containing fonts and icons, and `config.ini` to the root of the card. For additional languages, include the corresponding `language_*.ini` files.
+4. Turn off the power and insert the SD card into the display's card reader. Power on to start the update. To restart the update, reset the display.
+5. Wait for the display to confirm that the update is complete. Calibrate the touchscreen if prompted. If you see an error, follow the on-screen instructions to replace missing or outdated files before using the display.

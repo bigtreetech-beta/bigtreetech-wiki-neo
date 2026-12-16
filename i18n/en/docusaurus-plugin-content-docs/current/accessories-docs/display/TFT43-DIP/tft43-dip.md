@@ -1,42 +1,40 @@
 ---
 sidebar_position: 1
-description: TFT 43 DIP 文档
+description: TFT43-DIP display and touch configuration for Raspberry Pi
 ---
 
-# TFT 43 DIP
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
+# TFT43-DIP
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/accessories-docs/display/TFT43-DIP/img/TFT43_DIP_Title.png').default} width="45%" class="right-image"/>
+<ImageView src={require('@site/docs/accessories-docs/display/TFT43-DIP/img/tft43-dip-title.webp').default} width="45%" class="right-image"/>
 
-## 产品简介
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Profile
 
-TFT43-DIP是带电容式触摸屏的树莓派显示器。
+TFT43-DIP is a Raspberry Pi display with a capacitive touchscreen.
 
 </div>
 
-## 软件配置
+## <span id="软件配置" style={{scrollMarginTop: "inherit"}} />Software Configuration
+
+Raspberry Pi OS releases after 2022-04-04 include the DPI driver. Use the configuration file and overlay directory for your OS version.
+
+| OS version | Configuration file | Touch overlay directory |
+| --- | --- | --- |
+| Bookworm and later | `/boot/firmware/config.txt` | `/boot/firmware/overlays/` |
+| Before Bookworm | `/boot/config.txt` | `/boot/overlays/` |
 
 :::note
 
-"2022-04-04"之后的Raspberry Pi操作系统具有内置的DPI驱动程序，因此我们只需要在 `/boot/config.txt` 文件中进行简单配置即可使用此屏幕。
+The 2022-09-22 release of Raspberry Pi OS has a known issue with 180-degree display rotation. Avoid this setting on that release.
 
-"2022-09-22"的操作系统显示180度旋转功能异常，请不要使用。
+:::
 
-::: 
+### <span id="显示功能" style={{scrollMarginTop: "inherit"}} />Display Function
 
-### 显示功能
+Add the following lines to the `[all]` section of `config.txt`.
 
-将以下配置添加到 `/boot/config.txt` 文件的 `[all]` 部分。(通常，它可以添加到/boot/config.txt文件的底部)
-
-```systemd title="/boot/config.txt"
+```ini
 dtoverlay=vc4-kms-dpi-generic
 dtparam=rgb666-padhi,clock-frequency=32000000
 dtparam=hactive=800,hfp=16,hsync=1,hbp=46
@@ -45,42 +43,48 @@ dtparam=backlight-gpio=19
 dtparam=rotate=0
 ```
 
-:::info[配置显示器旋转]
+The line `dtparam=rotate=0` sets the display orientation. The default is `0`. The other supported values are `90`, `180` and `270`.
 
-`rotate=显示旋转` 可设置的值包括 `0`, `90`, `180`, `270`。默认值为 `0`
+### <span id="触摸功能" style={{scrollMarginTop: "inherit"}} />Touch Function
 
-:::
+Run the command for your OS version to download `gt911_btt_tft43_dip.dtbo`.
 
-### 触摸功能
+Bookworm and later
 
-使用以下命令下载配置文件
+```shell
+sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/firmware/overlays/gt911_btt_tft43_dip.dtbo
+```
+
+Before Bookworm
 
 ```shell
 sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/overlays/gt911_btt_tft43_dip.dtbo
 ```
 
-并将以下配置添加到 `/boot/config.txt` 文件的 `[all]` 部分。
+Add the following line after the display settings in the same `[all]` section.
 
-``` systemd title="/boot/config.txt"
+```ini
 dtoverlay=gt911_btt_tft43_dip
-dtparam=rotate_0
 ```
 
-:::info[旋转触摸]
+The default orientation needs no touch rotation parameter. If you rotate the display, add the matching touch parameter immediately after the overlay line.
 
-`rotate_*` 是触摸旋转，可设置为 `rotate_0`, `rotate_90`, `rotate_180`, `rotate_270` 与显示器旋转相对应
+| Display rotation | Touch rotation |
+| --- | --- |
+| `dtparam=rotate=0` | Omit this parameter |
+| `dtparam=rotate=90` | `dtparam=rotate_90` |
+| `dtparam=rotate=180` | `dtparam=rotate_180` |
+| `dtparam=rotate=270` | `dtparam=rotate_270` |
 
-:::
+Save `config.txt` and restart the Raspberry Pi to apply the changes.
 
-## 示例配置文件
+## <span id="示例配置文件" style={{scrollMarginTop: "inherit"}} />Configuration Examples
 
-### 正常显示
+After downloading the touch overlay, use one of the following complete examples in the `[all]` section. Replace the earlier settings with the example to avoid duplicate entries.
 
-复制 gt911_btt_tft43_dip.dtbo（./gt911_bttl_tft43.dtbo）文件
+### <span id="正常显示" style={{scrollMarginTop: "inherit"}} />Normal Display
 
-将以下配置添加到 `/boot/config.txt` 文件的 `[all]` 部分
-
-```systemd title="/boot/config.txt"
+```ini
 dtoverlay=vc4-kms-dpi-generic
 dtparam=rgb666-padhi,clock-frequency=32000000
 dtparam=hactive=800,hfp=16,hsync=1,hbp=46
@@ -89,16 +93,11 @@ dtparam=backlight-gpio=19
 dtparam=rotate=0
 
 dtoverlay=gt911_btt_tft43_dip
-dtparam=rotate_0
 ```
 
-### 旋转90度显示
+### <span id="旋转90度显示" style={{scrollMarginTop: "inherit"}} />90-Degree Rotation
 
-复制 gt911_btt_tft43_dip.dtbo（./gt911_bttl_tft43.dtbo）文件
-
-将以下配置添加到 `/boot/config.txt` 文件的 `[all]` 部分
-
-```systemd title="/boot/config.txt"
+```ini
 dtoverlay=vc4-kms-dpi-generic
 dtparam=rgb666-padhi,clock-frequency=32000000
 dtparam=hactive=800,hfp=16,hsync=1,hbp=46
