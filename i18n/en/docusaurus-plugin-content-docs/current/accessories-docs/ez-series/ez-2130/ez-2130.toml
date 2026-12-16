@@ -1,0 +1,766 @@
+[metadata]
+
+[[block]]
+key = "a1faae5626334bce"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: EZ2130 V1.0 步进电机驱动模块的安装与 SPI 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: EZ2130 V1.0 stepper motor driver installation and SPI configuration
+---
+'''
+
+[[block]]
+key = "9768f223051d9235"
+type = "heading"
+origin = '''
+# EZ2130
+'''
+translate = '''
+# EZ2130
+'''
+
+[[block]]
+key = "84541af6ad06d624"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{84541af6ad06d624-39b2d204ba66aacc}}
+
+{{84541af6ad06d624-9c3aaedc83e362c7}}
+
+{{84541af6ad06d624-90e9a3458a9c9939}}
+
+{{84541af6ad06d624-a44dc8e6e00af49b}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{84541af6ad06d624-39b2d204ba66aacc}}
+
+{{84541af6ad06d624-9c3aaedc83e362c7}}
+
+{{84541af6ad06d624-90e9a3458a9c9939}}
+
+{{84541af6ad06d624-a44dc8e6e00af49b}}
+
+</div>
+'''
+
+[[block]]
+key = "84541af6ad06d624-39b2d204ba66aacc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-2130-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2130/img/ez-2130-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "84541af6ad06d624-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "84541af6ad06d624-90e9a3458a9c9939"
+type = "paragraph"
+origin = '''
+EZ2130 V1.0 采用 TMC2130 芯片，适用于配有 EZ 驱动插座的主板。主板通过 STEP 和 DIR 控制两相步进电机的运动，通过 SPI 设置电流和细分。
+'''
+translate = '''
+The EZ2130 V1.0 uses a TMC2130 chip and fits an EZ driver socket. The mainboard controls a two-phase stepper motor through STEP and DIR and sets current and microstepping over SPI.
+'''
+
+[[block]]
+key = "84541af6ad06d624-a44dc8e6e00af49b"
+type = "paragraph"
+origin = '''
+stealthChop 可降低运行噪声，spreadCycle 适用于高速运动。coolStep 可根据负载调整电机电流。
+'''
+translate = '''
+Use stealthChop for quiet operation or spreadCycle for high speeds. The coolStep feature adjusts motor current to match the load.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "5a448c6fd481c344"
+type = "table"
+origin = '''
+| 参数 | EZ2130 V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC2130 |
+| 运动控制 | STEP/DIR |
+| 配置接口 | SPI |
+| 采样电阻 | $0.110 \Omega$ |
+| 最大细分 | 256 |
+| 逻辑电压 | 3.3 V 或 5 V |
+| 电机供电电压（VM） | 12 V 或 24 V DC |
+| 工作电流 | 1.2 A |
+| 峰值电流 | 2 A |
+'''
+translate = '''
+| Parameter | EZ2130 V1.0 |
+| --- | --- |
+| Driver IC | TMC2130 |
+| Motion control | STEP/DIR |
+| Configuration interface | SPI |
+| Sense resistance | $0.110 \Omega$ |
+| Maximum microsteps per full step | 256 |
+| Logic voltage | 3.3 V or 5 V |
+| Motor supply voltage (VM) | 12 V or 24 V DC |
+| Operating current | 1.2 A |
+| Peak current | 2 A |
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "b449f000de19c3e4"
+type = "paragraph"
+origin = '''
+下图显示电路板外形和金手指缺口的位置，尺寸单位为 mm。
+'''
+translate = '''
+The drawing shows the board outline and the notch in the edge connector. Dimensions are in millimeters.
+'''
+
+[[block]]
+key = "aee929c8ede69e6f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-2130-dimensions.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2130/img/ez-2130-dimensions.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "726142eeb0cdac2b"
+type = "paragraph"
+origin = '''
+将金手指朝下，缺口置于右侧。从左到右依次为下表中的 P1 引脚 1 至 8。
+'''
+translate = '''
+Hold the module with the edge connector at the bottom and the notch on the right. Pins 1 to 8 of P1 run from left to right.
+'''
+
+[[block]]
+key = "5432bf628446460f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-2130-signals.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2130/img/ez-2130-signals.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "e15665f7031c925d"
+type = "table"
+origin = '''
+| P1 引脚 | 信号 | 功能 |
+| --- | --- | --- |
+| 1 | DIR | 方向输入 |
+| 2 | STEP | 步进脉冲输入 |
+| 3 | DIAG1 | 诊断输出 |
+| 4 | CFG0 / MISO | SPI 数据输出 |
+| 5 | CFG3 / CS | SPI 片选 |
+| 6 | CFG2 / SCK | SPI 时钟 |
+| 7 | CFG1 / MOSI | SPI 数据输入 |
+| 8 | EN | 使能输入 |
+'''
+translate = '''
+| P1 pin | Signal | Function |
+| --- | --- | --- |
+| 1 | DIR | Direction input |
+| 2 | STEP | Step pulse input |
+| 3 | DIAG1 | Diagnostic output |
+| 4 | CFG0 / MISO | SPI data out |
+| 5 | CFG3 / CS | SPI chip select |
+| 6 | CFG2 / SCK | SPI clock |
+| 7 | CFG1 / MOSI | SPI data in |
+| 8 | EN | Enable input |
+'''
+
+[[block]]
+key = "de5a14fc2dc6034d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-2130-power.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2130/img/ez-2130-power.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "6e8b6815ed6e0f41"
+type = "paragraph"
+origin = '''
+翻到另一面，缺口在左侧。从左到右，P1 的第 9 脚为 GND，第 10 脚为逻辑电源，第 11 至 14 脚为两相电机输出，第 15 脚为 GND，第 16 脚为电机电源。
+'''
+translate = '''
+Turn the module over so the notch is on the left. From left to right, P1 pin 9 is GND, pin 10 supplies logic power, pins 11 to 14 carry the two motor phases, pin 15 is GND and pin 16 supplies motor power.
+'''
+
+[[block]]
+key = "75b4c3afaaf15afe"
+type = "heading"
+origin = '''
+## 硬件安装
+'''
+translate = '''
+## Hardware Installation
+'''
+
+[[block]]
+key = "8cf17e9cd5ee9b8c"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{8cf17e9cd5ee9b8c-871bda2cdec5b42a}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{8cf17e9cd5ee9b8c-871bda2cdec5b42a}}
+
+:::
+'''
+
+[[block]]
+key = "8cf17e9cd5ee9b8c-871bda2cdec5b42a"
+type = "paragraph"
+origin = '''
+断开主电源和 USB 后再安装或拔下驱动和电机。请勿带电插拔。SKR 3 EZ 支持独立的高压电机供电，切勿给 EZ2130 接入 48 V。
+'''
+translate = '''
+Disconnect main power and USB before connecting or removing a driver or motor. The SKR 3 EZ has a separate high-voltage motor supply option. Never apply 48 V to the EZ2130.
+'''
+
+[[block]]
+key = "72899136941224e9"
+type = "list"
+composite = true
+origin = '''
+{{72899136941224e9-20b6f578b7c85199}}
+{{72899136941224e9-cc569dc782318961}}
+{{72899136941224e9-fd8595eebf6db092}}
+'''
+translate = '''
+{{72899136941224e9-20b6f578b7c85199}}
+{{72899136941224e9-cc569dc782318961}}
+{{72899136941224e9-fd8595eebf6db092}}
+'''
+
+[[block]]
+key = "72899136941224e9-20b6f578b7c85199"
+type = "listItem"
+composite = true
+origin = '''
+1. {{72899136941224e9-20b6f578b7c85199-1f271fc0569eeba6}}
+'''
+translate = '''
+1. {{72899136941224e9-20b6f578b7c85199-1f271fc0569eeba6}}
+'''
+
+[[block]]
+key = "72899136941224e9-20b6f578b7c85199-1f271fc0569eeba6"
+type = "paragraph"
+origin = '''
+确认主板配有 EZ 插座。将模块金手指的缺口对准插座上的定位结构，垂直插到底。若无法插入，请重新核对方向。
+'''
+translate = '''
+Verify that the board has an EZ socket. Align the notch in the edge connector with the key in the socket and insert the module fully. If it does not fit, check the orientation.
+'''
+
+[[block]]
+key = "72899136941224e9-cc569dc782318961"
+type = "listItem"
+composite = true
+origin = '''
+2. {{72899136941224e9-cc569dc782318961-d2d997d98bc0868b}}
+'''
+translate = '''
+2. {{72899136941224e9-cc569dc782318961-d2d997d98bc0868b}}
+'''
+
+[[block]]
+key = "72899136941224e9-cc569dc782318961-d2d997d98bc0868b"
+type = "paragraph"
+origin = '''
+将电机线接到对应轴的电机接口。每组线圈的两根线应接到同一相。
+'''
+translate = '''
+Plug the motor into the connector for the selected axis. Keep the two wires of each coil on the same phase.
+'''
+
+[[block]]
+key = "72899136941224e9-fd8595eebf6db092"
+type = "listItem"
+composite = true
+origin = '''
+3. {{72899136941224e9-fd8595eebf6db092-2b260eb689e1b32b}}
+'''
+translate = '''
+3. {{72899136941224e9-fd8595eebf6db092-2b260eb689e1b32b}}
+'''
+
+[[block]]
+key = "72899136941224e9-fd8595eebf6db092-2b260eb689e1b32b"
+type = "paragraph"
+origin = '''
+保留散热片并确认风扇和气流通道没有被遮挡。
+'''
+translate = '''
+Leave the heatsink in place and keep the fan and airflow path clear.
+'''
+
+[[block]]
+key = "96fe6bb7349bca10"
+type = "paragraph"
+origin = '''
+下图展示 EZ 插座两面的安装方向。
+'''
+translate = '''
+The photos show the installed module from both sides of the EZ socket.
+'''
+
+[[block]]
+key = "4240c68950e13dd8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-orientation.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-orientation.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "30020252a4685435"
+type = "heading"
+origin = '''
+### SKR 3 EZ 供电与引脚
+'''
+translate = '''
+### SKR 3 EZ Power and Pins
+'''
+
+[[block]]
+key = "81e765e5d44a3ca5"
+type = "paragraph"
+origin = '''
+以下示例使用 12 V 或 24 V 主板电源。断电后，将所用插座的电机供电跳线帽装到下图红框所示位置。
+'''
+translate = '''
+This example uses the 12 V or 24 V mainboard supply. With power disconnected, fit the motor supply jumper for each socket in use at the position marked in red.
+'''
+
+[[block]]
+key = "3658e45ad3a3b32d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-board-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-board-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0d6ebfd2a900f7d6"
+type = "paragraph"
+origin = '''
+下图右上角的 UART 列在 SPI 模式下对应各轴的片选引脚。各轴共用时钟 SCK（PE14）和数据线 MOSI（PE13）与 MISO（PE15）。
+'''
+translate = '''
+In SPI mode, the UART column at the top right shows the chip select pin for each axis. All axes share SCK (PE14), MOSI (PE13) and MISO (PE15).
+'''
+
+[[block]]
+key = "5015c6b51bb1489e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "3881d5bc85cfb8ae"
+type = "table"
+origin = '''
+| 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| Driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "9530ec17596681b2"
+type = "paragraph"
+origin = '''
+以下以 SKR 3 EZ 的 X 轴为例。其他主板的引脚编号可能不同，请根据实际接线修改。
+'''
+translate = '''
+The examples use the X axis on an SKR 3 EZ. Adjust the pins to match your wiring on other boards.
+'''
+
+[[block]]
+key = "2900b38b4d182e4c"
+type = "heading"
+origin = '''
+### Klipper SPI 配置
+'''
+translate = '''
+### Klipper SPI Configuration
+'''
+
+[[block]]
+key = "6b849e742f0d8948"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中添加或更新以下配置段。如果使用 Y 轴，将 `stepper_x` 改为 `stepper_y`，将 `cs_pin` 改为 `PD0`。
+'''
+translate = '''
+Add or update this section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
+'''
+
+[[block]]
+key = "f40711e32e656566"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc2130 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc2130 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "bfb9cd15efbe84a8"
+type = "paragraph"
+origin = '''
+`run_current` 是运行电流的有效值。示例中的 0.80 A 等于 800 mA。请根据电机额定电流和模块散热条件调整，切勿填入峰值电流。`sense_resistor` 对应 V1.0 模块的采样电阻，单位为欧姆。
+'''
+translate = '''
+`run_current` sets the RMS motor current. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver cooling. Never enter peak current. `sense_resistor` is the sense resistance of the V1.0 module in ohms.
+'''
+
+[[block]]
+key = "080bc9ab3a6b30ce"
+type = "paragraph"
+origin = '''
+`interpolate: True` 启用 256 微步插值。`stealthchop_threshold: 0` 关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+`interpolate: True` enables interpolation to 256 microsteps. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "366a349b4e2cddb2"
+type = "paragraph"
+origin = '''
+保存配置，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。若输出包含 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。
+'''
+translate = '''
+Save the configuration, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. Register values such as `DRV_STATUS` confirm that Klipper can read the driver status.
+'''
+
+[[block]]
+key = "23d8cb665b0658af"
+type = "heading"
+origin = '''
+### Marlin 配置
+'''
+translate = '''
+### Marlin Configuration
+'''
+
+[[block]]
+key = "ca9dcc9b54938af7"
+type = "paragraph"
+origin = '''
+以下步骤适用于 Marlin 2.1.x。
+'''
+translate = '''
+These steps apply to Marlin 2.1.x.
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca"
+type = "list"
+composite = true
+origin = '''
+{{d5a3a7af3338f3ca-6b8ca5a9c52b7023}}
+{{d5a3a7af3338f3ca-1442258e5dbd60c0}}
+{{d5a3a7af3338f3ca-89040af19a584123}}
+{{d5a3a7af3338f3ca-d9a40eafa4b6871b}}
+'''
+translate = '''
+{{d5a3a7af3338f3ca-6b8ca5a9c52b7023}}
+{{d5a3a7af3338f3ca-1442258e5dbd60c0}}
+{{d5a3a7af3338f3ca-89040af19a584123}}
+{{d5a3a7af3338f3ca-d9a40eafa4b6871b}}
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-6b8ca5a9c52b7023"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d5a3a7af3338f3ca-6b8ca5a9c52b7023-1b8ef863b7ad8d0c}}
+'''
+translate = '''
+1. {{d5a3a7af3338f3ca-6b8ca5a9c52b7023-1b8ef863b7ad8d0c}}
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-6b8ca5a9c52b7023-1b8ef863b7ad8d0c"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号一致，将 `X_DRIVER_TYPE` 设为 `TMC2130`。
+'''
+translate = '''
+In `Configuration.h`, check that `MOTHERBOARD` matches the board and set `X_DRIVER_TYPE` to `TMC2130`.
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-1442258e5dbd60c0"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d5a3a7af3338f3ca-1442258e5dbd60c0-4c78543b8d73fcde}}
+'''
+translate = '''
+2. {{d5a3a7af3338f3ca-1442258e5dbd60c0-4c78543b8d73fcde}}
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-1442258e5dbd60c0-4c78543b8d73fcde"
+type = "paragraph"
+origin = '''
+核对主板引脚文件中的 `X_CS_PIN` 为 `PD5`，并在 `Configuration_adv.h` 中启用 `TMC_USE_SW_SPI`。
+'''
+translate = '''
+Verify that `X_CS_PIN` is `PD5` in the board pins file and enable `TMC_USE_SW_SPI` in `Configuration_adv.h`.
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-89040af19a584123"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d5a3a7af3338f3ca-89040af19a584123-8702b69527a353b5}}
+'''
+translate = '''
+3. {{d5a3a7af3338f3ca-89040af19a584123-8702b69527a353b5}}
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-89040af19a584123-8702b69527a353b5"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中将 `X_RSENSE` 设为 `0.11`，按电机要求设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`。若修改细分，请同步调整 `DEFAULT_AXIS_STEPS_PER_UNIT` 对应轴的值。
+'''
+translate = '''
+In `Configuration_adv.h`, set `X_RSENSE` to `0.11` and configure `X_CURRENT` (mA RMS) and `X_MICROSTEPS` for your motor. If you change microstepping, adjust the value for that axis in `DEFAULT_AXIS_STEPS_PER_UNIT` as well.
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-d9a40eafa4b6871b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{d5a3a7af3338f3ca-d9a40eafa4b6871b-d30f7f710d28c51a}}
+'''
+translate = '''
+4. {{d5a3a7af3338f3ca-d9a40eafa4b6871b-d30f7f710d28c51a}}
+'''
+
+[[block]]
+key = "d5a3a7af3338f3ca-d9a40eafa4b6871b-d30f7f710d28c51a"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122`。出现 `Testing X connection... OK` 表示 X 轴通信正常。
+'''
+translate = '''
+Enable `TMC_DEBUG` in `Configuration_adv.h`. Compile and flash the firmware, then send `M122`. The message `Testing X connection... OK` confirms communication with the X driver.
+'''
+
+[[block]]
+key = "51327be380e15379"
+type = "heading"
+origin = '''
+### 通信故障排查
+'''
+translate = '''
+### Troubleshooting Communication
+'''
+
+[[block]]
+key = "8a7b0907f38d1de5"
+type = "paragraph"
+origin = '''
+若 Klipper 报 `Unable to write tmc spi` 或 Marlin 显示 `All HIGH` 或 `All LOW`，请先确认电机电源已接通。仅连接 USB 通常无法给驱动供电。断电后检查供电跳线和模块安装方向，再核对 `cs_pin` 是否与所用插座相符。
+'''
+translate = '''
+If Klipper reports `Unable to write tmc spi` or Marlin reports `All HIGH` or `All LOW`, first check that motor power is on. USB alone usually cannot power the driver. Disconnect power before checking the supply jumper and module orientation. Verify that `cs_pin` matches the socket.
+'''
+
+[[block]]
+key = "9a1c583d9d7f8614"
+type = "paragraph"
+origin = '''
+如果多个轴同时报错，请核对共用的 SCK 和数据线。每个插座的片选引脚必须独立。
+'''
+translate = '''
+If several axes fail, check the shared clock and data lines. Each socket needs its own chip select pin.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## References
+'''
+
+[[block]]
+key = "caceea074dbf7b14"
+type = "admonition"
+composite = true
+origin = '''
+:::info[原理图]
+
+{{caceea074dbf7b14-704b1c3b34982b94}}
+
+:::
+'''
+translate = '''
+:::info[Schematic]
+
+{{caceea074dbf7b14-704b1c3b34982b94}}
+
+:::
+'''
+
+[[block]]
+key = "caceea074dbf7b14-704b1c3b34982b94"
+type = "paragraph"
+origin = '''
+[EZ2130 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2130%20V1.0/Hardware/BIGTREETECH%20EZ2130%20V1.0-SCH.pdf>)
+'''
+translate = '''
+[EZ2130 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2130%20V1.0/Hardware/BIGTREETECH%20EZ2130%20V1.0-SCH.pdf>)
+'''
+
+[[block]]
+key = "53416c0410ca00f8"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{53416c0410ca00f8-d7988096bd7603e3}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{53416c0410ca00f8-d7988096bd7603e3}}
+
+:::
+'''
+
+[[block]]
+key = "53416c0410ca00f8-d7988096bd7603e3"
+type = "paragraph"
+origin = '''
+[EZ2130 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2130%20V1.0/3D/BIGTREETECH%20EZ2130%20V1.0.step>)
+'''
+translate = '''
+[EZ2130 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2130%20V1.0/3D/BIGTREETECH%20EZ2130%20V1.0.step>)
+'''

@@ -1,0 +1,140 @@
+---
+sidebar_position: 4
+description: EZ2209 V1.0 stepper motor driver installation and UART configuration
+---
+
+# EZ2209
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2209/img/ez-2209-title.webp').default} width="35%" class="right-image"/>
+
+## Product Overview
+
+The EZ2209 V1.0 uses a TMC2209 chip and fits an EZ driver socket. The mainboard controls a two-phase stepper motor through STEP and DIR and sets current and microstepping over UART.
+
+The stealthChop2 mode reduces motor noise. StallGuard4 detects motor stalls and can support sensorless homing when the DIAG signal and firmware are configured for it.
+
+</div>
+
+## Specifications
+
+| Parameter | EZ2209 V1.0 |
+| --- | --- |
+| Driver IC | TMC2209 |
+| Motion control | STEP/DIR |
+| Configuration interface | Single-wire UART |
+| Sense resistance | $0.110 \Omega$ |
+| Maximum microsteps per full step | 256 |
+| Motor supply voltage (VM) | 4.75–28 V DC |
+| RMS current | 2 A |
+| Peak current | 2.8 A |
+
+## Dimensions
+
+The drawing shows the board outline and the notch in the edge connector. Dimensions are in millimeters.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/img/ez-2208-2209-dimensions.webp').default} width="55%"/>
+
+## Pinout
+
+Hold the module with the edge connector at the bottom and the notch on the right. Pins 1 to 8 of P1 run from left to right.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-2209/img/ez-2209-signals.webp').default} width="50%"/>
+
+| P1 pin | Signal | Function |
+| --- | --- | --- |
+| 1 | DIR | Direction input |
+| 2 | STEP | Step pulse input |
+| 3 | DIAG | Diagnostic output |
+| 4 | NC | Not connected |
+| 5 | PDN_UART | Single-wire UART |
+| 6 | NC | Not connected |
+| 7 | NC | Not connected |
+| 8 | EN | Enable input |
+
+Turn the module over so the notch is on the left. From left to right, P1 pin 9 is GND, pin 10 supplies logic power, pins 11 to 14 carry the two motor phases, pin 15 is GND and pin 16 supplies motor power.
+
+Before using sensorless homing, check that the mainboard routes DIAG to the endstop input for that axis and that a mechanical switch is not sharing the input.
+
+## Hardware Installation
+
+:::warning
+
+Disconnect main power and USB before connecting or removing a driver or motor. The SKR 3 EZ has a separate high-voltage motor supply option. Never apply 48 V to the EZ2209.
+
+:::
+
+1. Verify that the board has an EZ socket. Align the notch in the edge connector with the key in the socket and insert the module fully. If it does not fit, check the orientation.
+2. Plug the motor into the connector for the selected axis. Keep the two wires of each coil on the same phase.
+3. Leave the heatsink in place and keep the fan and airflow path clear.
+
+The photos show the installed module from both sides of the EZ socket.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-orientation.webp').default} width="70%"/>
+
+### SKR 3 EZ Power and Pins
+
+This example uses the 12 V or 24 V mainboard supply. With power disconnected, fit the motor supply jumper for each socket in use at the position marked in red.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-board-power.webp').default} width="80%"/>
+
+The UART column at the top right shows the single-wire communication pin for each axis. The onboard EZ socket requires no additional RX or TX wiring.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+
+| Driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `uart_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+
+## Software Configuration
+
+Select `TMC2209` for the EZ2209. Keep this driver type when enabling stall detection.
+
+The examples use the X axis on an SKR 3 EZ. Adjust the pins to match your wiring on other boards.
+
+### Klipper UART Configuration
+
+Add or update this section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `uart_pin` to `PD0`.
+
+```klipper_cfg title="printer.cfg"
+[tmc2209 stepper_x]
+uart_pin: PD5
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+
+`run_current` sets the RMS motor current. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver cooling. Never enter peak current. `sense_resistor` is the sense resistance of the V1.0 module in ohms.
+
+`interpolate: True` enables interpolation to 256 microsteps. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+
+Save the configuration, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. Register values such as `DRV_STATUS` confirm that Klipper can read the driver status.
+
+### Marlin Configuration
+
+These steps apply to Marlin 2.1.x.
+
+1. In `Configuration.h`, check that `MOTHERBOARD` matches the board and set `X_DRIVER_TYPE` to `TMC2209`.
+2. Verify that `X_SERIAL_TX_PIN` is `PD5` in the board pins file.
+3. In `Configuration_adv.h`, set `X_RSENSE` to `0.11` and configure `X_CURRENT` (mA RMS) and `X_MICROSTEPS` for your motor. If you change microstepping, adjust the value for that axis in `DEFAULT_AXIS_STEPS_PER_UNIT` as well.
+4. Enable `TMC_DEBUG` in `Configuration_adv.h`. Compile and flash the firmware, then send `M122`. The message `Testing X connection... OK` confirms communication with the X driver.
+
+### Troubleshooting Communication
+
+If Klipper reports `Unable to read tmc uart` or Marlin reports `All HIGH` or `All LOW`, first check that motor power is on. USB alone usually cannot power the driver. Disconnect power before checking the supply jumper and module orientation. Verify that `uart_pin` matches the socket.
+
+## References
+
+:::info[Schematic]
+
+[EZ2209 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZZ2209%20V1.0/BIGTREETECH%20EZ2209%20V1.0-SCH.pdf>)
+
+:::
+
+:::info[STEP Model]
+
+[EZ2209 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZZ2209%20V1.0/BIGTREETECH%20EZ2209%20V1.0.step>)
+
+:::

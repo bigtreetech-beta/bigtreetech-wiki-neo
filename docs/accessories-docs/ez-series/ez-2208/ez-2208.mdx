@@ -1,0 +1,140 @@
+---
+sidebar_position: 3
+description: EZ2208 V1.0 步进电机驱动模块的安装与 UART 配置
+---
+
+# EZ2208
+
+<div class="div-table">
+
+<ImageView src={require('./img/ez-2208-title.webp').default} width="35%" class="right-image"/>
+
+## 产品简介
+
+EZ2208 V1.0 采用 TMC2208 芯片，适用于配有 EZ 驱动插座的主板。主板通过 STEP 和 DIR 控制两相步进电机的运动，通过 UART 设置电流和细分。
+
+stealthChop2 适合低噪声运行，spreadCycle 适合高速运动。启用插值后，驱动可在内部将输入脉冲细分至每整步 256 微步。
+
+</div>
+
+## 技术规格
+
+| 参数 | EZ2208 V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC2208 |
+| 运动控制 | STEP/DIR |
+| 配置接口 | 单线 UART |
+| 采样电阻 | $0.110 \Omega$ |
+| 最大细分 | 256 |
+| 电机供电电压（VM） | 12 V 或 24 V DC |
+| 工作电流 | 1.2 A |
+| 峰值电流 | 2 A |
+
+设置电机电流时，按模块工作电流和电机额定电流中较低的值确定上限。请勿将芯片的 1.4 A 有效值作为模块的工作电流。
+
+## 尺寸
+
+下图显示电路板外形和金手指缺口的位置，尺寸单位为 mm。
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/img/ez-2208-2209-dimensions.webp').default} width="55%"/>
+
+## 接口示意图
+
+将金手指朝下，缺口置于右侧。从左到右依次为下表中的 P1 引脚 1 至 8。
+
+<ImageView src={require('./img/ez-2208-signals.webp').default} width="50%"/>
+
+| P1 引脚 | 信号 | 功能 |
+| --- | --- | --- |
+| 1 | DIR | 方向输入 |
+| 2 | STEP | 步进脉冲输入 |
+| 3 | NC | 未连接 |
+| 4 | NC | 未连接 |
+| 5 | PDN_UART | 单线通信 |
+| 6 | MS2 | 独立模式细分选择 |
+| 7 | MS1 | 独立模式细分选择 |
+| 8 | EN | 使能输入 |
+
+翻到另一面，缺口在左侧。从左到右，P1 的第 9 脚为 GND，第 10 脚为逻辑电源，第 11 至 14 脚为两相电机输出，第 15 脚为 GND，第 16 脚为电机电源。
+
+EZ2208 V1.0 的第 3 脚未接出 DIAG，无法通过该引脚实现无传感器归零。
+
+## 硬件安装
+
+:::warning
+
+断开主电源和 USB 后再安装或拔下驱动和电机。请勿带电插拔。SKR 3 EZ 支持独立的高压电机供电，切勿给 EZ2208 接入 48 V。
+
+:::
+
+1. 确认主板配有 EZ 插座。将模块金手指的缺口对准插座上的定位结构，垂直插到底。若无法插入，请重新核对方向。
+2. 将电机线接到对应轴的电机接口。每组线圈的两根线应接到同一相。
+3. 保留散热片并确认风扇和气流通道没有被遮挡。
+
+下图展示 EZ 插座两面的安装方向。
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-orientation.webp').default} width="70%"/>
+
+### SKR 3 EZ 供电与引脚
+
+以下示例使用 12 V 或 24 V 主板电源。断电后，将所用插座的电机供电跳线帽装到下图红框所示位置。
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-board-power.webp').default} width="80%"/>
+
+下图右上角的 UART 列对应各轴的单线通信引脚。使用板载 EZ 插座时无需外接 RX 和 TX 线。
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+
+| 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `uart_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+
+## 软件配置
+
+以下以 SKR 3 EZ 的 X 轴为例。其他主板的引脚编号可能不同，请根据实际接线修改。
+
+### Klipper UART 配置
+
+在 `printer.cfg` 中添加或更新以下配置段。如果使用 Y 轴，将 `stepper_x` 改为 `stepper_y`，将 `uart_pin` 改为 `PD0`。
+
+```klipper_cfg title="printer.cfg"
+[tmc2208 stepper_x]
+uart_pin: PD5
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+
+`run_current` 是运行电流的有效值。示例中的 0.80 A 等于 800 mA。请根据电机额定电流和模块散热条件调整，切勿填入峰值电流。`sense_resistor` 对应 V1.0 模块的采样电阻，单位为欧姆。
+
+`interpolate: True` 启用 256 微步插值。`stealthchop_threshold: 0` 关闭 stealthChop，使用 spreadCycle。
+
+保存配置，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。若输出包含 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。
+
+### Marlin 配置
+
+以下步骤适用于 Marlin 2.1.x。
+
+1. 在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号一致，将 `X_DRIVER_TYPE` 设为 `TMC2208`。
+2. 核对主板引脚文件中的 `X_SERIAL_TX_PIN` 为 `PD5`。
+3. 在 `Configuration_adv.h` 中将 `X_RSENSE` 设为 `0.11`，按电机要求设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`。若修改细分，请同步调整 `DEFAULT_AXIS_STEPS_PER_UNIT` 对应轴的值。
+4. 在 `Configuration_adv.h` 中启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122`。出现 `Testing X connection... OK` 表示 X 轴通信正常。
+
+### 通信故障排查
+
+若 Klipper 报 `Unable to read tmc uart` 或 Marlin 显示 `All HIGH` 或 `All LOW`，请先确认电机电源已接通。仅连接 USB 通常无法给驱动供电。断电后检查供电跳线和模块安装方向，再核对 `uart_pin` 是否与所用插座相符。
+
+## 参考资料
+
+:::info[原理图]
+
+[EZ2208 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2208%20V1.0/BIGTREETECH%20EZ2208%20V1.0-SCH.pdf>)
+
+:::
+
+:::info[STEP 模型]
+
+[EZ2208 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ2208%20V1.0/BIGTREETECH%20EZ2208%20V1.0.step>)
+
+:::
