@@ -1,109 +1,123 @@
 [metadata]
 
 [[block]]
-key = "7105c7ba27c0ac71"
+key = "d2102c9f7d613480"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
-description: TMC 2130
+description: TMC2130 V3.0 步进电机驱动模块的安装与 SPI 配置
 ---
 '''
 translate = '''
 ---
 sidebar_position: 1
-description: TMC 2130
+description: TMC2130 V3.0 stepper motor driver installation and SPI configuration
 ---
 '''
 
 [[block]]
-key = "81b8804a766c5c2f"
+key = "1b62735f3bc74660"
+type = "heading"
 origin = '''
-# TMC 2130
+# TMC2130
 '''
 translate = '''
-# TMC 2130
+# TMC2130
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
-origin = '''
-{/* import lib start */}
-'''
-translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "15528e6d9ac9f11b"
-origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import DocCardList from '@theme/DocCardList';
-'''
-translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import DocCardList from '@theme/DocCardList';
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
-'''
-
-[[block]]
-key = "6a591a1e43441c2a"
+key = "8d47191c2e363bb1"
+type = "mdxJsxFlowElement"
+composite = true
 origin = '''
 <div class="div-table">
 
-<ImageView
-    src={require('./img/TMC2130_Title.png').default}
-    alt="" width="35%" class="right-image"
-/>
+{{8d47191c2e363bb1-5cfb7a63be6d82d6}}
 
+{{8d47191c2e363bb1-9c3aaedc83e362c7}}
+
+{{8d47191c2e363bb1-c882c508726f5105}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{8d47191c2e363bb1-5cfb7a63be6d82d6}}
+
+{{8d47191c2e363bb1-9c3aaedc83e362c7}}
+
+{{8d47191c2e363bb1-c882c508726f5105}}
+
+</div>
+'''
+
+[[block]]
+key = "8d47191c2e363bb1-5cfb7a63be6d82d6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2130-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "8d47191c2e363bb1-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
 ## 产品简介
-
-TMC 2130 是一款高性能两相步进电机驱动芯片，具有标准SPI接口和step/dir接口。具有低噪音以及高负载驱动器不丢步。
-
-## Specifications
-
-| Specifications | TMC 2130 |
-| -------------- | -------- |
-| 驱动芯片       | TMC 2130 |
-| 输入电压       | 24V      |
-| 驱动电流       | 2A peak  |
-
-</div>
 '''
 translate = '''
-<div class="div-table">
-
-<ImageView
-    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/TMC2130_Title.png').default}
-    alt="" width="35%" class="right-image"
-/>
-
 ## Product Overview
+'''
 
-The TMC 2130 is a high-performance two-phase stepper motor driver IC featuring a standard SPI interface and a step/dir interface. It offers low noise and ensures no step loss even under high loads.
+[[block]]
+key = "8d47191c2e363bb1-c882c508726f5105"
+type = "paragraph"
+origin = '''
+TMC2130 V3.0 是一款两相步进电机驱动模块。可通过 STEP/DIR 信号控制电机，也可通过 SPI 设置电流和细分等参数。
+'''
+translate = '''
+TMC2130 V3.0 drives two-phase stepper motors. STEP/DIR signals control motion. SPI lets the controller configure settings such as motor current and microstepping.
+'''
 
+[[block]]
+key = "de717ad45acbec68"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specifications */}
+'''
+translate = '''
 ## Specifications
+'''
 
-| Specifications | TMC 2130 |
-| -------------- | -------- |
-| Driver IC      | TMC 2130 |
-| Input Voltage  | 24V      |
-| Drive Current  | 2A peak  |
-
-</div>
+[[block]]
+key = "2cd8ec70c693047d"
+type = "table"
+origin = '''
+| 参数 | TMC2130 V3.0 |
+| --- | --- |
+| 驱动芯片 | TMC2130 |
+| 电机供电电压（VM） | 12 V 或 24 V DC |
+| 逻辑电压 | 3.3 V 或 5 V |
+| 工作电流 | 1.2 A |
+| 峰值电流 | 2 A |
+'''
+translate = '''
+| Parameter | TMC2130 V3.0 |
+| --- | --- |
+| Driver IC | TMC2130 |
+| Motor supply voltage (VM) | 12 V or 24 V DC |
+| Logic voltage | 3.3 V or 5 V |
+| Operating current | 1.2 A |
+| Peak current | 2 A |
 '''
 
 [[block]]
 key = "93fd81700bb8a61e"
+type = "heading"
 origin = '''
 ## 尺寸
 '''
@@ -112,57 +126,676 @@ translate = '''
 '''
 
 [[block]]
-key = "a6b15f0d81136593"
+key = "092565ff08c1953d"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/TMC2130_Size1.png').default}
-    alt="" width="45%"
-/>
+<ImageView src={require('./img/tmc-2130-dimensions-back.webp').default} width="45%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/TMC2130_Size1.png').default}
-    alt="" width="45%"
-/>
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-dimensions-back.webp').default} width="45%"/>
 '''
 
 [[block]]
-key = "2a9a28a446355d92"
+key = "216e359057fbab0c"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/TMC2130_Size2.png').default}
-    alt="" width="45%"
-/>
+<ImageView src={require('./img/tmc-2130-dimensions-front.webp').default} width="45%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/TMC2130_Size2.png').default}
-    alt="" width="45%"
-/>
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-dimensions-front.webp').default} width="45%"/>
 '''
 
 [[block]]
-key = "6484ff391613f15c"
+key = "135f62262df3e37d"
+type = "heading"
 origin = '''
-## 原理图 / Schematic
+## 安装注意事项
 '''
 translate = '''
-## Schematic
+## Installation Precautions
 '''
 
 [[block]]
-key = "252c0039bca14e71"
+key = "de5989b016f418f6"
+type = "admonition"
+composite = true
 origin = '''
-:::info[原理图 / Schematic]
+:::warning
 
-TMC 2130 原理图 [TMC2130-V3.0SCH.pdf](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/Hardware/TMC2130-V3.0SCH.pdf)
+{{de5989b016f418f6-990d188247a37676}}
+
+{{de5989b016f418f6-27d6be770a81e707}}
+
+{{de5989b016f418f6-57f20265c01946b8}}
 
 :::
 '''
 translate = '''
-:::info[Schematic]
+:::warning
 
-TMC 2130 Schematic [TMC2130-V3.0SCH.pdf](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/Hardware/TMC2130-V3.0SCH.pdf)
+{{de5989b016f418f6-990d188247a37676}}
+
+{{de5989b016f418f6-27d6be770a81e707}}
+
+{{de5989b016f418f6-57f20265c01946b8}}
 
 :::
+'''
+
+[[block]]
+key = "de5989b016f418f6-990d188247a37676"
+type = "paragraph"
+origin = '''
+安装或拔下驱动模块前，请先断电。将模块的 EN 引脚与主板驱动插座的 EN 引脚对齐，核对 VM 和 GND 的位置，防止反插烧毁模块。散热片不得接触排针，以免短路。
+'''
+translate = '''
+Disconnect power before inserting or removing the driver. Align EN on the module with EN on the mainboard socket and check the positions of VM and GND. Reversed installation can destroy the driver. Keep the heatsink clear of the header pins to prevent shorts.
+'''
+
+[[block]]
+key = "de5989b016f418f6-27d6be770a81e707"
+type = "paragraph"
+origin = '''
+运行前请安装散热片并确认散热风扇正常工作。
+'''
+translate = '''
+Fit the heatsink and check that the cooling fan works before operating the driver.
+'''
+
+[[block]]
+key = "de5989b016f418f6-57f20265c01946b8"
+type = "paragraph"
+origin = '''
+如需改焊，请先取下模块。焊接后检查焊点并清除残留焊锡。没有焊接经验时，请使用符合所需模式的预配置模块。
+'''
+translate = '''
+Remove the module before soldering. Check the joints and remove any stray solder afterwards. If you are unfamiliar with soldering, use a module preconfigured for the required mode.
+'''
+
+[[block]]
+key = "3dbc49c949f4ab2b"
+type = "heading"
+origin = '''
+## 硬件配置
+'''
+translate = '''
+## Hardware Configuration
+'''
+
+[[block]]
+key = "ed4a7a09e1161026"
+type = "heading"
+origin = '''
+### STEP/DIR 独立模式
+'''
+translate = '''
+### Standalone STEP/DIR Mode
+'''
+
+[[block]]
+key = "be314b0838887356"
+type = "paragraph"
+origin = '''
+在 V3.0 模块的 SPI 位置焊接 $0 \Omega$ 电阻，启用独立模式。通过 SDI（CFG1）和 SCK（CFG2）的电平组合选择细分与斩波模式。下表中的 Open 表示悬空。
+'''
+translate = '''
+Fit a $0 \Omega$ resistor at the SPI position on the V3.0 module for standalone mode. Set SDI (CFG1) and SCK (CFG2) to select the microstep resolution and chopper mode. Open means leave the pin unconnected.
+'''
+
+[[block]]
+key = "e972468c6008f1ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2130-step-dir.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-step-dir.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "49e8c6bab213dba0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2130-mode-selection.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-mode-selection.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "00fa96b038b08aa1"
+type = "heading"
+origin = '''
+### SPI 模式
+'''
+translate = '''
+### SPI Mode
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab"
+type = "list"
+composite = true
+origin = '''
+{{7aeb1c54a9748cab-354a89a771231e3c}}
+{{7aeb1c54a9748cab-297ad0a3883d2d82}}
+{{7aeb1c54a9748cab-d147998445a8c91f}}
+'''
+translate = '''
+{{7aeb1c54a9748cab-354a89a771231e3c}}
+{{7aeb1c54a9748cab-297ad0a3883d2d82}}
+{{7aeb1c54a9748cab-d147998445a8c91f}}
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-354a89a771231e3c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{7aeb1c54a9748cab-354a89a771231e3c-28713290f8cbb20a}}
+'''
+translate = '''
+1. {{7aeb1c54a9748cab-354a89a771231e3c-28713290f8cbb20a}}
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-354a89a771231e3c-28713290f8cbb20a"
+type = "paragraph"
+origin = '''
+对照下图紫色区域，将 CFG4 接到 GND，CFG5 接到 VCC。
+'''
+translate = '''
+Connect CFG4 to GND and CFG5 to VCC at the pads highlighted in purple.
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-297ad0a3883d2d82"
+type = "listItem"
+composite = true
+origin = '''
+2. {{7aeb1c54a9748cab-297ad0a3883d2d82-15f96dba81ce0240}}
+'''
+translate = '''
+2. {{7aeb1c54a9748cab-297ad0a3883d2d82-15f96dba81ce0240}}
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-297ad0a3883d2d82-15f96dba81ce0240"
+type = "paragraph"
+origin = '''
+移除 SPI 位置的电阻，切换到 SPI 模式。
+'''
+translate = '''
+Remove the resistor at the SPI position to select SPI mode.
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-d147998445a8c91f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{7aeb1c54a9748cab-d147998445a8c91f-92d8326880b5f555}}
+'''
+translate = '''
+3. {{7aeb1c54a9748cab-d147998445a8c91f-92d8326880b5f555}}
+'''
+
+[[block]]
+key = "7aeb1c54a9748cab-d147998445a8c91f-92d8326880b5f555"
+type = "paragraph"
+origin = '''
+将主板的 SCK 接到 SCK，MOSI 接到 SDI，MISO 接到 SDO。多个驱动可共享这三根线，每个驱动的 CSN 需连接独立的片选引脚。
+'''
+translate = '''
+Connect the mainboard SCK to SCK, MOSI to SDI and MISO to SDO. Multiple drivers can share these three lines. Connect each CSN to a separate chip select pin.
+'''
+
+[[block]]
+key = "14312c729498a66b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2130-spi-mode.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-spi-mode.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "b65d5b4e8de2adfb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2130-spi-wiring.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2130/img/tmc-2130-spi-wiring.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "0331780dd8db3061"
+type = "heading"
+origin = '''
+### 电位器调节
+'''
+translate = '''
+### Potentiometer Adjustment
+'''
+
+[[block]]
+key = "f689ca58047bedb3"
+type = "paragraph"
+origin = '''
+V3.0 的参考电压范围为 0–2.4 V，出厂值为 $1.0 \pm 0.2$ V。
+'''
+translate = '''
+On V3.0, the reference voltage ranges from 0 to 2.4 V. The factory setting is $1.0 \pm 0.2$ V.
+'''
+
+[[block]]
+key = "c1563672f0acb75e"
+type = "paragraph"
+origin = '''
+在独立模式下，顺时针旋转电位器可降低 VREF 和驱动电流，逆时针旋转可提高两者。请小幅调节，避免用力过大。测量 VREF 时主板需正常供电，请防止表笔碰到相邻引脚造成短路。
+'''
+translate = '''
+In standalone mode, turn the potentiometer clockwise to reduce VREF and motor current or counterclockwise to increase them. Make small adjustments without forcing the potentiometer. Measure VREF with the mainboard powered and keep the probe clear of adjacent pins to avoid shorts.
+'''
+
+[[block]]
+key = "0c909cd7e36e11e1"
+type = "heading"
+origin = '''
+### SKR 3 主板跳线与引脚
+'''
+translate = '''
+### SKR 3 Jumpers and Pins
+'''
+
+[[block]]
+key = "d4d04492dfb8282b"
+type = "paragraph"
+origin = '''
+以下以 BIGTREETECH SKR 3 为例。请先断开主电源和 USB。图中展示了所有插座的 SPI 跳线位置，只需调整使用该模式的插座。下表按图中插座从左到右的顺序列出引脚。其他型号主板的跳线位置和引脚编号可能不同。
+'''
+translate = '''
+This example uses the BIGTREETECH SKR 3. Disconnect both the main power supply and USB. The diagram shows the SPI jumper positions for all sockets. From left to right, the sockets are X, Y, Z, E0 and E1. Only change the sockets using this mode. Jumper positions and pin assignments may differ on other boards.
+'''
+
+[[block]]
+key = "0368a0777859a579"
+type = "paragraph"
+origin = '''
+按图示方向，在每个使用 SPI 的插座内横向安装 4 个跳线帽，每排 1 个。各轴共用时钟线 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。每个插座有独立的片选引脚。
+'''
+translate = '''
+With the board oriented as shown, fit four jumpers horizontally in each SPI socket, one per row. All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Each socket has its own chip select pin.
+'''
+
+[[block]]
+key = "55f49a7c2d7e6f67"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/img/skr-3-spi-jumpers.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/img/skr-3-spi-jumpers.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "e32e9f78b9b3a1f9"
+type = "table"
+origin = '''
+| SKR 3 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| SKR 3 driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "2900b38b4d182e4c"
+type = "heading"
+origin = '''
+### Klipper SPI 配置
+'''
+translate = '''
+### Klipper SPI Config
+'''
+
+[[block]]
+key = "b5057817e22c3628"
+type = "paragraph"
+origin = '''
+以下配置适用于 SKR 3 的 X 轴。在 `printer.cfg` 中添加或修改对应的驱动配置段。若配置 Y 轴，将 `stepper_x` 改为 `stepper_y`，并将 `cs_pin` 改为 `PD0`。
+'''
+translate = '''
+This example configures the X axis on an SKR 3. Add or update the driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
+'''
+
+[[block]]
+key = "a919badcb09e8e72"
+type = "paragraph"
+origin = '''
+如果使用 STEP/DIR 独立模式，请保留 `[stepper_x]` 中的运动设置，跳过下方的驱动配置段和通信检查。
+'''
+translate = '''
+In standalone STEP/DIR mode, keep the motion settings in `[stepper_x]` and skip the driver section and communication test below.
+'''
+
+[[block]]
+key = "f40711e32e656566"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc2130 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc2130 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "9d2c0a2e15ea039b"
+type = "paragraph"
+origin = '''
+`run_current` 使用电流有效值。示例中的 0.80 A 相当于 800 mA。请根据电机额定电流和模块限制调整，切勿填入峰值电流。
+'''
+translate = '''
+`run_current` is the RMS current in amperes. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver limits. Never enter the peak current.
+'''
+
+[[block]]
+key = "eb76fb3f54b3aa3c"
+type = "paragraph"
+origin = '''
+`sense_resistor` 是模块采样电阻的阻值，单位为欧姆。请核对实际阻值后再保存。
+'''
+translate = '''
+`sense_resistor` is the value of the current sense resistor on the module, in ohms. Check the actual value before saving.
+'''
+
+[[block]]
+key = "1a9041ddd949d798"
+type = "paragraph"
+origin = '''
+`interpolate` 设为 `True` 时，驱动内部插值至 256 细分。设为 `False` 时关闭插值。`stealthchop_threshold: 0` 表示关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+Set `interpolate` to `True` to enable internal interpolation to 256 microsteps or `False` to disable it. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "ff9a5655076ee8f1"
+type = "paragraph"
+origin = '''
+保存 `printer.cfg`，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果能读到 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。其他轴请将 `stepper_x` 换成对应的配置段名称。
+'''
+translate = '''
+Save `printer.cfg`, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. If the output includes register values such as `DRV_STATUS`, Klipper can read the driver status. For another axis, replace `stepper_x` with its stepper section name.
+'''
+
+[[block]]
+key = "e45d12b2bd0fc6fb"
+type = "paragraph"
+origin = '''
+如果出现 `Unable to write tmc spi`，先确认电机电源已接通。断电后检查 SPI 跳线和三根共用信号线，再核对 `cs_pin` 是否与插座对应。共用 SPI 总线时，还需检查各设备的片选引脚是否冲突。
+'''
+translate = '''
+If you see `Unable to write tmc spi`, check that motor power is on. Disconnect power before inspecting the SPI jumpers and the three shared signal lines. Verify that `cs_pin` matches the socket and that devices on the bus have distinct chip select pins.
+'''
+
+[[block]]
+key = "f15fb84199bd2382"
+type = "heading"
+origin = '''
+### Marlin SPI 配置
+'''
+translate = '''
+### Marlin SPI Config
+'''
+
+[[block]]
+key = "de6b1b9c941cd72e"
+type = "paragraph"
+origin = '''
+以 Marlin 2.1.x 的 X 轴为例。其他轴请使用对应的轴名。
+'''
+translate = '''
+This example uses the X axis in Marlin 2.1.x. Substitute the appropriate axis name for other drivers.
+'''
+
+[[block]]
+key = "1bd55de87b302fc7"
+type = "list"
+composite = true
+origin = '''
+{{1bd55de87b302fc7-6b8ca5a9c52b7023}}
+{{1bd55de87b302fc7-3b9f433696ec7860}}
+{{1bd55de87b302fc7-4184644d3a974986}}
+{{1bd55de87b302fc7-6eeba633e9c212a4}}
+'''
+translate = '''
+{{1bd55de87b302fc7-6b8ca5a9c52b7023}}
+{{1bd55de87b302fc7-3b9f433696ec7860}}
+{{1bd55de87b302fc7-4184644d3a974986}}
+{{1bd55de87b302fc7-6eeba633e9c212a4}}
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-6b8ca5a9c52b7023"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1bd55de87b302fc7-6b8ca5a9c52b7023-1b8ef863b7ad8d0c}}
+'''
+translate = '''
+1. {{1bd55de87b302fc7-6b8ca5a9c52b7023-1b8ef863b7ad8d0c}}
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-6b8ca5a9c52b7023-1b8ef863b7ad8d0c"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号一致，将 `X_DRIVER_TYPE` 设为 `TMC2130`。
+'''
+translate = '''
+In `Configuration.h`, check that `MOTHERBOARD` matches your mainboard and set `X_DRIVER_TYPE` to `TMC2130`.
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-3b9f433696ec7860"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1bd55de87b302fc7-3b9f433696ec7860-068504afa89e76ec}}
+'''
+translate = '''
+2. {{1bd55de87b302fc7-3b9f433696ec7860-068504afa89e76ec}}
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-3b9f433696ec7860-068504afa89e76ec"
+type = "paragraph"
+origin = '''
+在 SKR 3 上，确认 `X_CS_PIN` 为 `PD5`，在 `Configuration_adv.h` 中启用 `TMC_USE_SW_SPI`。时钟和数据引脚见上方 SKR 3 跳线图旁的说明。
+'''
+translate = '''
+On an SKR 3, verify that `X_CS_PIN` is `PD5` and enable `TMC_USE_SW_SPI` in `Configuration_adv.h`. Use the clock and data pins listed with the SKR 3 jumper diagram above.
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-4184644d3a974986"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1bd55de87b302fc7-4184644d3a974986-6ee5232997ce9eda}}
+'''
+translate = '''
+3. {{1bd55de87b302fc7-4184644d3a974986-6ee5232997ce9eda}}
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-4184644d3a974986-6ee5232997ce9eda"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`，并核对 `X_RSENSE`。
+'''
+translate = '''
+In `Configuration_adv.h`, set `X_CURRENT` (mA RMS) and `X_MICROSTEPS`, then check `X_RSENSE`.
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-6eeba633e9c212a4"
+type = "listItem"
+composite = true
+origin = '''
+4. {{1bd55de87b302fc7-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+translate = '''
+4. {{1bd55de87b302fc7-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+
+[[block]]
+key = "1bd55de87b302fc7-6eeba633e9c212a4-ea20490fef0d26f8"
+type = "paragraph"
+origin = '''
+如需检查通信，请启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122` 查看驱动状态。
+'''
+translate = '''
+To check communication, enable `TMC_DEBUG`. Compile and flash the firmware, then send `M122` to view the driver status.
+'''
+
+[[block]]
+key = "361f44700250847c"
+type = "paragraph"
+origin = '''
+输出中出现 `Testing X connection... OK` 表示 X 轴通信正常。若显示 `All HIGH` 或 `All LOW`，先确认电机供电，再断电检查 SPI 跳线和对应轴的引脚设置。
+'''
+translate = '''
+`Testing X connection... OK` confirms communication with the X driver. If you see `All HIGH` or `All LOW`, check motor power first. Then disconnect power and check the SPI jumpers and pin settings for that axis.
+'''
+
+[[block]]
+key = "69ccd0d07b7445a0"
+type = "paragraph"
+origin = '''
+如果模块使用 STEP/DIR 独立模式，请将 `X_DRIVER_TYPE` 设为 `TMC2130_STANDALONE`。此时由硬件设置电流和细分，无需执行上述通信检查。
+'''
+translate = '''
+For standalone STEP/DIR mode, set `X_DRIVER_TYPE` to `TMC2130_STANDALONE`. The hardware sets current and microstepping in this mode. Skip the communication check above.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## References
+'''
+
+[[block]]
+key = "90f21a5e5f14e2e4"
+type = "list"
+composite = true
+origin = '''
+{{90f21a5e5f14e2e4-4f8b8e8d46f444ff}}
+{{90f21a5e5f14e2e4-15c9ecb0016000da}}
+'''
+translate = '''
+{{90f21a5e5f14e2e4-4f8b8e8d46f444ff}}
+{{90f21a5e5f14e2e4-15c9ecb0016000da}}
+'''
+
+[[block]]
+key = "90f21a5e5f14e2e4-4f8b8e8d46f444ff"
+type = "listItem"
+composite = true
+origin = '''
+- {{90f21a5e5f14e2e4-4f8b8e8d46f444ff-f0d36ec8f73a433f}}
+'''
+translate = '''
+- {{90f21a5e5f14e2e4-4f8b8e8d46f444ff-f0d36ec8f73a433f}}
+'''
+
+[[block]]
+key = "90f21a5e5f14e2e4-4f8b8e8d46f444ff-f0d36ec8f73a433f"
+type = "paragraph"
+origin = '''
+[TMC2130 V3.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/TMC2130-V3.0RM.pdf>)
+'''
+translate = '''
+[TMC2130 V3.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/TMC2130-V3.0RM.pdf>)
+'''
+
+[[block]]
+key = "90f21a5e5f14e2e4-15c9ecb0016000da"
+type = "listItem"
+composite = true
+origin = '''
+- {{90f21a5e5f14e2e4-15c9ecb0016000da-18330b6576ff8c11}}
+'''
+translate = '''
+- {{90f21a5e5f14e2e4-15c9ecb0016000da-18330b6576ff8c11}}
+'''
+
+[[block]]
+key = "90f21a5e5f14e2e4-15c9ecb0016000da-18330b6576ff8c11"
+type = "paragraph"
+origin = '''
+[Klipper 配置参考](https://www.klipper3d.org/Config_Reference.html#tmc2130)
+'''
+translate = '''
+[Klipper configuration reference](https://www.klipper3d.org/Config_Reference.html#tmc2130)
+'''
+
+[[block]]
+key = "e6af997cd2e1f052"
+type = "heading"
+origin = '''
+### 原理图 {/* #原理图--schematic */}
+'''
+translate = '''
+### Schematic
+'''
+
+[[block]]
+key = "1f4761d04c11d2fc"
+type = "paragraph"
+origin = '''
+[TMC2130-V3.0SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/Hardware/TMC2130-V3.0SCH.pdf>)
+'''
+translate = '''
+[TMC2130-V3.0SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2130/V3.0/Hardware/TMC2130-V3.0SCH.pdf>)
 '''
