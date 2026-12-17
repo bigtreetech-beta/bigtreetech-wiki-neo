@@ -1,0 +1,175 @@
+---
+sidebar_position: 7
+description: Wiring PT100 and PT1000 sensors to the EZ31865 V1.0, setting the DIP switches, and configuring Klipper or Marlin
+---
+
+# EZ31865
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-title.webp').default} width="35%" class="right-image"/>
+
+## Overview
+
+The EZ31865 V1.0 uses a MAX31865 chip to read a PT100 or PT1000 platinum resistance temperature detector (RTD). It supports 2-wire, 3-wire, and 4-wire sensors.
+
+The module occupies an unused driver socket that supports SPI. Connect the sensor to the corresponding motor connector. The mainboard reads the temperature over SPI. You can no longer use this socket to drive a motor.
+
+</div>
+
+## Specifications
+
+| Parameter | EZ31865 V1.0 |
+| --- | --- |
+| RTD converter | MAX31865 |
+| Interface | SPI |
+| Logic supply (VIO) | 3.3 V to 5 V |
+| Sensor | PT100 or PT1000 |
+| Wiring | 2-wire, 3-wire, or 4-wire |
+
+The nominal resistance is the resistance of the sensor at $0 ^\circ\text{C}$. The DIP switches select the reference resistor on the module. Use both values from the same row when configuring the firmware.
+
+| Sensor | Nominal resistance | Reference resistance |
+| --- | --- | --- |
+| PT100 | $100 \Omega$ | $430 \Omega$ |
+| PT1000 | $1000 \Omega$ | $4300 \Omega$ |
+
+## Dimensions
+
+All dimensions are in mm.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-dimensions.webp').default} width="55%"/>
+
+## Hardware Installation
+
+:::warning
+
+Disconnect the main power supply and USB before inserting or removing the module, changing the wiring, adjusting the DIP switches, or soldering JP1. Never connect the motor supply to VIO.
+
+:::
+
+### Set the DIP switches
+
+Hold the module with the gold contacts facing down and the notch on the left. The switches are numbered 1 through 4 from bottom to top. Slide a switch toward the ON label to turn it on. Match the numbers on the switch to the table.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-dip-switches.webp').default} width="45%"/>
+
+| Sensor | Wires | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| PT100 | 2 | ON | ON | ON | OFF |
+| PT1000 | 2 | ON | ON | OFF | ON |
+| PT100 | 3 | OFF | ON | ON | OFF |
+| PT1000 | 3 | OFF | ON | OFF | ON |
+| PT100 | 4 | OFF | OFF | ON | OFF |
+| PT1000 | 4 | OFF | OFF | OFF | ON |
+
+### Check solder jumper JP1
+
+Turn the module over to the chip side with the gold contacts facing down. The red box marks JP1 near the lower left corner of the chip.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-jp1.webp').default} width="85%"/>
+
+- For 2-wire or 4-wire sensors, keep the factory setting shown on the left. The center and lower pads are bridged.
+- For a 3-wire sensor, change the solder bridge as shown on the right. Remove the existing bridge, then bridge the center and upper pads. Never bridge all three pads.
+
+### Install the module
+
+1. Choose an unused driver socket and set its jumpers to SPI mode. Make sure the firmware has no motor assigned to that socket.
+2. For an EZ socket, align the notch on the module with the key in the socket. Press the module straight down until fully seated. For a compatible dual-row socket, install the [EZDriver Connector](../ez-driver-connector/ez-driver-connector.mdx) first.
+3. Locate the four-pin motor connector for that socket. Check the pin order against the table below before connecting the sensor. Do not also connect the sensor to a TH input on the mainboard.
+
+### Connect the sensor
+
+The illustration shows the chip side with the notch on the right. MI (MISO) sends data to the mainboard and MO (MOSI) receives data. CS is the chip select line and SCK is the clock line.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-spi-pins.webp').default} width="45%"/>
+
+On the DIP switch side, with the gold contacts facing down and the notch on the left, P1 pins 9 through 16 run from left to right. The table shows the four sensor pins. The last column applies only to the Octopus V1.0 example using an EZDriver Connector in MOTOR7. Pin numbers follow the mainboard schematic.
+
+| P1 pin | Signal | Octopus V1.0 J12 pin |
+| --- | --- | --- |
+| 11 | `FORCE_N` | 1 |
+| 12 | `RTDIN_N` | 2 |
+| 13 | `RTDIN_P` | 3 |
+| 14 | `FORCE_P` | 4 |
+
+Use the wiring diagram for your sensor to identify the leads connected to each end of the RTD. Wire colors vary by manufacturer.
+
+- For a 2-wire sensor, connect one lead to `FORCE_P` and the other to `FORCE_N`.
+- For a 3-wire sensor, connect the pair from the same end to `FORCE_P` and `RTDIN_P`. Connect the single lead to `FORCE_N`.
+- For a 4-wire sensor, connect the pair from one end to `FORCE_P` and `RTDIN_P`. Connect the other pair to `FORCE_N` and `RTDIN_N`.
+
+## Software Configuration
+
+These examples use a 4-wire PT1000 in the MOTOR7 (E3) socket of an Octopus V1.0 to measure the temperature of hotend 0. Set switches 1 through 3 to OFF and switch 4 to ON. Leave JP1 in its factory position.
+
+Both examples use software SPI. Check the chip select pin if you change sockets. Check all four pins if you change mainboards. Each SPI device needs its own chip select pin.
+
+| CS | SCK | MISO | MOSI |
+| --- | --- | --- | --- |
+| PD3 | PA5 | PA6 | PA7 |
+
+### Klipper configuration
+
+Replace the sensor settings in the existing `[extruder]` section of `printer.cfg`. Keep the motor, heater, and thermal protection settings. Set `sensor_pin` to the chip select pin of the module.
+
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PD3
+spi_software_sclk_pin: PA5
+spi_software_miso_pin: PA6
+spi_software_mosi_pin: PA7
+rtd_nominal_r: 1000
+rtd_reference_r: 4300
+rtd_num_of_wires: 4
+```
+
+For a PT100, set `rtd_nominal_r` to `100` and `rtd_reference_r` to `430`. Set `rtd_num_of_wires` to the actual number of sensor wires. Save the file and run `RESTART`.
+
+### Marlin configuration
+
+These settings apply to Marlin 2.1.x. In `Configuration.h`, update the sensor type and both resistance values for hotend 0. Edit existing definitions in place to avoid duplicate macros.
+
+| Parameter | Example for a 4-wire PT1000 |
+| --- | --- |
+| Sensor type | `#define TEMP_SENSOR_0 -5` |
+| Nominal resistance | `#define MAX31865_SENSOR_OHMS_0 1000` |
+| Reference resistance | `#define MAX31865_CALIBRATION_OHMS_0 4300` |
+
+For a PT100, set `MAX31865_SENSOR_OHMS_0` to `100` and `MAX31865_CALIBRATION_OHMS_0` to `430`.
+
+In `Configuration_adv.h`, enable `MAX31865_SENSOR_WIRES_0` and set it to the actual number of sensor wires. Define the following software SPI pins for hotend 0. Leave the option to force hardware SPI disabled.
+
+| Parameter | Example for a 4-wire PT1000 |
+| --- | --- |
+| Wire count | `#define MAX31865_SENSOR_WIRES_0 4` |
+| Chip select | `#define TEMP_0_CS_PIN PD3` |
+| Clock | `#define TEMP_0_SCK_PIN PA5` |
+| Mainboard input | `#define TEMP_0_MISO_PIN PA6` |
+| Mainboard output | `#define TEMP_0_MOSI_PIN PA7` |
+
+Compile and flash the firmware. The `0` in the macro names refers to hotend 0. Using the E3 socket for temperature sensing does not require an additional extruder.
+
+## Verification and Troubleshooting
+
+With the heater off, send `M105`. Check that the hotend temperature is stable and close to room temperature. Hold the cool probe between your fingers. The reading should rise gradually and fall again when you release it. If the readings are abnormal, keep the heater off and leave thermal protection enabled.
+
+| Symptom | What to check |
+| --- | --- |
+| No temperature reading | Check the SPI jumpers and all four SPI pins. Make sure no other device uses the same chip select pin. |
+| Open or shorted sensor | Disconnect power and check the pin order, lead pairs, switches 1 and 2, and the solder bridge on JP1. |
+| Reading far from room temperature | Check switches 3 and 4 against the sensor model. Verify both resistance values and the wire count in the firmware. |
+
+## Resources
+
+:::info[Schematic]
+
+[EZ31865 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/Hardware/BIGTREETECH%20EZ31865%20V1.0-SCH.pdf>)
+
+:::
+
+:::info[STEP Model]
+
+[EZ31865 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/3D/BIGTREETECH%20EZ31865%20V1.0.step>)
+
+:::

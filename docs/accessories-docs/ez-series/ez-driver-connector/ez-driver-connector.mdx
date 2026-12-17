@@ -1,0 +1,92 @@
+---
+sidebar_position: 8
+description: EZDriver Connector V1.0 转接板的兼容性检查，引脚定义和安装方向
+---
+
+# EZDriver Connector
+
+<div class="div-table">
+
+<ImageView src={require('./img/ez-driver-connector-title.webp').default} width="35%" class="right-image"/>
+
+## 产品简介
+
+EZDriver Connector V1.0 可将 EZ 模块安装到主板上兼容的双排驱动插座中。主板已有 EZ 插座时，可直接插入 EZ 模块，无需转接板。
+
+转接板只连接对应的引脚，不转换电压或通信协议。安装前请确认主板能够提供模块所需的电源和信号。
+
+</div>
+
+## 兼容性检查
+
+1. 确认主板使用可插拔的驱动插座，每排 8 针。对照下图检查电源和信号位置，不能只看针脚数量。
+2. 核对逻辑电压。使用电机驱动模块时，还需确认电机电源电压符合驱动模块的要求。
+3. 确认插座支持所需的通信方式，并为竖直安装的模块和散热片留出空间。
+
+| 模块示例 | 主板跳线设置 | 对应的四针电机接口 |
+| --- | --- | --- |
+| [EZ2209](../ez-2209/ez-2209.mdx) | UART 模式 | 连接步进电机 |
+| [EZ2130](../ez-2130/ez-2130.mdx) | SPI 模式 | 连接步进电机 |
+| [EZ31865](../ez-31865/ez-31865.mdx) | SPI 模式 | 连接 PT100 或 PT1000 |
+
+## 接口示意图
+
+### 顶面
+
+顶面的插槽用于安装 EZ 模块。将金手指缺口对准插槽内的定位结构。
+
+<ImageView src={require('./img/ez-driver-connector-top.webp').default} width="35%"/>
+
+### 底面
+
+下图为针脚朝向自己时的底视图。此时 VM 在左上角，EN 在右上角。将针脚朝下安装时，请按引脚标记核对方向。
+
+<ImageView src={require('./img/ez-driver-connector-bottom.webp').default} width="40%"/>
+
+下表按底视图从上到下排列。信号名称以转接板引脚图为准，主板上的标记可能不同。
+
+| 左排 J4 | 功能 | 右排 J3 | 功能 |
+| --- | --- | --- | --- |
+| VM | 电机电源 | EN | 驱动使能 |
+| GND | 地 | MOSI | SPI 数据输入 |
+| A2 | A 相输出 | SCK | SPI 时钟 |
+| A1 | A 相输出 | CS | SPI 片选 |
+| B1 | B 相输出 | MISO | SPI 数据输出 |
+| B2 | B 相输出 | DIAG | 诊断信号 |
+| VDD | 逻辑电源 | STEP | 步进脉冲 |
+| GND | 地 | DIR | 方向信号 |
+
+表中的电机输出和控制信号适用于步进电机驱动模块。使用 EZ31865 时，请按其传感器接线说明连接四针接口。
+
+## 硬件安装
+
+:::warning
+
+请先断开主电源和 USB。插反转接板或错开一排针脚可能损坏主板和模块。
+
+:::
+
+1. 按模块要求设置所用驱动插座的跳线。
+2. 将转接板的 VM 对准主板插座的电机电源端，EN 对准使能端。再次核对 GND 和逻辑电源的位置。
+3. 确认两排插针都对准插孔，均匀按下转接板。将 EZ 模块对准定位结构后垂直插到底。
+4. 将电机或传感器接到该插座对应的接口，检查模块与外壳及相邻器件之间的间隙。
+5. 根据主板型号和实际插座设置固件引脚，按上表中对应模块的说明验证通信。
+
+## 故障排查
+
+- 转接板无法插入时，请检查是否有弯针或错位。如果只有 EZ 模块无法插入，请检查金手指缺口的方向，切勿强行按压。
+- 模块无法通信时，请核对主板跳线和固件配置。UART 模式检查所用插座的 UART 引脚，SPI 模式检查片选引脚和共用的时钟线与数据线。
+
+## 参考资料
+
+:::info[引脚图]
+
+[EZDriver Connector V1.0 (PNG)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/EZDriver%20Connector-Pin.png>)
+
+:::
+
+:::info[STEP 模型]
+
+[EZDriver Connector V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/BTT%20EZ-Driver%20Connector%20V1.0.step>)
+
+:::

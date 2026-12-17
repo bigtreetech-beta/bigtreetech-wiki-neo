@@ -1,0 +1,175 @@
+---
+sidebar_position: 7
+description: EZ31865 V1.0 的传感器接线与拨码设置，以及 Klipper 和 Marlin 配置
+---
+
+# EZ31865
+
+<div class="div-table">
+
+<ImageView src={require('./img/ez-31865-title.webp').default} width="35%" class="right-image"/>
+
+## 产品简介
+
+EZ31865 V1.0 使用 MAX31865 芯片读取 PT100 或 PT1000 铂电阻温度传感器（RTD），支持 2 至 4 线接法。
+
+模块占用一个支持 SPI 的空闲驱动插座。传感器接到该插座对应的电机接口，主板通过 SPI 读取温度。该插座不再用于驱动电机。
+
+</div>
+
+## 技术规格
+
+| 参数 | EZ31865 V1.0 |
+| --- | --- |
+| 测温芯片 | MAX31865 |
+| 通信接口 | SPI |
+| 逻辑电源（VIO） | 3.3 V 至 5 V |
+| 传感器 | PT100 或 PT1000 |
+| 接线方式 | 2 线 / 3 线 / 4 线 |
+
+下表中的标称电阻是传感器在 $0 ^\circ\text{C}$ 时的阻值。参考电阻由模块上的拨码开关选择。配置固件时请使用同一行的两个值。
+
+| 传感器 | 标称电阻 | 参考电阻 |
+| --- | --- | --- |
+| PT100 | $100 \Omega$ | $430 \Omega$ |
+| PT1000 | $1000 \Omega$ | $4300 \Omega$ |
+
+## 尺寸
+
+图中尺寸单位为 mm。
+
+<ImageView src={require('./img/ez-31865-dimensions.webp').default} width="55%"/>
+
+## 硬件安装
+
+:::warning
+
+请先断开主电源和 USB，再插拔模块或更改接线。拨动开关和改焊 JP1 时也要保持断电。切勿将电机电源接入 VIO。
+
+:::
+
+### 设置拨码开关
+
+将金手指朝下，缺口置于左侧。图中开关从下到上依次为 1 至 4，拨向 ON 标记的一侧为开启。请按开关编号查表。
+
+<ImageView src={require('./img/ez-31865-dip-switches.webp').default} width="45%"/>
+
+| 传感器 | 线数 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| PT100 | 2 | ON | ON | ON | OFF |
+| PT1000 | 2 | ON | ON | OFF | ON |
+| PT100 | 3 | OFF | ON | ON | OFF |
+| PT1000 | 3 | OFF | ON | OFF | ON |
+| PT100 | 4 | OFF | OFF | ON | OFF |
+| PT1000 | 4 | OFF | OFF | OFF | ON |
+
+### 检查焊盘 JP1
+
+将模块翻到芯片面，金手指朝下。JP1 位于芯片左下方的红框内。
+
+<ImageView src={require('./img/ez-31865-jp1.webp').default} width="85%"/>
+
+- 两线制或四线制使用左图的出厂设置，中间焊盘与下方焊盘相连。
+- 三线制还需按右图改焊。先清除原有焊锡，再将中间焊盘与上方焊盘焊接在一起。请勿将三个焊盘全部短接。
+
+### 安装模块
+
+1. 选择一个空闲驱动插座，将主板上对应的跳线设为 SPI 模式。确认固件未将该插座分配给电机。
+2. 如果主板配有 EZ 插座，将金手指缺口对准定位结构，垂直插到底。使用兼容的双排插座时，先安装 [EZDriver Connector](../ez-driver-connector/ez-driver-connector.mdx)。
+3. 找到该插座对应的四针电机接口。按下表核对线序后接入传感器。不要将同一传感器再接到主板的 TH 接口。
+
+### 连接传感器
+
+下图为芯片面，缺口在右侧。MI（MISO）输出数据，MO（MOSI）接收数据。CS 为片选，SCK 为时钟。
+
+<ImageView src={require('./img/ez-31865-spi-pins.webp').default} width="45%"/>
+
+在拨码开关面，金手指朝下且缺口在左侧时，从左到右为 P1 的第 9 至 16 脚。下表列出其中的四个传感器引脚。最后一列仅适用于 Octopus V1.0 通过 EZDriver Connector 使用 MOTOR7 的示例，编号以主板原理图为准。
+
+| P1 引脚 | 信号 | Octopus V1.0 的 J12 引脚 |
+| --- | --- | --- |
+| 11 | `FORCE_N` | 1 |
+| 12 | `RTDIN_N` | 2 |
+| 13 | `RTDIN_P` | 3 |
+| 14 | `FORCE_P` | 4 |
+
+按传感器的接线图确认哪些引线来自铂电阻的同一端。不同厂家的线色可能不同。
+
+- 两线制将两根线分别接到 `FORCE_P` 和 `FORCE_N`。
+- 三线制将同一端的两根线分别接到 `FORCE_P` 和 `RTDIN_P`，另一端的单根线接到 `FORCE_N`。
+- 四线制将一端的两根线分别接到 `FORCE_P` 和 `RTDIN_P`，另一端的两根线分别接到 `FORCE_N` 和 `RTDIN_N`。
+
+## 软件配置
+
+以下示例使用 Octopus V1.0 的 MOTOR7（E3）插座和四线制 PT1000 测量热端 0 的温度。将开关 1 至 3 设为 OFF，开关 4 设为 ON，JP1 保持出厂设置。
+
+示例使用软件 SPI。更换插座时请核对片选引脚，更换主板时请重新核对全部引脚。每个 SPI 设备需要独立的片选引脚。
+
+| CS | SCK | MISO | MOSI |
+| --- | --- | --- | --- |
+| PD3 | PA5 | PA6 | PA7 |
+
+### Klipper 配置
+
+在 `printer.cfg` 现有的 `[extruder]` 配置段中替换原传感器设置，保留电机和加热器的配置及温度保护设置。`sensor_pin` 填写模块的片选引脚。
+
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PD3
+spi_software_sclk_pin: PA5
+spi_software_miso_pin: PA6
+spi_software_mosi_pin: PA7
+rtd_nominal_r: 1000
+rtd_reference_r: 4300
+rtd_num_of_wires: 4
+```
+
+使用 PT100 时，将 `rtd_nominal_r` 改为 `100`，将 `rtd_reference_r` 改为 `430`。将 `rtd_num_of_wires` 设为实际线数。保存后执行 `RESTART`。
+
+### Marlin 配置
+
+以下示例适用于 Marlin 2.1.x。在 `Configuration.h` 中修改热端 0 的传感器类型和对应的两个电阻值。已有的宏只需修改一次，请勿重复定义。
+
+| 参数 | 四线制 PT1000 示例 |
+| --- | --- |
+| 传感器类型 | `#define TEMP_SENSOR_0 -5` |
+| 标称电阻 | `#define MAX31865_SENSOR_OHMS_0 1000` |
+| 参考电阻 | `#define MAX31865_CALIBRATION_OHMS_0 4300` |
+
+使用 PT100 时，将 `MAX31865_SENSOR_OHMS_0` 改为 `100`，将 `MAX31865_CALIBRATION_OHMS_0` 改为 `430`。
+
+在 `Configuration_adv.h` 中启用 `MAX31865_SENSOR_WIRES_0` 并填入实际线数。为热端 0 指定以下软件 SPI 引脚，保持强制硬件 SPI 选项关闭。
+
+| 参数 | 四线制 PT1000 示例 |
+| --- | --- |
+| 线数 | `#define MAX31865_SENSOR_WIRES_0 4` |
+| 片选 | `#define TEMP_0_CS_PIN PD3` |
+| 时钟 | `#define TEMP_0_SCK_PIN PA5` |
+| 主板接收 | `#define TEMP_0_MISO_PIN PA6` |
+| 主板发送 | `#define TEMP_0_MOSI_PIN PA7` |
+
+编译并刷入固件。宏名中的 `0` 代表热端 0。使用 E3 插座测温无需增加挤出机数量。
+
+## 验证与故障排查
+
+保持加热器关闭，发送 `M105`。确认热端温度稳定且接近室温。用手指轻握冷却后的探头，读数应逐渐升高，松开后应逐渐回落。读数异常时请勿加热或关闭温度保护。
+
+| 现象 | 检查方法 |
+| --- | --- |
+| 无法读取温度 | 核对 SPI 跳线和四个 SPI 引脚，确认片选引脚未被其他设备占用。 |
+| 提示传感器开路或短路 | 断电后检查插头线序，引线分组，开关 1 和 2 以及 JP1 的焊接位置。 |
+| 读数明显偏离室温 | 确认开关 3 和 4 与传感器型号一致，再核对固件中的两个电阻值和线数。 |
+
+## 参考资料
+
+:::info[原理图]
+
+[EZ31865 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/Hardware/BIGTREETECH%20EZ31865%20V1.0-SCH.pdf>)
+
+:::
+
+:::info[STEP 模型]
+
+[EZ31865 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/3D/BIGTREETECH%20EZ31865%20V1.0.step>)
+
+:::

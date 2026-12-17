@@ -1,0 +1,92 @@
+---
+sidebar_position: 8
+description: Compatibility, pinout, and installation of the EZDriver Connector V1.0 adapter
+---
+
+# EZDriver Connector
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-title.webp').default} width="35%" class="right-image"/>
+
+## Overview
+
+The EZDriver Connector V1.0 lets you install an EZ module in a compatible dual-row driver socket. If your mainboard has an EZ socket, plug the module directly into it.
+
+The adapter routes signals between the two connectors without converting voltages or communication protocols. Before installation, check that the mainboard provides the power and signals the module requires.
+
+</div>
+
+## Compatibility Check
+
+1. Check that the mainboard has a socket for a removable driver with two rows of eight pins. Compare the power and signal positions with the pinout below. A matching pin count alone does not guarantee compatibility.
+2. Check the logic voltage. For a motor driver, also check that the motor supply voltage is within the range supported by the driver.
+3. Check that the socket supports the required communication mode. Allow enough clearance for the upright module and its heatsink.
+
+| Example module | Mainboard jumper setting | Matching four-pin motor connector |
+| --- | --- | --- |
+| [EZ2209](../ez-2209/ez-2209.mdx) | UART mode | Stepper motor |
+| [EZ2130](../ez-2130/ez-2130.mdx) | SPI mode | Stepper motor |
+| [EZ31865](../ez-31865/ez-31865.mdx) | SPI mode | PT100 or PT1000 |
+
+## Pinout
+
+### Top view
+
+The socket on top holds the EZ module. Align the notch in the gold contacts with the key in the socket.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-top.webp').default} width="35%"/>
+
+### Bottom view
+
+With the pins facing you, VM is at the upper left and EN is at the upper right. When you turn the pins downward for installation, use the pin labels to check the orientation.
+
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-bottom.webp').default} width="40%"/>
+
+The table follows the bottom view from top to bottom. The signal names match the adapter pinout. The labels on your mainboard may differ.
+
+| Left row J4 | Function | Right row J3 | Function |
+| --- | --- | --- | --- |
+| VM | Motor supply | EN | Driver enable |
+| GND | Ground | MOSI | SPI data input |
+| A2 | Phase A output | SCK | SPI clock |
+| A1 | Phase A output | CS | SPI chip select |
+| B1 | Phase B output | MISO | SPI data output |
+| B2 | Phase B output | DIAG | Diagnostic signal |
+| VDD | Logic supply | STEP | Step pulse |
+| GND | Ground | DIR | Direction |
+
+The motor outputs and control signals in the table apply to stepper motor drivers. For the EZ31865, follow its sensor wiring instructions for the four-pin connector.
+
+## Hardware Installation
+
+:::warning
+
+Disconnect the main power supply and USB first. Inserting the adapter backwards or offsetting the pins by one row can damage the mainboard and the module.
+
+:::
+
+1. Set the jumpers for the selected driver socket according to the module requirements.
+2. Align VM with the motor supply pin on the mainboard and EN with the enable pin. Double-check the locations of GND and the logic supply.
+3. Check that both rows of pins line up with the socket and press the adapter down evenly. Align the EZ module with the key and press it straight down until fully seated.
+4. Connect the motor or sensor to the corresponding connector. Check the clearance between the module, the enclosure, and adjacent components.
+5. Configure the firmware pins for your mainboard and socket. Follow the instructions for your module in the compatibility table to verify communication.
+
+## Troubleshooting
+
+- If the adapter does not fit, check for bent or misaligned pins. If only the EZ module fails to fit, check the orientation of the notch in the gold contacts. Never force the module into the socket.
+- If communication fails, check the jumpers and firmware settings. For UART, verify the UART pin for the selected socket. For SPI, check the chip select pin and the shared clock and data lines.
+
+## Resources
+
+:::info[Pinout]
+
+[EZDriver Connector V1.0 (PNG)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/EZDriver%20Connector-Pin.png>)
+
+:::
+
+:::info[STEP Model]
+
+[EZDriver Connector V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/BTT%20EZ-Driver%20Connector%20V1.0.step>)
+
+:::

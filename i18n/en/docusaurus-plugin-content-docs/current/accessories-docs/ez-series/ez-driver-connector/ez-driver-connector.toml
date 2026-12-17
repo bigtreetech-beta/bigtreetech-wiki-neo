@@ -1,0 +1,618 @@
+[metadata]
+
+[[block]]
+key = "afa3935681f61043"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 8
+description: EZDriver Connector V1.0 转接板的兼容性检查，引脚定义和安装方向
+---
+'''
+translate = '''
+---
+sidebar_position: 8
+description: Compatibility, pinout, and installation of the EZDriver Connector V1.0 adapter
+---
+'''
+
+[[block]]
+key = "6f32fd2efeaef2f1"
+type = "heading"
+origin = '''
+# EZDriver Connector
+'''
+translate = '''
+# EZDriver Connector
+'''
+
+[[block]]
+key = "365b5b156833a10b"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{365b5b156833a10b-46b5dc7998afbee3}}
+
+{{365b5b156833a10b-9c3aaedc83e362c7}}
+
+{{365b5b156833a10b-c944d7d9b7970634}}
+
+{{365b5b156833a10b-82854cbf2f546219}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{365b5b156833a10b-46b5dc7998afbee3}}
+
+{{365b5b156833a10b-9c3aaedc83e362c7}}
+
+{{365b5b156833a10b-c944d7d9b7970634}}
+
+{{365b5b156833a10b-82854cbf2f546219}}
+
+</div>
+'''
+
+[[block]]
+key = "365b5b156833a10b-46b5dc7998afbee3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-driver-connector-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "365b5b156833a10b-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "365b5b156833a10b-c944d7d9b7970634"
+type = "paragraph"
+origin = '''
+EZDriver Connector V1.0 可将 EZ 模块安装到主板上兼容的双排驱动插座中。主板已有 EZ 插座时，可直接插入 EZ 模块，无需转接板。
+'''
+translate = '''
+The EZDriver Connector V1.0 lets you install an EZ module in a compatible dual-row driver socket. If your mainboard has an EZ socket, plug the module directly into it.
+'''
+
+[[block]]
+key = "365b5b156833a10b-82854cbf2f546219"
+type = "paragraph"
+origin = '''
+转接板只连接对应的引脚，不转换电压或通信协议。安装前请确认主板能够提供模块所需的电源和信号。
+'''
+translate = '''
+The adapter routes signals between the two connectors without converting voltages or communication protocols. Before installation, check that the mainboard provides the power and signals the module requires.
+'''
+
+[[block]]
+key = "c3c95d37255cdcb9"
+type = "heading"
+origin = '''
+## 兼容性检查
+'''
+translate = '''
+## Compatibility Check
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf"
+type = "list"
+composite = true
+origin = '''
+{{269bf65fceeb4fbf-657630d54f66c01c}}
+{{269bf65fceeb4fbf-299ab202ccc56c28}}
+{{269bf65fceeb4fbf-6fe68a30d5e981da}}
+'''
+translate = '''
+{{269bf65fceeb4fbf-657630d54f66c01c}}
+{{269bf65fceeb4fbf-299ab202ccc56c28}}
+{{269bf65fceeb4fbf-6fe68a30d5e981da}}
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-657630d54f66c01c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{269bf65fceeb4fbf-657630d54f66c01c-a7af89009c123ab4}}
+'''
+translate = '''
+1. {{269bf65fceeb4fbf-657630d54f66c01c-a7af89009c123ab4}}
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-657630d54f66c01c-a7af89009c123ab4"
+type = "paragraph"
+origin = '''
+确认主板使用可插拔的驱动插座，每排 8 针。对照下图检查电源和信号位置，不能只看针脚数量。
+'''
+translate = '''
+Check that the mainboard has a socket for a removable driver with two rows of eight pins. Compare the power and signal positions with the pinout below. A matching pin count alone does not guarantee compatibility.
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-299ab202ccc56c28"
+type = "listItem"
+composite = true
+origin = '''
+2. {{269bf65fceeb4fbf-299ab202ccc56c28-22f435ef7f579051}}
+'''
+translate = '''
+2. {{269bf65fceeb4fbf-299ab202ccc56c28-22f435ef7f579051}}
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-299ab202ccc56c28-22f435ef7f579051"
+type = "paragraph"
+origin = '''
+核对逻辑电压。使用电机驱动模块时，还需确认电机电源电压符合驱动模块的要求。
+'''
+translate = '''
+Check the logic voltage. For a motor driver, also check that the motor supply voltage is within the range supported by the driver.
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-6fe68a30d5e981da"
+type = "listItem"
+composite = true
+origin = '''
+3. {{269bf65fceeb4fbf-6fe68a30d5e981da-17cc16b0e308a83f}}
+'''
+translate = '''
+3. {{269bf65fceeb4fbf-6fe68a30d5e981da-17cc16b0e308a83f}}
+'''
+
+[[block]]
+key = "269bf65fceeb4fbf-6fe68a30d5e981da-17cc16b0e308a83f"
+type = "paragraph"
+origin = '''
+确认插座支持所需的通信方式，并为竖直安装的模块和散热片留出空间。
+'''
+translate = '''
+Check that the socket supports the required communication mode. Allow enough clearance for the upright module and its heatsink.
+'''
+
+[[block]]
+key = "45b90cb139918220"
+type = "table"
+origin = '''
+| 模块示例 | 主板跳线设置 | 对应的四针电机接口 |
+| --- | --- | --- |
+| [EZ2209](../ez-2209/ez-2209.mdx) | UART 模式 | 连接步进电机 |
+| [EZ2130](../ez-2130/ez-2130.mdx) | SPI 模式 | 连接步进电机 |
+| [EZ31865](../ez-31865/ez-31865.mdx) | SPI 模式 | 连接 PT100 或 PT1000 |
+'''
+translate = '''
+| Example module | Mainboard jumper setting | Matching four-pin motor connector |
+| --- | --- | --- |
+| [EZ2209](../ez-2209/ez-2209.mdx) | UART mode | Stepper motor |
+| [EZ2130](../ez-2130/ez-2130.mdx) | SPI mode | Stepper motor |
+| [EZ31865](../ez-31865/ez-31865.mdx) | SPI mode | PT100 or PT1000 |
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "39c9573b1a61face"
+type = "heading"
+origin = '''
+### 顶面
+'''
+translate = '''
+### Top view
+'''
+
+[[block]]
+key = "eade7f7fe1c3df5e"
+type = "paragraph"
+origin = '''
+顶面的插槽用于安装 EZ 模块。将金手指缺口对准插槽内的定位结构。
+'''
+translate = '''
+The socket on top holds the EZ module. Align the notch in the gold contacts with the key in the socket.
+'''
+
+[[block]]
+key = "2227942047b941c2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-driver-connector-top.webp').default} width="35%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-top.webp').default} width="35%"/>
+'''
+
+[[block]]
+key = "e50b4608230575f8"
+type = "heading"
+origin = '''
+### 底面
+'''
+translate = '''
+### Bottom view
+'''
+
+[[block]]
+key = "3605cf8b591fdd80"
+type = "paragraph"
+origin = '''
+下图为针脚朝向自己时的底视图。此时 VM 在左上角，EN 在右上角。将针脚朝下安装时，请按引脚标记核对方向。
+'''
+translate = '''
+With the pins facing you, VM is at the upper left and EN is at the upper right. When you turn the pins downward for installation, use the pin labels to check the orientation.
+'''
+
+[[block]]
+key = "2fa1fe2ab5d95f5e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-driver-connector-bottom.webp').default} width="40%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-driver-connector/img/ez-driver-connector-bottom.webp').default} width="40%"/>
+'''
+
+[[block]]
+key = "011ff1fa0aa03f2a"
+type = "paragraph"
+origin = '''
+下表按底视图从上到下排列。信号名称以转接板引脚图为准，主板上的标记可能不同。
+'''
+translate = '''
+The table follows the bottom view from top to bottom. The signal names match the adapter pinout. The labels on your mainboard may differ.
+'''
+
+[[block]]
+key = "2a01b6317e238a65"
+type = "table"
+origin = '''
+| 左排 J4 | 功能 | 右排 J3 | 功能 |
+| --- | --- | --- | --- |
+| VM | 电机电源 | EN | 驱动使能 |
+| GND | 地 | MOSI | SPI 数据输入 |
+| A2 | A 相输出 | SCK | SPI 时钟 |
+| A1 | A 相输出 | CS | SPI 片选 |
+| B1 | B 相输出 | MISO | SPI 数据输出 |
+| B2 | B 相输出 | DIAG | 诊断信号 |
+| VDD | 逻辑电源 | STEP | 步进脉冲 |
+| GND | 地 | DIR | 方向信号 |
+'''
+translate = '''
+| Left row J4 | Function | Right row J3 | Function |
+| --- | --- | --- | --- |
+| VM | Motor supply | EN | Driver enable |
+| GND | Ground | MOSI | SPI data input |
+| A2 | Phase A output | SCK | SPI clock |
+| A1 | Phase A output | CS | SPI chip select |
+| B1 | Phase B output | MISO | SPI data output |
+| B2 | Phase B output | DIAG | Diagnostic signal |
+| VDD | Logic supply | STEP | Step pulse |
+| GND | Ground | DIR | Direction |
+'''
+
+[[block]]
+key = "d444e0791c826653"
+type = "paragraph"
+origin = '''
+表中的电机输出和控制信号适用于步进电机驱动模块。使用 EZ31865 时，请按其传感器接线说明连接四针接口。
+'''
+translate = '''
+The motor outputs and control signals in the table apply to stepper motor drivers. For the EZ31865, follow its sensor wiring instructions for the four-pin connector.
+'''
+
+[[block]]
+key = "75b4c3afaaf15afe"
+type = "heading"
+origin = '''
+## 硬件安装
+'''
+translate = '''
+## Hardware Installation
+'''
+
+[[block]]
+key = "fc192c0ab1691832"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{fc192c0ab1691832-88b5a0cf6aa6300e}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{fc192c0ab1691832-88b5a0cf6aa6300e}}
+
+:::
+'''
+
+[[block]]
+key = "fc192c0ab1691832-88b5a0cf6aa6300e"
+type = "paragraph"
+origin = '''
+请先断开主电源和 USB。插反转接板或错开一排针脚可能损坏主板和模块。
+'''
+translate = '''
+Disconnect the main power supply and USB first. Inserting the adapter backwards or offsetting the pins by one row can damage the mainboard and the module.
+'''
+
+[[block]]
+key = "209682255a310c69"
+type = "list"
+composite = true
+origin = '''
+{{209682255a310c69-5d2fab2a79dec79f}}
+{{209682255a310c69-b5e3f9a8cdcd77b7}}
+{{209682255a310c69-751560ff31cd6daa}}
+{{209682255a310c69-5312e13f4da6564a}}
+{{209682255a310c69-e44fa41d4f806b85}}
+'''
+translate = '''
+{{209682255a310c69-5d2fab2a79dec79f}}
+{{209682255a310c69-b5e3f9a8cdcd77b7}}
+{{209682255a310c69-751560ff31cd6daa}}
+{{209682255a310c69-5312e13f4da6564a}}
+{{209682255a310c69-e44fa41d4f806b85}}
+'''
+
+[[block]]
+key = "209682255a310c69-5d2fab2a79dec79f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{209682255a310c69-5d2fab2a79dec79f-63463d35c4f998cc}}
+'''
+translate = '''
+1. {{209682255a310c69-5d2fab2a79dec79f-63463d35c4f998cc}}
+'''
+
+[[block]]
+key = "209682255a310c69-5d2fab2a79dec79f-63463d35c4f998cc"
+type = "paragraph"
+origin = '''
+按模块要求设置所用驱动插座的跳线。
+'''
+translate = '''
+Set the jumpers for the selected driver socket according to the module requirements.
+'''
+
+[[block]]
+key = "209682255a310c69-b5e3f9a8cdcd77b7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{209682255a310c69-b5e3f9a8cdcd77b7-2c851de61ca86553}}
+'''
+translate = '''
+2. {{209682255a310c69-b5e3f9a8cdcd77b7-2c851de61ca86553}}
+'''
+
+[[block]]
+key = "209682255a310c69-b5e3f9a8cdcd77b7-2c851de61ca86553"
+type = "paragraph"
+origin = '''
+将转接板的 VM 对准主板插座的电机电源端，EN 对准使能端。再次核对 GND 和逻辑电源的位置。
+'''
+translate = '''
+Align VM with the motor supply pin on the mainboard and EN with the enable pin. Double-check the locations of GND and the logic supply.
+'''
+
+[[block]]
+key = "209682255a310c69-751560ff31cd6daa"
+type = "listItem"
+composite = true
+origin = '''
+3. {{209682255a310c69-751560ff31cd6daa-b8f88c98540de420}}
+'''
+translate = '''
+3. {{209682255a310c69-751560ff31cd6daa-b8f88c98540de420}}
+'''
+
+[[block]]
+key = "209682255a310c69-751560ff31cd6daa-b8f88c98540de420"
+type = "paragraph"
+origin = '''
+确认两排插针都对准插孔，均匀按下转接板。将 EZ 模块对准定位结构后垂直插到底。
+'''
+translate = '''
+Check that both rows of pins line up with the socket and press the adapter down evenly. Align the EZ module with the key and press it straight down until fully seated.
+'''
+
+[[block]]
+key = "209682255a310c69-5312e13f4da6564a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{209682255a310c69-5312e13f4da6564a-dc820be6746f9fa4}}
+'''
+translate = '''
+4. {{209682255a310c69-5312e13f4da6564a-dc820be6746f9fa4}}
+'''
+
+[[block]]
+key = "209682255a310c69-5312e13f4da6564a-dc820be6746f9fa4"
+type = "paragraph"
+origin = '''
+将电机或传感器接到该插座对应的接口，检查模块与外壳及相邻器件之间的间隙。
+'''
+translate = '''
+Connect the motor or sensor to the corresponding connector. Check the clearance between the module, the enclosure, and adjacent components.
+'''
+
+[[block]]
+key = "209682255a310c69-e44fa41d4f806b85"
+type = "listItem"
+composite = true
+origin = '''
+5. {{209682255a310c69-e44fa41d4f806b85-3ce6e75c73fd9589}}
+'''
+translate = '''
+5. {{209682255a310c69-e44fa41d4f806b85-3ce6e75c73fd9589}}
+'''
+
+[[block]]
+key = "209682255a310c69-e44fa41d4f806b85-3ce6e75c73fd9589"
+type = "paragraph"
+origin = '''
+根据主板型号和实际插座设置固件引脚，按上表中对应模块的说明验证通信。
+'''
+translate = '''
+Configure the firmware pins for your mainboard and socket. Follow the instructions for your module in the compatibility table to verify communication.
+'''
+
+[[block]]
+key = "73b45885ed92f2ea"
+type = "heading"
+origin = '''
+## 故障排查
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "9db19174cb0ab9f9"
+type = "list"
+composite = true
+origin = '''
+{{9db19174cb0ab9f9-b9429a18601e9424}}
+{{9db19174cb0ab9f9-f01763cac8d7c128}}
+'''
+translate = '''
+{{9db19174cb0ab9f9-b9429a18601e9424}}
+{{9db19174cb0ab9f9-f01763cac8d7c128}}
+'''
+
+[[block]]
+key = "9db19174cb0ab9f9-b9429a18601e9424"
+type = "listItem"
+composite = true
+origin = '''
+- {{9db19174cb0ab9f9-b9429a18601e9424-7cddf8b3bd262d75}}
+'''
+translate = '''
+- {{9db19174cb0ab9f9-b9429a18601e9424-7cddf8b3bd262d75}}
+'''
+
+[[block]]
+key = "9db19174cb0ab9f9-b9429a18601e9424-7cddf8b3bd262d75"
+type = "paragraph"
+origin = '''
+转接板无法插入时，请检查是否有弯针或错位。如果只有 EZ 模块无法插入，请检查金手指缺口的方向，切勿强行按压。
+'''
+translate = '''
+If the adapter does not fit, check for bent or misaligned pins. If only the EZ module fails to fit, check the orientation of the notch in the gold contacts. Never force the module into the socket.
+'''
+
+[[block]]
+key = "9db19174cb0ab9f9-f01763cac8d7c128"
+type = "listItem"
+composite = true
+origin = '''
+- {{9db19174cb0ab9f9-f01763cac8d7c128-22787d772a3fd28e}}
+'''
+translate = '''
+- {{9db19174cb0ab9f9-f01763cac8d7c128-22787d772a3fd28e}}
+'''
+
+[[block]]
+key = "9db19174cb0ab9f9-f01763cac8d7c128-22787d772a3fd28e"
+type = "paragraph"
+origin = '''
+模块无法通信时，请核对主板跳线和固件配置。UART 模式检查所用插座的 UART 引脚，SPI 模式检查片选引脚和共用的时钟线与数据线。
+'''
+translate = '''
+If communication fails, check the jumpers and firmware settings. For UART, verify the UART pin for the selected socket. For SPI, check the chip select pin and the shared clock and data lines.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## Resources
+'''
+
+[[block]]
+key = "896bf8f76fee2877"
+type = "admonition"
+composite = true
+origin = '''
+:::info[引脚图]
+
+{{896bf8f76fee2877-34807853d198a5f7}}
+
+:::
+'''
+translate = '''
+:::info[Pinout]
+
+{{896bf8f76fee2877-34807853d198a5f7}}
+
+:::
+'''
+
+[[block]]
+key = "896bf8f76fee2877-34807853d198a5f7"
+type = "paragraph"
+origin = '''
+[EZDriver Connector V1.0 (PNG)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/EZDriver%20Connector-Pin.png>)
+'''
+translate = '''
+[EZDriver Connector V1.0 (PNG)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/EZDriver%20Connector-Pin.png>)
+'''
+
+[[block]]
+key = "a85da294ac5415fe"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{a85da294ac5415fe-d6107d6156c17019}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{a85da294ac5415fe-d6107d6156c17019}}
+
+:::
+'''
+
+[[block]]
+key = "a85da294ac5415fe-d6107d6156c17019"
+type = "paragraph"
+origin = '''
+[EZDriver Connector V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/BTT%20EZ-Driver%20Connector%20V1.0.step>)
+'''
+translate = '''
+[EZDriver Connector V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZDriver%20Connector/BTT%20EZ-Driver%20Connector%20V1.0.step>)
+'''

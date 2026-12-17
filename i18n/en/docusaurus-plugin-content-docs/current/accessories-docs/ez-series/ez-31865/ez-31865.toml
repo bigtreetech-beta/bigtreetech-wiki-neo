@@ -1,0 +1,898 @@
+[metadata]
+
+[[block]]
+key = "4ef7dd48cbbb608e"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 7
+description: EZ31865 V1.0 的传感器接线与拨码设置，以及 Klipper 和 Marlin 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 7
+description: Wiring PT100 and PT1000 sensors to the EZ31865 V1.0, setting the DIP switches, and configuring Klipper or Marlin
+---
+'''
+
+[[block]]
+key = "b7e19eaf18627eeb"
+type = "heading"
+origin = '''
+# EZ31865
+'''
+translate = '''
+# EZ31865
+'''
+
+[[block]]
+key = "8bca2c74306b962a"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{8bca2c74306b962a-214d6c245062531a}}
+
+{{8bca2c74306b962a-9c3aaedc83e362c7}}
+
+{{8bca2c74306b962a-d8b6ed06b6d9c122}}
+
+{{8bca2c74306b962a-5b4da4efa7aba62e}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{8bca2c74306b962a-214d6c245062531a}}
+
+{{8bca2c74306b962a-9c3aaedc83e362c7}}
+
+{{8bca2c74306b962a-d8b6ed06b6d9c122}}
+
+{{8bca2c74306b962a-5b4da4efa7aba62e}}
+
+</div>
+'''
+
+[[block]]
+key = "8bca2c74306b962a-214d6c245062531a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-31865-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "8bca2c74306b962a-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "8bca2c74306b962a-d8b6ed06b6d9c122"
+type = "paragraph"
+origin = '''
+EZ31865 V1.0 使用 MAX31865 芯片读取 PT100 或 PT1000 铂电阻温度传感器（RTD），支持 2 至 4 线接法。
+'''
+translate = '''
+The EZ31865 V1.0 uses a MAX31865 chip to read a PT100 or PT1000 platinum resistance temperature detector (RTD). It supports 2-wire, 3-wire, and 4-wire sensors.
+'''
+
+[[block]]
+key = "8bca2c74306b962a-5b4da4efa7aba62e"
+type = "paragraph"
+origin = '''
+模块占用一个支持 SPI 的空闲驱动插座。传感器接到该插座对应的电机接口，主板通过 SPI 读取温度。该插座不再用于驱动电机。
+'''
+translate = '''
+The module occupies an unused driver socket that supports SPI. Connect the sensor to the corresponding motor connector. The mainboard reads the temperature over SPI. You can no longer use this socket to drive a motor.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "974293b59ffdb0ad"
+type = "table"
+origin = '''
+| 参数 | EZ31865 V1.0 |
+| --- | --- |
+| 测温芯片 | MAX31865 |
+| 通信接口 | SPI |
+| 逻辑电源（VIO） | 3.3 V 至 5 V |
+| 传感器 | PT100 或 PT1000 |
+| 接线方式 | 2 线 / 3 线 / 4 线 |
+'''
+translate = '''
+| Parameter | EZ31865 V1.0 |
+| --- | --- |
+| RTD converter | MAX31865 |
+| Interface | SPI |
+| Logic supply (VIO) | 3.3 V to 5 V |
+| Sensor | PT100 or PT1000 |
+| Wiring | 2-wire, 3-wire, or 4-wire |
+'''
+
+[[block]]
+key = "1444250e46e6d745"
+type = "paragraph"
+origin = '''
+下表中的标称电阻是传感器在 $0 ^\circ\text{C}$ 时的阻值。参考电阻由模块上的拨码开关选择。配置固件时请使用同一行的两个值。
+'''
+translate = '''
+The nominal resistance is the resistance of the sensor at $0 ^\circ\text{C}$. The DIP switches select the reference resistor on the module. Use both values from the same row when configuring the firmware.
+'''
+
+[[block]]
+key = "00d5a3ac7bba3f56"
+type = "table"
+origin = '''
+| 传感器 | 标称电阻 | 参考电阻 |
+| --- | --- | --- |
+| PT100 | $100 \Omega$ | $430 \Omega$ |
+| PT1000 | $1000 \Omega$ | $4300 \Omega$ |
+'''
+translate = '''
+| Sensor | Nominal resistance | Reference resistance |
+| --- | --- | --- |
+| PT100 | $100 \Omega$ | $430 \Omega$ |
+| PT1000 | $1000 \Omega$ | $4300 \Omega$ |
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "492c1d04e7e7ab54"
+type = "paragraph"
+origin = '''
+图中尺寸单位为 mm。
+'''
+translate = '''
+All dimensions are in mm.
+'''
+
+[[block]]
+key = "0fb5f7812470e4c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-31865-dimensions.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-dimensions.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "75b4c3afaaf15afe"
+type = "heading"
+origin = '''
+## 硬件安装
+'''
+translate = '''
+## Hardware Installation
+'''
+
+[[block]]
+key = "17f2c934c0fe24c0"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{17f2c934c0fe24c0-536ece96a9121cc8}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{17f2c934c0fe24c0-536ece96a9121cc8}}
+
+:::
+'''
+
+[[block]]
+key = "17f2c934c0fe24c0-536ece96a9121cc8"
+type = "paragraph"
+origin = '''
+请先断开主电源和 USB，再插拔模块或更改接线。拨动开关和改焊 JP1 时也要保持断电。切勿将电机电源接入 VIO。
+'''
+translate = '''
+Disconnect the main power supply and USB before inserting or removing the module, changing the wiring, adjusting the DIP switches, or soldering JP1. Never connect the motor supply to VIO.
+'''
+
+[[block]]
+key = "0eb9105fff0f928b"
+type = "heading"
+origin = '''
+### 设置拨码开关
+'''
+translate = '''
+### Set the DIP switches
+'''
+
+[[block]]
+key = "4d5ddbb4fe607a0c"
+type = "paragraph"
+origin = '''
+将金手指朝下，缺口置于左侧。图中开关从下到上依次为 1 至 4，拨向 ON 标记的一侧为开启。请按开关编号查表。
+'''
+translate = '''
+Hold the module with the gold contacts facing down and the notch on the left. The switches are numbered 1 through 4 from bottom to top. Slide a switch toward the ON label to turn it on. Match the numbers on the switch to the table.
+'''
+
+[[block]]
+key = "aeb2cd7b0eedba45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-31865-dip-switches.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-dip-switches.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "e07f58409e4348ee"
+type = "table"
+origin = '''
+| 传感器 | 线数 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| PT100 | 2 | ON | ON | ON | OFF |
+| PT1000 | 2 | ON | ON | OFF | ON |
+| PT100 | 3 | OFF | ON | ON | OFF |
+| PT1000 | 3 | OFF | ON | OFF | ON |
+| PT100 | 4 | OFF | OFF | ON | OFF |
+| PT1000 | 4 | OFF | OFF | OFF | ON |
+'''
+translate = '''
+| Sensor | Wires | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| PT100 | 2 | ON | ON | ON | OFF |
+| PT1000 | 2 | ON | ON | OFF | ON |
+| PT100 | 3 | OFF | ON | ON | OFF |
+| PT1000 | 3 | OFF | ON | OFF | ON |
+| PT100 | 4 | OFF | OFF | ON | OFF |
+| PT1000 | 4 | OFF | OFF | OFF | ON |
+'''
+
+[[block]]
+key = "2355bb72a4632c19"
+type = "heading"
+origin = '''
+### 检查焊盘 JP1
+'''
+translate = '''
+### Check solder jumper JP1
+'''
+
+[[block]]
+key = "a3469a313be44ef3"
+type = "paragraph"
+origin = '''
+将模块翻到芯片面，金手指朝下。JP1 位于芯片左下方的红框内。
+'''
+translate = '''
+Turn the module over to the chip side with the gold contacts facing down. The red box marks JP1 near the lower left corner of the chip.
+'''
+
+[[block]]
+key = "faf093fb1dbb7bc7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-31865-jp1.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-jp1.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "0245a86369994880"
+type = "list"
+composite = true
+origin = '''
+{{0245a86369994880-23e970d399bc7477}}
+{{0245a86369994880-7a38cbab0a8233d5}}
+'''
+translate = '''
+{{0245a86369994880-23e970d399bc7477}}
+{{0245a86369994880-7a38cbab0a8233d5}}
+'''
+
+[[block]]
+key = "0245a86369994880-23e970d399bc7477"
+type = "listItem"
+composite = true
+origin = '''
+- {{0245a86369994880-23e970d399bc7477-f1d4b60229e547f6}}
+'''
+translate = '''
+- {{0245a86369994880-23e970d399bc7477-f1d4b60229e547f6}}
+'''
+
+[[block]]
+key = "0245a86369994880-23e970d399bc7477-f1d4b60229e547f6"
+type = "paragraph"
+origin = '''
+两线制或四线制使用左图的出厂设置，中间焊盘与下方焊盘相连。
+'''
+translate = '''
+For 2-wire or 4-wire sensors, keep the factory setting shown on the left. The center and lower pads are bridged.
+'''
+
+[[block]]
+key = "0245a86369994880-7a38cbab0a8233d5"
+type = "listItem"
+composite = true
+origin = '''
+- {{0245a86369994880-7a38cbab0a8233d5-c64a6b412ea6ddcb}}
+'''
+translate = '''
+- {{0245a86369994880-7a38cbab0a8233d5-c64a6b412ea6ddcb}}
+'''
+
+[[block]]
+key = "0245a86369994880-7a38cbab0a8233d5-c64a6b412ea6ddcb"
+type = "paragraph"
+origin = '''
+三线制还需按右图改焊。先清除原有焊锡，再将中间焊盘与上方焊盘焊接在一起。请勿将三个焊盘全部短接。
+'''
+translate = '''
+For a 3-wire sensor, change the solder bridge as shown on the right. Remove the existing bridge, then bridge the center and upper pads. Never bridge all three pads.
+'''
+
+[[block]]
+key = "c917d478737775c1"
+type = "heading"
+origin = '''
+### 安装模块
+'''
+translate = '''
+### Install the module
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04"
+type = "list"
+composite = true
+origin = '''
+{{0a9d3b4d29904f04-ed7119ce29249ffd}}
+{{0a9d3b4d29904f04-2c3ee9ba741854f7}}
+{{0a9d3b4d29904f04-0c51cb7f39bd016a}}
+'''
+translate = '''
+{{0a9d3b4d29904f04-ed7119ce29249ffd}}
+{{0a9d3b4d29904f04-2c3ee9ba741854f7}}
+{{0a9d3b4d29904f04-0c51cb7f39bd016a}}
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-ed7119ce29249ffd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0a9d3b4d29904f04-ed7119ce29249ffd-15ec2275c377e298}}
+'''
+translate = '''
+1. {{0a9d3b4d29904f04-ed7119ce29249ffd-15ec2275c377e298}}
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-ed7119ce29249ffd-15ec2275c377e298"
+type = "paragraph"
+origin = '''
+选择一个空闲驱动插座，将主板上对应的跳线设为 SPI 模式。确认固件未将该插座分配给电机。
+'''
+translate = '''
+Choose an unused driver socket and set its jumpers to SPI mode. Make sure the firmware has no motor assigned to that socket.
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-2c3ee9ba741854f7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0a9d3b4d29904f04-2c3ee9ba741854f7-6bb8a4f226dbe39b}}
+'''
+translate = '''
+2. {{0a9d3b4d29904f04-2c3ee9ba741854f7-6bb8a4f226dbe39b}}
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-2c3ee9ba741854f7-6bb8a4f226dbe39b"
+type = "paragraph"
+origin = '''
+如果主板配有 EZ 插座，将金手指缺口对准定位结构，垂直插到底。使用兼容的双排插座时，先安装 [EZDriver Connector](../ez-driver-connector/ez-driver-connector.mdx)。
+'''
+translate = '''
+For an EZ socket, align the notch on the module with the key in the socket. Press the module straight down until fully seated. For a compatible dual-row socket, install the [EZDriver Connector](../ez-driver-connector/ez-driver-connector.mdx) first.
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-0c51cb7f39bd016a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0a9d3b4d29904f04-0c51cb7f39bd016a-9bb57dbe349b4bd6}}
+'''
+translate = '''
+3. {{0a9d3b4d29904f04-0c51cb7f39bd016a-9bb57dbe349b4bd6}}
+'''
+
+[[block]]
+key = "0a9d3b4d29904f04-0c51cb7f39bd016a-9bb57dbe349b4bd6"
+type = "paragraph"
+origin = '''
+找到该插座对应的四针电机接口。按下表核对线序后接入传感器。不要将同一传感器再接到主板的 TH 接口。
+'''
+translate = '''
+Locate the four-pin motor connector for that socket. Check the pin order against the table below before connecting the sensor. Do not also connect the sensor to a TH input on the mainboard.
+'''
+
+[[block]]
+key = "df4afedc2e6610ac"
+type = "heading"
+origin = '''
+### 连接传感器
+'''
+translate = '''
+### Connect the sensor
+'''
+
+[[block]]
+key = "e8bfe152dab73d3b"
+type = "paragraph"
+origin = '''
+下图为芯片面，缺口在右侧。MI（MISO）输出数据，MO（MOSI）接收数据。CS 为片选，SCK 为时钟。
+'''
+translate = '''
+The illustration shows the chip side with the notch on the right. MI (MISO) sends data to the mainboard and MO (MOSI) receives data. CS is the chip select line and SCK is the clock line.
+'''
+
+[[block]]
+key = "f3f274ff1680ddaf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-31865-spi-pins.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-31865/img/ez-31865-spi-pins.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "3cf704ce8824ce10"
+type = "paragraph"
+origin = '''
+在拨码开关面，金手指朝下且缺口在左侧时，从左到右为 P1 的第 9 至 16 脚。下表列出其中的四个传感器引脚。最后一列仅适用于 Octopus V1.0 通过 EZDriver Connector 使用 MOTOR7 的示例，编号以主板原理图为准。
+'''
+translate = '''
+On the DIP switch side, with the gold contacts facing down and the notch on the left, P1 pins 9 through 16 run from left to right. The table shows the four sensor pins. The last column applies only to the Octopus V1.0 example using an EZDriver Connector in MOTOR7. Pin numbers follow the mainboard schematic.
+'''
+
+[[block]]
+key = "df66a0572af9b75a"
+type = "table"
+origin = '''
+| P1 引脚 | 信号 | Octopus V1.0 的 J12 引脚 |
+| --- | --- | --- |
+| 11 | `FORCE_N` | 1 |
+| 12 | `RTDIN_N` | 2 |
+| 13 | `RTDIN_P` | 3 |
+| 14 | `FORCE_P` | 4 |
+'''
+translate = '''
+| P1 pin | Signal | Octopus V1.0 J12 pin |
+| --- | --- | --- |
+| 11 | `FORCE_N` | 1 |
+| 12 | `RTDIN_N` | 2 |
+| 13 | `RTDIN_P` | 3 |
+| 14 | `FORCE_P` | 4 |
+'''
+
+[[block]]
+key = "c3df128130bffc49"
+type = "paragraph"
+origin = '''
+按传感器的接线图确认哪些引线来自铂电阻的同一端。不同厂家的线色可能不同。
+'''
+translate = '''
+Use the wiring diagram for your sensor to identify the leads connected to each end of the RTD. Wire colors vary by manufacturer.
+'''
+
+[[block]]
+key = "9a8a63047a4c1508"
+type = "list"
+composite = true
+origin = '''
+{{9a8a63047a4c1508-e1677620208e6a80}}
+{{9a8a63047a4c1508-b748d7c3016756ee}}
+{{9a8a63047a4c1508-ab008704312627a2}}
+'''
+translate = '''
+{{9a8a63047a4c1508-e1677620208e6a80}}
+{{9a8a63047a4c1508-b748d7c3016756ee}}
+{{9a8a63047a4c1508-ab008704312627a2}}
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-e1677620208e6a80"
+type = "listItem"
+composite = true
+origin = '''
+- {{9a8a63047a4c1508-e1677620208e6a80-a87bc3a9d0eaa774}}
+'''
+translate = '''
+- {{9a8a63047a4c1508-e1677620208e6a80-a87bc3a9d0eaa774}}
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-e1677620208e6a80-a87bc3a9d0eaa774"
+type = "paragraph"
+origin = '''
+两线制将两根线分别接到 `FORCE_P` 和 `FORCE_N`。
+'''
+translate = '''
+For a 2-wire sensor, connect one lead to `FORCE_P` and the other to `FORCE_N`.
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-b748d7c3016756ee"
+type = "listItem"
+composite = true
+origin = '''
+- {{9a8a63047a4c1508-b748d7c3016756ee-5ab38334d859cf58}}
+'''
+translate = '''
+- {{9a8a63047a4c1508-b748d7c3016756ee-5ab38334d859cf58}}
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-b748d7c3016756ee-5ab38334d859cf58"
+type = "paragraph"
+origin = '''
+三线制将同一端的两根线分别接到 `FORCE_P` 和 `RTDIN_P`，另一端的单根线接到 `FORCE_N`。
+'''
+translate = '''
+For a 3-wire sensor, connect the pair from the same end to `FORCE_P` and `RTDIN_P`. Connect the single lead to `FORCE_N`.
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-ab008704312627a2"
+type = "listItem"
+composite = true
+origin = '''
+- {{9a8a63047a4c1508-ab008704312627a2-274e60fdf3c1e6d5}}
+'''
+translate = '''
+- {{9a8a63047a4c1508-ab008704312627a2-274e60fdf3c1e6d5}}
+'''
+
+[[block]]
+key = "9a8a63047a4c1508-ab008704312627a2-274e60fdf3c1e6d5"
+type = "paragraph"
+origin = '''
+四线制将一端的两根线分别接到 `FORCE_P` 和 `RTDIN_P`，另一端的两根线分别接到 `FORCE_N` 和 `RTDIN_N`。
+'''
+translate = '''
+For a 4-wire sensor, connect the pair from one end to `FORCE_P` and `RTDIN_P`. Connect the other pair to `FORCE_N` and `RTDIN_N`.
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "73c1a6accb530207"
+type = "paragraph"
+origin = '''
+以下示例使用 Octopus V1.0 的 MOTOR7（E3）插座和四线制 PT1000 测量热端 0 的温度。将开关 1 至 3 设为 OFF，开关 4 设为 ON，JP1 保持出厂设置。
+'''
+translate = '''
+These examples use a 4-wire PT1000 in the MOTOR7 (E3) socket of an Octopus V1.0 to measure the temperature of hotend 0. Set switches 1 through 3 to OFF and switch 4 to ON. Leave JP1 in its factory position.
+'''
+
+[[block]]
+key = "95a77a4f95ea1a27"
+type = "paragraph"
+origin = '''
+示例使用软件 SPI。更换插座时请核对片选引脚，更换主板时请重新核对全部引脚。每个 SPI 设备需要独立的片选引脚。
+'''
+translate = '''
+Both examples use software SPI. Check the chip select pin if you change sockets. Check all four pins if you change mainboards. Each SPI device needs its own chip select pin.
+'''
+
+[[block]]
+key = "6c4c4fcc5d26f8d1"
+type = "table"
+origin = '''
+| CS | SCK | MISO | MOSI |
+| --- | --- | --- | --- |
+| PD3 | PA5 | PA6 | PA7 |
+'''
+translate = '''
+| CS | SCK | MISO | MOSI |
+| --- | --- | --- | --- |
+| PD3 | PA5 | PA6 | PA7 |
+'''
+
+[[block]]
+key = "b6db518713bb2d7e"
+type = "heading"
+origin = '''
+### Klipper 配置
+'''
+translate = '''
+### Klipper configuration
+'''
+
+[[block]]
+key = "1d9ca9fab9111be2"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 现有的 `[extruder]` 配置段中替换原传感器设置，保留电机和加热器的配置及温度保护设置。`sensor_pin` 填写模块的片选引脚。
+'''
+translate = '''
+Replace the sensor settings in the existing `[extruder]` section of `printer.cfg`. Keep the motor, heater, and thermal protection settings. Set `sensor_pin` to the chip select pin of the module.
+'''
+
+[[block]]
+key = "3111386091784e32"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PD3
+spi_software_sclk_pin: PA5
+spi_software_miso_pin: PA6
+spi_software_mosi_pin: PA7
+rtd_nominal_r: 1000
+rtd_reference_r: 4300
+rtd_num_of_wires: 4
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PD3
+spi_software_sclk_pin: PA5
+spi_software_miso_pin: PA6
+spi_software_mosi_pin: PA7
+rtd_nominal_r: 1000
+rtd_reference_r: 4300
+rtd_num_of_wires: 4
+```
+'''
+
+[[block]]
+key = "7f2254363e1455c6"
+type = "paragraph"
+origin = '''
+使用 PT100 时，将 `rtd_nominal_r` 改为 `100`，将 `rtd_reference_r` 改为 `430`。将 `rtd_num_of_wires` 设为实际线数。保存后执行 `RESTART`。
+'''
+translate = '''
+For a PT100, set `rtd_nominal_r` to `100` and `rtd_reference_r` to `430`. Set `rtd_num_of_wires` to the actual number of sensor wires. Save the file and run `RESTART`.
+'''
+
+[[block]]
+key = "23d8cb665b0658af"
+type = "heading"
+origin = '''
+### Marlin 配置
+'''
+translate = '''
+### Marlin configuration
+'''
+
+[[block]]
+key = "a2dd5608cb88c9ed"
+type = "paragraph"
+origin = '''
+以下示例适用于 Marlin 2.1.x。在 `Configuration.h` 中修改热端 0 的传感器类型和对应的两个电阻值。已有的宏只需修改一次，请勿重复定义。
+'''
+translate = '''
+These settings apply to Marlin 2.1.x. In `Configuration.h`, update the sensor type and both resistance values for hotend 0. Edit existing definitions in place to avoid duplicate macros.
+'''
+
+[[block]]
+key = "798058e04a3aed70"
+type = "table"
+origin = '''
+| 参数 | 四线制 PT1000 示例 |
+| --- | --- |
+| 传感器类型 | `#define TEMP_SENSOR_0 -5` |
+| 标称电阻 | `#define MAX31865_SENSOR_OHMS_0 1000` |
+| 参考电阻 | `#define MAX31865_CALIBRATION_OHMS_0 4300` |
+'''
+translate = '''
+| Parameter | Example for a 4-wire PT1000 |
+| --- | --- |
+| Sensor type | `#define TEMP_SENSOR_0 -5` |
+| Nominal resistance | `#define MAX31865_SENSOR_OHMS_0 1000` |
+| Reference resistance | `#define MAX31865_CALIBRATION_OHMS_0 4300` |
+'''
+
+[[block]]
+key = "3a22c85d0c077350"
+type = "paragraph"
+origin = '''
+使用 PT100 时，将 `MAX31865_SENSOR_OHMS_0` 改为 `100`，将 `MAX31865_CALIBRATION_OHMS_0` 改为 `430`。
+'''
+translate = '''
+For a PT100, set `MAX31865_SENSOR_OHMS_0` to `100` and `MAX31865_CALIBRATION_OHMS_0` to `430`.
+'''
+
+[[block]]
+key = "47b82ab16a259da8"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中启用 `MAX31865_SENSOR_WIRES_0` 并填入实际线数。为热端 0 指定以下软件 SPI 引脚，保持强制硬件 SPI 选项关闭。
+'''
+translate = '''
+In `Configuration_adv.h`, enable `MAX31865_SENSOR_WIRES_0` and set it to the actual number of sensor wires. Define the following software SPI pins for hotend 0. Leave the option to force hardware SPI disabled.
+'''
+
+[[block]]
+key = "4331fc590fb51601"
+type = "table"
+origin = '''
+| 参数 | 四线制 PT1000 示例 |
+| --- | --- |
+| 线数 | `#define MAX31865_SENSOR_WIRES_0 4` |
+| 片选 | `#define TEMP_0_CS_PIN PD3` |
+| 时钟 | `#define TEMP_0_SCK_PIN PA5` |
+| 主板接收 | `#define TEMP_0_MISO_PIN PA6` |
+| 主板发送 | `#define TEMP_0_MOSI_PIN PA7` |
+'''
+translate = '''
+| Parameter | Example for a 4-wire PT1000 |
+| --- | --- |
+| Wire count | `#define MAX31865_SENSOR_WIRES_0 4` |
+| Chip select | `#define TEMP_0_CS_PIN PD3` |
+| Clock | `#define TEMP_0_SCK_PIN PA5` |
+| Mainboard input | `#define TEMP_0_MISO_PIN PA6` |
+| Mainboard output | `#define TEMP_0_MOSI_PIN PA7` |
+'''
+
+[[block]]
+key = "5988fec472df8f77"
+type = "paragraph"
+origin = '''
+编译并刷入固件。宏名中的 `0` 代表热端 0。使用 E3 插座测温无需增加挤出机数量。
+'''
+translate = '''
+Compile and flash the firmware. The `0` in the macro names refers to hotend 0. Using the E3 socket for temperature sensing does not require an additional extruder.
+'''
+
+[[block]]
+key = "c37d7821987ad576"
+type = "heading"
+origin = '''
+## 验证与故障排查
+'''
+translate = '''
+## Verification and Troubleshooting
+'''
+
+[[block]]
+key = "21da1cd1e4eae7a3"
+type = "paragraph"
+origin = '''
+保持加热器关闭，发送 `M105`。确认热端温度稳定且接近室温。用手指轻握冷却后的探头，读数应逐渐升高，松开后应逐渐回落。读数异常时请勿加热或关闭温度保护。
+'''
+translate = '''
+With the heater off, send `M105`. Check that the hotend temperature is stable and close to room temperature. Hold the cool probe between your fingers. The reading should rise gradually and fall again when you release it. If the readings are abnormal, keep the heater off and leave thermal protection enabled.
+'''
+
+[[block]]
+key = "85e2d6dea8740224"
+type = "table"
+origin = '''
+| 现象 | 检查方法 |
+| --- | --- |
+| 无法读取温度 | 核对 SPI 跳线和四个 SPI 引脚，确认片选引脚未被其他设备占用。 |
+| 提示传感器开路或短路 | 断电后检查插头线序，引线分组，开关 1 和 2 以及 JP1 的焊接位置。 |
+| 读数明显偏离室温 | 确认开关 3 和 4 与传感器型号一致，再核对固件中的两个电阻值和线数。 |
+'''
+translate = '''
+| Symptom | What to check |
+| --- | --- |
+| No temperature reading | Check the SPI jumpers and all four SPI pins. Make sure no other device uses the same chip select pin. |
+| Open or shorted sensor | Disconnect power and check the pin order, lead pairs, switches 1 and 2, and the solder bridge on JP1. |
+| Reading far from room temperature | Check switches 3 and 4 against the sensor model. Verify both resistance values and the wire count in the firmware. |
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## Resources
+'''
+
+[[block]]
+key = "6ab357dc0661715d"
+type = "admonition"
+composite = true
+origin = '''
+:::info[原理图]
+
+{{6ab357dc0661715d-a4d0f6ed3e4936a6}}
+
+:::
+'''
+translate = '''
+:::info[Schematic]
+
+{{6ab357dc0661715d-a4d0f6ed3e4936a6}}
+
+:::
+'''
+
+[[block]]
+key = "6ab357dc0661715d-a4d0f6ed3e4936a6"
+type = "paragraph"
+origin = '''
+[EZ31865 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/Hardware/BIGTREETECH%20EZ31865%20V1.0-SCH.pdf>)
+'''
+translate = '''
+[EZ31865 V1.0 (PDF)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/Hardware/BIGTREETECH%20EZ31865%20V1.0-SCH.pdf>)
+'''
+
+[[block]]
+key = "32b659c8c97fad04"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{32b659c8c97fad04-77654c64264aaed7}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{32b659c8c97fad04-77654c64264aaed7}}
+
+:::
+'''
+
+[[block]]
+key = "32b659c8c97fad04-77654c64264aaed7"
+type = "paragraph"
+origin = '''
+[EZ31865 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/3D/BIGTREETECH%20EZ31865%20V1.0.step>)
+'''
+translate = '''
+[EZ31865 V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-MAX31865/blob/master/EZ31865_V1.0/3D/BIGTREETECH%20EZ31865%20V1.0.step>)
+'''
