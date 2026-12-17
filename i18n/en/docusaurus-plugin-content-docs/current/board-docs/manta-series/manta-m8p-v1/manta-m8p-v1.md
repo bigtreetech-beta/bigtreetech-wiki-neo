@@ -1,11 +1,9 @@
 ---
 sidebar_position: 1
-description: Manta M8P V1 一体打印板
+description: Manta M8P V1 integrated 3D printer controller
 ---
 
 # Manta M8P V1
-
-Manta M8P 板说明文档
 
 {/* import lib start */}
 
@@ -15,21 +13,22 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView 
-    src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/m8p-v1-main.png').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/m8p-v1-main.png').default} width="45%" class="right-image"/>
 
-## 简介
+## Overview
 
-M8P 亦是在解决 Klipper 接线过于复杂的问题。一体化的 Klipper 电路控制。并且保留 Octopus 系列的部分功能，使得拓展性得到提升。
+The Manta M8P V1 has 8 stepper driver sockets. A CB1 or Raspberry Pi CM4 mounts directly on the board as the Klipper host to simplify wiring.
 
-## 硬件规格
+V1.1 adds an onboard CAN interface, which is unavailable on V1.0.
 
-| Manta M8P v1 | Specification                      |
-| ------------ | ---------------------------------- |
-| MCU          | ARM Cortex-M0+ STM32G0B1VET6 64MHz |
-| 尺寸         | $170mm \times 102.7mm$             |
+## Specifications
+
+| Specification | Manta M8P V1 |
+| --- | --- |
+| MCU | STM32G0B1VET6 (Arm Cortex-M0+, 64 MHz) |
+| Board supply | 12 V / 24 V DC |
+| Bed supply | 12 V / 24 V DC |
+| Dimensions | $170\,\mathrm{mm} \times 102.7\,\mathrm{mm}$ |
 
 </div>
 

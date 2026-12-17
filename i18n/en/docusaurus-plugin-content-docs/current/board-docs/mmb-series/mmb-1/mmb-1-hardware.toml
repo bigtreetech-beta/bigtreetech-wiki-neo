@@ -1,0 +1,294 @@
+[metadata]
+
+[[block]]
+key = "1b9cc22ac47799a6"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: MMB CAN V1.0 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: MMB CAN V1.0 Hardware Features
+---
+'''
+
+[[block]]
+key = "e913d9ace635595e"
+type = "heading"
+origin = '''
+# MMB CAN V1.0 硬件功能
+'''
+translate = '''
+# MMB CAN V1.0 Hardware Features
+'''
+
+[[block]]
+key = "315c24abe8051454"
+type = "heading"
+origin = '''
+## 外观尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "defa80a25b60b01a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-dimension.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-dimension.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "652db625a3dbaf48"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[3D 参考文件]
+
+{{652db625a3dbaf48-770f3a2c7d9c8c09}}
+
+:::
+'''
+translate = '''
+:::tip[3D STEP File]
+
+{{652db625a3dbaf48-770f3a2c7d9c8c09}}
+
+:::
+'''
+
+[[block]]
+key = "652db625a3dbaf48-770f3a2c7d9c8c09"
+type = "paragraph"
+origin = '''
+MMB CAN V1.0 模型 [bigtreetech/MMB/3D/BIGTREETECH MMB CAN V1.0-3D.step](https://github.com/bigtreetech/MMB/blob/master/3D/BIGTREETECH%20MMB%20CAN%20V1.0-3D.step)
+'''
+translate = '''
+MMB CAN V1.0 Model [bigtreetech/MMB/3D/BIGTREETECH MMB CAN V1.0-3D.step](https://github.com/bigtreetech/MMB/blob/master/3D/BIGTREETECH%20MMB%20CAN%20V1.0-3D.step)
+'''
+
+[[block]]
+key = "c9926c14b0abfe0d"
+type = "heading"
+origin = '''
+## 引脚说明
+'''
+translate = '''
+## Pin Description
+'''
+
+[[block]]
+key = "6741982952c058e4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-pin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-pin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "2292c830b3b4d4dc"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[原理图 / SCHEMATIC]
+
+{{2292c830b3b4d4dc-ba50e407273ea346}}
+
+:::
+'''
+translate = '''
+:::tip[Schematic Diagram]
+
+{{2292c830b3b4d4dc-ba50e407273ea346}}
+
+:::
+'''
+
+[[block]]
+key = "2292c830b3b4d4dc-ba50e407273ea346"
+type = "paragraph"
+origin = '''
+MMB CAN V1.0 原理图 [BIGTREETECH MMB CAN V1.0-SCH.pdf](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SCH.pdf>)
+'''
+translate = '''
+MMB CAN V1.0 Schematic Diagram [BIGTREETECH MMB CAN V1.0-SCH.pdf](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SCH.pdf>)
+'''
+
+[[block]]
+key = "4f87a69982cd45f3"
+type = "heading"
+origin = '''
+## 接口介绍
+'''
+translate = '''
+## Interface Introduction
+'''
+
+[[block]]
+key = "c7d9300721ad6579"
+type = "heading"
+origin = '''
+### USB 供电
+'''
+translate = '''
+### USB Power Supply
+'''
+
+[[block]]
+key = "437eb960149c35f6"
+type = "paragraph"
+origin = '''
+电源指示灯亮起表示主板已通电。仅在使用 USB 供电时短接 `VUSB`。使用外部电源时，请先断电并取下 `VUSB` 跳线帽。
+'''
+translate = '''
+The power LED lights when the board receives power. Fit the `VUSB` jumper only for USB power. Disconnect power and remove the jumper before using an external supply.
+'''
+
+[[block]]
+key = "9a39f76180e8c608"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-usb.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-usb.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "aa10b90fa45d22b3"
+type = "heading"
+origin = '''
+### Servo 接线
+'''
+translate = '''
+### Servo Wiring
+'''
+
+[[block]]
+key = "72dc4bc9ac3ca12e"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[警告]
+
+{{72dc4bc9ac3ca12e-b1f18d4b10d57655}}
+
+:::
+'''
+translate = '''
+:::warning[Note]
+
+{{72dc4bc9ac3ca12e-b1f18d4b10d57655}}
+
+:::
+'''
+
+[[block]]
+key = "72dc4bc9ac3ca12e-b1f18d4b10d57655"
+type = "paragraph"
+origin = '''
+图中由 MMB 板载 DC-DC 为舵机供电。舵机短路可能触发 5 V 电源保护，导致 MCU 断开连接。
+'''
+translate = '''
+The onboard DC-DC converter powers the servo in this diagram. A shorted servo can trip 5 V protection and disconnect the MCU.
+'''
+
+[[block]]
+key = "284b8727f3d024c9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-servo.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-servo.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "e0fd7cfc42e12cd1"
+type = "heading"
+origin = '''
+### RGB-WS2812 接线
+'''
+translate = '''
+### RGB-WS2812 Wiring
+'''
+
+[[block]]
+key = "0e8c1c0d59cfe2ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-ws2812.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-ws2812.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0400c5ef392274c3"
+type = "heading"
+origin = '''
+### Sensor（如 binky/TCRT5000 红外传感器）接线
+'''
+translate = '''
+### Sensor (e.g., binky/TCRT5000 IR Sensor) Wiring
+'''
+
+[[block]]
+key = "d7327c388eea4e79"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-sensor.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-sensor.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b90daf96fbcbbbc0"
+type = "heading"
+origin = '''
+### I2C（如 AHT10 温湿度传感器）接线
+'''
+translate = '''
+### I2C (e.g., AHT10 Temperature and Humidity Sensor) Wiring
+'''
+
+[[block]]
+key = "00b43497eb79a227"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-iic.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-iic.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "c865ff53c3718dbe"
+type = "heading"
+origin = '''
+### Endstop（如霍尔传感器）接线
+'''
+translate = '''
+### Endstop (e.g., Hall Effect Sensor) Wiring
+'''
+
+[[block]]
+key = "245dfc64118ccf2c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-endstop.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-endstop.webp').default} width="80%"/>
+'''

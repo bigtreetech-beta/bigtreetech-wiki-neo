@@ -1,0 +1,671 @@
+[metadata]
+
+[[block]]
+key = "941bbfe12839e980"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 配置 Nebula 挤出机的减速比和灯光，测试耗材检测与自动进退料
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Set up the Nebula extruder, lighting, filament sensor and load and unload macros in Klipper
+---
+'''
+
+[[block]]
+key = "f1df0778a2757b50"
+type = "heading"
+origin = '''
+# Nebula 固件配置
+'''
+translate = '''
+# Nebula Firmware Configuration
+'''
+
+[[block]]
+key = "b96df68fd924b275"
+type = "heading"
+origin = '''
+## Nebula Klipper 配置文件参考
+'''
+translate = '''
+## Nebula Klipper Configuration
+'''
+
+[[block]]
+key = "65bb98fe2b0b8254"
+type = "heading"
+origin = '''
+### 挤出机配置
+'''
+translate = '''
+### Extruder
+'''
+
+[[block]]
+key = "8287bd1b16a4d19d"
+type = "paragraph"
+origin = '''
+更新 `printer.cfg` 中已有的 `[extruder]`，保留原有引脚和温控设置。以下示例使用独立的减速比，$51.75 / 11.25 = 4.6$。如果同时设置 `gear_ratio`，请勿再将 `rotation_distance` 设为 `4.6`。
+'''
+translate = '''
+Update the existing `[extruder]` section in `printer.cfg`. Keep your pin and temperature settings. This example specifies the reduction separately. Since $51.75 / 11.25 = 4.6$, using `4.6` for `rotation_distance` with `gear_ratio` would apply the reduction twice.
+'''
+
+[[block]]
+key = "290738b037bdcbd6"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
+[extruder]
+rotation_distance: 51.75
+gear_ratio: 11.25:1
+max_extrude_only_distance: 200.0
+```
+'''
+translate = '''
+```ini title="printer.cfg"
+[extruder]
+rotation_distance: 51.75
+gear_ratio: 11.25:1
+max_extrude_only_distance: 200.0
+```
+'''
+
+[[block]]
+key = "5455e3e8a6178e10"
+type = "paragraph"
+origin = '''
+`max_extrude_only_distance` 必须允许下方退料宏中单次 120 mm 的移动。校准挤出量后再启用自动进退料。
+'''
+translate = '''
+The `max_extrude_only_distance` limit must allow the single 120 mm move in the unload macro below. Calibrate extrusion before enabling automatic loading and unloading.
+'''
+
+[[block]]
+key = "8487695b4e15e977"
+type = "heading"
+origin = '''
+## 校准挤出量
+'''
+translate = '''
+## Calibrate Extrusion
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5"
+type = "list"
+composite = true
+origin = '''
+{{2825a6ed66cc37f5-09f0af93ccbaa0dd}}
+{{2825a6ed66cc37f5-937b2fd3699cea42}}
+{{2825a6ed66cc37f5-ce6c52738d0e1827}}
+
+{{2825a6ed66cc37f5-1f6049f39e70913e}}
+{{2825a6ed66cc37f5-e6200836218374c0}}
+'''
+translate = '''
+{{2825a6ed66cc37f5-09f0af93ccbaa0dd}}
+{{2825a6ed66cc37f5-937b2fd3699cea42}}
+{{2825a6ed66cc37f5-ce6c52738d0e1827}}
+
+{{2825a6ed66cc37f5-1f6049f39e70913e}}
+{{2825a6ed66cc37f5-e6200836218374c0}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-09f0af93ccbaa0dd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2825a6ed66cc37f5-09f0af93ccbaa0dd-a4ec5221ac919d3b}}
+'''
+translate = '''
+1. {{2825a6ed66cc37f5-09f0af93ccbaa0dd-a4ec5221ac919d3b}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-09f0af93ccbaa0dd-a4ec5221ac919d3b"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。装入耗材，将喷嘴加热到该耗材的正常打印温度，确认出料顺畅。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Load filament, heat the nozzle to the normal printing temperature for the material and check that it flows freely.
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-937b2fd3699cea42"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2825a6ed66cc37f5-937b2fd3699cea42-8edd8d58d218fa2b}}
+'''
+translate = '''
+2. {{2825a6ed66cc37f5-937b2fd3699cea42-8edd8d58d218fa2b}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-937b2fd3699cea42-8edd8d58d218fa2b"
+type = "paragraph"
+origin = '''
+在距挤出机入口约 70 mm 处标记耗材，量出标记到入口的实际距离并记录。
+'''
+translate = '''
+Mark the filament about 70 mm from the extruder inlet. Measure and record the exact distance from the mark to the inlet.
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-ce6c52738d0e1827"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2825a6ed66cc37f5-ce6c52738d0e1827-fd307aecd4af9b01}}
+
+    {{2825a6ed66cc37f5-ce6c52738d0e1827-d3c9fd0f91690225}}
+'''
+translate = '''
+3. {{2825a6ed66cc37f5-ce6c52738d0e1827-fd307aecd4af9b01}}
+
+    {{2825a6ed66cc37f5-ce6c52738d0e1827-d3c9fd0f91690225}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-ce6c52738d0e1827-fd307aecd4af9b01"
+type = "paragraph"
+origin = '''
+在空闲状态下执行以下命令，缓慢挤出 50 mm 耗材。
+'''
+translate = '''
+With the printer idle, run these commands to extrude 50 mm slowly.
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-ce6c52738d0e1827-d3c9fd0f91690225"
+type = "code"
+origin = '''
+```gcode
+SAVE_GCODE_STATE NAME=extruder_test
+M83
+G1 E50 F60
+M400
+RESTORE_GCODE_STATE NAME=extruder_test
+```
+'''
+translate = '''
+```gcode
+SAVE_GCODE_STATE NAME=extruder_test
+M83
+G1 E50 F60
+M400
+RESTORE_GCODE_STATE NAME=extruder_test
+```
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-1f6049f39e70913e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{2825a6ed66cc37f5-1f6049f39e70913e-aa09eecc6615b947}}
+'''
+translate = '''
+4. {{2825a6ed66cc37f5-1f6049f39e70913e-aa09eecc6615b947}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-1f6049f39e70913e-aa09eecc6615b947"
+type = "paragraph"
+origin = '''
+再次测量标记到入口的距离。用初始距离减去剩余距离，即为实际挤出量。若耗材打滑或喷嘴堵塞，请先排除故障再测量。
+'''
+translate = '''
+Measure the distance again. Subtract the remaining distance from the initial distance to find the actual feed length. If the filament slips or the nozzle clogs, fix the problem and repeat the test.
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-e6200836218374c0"
+type = "listItem"
+composite = true
+origin = '''
+5. {{2825a6ed66cc37f5-e6200836218374c0-af31c7155babe211}}
+'''
+translate = '''
+5. {{2825a6ed66cc37f5-e6200836218374c0-af31c7155babe211}}
+'''
+
+[[block]]
+key = "2825a6ed66cc37f5-e6200836218374c0-af31c7155babe211"
+type = "paragraph"
+origin = '''
+用原来的 `rotation_distance` 乘以实际挤出量（mm），再除以 50，得到新的 `rotation_distance`。保持 `gear_ratio` 不变，保存后执行 `RESTART` 并复测。
+'''
+translate = '''
+Multiply the old `rotation_distance` by the actual feed length in mm and divide by 50. Leave `gear_ratio` unchanged, save, run `RESTART` and repeat the test.
+'''
+
+[[block]]
+key = "b56fef4c07eb6d3d"
+type = "paragraph"
+origin = '''
+[Klipper 挤出校准说明](https://www.klipper3d.org/Rotation_Distance.html#calibrating-rotation_distance-on-extruders)
+'''
+translate = '''
+[Klipper extruder calibration](https://www.klipper3d.org/Rotation_Distance.html#calibrating-rotation_distance-on-extruders)
+'''
+
+[[block]]
+key = "5ca57b7dd8f42a3d"
+type = "heading"
+origin = '''
+## 灯光与进退料控制
+'''
+translate = '''
+## Lighting and Filament Control
+'''
+
+[[block]]
+key = "1c8cec00a0ff6f5f"
+type = "paragraph"
+origin = '''
+断电后按[硬件接线图](./nebula-hardware.md)连接。以下引脚来自 [BIGTREETECH 的 Nebula 示例](https://github.com/bigtreetech/Nebula/blob/master/Firmware/Klipper/nebula.cfg)。请按实际接线替换 `EBBCan` 和引脚号。接到主控 MCU 时去掉 `EBBCan:`，保留引脚前的 `^` 和 `!`。
+'''
+translate = '''
+Disconnect power and follow the [wiring diagram](./nebula-hardware.md). The pins below come from the [BIGTREETECH Nebula example](https://github.com/bigtreetech/Nebula/blob/master/Firmware/Klipper/nebula.cfg). Replace `EBBCan` and the pin numbers to match your wiring. For the primary MCU, remove `EBBCan:` but keep the `^` and `!` prefixes.
+'''
+
+[[block]]
+key = "129fa7da628a19dc"
+type = "table"
+origin = '''
+| 接口 | 示例引脚 | 功能 |
+| --- | --- | --- |
+| RGB | `EBBCan:PD3` | 灯光数据输入 |
+| GB | `^!EBBCan:PB4` | 按下按钮时为低电平 |
+| FS | `^EBBCan:PB3` | 有料时为低电平，无料时为高电平 |
+'''
+translate = '''
+| Signal | Example pin | Function |
+| --- | --- | --- |
+| RGB | `EBBCan:PD3` | LED data input |
+| GB | `^!EBBCan:PB4` | Low when the button is pressed |
+| FS | `^EBBCan:PB3` | Low with filament, high without filament |
+'''
+
+[[block]]
+key = "98beac85405ac755"
+type = "heading"
+origin = '''
+### NeoPixel 灯光
+'''
+translate = '''
+### NeoPixel Lighting
+'''
+
+[[block]]
+key = "3b3f465468984317"
+type = "paragraph"
+origin = '''
+将以下配置添加到 `printer.cfg`。执行 `RESTART` 后，两颗灯应亮白光。
+'''
+translate = '''
+Add the following section to `printer.cfg` and run `RESTART`. Both LEDs should light up white.
+'''
+
+[[block]]
+key = "9cbd65757915d67f"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
+[neopixel nebula_neopixel]
+pin: EBBCan:PD3
+chain_count: 2
+color_order: GRB
+initial_RED: 1.0
+initial_GREEN: 1.0
+initial_BLUE: 1.0
+```
+'''
+translate = '''
+```ini title="printer.cfg"
+[neopixel nebula_neopixel]
+pin: EBBCan:PD3
+chain_count: 2
+color_order: GRB
+initial_RED: 1.0
+initial_GREEN: 1.0
+initial_BLUE: 1.0
+```
+'''
+
+[[block]]
+key = "729f5141afd21ff4"
+type = "heading"
+origin = '''
+### 自动进料和一键退料
+'''
+translate = '''
+### Automatic Loading and One-Touch Unloading
+'''
+
+[[block]]
+key = "91a85209f315ab7d"
+type = "admonition"
+composite = true
+origin = '''
+:::info[版本要求]
+
+{{91a85209f315ab7d-8c1f6d037aa001bf}}
+
+:::
+'''
+translate = '''
+:::info[Version Requirement]
+
+{{91a85209f315ab7d-8c1f6d037aa001bf}}
+
+:::
+'''
+
+[[block]]
+key = "91a85209f315ab7d-8c1f6d037aa001bf"
+type = "paragraph"
+origin = '''
+以下配置适用于 Klipper v0.13.0 及以上版本。使用旧版本时，请先更新 Klipper。
+'''
+translate = '''
+The following configuration requires Klipper v0.13.0 or later. If you use an earlier version, update Klipper before proceeding.
+'''
+
+[[block]]
+key = "d81acc26522c919a"
+type = "paragraph"
+origin = '''
+此示例适用于通过 `[virtual_sdcard]` 打印的单挤出机，使用 `print_stats` 判断打印状态。先确认已配置 `[pause_resume]`。将下方内容保存为 `nebula.cfg`，在 `printer.cfg` 中添加 `[include nebula.cfg]`。已有 `[respond]` 时仅保留一份。
+'''
+translate = '''
+This example is for a single extruder printing through `[virtual_sdcard]`. It checks the print state through `print_stats`. Configure `[pause_resume]` first. Save the following as `nebula.cfg` and add `[include nebula.cfg]` to `printer.cfg`. Keep only one `[respond]` section.
+'''
+
+[[block]]
+key = "e570def82ac4d4e3"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{e570def82ac4d4e3-402e6005f2e2aba2}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{e570def82ac4d4e3-402e6005f2e2aba2}}
+
+:::
+'''
+
+[[block]]
+key = "e570def82ac4d4e3-402e6005f2e2aba2"
+type = "paragraph"
+origin = '''
+本例在自动触发前检查喷嘴温度。暂停打印时也可能触发进退料，请先移开打印头并留出排料空间。根据实际耗材路径调整进退料距离和速度。
+'''
+translate = '''
+The example checks nozzle temperature before automatic moves. Loading or unloading can also trigger during a pause. Park the toolhead clear of the print and leave room for purging. Adjust distances and speeds to suit your filament path.
+'''
+
+[[block]]
+key = "78f3c1f0ef7f2449"
+type = "code"
+origin = '''
+```ini title="nebula.cfg"
+[gcode_macro _NEBULA_VARIABLE]
+
+variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament
+variable_unload_purge_speed:    300  # (mm/min) purge speed
+variable_unload_distance:       120  # (mm) unload distance
+variable_unload_speed:          3000 # (mm/min) unload speed
+
+variable_load_distance:         40   # (mm) load distance
+variable_load_speed:            1500 # (mm/min) load speed
+variable_load_purge_distance:   70   # (mm) purge a distance after load
+variable_load_purge_speed:      300  # (mm/min) purge speed
+gcode:
+
+[respond]
+default_type: echo
+
+[gcode_macro NEBULA_UNLOAD_FILAMENT]
+gcode:
+  {% set nebula = printer['gcode_macro _NEBULA_VARIABLE'] %}
+  {% set unload_purge_distance = nebula.unload_purge_distance %}
+  {% set unload_purge_speed = nebula.unload_purge_speed %}
+  {% set unload_distance = nebula.unload_distance %}
+  {% set unload_speed = nebula.unload_speed %}
+
+  SAVE_GCODE_STATE NAME=tmp_unload_state
+  M83
+  M118 Nebula unload purging
+  G1 E{unload_purge_distance} F{unload_purge_speed}
+  M400
+  M118 Nebula unloading
+  G1 E-{unload_distance} F{unload_speed}
+  M400
+  RESTORE_GCODE_STATE NAME=tmp_unload_state
+
+[gcode_macro NEBULA_LOAD_FILAMENT]
+gcode:
+  {% set nebula = printer['gcode_macro _NEBULA_VARIABLE'] %}
+  {% set load_purge_distance = nebula.load_purge_distance %}
+  {% set load_purge_speed = nebula.load_purge_speed %}
+  {% set load_distance = nebula.load_distance %}
+  {% set load_speed = nebula.load_speed %}
+
+  SAVE_GCODE_STATE NAME=tmp_unload_state
+  M83
+  M118 Nebula loading
+  G1 E{load_distance} F{load_speed}
+  M400
+  M118 Nebula load purging
+  G1 E{load_purge_distance} F{load_purge_speed}
+  M400
+  RESTORE_GCODE_STATE NAME=tmp_unload_state
+
+[gcode_button nebula_unload_button]
+pin: ^!EBBCan:PB4
+debounce_delay: 0.02
+press_gcode:
+release_gcode:
+  {% if printer.print_stats.state != "printing" and printer.extruder.can_extrude %}
+    {% set fs = printer['gcode_button filament_sensor'] %}
+    {% if fs.state == "RELEASED" %}
+      NEBULA_UNLOAD_FILAMENT
+    {% endif %}
+  {% endif %}
+
+[gcode_button filament_sensor]
+pin: ^EBBCan:PB3
+debounce_delay: 0.5
+press_gcode:
+  {% if printer.print_stats.state == "printing" %}
+    PAUSE # [pause_resume] is required in printer.cfg
+  {% endif %}
+release_gcode:
+  {% if printer.print_stats.state != "printing" and printer.extruder.can_extrude %}
+    NEBULA_LOAD_FILAMENT
+  {% endif %}
+```
+'''
+translate = '''
+```ini title="nebula.cfg"
+[gcode_macro _NEBULA_VARIABLE]
+
+variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament
+variable_unload_purge_speed:    300  # (mm/min) purge speed
+variable_unload_distance:       120  # (mm) unload distance
+variable_unload_speed:          3000 # (mm/min) unload speed
+
+variable_load_distance:         40   # (mm) load distance
+variable_load_speed:            1500 # (mm/min) load speed
+variable_load_purge_distance:   70   # (mm) purge a distance after load
+variable_load_purge_speed:      300  # (mm/min) purge speed
+gcode:
+
+[respond]
+default_type: echo
+
+[gcode_macro NEBULA_UNLOAD_FILAMENT]
+gcode:
+  {% set nebula = printer['gcode_macro _NEBULA_VARIABLE'] %}
+  {% set unload_purge_distance = nebula.unload_purge_distance %}
+  {% set unload_purge_speed = nebula.unload_purge_speed %}
+  {% set unload_distance = nebula.unload_distance %}
+  {% set unload_speed = nebula.unload_speed %}
+
+  SAVE_GCODE_STATE NAME=tmp_unload_state
+  M83
+  M118 Nebula unload purging
+  G1 E{unload_purge_distance} F{unload_purge_speed}
+  M400
+  M118 Nebula unloading
+  G1 E-{unload_distance} F{unload_speed}
+  M400
+  RESTORE_GCODE_STATE NAME=tmp_unload_state
+
+[gcode_macro NEBULA_LOAD_FILAMENT]
+gcode:
+  {% set nebula = printer['gcode_macro _NEBULA_VARIABLE'] %}
+  {% set load_purge_distance = nebula.load_purge_distance %}
+  {% set load_purge_speed = nebula.load_purge_speed %}
+  {% set load_distance = nebula.load_distance %}
+  {% set load_speed = nebula.load_speed %}
+
+  SAVE_GCODE_STATE NAME=tmp_unload_state
+  M83
+  M118 Nebula loading
+  G1 E{load_distance} F{load_speed}
+  M400
+  M118 Nebula load purging
+  G1 E{load_purge_distance} F{load_purge_speed}
+  M400
+  RESTORE_GCODE_STATE NAME=tmp_unload_state
+
+[gcode_button nebula_unload_button]
+pin: ^!EBBCan:PB4
+debounce_delay: 0.02
+press_gcode:
+release_gcode:
+  {% if printer.print_stats.state != "printing" and printer.extruder.can_extrude %}
+    {% set fs = printer['gcode_button filament_sensor'] %}
+    {% if fs.state == "RELEASED" %}
+      NEBULA_UNLOAD_FILAMENT
+    {% endif %}
+  {% endif %}
+
+[gcode_button filament_sensor]
+pin: ^EBBCan:PB3
+debounce_delay: 0.5
+press_gcode:
+  {% if printer.print_stats.state == "printing" %}
+    PAUSE # [pause_resume] is required in printer.cfg
+  {% endif %}
+release_gcode:
+  {% if printer.print_stats.state != "printing" and printer.extruder.can_extrude %}
+    NEBULA_LOAD_FILAMENT
+  {% endif %}
+```
+'''
+
+[[block]]
+key = "3b68dea1d3657e00"
+type = "heading"
+origin = '''
+### 验证传感器和按钮
+'''
+translate = '''
+### Test the Sensor and Button
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168"
+type = "list"
+composite = true
+origin = '''
+{{bd7c77eb9f8b0168-d8a7640c1ee576c7}}
+{{bd7c77eb9f8b0168-118762040c5b2bc3}}
+{{bd7c77eb9f8b0168-81f00df018df71e3}}
+'''
+translate = '''
+{{bd7c77eb9f8b0168-d8a7640c1ee576c7}}
+{{bd7c77eb9f8b0168-118762040c5b2bc3}}
+{{bd7c77eb9f8b0168-81f00df018df71e3}}
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-d8a7640c1ee576c7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{bd7c77eb9f8b0168-d8a7640c1ee576c7-8ddbe514dc2b258b}}
+'''
+translate = '''
+1. {{bd7c77eb9f8b0168-d8a7640c1ee576c7-8ddbe514dc2b258b}}
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-d8a7640c1ee576c7-8ddbe514dc2b258b"
+type = "paragraph"
+origin = '''
+保存并执行 `RESTART`。在喷嘴冷却时执行 `QUERY_BUTTON BUTTON=filament_sensor`。无料时应返回 `PRESSED`，插入耗材后应返回 `RELEASED`。
+'''
+translate = '''
+Save and run `RESTART`. With a cold nozzle, run `QUERY_BUTTON BUTTON=filament_sensor`. Expect `PRESSED` with no filament and `RELEASED` with filament inserted.
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-118762040c5b2bc3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bd7c77eb9f8b0168-118762040c5b2bc3-0369dfb5c2ae984d}}
+'''
+translate = '''
+2. {{bd7c77eb9f8b0168-118762040c5b2bc3-0369dfb5c2ae984d}}
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-118762040c5b2bc3-0369dfb5c2ae984d"
+type = "paragraph"
+origin = '''
+按住顶部按钮并执行 `QUERY_BUTTON BUTTON=nebula_unload_button`，应返回 `PRESSED`。若状态不符，请检查接线和引脚反相设置。
+'''
+translate = '''
+Hold down the top button and run `QUERY_BUTTON BUTTON=nebula_unload_button`. Expect `PRESSED`. If the readings differ, check the wiring and pin inversion.
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-81f00df018df71e3"
+type = "listItem"
+composite = true
+origin = '''
+3. {{bd7c77eb9f8b0168-81f00df018df71e3-8d0ce618beb39340}}
+'''
+translate = '''
+3. {{bd7c77eb9f8b0168-81f00df018df71e3-8d0ce618beb39340}}
+'''
+
+[[block]]
+key = "bd7c77eb9f8b0168-81f00df018df71e3-8d0ce618beb39340"
+type = "paragraph"
+origin = '''
+在打印机空闲时将喷嘴加热至打印温度。插入耗材应触发进料，有料时按下并松开按钮应触发退料。打印中检测到断料时，宏会执行 `PAUSE`。
+'''
+translate = '''
+With the printer idle, heat the nozzle to printing temperature. Inserting filament should trigger loading. With filament present, press and release the button to unload. During printing, runout triggers `PAUSE`.
+'''

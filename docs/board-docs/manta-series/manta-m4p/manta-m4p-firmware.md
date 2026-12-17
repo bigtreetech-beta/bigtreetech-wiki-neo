@@ -5,35 +5,30 @@ description: Manta M4P 固件配置
 
 # Manta M4P 固件配置
 
-{/* import lib start */}
+## 准备工作
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+1. 安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+2. 在上位机安装 Klipper，查看主板上的 MCU 丝印，按芯片型号选择固件。
 
-{/* import lib end */}
+- **STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
+- **STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
 
-## 核心板固件写入
+## 配置主板连接
 
-Manta M4P 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+### USB
 
-## Klipper
+在上位机运行以下命令，将主板的完整设备路径填入 `printer.cfg` 中 `[mcu]` 的 `serial:`。
 
-:::info[开始之前]
+```bash
+ls /dev/serial/by-id/*
+```
 
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
+若未找到主板，请检查 MCU 是否已启动，编译时是否选择了 USB 通信。
 
-:::
+## Klipper 配置参考
 
-### 写入 Klipper 固件
-
-Manta M4P 写入 Klipper 固件参考 [Manta M4P 系列固件 (STM32G0B1)](../manta-m4p-firmware-g0b1.md)
-
-### Klipper 配置文件参考
-
-:::info[Manta M4P 配置文件]
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
 
 [generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
 
 [generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
-
-:::

@@ -1,91 +1,55 @@
 ---
 sidebar_position: 10
-description: Manta Series Core Board System Writing
+description: Write an operating system to a Raspberry Pi compute module on a Manta board
 ---
 
-# Manta Series Core Board Raspberry CM4/CM5
+# Imaging a Raspberry Pi CM4 / CM5 on a Manta Board
 
-{/* import lib start */}
+## Before you start
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+Check that your board revision supports the compute module. Use a microSD card for a Lite module or write directly to onboard storage for an eMMC module. This installs the host operating system. Flash the mainboard MCU separately.
 
-{/* import lib end */}
+Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer and choose a compatible [operating system image](https://www.raspberrypi.com/software/operating-systems/). For eMMC on Windows, also install [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32).
 
-### Before Start 
+:::warning
 
-:::info[Raspberry Pi Imager]
-
-[Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+Writing an image erases the target drive. Back up your data and check the drive name and capacity before writing.
 
 :::
 
-:::info[Raspberry Pi System]
+## Connect the storage device
 
-[software/operating-systems](https://www.raspberrypi.com/software/operating-systems/)
+### Lite module (microSD)
 
-:::
+Connect the microSD card to your computer with a card reader.
 
-:::info[rpiboot]
+### eMMC module
 
-The eMMC version requires this tool to read and write to eMMC.
+1. With power disconnected, set switches 3 (`BOOT` or `RPIBOOT`) and 4 (`USBOTG`) to `ON`.
+2. Connect the board to your computer with a USB Type-C data cable and power it according to its specifications.
+3. Run `rpiboot` and wait for the eMMC drive to appear on your computer.
 
-[rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32)
-:::
+## Write the operating system
 
-### Flash System
+1. Open Raspberry Pi Imager and choose the operating system.
 
-<Tabs groupId="cm-system-flash">
-    <TabItem value="sd-card" label="Use SD Card" default>
-        Insert the Micro SD card into the computer using a card reader, then select the system.
+   <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-1.png').default} width="65%"/>
 
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-1.png').default} width="65%"/>
+2. If you downloaded an image, select `Use custom` and open the local image file.
 
-        Select `Use custom`, then choose the image downloaded to the computer.
+   <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-2.png').default} width="65%"/>
 
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-2.png').default} width="65%"/>
+3. Select the microSD card or eMMC drive you connected, confirm the target and start writing.
 
-        Select the Micro SD card to be written, then write the system image.
+   <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-3.png').default} width="65%"/>
 
-        :::warning
+4. Wait for writing and verification to finish, then safely eject the drive.
 
-        Writing the image will format all data on the SD card. Please make sure your data is backed up before formatting.
+   <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-4.png').default} width="65%"/>
 
-        :::
+## Start the compute module
 
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-3.png').default} width="65%"/>
+- **Lite**: With power disconnected, insert the system card into `SOC-Card`. The `MCU-Card` slot is for mainboard MCU updates only.
+- **eMMC**: Disconnect board power and USB, then return switches 3 and 4 to `OFF`.
 
-        Wait for the system writing to complete
-        
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-4.png').default} width="65%"/>
-    </TabItem>
-    <TabItem value="emmc" label="Use eMMC">
-        First, set switches 3 `RPIBOOT` and 4 `USBOTG` to `ON` to enter BOOT mode
-
-        Then connect the Type-C cable to the computer. It is recommended to use an external 24V power supply.
-
-        Use `rpiboot` to put the Raspberry Pi into BOOT mode. At this time, the eMMC will be recognized as a mass storage device.
-        
-        Then use Raspberry Pi Imager to select the system
-
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-1.png').default} width="65%"/>
-
-        Select `Use custom`, then choose the image downloaded to the computer.
-
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-2.png').default} width="65%"/>
-
-        Select the eMMC device to be written, then write the system image.
-
-        :::warning
-
-        Writing the image will format all data on the eMMC. Please make sure your data is backed up before formatting.
-
-        :::
-
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-3.png').default} width="65%"/>
-
-        Wait for the system writing to complete
-
-        <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-4.png').default} width="65%"/>
-    </TabItem>
-</Tabs>
+Power on the board and wait for the operating system to start.

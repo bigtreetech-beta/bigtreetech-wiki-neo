@@ -1,0 +1,310 @@
+[metadata]
+
+[[block]]
+key = "57c5ed3ca0b4c05b"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: MMB CAN V1.0 多色供料控制板的接口与供电规格
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Interfaces and power ratings for the MMB CAN V1.0 multi-material controller
+---
+'''
+
+[[block]]
+key = "274d540c54570b22"
+type = "heading"
+origin = '''
+# MMB CAN V1.0
+'''
+translate = '''
+# MMB CAN V1.0
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "8090691c6dd25188"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{8090691c6dd25188-8ffb604a2a899d4a}}
+
+{{8090691c6dd25188-9c3aaedc83e362c7}}
+
+{{8090691c6dd25188-6cb82254ad8bf873}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{8090691c6dd25188-8ffb604a2a899d4a}}
+
+{{8090691c6dd25188-9c3aaedc83e362c7}}
+
+{{8090691c6dd25188-6cb82254ad8bf873}}
+
+</div>
+'''
+
+[[block]]
+key = "8090691c6dd25188-8ffb604a2a899d4a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-title.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-title.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "8090691c6dd25188-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "8090691c6dd25188-6cb82254ad8bf873"
+type = "paragraph"
+origin = '''
+BIGTREETECH MMB CAN V1.0 用于控制多色供料系统。将电机和传感器接到 MMB，再通过 USB 或 CAN 与 Klipper 上位机通信，可减少连接主板的线缆。
+'''
+translate = '''
+The BIGTREETECH MMB CAN V1.0 controls a multi-material filament system. Connect motors and sensors to the MMB, then use USB or CAN to communicate with the Klipper host and reduce wiring to the mainboard.
+'''
+
+[[block]]
+key = "d5ba3f750a338518"
+type = "heading"
+origin = '''
+## 功能亮点
+'''
+translate = '''
+## Features
+'''
+
+[[block]]
+key = "427536983ccfdaa4"
+type = "list"
+composite = true
+origin = '''
+{{427536983ccfdaa4-ebd210d6ecea00b9}}
+{{427536983ccfdaa4-e659432ba1dd4587}}
+{{427536983ccfdaa4-ed5dab020733475b}}
+{{427536983ccfdaa4-1ea128a30c9a225b}}
+'''
+translate = '''
+{{427536983ccfdaa4-ebd210d6ecea00b9}}
+{{427536983ccfdaa4-e659432ba1dd4587}}
+{{427536983ccfdaa4-ed5dab020733475b}}
+{{427536983ccfdaa4-1ea128a30c9a225b}}
+'''
+
+[[block]]
+key = "427536983ccfdaa4-ebd210d6ecea00b9"
+type = "listItem"
+composite = true
+origin = '''
+- {{427536983ccfdaa4-ebd210d6ecea00b9-cf99bd80b3c8234e}}
+'''
+translate = '''
+- {{427536983ccfdaa4-ebd210d6ecea00b9-cf99bd80b3c8234e}}
+'''
+
+[[block]]
+key = "427536983ccfdaa4-ebd210d6ecea00b9-cf99bd80b3c8234e"
+type = "paragraph"
+origin = '''
+使用 BOOT 和 RESET 按钮可进入 DFU 模式，通过 USB 更新固件。
+'''
+translate = '''
+Use BOOT and RESET to enter DFU mode for firmware updates over USB.
+'''
+
+[[block]]
+key = "427536983ccfdaa4-e659432ba1dd4587"
+type = "listItem"
+composite = true
+origin = '''
+- {{427536983ccfdaa4-e659432ba1dd4587-ad95ba747ed2a0e2}}
+'''
+translate = '''
+- {{427536983ccfdaa4-e659432ba1dd4587-ad95ba747ed2a0e2}}
+'''
+
+[[block]]
+key = "427536983ccfdaa4-e659432ba1dd4587-ad95ba747ed2a0e2"
+type = "paragraph"
+origin = '''
+电源输入有防反接保护，USB 接口有静电保护。
+'''
+translate = '''
+The power input has reverse polarity protection and the USB port has ESD protection.
+'''
+
+[[block]]
+key = "427536983ccfdaa4-ed5dab020733475b"
+type = "listItem"
+composite = true
+origin = '''
+- {{427536983ccfdaa4-ed5dab020733475b-4b5dedeec083f585}}
+'''
+translate = '''
+- {{427536983ccfdaa4-ed5dab020733475b-4b5dedeec083f585}}
+'''
+
+[[block]]
+key = "427536983ccfdaa4-ed5dab020733475b-4b5dedeec083f585"
+type = "paragraph"
+origin = '''
+CAN 接口可同时连接电源和通信线。板上有 CAN 扩展接口和可选的 `120R` 终端电阻跳线。
+'''
+translate = '''
+The CAN connector carries power and data. The board also provides a CAN expansion port and a selectable `120R` termination jumper.
+'''
+
+[[block]]
+key = "427536983ccfdaa4-1ea128a30c9a225b"
+type = "listItem"
+composite = true
+origin = '''
+- {{427536983ccfdaa4-1ea128a30c9a225b-4be79199a99dab86}}
+'''
+translate = '''
+- {{427536983ccfdaa4-1ea128a30c9a225b-4be79199a99dab86}}
+'''
+
+[[block]]
+key = "427536983ccfdaa4-1ea128a30c9a225b-4be79199a99dab86"
+type = "paragraph"
+origin = '''
+I2C 接口也可用于耗材检测。
+'''
+translate = '''
+The I2C connector can also be used for filament detection.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "45bf136eaec7961f"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| 外形尺寸 | 125 x 54 mm |
+| 安装尺寸 | [尺寸图（PDF）](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SIZE.pdf>) |
+| 主控 | ARM Cortex-M0+ STM32G0B1CBT6，64 MHz |
+| 输入电压 | 12–24 V DC |
+| 输入电流 | 9 A |
+| 逻辑电压 | 3.3 V DC |
+| 舵机接口（MOT）最大输出 | 5 V，2 A（峰值 2.5 A） |
+| 5 V DC-DC 最大输出电流 | 3.6 A |
+| 扩展接口 | STP1–STP11，I2C，RGB，Sensor |
+| 步进电机驱动 | EZ 系列，支持 STEP/DIR，UART 和 SPI |
+| 步进电机接口 | M1–M4 |
+| 通信接口 | USB Type-C，CAN（PB0/PB1） |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| Dimensions | 125 x 54 mm |
+| Mounting dimensions | [Dimension drawing (PDF)](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SIZE.pdf>) |
+| MCU | ARM Cortex-M0+ STM32G0B1CBT6, 64 MHz |
+| Input voltage | 12–24 V DC |
+| Input current | 9 A |
+| Logic voltage | 3.3 V DC |
+| Maximum servo output (MOT) | 5 V, 2 A (2.5 A peak) |
+| Maximum 5 V DC-DC output current | 3.6 A |
+| Expansion ports | STP1–STP11, I2C, RGB, Sensor |
+| Stepper drivers | EZ series with STEP/DIR, UART and SPI |
+| Stepper motor ports | M1–M4 |
+| Communication | USB Type-C, CAN (PB0/PB1) |
+'''
+
+[[block]]
+key = "020b690abf62eaed"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{020b690abf62eaed-dfe7ce8d1229b9fd}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{020b690abf62eaed-dfe7ce8d1229b9fd}}
+
+:::
+'''
+
+[[block]]
+key = "020b690abf62eaed-dfe7ce8d1229b9fd"
+type = "paragraph"
+origin = '''
+接线和更改跳线前请断电。接入电源前，请核对驱动器及外设的额定电压。主板的输入电压范围不代表所有外设的耐压范围。
+'''
+translate = '''
+Disconnect power before wiring or moving jumpers. Check the voltage rating of each driver and peripheral before applying power. The board input range does not apply to every connected device.
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

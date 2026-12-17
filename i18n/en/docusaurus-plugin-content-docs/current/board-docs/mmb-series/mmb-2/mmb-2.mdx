@@ -1,51 +1,56 @@
 ---
 sidebar_position: 1
-description: MMB CAN V2.0 Introduction
+description: Interfaces and power ratings for the MMB CAN V2.0 multi-material controller
 ---
 
 # MMB CAN V2.0
 
 {/* import lib start */}
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<ImageView
-	src={require('@site/docs/board-docs/mmb-series/mmb-2/img/mmb-can-v2-0-title.webp').default}
-	width="40%"
-	class="right-image"
-/>
+<div class="div-table">
 
-## Product Introduction
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-2/img/mmb-can-v2-0-title.webp').default} width="40%" class="right-image"/>
 
-The BIGTREETECH MMB CAN V2.0 is a buddy board designed specifically for the ERCF V2, co-developed by BIGTREETECH and the ERCF Team. 
-It is optimized to enhance the stability and responsiveness of multi-color operation in the ERCF V2, ensuring excellent compatibility and performance for this kit.
+## Overview
 
-## Product Features
+The BIGTREETECH MMB CAN V2.0 controls a multi-material filament system. Connect motors and sensors to the MMB, then use USB or CAN to communicate with the Klipper host and reduce wiring to the mainboard.
 
-- The board contains BOOT and RESET buttons to enter DFU mode when updating firmware using USB.
-- An I2C interface is provided for filament detection or DIY capabilities.
-- The power input interface is equipped with reverse polarity protection to prevent damage to the board if the power supply is connected incorrectly during DIY projects.
-- The board supports both CAN and USB communication protocols. The CAN terminal resistor (120Ω) can be selected via a jumper, and a CAN expansion interface is reserved.
-- The USB port features an ESD protection chip to safeguard the MCU against potential static discharge damage.
-- The board utilizes an XT30 interface for both CAN communication and power supply, streamlining the wiring process.
-- The stepper motor driver interface supports high-voltage operation, enabling enhanced DIY customization options.
+V2.0 raises the total 5 V output limit to 7 A and adds a resettable fuse to the servo output.
+
+</div>
+
+## Features
+
+- Use BOOT and RESET to enter DFU mode for firmware updates over USB.
+- The power input has reverse polarity protection and the USB port has ESD protection.
+- The CAN connector carries power and data. The board also provides a CAN expansion port and a selectable `120R` termination jumper.
+- The I2C connector can also be used for filament detection.
 
 ## Specifications
 
-| **Dimensions** | **108.26mm x 59mm** |
-| :--- | :---: |
-| **Mounting Dimensions** | **For details, please refer to: BIGTREETECH MMB CAN V2.0-SIZE.pdf** |
-| **Microprocessor** | **ARM Cortex-M0+ STM32G0B1RET6 64MHz** |
-| **Input Voltage** | **DC12V-DC60V** |
-| **Input Current** | **9A** |
-| **Logic Voltage** | **DC 3.3V** |
-| **Servo (MOT) Max Output** | **5V 2A, peak 2.5A** |
-| **Expansion Interfaces** | **STP1-STP11, I2C, RGB, Sensor (IR sensor interface), USB port, CAN port** |
-| **Motor Driver Support** | **EZ Series Drivers** |
-| **Driver Operating Modes** | **STEP/DIR, UART, SPI** |
-| **Motor Interfaces** | **M1, M2, M3, M4** |
-| **USB Communication** | **USB Type-C** |
-| **DCDC 5V Max Current** | **7A** |
+| Parameter | Specification |
+| --- | --- |
+| Dimensions | 108.26 x 59 mm |
+| Mounting dimensions | [Dimension drawing (PDF)](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V2.0/BIGTREETECH%20MMB%20CAN%20V2.0-SIZE.pdf>) |
+| MCU | ARM Cortex-M0+ STM32G0B1RET6, 64 MHz |
+| Input voltage | 12–60 V DC |
+| Input current | 9 A |
+| Logic voltage | 3.3 V DC |
+| Maximum servo output (MOT) | 5 V, 2 A (2.5 A peak) |
+| Maximum 5 V DC-DC output current | 7 A |
+| Expansion ports | STP1–STP11, I2C, RGB, Sensor |
+| Stepper drivers | EZ series with STEP/DIR, UART and SPI |
+| Stepper motor ports | M1–M4 |
+| Communication | USB Type-C, CAN (PD0/PD1) |
+
+:::warning
+
+Disconnect power before wiring or moving jumpers. Check the voltage rating of each driver and peripheral before applying power. The board input range does not apply to every connected device.
+
+:::
+
+<DocCardList />

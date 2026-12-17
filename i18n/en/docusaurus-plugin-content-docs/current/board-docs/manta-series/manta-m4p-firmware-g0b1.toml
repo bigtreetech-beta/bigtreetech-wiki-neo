@@ -2,6 +2,7 @@
 
 [[block]]
 key = "69f06ea5d1bfac29"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
@@ -14,160 +15,245 @@ sidebar_position: 10
 '''
 
 [[block]]
-key = "ca46912b29356138"
+key = "56217dc8ad437f7c"
+type = "heading"
 origin = '''
-# Manta M4P 系列固件 (STM32G0B1)
+# Manta M4P 固件烧录 (STM32G0B1)
 '''
 translate = '''
-# Manta M4P Series Firmware (STM32G0B1)
+# Manta M4P Firmware Flashing (STM32G0B1)
 '''
 
 [[block]]
-key = "d7ee15c0497cc2da"
+key = "7f15a67eb47e0881"
+type = "paragraph"
 origin = '''
-使用 `STM32G0B1` MCU 的 Manta M4P
+请先核对 MCU 丝印。以下设置仅适用于 STM32G0B1。若标有 STM32G0B0，请参阅 [M4P 固件配置](./manta-m4p/manta-m4p-firmware.md) 中的型号说明。
 '''
 translate = '''
-Manta M4P using the `STM32G0B1` MCU
+Check the MCU marking first. These settings apply only to the STM32G0B1. If the chip is marked STM32G0B0, see the [M4P firmware configuration guide](./manta-m4p/manta-m4p-firmware.md) for that model.
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "3d10ffd24956545e"
+type = "heading"
 origin = '''
-{/* import lib start */}
+## 编译 Klipper 固件
 '''
 translate = '''
-{/* import lib start */}
+## Build Klipper firmware
 '''
 
 [[block]]
-key = "c012cc6c2fca315b"
+key = "044c8ed9b489cd27"
+type = "paragraph"
 origin = '''
-{/* import lib end */}
+通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
 '''
 translate = '''
-{/* import lib end */}
+Connect to the Klipper host over SSH and run the following commands.
 '''
 
 [[block]]
-key = "5a72024383e0747b"
+key = "99621ed34a99aec7"
+type = "code"
 origin = '''
-## 构建固件
-'''
-translate = '''
-## Build Firmware
-'''
-
-[[block]]
-key = "1b4a9a91ac4d0d89"
-origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
-'''
-translate = '''
-Use SSH to connect to the Klipper Host. Then use the following command to enter the Klipper directory and use `make menuconfig` to configure the firmware.
-'''
-
-[[block]]
-key = "a18bfc19c771a8e5"
-origin = '''
-``` shell
+```bash
 cd ~/klipper
+make clean
 make menuconfig
 ```
 '''
 translate = '''
-``` shell
+```bash
 cd ~/klipper
+make clean
 make menuconfig
 ```
 '''
 
 [[block]]
-key = "e57f463d21c83242"
+key = "b05ad5d07a403725"
+type = "paragraph"
 origin = '''
-按照以下选项构建使用 `STM32G0B1` 为 `MCU` 的 `Manta M4P` USB 串口固件
+保留出厂引导程序并使用 microSD 卡更新时，按下表设置。
 '''
 translate = '''
-Build the USB serial firmware for `Manta M4P` using `STM32G0B1` as the `MCU` according to the following options.
+Use these settings for a microSD update with the factory bootloader.
 '''
 
 [[block]]
-key = "048d9bfdbe53d393"
+key = "650e91c00d6fa538"
+type = "table"
 origin = '''
-<ImageView src={require('./img/manta-m4p-make-usb.png').default} alt="manta m4p with g0b1 usb"/>
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 '''
 translate = '''
-<ImageView src={require('@site/docs/board-docs/manta-series/img/manta-m4p-make-usb.png').default} alt="manta m4p with g0b1 usb"/>
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enabled |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "355b48b479580aac"
+type = "mdxJsxFlowElement"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+<ImageView src={require('./img/manta-m4p-make-usb.png').default} width="80%"/>
 '''
 translate = '''
-After configuration, use `q` to exit and `y` to save the build options.
+<ImageView src={require('@site/docs/board-docs/manta-series/img/manta-m4p-make-usb.png').default} width="80%"/>
 '''
 
 [[block]]
-key = "50157bdc559de387"
+key = "27026146058f7221"
+type = "paragraph"
 origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
+按 `Q` 退出，按 `Y` 保存，然后编译。
 '''
 translate = '''
-Then use the `make` command to start compiling the Klipper firmware.
+Press `Q` to exit and `Y` to save. Then build the firmware.
 '''
 
 [[block]]
-key = "06b3664e30aa8376"
+key = "cdb4e1b7da7966f7"
+type = "code"
 origin = '''
-``` shell
+```bash
 make
 ```
 '''
 translate = '''
-``` shell
+```bash
 make
 ```
 '''
 
 [[block]]
-key = "37344220685b1b0e"
+key = "d0e1ba1d01b73f36"
+type = "heading"
 origin = '''
-## 写入固件 (Via SD card)
+## 通过 microSD 卡更新
 '''
 translate = '''
-## Flash Firmware (Via SD card)
+## Update via microSD
 '''
 
 [[block]]
-key = "3e8e61d102c70216"
+key = "8e0345d4a803e96e"
+type = "paragraph"
 origin = '''
-:::warning[MCU-Card 使用条件]
-
-通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
-
-:::
+此方式要求主板保留出厂引导程序。若已覆盖，请先恢复与主板型号和硬件版本匹配的出厂引导程序。
 '''
 translate = '''
-:::warning[MCU-Card Requirements]
-
-Updating firmware through the MCU-Card requires the factory-installed bootloader to remain on the motherboard. If the bootloader is erased or overwritten, this slot cannot perform firmware updates. First restore the factory bootloader for this board model and hardware revision by another flashing method.
-
-:::
+This method requires the factory bootloader. If it was overwritten, first restore the factory bootloader for your model and hardware revision.
 '''
 
 [[block]]
-key = "ca62b22a1e1a7a7d"
+key = "6a46c7996e9e331e"
+type = "list"
+composite = true
 origin = '''
-1. 从 `~/klipper/out/` 中复制 `klipper.bin` 并且改名为 `firmware.bin`
-2. 复制 `firmware.bin` 到 SD 卡的根目录中
-3. 将 SD 卡插入主板的 MCU-Card 卡槽，不要插入 SOC-Card 卡槽
-4. 给主板通电
+{{6a46c7996e9e331e-259286f93b034a40}}
+{{6a46c7996e9e331e-8646395ae0e7df22}}
+{{6a46c7996e9e331e-db1f328565f8252f}}
 '''
 translate = '''
-1. Copy `klipper.bin` from `~/klipper/out/` and rename it to `firmware.bin`
-2. Copy `firmware.bin` to the root directory of the SD card
-3. Insert the SD card into the motherboard's MCU-Card slot, not the SOC-Card slot
-4. Power on the mainboard
+{{6a46c7996e9e331e-259286f93b034a40}}
+{{6a46c7996e9e331e-8646395ae0e7df22}}
+{{6a46c7996e9e331e-db1f328565f8252f}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-259286f93b034a40"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575}}
+'''
+translate = '''
+1. {{6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575"
+type = "paragraph"
+origin = '''
+将 `~/klipper/out/klipper.bin` 复制到 microSD 卡根目录，重命名为 `firmware.bin`。
+'''
+translate = '''
+Copy `~/klipper/out/klipper.bin` to the root of a microSD card and rename it `firmware.bin`.
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-8646395ae0e7df22"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923}}
+'''
+translate = '''
+2. {{6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923"
+type = "paragraph"
+origin = '''
+正常关闭上位机并断电，将卡插入主板的 `MCU-Card` 卡槽。系统卡留在 `SOC-Card` 中。
+'''
+translate = '''
+Shut down the host and disconnect power. Insert the card into `MCU-Card`. Leave the system card in `SOC-Card`.
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-db1f328565f8252f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd}}
+'''
+translate = '''
+3. {{6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd"
+type = "paragraph"
+origin = '''
+上电并等待更新完成。关机断电后取出固件卡，检查文件是否已改名为 `FIRMWARE.CUR`。若文件名未变，请检查卡槽，文件名和引导程序。
+'''
+translate = '''
+Power on and wait for the update to finish. Shut down and disconnect power before removing the firmware card. Check that the file was renamed to `FIRMWARE.CUR`. If unchanged, check the slot, filename and bootloader.
+'''
+
+[[block]]
+key = "2a48ea9b9be6a451"
+type = "heading"
+origin = '''
+## 确认连接
+'''
+translate = '''
+## Verify the connection
+'''
+
+[[block]]
+key = "57dc8509437f8950"
+type = "paragraph"
+origin = '''
+启动上位机后，按所选通信方式配置 [Manta M4P 主板](./manta-m4p/manta-m4p-firmware.md)。
+'''
+translate = '''
+Start the host and follow the [Manta M4P configuration guide](./manta-m4p/manta-m4p-firmware.md) for the selected interface.
 '''

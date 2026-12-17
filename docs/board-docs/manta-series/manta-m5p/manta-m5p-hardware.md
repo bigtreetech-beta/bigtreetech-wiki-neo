@@ -12,6 +12,12 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+请先断开主板电源和 USB 连接，再接线或调整硬件。切勿带电插拔驱动模块或更改跳线。
+
+:::
+
 ## 外观尺寸
 
 :::info[STEP 模型]
@@ -31,9 +37,9 @@ Manta M5P 模型 [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech
 
 ## Pinout
 
-:::info[原理图 / Schematic]
+:::info[原理图]
 
-Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf)
+Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf>)
 
 :::
 
@@ -44,22 +50,20 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigt
 ### 驱动模式
 
 <Tabs groupId="m5p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
+    <TabItem value="tmc-uart" label="UART 模式" default>
         <ImageView
             src={require('./img/manta-m5p-driver-uart.png').default}
             alt="" width="80%"
         />
     </TabItem>
     <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
         <ImageView
             src={require('./img/manta-m5p-driver-spi.png').default}
             alt="" width="80%"
         />
     </TabItem>
-    <TabItem value="step-dir" label="Step / DIR 模式">
-        A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
+    <TabItem value="step-dir" label="STEP/DIR 模式">
+        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
         <ImageView
             src={require('./img/manta-m5p-driver-step.png').default}
             alt="" width="80%"
@@ -67,17 +71,25 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigt
     </TabItem>
 </Tabs>
 
-### TMC Sensorless
+### TMC 无感归零
+
+使用无感归零时，按图短接对应轴的 DIAG 跳线。使用机械限位开关时，移除该轴的 DIAG 跳线。
 
 <ImageView src={require('./img/manta-m5p-sensorless.png').default} width="80%"/>
 
 ### 驱动电压选择
 
+:::warning
+
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+
+:::
+
 <Tabs groupId="m5p-driver-power">
-    <TabItem value="m5p-power-24" label="使用 24V 电源" default>
+    <TabItem value="m5p-power-24" label="使用 24 V 电源" default>
         <ImageView src={require('./img/manta-m5p-driver-24.png').default} width="80%"/>
     </TabItem>
-    <TabItem value="m5p-power-48" label="使用 48V 电源">
+    <TabItem value="m5p-power-48" label="使用 48 V 电源">
         <ImageView src={require('./img/manta-m5p-driver-48.png').default} width="80%"/>
     </TabItem>
 </Tabs>
@@ -122,11 +134,11 @@ M5P 主板设有两个用途不同的 SD 卡槽：SOC-Card 位于正面，MCU-Ca
 
 ### USB 供电
 
-MANTA M5P通电后，MCU左侧的红灯D22将亮起，表示已通电。当仅使用USB为板供电或通过USB供电时，请将跳线帽插入VUSB。
+主板通电后，MCU 左侧的红色指示灯 D22 亮起。仅在使用 USB 供电时短接 VUSB。
 
 <ImageView src={require('./img/M5P_USB_PS.png').default} width="45%"/>
 
-### DSI / CSI连接
+### DSI / CSI 连接
 
 :::info[需要硬件支持]
 
@@ -156,15 +168,15 @@ DSI / CSI 需要核心板硬件支持
 
 <ImageView src={require('./img/M5P_BLTouch_Wiring.png').default} width="80%"/>
 
-### 温度传感器设置（100K NTC 或 PT1000）
+### 温度传感器设置（$100\,\mathrm{k}\Omega$ NTC 或 PT1000）
 
-当使用100K NTC热敏电阻时，无需插入跳线帽 `TH0` `TH1` 的上拉电阻为 4.7K 0.1%。
+TH0–TH1 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT 跳线帽。上拉电阻为 $4.7\,\mathrm{k}\Omega$（精度 0.1%），Klipper 中使用 `pullup_resistor: 4700`。
 
 :::info[使用 PT1000]
 
-使用PT1000时，需要插入 PT 的跳线帽。此时 `TH0` `TH1` 的上拉电阻为2.2K。
+接 PT1000 时，插上对应的 PT 跳线帽，上拉电阻变为 $2.2\,\mathrm{k}\Omega$。在对应的 Klipper 配置段中设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
 
-这样读取的温度精度将远不如MAX31865读取的精度
+这种接法的测温精度低于使用 MAX31865 模块。
 
 <ImageView src={require('./img/M5P_100K.png').default} width="20%"/>
 
@@ -176,7 +188,7 @@ DSI / CSI 需要核心板硬件支持
 
 ### 接近开关接线
 
-使用 PNP 接近开关
+使用图示的 PNP 接近开关时，短接 `Pull UP` 跳线。
 
 <ImageView src={require('./img/M5P_Proximity-PNP.png').default} width="80%"/>
 
@@ -188,6 +200,12 @@ NPN 接近开关不需要接 `Pull UP` 跳线帽
 
 ## 其他硬件
 
-### Neopixel 
+### NeoPixel
 
 <ImageView src={require('./img/M5P_RGB_Wiring.png').default} width="80%"/>
+
+### LCD 接线（EXP1 / EXP2）
+
+将屏幕的 EXP1 和 EXP2 分别接到主板的同名接口。
+
+<ImageView src={require('./img/manta-m5p-lcd.webp').default} width="80%"/>

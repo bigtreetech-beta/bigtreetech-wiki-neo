@@ -1,37 +1,44 @@
 ---
 sidebar_position: 3
-description: Manta M5P Firmware
+description: Manta M5P firmware configuration
 ---
 
-# Manta M5P Firmware
+# Manta M5P Firmware Configuration
 
-{/* import lib start */}
+## Preparation
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+1. Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
+2. Install Klipper on the host, then follow the [Manta M5P flashing guide](../manta-m5p-firmware-g0b1.md) to build and flash the MCU firmware.
 
-{/* import lib end */}
+## Configure the mainboard connection
 
-## Core Board Firmware
+### USB
 
-Reference Guide for Flashing the System on the Manta M5P with CM4/CM5 Core Boards [Manta Series Core Boards Raspberry CM4/CM5](../manta-core-image-rpi.md)
+Run this command on the host. Set `serial:` in the `[mcu]` section of `printer.cfg` to the full device path for the mainboard.
 
-## Klipper
+```bash
+ls /dev/serial/by-id/*
+```
 
-:::info[Before Start]
+If the board is missing, check that the MCU has started and the firmware was built for USB communication.
 
-Before you begin, you need to install the core board and install the Klipper components on it.
+### USB to CAN bridge
 
-:::
+In bridge mode the board does not appear in `/dev/serial/by-id/`. Connect at least one other working CAN node and fit a 120 ohm termination resistor at each end of the bus.
 
-### Flash Klipper Firmware
+Follow the [Klipper CAN guide](https://www.klipper3d.org/CANBUS.html) to configure `can0` on the host. Check that it is up, then query uninitialized nodes on first connection.
 
-Manta M5P Flash Klipper Firmware Reference [Manta M5P Series Firmware (STM32G0B1)](../manta-m5p-firmware-g0b1.md)
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
 
-### Klipper Configuration File Reference
+The query lists only uninitialized nodes. If it returns multiple UUIDs, check each device against your records, including any known toolboard UUIDs. Do not identify the mainboard by its position in the list.
 
-:::info[Manta M5P Config]
+Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard UUID.
+
+## Klipper configuration examples
+
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
 
 [generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
-
-:::

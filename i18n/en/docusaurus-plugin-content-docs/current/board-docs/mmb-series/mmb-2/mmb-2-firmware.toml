@@ -1,0 +1,700 @@
+[metadata]
+
+[[block]]
+key = "0c48b8ad09edd0e4"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 为 MMB CAN V2.0 编译 Klipper 固件并配置 USB 或 CAN 通信
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Build Klipper firmware for MMB CAN V2.0 and connect it over USB or CAN
+---
+'''
+
+[[block]]
+key = "8694e24bd50d7ad3"
+type = "heading"
+origin = '''
+# MMB CAN V2.0 软件配置
+'''
+translate = '''
+# MMB CAN V2.0 Firmware Configuration
+'''
+
+[[block]]
+key = "b648e7f0fae6001f"
+type = "heading"
+origin = '''
+## 选择连接和烧录方式
+'''
+translate = '''
+## Choose a Connection and Flashing Method
+'''
+
+[[block]]
+key = "c15fc10823fe6268"
+type = "paragraph"
+origin = '''
+先核对板上版本号。MMB CAN V2.0 的 CAN 引脚为 `PD0/PD1`。即使使用 CAN 通信，首次安装 Katapult 或直接写入 Klipper 时也需要 USB 数据线。
+'''
+translate = '''
+Check the board revision first. MMB CAN V2.0 uses `PD0/PD1` for CAN. Even if you use CAN, you need a USB data cable to install Katapult for the first time or flash Klipper directly.
+'''
+
+[[block]]
+key = "2a162dc32fadc201"
+type = "table"
+origin = '''
+| 使用方式 | Klipper 通信接口 | Klipper 启动偏移 |
+| --- | --- | --- |
+| USB 直连，DFU 烧录 | `USB (on PA11/PA12)` | `No bootloader` |
+| CAN 通信，DFU 烧录 | `CAN bus (on PD0/PD1)` | `No bootloader` |
+| CAN 通信，通过 Katapult 更新 | `CAN bus (on PD0/PD1)` | 与 Katapult 的应用起始偏移一致 |
+'''
+translate = '''
+| Method | Klipper communication interface | Klipper bootloader offset |
+| --- | --- | --- |
+| USB, direct DFU flash | `USB (on PA11/PA12)` | `No bootloader` |
+| CAN, direct DFU flash | `CAN bus (on PD0/PD1)` | `No bootloader` |
+| CAN, updates via Katapult | `CAN bus (on PD0/PD1)` | Match the Katapult application offset |
+'''
+
+[[block]]
+key = "20b0b56872137d84"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{20b0b56872137d84-4ffad29a3ff6e8de}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{20b0b56872137d84-4ffad29a3ff6e8de}}
+
+:::
+'''
+
+[[block]]
+key = "20b0b56872137d84-4ffad29a3ff6e8de"
+type = "paragraph"
+origin = '''
+直接写入 `No bootloader` 固件会覆盖已有的 Katapult。要保留 Katapult，请使用下文的 CAN 更新方式。
+'''
+translate = '''
+Flashing a `No bootloader` image directly overwrites Katapult. To keep Katapult, use the CAN update procedure below.
+'''
+
+[[block]]
+key = "89180b79487e7229"
+type = "heading"
+origin = '''
+## 配置 CAN 总线
+'''
+translate = '''
+## Set Up the CAN Bus
+'''
+
+[[block]]
+key = "80c3a86e0b6f29a5"
+type = "paragraph"
+origin = '''
+使用 USB 直连时跳过本节。使用 CAN 时，先将 U2C 等 CAN 适配器接到上位机。断电后连接 CANH 和 CANL，在总线两端各启用一个 120 欧姆终端电阻。仅当 MMB 位于总线末端时短接 `120R`。
+'''
+translate = '''
+Skip this section for USB. For CAN, connect a CAN adapter such as U2C to the host. With power off, connect CANH and CANL and enable one 120-ohm terminator at each end of the bus. Fit the `120R` jumper only if the MMB is at an end.
+'''
+
+[[block]]
+key = "7e83aeb9f4f3e9fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-v2-0-canbus.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-2/img/mmb-can-v2-0-canbus.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "6848cf350d95c967"
+type = "paragraph"
+origin = '''
+以下示例使用 1 Mbit/s。已有 CAN 网络请沿用其速率，确保上位机，Katapult 和 Klipper 一致。使用 ifupdown 的系统可在 `/etc/network/interfaces.d/can0` 中配置：
+'''
+translate = '''
+This example uses 1 Mbit/s. On an existing CAN network, match the host, Katapult and Klipper to the existing bitrate. On systems using ifupdown, configure `/etc/network/interfaces.d/can0` as follows.
+'''
+
+[[block]]
+key = "9a612fab2c9301ca"
+type = "code"
+origin = '''
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 128
+```
+'''
+translate = '''
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 128
+```
+'''
+
+[[block]]
+key = "04dd59c97c905d37"
+type = "paragraph"
+origin = '''
+重启上位机后运行 `ip -details link show can0`，确认接口已启用且速率正确。其他网络管理方式请参考 [Klipper CAN 总线文档](https://www.klipper3d.org/CANBUS.html)。
+'''
+translate = '''
+Restart the host and run `ip -details link show can0`. Check that the interface is up and the bitrate is correct. See [Klipper CAN bus documentation](https://www.klipper3d.org/CANBUS.html) for additional guidance.
+'''
+
+[[block]]
+key = "f6c4febb59d14d49"
+type = "heading"
+origin = '''
+## 进入 DFU 模式
+'''
+translate = '''
+## Enter DFU Mode
+'''
+
+[[block]]
+key = "d99523b1e2aa3db3"
+type = "paragraph"
+origin = '''
+仅在通过 USB 烧录时执行。正常通过 Katapult 更新时跳过此步骤。
+'''
+translate = '''
+Use these steps only for flashing over USB. Skip them for routine Katapult updates.
+'''
+
+[[block]]
+key = "e31a2ff9145d4e04"
+type = "list"
+composite = true
+origin = '''
+{{e31a2ff9145d4e04-8faa3a2dcd0f9bc5}}
+{{e31a2ff9145d4e04-800fa33cbbe3e4b9}}
+'''
+translate = '''
+{{e31a2ff9145d4e04-8faa3a2dcd0f9bc5}}
+{{e31a2ff9145d4e04-800fa33cbbe3e4b9}}
+'''
+
+[[block]]
+key = "e31a2ff9145d4e04-8faa3a2dcd0f9bc5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e31a2ff9145d4e04-8faa3a2dcd0f9bc5-29f7328a8de197f4}}
+'''
+translate = '''
+1. {{e31a2ff9145d4e04-8faa3a2dcd0f9bc5-29f7328a8de197f4}}
+'''
+
+[[block]]
+key = "e31a2ff9145d4e04-8faa3a2dcd0f9bc5-29f7328a8de197f4"
+type = "paragraph"
+origin = '''
+断电后按[硬件说明](./mmb-2-hardware.mdx)设置 `VUSB`。按住 BOOT，连接 USB 数据线并上电，然后松开 BOOT。若已供电，按住 BOOT，按下并松开 RESET，再松开 BOOT。
+'''
+translate = '''
+Disconnect power and set `VUSB` as shown in the [hardware guide](./mmb-2-hardware.mdx). Hold BOOT while connecting the USB data cable and powering up, then release BOOT. If already powered, hold BOOT, press and release RESET, then release BOOT.
+'''
+
+[[block]]
+key = "e31a2ff9145d4e04-800fa33cbbe3e4b9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e31a2ff9145d4e04-800fa33cbbe3e4b9-b341bd530598d28c}}
+'''
+translate = '''
+2. {{e31a2ff9145d4e04-800fa33cbbe3e4b9-b341bd530598d28c}}
+'''
+
+[[block]]
+key = "e31a2ff9145d4e04-800fa33cbbe3e4b9-b341bd530598d28c"
+type = "paragraph"
+origin = '''
+在上位机运行 `lsusb`，确认出现 `0483:df11`。如果多个设备处于 DFU 模式，请先断开其他 DFU 设备，以免写错主板。
+'''
+translate = '''
+Run `lsusb` on the host and look for `0483:df11`. Disconnect any other devices in DFU mode to avoid flashing the wrong board.
+'''
+
+[[block]]
+key = "de7987a96128be15"
+type = "heading"
+origin = '''
+## 首次安装 Katapult（可选）
+'''
+translate = '''
+## Install Katapult for the First Time (Optional)
+'''
+
+[[block]]
+key = "5a4148c4d82d55ad"
+type = "paragraph"
+origin = '''
+仅在需要通过 CAN 更新固件时安装 [Arksine/katapult](https://github.com/Arksine/katapult)（原 CanBoot）。若已有 `~/katapult`，跳过克隆命令。
+'''
+translate = '''
+Install [Arksine/katapult](https://github.com/Arksine/katapult) (formerly CanBoot) only for firmware updates over CAN. Skip the clone command if `~/katapult` already exists.
+'''
+
+[[block]]
+key = "25295551bf625c1b"
+type = "code"
+origin = '''
+```bash
+git clone https://github.com/Arksine/katapult.git ~/katapult
+cd ~/katapult
+make menuconfig
+```
+'''
+translate = '''
+```bash
+git clone https://github.com/Arksine/katapult.git ~/katapult
+cd ~/katapult
+make menuconfig
+```
+'''
+
+[[block]]
+key = "8ad0c98ddb609a62"
+type = "paragraph"
+origin = '''
+选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PD0/PD1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出，在 DFU 模式下执行：
+'''
+translate = '''
+Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PD0/PD1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit, then run these commands in DFU mode.
+'''
+
+[[block]]
+key = "4db520e5214d59a7"
+type = "code"
+origin = '''
+```bash
+make
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+translate = '''
+```bash
+make
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+
+[[block]]
+key = "698ee04b50c50e03"
+type = "paragraph"
+origin = '''
+断电后移除 USB 数据线，按硬件说明切换到外部供电，连接 CAN 后重新上电。
+'''
+translate = '''
+Power off, unplug USB, set up external power as shown in the hardware guide, connect CAN and power up again.
+'''
+
+[[block]]
+key = "3d10ffd24956545e"
+type = "heading"
+origin = '''
+## 编译 Klipper 固件
+'''
+translate = '''
+## Build Klipper Firmware
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae"
+type = "list"
+composite = true
+origin = '''
+{{596cabeb6dbe9fae-aa579e2c975c84a6}}
+{{596cabeb6dbe9fae-80312921bd3e37f2}}
+{{596cabeb6dbe9fae-715245ce85c010de}}
+'''
+translate = '''
+{{596cabeb6dbe9fae-aa579e2c975c84a6}}
+{{596cabeb6dbe9fae-80312921bd3e37f2}}
+{{596cabeb6dbe9fae-715245ce85c010de}}
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-aa579e2c975c84a6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{596cabeb6dbe9fae-aa579e2c975c84a6-91fd98eb62ec5f96}}
+'''
+translate = '''
+1. {{596cabeb6dbe9fae-aa579e2c975c84a6-91fd98eb62ec5f96}}
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-aa579e2c975c84a6-91fd98eb62ec5f96"
+type = "paragraph"
+origin = '''
+勾选 `Enable extra low-level configuration options`。
+'''
+translate = '''
+Select `Enable extra low-level configuration options`.
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-80312921bd3e37f2"
+type = "listItem"
+composite = true
+origin = '''
+2. {{596cabeb6dbe9fae-80312921bd3e37f2-213072d35df59486}}
+'''
+translate = '''
+2. {{596cabeb6dbe9fae-80312921bd3e37f2-213072d35df59486}}
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-80312921bd3e37f2-213072d35df59486"
+type = "paragraph"
+origin = '''
+将 `Micro-controller Architecture` 设为 `STMicroelectronics STM32`，将 `Processor model` 设为 `STM32G0B1`。
+'''
+translate = '''
+Set `Micro-controller Architecture` to `STMicroelectronics STM32` and `Processor model` to `STM32G0B1`.
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-715245ce85c010de"
+type = "listItem"
+composite = true
+origin = '''
+3. {{596cabeb6dbe9fae-715245ce85c010de-0cbd6d8be355825b}}
+'''
+translate = '''
+3. {{596cabeb6dbe9fae-715245ce85c010de-0cbd6d8be355825b}}
+'''
+
+[[block]]
+key = "596cabeb6dbe9fae-715245ce85c010de-0cbd6d8be355825b"
+type = "paragraph"
+origin = '''
+将 `Clock Reference` 设为 `8 MHz crystal`，按页首表格设置通信接口和启动偏移。
+'''
+translate = '''
+Set `Clock Reference` to `8 MHz crystal`. Use the table at the top of this page to set the interface and bootloader offset.
+'''
+
+[[block]]
+key = "6b1100e6592bf77d"
+type = "paragraph"
+origin = '''
+下图为 CAN 配合 8 KiB Katapult 的示例。
+'''
+translate = '''
+This example shows CAN with an 8 KiB Katapult bootloader.
+'''
+
+[[block]]
+key = "a3fe1252f3a5a232"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-can-klipper-config-kc.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-2/img/mmb-can-klipper-config-kc.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "69b0a13c4619d465"
+type = "paragraph"
+origin = '''
+保存退出后运行 `make`。编译成功后会生成 `~/klipper/out/klipper.bin`。下面两种烧录方式只选一种。
+'''
+translate = '''
+Save and exit, then run `make`. The output is `~/klipper/out/klipper.bin`. Choose one of the two flashing methods below.
+'''
+
+[[block]]
+key = "a8ae8d846d97f0af"
+type = "heading"
+origin = '''
+### 通过 DFU 直接写入
+'''
+translate = '''
+### Flash Directly via DFU
+'''
+
+[[block]]
+key = "d0c79d66bb9a93ca"
+type = "paragraph"
+origin = '''
+按上文进入 DFU 模式，然后在上位机执行：
+'''
+translate = '''
+Enter DFU mode as described above, then run the following on the host.
+'''
+
+[[block]]
+key = "e8907d9e76f54382"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+
+[[block]]
+key = "fc32a702aac2f10b"
+type = "paragraph"
+origin = '''
+复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后查询 UUID。
+'''
+translate = '''
+After reset, USB users should run `ls /dev/serial/by-id/` and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and query the UUID.
+'''
+
+[[block]]
+key = "f84327da5c6455b6"
+type = "heading"
+origin = '''
+### 通过 Katapult 更新
+'''
+translate = '''
+### Update via Katapult
+'''
+
+[[block]]
+key = "de6c1a2f6496957e"
+type = "paragraph"
+origin = '''
+打印机空闲并冷却后停止 Klipper。首次安装 Katapult 后，用下方命令查询 MMB 的 UUID。已有可用配置时，可直接使用其中的 `canbus_uuid`。
+'''
+translate = '''
+Wait until the printer is idle and cool, then stop Klipper. After installing Katapult, query the MMB UUID as shown below. For an existing setup, use the `canbus_uuid` from your working configuration.
+'''
+
+[[block]]
+key = "c3d34f12fa115eb9"
+type = "code"
+origin = '''
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+translate = '''
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+
+[[block]]
+key = "bbff719527ea4a04"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[烧录前确认 MMB 的 UUID]
+
+{{bbff719527ea4a04-21cb975da2edf9c9}}
+
+{{bbff719527ea4a04-0412f34b1078635e}}
+
+:::
+'''
+translate = '''
+:::warning[Verify the MMB UUID before flashing]
+
+{{bbff719527ea4a04-21cb975da2edf9c9}}
+
+{{bbff719527ea4a04-0412f34b1078635e}}
+
+:::
+'''
+
+[[block]]
+key = "bbff719527ea4a04-21cb975da2edf9c9"
+type = "paragraph"
+origin = '''
+如果查询到多个 UUID，请勿按显示顺序选择，以免将固件写入其他设备。
+'''
+translate = '''
+If the query returns multiple UUIDs, do not select one by its position in the list. You could flash the wrong device.
+'''
+
+[[block]]
+key = "bbff719527ea4a04-0412f34b1078635e"
+type = "paragraph"
+origin = '''
+首次烧录时，若使用 U2C 等独立 CAN 适配器，可先断电，仅保留适配器和 MMB。确认总线两端各有一个 120 欧姆终端电阻后，重新上电并再次查询。烧录完成后，断电恢复原接线和终端电阻设置。
+'''
+translate = '''
+For the first flash with a dedicated CAN adapter such as a U2C, you can power off and leave only the adapter and MMB connected. Check that each end of the bus has one 120 ohm termination resistor, then power on and repeat the query. After flashing, power off before restoring the original wiring and termination settings.
+'''
+
+[[block]]
+key = "f12f2aa98c9ab234"
+type = "paragraph"
+origin = '''
+将 `YOUR_UUID` 替换为 MMB 的实际 UUID，再执行：
+'''
+translate = '''
+Replace `YOUR_UUID` with the MMB UUID before running this command.
+'''
+
+[[block]]
+key = "0ac30ff7f80d5cad"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
+```
+'''
+translate = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
+```
+'''
+
+[[block]]
+key = "dcfa28be1bad5bbd"
+type = "heading"
+origin = '''
+## 配置 Klipper
+'''
+translate = '''
+## Configure Klipper
+'''
+
+[[block]]
+key = "e158d85f1540f255"
+type = "paragraph"
+origin = '''
+CAN 用户可在上位机执行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询尚未初始化的节点。已由 Klipper 连接的节点不会列出。
+'''
+translate = '''
+For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` on the host to find uninitialized nodes. Nodes already connected to Klipper will not appear.
+'''
+
+[[block]]
+key = "d98130fec90a7327"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中只添加与连接方式对应的一段配置，替换示例中的设备路径或 UUID。
+'''
+translate = '''
+Add only the section for your connection type to `printer.cfg` and replace the example device path or UUID.
+'''
+
+[[block]]
+key = "cf14ee0b579d52fd"
+type = "code"
+origin = '''
+```ini title="USB"
+[mcu MMB]
+serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
+```
+'''
+translate = '''
+```ini title="USB"
+[mcu MMB]
+serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
+```
+'''
+
+[[block]]
+key = "5c4201a2ea8bc22d"
+type = "code"
+origin = '''
+```ini title="CAN"
+[mcu MMB]
+canbus_uuid: YOUR_UUID
+```
+'''
+translate = '''
+```ini title="CAN"
+[mcu MMB]
+canbus_uuid: YOUR_UUID
+```
+'''
+
+[[block]]
+key = "3afddd0e949670b1"
+type = "paragraph"
+origin = '''
+保存后执行 `sudo systemctl restart klipper`。若提示 `MCU 'MMB' unable to connect`，请核对连接方式和设备 ID。CAN 用户还应检查终端电阻，总线速率及 `PD0/PD1` 引脚选择。
+'''
+translate = '''
+Save and run `sudo systemctl restart klipper`. If Klipper reports `MCU 'MMB' unable to connect`, check the connection type and device ID. For CAN, also check termination, bitrate and the `PD0/PD1` pin selection.
+'''
+
+[[block]]
+key = "3c3a7d8b9b8e420c"
+type = "heading"
+origin = '''
+### 配置供料系统
+'''
+translate = '''
+### Configure the Filament System
+'''
+
+[[block]]
+key = "ff58986c90e045d3"
+type = "paragraph"
+origin = '''
+查看 [sample-bigtreetech-mmb-canbus-v2.0.cfg](https://github.com/bigtreetech/MMB/blob/master/Firmware/sample-bigtreetech-mmb-canbus-v2.0.cfg) 确认对应版本的引脚。示例中的 `[ez_driver1]` 等段落用于列出引脚，不能直接作为标准 Klipper 配置加载。
+'''
+translate = '''
+Use [sample-bigtreetech-mmb-canbus-v2.0.cfg](https://github.com/bigtreetech/MMB/blob/master/Firmware/sample-bigtreetech-mmb-canbus-v2.0.cfg) to look up pins for this revision. Sections such as `[ez_driver1]` list pin mappings and cannot be loaded directly by standard Klipper.
+'''
+
+[[block]]
+key = "8f1b0b85621030f0"
+type = "paragraph"
+origin = '''
+使用 [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare) 时，请在安装向导中选择对应的控制板。若向导已生成 MCU 配置，请使用它指定的 MCU 名称，不要重复添加同一块板。
+'''
+translate = '''
+For [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare), select your controller during setup. If the installer has already configured the MCU, use its MCU name and do not add the same board twice.
+'''

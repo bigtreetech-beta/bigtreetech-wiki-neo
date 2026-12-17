@@ -12,6 +12,12 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+
+:::
+
 ## Hardware Dimensions
 
 :::info[STEP File]
@@ -33,7 +39,7 @@ Manta M5P STEP [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech/M
 
 :::info[Schematic]
 
-Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf)
+Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf>)
 
 :::
 
@@ -44,22 +50,20 @@ Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigt
 ### Drive Modes
 
 <Tabs groupId="m5p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart Mode" default>
-        Connecting the Driver Using UART Mode
+    <TabItem value="tmc-uart" label="UART Mode" default>
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-uart.png').default}
             alt="" width="80%"
         />
     </TabItem>
     <TabItem value="tmc-spi" label="SPI Mode">
-        Connecting the Driver Using SPI Mode
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-spi.png').default}
             alt="" width="80%"
         />
     </TabItem>
-    <TabItem value="step-dir" label="Step / DIR Mode">
-        A4988 / DRV8825 jumper cap to short MS0 to MS2 to adjust microstepping
+    <TabItem value="step-dir" label="STEP/DIR Mode">
+        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-step.png').default}
             alt="" width="80%"
@@ -67,17 +71,25 @@ Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](https://github.com/bigt
     </TabItem>
 </Tabs>
 
-### TMC Sensorless
+### TMC Sensorless Homing
+
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-sensorless.png').default} width="80%"/>
 
 ### Selecting the Drive Voltage
 
+:::warning
+
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+
+:::
+
 <Tabs groupId="m5p-driver-power">
-    <TabItem value="m5p-power-24" label="Use 24V PSU" default>
+    <TabItem value="m5p-power-24" label="Use 24 V PSU" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-24.png').default} width="80%"/>
     </TabItem>
-    <TabItem value="m5p-power-48" label="Use 48V PSU">
+    <TabItem value="m5p-power-48" label="Use 48 V PSU">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-48.png').default} width="80%"/>
     </TabItem>
 </Tabs>
@@ -122,7 +134,7 @@ Updating firmware through the MCU-Card requires the factory-installed bootloader
 
 ### USB Power
 
-When the MANTA M5P is powered on, the red LED D22 on the left side of the MCU will light up, indicating that power is on. When powering the board via USB only, or when using USB as the power source, please insert the jumper cap into VUSB.
+The red D22 LED to the left of the MCU lights up when the board has power. Fit the VUSB jumper only when using USB power.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_USB_PS.png').default} width="45%"/>
 
@@ -156,15 +168,15 @@ Before selecting a voltage, please confirm the fan's operating voltage.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_BLTouch_Wiring.png').default} width="80%"/>
 
-### Temperature Sensor Setup (100K NTC or PT1000)
+### Temperature Sensor Setup ($100\,\mathrm{k}\Omega$ NTC or PT1000)
 
-When using a 100K NTC thermistor, there is no need to insert a jumper cap; the pull-up resistors for `TH0` and `TH1` are 4.7K 0.1%.
+For a $100\,\mathrm{k}\Omega$ NTC thermistor on TH0–TH1, remove the corresponding PT jumper. The pull-up is $4.7\,\mathrm{k}\Omega$ (0.1%). Use `pullup_resistor: 4700` in Klipper.
 
 :::info[Use PT1000]
 
-When using a PT1000, you must insert the PT jumper cap. In this case, the pull-up resistors for `TH0` and `TH1` are 2.2K.
+For a PT1000, fit the corresponding PT jumper to select a $2.2\,\mathrm{k}\Omega$ pull-up. Set `sensor_type: PT1000` and `pullup_resistor: 2200` in the corresponding Klipper section.
 
-The temperature reading accuracy in this configuration will be significantly lower than that achieved with the MAX31865.
+This connection is less accurate than a MAX31865 module.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_100K.png').default} width="20%"/>
 
@@ -176,7 +188,7 @@ The temperature reading accuracy in this configuration will be significantly low
 
 ### Proximity Switch Wiring
 
-Using a PNP Proximity Switch
+Fit the `Pull UP` jumper for the PNP proximity switch shown below.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_Proximity-PNP.png').default} width="80%"/>
 
@@ -188,6 +200,12 @@ NPN proximity switches do not require a `Pull-Up` jumper cap.
 
 ## Other Hardware
 
-### Neopixel 
+### NeoPixel
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_RGB_Wiring.png').default} width="80%"/>
+
+### LCD Wiring (EXP1 / EXP2)
+
+Connect EXP1 and EXP2 on the display to the matching headers on the board.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-lcd.webp').default} width="80%"/>

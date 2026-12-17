@@ -2,44 +2,47 @@
 sidebar_position: 10
 ---
 
-# Manta M4P 系列固件 (STM32G0B1)
+# Manta M4P 固件烧录 (STM32G0B1)
 
-使用 `STM32G0B1` MCU 的 Manta M4P
+请先核对 MCU 丝印。以下设置仅适用于 STM32G0B1。若标有 STM32G0B0，请参阅 [M4P 固件配置](./manta-m4p/manta-m4p-firmware.md) 中的型号说明。
 
-{/* import lib start */}
+## 编译 Klipper 固件
 
-{/* import lib end */}
+通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
 
-## 构建固件
-
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
-
-``` shell
+```bash
 cd ~/klipper
+make clean
 make menuconfig
 ```
 
-按照以下选项构建使用 `STM32G0B1` 为 `MCU` 的 `Manta M4P` USB 串口固件
+保留出厂引导程序并使用 microSD 卡更新时，按下表设置。
 
-<ImageView src={require('./img/manta-m4p-make-usb.png').default} alt="manta m4p with g0b1 usb"/>
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+<ImageView src={require('./img/manta-m4p-make-usb.png').default} width="80%"/>
 
-然后使用 `make` 命令来开始编译 Klipper 固件
+按 `Q` 退出，按 `Y` 保存，然后编译。
 
-``` shell
+```bash
 make
 ```
 
-## 写入固件 (Via SD card)
+## 通过 microSD 卡更新
 
-:::warning[MCU-Card 使用条件]
+此方式要求主板保留出厂引导程序。若已覆盖，请先恢复与主板型号和硬件版本匹配的出厂引导程序。
 
-通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
+1. 将 `~/klipper/out/klipper.bin` 复制到 microSD 卡根目录，重命名为 `firmware.bin`。
+2. 正常关闭上位机并断电，将卡插入主板的 `MCU-Card` 卡槽。系统卡留在 `SOC-Card` 中。
+3. 上电并等待更新完成。关机断电后取出固件卡，检查文件是否已改名为 `FIRMWARE.CUR`。若文件名未变，请检查卡槽，文件名和引导程序。
 
-:::
+## 确认连接
 
-1. 从 `~/klipper/out/` 中复制 `klipper.bin` 并且改名为 `firmware.bin`
-2. 复制 `firmware.bin` 到 SD 卡的根目录中
-3. 将 SD 卡插入主板的 MCU-Card 卡槽，不要插入 SOC-Card 卡槽
-4. 给主板通电
+启动上位机后，按所选通信方式配置 [Manta M4P 主板](./manta-m4p/manta-m4p-firmware.md)。

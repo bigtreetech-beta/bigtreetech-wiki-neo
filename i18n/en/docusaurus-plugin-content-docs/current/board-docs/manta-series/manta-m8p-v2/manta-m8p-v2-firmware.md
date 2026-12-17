@@ -1,37 +1,44 @@
 ---
 sidebar_position: 3
-description: Manta M8P V2 固件配置
+description: Manta M8P V2 firmware configuration
 ---
 
-# Manta M8P v2 固件配置
+# Manta M8P V2 Firmware Configuration
 
-{/* import lib start */}
+## Preparation
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+1. Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
+2. Install Klipper on the host, then follow the [Manta M8P V2 flashing guide](../manta-m8p-firmware-h723.md) to build and flash the MCU firmware.
 
-{/* import lib end */}
+## Configure the mainboard connection
 
-## 核心板固件写入
+### USB
 
-Manta M8P v2 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+Run this command on the host. Set `serial:` in the `[mcu]` section of `printer.cfg` to the full device path for the mainboard.
 
-## Klipper
+```bash
+ls /dev/serial/by-id/*
+```
 
-:::info[开始之前]
+If the board is missing, check that the MCU has started and the firmware was built for USB communication.
 
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
+### USB to CAN bridge
 
-:::
+In bridge mode the board does not appear in `/dev/serial/by-id/`. Connect at least one other working CAN node and fit a 120 ohm termination resistor at each end of the bus.
 
-### 写入 Klipper 固件
+Follow the [Klipper CAN guide](https://www.klipper3d.org/CANBUS.html) to configure `can0` on the host. Check that it is up, then query uninitialized nodes on first connection.
 
-Manta M8P v2 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32H723)](../manta-m8p-firmware-h723.md)
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
 
-### Klipper 配置文件参考
+The query lists only uninitialized nodes. If it returns multiple UUIDs, check each device against your records, including any known toolboard UUIDs. Do not identify the mainboard by its position in the list.
 
-:::info[Manta M8P V2 配置文件]
+Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard UUID.
+
+## Klipper configuration examples
+
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
 
 [generic-bigtreetech-manta-m8p-V2_0.cfg](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Firmware/generic-bigtreetech-manta-m8p-V2_0.cfg)
-
-:::

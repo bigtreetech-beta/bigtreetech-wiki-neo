@@ -1,91 +1,55 @@
 ---
 sidebar_position: 10
-description: Manta 系列核心板系统写入
+description: Manta 系列 Raspberry Pi 核心板系统写入
 ---
 
-# Manta 系列核心板 Raspberry CM4/CM5
+# Manta 系列核心板系统写入（Raspberry Pi CM4 / CM5）
 
-{/* import lib start */}
+## 准备工作
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+先确认主板版本支持所用的核心板。Lite 版使用 microSD 卡，带 eMMC 的版本直接写入板载存储。此操作用于安装上位机系统，主板 MCU 固件需单独烧录。
 
-{/* import lib end */}
+在电脑上安装 [Raspberry Pi Imager](https://www.raspberrypi.com/software/)，准备与核心板兼容的[系统镜像](https://www.raspberrypi.com/software/operating-systems/)。使用 eMMC 时还需安装 [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32)（Windows）。
 
-### 在开始之前
+:::warning
 
-:::info[Raspberry Pi Imager]
-
-[Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+写入镜像会清空目标设备。请先备份数据，并按设备名称和容量确认目标盘。
 
 :::
 
-:::info[Raspberry Pi 系统]
+## 连接存储设备
 
-[software/operating-systems](https://www.raspberrypi.com/software/operating-systems/)
+### Lite 版（microSD 卡）
 
-:::
+通过读卡器将 microSD 卡连接到电脑。
 
-:::info[rpiboot]
+### eMMC 版
 
-eMMC 版本需要这个工具来读写 eMMC
+1. 主板断电后，将拨码开关 3（`BOOT` 或 `RPIBOOT`）和 4（`USBOTG`）拨到 `ON`。
+2. 用 USB Type-C 数据线连接主板和电脑，按主板供电要求接通电源。
+3. 运行 `rpiboot`，等待电脑识别出 eMMC 存储设备。
 
-[rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32)
-:::
+## 写入系统
 
-### 写入系统
+1. 打开 Raspberry Pi Imager，选择操作系统。
 
-<Tabs groupId="cm-system-flash">
-    <TabItem value="sd-card" label="使用 SD 卡" default>
-        将 Micro SD 卡通过读卡器插入到电脑, 然后选择系统。
+   <ImageView src={require('./img/cm-flash-1.png').default} width="65%"/>
 
-        <ImageView src={require('./img/cm-flash-1.png').default} width="65%"/>
+2. 如已下载镜像，选择 `Use custom`，打开本地镜像文件。
 
-        选择 `Use custom` 然后选择下载到电脑中的镜像。
+   <ImageView src={require('./img/cm-flash-2.png').default} width="65%"/>
 
-        <ImageView src={require('./img/cm-flash-2.png').default} width="65%"/>
+3. 选择刚才连接的 microSD 卡或 eMMC，确认后开始写入。
 
-        选择需要写入的 Micro SD。然后写入系统镜像。
+   <ImageView src={require('./img/cm-flash-3.png').default} width="65%"/>
 
-        :::warning
+4. 等待写入和校验完成，安全弹出设备。
 
-        写入镜像会格式化 SD 卡内的所有数据。请在格式化前确保数据已备份。
+   <ImageView src={require('./img/cm-flash-4.png').default} width="65%"/>
 
-        :::
+## 启动核心板
 
-        <ImageView src={require('./img/cm-flash-3.png').default} width="65%"/>
+- **Lite**：断电后，将系统卡插入 `SOC-Card`。`MCU-Card` 仅用于更新主板 MCU 固件。
+- **eMMC**：断开主板电源和 USB 连接，将拨码开关 3 和 4 拨回 `OFF`。
 
-        等待系统写入完成
-        
-        <ImageView src={require('./img/cm-flash-4.png').default} width="65%"/>
-    </TabItem>
-    <TabItem value="emmc" label="使用 eMMC">
-        首先将开关的 3 `RPIBOOT` 和 4 `USBOTG` 调整到 `ON` 进入 BOOT 模式
-
-        然后将 Type-C 线连接到电脑。推荐使用外置 24V 电源进行供电。
-
-        使用 `rpiboot` 让 Raspberry Pi 进入 BOOT 模式。这时候 eMMC 会被识别成大容量储存设备。
-        
-        然后使用 Raspberry Pi Imager 选择系统
-
-        <ImageView src={require('./img/cm-flash-1.png').default} width="65%"/>
-
-        选择 `Use custom` 然后选择下载到电脑中的镜像。
-
-        <ImageView src={require('./img/cm-flash-2.png').default} width="65%"/>
-
-        选择需要写入的 eMMC 设备。然后写入系统镜像。
-
-        :::warning
-
-        写入镜像会格式化 eMMC 内的所有数据。请在格式化前确保数据已备份。
-
-        :::
-
-        <ImageView src={require('./img/cm-flash-3.png').default} width="65%"/>
-
-        等待系统写入完成
-        
-        <ImageView src={require('./img/cm-flash-4.png').default} width="65%"/>
-    </TabItem>
-</Tabs>
+重新上电，等待系统启动。

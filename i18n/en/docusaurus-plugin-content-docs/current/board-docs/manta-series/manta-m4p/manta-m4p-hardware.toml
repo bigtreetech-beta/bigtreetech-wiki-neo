@@ -2,6 +2,7 @@
 
 [[block]]
 key = "276f0a843a6fb4bc"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
@@ -17,6 +18,7 @@ description: Manta M4P Hardware
 
 [[block]]
 key = "0a81afdb98a82908"
+type = "heading"
 origin = '''
 # Manta M4P 硬件功能
 '''
@@ -26,6 +28,7 @@ translate = '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -35,6 +38,7 @@ translate = '''
 
 [[block]]
 key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
 origin = '''
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -46,6 +50,7 @@ import TabItem from '@theme/TabItem';
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -54,7 +59,37 @@ translate = '''
 '''
 
 [[block]]
+key = "73c7ebdb40a1afe4"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{73c7ebdb40a1afe4-09f4460bc8e32cb5}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{73c7ebdb40a1afe4-09f4460bc8e32cb5}}
+
+:::
+'''
+
+[[block]]
+key = "73c7ebdb40a1afe4-09f4460bc8e32cb5"
+type = "paragraph"
+origin = '''
+请先断开主板电源和 USB 连接，再接线或调整硬件。切勿带电插拔驱动模块或更改跳线。
+'''
+translate = '''
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+'''
+
+[[block]]
 key = "315c24abe8051454"
+type = "heading"
 origin = '''
 ## 外观尺寸
 '''
@@ -64,23 +99,36 @@ translate = '''
 
 [[block]]
 key = "5d7efebef29bfa72"
+type = "admonition"
+composite = true
 origin = '''
 :::info[STEP 模型]
 
-Manta M4P 模型 [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
+{{5d7efebef29bfa72-3ee49c1036196bfd}}
 
 :::
 '''
 translate = '''
 :::info[STEP File]
 
-Manta M4P STEP [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
+{{5d7efebef29bfa72-3ee49c1036196bfd}}
 
 :::
 '''
 
 [[block]]
+key = "5d7efebef29bfa72-3ee49c1036196bfd"
+type = "paragraph"
+origin = '''
+Manta M4P 模型 [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
+'''
+translate = '''
+Manta M4P STEP [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
+'''
+
+[[block]]
 key = "8003bf1c36428f5e"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_Size.webp').default} width="100%"/>
 '''
@@ -90,6 +138,7 @@ translate = '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
 ## Pinout
 '''
@@ -98,24 +147,37 @@ translate = '''
 '''
 
 [[block]]
-key = "2a549e9405390efa"
+key = "2aef467c1237e96c"
+type = "admonition"
+composite = true
 origin = '''
-:::info[原理图 / Schematic]
+:::info[原理图]
 
-Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf)
+{{2aef467c1237e96c-6bb3fb4f4023e561}}
 
 :::
 '''
 translate = '''
 :::info[Schematic]
 
-Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf)
+{{2aef467c1237e96c-6bb3fb4f4023e561}}
 
 :::
 '''
 
 [[block]]
+key = "2aef467c1237e96c-6bb3fb4f4023e561"
+type = "paragraph"
+origin = '''
+Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
+'''
+translate = '''
+Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
+'''
+
+[[block]]
 key = "5afd085775b897b6"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_Pinout.webp').default} width="100%"/>
 '''
@@ -125,6 +187,7 @@ translate = '''
 
 [[block]]
 key = "8e4b84853b9a1edc"
+type = "heading"
 origin = '''
 ## 步进电机驱动
 '''
@@ -134,6 +197,7 @@ translate = '''
 
 [[block]]
 key = "84c12706bfd494a1"
+type = "heading"
 origin = '''
 ### 驱动模式
 '''
@@ -142,63 +206,146 @@ translate = '''
 '''
 
 [[block]]
-key = "9ffffde26b18b000"
+key = "cecdf18f8232d7ca"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m4p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
-        <ImageView
-            src={require('./img/M4P_TMC_UART_Mode.webp').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
-        <ImageView
-            src={require('./img/M4P_TMC_SPI_Mode.webp').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="Step / dir 模式">
-        A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
-        <ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
-    </TabItem>
+    {{cecdf18f8232d7ca-e9f319687d516de2}}
+    {{cecdf18f8232d7ca-39713fc664dbcefb}}
+    {{cecdf18f8232d7ca-17296d9295bb15fb}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m4p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart Mode" default>
-        Connecting the Driver Using UART Mode
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_UART_Mode.webp').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI Mode">
-        Connecting the Driver Using SPI Mode
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_SPI_Mode.webp').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="Step / dir Mode">
-        A4988 / DRV8825 jumper cap to short MS0 to MS2 to adjust microstepping
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Stepper_Driver.webp').default} width="100%"/>
-    </TabItem>
+    {{cecdf18f8232d7ca-e9f319687d516de2}}
+    {{cecdf18f8232d7ca-39713fc664dbcefb}}
+    {{cecdf18f8232d7ca-17296d9295bb15fb}}
 </Tabs>
 '''
 
 [[block]]
-key = "f9e3d6353217d4c6"
+key = "cecdf18f8232d7ca-e9f319687d516de2"
+type = "tabItem"
+composite = true
 origin = '''
-### TMC Sensorless
+<TabItem value="tmc-uart" label="UART 模式" default>
+    {{cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2}}
+</TabItem>
 '''
 translate = '''
-### TMC Sensorless
+<TabItem value="tmc-uart" label="UART Mode" default>
+    {{cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2}}
+</TabItem>
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/M4P_TMC_UART_Mode.webp').default}
+    alt="" width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_UART_Mode.webp').default}
+    alt="" width="100%"
+/>
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-39713fc664dbcefb"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="tmc-spi" label="SPI 模式">
+    {{cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="tmc-spi" label="SPI Mode">
+    {{cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f}}
+</TabItem>
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/M4P_TMC_SPI_Mode.webp').default}
+    alt="" width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_SPI_Mode.webp').default}
+    alt="" width="100%"
+/>
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-17296d9295bb15fb"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR 模式">
+    {{cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316}}
+    {{cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR Mode">
+    {{cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316}}
+    {{cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b}}
+</TabItem>
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316"
+type = "paragraph"
+origin = '''
+使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+'''
+translate = '''
+For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+'''
+
+[[block]]
+key = "cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Stepper_Driver.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "6f304dbd17652788"
+type = "heading"
+origin = '''
+### TMC 无感归零
+'''
+translate = '''
+### TMC Sensorless Homing
+'''
+
+[[block]]
+key = "0ec527901471ebbf"
+type = "paragraph"
+origin = '''
+使用无感归零时，按图短接对应轴的 DIAG 跳线。使用机械限位开关时，移除该轴的 DIAG 跳线。
+'''
+translate = '''
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 '''
 
 [[block]]
 key = "0d1a156eddd7ab34"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_TMC_DIAG_Mode.webp').default} width="100%"/>
 '''
@@ -208,6 +355,7 @@ translate = '''
 
 [[block]]
 key = "789c47646d1277e3"
+type = "heading"
 origin = '''
 ### 驱动电压选择
 '''
@@ -216,30 +364,104 @@ translate = '''
 '''
 
 [[block]]
-key = "d24585fba284b561"
+key = "0d27e34a5de34052"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+
+:::
+'''
+
+[[block]]
+key = "0d27e34a5de34052-7dfbb764b2a6b66e"
+type = "paragraph"
+origin = '''
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+'''
+translate = '''
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+'''
+
+[[block]]
+key = "a9a48c4fcfaba791"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m4p-driver-power">
-    <TabItem value="m4p-power-24" label="使用 24V 电源" default>
-        <ImageView src={require('./img/M4P_driver_24.webp').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m4p-power-48" label="使用 48V 电源">
-        <ImageView src={require('./img/M4P_driver_48.webp').default} width="100%"/>
-    </TabItem>
+    {{a9a48c4fcfaba791-6433f06c3d545b03}}
+    {{a9a48c4fcfaba791-e914a10921289d4d}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m4p-driver-power">
-    <TabItem value="m4p-power-24" label="Use 24V PSU" default>
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_24.webp').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m4p-power-48" label="Use 48V PSU">
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_48.webp').default} width="100%"/>
-    </TabItem>
+    {{a9a48c4fcfaba791-6433f06c3d545b03}}
+    {{a9a48c4fcfaba791-e914a10921289d4d}}
 </Tabs>
 '''
 
 [[block]]
+key = "a9a48c4fcfaba791-6433f06c3d545b03"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m4p-power-24" label="使用 24 V 电源" default>
+    {{a9a48c4fcfaba791-6433f06c3d545b03-a65d9e042ce996f9}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m4p-power-24" label="Use 24 V PSU" default>
+    {{a9a48c4fcfaba791-6433f06c3d545b03-a65d9e042ce996f9}}
+</TabItem>
+'''
+
+[[block]]
+key = "a9a48c4fcfaba791-6433f06c3d545b03-a65d9e042ce996f9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M4P_driver_24.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_24.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "a9a48c4fcfaba791-e914a10921289d4d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m4p-power-48" label="使用 48 V 电源">
+    {{a9a48c4fcfaba791-e914a10921289d4d-4908ec77433fa34e}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m4p-power-48" label="Use 48 V PSU">
+    {{a9a48c4fcfaba791-e914a10921289d4d-4908ec77433fa34e}}
+</TabItem>
+'''
+
+[[block]]
+key = "a9a48c4fcfaba791-e914a10921289d4d-4908ec77433fa34e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M4P_driver_48.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_48.webp').default} width="100%"/>
+'''
+
+[[block]]
 key = "7d5aea2fd0230b62"
+type = "heading"
 origin = '''
 ## 核心板
 '''
@@ -249,6 +471,7 @@ translate = '''
 
 [[block]]
 key = "e39b9cab04b56574"
+type = "heading"
 origin = '''
 ### 核心板安装
 '''
@@ -258,29 +481,74 @@ translate = '''
 
 [[block]]
 key = "f7c2a29ca7e9e5ae"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m4p-cm">
-    <TabItem value="m4p-cm-rpi" label="使用树莓派 CM4/CM5" default>
-        <ImageView src={require('./img/m4p_cm_rpi.webp').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m4p-cm-cb" label="使用 CB1/CB2">
-        <ImageView src={require('./img/m4p_cm_cb.webp').default} width="100%"/>
-    </TabItem>
+    {{f7c2a29ca7e9e5ae-03e6e87a00143eb4}}
+    {{f7c2a29ca7e9e5ae-8b5394cb0dacb29a}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m4p-cm">
-    <TabItem value="m4p-cm-rpi" label="Use RPI CM4/CM5" default>
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/m4p_cm_rpi.webp').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m4p-cm-cb" label="Use CB1/CB2">
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/m4p_cm_cb.webp').default} width="100%"/>
-    </TabItem>
+    {{f7c2a29ca7e9e5ae-03e6e87a00143eb4}}
+    {{f7c2a29ca7e9e5ae-8b5394cb0dacb29a}}
 </Tabs>
 '''
 
 [[block]]
+key = "f7c2a29ca7e9e5ae-03e6e87a00143eb4"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m4p-cm-rpi" label="使用树莓派 CM4/CM5" default>
+    {{f7c2a29ca7e9e5ae-03e6e87a00143eb4-2ee3c47e213ba9bf}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m4p-cm-rpi" label="Use RPI CM4/CM5" default>
+    {{f7c2a29ca7e9e5ae-03e6e87a00143eb4-2ee3c47e213ba9bf}}
+</TabItem>
+'''
+
+[[block]]
+key = "f7c2a29ca7e9e5ae-03e6e87a00143eb4-2ee3c47e213ba9bf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m4p_cm_rpi.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/m4p_cm_rpi.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f7c2a29ca7e9e5ae-8b5394cb0dacb29a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m4p-cm-cb" label="使用 CB1/CB2">
+    {{f7c2a29ca7e9e5ae-8b5394cb0dacb29a-3ad93e48a28707a8}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m4p-cm-cb" label="Use CB1/CB2">
+    {{f7c2a29ca7e9e5ae-8b5394cb0dacb29a-3ad93e48a28707a8}}
+</TabItem>
+'''
+
+[[block]]
+key = "f7c2a29ca7e9e5ae-8b5394cb0dacb29a-3ad93e48a28707a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m4p_cm_cb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/m4p_cm_cb.webp').default} width="100%"/>
+'''
+
+[[block]]
 key = "843b31d6625103f4"
+type = "heading"
 origin = '''
 ### SD 卡接口
 '''
@@ -290,6 +558,7 @@ translate = '''
 
 [[block]]
 key = "0a6eb7048b5f7683"
+type = "paragraph"
 origin = '''
 M4P 主板设有两个用途不同的 SD 卡槽。下图标注主板背面的卡槽位置，SOC-Card 与 MCU-Card 相邻；不同硬件版本请以实物丝印为准。
 '''
@@ -299,6 +568,7 @@ The M4P motherboard has two SD card slots with different purposes. The image bel
 
 [[block]]
 key = "fcbd6e82f043dfd1"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/manta-m4p-sd-cards.webp').default}
@@ -314,6 +584,7 @@ translate = '''
 
 [[block]]
 key = "aecc69e4d412c78f"
+type = "table"
 origin = '''
 | 卡槽 | 用途 |
 | --- | --- |
@@ -329,23 +600,36 @@ translate = '''
 
 [[block]]
 key = "3e8e61d102c70216"
+type = "admonition"
+composite = true
 origin = '''
 :::warning[MCU-Card 使用条件]
 
-通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
+{{3e8e61d102c70216-d30b71613d3b9295}}
 
 :::
 '''
 translate = '''
 :::warning[MCU-Card Requirements]
 
-Updating firmware through the MCU-Card requires the factory-installed bootloader to remain on the motherboard. If the bootloader is erased or overwritten, this slot cannot perform firmware updates. First restore the factory bootloader for this board model and hardware revision by another flashing method.
+{{3e8e61d102c70216-d30b71613d3b9295}}
 
 :::
 '''
 
 [[block]]
+key = "3e8e61d102c70216-d30b71613d3b9295"
+type = "paragraph"
+origin = '''
+通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
+'''
+translate = '''
+Updating firmware through the MCU-Card requires the factory-installed bootloader to remain on the motherboard. If the bootloader is erased or overwritten, this slot cannot perform firmware updates. First restore the factory bootloader for this board model and hardware revision by another flashing method.
+'''
+
+[[block]]
 key = "c7d9300721ad6579"
+type = "heading"
 origin = '''
 ### USB 供电
 '''
@@ -354,16 +638,18 @@ translate = '''
 '''
 
 [[block]]
-key = "e635417f55d116e6"
+key = "cfc4dfd5a8881867"
+type = "paragraph"
 origin = '''
-M4P 开机后，主板右下侧的红色 LED1 会亮起，表示电源正常。板中间的 J8 是电源选择端子，只有当type-C USB用于向主板供电或USB用于外部供电时，才需要短接。type-C的信号连接到 SoC，仅在写入 CM4 eMMC 版本的操作系统映像时使用。
+主板通电后，右下方的红色 LED1 亮起。仅在通过 USB 给主板供电或向外供电时短接 J8。USB Type-C 的数据线连接核心板，可用于写入 CM4 的 eMMC。
 '''
 translate = '''
-After powering on the M4P, the red LED1 in the lower-right corner of the motherboard will light up, indicating that the power supply is functioning normally. J8, located in the center of the board, is the power selection terminal; it needs to be shorted only when the Type-C USB port is used to power the motherboard or when an external power supply is used. The Type-C signal connects to the SoC and is used only when writing the operating system image to the CM4 eMMC.
+The red LED1 at the lower right lights up when the board has power. Fit J8 only to supply or draw power via USB. The USB Type-C data lines connect to the compute module for flashing the CM4 eMMC.
 '''
 
 [[block]]
 key = "44c8a4cefae7189a"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_TYPE_C.webp').default} width="45%"/>
 '''
@@ -373,6 +659,7 @@ translate = '''
 
 [[block]]
 key = "a62d8ea83468b386"
+type = "heading"
 origin = '''
 ### GPIO（40 Pin）
 '''
@@ -382,6 +669,7 @@ translate = '''
 
 [[block]]
 key = "dc4654be2c6721e2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m4p-40pin-gpio.webp').default} width="50%"/>
 '''
@@ -390,9 +678,10 @@ translate = '''
 '''
 
 [[block]]
-key = "cd538146be940bbc"
+key = "e306383a2331c15e"
+type = "heading"
 origin = '''
-### DSI / CSI连接
+### DSI / CSI 连接
 '''
 translate = '''
 ### DSI / CSI Connect
@@ -400,23 +689,36 @@ translate = '''
 
 [[block]]
 key = "cefaef288862944c"
+type = "admonition"
+composite = true
 origin = '''
 :::info[需要硬件支持]
 
-DSI / CSI 需要核心板硬件支持
+{{cefaef288862944c-2d1bf50a9f250034}}
 
 :::
 '''
 translate = '''
 :::info[Require Hardware Support]
 
-DSI / CSI Require Hardware Support
+{{cefaef288862944c-2d1bf50a9f250034}}
 
 :::
 '''
 
 [[block]]
+key = "cefaef288862944c-2d1bf50a9f250034"
+type = "paragraph"
+origin = '''
+DSI / CSI 需要核心板硬件支持
+'''
+translate = '''
+DSI / CSI Require Hardware Support
+'''
+
+[[block]]
 key = "e6773048f5aa0012"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_DSI_CSI_Wiring.webp').default} width="100%"/>
 '''
@@ -426,6 +728,7 @@ translate = '''
 
 [[block]]
 key = "532c1255ca84a6db"
+type = "heading"
 origin = '''
 ### SPI 显示器
 '''
@@ -435,6 +738,7 @@ translate = '''
 
 [[block]]
 key = "a0baf768f1bb0930"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_SPI_Display_Wiring.webp').default} width="100%"/>
 '''
@@ -444,6 +748,7 @@ translate = '''
 
 [[block]]
 key = "acf51ab86a823e47"
+type = "heading"
 origin = '''
 ## 传感器
 '''
@@ -453,6 +758,7 @@ translate = '''
 
 [[block]]
 key = "71790fc35f3e9f03"
+type = "heading"
 origin = '''
 ### BLTouch
 '''
@@ -462,6 +768,7 @@ translate = '''
 
 [[block]]
 key = "db3095e2aa07bf82"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_BLTouch_Wiring.webp').default} width="60%"/>
 '''
@@ -470,16 +777,18 @@ translate = '''
 '''
 
 [[block]]
-key = "faa3fd58232cf069"
+key = "20041f51226e5d0b"
+type = "heading"
 origin = '''
-### ADXL 345
+### ADXL345
 '''
 translate = '''
-### ADXL 345
+### ADXL345
 '''
 
 [[block]]
 key = "da67cf92be29ac58"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_ADXL345.webp').default} width="60%"/>
 '''
@@ -489,6 +798,7 @@ translate = '''
 
 [[block]]
 key = "23b96587b2ba5ff3"
+type = "heading"
 origin = '''
 ## 其他硬件
 '''
@@ -497,19 +807,51 @@ translate = '''
 '''
 
 [[block]]
-key = "94803a519ba22631"
+key = "faecd5f770b86812"
+type = "heading"
 origin = '''
-### Neopixel 
+### NeoPixel
 '''
 translate = '''
-### Neopixel 
+### NeoPixel
 '''
 
 [[block]]
 key = "28213d6a87f2277b"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_RGB_Wiring.webp').default} width="80%"/>
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_RGB_Wiring.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "e9ac2c6b823fe744"
+type = "heading"
+origin = '''
+### LCD 接线（EXP1 / EXP2）
+'''
+translate = '''
+### LCD Wiring (EXP1 / EXP2)
+'''
+
+[[block]]
+key = "800957f5bbe1a189"
+type = "paragraph"
+origin = '''
+将屏幕的 EXP1 和 EXP2 分别接到主板的同名接口。
+'''
+translate = '''
+Connect EXP1 and EXP2 on the display to the matching headers on the board.
+'''
+
+[[block]]
+key = "6e4f9ef6de5d01b3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/manta-m4p-lcd.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/manta-m4p-lcd.webp').default} width="80%"/>
 '''

@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# Manta M8P v1 硬件功能
+# Manta M8P V1 硬件功能
 
 {/* import lib start */}
 
@@ -11,13 +11,19 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+请先断开主板电源和 USB 连接，再接线或调整硬件。切勿带电插拔驱动模块或更改跳线。
+
+:::
+
 ## 外观尺寸
 
 :::info[STEP 模型]
 
-Manta M8P v1.0 模型 [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
+Manta M8P V1.0 模型 [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
 
-Manta M8P v1.1 模型 [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
+Manta M8P V1.1 模型 [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
 
 :::
 
@@ -32,32 +38,32 @@ Manta M8P v1.1 模型 [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/b
 
 ## Pinout
 
-:::info[原理图 / Schematic]
+:::info[原理图]
 
-Manta M8P v1.0 原理图 [BIGTREETECH MANTA M8P V1.0-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf)
+Manta M8P V1.0 原理图 [BIGTREETECH MANTA M8P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf>)
 
-Manta M8P v1.1 原理图 [BIGTREETECH MANTA M8P V1.1-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf)
+Manta M8P V1.1 原理图 [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf>)
 
 :::
 
 <Tabs groupId="m8p-pinout">
-    <TabItem value="m8p-pinout-1_1" label="Manta M8P v1.1" default>
+    <TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
         <ImageView src={require('./img/M8P_pinout-v1_1.png').default} width="100%"/>
     </TabItem>
-    <TabItem value="m8p-pinout-1_0" label="Manta M8P v1.0">
+    <TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
         <ImageView src={require('./img/M8P_pinout-v1_0.png').default} width="100%"/>
     </TabItem>
 </Tabs>
 
-:::info[Manta M8P V1.1 增加了功能]
+:::info[Manta M8P V1.1 新增功能]
 
-CAN接口（2引脚*2 XH2.54）
+CAN 接口（两个 2 针 XH2.54 接口）
 
-USB端口功能选择（UART到USB，USB OTG）
+USB 端口功能选择（UART 转 USB 或 USB OTG）
 
-Pi FAN（由GPIO26控制）
+Pi FAN（由 GPIO26 控制）
 
-FAN4成为2线CNC风扇。
+FAN4 改为两线可控风扇接口。
 
 <ImageView src={require('./img/M8P_Add_Func1.png').default} width="80%"/>
 
@@ -67,7 +73,7 @@ FAN4成为2线CNC风扇。
 
 ### USB 供电
 
-M8P主板通电后，MCU左侧的D32红灯亮起，表示电源正常。电路板中间的VUSB是电源选择端子。只有在使用USB向主板供电或需要通过USB供电时，才需要使用跳线将其短路。
+主板通电后，MCU 左侧的红色指示灯 D32 亮起。仅在通过 USB 给主板供电或向外供电时短接 VUSB。
 
 <ImageView src={require('./img/M8P_USB_PS.png').default} width="80%"/>
 
@@ -81,13 +87,15 @@ M8P主板通电后，MCU左侧的D32红灯亮起，表示电源正常。电路�
 
 <ImageView src={require('./img/M8P_spi.png').default} width="80%"/>
 
-#### TMC Sensorless
+#### TMC 无感归零
+
+使用无感归零时，按图短接对应轴的 DIAG 跳线。使用机械限位开关时，移除该轴的 DIAG 跳线。
 
 <ImageView src={require('./img/M8P_Dri_sensorless.png').default} width="80%"/>
 
 #### 仅使用 STEP/DIR 驱动
 
-A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
+使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
 
 :::info[已知问题]
 
@@ -99,11 +107,17 @@ A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
 
 ### 驱动电压选择
 
+:::warning
+
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+
+:::
+
 <Tabs groupId="m8p-driver-power">
-    <TabItem value="m8p-power-24" label="使用 24V 电源" default>
+    <TabItem value="m8p-power-24" label="使用 24 V 电源" default>
         <ImageView src={require('./img/M8P_driver_24.png').default} width="80%"/>
     </TabItem>
-    <TabItem value="m8p-power-48" label="使用 48V 电源">
+    <TabItem value="m8p-power-48" label="使用 48 V 电源">
         <ImageView src={require('./img/M8P_driver_48.png').default} width="80%"/>
     </TabItem>
 </Tabs>
@@ -151,19 +165,19 @@ M8P V1.0 与 V1.1 均设有两个用途不同的 microSD 卡槽，且卡槽位�
 
 <ImageView src={require('./img/M8P_fan.png').default} width="60%"/>
 
-### PWM 风扇接线（4Pin）
+### PWM 风扇接线（4 Pin）
 
 <ImageView src={require('./img/M8P_4_pin_pwm.png').default} width="60%"/>
 
-### 温度传感器设置（100K NTC 或 PT1000）
+### 温度传感器设置（$100\,\mathrm{k}\Omega$ NTC 或 PT1000）
 
-当使用100K NTC热敏电阻时，无需插入跳线帽 `TH0` `TH1` `TH2` `TH3` 的上拉电阻为 4.7K 0.1%。
+TH0–TH3 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT 跳线帽。上拉电阻为 $4.7\,\mathrm{k}\Omega$（精度 0.1%），Klipper 中使用 `pullup_resistor: 4700`。
 
 :::info
 
-使用PT1000时，需要插入 PT 的跳线帽。此时 `TH0` `TH1` `TH2` `TH3` 的上拉电阻为2.2K。
+接 PT1000 时，插上对应的 PT 跳线帽，上拉电阻变为 $2.2\,\mathrm{k}\Omega$。在对应的 Klipper 配置段中设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
 
-这样读取的温度精度将远不如MAX31865读取的精度
+这种接法的测温精度低于使用 MAX31865 模块。
 
 <ImageView src={require('./img/M8P_pt1000.png').default} width="30%"/>
 
@@ -190,13 +204,13 @@ M8P V1.0 与 V1.1 均设有两个用途不同的 microSD 卡槽，且卡槽位�
 
 使用加速度计参考 Klipper [Measuring_Resonances](https://www.klipper3d.org/Measuring_Resonances.html)
 
-Manta M8P ADXL 345 配置文件参考 [Manta M8P ADXL 配置文件](./manta-m8p-v1-firmware.md)
+请参阅 [Manta M8P V1 固件配置](./manta-m8p-v1-firmware.md#adxl345) 中的 ADXL345 示例。
 
 :::
 
 <ImageView src={require('./img/M8P_ADXL345.png').default} width="80%"/>
 
-### Neopixel
+### NeoPixel
 
 <ImageView src={require('./img/M8P_RGB.png').default} width="80%"/>
 
@@ -217,3 +231,15 @@ DSI/CSI 需要核心板硬件支持
 :::
 
 <ImageView src={require('./img/M8P_DSI.png').default} width="80%"/>
+
+### LCD 接线（EXP1 / EXP2）
+
+将屏幕的 EXP1 和 EXP2 分别接到主板的同名接口。
+
+<ImageView src={require('./img/manta-m8p-v1-lcd.webp').default} width="80%"/>
+
+### Relay V1.2 继电器模块
+
+断电后，按图连接主板与 Relay V1.2 的控制线。
+
+<ImageView src={require('./img/manta-m8p-v1-relay.webp').default} width="80%"/>

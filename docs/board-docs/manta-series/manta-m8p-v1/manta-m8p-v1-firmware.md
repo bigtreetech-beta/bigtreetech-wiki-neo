@@ -1,8 +1,9 @@
 ---
 sidebar_position: 3
+description: Manta M8P V1 固件配置
 ---
 
-# Manta M8P v1 固件配置
+# Manta M8P V1 固件配置
 
 {/* import lib start */}
 
@@ -11,34 +12,60 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
-## 核心板固件写入
+## 准备工作
 
-Manta M8P v2 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+1. 安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+2. 在上位机安装 Klipper，然后按 [Manta M8P V1 烧录指南](../manta-m8p-firmware-g0b1.md) 编译并写入主板固件。
 
-## Klipper
+## 配置主板连接
 
-:::info[开始之前]
+### USB
 
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
+在上位机运行以下命令，将主板的完整设备路径填入 `printer.cfg` 中 `[mcu]` 的 `serial:`。
 
-:::
+```bash
+ls /dev/serial/by-id/*
+```
 
-### 写入 Klipper 固件
+若未找到主板，请检查 MCU 是否已启动，编译时是否选择了 USB 通信。
 
-Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](../manta-m8p-firmware-g0b1.md)
+### USB 转 CAN 桥接（仅 V1.1）
 
-### Klipper 配置文件参考
+桥接模式下，主板不会出现在 `/dev/serial/by-id/` 中。总线上至少还需一个正常工作的 CAN 节点，并在总线两端各接一个 120 欧姆终端电阻。
+
+按 [Klipper CAN 配置说明](https://www.klipper3d.org/CANBUS.html) 设置上位机的 `can0`。确认接口已启用，首次连接时查询未初始化的节点。
+
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+
+查询结果只列出未初始化的节点。若有多个 UUID，请对照已记录的工具板 UUID，逐一核对设备。请勿按显示顺序判断主板的 UUID。
+
+在 `[mcu]` 中删除 `serial:`，将 `canbus_uuid:` 设为已确认的主板 UUID。
+
+## Klipper 配置参考
+
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
 
 <Tabs groupId="m8p-version-config">
-    <TabItem value="m8p-v1_1" label="Manta M8P v1.1" default>
-        ``` klipper_cfg title="printer.cfg"
-        # This file contains common pin mappings for the BIGTREETECH Manta M8P V1.1
-        # To use this config, the firmware should be compiled for the
-        # STM32G0B1 with a "8KiB bootloader" and USB communication.
+    <TabItem value="m8p-v1-1" label="Manta M8P V1.1" default>
 
-        # See docs/Config_Reference.md for a description of parameters.
+        [下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
 
-        # Motor1
+        若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
+
+        <details>
+            <summary>查看完整的 printer.cfg 示例</summary>
+
+        ```ini title="printer.cfg"
+        ; This file contains common pin mappings for the BIGTREETECH Manta M8P V1.1
+        ; To use this config, the firmware should be compiled for the
+        ; STM32G0B1 with a "8KiB bootloader" and USB communication.
+
+        ; See docs/Config_Reference.md for a description of parameters.
+
+        ; Motor1
         [stepper_x]
         step_pin: PE2
         dir_pin: PB4
@@ -50,7 +77,7 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         position_max: 235
         homing_speed: 50
 
-        # Motor2
+        ; Motor2
         [stepper_y]
         step_pin: PF12
         dir_pin: PF11
@@ -62,7 +89,7 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         position_max: 235
         homing_speed: 50
 
-        # Motor3
+        ; Motor3
         [stepper_z]
         step_pin: PD7
         dir_pin: !PD6
@@ -77,18 +104,18 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        # Motor4
-        # The M8P only has 4 heater outputs which leaves an extra stepper
-        # This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        # or other accesory such as an MMU
-        #[stepper_]
-        #step_pin: PD3
-        #dir_pin: PD2
-        #enable_pin: !PD5
-        #endstop_pin: ^PC0
-        #...
+        ; Motor4
+        ; The M8P only has 4 heater outputs which leaves an extra stepper
+        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
+        ; or other accesory such as an MMU
+        ;[stepper_]
+        ;step_pin: PD3
+        ;dir_pin: PD2
+        ;enable_pin: !PD5
+        ;endstop_pin: ^PC0
+        ;...
 
-        # Motor5
+        ; Motor5
         [extruder]
         step_pin: PC9
         dir_pin: PC8
@@ -107,359 +134,40 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         min_temp: 0
         max_temp: 250
 
-        # End-Stop 5
-        #[filament_switch_sensor material_0]
-        #switch_pin: PC1
+        ; End-Stop 5
+        ;[filament_switch_sensor material_0]
+        ;switch_pin: PC1
 
-        # Motor6
-        #[extruder1]
-        #step_pin: PA10
-        #dir_pin: PA14
-        #enable_pin: !PA15 
-        #heater_pin: PB5 # HE1 
-        #sensor_pin: PA2 # T1
-        #...
+        ; Motor6
+        ;[extruder1]
+        ;step_pin: PA10
+        ;dir_pin: PA14
+        ;enable_pin: !PA15
+        ;heater_pin: PB5 # HE1
+        ;sensor_pin: PA2 # T1
+        ;...
 
-        # End-Stop 6
-        #[filament_switch_sensor material_1]
-        #switch_pin: PC2
+        ; End-Stop 6
+        ;[filament_switch_sensor material_1]
+        ;switch_pin: PC2
 
-        # Motor7
-        #[extruder2]
-        #step_pin: PD11
-        #dir_pin: PD9
-        #enable_pin: !PD15
-        #heater_pin: PB6 # HE2
-        #sensor_pin: PA3 # T2
-        #...
+        ; Motor7
+        ;[extruder2]
+        ;step_pin: PD11
+        ;dir_pin: PD9
+        ;enable_pin: !PD15
+        ;heater_pin: PB6 # HE2
+        ;sensor_pin: PA3 # T2
+        ;...
 
-        # Motor8
-        #[extruder3]
-        #step_pin: PD8
-        #dir_pin: PC6
-        #enable_pin: !PC7
-        #heater_pin: PE1 # HE3
-        #sensor_pin: PA4 # T3
-        #...
-
-        [heater_bed]
-        heater_pin: PB7
-        sensor_pin: PA0 # TB 
-        sensor_type: ATC Semitec 104GT-2
-        control: watermark
-        min_temp: 0
-        max_temp: 130
-
-        # Fan0
-        [fan]
-        pin: PE6 
-
-        # Fan1
-        #[heater_fan fan1]
-        #pin: PE0
-
-        # Fan2
-        #[heater_fan fan2]
-        #pin: PC12
-
-        # Fan3
-        #[heater_fan fan3]
-        #pin: PE5
-
-        # Fan4
-        #[heater_fan fan4]
-        #pin: PE4 
-        #tachometer_pin: PC13
-
-        # Fan5
-        #[heater_fan fan5]
-        #pin: PB8
-        #tachometer_pin: PC14
-
-        # Fan6
-        #[heater_fan fan6]
-        #pin: PB9
-        #tachometer_pin: PC15
-
-        [mcu]
-        serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
-
-        [printer]
-        kinematics: cartesian
-        max_velocity: 300
-        max_accel: 3000
-        max_z_velocity: 5
-        max_z_accel: 100
-
-        ########################################
-        # TMC2209 configuration
-        ########################################
-
-        # Motor1
-        #[tmc2209 stepper_x]
-        #uart_pin: PC10
-        ##diag_pin: PF3 
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor2
-        #[tmc2209 stepper_y]
-        #uart_pin: PF13
-        ##diag_pin: PF4
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor3
-        #[tmc2209 stepper_z]
-        #uart_pin: PF9
-        ##diag_pin: PF5
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
-
-        # Motor4
-        #[tmc2209 stepper_]
-        #uart_pin: PD4
-        ##diag_pin: PC0
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
-
-        # Motor5
-        #[tmc2209 extruder]
-        #uart_pin: PD0
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor6
-        #[tmc2209 extruder1]
-        #uart_pin: PF8
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor7
-        #[tmc2209 extruder2]
-        #uart_pin: PD14
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor8
-        #[tmc2209 extruder3]
-        #uart_pin: PD10
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        ########################################
-        # TMC2130 configuration
-        ########################################
-
-        # Motor1
-        #[tmc2130 stepper_x]
-        #cs_pin: PC10
-        #spi_bus: spi1
-        ##diag1_pin: PF3
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor2
-        #[tmc2130 stepper_y]
-        #cs_pin: PF13
-        #spi_bus: spi1
-        ##diag1_pin: PF4
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor3
-        #[tmc2130 stepper_z]
-        #cs_pin: PF9
-        #spi_bus: spi1
-        ##diag1_pin: PF5
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
-
-        # Motor4
-        #[tmc2130 stepper_]
-        #cs_pin: PD4
-        #spi_bus: spi1
-        ##diag1_pin: PC0
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor5
-        #[tmc2130 extruder]
-        #cs_pin: PD0
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor6
-        #[tmc2130 extruder1]
-        #cs_pin: PF8
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor7
-        #[tmc2130 extruder2]
-        #cs_pin: PD14
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        # Motor8
-        #[tmc2130 extruder3]
-        #cs_pin: PD10
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
-
-        [board_pins]
-        aliases:
-            # EXP1 header
-            EXP1_1=PE9, EXP1_2=PE10,
-            EXP1_3=PE11, EXP1_4=PE12,
-            EXP1_5=PE13, EXP1_6=PE14,    # Slot in the socket on this side
-            EXP1_7=PE15, EXP1_8=PB10,
-            EXP1_9=<GND>, EXP1_10=<5V>,
-
-            # EXP2 header
-            EXP2_1=PB14, EXP2_2=PB13,
-            EXP2_3=PF7, EXP2_4=PB12,
-            EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
-            EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
-
-        # See the sample-lcd.cfg file for definitions of common LCD displays.
-
-        #[bltouch]
-        #sensor_pin: PB2
-        #control_pin: PB1
-
-        # Proximity switch
-        #[probe]
-        #pin: PF6
-
-        #[output_pin ps_on_pin]
-        #pin: PC3
-
-        #[neopixel my_neopixel_1]
-        #pin: PA9
-
-        #[neopixel my_neopixel_2]
-        #pin: PB15
-
-        # [hall_filament_width_sensor]
-        # adc1: PC5
-        # adc2: PB0
-        ```
-    </TabItem>
-    <TabItem value="m8p-v1_0" label="Manta M8P v1.0">
-        ``` klipper_cfg title="printer.cfg"
-        # This file contains common pin mappings for the BIGTREETECH Manta M8P
-        # To use this config, the firmware should be compiled for the
-        # STM32G0B1 with a "8KiB bootloader" and USB communication.
-
-        # See docs/Config_Reference.md for a description of parameters.
-
-        # Motor1
-        [stepper_x]
-        step_pin: PE2
-        dir_pin: PB4
-        enable_pin: !PC11
-        microsteps: 16
-        rotation_distance: 40
-        endstop_pin: ^PF3
-        position_endstop: 0
-        position_max: 235
-        homing_speed: 50
-
-        # Motor2
-        [stepper_y]
-        step_pin: PF12
-        dir_pin: PF11
-        enable_pin: !PB3
-        microsteps: 16
-        rotation_distance: 40
-        endstop_pin: ^PF4
-        position_endstop: 0
-        position_max: 235
-        homing_speed: 50
-
-        # Motor3
-        [stepper_z]
-        step_pin: PD7
-        dir_pin: !PD6
-        enable_pin: !PF10
-        microsteps: 16
-        rotation_distance: 8
-        endstop_pin: ^PF5
-        position_endstop: 0
-        position_max: 270
-        position_min: -5.0
-        homing_speed: 8
-        second_homing_speed: 3
-        homing_retract_dist: 3
-
-        # Motor4
-        # The M8P only has 4 heater outputs which leaves an extra stepper
-        # This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        # or other accesory such as an MMU
-        #[stepper_]
-        #step_pin: PD3
-        #dir_pin: PD2
-        #enable_pin: !PD5
-        #endstop_pin: ^PC0
-        #...
-
-        # Motor5
-        [extruder]
-        step_pin: PC9
-        dir_pin: PC8
-        enable_pin: !PD1
-        microsteps: 16
-        rotation_distance: 33.500
-        nozzle_diameter: 0.4
-        filament_diameter: 1.75
-        heater_pin: PE3 # HE0
-        sensor_pin: PA1 # T0
-        sensor_type: Generic 3950
-        control: pid
-        pid_Kp: 22.2
-        pid_Ki: 1.08
-        pid_Kd: 114
-        min_temp: 0
-        max_temp: 250
-
-        #[filament_switch_sensor material_0]
-        #switch_pin: PC1
-
-        # Motor6
-        #[extruder1]
-        #step_pin: PA10
-        #dir_pin: PD15
-        #enable_pin: !PA15
-        #heater_pin: PB5 # HE1
-        #sensor_pin: PA2 # T1
-        #...
-
-        #[filament_switch_sensor material_1]
-        #switch_pin: PC2
-
-        # Motor7
-        #[extruder2]
-        #step_pin: PD12
-        #dir_pin: PD11
-        #enable_pin: !PD14
-        #heater_pin: PB6 # HE2
-        #sensor_pin: PA3 # T2
-        #...
-
-        # Motor8
-        #[extruder3]
-        #step_pin: PD10
-        #dir_pin: PD8
-        #enable_pin: !PD9
-        #heater_pin: PE1 # HE3
-        #sensor_pin: PA4 # T3
-        #...
+        ; Motor8
+        ;[extruder3]
+        ;step_pin: PD8
+        ;dir_pin: PC6
+        ;enable_pin: !PC7
+        ;heater_pin: PE1 # HE3
+        ;sensor_pin: PA4 # T3
+        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -469,36 +177,36 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         min_temp: 0
         max_temp: 130
 
-        # Fan0
+        ; Fan0
         [fan]
         pin: PE6
 
-        # Fan1
-        #[heater_fan fan1]
-        #pin: PE0
+        ; Fan1
+        ;[heater_fan fan1]
+        ;pin: PE0
 
-        # Fan2
-        #[heater_fan fan2]
-        #pin: PC12
+        ; Fan2
+        ;[heater_fan fan2]
+        ;pin: PC12
 
-        # Fan3
-        #[heater_fan fan3]
-        #pin: PE5
+        ; Fan3
+        ;[heater_fan fan3]
+        ;pin: PE5
 
-        # Fan4
-        #[heater_fan fan4]
-        #pin: PE4
-        #tachometer_pin: PC13
+        ; Fan4
+        ;[heater_fan fan4]
+        ;pin: PE4
+        ;tachometer_pin: PC13
 
-        # Fan5
-        #[heater_fan fan5]
-        #pin: PB8
-        #tachometer_pin: PC14
+        ; Fan5
+        ;[heater_fan fan5]
+        ;pin: PB8
+        ;tachometer_pin: PC14
 
-        # Fan6
-        #[heater_fan fan6]
-        #pin: PB9
-        #tachometer_pin: PC15
+        ; Fan6
+        ;[heater_fan fan6]
+        ;pin: PB9
+        ;tachometer_pin: PC15
 
         [mcu]
         serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
@@ -510,175 +218,505 @@ Manta M8P v1 写入 Klipper 固件参考 [Manta M8P 系列固件 (STM32G0B1)](..
         max_z_velocity: 5
         max_z_accel: 100
 
-        ########################################
-        # TMC2209 configuration
-        ########################################
+        ;#######################################
+        ; TMC2209 configuration
+        ;#######################################
 
-        # Motor1
-        #[tmc2209 stepper_x]
-        #uart_pin: PC10
-        ##diag_pin: PF3
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor1
+        ;[tmc2209 stepper_x]
+        ;uart_pin: PC10
+        ;#diag_pin: PF3
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor2
-        #[tmc2209 stepper_y]
-        #uart_pin: PF13
-        ##diag_pin: PF4
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor2
+        ;[tmc2209 stepper_y]
+        ;uart_pin: PF13
+        ;#diag_pin: PF4
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor3
-        #[tmc2209 stepper_z]
-        #uart_pin: PF9
-        ##diag_pin: PF5
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
+        ; Motor3
+        ;[tmc2209 stepper_z]
+        ;uart_pin: PF9
+        ;#diag_pin: PF5
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
 
-        # Motor4
-        #[tmc2209 stepper_]
-        #uart_pin: PD4
-        ##diag_pin: PC0
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
+        ; Motor4
+        ;[tmc2209 stepper_]
+        ;uart_pin: PD4
+        ;#diag_pin: PC0
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
 
-        # Motor5
-        #[tmc2209 extruder]
-        #uart_pin: PD0
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor5
+        ;[tmc2209 extruder]
+        ;uart_pin: PD0
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor6
-        #[tmc2209 extruder1]
-        #uart_pin: PF8
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor6
+        ;[tmc2209 extruder1]
+        ;uart_pin: PF8
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor7
-        #[tmc2209 extruder2]
-        #uart_pin: PD13
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor7
+        ;[tmc2209 extruder2]
+        ;uart_pin: PD14
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor8
-        #[tmc2209 extruder3]
-        #uart_pin: PC7
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor8
+        ;[tmc2209 extruder3]
+        ;uart_pin: PD10
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        ########################################
-        # TMC2130 configuration
-        ########################################
+        ;#######################################
+        ; TMC2130 configuration
+        ;#######################################
 
-        # Motor1
-        #[tmc2130 stepper_x]
-        #cs_pin: PC10
-        #spi_bus: spi1
-        ##diag1_pin: PF3
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor1
+        ;[tmc2130 stepper_x]
+        ;cs_pin: PC10
+        ;spi_bus: spi1
+        ;#diag1_pin: PF3
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor2
-        #[tmc2130 stepper_y]
-        #cs_pin: PF13
-        #spi_bus: spi1
-        ##diag1_pin: PF4
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor2
+        ;[tmc2130 stepper_y]
+        ;cs_pin: PF13
+        ;spi_bus: spi1
+        ;#diag1_pin: PF4
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor3
-        #[tmc2130 stepper_z]
-        #cs_pin: PF9
-        #spi_bus: spi1
-        ##diag1_pin: PF5
-        #run_current: 0.650
-        #stealthchop_threshold: 999999
+        ; Motor3
+        ;[tmc2130 stepper_z]
+        ;cs_pin: PF9
+        ;spi_bus: spi1
+        ;#diag1_pin: PF5
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
 
-        # Motor4
-        #[tmc2130 stepper_]
-        #cs_pin: PD4
-        #spi_bus: spi1
-        ##diag1_pin: PC0
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor4
+        ;[tmc2130 stepper_]
+        ;cs_pin: PD4
+        ;spi_bus: spi1
+        ;#diag1_pin: PC0
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor5
-        #[tmc2130 extruder]
-        #cs_pin: PD0
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor5
+        ;[tmc2130 extruder]
+        ;cs_pin: PD0
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor6
-        #[tmc2130 extruder1]
-        #cs_pin: PF8
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor6
+        ;[tmc2130 extruder1]
+        ;cs_pin: PF8
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor7
-        #[tmc2130 extruder2]
-        #cs_pin: PD13
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor7
+        ;[tmc2130 extruder2]
+        ;cs_pin: PD14
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
-        # Motor8
-        #[tmc2130 extruder3]
-        #cs_pin: PC7
-        #spi_bus: spi1
-        #run_current: 0.800
-        #stealthchop_threshold: 999999
+        ; Motor8
+        ;[tmc2130 extruder3]
+        ;cs_pin: PD10
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
 
         [board_pins]
         aliases:
-            # EXP1 header
+            ; EXP1 header
             EXP1_1=PE9, EXP1_2=PE10,
             EXP1_3=PE11, EXP1_4=PE12,
             EXP1_5=PE13, EXP1_6=PE14,    # Slot in the socket on this side
             EXP1_7=PE15, EXP1_8=PB10,
             EXP1_9=<GND>, EXP1_10=<5V>,
 
-            # EXP2 header
+            ; EXP2 header
             EXP2_1=PB14, EXP2_2=PB13,
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
             EXP2_9=<GND>, EXP2_10=PC5
 
-        # See the sample-lcd.cfg file for definitions of common LCD displays.
+        ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
-        #[bltouch]
-        #sensor_pin: PB2
-        #control_pin: PB1
+        ;[bltouch]
+        ;sensor_pin: PB2
+        ;control_pin: PB1
 
-        # Proximity switch
-        #[probe]
-        #pin: PF6
+        ; Proximity switch
+        ;[probe]
+        ;pin: PF6
 
-        #[output_pin ps_on_pin]
-        #pin: PC3
+        ;[output_pin ps_on_pin]
+        ;pin: PC3
 
-        #[neopixel my_neopixel_1]
-        #pin: PC6
+        ;[neopixel my_neopixel_1]
+        ;pin: PA9
 
-        #[neopixel my_neopixel_2]
-        #pin: PA9
+        ;[neopixel my_neopixel_2]
+        ;pin: PB15
 
-        # [hall_filament_width_sensor]
-        # adc1: PC5
-        # adc2: PB0
+        ; [hall_filament_width_sensor]
+        ; adc1: PC5
+        ; adc2: PB0
         ```
+
+        </details>
+    </TabItem>
+    <TabItem value="m8p-v1-0" label="Manta M8P V1.0">
+
+        [下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
+
+        若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
+
+        <details>
+            <summary>查看完整的 printer.cfg 示例</summary>
+
+        ```ini title="printer.cfg"
+        ; This file contains common pin mappings for the BIGTREETECH Manta M8P
+        ; To use this config, the firmware should be compiled for the
+        ; STM32G0B1 with a "8KiB bootloader" and USB communication.
+
+        ; See docs/Config_Reference.md for a description of parameters.
+
+        ; Motor1
+        [stepper_x]
+        step_pin: PE2
+        dir_pin: PB4
+        enable_pin: !PC11
+        microsteps: 16
+        rotation_distance: 40
+        endstop_pin: ^PF3
+        position_endstop: 0
+        position_max: 235
+        homing_speed: 50
+
+        ; Motor2
+        [stepper_y]
+        step_pin: PF12
+        dir_pin: PF11
+        enable_pin: !PB3
+        microsteps: 16
+        rotation_distance: 40
+        endstop_pin: ^PF4
+        position_endstop: 0
+        position_max: 235
+        homing_speed: 50
+
+        ; Motor3
+        [stepper_z]
+        step_pin: PD7
+        dir_pin: !PD6
+        enable_pin: !PF10
+        microsteps: 16
+        rotation_distance: 8
+        endstop_pin: ^PF5
+        position_endstop: 0
+        position_max: 270
+        position_min: -5.0
+        homing_speed: 8
+        second_homing_speed: 3
+        homing_retract_dist: 3
+
+        ; Motor4
+        ; The M8P only has 4 heater outputs which leaves an extra stepper
+        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
+        ; or other accesory such as an MMU
+        ;[stepper_]
+        ;step_pin: PD3
+        ;dir_pin: PD2
+        ;enable_pin: !PD5
+        ;endstop_pin: ^PC0
+        ;...
+
+        ; Motor5
+        [extruder]
+        step_pin: PC9
+        dir_pin: PC8
+        enable_pin: !PD1
+        microsteps: 16
+        rotation_distance: 33.500
+        nozzle_diameter: 0.4
+        filament_diameter: 1.75
+        heater_pin: PE3 # HE0
+        sensor_pin: PA1 # T0
+        sensor_type: Generic 3950
+        control: pid
+        pid_Kp: 22.2
+        pid_Ki: 1.08
+        pid_Kd: 114
+        min_temp: 0
+        max_temp: 250
+
+        ;[filament_switch_sensor material_0]
+        ;switch_pin: PC1
+
+        ; Motor6
+        ;[extruder1]
+        ;step_pin: PA10
+        ;dir_pin: PD15
+        ;enable_pin: !PA15
+        ;heater_pin: PB5 # HE1
+        ;sensor_pin: PA2 # T1
+        ;...
+
+        ;[filament_switch_sensor material_1]
+        ;switch_pin: PC2
+
+        ; Motor7
+        ;[extruder2]
+        ;step_pin: PD12
+        ;dir_pin: PD11
+        ;enable_pin: !PD14
+        ;heater_pin: PB6 # HE2
+        ;sensor_pin: PA3 # T2
+        ;...
+
+        ; Motor8
+        ;[extruder3]
+        ;step_pin: PD10
+        ;dir_pin: PD8
+        ;enable_pin: !PD9
+        ;heater_pin: PE1 # HE3
+        ;sensor_pin: PA4 # T3
+        ;...
+
+        [heater_bed]
+        heater_pin: PB7
+        sensor_pin: PA0 # TB
+        sensor_type: ATC Semitec 104GT-2
+        control: watermark
+        min_temp: 0
+        max_temp: 130
+
+        ; Fan0
+        [fan]
+        pin: PE6
+
+        ; Fan1
+        ;[heater_fan fan1]
+        ;pin: PE0
+
+        ; Fan2
+        ;[heater_fan fan2]
+        ;pin: PC12
+
+        ; Fan3
+        ;[heater_fan fan3]
+        ;pin: PE5
+
+        ; Fan4
+        ;[heater_fan fan4]
+        ;pin: PE4
+        ;tachometer_pin: PC13
+
+        ; Fan5
+        ;[heater_fan fan5]
+        ;pin: PB8
+        ;tachometer_pin: PC14
+
+        ; Fan6
+        ;[heater_fan fan6]
+        ;pin: PB9
+        ;tachometer_pin: PC15
+
+        [mcu]
+        serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
+
+        [printer]
+        kinematics: cartesian
+        max_velocity: 300
+        max_accel: 3000
+        max_z_velocity: 5
+        max_z_accel: 100
+
+        ;#######################################
+        ; TMC2209 configuration
+        ;#######################################
+
+        ; Motor1
+        ;[tmc2209 stepper_x]
+        ;uart_pin: PC10
+        ;#diag_pin: PF3
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor2
+        ;[tmc2209 stepper_y]
+        ;uart_pin: PF13
+        ;#diag_pin: PF4
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor3
+        ;[tmc2209 stepper_z]
+        ;uart_pin: PF9
+        ;#diag_pin: PF5
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
+
+        ; Motor4
+        ;[tmc2209 stepper_]
+        ;uart_pin: PD4
+        ;#diag_pin: PC0
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
+
+        ; Motor5
+        ;[tmc2209 extruder]
+        ;uart_pin: PD0
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor6
+        ;[tmc2209 extruder1]
+        ;uart_pin: PF8
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor7
+        ;[tmc2209 extruder2]
+        ;uart_pin: PD13
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor8
+        ;[tmc2209 extruder3]
+        ;uart_pin: PC7
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ;#######################################
+        ; TMC2130 configuration
+        ;#######################################
+
+        ; Motor1
+        ;[tmc2130 stepper_x]
+        ;cs_pin: PC10
+        ;spi_bus: spi1
+        ;#diag1_pin: PF3
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor2
+        ;[tmc2130 stepper_y]
+        ;cs_pin: PF13
+        ;spi_bus: spi1
+        ;#diag1_pin: PF4
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor3
+        ;[tmc2130 stepper_z]
+        ;cs_pin: PF9
+        ;spi_bus: spi1
+        ;#diag1_pin: PF5
+        ;run_current: 0.650
+        ;stealthchop_threshold: 999999
+
+        ; Motor4
+        ;[tmc2130 stepper_]
+        ;cs_pin: PD4
+        ;spi_bus: spi1
+        ;#diag1_pin: PC0
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor5
+        ;[tmc2130 extruder]
+        ;cs_pin: PD0
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor6
+        ;[tmc2130 extruder1]
+        ;cs_pin: PF8
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor7
+        ;[tmc2130 extruder2]
+        ;cs_pin: PD13
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        ; Motor8
+        ;[tmc2130 extruder3]
+        ;cs_pin: PC7
+        ;spi_bus: spi1
+        ;run_current: 0.800
+        ;stealthchop_threshold: 999999
+
+        [board_pins]
+        aliases:
+            ; EXP1 header
+            EXP1_1=PE9, EXP1_2=PE10,
+            EXP1_3=PE11, EXP1_4=PE12,
+            EXP1_5=PE13, EXP1_6=PE14,    # Slot in the socket on this side
+            EXP1_7=PE15, EXP1_8=PB10,
+            EXP1_9=<GND>, EXP1_10=<5V>,
+
+            ; EXP2 header
+            EXP2_1=PB14, EXP2_2=PB13,
+            EXP2_3=PF7, EXP2_4=PB12,
+            EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
+            EXP2_7=PE8, EXP2_8=<RST>,
+            EXP2_9=<GND>, EXP2_10=PC5
+
+        ; See the sample-lcd.cfg file for definitions of common LCD displays.
+
+        ;[bltouch]
+        ;sensor_pin: PB2
+        ;control_pin: PB1
+
+        ; Proximity switch
+        ;[probe]
+        ;pin: PF6
+
+        ;[output_pin ps_on_pin]
+        ;pin: PC3
+
+        ;[neopixel my_neopixel_1]
+        ;pin: PC6
+
+        ;[neopixel my_neopixel_2]
+        ;pin: PA9
+
+        ; [hall_filament_width_sensor]
+        ; adc1: PC5
+        ; adc2: PB0
+        ```
+
+        </details>
     </TabItem>
 </Tabs>
 
-### ADXL345 配置文件参考
+### ADXL345
 
-``` klipper_cfg title="printer.cfg"
+以下示例适用于 V1.1。使用 V1.0 时，请将 `cs_pin` 改为 `PB15`。
+
+```ini title="printer.cfg"
 [adxl345]
-cs_pin: PC4 # PB15 for V1.0
+cs_pin: PC4
 spi_bus: spi1
-#spi_software_sclk_pin: PA5
-#spi_software_mosi_pin: PA7
-#spi_software_miso_pin: PA6
 ```

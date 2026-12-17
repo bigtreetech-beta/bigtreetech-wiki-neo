@@ -2,6 +2,7 @@
 
 [[block]]
 key = "5ed550c0dd7ea2fd"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
@@ -11,132 +12,231 @@ description: Manta M5P 固件配置
 translate = '''
 ---
 sidebar_position: 3
-description: Manta M5P Firmware
+description: Manta M5P firmware configuration
 ---
 '''
 
 [[block]]
 key = "1f51e8d871b37178"
+type = "heading"
 origin = '''
 # Manta M5P 固件配置
 '''
 translate = '''
-# Manta M5P Firmware
+# Manta M5P Firmware Configuration
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "f0fd74681aaa4d6e"
+type = "heading"
 origin = '''
-{/* import lib start */}
+## 准备工作
 '''
 translate = '''
-{/* import lib start */}
+## Preparation
 '''
 
 [[block]]
-key = "160e2c82fbaef13c"
+key = "1b5d00d20c0f2874"
+type = "list"
+composite = true
 origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+{{1b5d00d20c0f2874-6e66bffe5ae3c305}}
+{{1b5d00d20c0f2874-d4ce97a9f541604e}}
 '''
 translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+{{1b5d00d20c0f2874-6e66bffe5ae3c305}}
+{{1b5d00d20c0f2874-d4ce97a9f541604e}}
 '''
 
 [[block]]
-key = "c012cc6c2fca315b"
+key = "1b5d00d20c0f2874-6e66bffe5ae3c305"
+type = "listItem"
+composite = true
 origin = '''
-{/* import lib end */}
+1. {{1b5d00d20c0f2874-6e66bffe5ae3c305-f657c480f3f6f04d}}
 '''
 translate = '''
-{/* import lib end */}
+1. {{1b5d00d20c0f2874-6e66bffe5ae3c305-f657c480f3f6f04d}}
 '''
 
 [[block]]
-key = "0064b88353759fdb"
+key = "1b5d00d20c0f2874-6e66bffe5ae3c305-f657c480f3f6f04d"
+type = "paragraph"
 origin = '''
-## 核心板固件写入
+安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
 '''
 translate = '''
-## Core Board Firmware
+Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
 '''
 
 [[block]]
-key = "60534f42750b1cec"
+key = "1b5d00d20c0f2874-d4ce97a9f541604e"
+type = "listItem"
+composite = true
 origin = '''
-Manta M5P 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+2. {{1b5d00d20c0f2874-d4ce97a9f541604e-faebc74520deab93}}
 '''
 translate = '''
-Reference Guide for Flashing the System on the Manta M5P with CM4/CM5 Core Boards [Manta Series Core Boards Raspberry CM4/CM5](../manta-core-image-rpi.md)
+2. {{1b5d00d20c0f2874-d4ce97a9f541604e-faebc74520deab93}}
 '''
 
 [[block]]
-key = "b074dcb202d66003"
+key = "1b5d00d20c0f2874-d4ce97a9f541604e-faebc74520deab93"
+type = "paragraph"
 origin = '''
-## Klipper
+在上位机安装 Klipper，然后按 [Manta M5P 烧录指南](../manta-m5p-firmware-g0b1.md) 编译并写入主板固件。
 '''
 translate = '''
-## Klipper
+Install Klipper on the host, then follow the [Manta M5P flashing guide](../manta-m5p-firmware-g0b1.md) to build and flash the MCU firmware.
 '''
 
 [[block]]
-key = "594e95cbdcf36cf0"
+key = "641e311c0c05ff14"
+type = "heading"
 origin = '''
-:::info[开始之前]
-
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
-
-:::
+## 配置主板连接
 '''
 translate = '''
-:::info[Before Start]
-
-Before you begin, you need to install the core board and install the Klipper components on it.
-
-:::
+## Configure the mainboard connection
 '''
 
 [[block]]
-key = "a23e4e2bb1f793c4"
+key = "c637c53e96f4a0a5"
+type = "heading"
 origin = '''
-### 写入 Klipper 固件
+### USB
 '''
 translate = '''
-### Flash Klipper Firmware
+### USB
 '''
 
 [[block]]
-key = "60afab55d57ca6d9"
+key = "659e1069b72759ac"
+type = "paragraph"
 origin = '''
-Manta M5P 写入 Klipper 固件参考 [Manta M5P 系列固件 (STM32G0B1)](../manta-m5p-firmware-g0b1.md)
+在上位机运行以下命令，将主板的完整设备路径填入 `printer.cfg` 中 `[mcu]` 的 `serial:`。
 '''
 translate = '''
-Manta M5P Flash Klipper Firmware Reference [Manta M5P Series Firmware (STM32G0B1)](../manta-m5p-firmware-g0b1.md)
+Run this command on the host. Set `serial:` in the `[mcu]` section of `printer.cfg` to the full device path for the mainboard.
 '''
 
 [[block]]
-key = "b0cfbdebee6191ee"
+key = "f91e7bbb306a1cef"
+type = "code"
 origin = '''
-### Klipper 配置文件参考
+```bash
+ls /dev/serial/by-id/*
+```
 '''
 translate = '''
-### Klipper Configuration File Reference
+```bash
+ls /dev/serial/by-id/*
+```
 '''
 
 [[block]]
-key = "60ec48d5152a3a65"
+key = "94bec097acb8dab7"
+type = "paragraph"
 origin = '''
-:::info[Manta M5P 配置文件]
+若未找到主板，请检查 MCU 是否已启动，编译时是否选择了 USB 通信。
+'''
+translate = '''
+If the board is missing, check that the MCU has started and the firmware was built for USB communication.
+'''
 
+[[block]]
+key = "e96950826622be39"
+type = "heading"
+origin = '''
+### USB 转 CAN 桥接
+'''
+translate = '''
+### USB to CAN bridge
+'''
+
+[[block]]
+key = "5a371f6f0f7b5c1d"
+type = "paragraph"
+origin = '''
+桥接模式下，主板不会出现在 `/dev/serial/by-id/` 中。总线上至少还需一个正常工作的 CAN 节点，并在总线两端各接一个 120 欧姆终端电阻。
+'''
+translate = '''
+In bridge mode the board does not appear in `/dev/serial/by-id/`. Connect at least one other working CAN node and fit a 120 ohm termination resistor at each end of the bus.
+'''
+
+[[block]]
+key = "3dfea92cc645995c"
+type = "paragraph"
+origin = '''
+按 [Klipper CAN 配置说明](https://www.klipper3d.org/CANBUS.html) 设置上位机的 `can0`。确认接口已启用，首次连接时查询未初始化的节点。
+'''
+translate = '''
+Follow the [Klipper CAN guide](https://www.klipper3d.org/CANBUS.html) to configure `can0` on the host. Check that it is up, then query uninitialized nodes on first connection.
+'''
+
+[[block]]
+key = "2a74d84de5ddcf3a"
+type = "code"
+origin = '''
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+'''
+translate = '''
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+'''
+
+[[block]]
+key = "b881de5593fcb7ff"
+type = "paragraph"
+origin = '''
+查询结果只列出未初始化的节点。若有多个 UUID，请对照已记录的工具板 UUID，逐一核对设备。请勿按显示顺序判断主板的 UUID。
+'''
+translate = '''
+The query lists only uninitialized nodes. If it returns multiple UUIDs, check each device against your records, including any known toolboard UUIDs. Do not identify the mainboard by its position in the list.
+'''
+
+[[block]]
+key = "554e1e4786b3ad40"
+type = "paragraph"
+origin = '''
+在 `[mcu]` 中删除 `serial:`，将 `canbus_uuid:` 设为已确认的主板 UUID。
+'''
+translate = '''
+Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard UUID.
+'''
+
+[[block]]
+key = "c59a6a88ebc67dfc"
+type = "heading"
+origin = '''
+## Klipper 配置参考
+'''
+translate = '''
+## Klipper configuration examples
+'''
+
+[[block]]
+key = "f3f7811efd262816"
+type = "paragraph"
+origin = '''
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+'''
+translate = '''
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+'''
+
+[[block]]
+key = "f32594da39c9677a"
+type = "paragraph"
+origin = '''
 [generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
-
-:::
 '''
 translate = '''
-:::info[Manta M5P Config]
-
 [generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
-
-:::
 '''

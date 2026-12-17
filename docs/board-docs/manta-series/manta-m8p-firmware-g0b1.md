@@ -2,65 +2,68 @@
 sidebar_position: 10
 ---
 
-# Manta M8P 系列固件 (STM32G0B1)
+# Manta M8P V1 固件烧录 (STM32G0B1)
 
-使用 `STM32G0B1` MCU 的 Manta M8P 
+V1.0 使用 USB。V1.1 可使用 USB，也可通过板载 CAN 接口连接工具板。
 
-{/* import lib start */}
+## 编译 Klipper 固件
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
 
-{/* import lib end */}
-
-## 构建固件
-
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
-
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-:::info
+保留出厂引导程序并使用 microSD 卡更新时，按下表设置。
 
-M8P v1.0 不能使用 CAN Bridge
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 
-:::
+如需桥接 CAN（仅 V1.1），将 `Communication interface` 改为 `USB to CAN bus bridge (USB on PA11/PA12)`，将 `CAN bus interface` 设为 `CAN bus (on PD12/PD13)`。所有节点的 CAN 速率须一致，例如 `1000000` bit/s。
 
-<Tabs groupId="m8p-v1-make-connect">
-    <TabItem value="bridge" label="CAN 桥接固件" default>
-        按照以下选项构建使用 `STM32G0B1` 为 `MCU` 的 `Manta M8P` CAN 桥接固件
-        <ImageView
-            src={require('./img/manta-m8p-v1-make-bridge.png').default}
-            alt="manta m8p with g0b1 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB 串口固件">
-        按照以下选项构建使用 `STM32G0B1` 为 `MCU` 的 `Manta M8P` USB 串口固件
-        <ImageView
-            src={require('./img/manta-m8p-v1-make-usb.png').default}
-            alt="manta m8p with g0b1 usb"
-        />
-    </TabItem>
-</Tabs>
+按 `Q` 退出，按 `Y` 保存，然后编译。
 
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
-
-然后使用 `make` 命令来开始编译 Klipper 固件
-
-``` shell
+```bash
 make
 ```
 
-## 写入固件
+## 通过 microSD 卡更新
 
-当使用 Klipper 固件编译完成后。然后按住 `Manta M8P` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
+此方式要求主板保留出厂引导程序。若已覆盖，请先恢复与主板型号和硬件版本匹配的出厂引导程序。
 
-然后可以使用 `lsusb` 命令来确认 `Manta M8P` 是否在 `DFU` 模式中。
+1. 将 `~/klipper/out/klipper.bin` 复制到 microSD 卡根目录，重命名为 `firmware.bin`。
+2. 正常关闭上位机并断电，将卡插入主板的 `MCU-Card` 卡槽。系统卡留在 `SOC-Card` 中。
+3. 上电并等待更新完成。关机断电后取出固件卡，检查文件是否已改名为 `FIRMWARE.CUR`。若文件名未变，请检查卡槽，文件名和引导程序。
 
-当确认 Manta M8P 在 DFU 模式中后。可以使用以下命令来写入固件。
+## 通过 DFU 直接烧录（可选）
 
-``` shell
-make flash FLASH_DEVICE=0483:df11
-```
+:::warning
+
+以下方式会覆盖出厂引导程序。恢复对应型号和版本的出厂引导程序后，才能再次通过 MCU-Card 更新。需要保留该功能时，请使用上面的 microSD 卡方式。
+
+:::
+
+1. 重新运行 `make clean` 和 `make menuconfig`，将 `Bootloader offset` 改为 `No bootloader`。保存后运行 `make`。下图为 USB 通信示例。
+
+   <ImageView src={require('./img/manta-m8p-v1-make-usb.png').default} width="80%"/>
+
+2. 在主板通电时按住 `BOOT`，按下并松开 `RESET`，再松开 `BOOT`。
+3. 在上位机运行 `lsusb`。确认目标主板是唯一显示为 `0483:df11` 的设备后，在 `~/klipper` 中执行以下命令。
+
+   ```bash
+   make flash FLASH_DEVICE=0483:df11
+   ```
+
+4. 烧录完成后，按 `RESET` 重启主板 MCU。
+
+## 确认连接
+
+启动上位机后，按所选通信方式配置 [Manta M8P V1 主板](./manta-m8p-v1/manta-m8p-v1-firmware.md)。

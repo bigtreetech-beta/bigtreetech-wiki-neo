@@ -1,11 +1,9 @@
 ---
 sidebar_position: 1
-description: Manta M8P V2 一体打印板
+description: Manta M8P V2 一体式打印机主板
 ---
 
 # Manta M8P V2
-
-Manta M8P 板说明文档
 
 {/* import lib start */}
 
@@ -15,27 +13,24 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView 
-    src={require('./img/m8p-v2-main.png').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('./img/m8p-v2-main.png').default} width="45%" class="right-image"/>
 
 ## 简介
 
-M8P 亦是在解决 Klipper 接线过于复杂的问题。一体化的 Klipper 电路控制。并且保留 Octopus 系列的部分功能，使得拓展性得到提升。
+Manta M8P V2 集成了 8 个步进电机驱动插槽，可直接安装 CB1 或 Raspberry Pi CM4 作为 Klipper 上位机，简化接线。
 
-M8P V2 在保留 V1 的简化接线的同时更新了MCU到STM32H723。
+V2.0 使用 STM32H723，固件和引脚配置与 V1 不同。
 
 ## 硬件规格
 
-| Specification    | Manta M8P v2                       |
-| ---------------- | ---------------------------------- |
-| MCU              | Arm Cortex-M7 STM32H723ZET6 550MHz |
-| 主板供电         | DC 12V - DC 24V                    |
-| 驱动供电         | 最高 DC 48V (需要驱动支持)         |
-| 热床接口供电     | DC 12V - DC 24V                    |  |
-| 热床最大电流     | 10A (峰值 12A)                     |
-| 热端加热最大电流 | 5.5A (峰值 6A)                     |
+| 项目 | Manta M8P V2 |
+| --- | --- |
+| MCU | STM32H723ZET6 (Arm Cortex-M7, 550 MHz) |
+| 主板供电 | 12 V / 24 V DC |
+| 驱动独立供电示例 | 48 V DC |
+| 热床供电 | 12 V / 24 V DC |
+| 热床最大电流 | 10 A (峰值 10.5 A) |
+| 热端加热最大电流 | 5.5 A (峰值 6 A) |
 
 </div>
 

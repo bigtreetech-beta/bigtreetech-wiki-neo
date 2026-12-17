@@ -3,7 +3,7 @@ sidebar_position: 2
 description: Manta M8P V2 Hardware Configuration
 ---
 
-# Manta M8P v2 Hardware
+# Manta M8P V2 Hardware
 
 {/* import lib start */}
 
@@ -12,11 +12,17 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+
+:::
+
 ## Hardware Dimensions
 
 :::info[STEP Models]
 
-Manta M8P v2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
+Manta M8P V2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
 
 :::
 
@@ -26,7 +32,7 @@ Manta M8P v2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreete
 
 :::info[Schematic]
 
-Manta M8P v2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf)
+Manta M8P V2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf>)
 
 :::
 
@@ -38,21 +44,19 @@ Manta M8P v2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](https://github.com/b
 
 <Tabs groupId="m8p-v2-stepper-driver">
     <TabItem value="tmc-uart" label="UART Mode" default>
-        Connect the driver in UART mode.
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_uart.png').default}
             alt="" width="100%"
         />
     </TabItem>
     <TabItem value="tmc-spi" label="SPI Mode">
-        Connect the driver in SPI mode.
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_spi.png').default}
             alt="" width="100%"
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR Mode">
-        For A4988 / DRV8825 drivers, use jumper caps to short MS0-MS2 as needed to set the microstepping mode.
+        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
 
         :::info[Known Issues]
 
@@ -66,16 +70,24 @@ Manta M8P v2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](https://github.com/b
 
 ### Driver Voltage Selection
 
+:::warning
+
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+
+:::
+
 <Tabs groupId="m8p-v2-driver-power">
-    <TabItem value="m8p-power-24" label="Using a 24V Power Supply" default>
+    <TabItem value="m8p-power-24" label="Using a 24 V Power Supply" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_24.png').default} width="100%"/>
     </TabItem>
-    <TabItem value="m8p-power-48" label="Using a 48V Power Supply">
+    <TabItem value="m8p-power-48" label="Using a 48 V Power Supply">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_48.png').default} width="100%"/>
     </TabItem>
 </Tabs>
 
-### TMC Sensorless
+### TMC Sensorless Homing
+
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_sensorless.png').default} width="100%"/>
 
@@ -148,15 +160,15 @@ Check the fan's operating voltage before selecting the supply voltage.
 
 ## Sensors
 
-### Temperature Sensor Settings (100K NTC or PT1000)
+### Temperature Sensor Setup ($100\,\mathrm{k}\Omega$ NTC or PT1000)
 
-When using a 100K NTC thermistor, no jumper cap is required. The pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are $4.7\,\mathrm{k}\Omega$ with a tolerance of 0.1%.
+For a $100\,\mathrm{k}\Omega$ NTC thermistor on TH0–TH3, remove the corresponding PT jumper. The pull-up is $4.7\,\mathrm{k}\Omega$ (0.1%). Use `pullup_resistor: 4700` in Klipper.
 
 :::info
 
-When using a PT1000, install the PT jumper cap. The pull-up resistance for `TH0`, `TH1`, `TH2`, and `TH3` is then $2.2\,\mathrm{k}\Omega$.
+For a PT1000, fit the corresponding PT jumper to select a $2.2\,\mathrm{k}\Omega$ pull-up. Set `sensor_type: PT1000` and `pullup_resistor: 2200` in the corresponding Klipper section.
 
-Temperature readings obtained this way are significantly less accurate than those obtained with a MAX31865.
+This connection is less accurate than a MAX31865 module.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_100k.png').default} width="20%"/>
 
@@ -183,10 +195,16 @@ Temperature readings obtained this way are significantly less accurate than thos
 
 ## Other Hardware
 
-### Neopixel
+### NeoPixel
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_rgb.png').default} width="80%"/>
 
 ### Servo Wiring
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_servo.png').default} width="80%"/>
+
+### Relay V1.2 Module
+
+With power disconnected, connect the Relay V1.2 control cable to the board as shown.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/manta-m8p-v2-relay.webp').default} width="80%"/>

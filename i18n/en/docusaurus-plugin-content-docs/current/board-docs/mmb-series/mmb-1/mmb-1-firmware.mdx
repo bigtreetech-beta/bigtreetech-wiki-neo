@@ -1,317 +1,141 @@
 ---
 sidebar_position: 3
-description: MMB CAN V1.0 Firmware Configuration
+description: Build Klipper firmware for MMB CAN V1.0 and connect it over USB or CAN
 ---
 
 # MMB CAN V1.0 Firmware Configuration
 
-{/* import lib start */}
+## Choose a Connection and Flashing Method
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+Check the board revision first. MMB CAN V1.0 uses `PB0/PB1` for CAN. Even if you use CAN, you need a USB data cable to install Katapult for the first time or flash Klipper directly.
 
-{/* import lib end */}
+| Method | Klipper communication interface | Klipper bootloader offset |
+| --- | --- | --- |
+| USB, direct DFU flash | `USB (on PA11/PA12)` | `No bootloader` |
+| CAN, direct DFU flash | `CAN bus (on PB0/PB1)` | `No bootloader` |
+| CAN, updates via Katapult | `CAN bus (on PB0/PB1)` | Match the Katapult application offset |
 
-## Compilation and Flashing
+:::warning
 
-## Klipper Firmware
+Flashing a `No bootloader` image directly overwrites Katapult. To keep Katapult, use the CAN update procedure below.
 
-### Flashing CANBOOT
+:::
 
-Note: CANBOOT is for direct firmware updates via CAN bus. Skip this step if using DFU.
+## Set Up the CAN Bus
 
-"To flash CanBoot via Raspberry Pi or CB1"，refer to the instructions here to download：
+Skip this section for USB. For CAN, connect a CAN adapter such as U2C to the host. With power off, connect CANH and CANL and enable one 120-ohm terminator at each end of the bus. Fit the `120R` jumper only if the MMB is at an end.
 
-Katapult (CanBoot) GitHub Repo: [Arksine/katapult](https://github.com/Arksine/katapult)
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper10.webp').default} width="80%"/>
 
-Hereafter, it will be referred to collectively as **Katapult**
+This example uses 1 Mbit/s. On an existing CAN network, match the host, Katapult and Klipper to the existing bitrate. On systems using ifupdown, configure `/etc/network/interfaces.d/can0` as follows.
 
-1. Enter: 
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 128
+```
 
-    ```shell
-    cd ~
-    ```
+Restart the host and run `ip -details link show can0`. Check that the interface is up and the bitrate is correct. See [Klipper CAN bus documentation](https://www.klipper3d.org/CANBUS.html) for additional guidance.
 
-    to go to the home directory, enter:
+## Enter DFU Mode
 
-    ```shell
-    git clone https://github.com/Arksine/katapult.git
-    ```
+Use these steps only for flashing over USB. Skip them for routine Katapult updates.
 
-    to download the Katapult project, then enter:
+1. Disconnect power and set `VUSB` as shown in the [hardware guide](./mmb-1-hardware.mdx). Hold BOOT while connecting the USB data cable and powering up, then release BOOT. If already powered, hold BOOT, press and release RESET, then release BOOT.
+2. Run `lsusb` on the host and look for `0483:df11`. Disconnect any other devices in DFU mode to avoid flashing the wrong board.
 
-    ```shell
-    cd katapult
-    ```
+## Install Katapult for the First Time (Optional)
 
-    to navigate to the Katapult directory.
+Install [Arksine/katapult](https://github.com/Arksine/katapult) (formerly CanBoot) only for firmware updates over CAN. Skip the clone command if `~/katapult` already exists.
 
-2. Enter `make menuconfig` and configure as shown in the image below:
+```bash
+git clone https://github.com/Arksine/katapult.git ~/katapult
+cd ~/katapult
+make menuconfig
+```
 
-    ```shell
-    make menuconfig
-    ```
+Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PB0/PB1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit, then run these commands in DFU mode.
 
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper1.webp').default} />
+```bash
+make
+make flash FLASH_DEVICE=0483:df11
+```
 
-    Once the configuration is complete, press `q` to exit, use the arrow keys to select `Yes`, and press Enter to save.
+Power off, unplug USB, set up external power as shown in the hardware guide, connect CAN and power up again.
 
-3. Enter `make` to compile the firmware. When `make` is completed, the required `katapult.bin` firmware will be generated in the `home/biqu/katapult/out` folder.
+## Build Klipper Firmware
 
-    ```shell
-    make
-    ```
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
 
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper2.webp').default} />
+1. Select `Enable extra low-level configuration options`.
+2. Set `Micro-controller Architecture` to `STMicroelectronics STM32` and `Processor model` to `STM32G0B1`.
+3. Set `Clock Reference` to `8 MHz crystal`. Use the table at the top of this page to set the interface and bootloader offset.
 
-4. Hold down the **Boot** button and connect to Raspberry Pi/CB1 with a Type-C cable. This allows the chip to enter DFU mode.
+This example shows CAN with an 8 KiB Katapult bootloader.
 
-5. Enter `lsusb` in the SSH terminal command line to query the DFU device ID.
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper-config-kc.webp').default} width="85%"/>
 
-    ```shell
-    lsusb
-    ```
+Save and exit, then run `make`. The output is `~/klipper/out/klipper.bin`. Choose one of the two flashing methods below.
 
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper3.webp').default} />
+### Flash Directly via DFU
 
-6. Enter the following command to flash Katapult:
+Enter DFU mode as described above, then run the following on the host.
 
-    ```shell
-    make flash FLASH_DEVICE=0483:df11
-    ```
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=0483:df11
+```
 
-    Replace `0483:df11`  with the actual device ID obtained in the previous step.
+After reset, USB users should run `ls /dev/serial/by-id/` and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and query the UUID.
 
-7. After flashing, unplug the Type-C data cable.
+### Update via Katapult
 
-### Compiling Klipper Firmware
+Wait until the printer is idle and cool, then stop Klipper. After installing Katapult, query the MMB UUID as shown below. For an existing setup, use the `canbus_uuid` from your working configuration.
 
-1. After SSH connects to CB1/Raspberry Pi, enter the following in the command line:
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 
-    ```shell
-    cd ~/klipper/
-    make menuconfig
-    ```
+:::warning[Verify the MMB UUID before flashing]
 
-    ​Compile the firmware using the configuration below (should these options not be available, update the Klipper firmware source code to the latest version).
-    <Tabs groupId="mmb-can-v1-make-config">
-		<TabItem value="katapult" label="Using Katapult" default>
-                <Tabs>
-                    <TabItem value="katapult-with-usb" label="CAN" default>
-                        <ImageView
-                            src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper-config-kc.webp').default}
-                        />
-                    </TabItem>
-                    <TabItem value="katapult-with-can" label="USB">
+If the query returns multiple UUIDs, do not select one by its position in the list. You could flash the wrong device.
 
-                        <ImageView
-                            src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper-config-ku.webp').default}
-                        />
-                    </TabItem>
-                </Tabs>
-		</TabItem>
-		<TabItem value="normal" label="Without Katapult">
-			    <Tabs>
-                    <TabItem value="CAN" label="CAN" default>
-                        <ImageView
-                            src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper-config-nc.webp').default}
-                        />
-                    </TabItem>
-                    <TabItem value="USB" label="USB">
+For the first flash with a dedicated CAN adapter such as a U2C, you can power off and leave only the adapter and MMB connected. Check that each end of the bus has one 120 ohm termination resistor, then power on and repeat the query. After flashing, power off before restoring the original wiring and termination settings.
 
-                        <ImageView
-                            src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper-config-nu.webp').default}
-                        />
-                    </TabItem>
-                </Tabs>
-		</TabItem>
-	</Tabs>
+:::
 
-2. After configuring, enter `q` to exit the configuration interface. When asked to save configuration, select `Yes`.
+Replace `YOUR_UUID` with the MMB UUID before running this command.
 
-3. Enter `make` to compile the firmware. When `make` is completed, the required `klipper.bin` firmware will be generated in the `home/pi/klipper/out` folder.
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
+```
 
-    ```shell
-    make
-    ```
+## Configure Klipper
 
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper5.webp').default} />
+For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` on the host to find uninitialized nodes. Nodes already connected to Klipper will not appear.
 
-### Firmware Update via KATAPULT
+Add only the section for your connection type to `printer.cfg` and replace the example device path or UUID.
 
-1. To use the CAN bus, ensure that the CAN bus cables are properly connected and that the jumper is inserted at the position of the 120R termination resistor.
+```ini title="USB"
+[mcu MMB]
+serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
+```
 
-2. Enter:
+```ini title="CAN"
+[mcu MMB]
+canbus_uuid: YOUR_UUID
+```
 
-    ```shell
-    python3 ~/katapult/scripts/flash_can.py -i can0 -q
-    ```
+Save and run `sudo systemctl restart klipper`. If Klipper reports `MCU 'MMB' unable to connect`, check the connection type and device ID. For CAN, also check termination, bitrate and the `PB0/PB1` pin selection.
 
-    to query the CAN bus ID (connect the CAN cable and power-on in advance). As shown in the image below, the UUID of the device is found.
+### Configure the Filament System
 
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper6.webp').default} />
+Use [sample-bigtreetech-mmb-canbus-v1.x.cfg](https://github.com/bigtreetech/MMB/blob/master/Firmware/sample-bigtreetech-mmb-canbus-v1.x.cfg) to look up pins for this revision. Sections such as `[ez_driver1]` list pin mappings and cannot be loaded directly by standard Klipper.
 
-3. Enter:
-
-    ```shell
-    python3 ~/katapult/scripts/flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u be69315a613c
-    ```
-
-    ::::info[Note]
-
-        Replace the UUID parameter `be69315a613c` with the actual UUID on your board. 
-
-        :::warning[Note]
-
-            At this point, you should have already compiled `klipper.bin` using `make`. 
-
-        :::
-        :::warning[Note]
-
-            The **Application start offset** for `katapult` is **8KiB offset**.
-
-            Therefore, the **Bootloader offset** in `Klipper`'s **menuconfig** must also be set to **8KiB bootloader**.
-        :::
-    ::::
-    Flashing is successful, as shown in the figure below.
-
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper7.webp').default} />
-
-4. Enter the query command again:
-
-    ```shell
-    python3 flash_can.py -i can0 -q
-    ```
-
-    At this point, the **Application** has changed from **katapult** to **Klipper**, indicating that Klipper is running normally.
-
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper8.webp').default} />
-
-### Firmware Update via DFU
-
-Raspberry Pi or CB1 firmware update through DFU:
-
-1. Hold down the **`Boot`** button and connect to Raspberry Pi/CB1 with a Type-C cable. This allows the chip to enter DFU mode.
-
-2. In the SSH terminal command line, enter `lsusb` to query the DFU device ID.
-
-    ```shell
-    lsusb
-    ```
-
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper9.webp').default} />
-
-3. Enter:
-
-    ```shell
-    cd klipper
-    ```
-
-    navigate to the klipper directory, then Enter:
-
-    ```shell
-    make flash FLASH_DEVICE=0483:df11
-    ```
-
-    to start flashing the firmware
-    :::info[note]
-
-    replace **0483:df11** with the actual device ID obtained in the previous step.
-
-    :::
-
-4. After flashing, enter:
-
-    ```shell
-    ls /dev/serial/by-id/
-    ```
-
-    to query the device Serial ID (this ID is only available for USB communication, this step can be ignored when using CAN Bus communication).
-
-5. If using USB communication, there is no need to manually press the Boot button to enter DFU mode for subsequent updates after the first flashing is completed. Directly enter:
-
-    ```shell
-    make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_stm32g0b1xx_4550357128922FC8-if00
-    ```
-
-    to flash the firmware.
-    :::info[note]
-
-    replace **/dev/serial/by-id/xxx** with the actual ID obtained in the previous step.
-
-    :::
-
-6. If using CAN bus communication, unplug the Type-C data cable after flashing.
-
-### CAN Bus Configuration
-
-For use with BIGTREETECH U2C module:
-
-<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper10.webp').default} />
-
-1. Use the SSH terminal to edit `/etc/network/interfaces.d/can0`:
-
-    ```shell
-    sudo nano /etc/network/interfaces.d/can0
-    ```
-
-    The file should be edited to contain the following:
-
-    ```shell title="/etc/network/interfaces.d/can0"
-    allow-hotplug can0
-    iface can0 can static
-        bitrate 1000000
-        up ip link set $IFACE txqueuelen 128
-    ```
-
-    Set the CAN bus **bitrate** to **1000000** (must match the speed configured in the firmware). After modifying, save (Ctrl + S) and exit (Ctrl + X).
-
-    Then perform a reboot:
-
-    ```shell
-    sudo reboot
-    ```
-
-2. Each device on the CAN Bus will generate a canbus_uuid based on the MCU's UID. To find each microcontroller device ID, ensure the hardware is powered on and properly wired, then run:
-
-    ```shell
-    ~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
-    ```
-
-3. If an uninitialized CAN device is detected, the above command will report the device's canbus_uuid:
-
-    ```shell
-    Found canbus_uuid=0e0d81e4210c
-    ```
-
-    :::tip
-    If Klipper is already running and connected to this device, the canbus_uuid will not be reported.
-    :::
-
-## Configuring Klipper
-
-### Manual Configuration
-
-1. Enter the Raspberry Pi's IP address into your computer's browser to access it. Download the reference configuration file named `sample-bigtreetech-mmb-canbus.cfg` from the path shown in the image below. If you cannot find this file, please update your Klipper firmware source code to the latest version, or download it from GitHub:
-
-    https://github.com/bigtreetech/MMB
-
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper11.webp').default} />
-
-2. Upload the motherboard configuration file to Configuration Files.
-
-    <ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-klipper12.webp').default} />
-
-3. Then add this motherboard configuration to the `printer.cfg` file:
-
-    ``` klipper_cfg title="/config/printer.cfg"
-    [include sample-bigtreetech-mmb-canbus.cfg]
-    ```
-
-4. Modify the ID number in the configuration file to the actual ID of the motherboard (USB serial or canbus).
-
-5. Configure the specific functions of the module according to the instructions in the following link: https://www.klipper3d.org/Overview.html
-
-###  Using Happy Hare
-
-Refer to the Happy Hare GitHub repo: [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare)
+For [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare), select your controller during setup. If the installer has already configured the MCU, use its MCU name and do not add the same board twice.
