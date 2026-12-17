@@ -1,0 +1,89 @@
+---
+sidebar_position: 5
+description: 按控制台报错和打印现象排查 Eddy 的连接故障与校准异常，检查网格和首层问题
+---
+
+# Eddy 系列常见问题
+
+## 连接与固件
+
+### 上位机无法连接探头
+
+USB 连接先检查数据线和 `serial` 路径。Eddy Duo 核对通信开关位置。Eddy Coil 核对工具板名称和 I2C 总线。
+
+### CAN 总线无法通信
+
+1. 执行 `ip -details -statistics link show can0`，确认接口已 `UP` 且未进入 `BUS-OFF` 状态。建议使用 `qlen 128`。普通适配器核对 `bitrate`，Klipper USB-to-CAN Bridge 则核对桥接 MCU 固件中的速率。
+2. 断开所有电源，包括 USB 供电。检查 CAN-H 和 CAN-L 是否接反。总线两端各接一个 $120\,\Omega$ 终端电阻时，在完整总线的 CAN-H 和 CAN-L 之间应测得约 $60\,\Omega$。
+3. 恢复供电后核对 `canbus_uuid`。已分配地址的节点可能不会出现在查询结果中，勿在打印中查询。
+
+### Katapult 无法连接或写入后无法启动
+
+- **只看到 `RPI-RP2`**。探头处于 BOOT 写入模式。按 [固件配置](./eddy-firmware.mdx) 确认已安装 Katapult，松开 BOOT 后重新上电。
+- **找不到设备**。检查 Eddy Duo 的开关位置。USB 模式核对当前串口路径，CAN 模式核对目标 UUID。更新固件前确认打印机空闲且 Klipper 服务已停止。
+- **写入后无法启动**。核对 Klipper 编译时是否选择了 `16KiB bootloader` 和正确的通信方式，并确认 Klipper 服务已重新启动。
+
+### 提示 BUS_TIMEOUT 或 NACK
+
+先在 `klippy.log` 中确认报错的 MCU 和总线。若为 I2C 通信错误，请断电后按型号检查。
+
+- **Eddy 和 Eddy Duo**。I2C 位于探头内部。检查供电和接头，核对 `i2c_mcu: eddy` 和 `i2c_bus: i2c0f`。若持续报错，请保留日志并联系技术支持。
+- **Eddy Coil**。检查到工具板的线缆，确认供电和地线正确，SCL 和 SDA 没有接反，`i2c_bus` 与工具板型号及实际接口匹配。
+
+## 归零与校准
+
+### 归零时提示 Trigger analog error
+
+查看错误信息末尾的代码。若为 `I2C_STATUS_ERROR` 或 `I2C_DATA_ERROR`，断电后检查接头和线缆，使用 Eddy Coil 时还要核对工具板的 I2C 引脚。若为 `SENSOR_REPORTS_ERROR`，请查看 `klippy.log` 中的传感器状态。
+
+检查传感器是否位于金属床面内，确认安装高度和接线。调整支架后重新校准驱动电流和喷嘴高度。若只在调平时出现错误，请检查床面倾斜是否导致探头超出测量范围。
+
+### 提示 Invalid probe_eddy_current height
+
+`descend_z` 指定的停止高度超出了已保存曲线能换算的范围。检查是否误填首层微调值，核对探头安装高度，并确认已完成 [高度校准](./eddy-calibration.mdx) 和 `SAVE_CONFIG`。不要通过反复降低停止高度来试错。
+
+### 提示 probe_eddy_current sensor not in valid range
+
+实际读数超出校准范围。检查金属打印板是否装好，线圈是否越过床面边缘，扫描时的 `horizontal_move_z` 是否过高。若只在某处报错，请检查该处的床面倾斜和实际间隙。调整扫描高度前先确认整条路径安全。
+
+### 提示 Failed calibration - No usable data
+
+Klipper 筛选后可用的采样点不足。检查金属打印板和线圈位置，确认驱动电流已校准并保存。清洁喷嘴后重新做纸张测试，抽动纸张有轻微阻力时取出纸张，再执行 `ACCEPT`。若仍失败，请保留控制台输出和 `klippy.log`，核对传感器读数是否随高度变化。
+
+### 提示 Probe triggered prior to movement
+
+连续执行两次 `PROBE` 时，先让喷嘴与床面之间的距离增加几毫米，待探头解除触发后再试。
+
+若首次打印正常，第二次打印才报错，请检查结束宏的停放高度以及开始宏和归零宏的调用顺序。确认前一次探测后已安全抬升，且没有在同一位置重复调用 `PROBE`。
+
+### 线圈温度异常
+
+室温下若显示约 $-18\,^\circ\mathrm{C}$，先暂停温度补偿校准。Eddy 和 Eddy Duo 请检查 `[temperature_probe btt_eddy]` 中的 `sensor_type: Generic 3950` 和 `sensor_pin: eddy:gpio26`。`btt_eddy_mcu` 显示芯片温度，不能代替线圈温度。若读数仍异常，请保留 `klippy.log` 并联系技术支持，勿随意修改热敏电阻曲线。Eddy Coil 不支持线圈温度补偿。
+
+## 网格与首层
+
+### 扫描时频繁抬升 Z 轴或停顿
+
+逐点扫描会短暂停留。若选择了连续扫描，检查 KAMP 或自定义宏是否将 `METHOD=rapid_scan` 和 `HORIZONTAL_MOVE_Z` 传给原命令。调整高度前确认喷嘴全程有足够间隙。
+
+### 启用自适应网格后仍扫描整个床面
+
+检查 `[exclude_object]` 是否启用，扫描前是否已收到对象轮廓定义，最终命令是否包含 `ADAPTIVE=1`。使用 Klipper 原生自适应网格时，停用重复的 KAMP 网格宏。
+
+### 重启后首层高度发生变化
+
+确认已用正确的命令应用微调并执行 `SAVE_CONFIG`，在相同热状态下复测。复用网格时检查是否已加载正确的网格，重新扫描时检查开始宏是否又加载了旧网格。
+
+### 重复性良好但首层仍不均匀
+
+`PROBE_ACCURACY` 只反映同一点的重复性。请先检查当前网格和 X 与 Y 偏移，再在相同热状态下复测。若偏差始终集中在固定区域，检查导轨或横梁是否扭曲，打印板下有无异物，局部磁铁是否影响读数。不要用全局 Z 微调掩盖局部误差。
+
+## 旧配置与宏冲突
+
+### 提示 gcode command already registered
+
+检查 `printer.cfg` 及其包含的文件中是否重复定义了 `G28` 或 `BED_MESH_CALIBRATE`。使用 KNOMI 时也要检查状态显示宏，避免多个文件同时接管同一命令。
+
+### 提示 Existing command 'PROBE_CALIBRATE' not found
+
+检查旧配置是否用 `rename_existing` 接管了 `PROBE_CALIBRATE`。停用依赖该旧命令的宏并检查所有引用。使用主线 Eddy 时，请按校准指南执行 `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`。

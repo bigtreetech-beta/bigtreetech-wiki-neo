@@ -1,0 +1,322 @@
+---
+sidebar_position: 3
+description: 为 Eddy 系列选择 USB 或 CAN 固件，配置 Eddy Coil 的 I2C 接口及 Klipper 归零方式
+---
+
+# Eddy 系列固件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 选择固件和通信方式
+
+先按 [硬件安装说明](./eddy-hardware.mdx) 确认型号和接线。本文配置适用于 [Klipper v0.14.0](https://github.com/Klipper3d/klipper/blob/v0.14.0/docs/Eddy_Probe.md) 和 Python 3。v0.13.0 正式版不支持 `descend_z` 或原生 Eddy 归零。使用该版本时，请保留原有独立 Z 限位配置，升级后再使用本文示例。
+
+在上位机的 SSH 终端中编译和写入固件，在 Mainsail 或 Fluidd 控制台中执行校准命令。
+
+| 使用方式 | 操作顺序 |
+| --- | --- |
+| Eddy 或 Eddy Duo 使用 USB | 首次安装可通过 USB 直刷。已安装 Katapult 时，按 USB 更新步骤操作 |
+| Eddy Duo 使用 CAN | 通过 USB 直刷 CAN 固件，或安装 Katapult 以便通过 CAN 更新 |
+| Eddy Coil | 在工具板上更新 Klipper，跳过 RP2040 刷写步骤，直接配置 I2C |
+
+### 从旧配置迁移
+
+从 Eddy-NG 或旧版 Eddy 模板迁移时，先备份 `printer.cfg` 及其引用的文件。
+
+1. 检查 `include` 和旧探头配置段，停用不再使用的插件和配置。
+2. 检查 `G28` 和 `BED_MESH_CALIBRATE` 宏，移除旧的 `SET_Z_FROM_PROBE` 调用，保留机型必需的动作。
+3. 检查旧宏是否重定义了 `SET_GCODE_OFFSET` 或 `Z_OFFSET_APPLY_PROBE`。停用重复保存或恢复 Z 偏移的逻辑。
+4. 将探头配置段中的 `z_offset` 改为 `descend_z`，填写常规探测的停止高度，勿填首层微调值。
+5. 检查 `printer.cfg` 末尾 `SAVE_CONFIG` 区域中的旧探头数据。更换插件或探头后重新校准，保留其他部件的校准记录。
+
+## 编译 Klipper 固件
+
+如果上位机还用于编译主板固件，请先备份 `~/klipper/.config`。在 SSH 终端执行以下命令。
+
+```bash
+cd ~/klipper
+make menuconfig
+```
+
+按通信方式和是否使用 Katapult 选择对应的编译示例。
+
+<Tabs>
+<TabItem value="usb-direct" label="USB 直刷" default>
+
+<ImageView src={require('./img/eddy-klipper-usb-direct.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can-direct" label="CAN 直刷">
+
+<ImageView src={require('./img/eddy-klipper-can-direct.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="usb-katapult" label="USB Katapult">
+
+<ImageView src={require('./img/eddy-klipper-usb-katapult.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can-katapult" label="CAN Katapult">
+
+<ImageView src={require('./img/eddy-klipper-can-katapult.webp').default} width="85%"/>
+
+</TabItem>
+</Tabs>
+
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | 直接写入选 `No bootloader`。通过下文的 Katapult 写入选 `16KiB bootloader` |
+| Flash chip | 仅直接写入时显示，选择 `GENERIC_03H with CLKDIV 4` |
+| Communication Interface | USB 选 `USBSERIAL`。Eddy Duo 使用 CAN 时选 `CAN bus` |
+| CAN RX gpio number / CAN TX gpio number | 仅 CAN 模式，RX 为 `4`，TX 为 `5` |
+| CAN bus speed | 仅 CAN 模式，示例为 `1000000`，须与总线速率一致 |
+
+:::warning
+
+直接写入时，Flash 设置错误可能导致探头上电后偶尔无法启动。选择 `16KiB bootloader` 后，Klipper 菜单会隐藏 Flash 选项，请在编译 Katapult 时确认该设置。
+
+:::
+
+按 `Q` 退出并按 `Y` 保存，执行 `make`。直接写入使用 `out/klipper.uf2`，通过 Katapult 更新使用 `out/klipper.bin`。
+
+## 通过 USB 直接写入
+
+仅适用于 `No bootloader`。直刷会覆盖已有的 Katapult。Eddy Duo 请先断电并将开关拨到 USB 位置。以下两种方式任选一种。
+
+### 使用电脑
+
+1. 将 `~/klipper/out/klipper.uf2` 下载到电脑。
+2. 按住探头的 BOOT 按键，将探头连接到电脑的 USB 接口，再松开按键。
+3. 将 `klipper.uf2` 复制到新出现的 `RPI-RP2` 驱动器。写入完成后驱动器会消失，探头自动重启。
+
+### 使用 Klipper 上位机
+
+1. 按住 BOOT 按键，将探头连接到上位机的 USB 接口，再松开按键。
+2. 执行 `lsusb`，确认出现 RP2040 的启动设备 `2e8a:0003`。如果有多个相同设备，先断开其他待刷写设备。
+3. 在 `~/klipper` 中执行 `make flash FLASH_DEVICE=2e8a:0003`，等待探头重启。
+
+<ImageView src={require('./img/eddy-usb-boot.webp').default} width="85%"/>
+
+### 确认 USB 设备
+
+使用 USB 固件时，将探头接回上位机，执行以下命令。记录插入探头后新增的完整路径，用于配置 `serial`。已写入 CAN 固件的 Eddy Duo 请继续进行 CAN 接线和查询。
+
+```bash
+ls /dev/serial/by-id/*
+```
+
+## Eddy Duo 切换到 CAN
+
+使用 Katapult 时跳至下一节。已直刷 CAN 固件时从第 3 步开始。
+
+1. 按上表选择 `CAN bus` 和 `No bootloader`，保存后在 `~/klipper` 中执行 `make`。
+2. 确认打印机处于空闲状态，执行 `make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00`，将示例路径替换为探头的实际路径。
+3. 断电并拔下 USB 线，将开关拨到 CAN，按接线图连接电源和 CAN 信号线后再上电。
+4. 在上位机执行 `ip -details -statistics link show can0`。确认接口标志包含 `UP`。若显示 `BUS-OFF`，先按 [常见问题](./eddy-faq.mdx) 排查。
+5. 确认总线速率与 Eddy Duo 固件一致。普通 CAN 适配器查看 `bitrate`。使用 Klipper USB-to-CAN Bridge 时，以桥接 MCU 编译时设置的速率为准，Linux 的速率设置不生效。
+
+:::warning
+
+查询可能中断总线通信。仅在打印机空闲且首次识别新节点时执行下方命令，记录 `canbus_uuid`。查询只列出尚未初始化的节点，不能用于判断设备是否在线。
+
+:::
+
+```bash
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+
+## 使用 Katapult 更新固件（可选）
+
+### 首次安装 Katapult
+
+在上位机下载 [Arksine/katapult](https://github.com/Arksine/katapult) 并打开配置菜单。
+
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult
+cd ~/katapult
+make menuconfig
+```
+
+选择 `rp2040` 和 `GENERIC_03H with CLKDIV 4`。首次通过 BOOT 按键安装时，`Build Katapult deployment application` 保持 `Do not build`。此选项用于额外生成部署程序。Klipper 的 `Bootloader offset` 仍需设为 `16KiB bootloader`。
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+<ImageView src={require('./img/eddy-katapult-usb.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+选择 `CAN bus`，RX 为 `4`，TX 为 `5`，速率须与总线一致。
+
+<ImageView src={require('./img/eddy-katapult-can.webp').default} width="85%"/>
+
+</TabItem>
+</Tabs>
+
+1. 保存并执行 `make`，将 `~/katapult/out/katapult.uf2` 下载到电脑。
+2. 断电后将 Eddy Duo 的开关拨到 USB 位置。按住 BOOT，将探头接到电脑后松开按键，将 `katapult.uf2` 复制到 `RPI-RP2` 驱动器。
+3. 等待驱动器消失后断电。使用 USB 时接回上位机。使用 CAN 时，将开关拨到 CAN，按图接线后再上电。
+
+### 通过 Katapult 写入 Klipper
+
+在 `~/klipper` 中确认已选择 `16KiB bootloader` 和对应的通信方式，再执行 `make`。确认打印机空闲，执行 `sudo systemctl stop klipper` 停止服务。
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+Debian 或 Ubuntu 上若缺少 pySerial，请执行 `sudo apt install python3-serial`。用 `ls /dev/serial/by-id/*` 查看探头路径，将以下命令中的 `YOUR_DEVICE` 替换为完整路径。
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -d YOUR_DEVICE -f ~/klipper/out/klipper.bin
+```
+
+写入成功后再次查看串口，记录 Klipper 运行时的路径。
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+首次查询 Katapult 的 UUID 时，确保总线上只有目标节点连接到 CAN 适配器。多节点查询可能导致设备脱离总线。已知 UUID 时跳过查询。
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+
+将 `YOUR_UUID` 替换为探头的实际 UUID，再执行以下命令。
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u YOUR_UUID
+```
+
+</TabItem>
+</Tabs>
+
+确认写入成功后，执行 `sudo systemctl start klipper` 启动服务。
+
+## 配置 Klipper
+
+以下配置使用探头名称 `btt_eddy`。若更改名称，请同步修改温度探头名称和校准命令。已有相同配置段时，请合并参数。
+
+选择与接线相符的一项。以下配置中的 `x_offset` 和 `y_offset` 仅为示例，请按安装后测得的线圈中心位置修改。
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+Eddy 和 Eddy Duo 通过 USB 连接时，用查询到的完整路径替换以下示例中的串口路径。
+
+```ini
+[mcu eddy]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
+restart_method: command
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+Eddy Duo 使用 CAN 时，将 `YOUR_UUID` 替换为探头的 UUID。同一探头只配置一种通信方式。
+
+```ini
+[mcu eddy]
+canbus_uuid: YOUR_UUID
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+
+</TabItem>
+<TabItem value="coil" label="Eddy Coil">
+
+Eddy Coil 通过工具板通信，无需单独配置探头 MCU 或温度补偿。下例使用 EBB36 V1.2 或 EBB42 V1.2 的 I2C 接口。如果工具板的配置段为 `[mcu EBBCan]`，则 `i2c_mcu` 填写 `EBBCan`。
+
+```ini
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: EBBCan
+i2c_bus: i2c3_PB3_PB4
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+```
+
+| 工具板 | SCL | SDA | `i2c_bus` |
+| --- | --- | --- | --- |
+| EBB36 V1.2 / EBB42 V1.2 | PB3 | PB4 | `i2c3_PB3_PB4` |
+| EBB SB2209 CAN V1.0（STM32G0B1） | PA9 | PA10 | `i2c1_PA9_PA10` |
+
+</TabItem>
+</Tabs>
+
+### 监测 MCU 温度（可选）
+
+Eddy 和 Eddy Duo 可添加以下配置来显示 RP2040 内部温度。`btt_eddy_mcu` 显示芯片温度，`btt_eddy` 显示用于温度补偿的线圈温度。Eddy Coil 请跳过。
+
+```ini
+[temperature_sensor btt_eddy_mcu]
+sensor_type: temperature_mcu
+sensor_mcu: eddy
+min_temp: 10
+max_temp: 100
+```
+
+上面的温度上下限是 MCU 监测示例，请根据实际运行环境设置。传感器允许的环境温度仍以产品规格为准。
+
+<ImageView src={require('./img/eddy-temperature.webp').default} width="75%"/>
+
+## Z 轴归零与网格范围
+
+- 保留独立 Z 限位开关时，沿用原有归零设置。不要在同一 Z 轴上混用物理限位开关和 `probe:z_virtual_endstop`。
+- 用 Eddy 归零时，在 `[stepper_z]` 中设置 `endstop_pin: probe:z_virtual_endstop`，删除或注释 `position_endstop`。首次校准时在 `[force_move]` 中临时设置 `enable_force_move: True`。
+
+:::warning
+
+用 Eddy 归零时，首次执行完整的 `G28` 前，先完成高度校准，并确认 Z 轴下降前线圈已位于金属床面内。若线圈悬在床外，探头可能无法触发，导致喷嘴撞床。
+
+在 `[safe_z_home]` 中将 `home_xy_position` 设为能让线圈位于床面中心附近的喷嘴坐标。若已使用 `[homing_override]`，请检查宏是否先将线圈移到安全位置再归零 Z 轴。两个配置段不能同时启用。
+
+:::
+
+### 核对网格范围
+
+矩形热床的 `mesh_min` 和 `mesh_max` 是 `[bed_mesh]` 中的探头坐标。将网格四角的坐标分别减去探头的 X 和 Y 偏移量，确认喷嘴能到达，且线圈始终位于床面内。
+
+例如，若 `x_offset: 0`，`y_offset: 20`，要让探头到达 (10, 10)，喷嘴就要移到 (10, -10)。若喷嘴的 Y 轴最小坐标为 0，可将起点改为 `mesh_min: 10, 30`，此时喷嘴位于 (10, 10)。
+
+### 独立 Z 限位开关的网格基准点
+
+若由独立限位开关归零，使用 Eddy 测量网格，可在 `[bed_mesh]` 中将 `zero_reference_position` 设为校准 Z 限位开关时做纸张测试的床面坐标。Klipper 会平移网格，使该处的补偿量为零。
+
+基准点不必与 `home_xy_position` 相同，也不必正好落在网格采样点上。若位于网格外，Klipper 会额外探测该点，请确认探头能到达且该点不在故障区域。
+
+保存配置并执行 `RESTART`。确认 Klipper 已连接探头且没有配置错误，再按 [校准指南](./eddy-calibration.mdx) 操作。

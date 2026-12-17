@@ -1,0 +1,1862 @@
+[metadata]
+
+[[block]]
+key = "f3c6cddc20229d31"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 为 Eddy 系列选择 USB 或 CAN 固件，配置 Eddy Coil 的 I2C 接口及 Klipper 归零方式
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Choose USB or CAN firmware for Eddy probes, configure Eddy Coil over I2C, and set up homing in Klipper
+---
+'''
+
+[[block]]
+key = "66cbfaa9101bfb4f"
+type = "heading"
+origin = '''
+# Eddy 系列固件配置
+'''
+translate = '''
+# Eddy Series Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "585b3ce1c5770f97"
+type = "heading"
+origin = '''
+## 选择固件和通信方式
+'''
+translate = '''
+## Choose the firmware and connection
+'''
+
+[[block]]
+key = "38b6e42306c5fdd0"
+type = "paragraph"
+origin = '''
+先按 [硬件安装说明](./eddy-hardware.mdx) 确认型号和接线。本文配置适用于 [Klipper v0.14.0](https://github.com/Klipper3d/klipper/blob/v0.14.0/docs/Eddy_Probe.md) 和 Python 3。v0.13.0 正式版不支持 `descend_z` 或原生 Eddy 归零。使用该版本时，请保留原有独立 Z 限位配置，升级后再使用本文示例。
+'''
+translate = '''
+Check your model and wiring in the [hardware guide](./eddy-hardware.mdx). The examples use [Klipper v0.14.0](https://github.com/Klipper3d/klipper/blob/v0.14.0/docs/Eddy_Probe.md) and Python 3. The v0.13.0 release lacks support for `descend_z` and native Z homing with Eddy. On that release, keep your existing separate Z endstop configuration until you upgrade to use these examples.
+'''
+
+[[block]]
+key = "00153a3cdf141f34"
+type = "paragraph"
+origin = '''
+在上位机的 SSH 终端中编译和写入固件，在 Mainsail 或 Fluidd 控制台中执行校准命令。
+'''
+translate = '''
+Build and flash firmware in an SSH session on the host. Run calibration commands in the Mainsail or Fluidd console.
+'''
+
+[[block]]
+key = "2e4dbf2893962e94"
+type = "table"
+origin = '''
+| 使用方式 | 操作顺序 |
+| --- | --- |
+| Eddy 或 Eddy Duo 使用 USB | 首次安装可通过 USB 直刷。已安装 Katapult 时，按 USB 更新步骤操作 |
+| Eddy Duo 使用 CAN | 通过 USB 直刷 CAN 固件，或安装 Katapult 以便通过 CAN 更新 |
+| Eddy Coil | 在工具板上更新 Klipper，跳过 RP2040 刷写步骤，直接配置 I2C |
+'''
+translate = '''
+| Connection | Steps |
+| --- | --- |
+| Eddy or Eddy Duo over USB | Flash directly over USB for a new installation. If Katapult is installed, follow its USB update procedure. |
+| Eddy Duo over CAN | Flash CAN firmware directly over USB or install Katapult for updates over CAN. |
+| Eddy Coil | Update Klipper on the toolboard, skip RP2040 flashing and configure I2C. |
+'''
+
+[[block]]
+key = "bd09194fde28c4db"
+type = "heading"
+origin = '''
+### 从旧配置迁移
+'''
+translate = '''
+### Migrate from an older configuration
+'''
+
+[[block]]
+key = "3642969a85b3171c"
+type = "paragraph"
+origin = '''
+从 Eddy-NG 或旧版 Eddy 模板迁移时，先备份 `printer.cfg` 及其引用的文件。
+'''
+translate = '''
+Before migrating from Eddy-NG or a legacy Eddy template, back up `printer.cfg` and all included files.
+'''
+
+[[block]]
+key = "bdbb58d256f90848"
+type = "list"
+composite = true
+origin = '''
+{{bdbb58d256f90848-b8890ce94c7a8207}}
+{{bdbb58d256f90848-0ac4c1ebcb7ab0d8}}
+{{bdbb58d256f90848-45987426ea4d92d5}}
+{{bdbb58d256f90848-e7ab333ca25ade78}}
+{{bdbb58d256f90848-94249c63af162331}}
+'''
+translate = '''
+{{bdbb58d256f90848-b8890ce94c7a8207}}
+{{bdbb58d256f90848-0ac4c1ebcb7ab0d8}}
+{{bdbb58d256f90848-45987426ea4d92d5}}
+{{bdbb58d256f90848-e7ab333ca25ade78}}
+{{bdbb58d256f90848-94249c63af162331}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-b8890ce94c7a8207"
+type = "listItem"
+composite = true
+origin = '''
+1. {{bdbb58d256f90848-b8890ce94c7a8207-be073220ca016c4d}}
+'''
+translate = '''
+1. {{bdbb58d256f90848-b8890ce94c7a8207-be073220ca016c4d}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-b8890ce94c7a8207-be073220ca016c4d"
+type = "paragraph"
+origin = '''
+检查 `include` 和旧探头配置段，停用不再使用的插件和配置。
+'''
+translate = '''
+Check `include` directives and old probe sections. Disable obsolete plugins and configuration entries.
+'''
+
+[[block]]
+key = "bdbb58d256f90848-0ac4c1ebcb7ab0d8"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bdbb58d256f90848-0ac4c1ebcb7ab0d8-36a3aadfae627b15}}
+'''
+translate = '''
+2. {{bdbb58d256f90848-0ac4c1ebcb7ab0d8-36a3aadfae627b15}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-0ac4c1ebcb7ab0d8-36a3aadfae627b15"
+type = "paragraph"
+origin = '''
+检查 `G28` 和 `BED_MESH_CALIBRATE` 宏，移除旧的 `SET_Z_FROM_PROBE` 调用，保留机型必需的动作。
+'''
+translate = '''
+Review the `G28` and `BED_MESH_CALIBRATE` macros. Remove legacy calls to `SET_Z_FROM_PROBE` while keeping machine-specific actions.
+'''
+
+[[block]]
+key = "bdbb58d256f90848-45987426ea4d92d5"
+type = "listItem"
+composite = true
+origin = '''
+3. {{bdbb58d256f90848-45987426ea4d92d5-897c0eef0e5718da}}
+'''
+translate = '''
+3. {{bdbb58d256f90848-45987426ea4d92d5-897c0eef0e5718da}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-45987426ea4d92d5-897c0eef0e5718da"
+type = "paragraph"
+origin = '''
+检查旧宏是否重定义了 `SET_GCODE_OFFSET` 或 `Z_OFFSET_APPLY_PROBE`。停用重复保存或恢复 Z 偏移的逻辑。
+'''
+translate = '''
+Check for legacy overrides of `SET_GCODE_OFFSET` or `Z_OFFSET_APPLY_PROBE`. Disable any logic that saves or restores the same Z offset twice.
+'''
+
+[[block]]
+key = "bdbb58d256f90848-e7ab333ca25ade78"
+type = "listItem"
+composite = true
+origin = '''
+4. {{bdbb58d256f90848-e7ab333ca25ade78-dd8108c51adaac1a}}
+'''
+translate = '''
+4. {{bdbb58d256f90848-e7ab333ca25ade78-dd8108c51adaac1a}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-e7ab333ca25ade78-dd8108c51adaac1a"
+type = "paragraph"
+origin = '''
+将探头配置段中的 `z_offset` 改为 `descend_z`，填写常规探测的停止高度，勿填首层微调值。
+'''
+translate = '''
+Rename `z_offset` to `descend_z` in the probe section. Enter the stopping height for regular probing here. Keep first layer adjustments separate.
+'''
+
+[[block]]
+key = "bdbb58d256f90848-94249c63af162331"
+type = "listItem"
+composite = true
+origin = '''
+5. {{bdbb58d256f90848-94249c63af162331-9ef9151057799b35}}
+'''
+translate = '''
+5. {{bdbb58d256f90848-94249c63af162331-9ef9151057799b35}}
+'''
+
+[[block]]
+key = "bdbb58d256f90848-94249c63af162331-9ef9151057799b35"
+type = "paragraph"
+origin = '''
+检查 `printer.cfg` 末尾 `SAVE_CONFIG` 区域中的旧探头数据。更换插件或探头后重新校准，保留其他部件的校准记录。
+'''
+translate = '''
+Check the `SAVE_CONFIG` section at the end of `printer.cfg` for old probe data. Recalibrate after changing the plugin or probe. Preserve calibration data for other components.
+'''
+
+[[block]]
+key = "3d10ffd24956545e"
+type = "heading"
+origin = '''
+## 编译 Klipper 固件
+'''
+translate = '''
+## Build Klipper firmware
+'''
+
+[[block]]
+key = "9abd58be81b271e7"
+type = "paragraph"
+origin = '''
+如果上位机还用于编译主板固件，请先备份 `~/klipper/.config`。在 SSH 终端执行以下命令。
+'''
+translate = '''
+If you also build mainboard firmware on this host, back up `~/klipper/.config` first. Run these commands over SSH.
+'''
+
+[[block]]
+key = "e4d0640398e3e528"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make menuconfig
+```
+'''
+
+[[block]]
+key = "ab29ee70e790b642"
+type = "paragraph"
+origin = '''
+按通信方式和是否使用 Katapult 选择对应的编译示例。
+'''
+translate = '''
+Choose the build example for your interface and bootloader.
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs>
+{{ccdc0d5e83b199de-62e23d16ee2240e1}}
+{{ccdc0d5e83b199de-c3e46c533e4fb9e6}}
+{{ccdc0d5e83b199de-9fc0e648e222a59c}}
+{{ccdc0d5e83b199de-ebc1fe7cec79a0f5}}
+</Tabs>
+'''
+translate = '''
+<Tabs>
+{{ccdc0d5e83b199de-62e23d16ee2240e1}}
+{{ccdc0d5e83b199de-c3e46c533e4fb9e6}}
+{{ccdc0d5e83b199de-9fc0e648e222a59c}}
+{{ccdc0d5e83b199de-ebc1fe7cec79a0f5}}
+</Tabs>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-62e23d16ee2240e1"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb-direct" label="USB 直刷" default>
+
+{{ccdc0d5e83b199de-62e23d16ee2240e1-baf68aaa3d59776f}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb-direct" label="USB Direct" default>
+
+{{ccdc0d5e83b199de-62e23d16ee2240e1-baf68aaa3d59776f}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-62e23d16ee2240e1-baf68aaa3d59776f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-klipper-usb-direct.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-usb-direct.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-c3e46c533e4fb9e6"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can-direct" label="CAN 直刷">
+
+{{ccdc0d5e83b199de-c3e46c533e4fb9e6-143f0e06ca242cd1}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can-direct" label="CAN Direct">
+
+{{ccdc0d5e83b199de-c3e46c533e4fb9e6-143f0e06ca242cd1}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-c3e46c533e4fb9e6-143f0e06ca242cd1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-klipper-can-direct.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-can-direct.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-9fc0e648e222a59c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb-katapult" label="USB Katapult">
+
+{{ccdc0d5e83b199de-9fc0e648e222a59c-0dfe296073712e72}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb-katapult" label="USB Katapult">
+
+{{ccdc0d5e83b199de-9fc0e648e222a59c-0dfe296073712e72}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-9fc0e648e222a59c-0dfe296073712e72"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-klipper-usb-katapult.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-usb-katapult.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-ebc1fe7cec79a0f5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can-katapult" label="CAN Katapult">
+
+{{ccdc0d5e83b199de-ebc1fe7cec79a0f5-86569b4b76b6e1a5}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can-katapult" label="CAN Katapult">
+
+{{ccdc0d5e83b199de-ebc1fe7cec79a0f5-86569b4b76b6e1a5}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ccdc0d5e83b199de-ebc1fe7cec79a0f5-86569b4b76b6e1a5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-klipper-can-katapult.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-can-katapult.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "d141713c15b85510"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | 直接写入选 `No bootloader`。通过下文的 Katapult 写入选 `16KiB bootloader` |
+| Flash chip | 仅直接写入时显示，选择 `GENERIC_03H with CLKDIV 4` |
+| Communication Interface | USB 选 `USBSERIAL`。Eddy Duo 使用 CAN 时选 `CAN bus` |
+| CAN RX gpio number / CAN TX gpio number | 仅 CAN 模式，RX 为 `4`，TX 为 `5` |
+| CAN bus speed | 仅 CAN 模式，示例为 `1000000`，须与总线速率一致 |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enable |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | Select `No bootloader` for direct flashing or `16KiB bootloader` for the Katapult setup below. |
+| Flash chip | Shown only for direct installation. Select `GENERIC_03H with CLKDIV 4`. |
+| Communication Interface | Select `USBSERIAL` for USB or `CAN bus` for Eddy Duo over CAN. |
+| CAN RX gpio number / CAN TX gpio number | CAN only. Set RX to `4` and TX to `5`. |
+| CAN bus speed | CAN only. Match your bus speed. This guide uses `1000000`. |
+'''
+
+[[block]]
+key = "ec29172f29348066"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ec29172f29348066-35bbb079a67850f8}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ec29172f29348066-35bbb079a67850f8}}
+
+:::
+'''
+
+[[block]]
+key = "ec29172f29348066-35bbb079a67850f8"
+type = "paragraph"
+origin = '''
+直接写入时，Flash 设置错误可能导致探头上电后偶尔无法启动。选择 `16KiB bootloader` 后，Klipper 菜单会隐藏 Flash 选项，请在编译 Katapult 时确认该设置。
+'''
+translate = '''
+For direct installations, an incorrect flash setting can cause intermittent startup failures. Selecting `16KiB bootloader` hides the flash option in Klipper. Check that setting when building Katapult instead.
+'''
+
+[[block]]
+key = "a0557c744e4e27c4"
+type = "paragraph"
+origin = '''
+按 `Q` 退出并按 `Y` 保存，执行 `make`。直接写入使用 `out/klipper.uf2`，通过 Katapult 更新使用 `out/klipper.bin`。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save, then run `make`. Use `out/klipper.uf2` for direct installation and `out/klipper.bin` for updates through Katapult.
+'''
+
+[[block]]
+key = "ecd5dc481cffb2fb"
+type = "heading"
+origin = '''
+## 通过 USB 直接写入
+'''
+translate = '''
+## Flash directly over USB
+'''
+
+[[block]]
+key = "02546866e581747d"
+type = "paragraph"
+origin = '''
+仅适用于 `No bootloader`。直刷会覆盖已有的 Katapult。Eddy Duo 请先断电并将开关拨到 USB 位置。以下两种方式任选一种。
+'''
+translate = '''
+Use only with `No bootloader`. Direct flashing overwrites Katapult. For Eddy Duo, power off and set the switch to USB. Choose one of the two methods below.
+'''
+
+[[block]]
+key = "26439ff23bd9eaa5"
+type = "heading"
+origin = '''
+### 使用电脑
+'''
+translate = '''
+### From a computer
+'''
+
+[[block]]
+key = "8de8223d20b67b62"
+type = "list"
+composite = true
+origin = '''
+{{8de8223d20b67b62-c22880a09bce3edf}}
+{{8de8223d20b67b62-44a08796aa48d5fa}}
+{{8de8223d20b67b62-31451165ddec70d2}}
+'''
+translate = '''
+{{8de8223d20b67b62-c22880a09bce3edf}}
+{{8de8223d20b67b62-44a08796aa48d5fa}}
+{{8de8223d20b67b62-31451165ddec70d2}}
+'''
+
+[[block]]
+key = "8de8223d20b67b62-c22880a09bce3edf"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8de8223d20b67b62-c22880a09bce3edf-f9663a52ce053baa}}
+'''
+translate = '''
+1. {{8de8223d20b67b62-c22880a09bce3edf-f9663a52ce053baa}}
+'''
+
+[[block]]
+key = "8de8223d20b67b62-c22880a09bce3edf-f9663a52ce053baa"
+type = "paragraph"
+origin = '''
+将 `~/klipper/out/klipper.uf2` 下载到电脑。
+'''
+translate = '''
+Download `~/klipper/out/klipper.uf2` to the computer.
+'''
+
+[[block]]
+key = "8de8223d20b67b62-44a08796aa48d5fa"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8de8223d20b67b62-44a08796aa48d5fa-12ef9b23092f039d}}
+'''
+translate = '''
+2. {{8de8223d20b67b62-44a08796aa48d5fa-12ef9b23092f039d}}
+'''
+
+[[block]]
+key = "8de8223d20b67b62-44a08796aa48d5fa-12ef9b23092f039d"
+type = "paragraph"
+origin = '''
+按住探头的 BOOT 按键，将探头连接到电脑的 USB 接口，再松开按键。
+'''
+translate = '''
+Hold BOOT on the probe, connect it to a USB port on the computer, then release BOOT.
+'''
+
+[[block]]
+key = "8de8223d20b67b62-31451165ddec70d2"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8de8223d20b67b62-31451165ddec70d2-4ad253219c944df0}}
+'''
+translate = '''
+3. {{8de8223d20b67b62-31451165ddec70d2-4ad253219c944df0}}
+'''
+
+[[block]]
+key = "8de8223d20b67b62-31451165ddec70d2-4ad253219c944df0"
+type = "paragraph"
+origin = '''
+将 `klipper.uf2` 复制到新出现的 `RPI-RP2` 驱动器。写入完成后驱动器会消失，探头自动重启。
+'''
+translate = '''
+Copy `klipper.uf2` to the new `RPI-RP2` drive. The drive disappears and the probe restarts when flashing finishes.
+'''
+
+[[block]]
+key = "f921a0ea19977aae"
+type = "heading"
+origin = '''
+### 使用 Klipper 上位机
+'''
+translate = '''
+### From the Klipper host
+'''
+
+[[block]]
+key = "18018f8feea79121"
+type = "list"
+composite = true
+origin = '''
+{{18018f8feea79121-212d11856478e78c}}
+{{18018f8feea79121-2769f29924f2438b}}
+{{18018f8feea79121-26637046b5bb0470}}
+'''
+translate = '''
+{{18018f8feea79121-212d11856478e78c}}
+{{18018f8feea79121-2769f29924f2438b}}
+{{18018f8feea79121-26637046b5bb0470}}
+'''
+
+[[block]]
+key = "18018f8feea79121-212d11856478e78c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{18018f8feea79121-212d11856478e78c-5fad3ee8a5342aee}}
+'''
+translate = '''
+1. {{18018f8feea79121-212d11856478e78c-5fad3ee8a5342aee}}
+'''
+
+[[block]]
+key = "18018f8feea79121-212d11856478e78c-5fad3ee8a5342aee"
+type = "paragraph"
+origin = '''
+按住 BOOT 按键，将探头连接到上位机的 USB 接口，再松开按键。
+'''
+translate = '''
+Hold BOOT, connect the probe to the host USB port, then release BOOT.
+'''
+
+[[block]]
+key = "18018f8feea79121-2769f29924f2438b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{18018f8feea79121-2769f29924f2438b-f0221aeb83f1093a}}
+'''
+translate = '''
+2. {{18018f8feea79121-2769f29924f2438b-f0221aeb83f1093a}}
+'''
+
+[[block]]
+key = "18018f8feea79121-2769f29924f2438b-f0221aeb83f1093a"
+type = "paragraph"
+origin = '''
+执行 `lsusb`，确认出现 RP2040 的启动设备 `2e8a:0003`。如果有多个相同设备，先断开其他待刷写设备。
+'''
+translate = '''
+Run `lsusb` and look for the RP2040 boot device `2e8a:0003`. Disconnect other devices in boot mode if more than one has this ID.
+'''
+
+[[block]]
+key = "18018f8feea79121-26637046b5bb0470"
+type = "listItem"
+composite = true
+origin = '''
+3. {{18018f8feea79121-26637046b5bb0470-5bc7ffdcfa6b0856}}
+'''
+translate = '''
+3. {{18018f8feea79121-26637046b5bb0470-5bc7ffdcfa6b0856}}
+'''
+
+[[block]]
+key = "18018f8feea79121-26637046b5bb0470-5bc7ffdcfa6b0856"
+type = "paragraph"
+origin = '''
+在 `~/klipper` 中执行 `make flash FLASH_DEVICE=2e8a:0003`，等待探头重启。
+'''
+translate = '''
+Run `make flash FLASH_DEVICE=2e8a:0003` in `~/klipper` and wait for the probe to restart.
+'''
+
+[[block]]
+key = "5310b2cff1105c9b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-usb-boot.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-usb-boot.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "339c3ac6ec2ea326"
+type = "heading"
+origin = '''
+### 确认 USB 设备
+'''
+translate = '''
+### Identify the USB device
+'''
+
+[[block]]
+key = "d11cb1bf06581740"
+type = "paragraph"
+origin = '''
+使用 USB 固件时，将探头接回上位机，执行以下命令。记录插入探头后新增的完整路径，用于配置 `serial`。已写入 CAN 固件的 Eddy Duo 请继续进行 CAN 接线和查询。
+'''
+translate = '''
+For USB firmware, connect the probe to the host and run the command below. Record the full path that appears when you plug in the probe for use as `serial`. If you flashed CAN firmware onto Eddy Duo, continue with CAN wiring and discovery.
+'''
+
+[[block]]
+key = "f91e7bbb306a1cef"
+type = "code"
+origin = '''
+```bash
+ls /dev/serial/by-id/*
+```
+'''
+translate = '''
+```bash
+ls /dev/serial/by-id/*
+```
+'''
+
+[[block]]
+key = "808afe45eb6ad56d"
+type = "heading"
+origin = '''
+## Eddy Duo 切换到 CAN
+'''
+translate = '''
+## Switch Eddy Duo to CAN
+'''
+
+[[block]]
+key = "91e6b9c401b8b32d"
+type = "paragraph"
+origin = '''
+使用 Katapult 时跳至下一节。已直刷 CAN 固件时从第 3 步开始。
+'''
+translate = '''
+For Katapult, skip to the next section. If you already flashed CAN firmware directly, start at step 3.
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf"
+type = "list"
+composite = true
+origin = '''
+{{12e26d1d3dd6bfbf-a87d5a298fd201a3}}
+{{12e26d1d3dd6bfbf-ea727d820b121144}}
+{{12e26d1d3dd6bfbf-30d22a00e6b8f283}}
+{{12e26d1d3dd6bfbf-9921fb1ae6679ea4}}
+{{12e26d1d3dd6bfbf-1ea0d6774d357532}}
+'''
+translate = '''
+{{12e26d1d3dd6bfbf-a87d5a298fd201a3}}
+{{12e26d1d3dd6bfbf-ea727d820b121144}}
+{{12e26d1d3dd6bfbf-30d22a00e6b8f283}}
+{{12e26d1d3dd6bfbf-9921fb1ae6679ea4}}
+{{12e26d1d3dd6bfbf-1ea0d6774d357532}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-a87d5a298fd201a3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{12e26d1d3dd6bfbf-a87d5a298fd201a3-de509c5745fb0d0d}}
+'''
+translate = '''
+1. {{12e26d1d3dd6bfbf-a87d5a298fd201a3-de509c5745fb0d0d}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-a87d5a298fd201a3-de509c5745fb0d0d"
+type = "paragraph"
+origin = '''
+按上表选择 `CAN bus` 和 `No bootloader`，保存后在 `~/klipper` 中执行 `make`。
+'''
+translate = '''
+Select `CAN bus` and `No bootloader` as shown above. Save and run `make` in `~/klipper`.
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-ea727d820b121144"
+type = "listItem"
+composite = true
+origin = '''
+2. {{12e26d1d3dd6bfbf-ea727d820b121144-8e3a8dad00502fec}}
+'''
+translate = '''
+2. {{12e26d1d3dd6bfbf-ea727d820b121144-8e3a8dad00502fec}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-ea727d820b121144-8e3a8dad00502fec"
+type = "paragraph"
+origin = '''
+确认打印机处于空闲状态，执行 `make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00`，将示例路径替换为探头的实际路径。
+'''
+translate = '''
+With the printer idle, run `make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00`. Replace the example path with the actual probe path.
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-30d22a00e6b8f283"
+type = "listItem"
+composite = true
+origin = '''
+3. {{12e26d1d3dd6bfbf-30d22a00e6b8f283-d19d1d9031369dd0}}
+'''
+translate = '''
+3. {{12e26d1d3dd6bfbf-30d22a00e6b8f283-d19d1d9031369dd0}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-30d22a00e6b8f283-d19d1d9031369dd0"
+type = "paragraph"
+origin = '''
+断电并拔下 USB 线，将开关拨到 CAN，按接线图连接电源和 CAN 信号线后再上电。
+'''
+translate = '''
+Power off and unplug USB. Set the switch to CAN, connect power and the CAN signal wires as illustrated in the hardware guide, then power on.
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-9921fb1ae6679ea4"
+type = "listItem"
+composite = true
+origin = '''
+4. {{12e26d1d3dd6bfbf-9921fb1ae6679ea4-e948722b88fdd7f9}}
+'''
+translate = '''
+4. {{12e26d1d3dd6bfbf-9921fb1ae6679ea4-e948722b88fdd7f9}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-9921fb1ae6679ea4-e948722b88fdd7f9"
+type = "paragraph"
+origin = '''
+在上位机执行 `ip -details -statistics link show can0`。确认接口标志包含 `UP`。若显示 `BUS-OFF`，先按 [常见问题](./eddy-faq.mdx) 排查。
+'''
+translate = '''
+Run `ip -details -statistics link show can0` on the host. Check for `UP` in the interface flags. If you see `BUS-OFF`, follow the [FAQ](./eddy-faq.mdx) before proceeding.
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-1ea0d6774d357532"
+type = "listItem"
+composite = true
+origin = '''
+5. {{12e26d1d3dd6bfbf-1ea0d6774d357532-cfc42db1cba68461}}
+'''
+translate = '''
+5. {{12e26d1d3dd6bfbf-1ea0d6774d357532-cfc42db1cba68461}}
+'''
+
+[[block]]
+key = "12e26d1d3dd6bfbf-1ea0d6774d357532-cfc42db1cba68461"
+type = "paragraph"
+origin = '''
+确认总线速率与 Eddy Duo 固件一致。普通 CAN 适配器查看 `bitrate`。使用 Klipper USB-to-CAN Bridge 时，以桥接 MCU 编译时设置的速率为准，Linux 的速率设置不生效。
+'''
+translate = '''
+Match the bus speed to the Eddy Duo firmware. For a regular CAN adapter, check `bitrate`. In Klipper USB-to-CAN Bridge mode, the speed set when building the bridge MCU firmware takes precedence. Klipper ignores the Linux bit rate setting.
+'''
+
+[[block]]
+key = "de9b5f61c0328c93"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{de9b5f61c0328c93-cd5ef9fa6aaacdb6}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{de9b5f61c0328c93-cd5ef9fa6aaacdb6}}
+
+:::
+'''
+
+[[block]]
+key = "de9b5f61c0328c93-cd5ef9fa6aaacdb6"
+type = "paragraph"
+origin = '''
+查询可能中断总线通信。仅在打印机空闲且首次识别新节点时执行下方命令，记录 `canbus_uuid`。查询只列出尚未初始化的节点，不能用于判断设备是否在线。
+'''
+translate = '''
+Discovery can interrupt bus communication. Run the command below only for initial discovery while the printer is idle and record `canbus_uuid`. Only uninitialized nodes appear in the results, so this command cannot confirm whether a device is online.
+'''
+
+[[block]]
+key = "7273e235ec26b44f"
+type = "code"
+origin = '''
+```bash
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+'''
+translate = '''
+```bash
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+'''
+
+[[block]]
+key = "cbb3f518f2854504"
+type = "heading"
+origin = '''
+## 使用 Katapult 更新固件（可选）
+'''
+translate = '''
+## Install Katapult and update Klipper (optional)
+'''
+
+[[block]]
+key = "9737a1905c8ea90f"
+type = "heading"
+origin = '''
+### 首次安装 Katapult
+'''
+translate = '''
+### Install Katapult for the first time
+'''
+
+[[block]]
+key = "63fd184ceb028e3b"
+type = "paragraph"
+origin = '''
+在上位机下载 [Arksine/katapult](https://github.com/Arksine/katapult) 并打开配置菜单。
+'''
+translate = '''
+Download [Arksine/katapult](https://github.com/Arksine/katapult) on the host and open the configuration menu.
+'''
+
+[[block]]
+key = "7d05090823737cfd"
+type = "code"
+origin = '''
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult
+cd ~/katapult
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult
+cd ~/katapult
+make menuconfig
+```
+'''
+
+[[block]]
+key = "bf15f069a38e6b4c"
+type = "paragraph"
+origin = '''
+选择 `rp2040` 和 `GENERIC_03H with CLKDIV 4`。首次通过 BOOT 按键安装时，`Build Katapult deployment application` 保持 `Do not build`。此选项用于额外生成部署程序。Klipper 的 `Bootloader offset` 仍需设为 `16KiB bootloader`。
+'''
+translate = '''
+Select `rp2040` and `GENERIC_03H with CLKDIV 4`. For initial installation with the BOOT button, leave `Build Katapult deployment application` at `Do not build`. This option controls an extra deployment program. In Klipper, you still need to set `Bootloader offset` to `16KiB bootloader`.
+'''
+
+[[block]]
+key = "466d970b537d21fa"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs>
+{{466d970b537d21fa-988c9d06fd01758c}}
+{{466d970b537d21fa-bfa8407d66e13f8e}}
+</Tabs>
+'''
+translate = '''
+<Tabs>
+{{466d970b537d21fa-988c9d06fd01758c}}
+{{466d970b537d21fa-bfa8407d66e13f8e}}
+</Tabs>
+'''
+
+[[block]]
+key = "466d970b537d21fa-988c9d06fd01758c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="USB" default>
+
+{{466d970b537d21fa-988c9d06fd01758c-61e2a7dd9c1aff3d}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="USB" default>
+
+{{466d970b537d21fa-988c9d06fd01758c-61e2a7dd9c1aff3d}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "466d970b537d21fa-988c9d06fd01758c-61e2a7dd9c1aff3d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-katapult-usb.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-katapult-usb.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "466d970b537d21fa-bfa8407d66e13f8e"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="CAN">
+
+{{466d970b537d21fa-bfa8407d66e13f8e-8cecbe8638236922}}
+
+{{466d970b537d21fa-bfa8407d66e13f8e-9d1e52ba4f80ac4d}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="CAN">
+
+{{466d970b537d21fa-bfa8407d66e13f8e-8cecbe8638236922}}
+
+{{466d970b537d21fa-bfa8407d66e13f8e-9d1e52ba4f80ac4d}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "466d970b537d21fa-bfa8407d66e13f8e-8cecbe8638236922"
+type = "paragraph"
+origin = '''
+选择 `CAN bus`，RX 为 `4`，TX 为 `5`，速率须与总线一致。
+'''
+translate = '''
+Select `CAN bus`, set RX to `4` and TX to `5`, and match the bus speed.
+'''
+
+[[block]]
+key = "466d970b537d21fa-bfa8407d66e13f8e-9d1e52ba4f80ac4d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-katapult-can.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-katapult-can.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "5dca7ff6c6410978"
+type = "list"
+composite = true
+origin = '''
+{{5dca7ff6c6410978-36b85aa2c440b7e4}}
+{{5dca7ff6c6410978-4939355931ecce2a}}
+{{5dca7ff6c6410978-fbd3df67c81cdb00}}
+'''
+translate = '''
+{{5dca7ff6c6410978-36b85aa2c440b7e4}}
+{{5dca7ff6c6410978-4939355931ecce2a}}
+{{5dca7ff6c6410978-fbd3df67c81cdb00}}
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-36b85aa2c440b7e4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5dca7ff6c6410978-36b85aa2c440b7e4-77a1a99b5e89300d}}
+'''
+translate = '''
+1. {{5dca7ff6c6410978-36b85aa2c440b7e4-77a1a99b5e89300d}}
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-36b85aa2c440b7e4-77a1a99b5e89300d"
+type = "paragraph"
+origin = '''
+保存并执行 `make`，将 `~/katapult/out/katapult.uf2` 下载到电脑。
+'''
+translate = '''
+Save and run `make`. Download `~/katapult/out/katapult.uf2` to the computer.
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-4939355931ecce2a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5dca7ff6c6410978-4939355931ecce2a-b576fdc7d2669fd4}}
+'''
+translate = '''
+2. {{5dca7ff6c6410978-4939355931ecce2a-b576fdc7d2669fd4}}
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-4939355931ecce2a-b576fdc7d2669fd4"
+type = "paragraph"
+origin = '''
+断电后将 Eddy Duo 的开关拨到 USB 位置。按住 BOOT，将探头接到电脑后松开按键，将 `katapult.uf2` 复制到 `RPI-RP2` 驱动器。
+'''
+translate = '''
+With power off, set the Eddy Duo switch to USB. Hold BOOT, connect the probe to the computer, then release BOOT. Copy `katapult.uf2` to the `RPI-RP2` drive.
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-fbd3df67c81cdb00"
+type = "listItem"
+composite = true
+origin = '''
+3. {{5dca7ff6c6410978-fbd3df67c81cdb00-dca8b9afe61c841f}}
+'''
+translate = '''
+3. {{5dca7ff6c6410978-fbd3df67c81cdb00-dca8b9afe61c841f}}
+'''
+
+[[block]]
+key = "5dca7ff6c6410978-fbd3df67c81cdb00-dca8b9afe61c841f"
+type = "paragraph"
+origin = '''
+等待驱动器消失后断电。使用 USB 时接回上位机。使用 CAN 时，将开关拨到 CAN，按图接线后再上电。
+'''
+translate = '''
+Wait for the drive to disappear, then power off. For USB, reconnect the probe to the host. For CAN, set the switch to CAN and connect the wiring as illustrated before powering on.
+'''
+
+[[block]]
+key = "421ee26466fd8e13"
+type = "heading"
+origin = '''
+### 通过 Katapult 写入 Klipper
+'''
+translate = '''
+### Flash Klipper with Katapult
+'''
+
+[[block]]
+key = "a63ded485faa57de"
+type = "paragraph"
+origin = '''
+在 `~/klipper` 中确认已选择 `16KiB bootloader` 和对应的通信方式，再执行 `make`。确认打印机空闲，执行 `sudo systemctl stop klipper` 停止服务。
+'''
+translate = '''
+In `~/klipper`, check that you selected `16KiB bootloader` and the correct interface, then run `make`. With the printer idle, stop Klipper with `sudo systemctl stop klipper`.
+'''
+
+[[block]]
+key = "dc6915070b721c9e"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs>
+{{dc6915070b721c9e-e6109950bea1f733}}
+{{dc6915070b721c9e-320d7a8306b19063}}
+</Tabs>
+'''
+translate = '''
+<Tabs>
+{{dc6915070b721c9e-e6109950bea1f733}}
+{{dc6915070b721c9e-320d7a8306b19063}}
+</Tabs>
+'''
+
+[[block]]
+key = "dc6915070b721c9e-e6109950bea1f733"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="USB" default>
+
+{{dc6915070b721c9e-e6109950bea1f733-d147b8ba2541c2cf}}
+
+{{dc6915070b721c9e-e6109950bea1f733-ae33f0fd5a691089}}
+
+{{dc6915070b721c9e-e6109950bea1f733-a4605b1f97491e6e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="USB" default>
+
+{{dc6915070b721c9e-e6109950bea1f733-d147b8ba2541c2cf}}
+
+{{dc6915070b721c9e-e6109950bea1f733-ae33f0fd5a691089}}
+
+{{dc6915070b721c9e-e6109950bea1f733-a4605b1f97491e6e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "dc6915070b721c9e-e6109950bea1f733-d147b8ba2541c2cf"
+type = "paragraph"
+origin = '''
+Debian 或 Ubuntu 上若缺少 pySerial，请执行 `sudo apt install python3-serial`。用 `ls /dev/serial/by-id/*` 查看探头路径，将以下命令中的 `YOUR_DEVICE` 替换为完整路径。
+'''
+translate = '''
+If pySerial is missing on Debian or Ubuntu, run `sudo apt install python3-serial`. Find the probe with `ls /dev/serial/by-id/*` and replace `YOUR_DEVICE` below with the full device path.
+'''
+
+[[block]]
+key = "dc6915070b721c9e-e6109950bea1f733-ae33f0fd5a691089"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -d YOUR_DEVICE -f ~/klipper/out/klipper.bin
+```
+'''
+translate = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -d YOUR_DEVICE -f ~/klipper/out/klipper.bin
+```
+'''
+
+[[block]]
+key = "dc6915070b721c9e-e6109950bea1f733-a4605b1f97491e6e"
+type = "paragraph"
+origin = '''
+写入成功后再次查看串口，记录 Klipper 运行时的路径。
+'''
+translate = '''
+After flashing, check the serial devices again and record the path shown when Klipper is running.
+'''
+
+[[block]]
+key = "dc6915070b721c9e-320d7a8306b19063"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="CAN">
+
+{{dc6915070b721c9e-320d7a8306b19063-0f741ad6c7154478}}
+
+{{dc6915070b721c9e-320d7a8306b19063-55950805c7e95ca0}}
+
+{{dc6915070b721c9e-320d7a8306b19063-0b2a35fb762c1d2e}}
+
+{{dc6915070b721c9e-320d7a8306b19063-dd41de56f2627278}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="CAN">
+
+{{dc6915070b721c9e-320d7a8306b19063-0f741ad6c7154478}}
+
+{{dc6915070b721c9e-320d7a8306b19063-55950805c7e95ca0}}
+
+{{dc6915070b721c9e-320d7a8306b19063-0b2a35fb762c1d2e}}
+
+{{dc6915070b721c9e-320d7a8306b19063-dd41de56f2627278}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "dc6915070b721c9e-320d7a8306b19063-0f741ad6c7154478"
+type = "paragraph"
+origin = '''
+首次查询 Katapult 的 UUID 时，确保总线上只有目标节点连接到 CAN 适配器。多节点查询可能导致设备脱离总线。已知 UUID 时跳过查询。
+'''
+translate = '''
+When querying the Katapult UUID for the first time, connect only the target node to the CAN adapter. Querying multiple nodes can cause a bus-off condition. Skip the query if you already know the UUID.
+'''
+
+[[block]]
+key = "dc6915070b721c9e-320d7a8306b19063-55950805c7e95ca0"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+translate = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+
+[[block]]
+key = "dc6915070b721c9e-320d7a8306b19063-0b2a35fb762c1d2e"
+type = "paragraph"
+origin = '''
+将 `YOUR_UUID` 替换为探头的实际 UUID，再执行以下命令。
+'''
+translate = '''
+Replace `YOUR_UUID` with the actual probe UUID before running the command below.
+'''
+
+[[block]]
+key = "dc6915070b721c9e-320d7a8306b19063-dd41de56f2627278"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u YOUR_UUID
+```
+'''
+translate = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u YOUR_UUID
+```
+'''
+
+[[block]]
+key = "26687af28a983a80"
+type = "paragraph"
+origin = '''
+确认写入成功后，执行 `sudo systemctl start klipper` 启动服务。
+'''
+translate = '''
+After flashing succeeds, run `sudo systemctl start klipper` to restart the service.
+'''
+
+[[block]]
+key = "dcfa28be1bad5bbd"
+type = "heading"
+origin = '''
+## 配置 Klipper
+'''
+translate = '''
+## Configure Klipper
+'''
+
+[[block]]
+key = "05a7cba91384dc30"
+type = "paragraph"
+origin = '''
+以下配置使用探头名称 `btt_eddy`。若更改名称，请同步修改温度探头名称和校准命令。已有相同配置段时，请合并参数。
+'''
+translate = '''
+The examples use `btt_eddy` as the probe name. If you rename it, update the temperature probe name and calibration commands too. Merge settings into existing sections where applicable.
+'''
+
+[[block]]
+key = "110eff15f1364c47"
+type = "paragraph"
+origin = '''
+选择与接线相符的一项。以下配置中的 `x_offset` 和 `y_offset` 仅为示例，请按安装后测得的线圈中心位置修改。
+'''
+translate = '''
+Choose the tab that matches your wiring. Replace the example `x_offset` and `y_offset` values with measurements from the center of the mounted coil.
+'''
+
+[[block]]
+key = "e38803a5ff201bbd"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs>
+{{e38803a5ff201bbd-8de87e90ce7263e7}}
+{{e38803a5ff201bbd-6a298c8b03691621}}
+{{e38803a5ff201bbd-17487d5fd1b53930}}
+</Tabs>
+'''
+translate = '''
+<Tabs>
+{{e38803a5ff201bbd-8de87e90ce7263e7}}
+{{e38803a5ff201bbd-6a298c8b03691621}}
+{{e38803a5ff201bbd-17487d5fd1b53930}}
+</Tabs>
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-8de87e90ce7263e7"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="USB" default>
+
+{{e38803a5ff201bbd-8de87e90ce7263e7-cb7cc3b7679e82a2}}
+
+{{e38803a5ff201bbd-8de87e90ce7263e7-34633cd45cee9c0b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="USB" default>
+
+{{e38803a5ff201bbd-8de87e90ce7263e7-cb7cc3b7679e82a2}}
+
+{{e38803a5ff201bbd-8de87e90ce7263e7-34633cd45cee9c0b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-8de87e90ce7263e7-cb7cc3b7679e82a2"
+type = "paragraph"
+origin = '''
+Eddy 和 Eddy Duo 通过 USB 连接时，用查询到的完整路径替换以下示例中的串口路径。
+'''
+translate = '''
+For Eddy or Eddy Duo over USB, replace the example serial path below with the full path you recorded.
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-8de87e90ce7263e7-34633cd45cee9c0b"
+type = "code"
+origin = '''
+```ini
+[mcu eddy]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
+restart_method: command
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+'''
+translate = '''
+```ini
+[mcu eddy]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
+restart_method: command
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-6a298c8b03691621"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="CAN">
+
+{{e38803a5ff201bbd-6a298c8b03691621-0bc9a514a0dc310f}}
+
+{{e38803a5ff201bbd-6a298c8b03691621-1473502d3aee32fc}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="CAN">
+
+{{e38803a5ff201bbd-6a298c8b03691621-0bc9a514a0dc310f}}
+
+{{e38803a5ff201bbd-6a298c8b03691621-1473502d3aee32fc}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-6a298c8b03691621-0bc9a514a0dc310f"
+type = "paragraph"
+origin = '''
+Eddy Duo 使用 CAN 时，将 `YOUR_UUID` 替换为探头的 UUID。同一探头只配置一种通信方式。
+'''
+translate = '''
+For Eddy Duo over CAN, replace `YOUR_UUID` with the probe UUID. Configure only one interface per probe.
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-6a298c8b03691621-1473502d3aee32fc"
+type = "code"
+origin = '''
+```ini
+[mcu eddy]
+canbus_uuid: YOUR_UUID
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+'''
+translate = '''
+```ini
+[mcu eddy]
+canbus_uuid: YOUR_UUID
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-17487d5fd1b53930"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="coil" label="Eddy Coil">
+
+{{e38803a5ff201bbd-17487d5fd1b53930-dce77a3edeff657a}}
+
+{{e38803a5ff201bbd-17487d5fd1b53930-d03ccfaced6e4163}}
+
+{{e38803a5ff201bbd-17487d5fd1b53930-c17a7cb3182be5dc}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="coil" label="Eddy Coil">
+
+{{e38803a5ff201bbd-17487d5fd1b53930-dce77a3edeff657a}}
+
+{{e38803a5ff201bbd-17487d5fd1b53930-d03ccfaced6e4163}}
+
+{{e38803a5ff201bbd-17487d5fd1b53930-c17a7cb3182be5dc}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-17487d5fd1b53930-dce77a3edeff657a"
+type = "paragraph"
+origin = '''
+Eddy Coil 通过工具板通信，无需单独配置探头 MCU 或温度补偿。下例使用 EBB36 V1.2 或 EBB42 V1.2 的 I2C 接口。如果工具板的配置段为 `[mcu EBBCan]`，则 `i2c_mcu` 填写 `EBBCan`。
+'''
+translate = '''
+Eddy Coil uses the toolboard MCU and needs no separate probe MCU or temperature compensation section. This example uses the I2C port on EBB36 V1.2 or EBB42 V1.2. For a toolboard defined as `[mcu EBBCan]`, set `i2c_mcu` to `EBBCan`.
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-17487d5fd1b53930-d03ccfaced6e4163"
+type = "code"
+origin = '''
+```ini
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: EBBCan
+i2c_bus: i2c3_PB3_PB4
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+```
+'''
+translate = '''
+```ini
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: EBBCan
+i2c_bus: i2c3_PB3_PB4
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+```
+'''
+
+[[block]]
+key = "e38803a5ff201bbd-17487d5fd1b53930-c17a7cb3182be5dc"
+type = "table"
+origin = '''
+| 工具板 | SCL | SDA | `i2c_bus` |
+| --- | --- | --- | --- |
+| EBB36 V1.2 / EBB42 V1.2 | PB3 | PB4 | `i2c3_PB3_PB4` |
+| EBB SB2209 CAN V1.0（STM32G0B1） | PA9 | PA10 | `i2c1_PA9_PA10` |
+'''
+translate = '''
+| Toolboard | SCL | SDA | `i2c_bus` |
+| --- | --- | --- | --- |
+| EBB36 V1.2 / EBB42 V1.2 | PB3 | PB4 | `i2c3_PB3_PB4` |
+| EBB SB2209 CAN V1.0 (STM32G0B1) | PA9 | PA10 | `i2c1_PA9_PA10` |
+'''
+
+[[block]]
+key = "89cda70d6e67d310"
+type = "heading"
+origin = '''
+### 监测 MCU 温度（可选）
+'''
+translate = '''
+### Monitor MCU temperature (optional)
+'''
+
+[[block]]
+key = "3ff81f68519f42d2"
+type = "paragraph"
+origin = '''
+Eddy 和 Eddy Duo 可添加以下配置来显示 RP2040 内部温度。`btt_eddy_mcu` 显示芯片温度，`btt_eddy` 显示用于温度补偿的线圈温度。Eddy Coil 请跳过。
+'''
+translate = '''
+On Eddy and Eddy Duo, add the following section to display the internal RP2040 temperature. The `btt_eddy_mcu` reading is the chip temperature, while `btt_eddy` is the coil temperature used for drift compensation. Skip this section for Eddy Coil.
+'''
+
+[[block]]
+key = "552d77670c4d91c6"
+type = "code"
+origin = '''
+```ini
+[temperature_sensor btt_eddy_mcu]
+sensor_type: temperature_mcu
+sensor_mcu: eddy
+min_temp: 10
+max_temp: 100
+```
+'''
+translate = '''
+```ini
+[temperature_sensor btt_eddy_mcu]
+sensor_type: temperature_mcu
+sensor_mcu: eddy
+min_temp: 10
+max_temp: 100
+```
+'''
+
+[[block]]
+key = "f3e596e0ce487f23"
+type = "paragraph"
+origin = '''
+上面的温度上下限是 MCU 监测示例，请根据实际运行环境设置。传感器允许的环境温度仍以产品规格为准。
+'''
+translate = '''
+The limits above are examples for MCU monitoring. Adjust them for your operating conditions and observe the ambient temperature limit in the product specifications.
+'''
+
+[[block]]
+key = "a79de0e1242be9fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-temperature.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-temperature.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "a7de104a32953240"
+type = "heading"
+origin = '''
+## Z 轴归零与网格范围
+'''
+translate = '''
+## Z homing and mesh limits
+'''
+
+[[block]]
+key = "b484c8466f12bdfa"
+type = "list"
+composite = true
+origin = '''
+{{b484c8466f12bdfa-38f37a4999351866}}
+{{b484c8466f12bdfa-8f6621d071aa9bc7}}
+'''
+translate = '''
+{{b484c8466f12bdfa-38f37a4999351866}}
+{{b484c8466f12bdfa-8f6621d071aa9bc7}}
+'''
+
+[[block]]
+key = "b484c8466f12bdfa-38f37a4999351866"
+type = "listItem"
+composite = true
+origin = '''
+- {{b484c8466f12bdfa-38f37a4999351866-5a7be7bfce56f3a6}}
+'''
+translate = '''
+- {{b484c8466f12bdfa-38f37a4999351866-5a7be7bfce56f3a6}}
+'''
+
+[[block]]
+key = "b484c8466f12bdfa-38f37a4999351866-5a7be7bfce56f3a6"
+type = "paragraph"
+origin = '''
+保留独立 Z 限位开关时，沿用原有归零设置。不要在同一 Z 轴上混用物理限位开关和 `probe:z_virtual_endstop`。
+'''
+translate = '''
+Keep the existing homing setup if you use a separate Z endstop. Do not combine a physical endstop and `probe:z_virtual_endstop` on the same Z axis.
+'''
+
+[[block]]
+key = "b484c8466f12bdfa-8f6621d071aa9bc7"
+type = "listItem"
+composite = true
+origin = '''
+- {{b484c8466f12bdfa-8f6621d071aa9bc7-763fb47e4de92065}}
+'''
+translate = '''
+- {{b484c8466f12bdfa-8f6621d071aa9bc7-763fb47e4de92065}}
+'''
+
+[[block]]
+key = "b484c8466f12bdfa-8f6621d071aa9bc7-763fb47e4de92065"
+type = "paragraph"
+origin = '''
+用 Eddy 归零时，在 `[stepper_z]` 中设置 `endstop_pin: probe:z_virtual_endstop`，删除或注释 `position_endstop`。首次校准时在 `[force_move]` 中临时设置 `enable_force_move: True`。
+'''
+translate = '''
+For Z homing with Eddy, set `endstop_pin: probe:z_virtual_endstop` in `[stepper_z]` and remove or comment out `position_endstop`. Temporarily set `enable_force_move: True` in `[force_move]` for initial calibration.
+'''
+
+[[block]]
+key = "559dbc6b7ba3e000"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{559dbc6b7ba3e000-a22512373fdcf2f4}}
+
+{{559dbc6b7ba3e000-a9aaf888eb02ff3c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{559dbc6b7ba3e000-a22512373fdcf2f4}}
+
+{{559dbc6b7ba3e000-a9aaf888eb02ff3c}}
+
+:::
+'''
+
+[[block]]
+key = "559dbc6b7ba3e000-a22512373fdcf2f4"
+type = "paragraph"
+origin = '''
+用 Eddy 归零时，首次执行完整的 `G28` 前，先完成高度校准，并确认 Z 轴下降前线圈已位于金属床面内。若线圈悬在床外，探头可能无法触发，导致喷嘴撞床。
+'''
+translate = '''
+Before the first full `G28` with Eddy as the Z endstop, complete height calibration and verify that the coil will be over the metal bed before Z descends. If the coil is off the bed, the probe may fail to trigger and the nozzle could crash into the bed.
+'''
+
+[[block]]
+key = "559dbc6b7ba3e000-a9aaf888eb02ff3c"
+type = "paragraph"
+origin = '''
+在 `[safe_z_home]` 中将 `home_xy_position` 设为能让线圈位于床面中心附近的喷嘴坐标。若已使用 `[homing_override]`，请检查宏是否先将线圈移到安全位置再归零 Z 轴。两个配置段不能同时启用。
+'''
+translate = '''
+In `[safe_z_home]`, set `home_xy_position` to the nozzle coordinates that place the coil near the bed center. If you use `[homing_override]`, check that the macro moves the coil to a safe position before homing Z. Enable only one of these sections.
+'''
+
+[[block]]
+key = "8e4106949e92d1c1"
+type = "heading"
+origin = '''
+### 核对网格范围
+'''
+translate = '''
+### Check mesh limits
+'''
+
+[[block]]
+key = "55a28550f604d093"
+type = "paragraph"
+origin = '''
+矩形热床的 `mesh_min` 和 `mesh_max` 是 `[bed_mesh]` 中的探头坐标。将网格四角的坐标分别减去探头的 X 和 Y 偏移量，确认喷嘴能到达，且线圈始终位于床面内。
+'''
+translate = '''
+For rectangular beds, `mesh_min` and `mesh_max` in `[bed_mesh]` are probe coordinates. Subtract the X and Y probe offsets at each corner. Check that the nozzle can reach all four positions and the coil stays over the bed.
+'''
+
+[[block]]
+key = "b54845aca5415de8"
+type = "paragraph"
+origin = '''
+例如，若 `x_offset: 0`，`y_offset: 20`，要让探头到达 (10, 10)，喷嘴就要移到 (10, -10)。若喷嘴的 Y 轴最小坐标为 0，可将起点改为 `mesh_min: 10, 30`，此时喷嘴位于 (10, 10)。
+'''
+translate = '''
+For example, with `x_offset: 0` and `y_offset: 20`, the nozzle must reach (10, -10) to put the probe at (10, 10). If the minimum nozzle Y is 0, setting `mesh_min: 10, 30` places the nozzle at (10, 10) instead.
+'''
+
+[[block]]
+key = "038be2b0c486be8f"
+type = "heading"
+origin = '''
+### 独立 Z 限位开关的网格基准点
+'''
+translate = '''
+### Mesh reference for a separate Z endstop
+'''
+
+[[block]]
+key = "31d1c5ce4f53b9f5"
+type = "paragraph"
+origin = '''
+若由独立限位开关归零，使用 Eddy 测量网格，可在 `[bed_mesh]` 中将 `zero_reference_position` 设为校准 Z 限位开关时做纸张测试的床面坐标。Klipper 会平移网格，使该处的补偿量为零。
+'''
+translate = '''
+If a separate endstop homes Z and Eddy measures the mesh, you can set `zero_reference_position` in `[bed_mesh]` to the bed coordinates where you performed the paper test for Z endstop calibration. Klipper shifts the mesh to apply zero correction at that point.
+'''
+
+[[block]]
+key = "03424f241661cd20"
+type = "paragraph"
+origin = '''
+基准点不必与 `home_xy_position` 相同，也不必正好落在网格采样点上。若位于网格外，Klipper 会额外探测该点，请确认探头能到达且该点不在故障区域。
+'''
+translate = '''
+The reference need not coincide with `home_xy_position` or a mesh sample. If it lies outside the mesh, Klipper probes it separately. Check that the probe can reach it and that it is outside any faulty region.
+'''
+
+[[block]]
+key = "e5a20470dce68fb0"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。确认 Klipper 已连接探头且没有配置错误，再按 [校准指南](./eddy-calibration.mdx) 操作。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Once Klipper connects to the probe without configuration errors, follow the [calibration guide](./eddy-calibration.mdx).
+'''

@@ -1,0 +1,322 @@
+---
+sidebar_position: 3
+description: Choose USB or CAN firmware for Eddy probes, configure Eddy Coil over I2C, and set up homing in Klipper
+---
+
+# Eddy Series Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Choose the firmware and connection
+
+Check your model and wiring in the [hardware guide](./eddy-hardware.mdx). The examples use [Klipper v0.14.0](https://github.com/Klipper3d/klipper/blob/v0.14.0/docs/Eddy_Probe.md) and Python 3. The v0.13.0 release lacks support for `descend_z` and native Z homing with Eddy. On that release, keep your existing separate Z endstop configuration until you upgrade to use these examples.
+
+Build and flash firmware in an SSH session on the host. Run calibration commands in the Mainsail or Fluidd console.
+
+| Connection | Steps |
+| --- | --- |
+| Eddy or Eddy Duo over USB | Flash directly over USB for a new installation. If Katapult is installed, follow its USB update procedure. |
+| Eddy Duo over CAN | Flash CAN firmware directly over USB or install Katapult for updates over CAN. |
+| Eddy Coil | Update Klipper on the toolboard, skip RP2040 flashing and configure I2C. |
+
+### Migrate from an older configuration
+
+Before migrating from Eddy-NG or a legacy Eddy template, back up `printer.cfg` and all included files.
+
+1. Check `include` directives and old probe sections. Disable obsolete plugins and configuration entries.
+2. Review the `G28` and `BED_MESH_CALIBRATE` macros. Remove legacy calls to `SET_Z_FROM_PROBE` while keeping machine-specific actions.
+3. Check for legacy overrides of `SET_GCODE_OFFSET` or `Z_OFFSET_APPLY_PROBE`. Disable any logic that saves or restores the same Z offset twice.
+4. Rename `z_offset` to `descend_z` in the probe section. Enter the stopping height for regular probing here. Keep first layer adjustments separate.
+5. Check the `SAVE_CONFIG` section at the end of `printer.cfg` for old probe data. Recalibrate after changing the plugin or probe. Preserve calibration data for other components.
+
+## Build Klipper firmware
+
+If you also build mainboard firmware on this host, back up `~/klipper/.config` first. Run these commands over SSH.
+
+```bash
+cd ~/klipper
+make menuconfig
+```
+
+Choose the build example for your interface and bootloader.
+
+<Tabs>
+<TabItem value="usb-direct" label="USB Direct" default>
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-usb-direct.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can-direct" label="CAN Direct">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-can-direct.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="usb-katapult" label="USB Katapult">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-usb-katapult.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can-katapult" label="CAN Katapult">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-klipper-can-katapult.webp').default} width="85%"/>
+
+</TabItem>
+</Tabs>
+
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enable |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | Select `No bootloader` for direct flashing or `16KiB bootloader` for the Katapult setup below. |
+| Flash chip | Shown only for direct installation. Select `GENERIC_03H with CLKDIV 4`. |
+| Communication Interface | Select `USBSERIAL` for USB or `CAN bus` for Eddy Duo over CAN. |
+| CAN RX gpio number / CAN TX gpio number | CAN only. Set RX to `4` and TX to `5`. |
+| CAN bus speed | CAN only. Match your bus speed. This guide uses `1000000`. |
+
+:::warning
+
+For direct installations, an incorrect flash setting can cause intermittent startup failures. Selecting `16KiB bootloader` hides the flash option in Klipper. Check that setting when building Katapult instead.
+
+:::
+
+Press `Q` to exit and `Y` to save, then run `make`. Use `out/klipper.uf2` for direct installation and `out/klipper.bin` for updates through Katapult.
+
+## Flash directly over USB
+
+Use only with `No bootloader`. Direct flashing overwrites Katapult. For Eddy Duo, power off and set the switch to USB. Choose one of the two methods below.
+
+### From a computer
+
+1. Download `~/klipper/out/klipper.uf2` to the computer.
+2. Hold BOOT on the probe, connect it to a USB port on the computer, then release BOOT.
+3. Copy `klipper.uf2` to the new `RPI-RP2` drive. The drive disappears and the probe restarts when flashing finishes.
+
+### From the Klipper host
+
+1. Hold BOOT, connect the probe to the host USB port, then release BOOT.
+2. Run `lsusb` and look for the RP2040 boot device `2e8a:0003`. Disconnect other devices in boot mode if more than one has this ID.
+3. Run `make flash FLASH_DEVICE=2e8a:0003` in `~/klipper` and wait for the probe to restart.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-usb-boot.webp').default} width="85%"/>
+
+### Identify the USB device
+
+For USB firmware, connect the probe to the host and run the command below. Record the full path that appears when you plug in the probe for use as `serial`. If you flashed CAN firmware onto Eddy Duo, continue with CAN wiring and discovery.
+
+```bash
+ls /dev/serial/by-id/*
+```
+
+## Switch Eddy Duo to CAN
+
+For Katapult, skip to the next section. If you already flashed CAN firmware directly, start at step 3.
+
+1. Select `CAN bus` and `No bootloader` as shown above. Save and run `make` in `~/klipper`.
+2. With the printer idle, run `make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00`. Replace the example path with the actual probe path.
+3. Power off and unplug USB. Set the switch to CAN, connect power and the CAN signal wires as illustrated in the hardware guide, then power on.
+4. Run `ip -details -statistics link show can0` on the host. Check for `UP` in the interface flags. If you see `BUS-OFF`, follow the [FAQ](./eddy-faq.mdx) before proceeding.
+5. Match the bus speed to the Eddy Duo firmware. For a regular CAN adapter, check `bitrate`. In Klipper USB-to-CAN Bridge mode, the speed set when building the bridge MCU firmware takes precedence. Klipper ignores the Linux bit rate setting.
+
+:::warning
+
+Discovery can interrupt bus communication. Run the command below only for initial discovery while the printer is idle and record `canbus_uuid`. Only uninitialized nodes appear in the results, so this command cannot confirm whether a device is online.
+
+:::
+
+```bash
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
+
+## Install Katapult and update Klipper (optional)
+
+### Install Katapult for the first time
+
+Download [Arksine/katapult](https://github.com/Arksine/katapult) on the host and open the configuration menu.
+
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult
+cd ~/katapult
+make menuconfig
+```
+
+Select `rp2040` and `GENERIC_03H with CLKDIV 4`. For initial installation with the BOOT button, leave `Build Katapult deployment application` at `Do not build`. This option controls an extra deployment program. In Klipper, you still need to set `Bootloader offset` to `16KiB bootloader`.
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-katapult-usb.webp').default} width="85%"/>
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+Select `CAN bus`, set RX to `4` and TX to `5`, and match the bus speed.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-katapult-can.webp').default} width="85%"/>
+
+</TabItem>
+</Tabs>
+
+1. Save and run `make`. Download `~/katapult/out/katapult.uf2` to the computer.
+2. With power off, set the Eddy Duo switch to USB. Hold BOOT, connect the probe to the computer, then release BOOT. Copy `katapult.uf2` to the `RPI-RP2` drive.
+3. Wait for the drive to disappear, then power off. For USB, reconnect the probe to the host. For CAN, set the switch to CAN and connect the wiring as illustrated before powering on.
+
+### Flash Klipper with Katapult
+
+In `~/klipper`, check that you selected `16KiB bootloader` and the correct interface, then run `make`. With the printer idle, stop Klipper with `sudo systemctl stop klipper`.
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+If pySerial is missing on Debian or Ubuntu, run `sudo apt install python3-serial`. Find the probe with `ls /dev/serial/by-id/*` and replace `YOUR_DEVICE` below with the full device path.
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -d YOUR_DEVICE -f ~/klipper/out/klipper.bin
+```
+
+After flashing, check the serial devices again and record the path shown when Klipper is running.
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+When querying the Katapult UUID for the first time, connect only the target node to the CAN adapter. Querying multiple nodes can cause a bus-off condition. Skip the query if you already know the UUID.
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+
+Replace `YOUR_UUID` with the actual probe UUID before running the command below.
+
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u YOUR_UUID
+```
+
+</TabItem>
+</Tabs>
+
+After flashing succeeds, run `sudo systemctl start klipper` to restart the service.
+
+## Configure Klipper
+
+The examples use `btt_eddy` as the probe name. If you rename it, update the temperature probe name and calibration commands too. Merge settings into existing sections where applicable.
+
+Choose the tab that matches your wiring. Replace the example `x_offset` and `y_offset` values with measurements from the center of the mounted coil.
+
+<Tabs>
+<TabItem value="usb" label="USB" default>
+
+For Eddy or Eddy Duo over USB, replace the example serial path below with the full path you recorded.
+
+```ini
+[mcu eddy]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
+restart_method: command
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+
+</TabItem>
+<TabItem value="can" label="CAN">
+
+For Eddy Duo over CAN, replace `YOUR_UUID` with the probe UUID. Configure only one interface per probe.
+
+```ini
+[mcu eddy]
+canbus_uuid: YOUR_UUID
+
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: eddy
+i2c_bus: i2c0f
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+
+[temperature_probe btt_eddy]
+sensor_type: Generic 3950
+sensor_pin: eddy:gpio26
+horizontal_move_z: 2
+```
+
+</TabItem>
+<TabItem value="coil" label="Eddy Coil">
+
+Eddy Coil uses the toolboard MCU and needs no separate probe MCU or temperature compensation section. This example uses the I2C port on EBB36 V1.2 or EBB42 V1.2. For a toolboard defined as `[mcu EBBCan]`, set `i2c_mcu` to `EBBCan`.
+
+```ini
+[probe_eddy_current btt_eddy]
+sensor_type: ldc1612
+i2c_mcu: EBBCan
+i2c_bus: i2c3_PB3_PB4
+x_offset: 0
+y_offset: 21.42
+descend_z: 0.5
+```
+
+| Toolboard | SCL | SDA | `i2c_bus` |
+| --- | --- | --- | --- |
+| EBB36 V1.2 / EBB42 V1.2 | PB3 | PB4 | `i2c3_PB3_PB4` |
+| EBB SB2209 CAN V1.0 (STM32G0B1) | PA9 | PA10 | `i2c1_PA9_PA10` |
+
+</TabItem>
+</Tabs>
+
+### Monitor MCU temperature (optional)
+
+On Eddy and Eddy Duo, add the following section to display the internal RP2040 temperature. The `btt_eddy_mcu` reading is the chip temperature, while `btt_eddy` is the coil temperature used for drift compensation. Skip this section for Eddy Coil.
+
+```ini
+[temperature_sensor btt_eddy_mcu]
+sensor_type: temperature_mcu
+sensor_mcu: eddy
+min_temp: 10
+max_temp: 100
+```
+
+The limits above are examples for MCU monitoring. Adjust them for your operating conditions and observe the ambient temperature limit in the product specifications.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-temperature.webp').default} width="75%"/>
+
+## Z homing and mesh limits
+
+- Keep the existing homing setup if you use a separate Z endstop. Do not combine a physical endstop and `probe:z_virtual_endstop` on the same Z axis.
+- For Z homing with Eddy, set `endstop_pin: probe:z_virtual_endstop` in `[stepper_z]` and remove or comment out `position_endstop`. Temporarily set `enable_force_move: True` in `[force_move]` for initial calibration.
+
+:::warning
+
+Before the first full `G28` with Eddy as the Z endstop, complete height calibration and verify that the coil will be over the metal bed before Z descends. If the coil is off the bed, the probe may fail to trigger and the nozzle could crash into the bed.
+
+In `[safe_z_home]`, set `home_xy_position` to the nozzle coordinates that place the coil near the bed center. If you use `[homing_override]`, check that the macro moves the coil to a safe position before homing Z. Enable only one of these sections.
+
+:::
+
+### Check mesh limits
+
+For rectangular beds, `mesh_min` and `mesh_max` in `[bed_mesh]` are probe coordinates. Subtract the X and Y probe offsets at each corner. Check that the nozzle can reach all four positions and the coil stays over the bed.
+
+For example, with `x_offset: 0` and `y_offset: 20`, the nozzle must reach (10, -10) to put the probe at (10, 10). If the minimum nozzle Y is 0, setting `mesh_min: 10, 30` places the nozzle at (10, 10) instead.
+
+### Mesh reference for a separate Z endstop
+
+If a separate endstop homes Z and Eddy measures the mesh, you can set `zero_reference_position` in `[bed_mesh]` to the bed coordinates where you performed the paper test for Z endstop calibration. Klipper shifts the mesh to apply zero correction at that point.
+
+The reference need not coincide with `home_xy_position` or a mesh sample. If it lies outside the mesh, Klipper probes it separately. Check that the probe can reach it and that it is outside any faulty region.
+
+Save the configuration and run `RESTART`. Once Klipper connects to the probe without configuration errors, follow the [calibration guide](./eddy-calibration.mdx).

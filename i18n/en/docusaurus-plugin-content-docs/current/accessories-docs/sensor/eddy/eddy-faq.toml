@@ -1,0 +1,598 @@
+[metadata]
+
+[[block]]
+key = "8aa6364f5209f1f9"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 5
+description: 按控制台报错和打印现象排查 Eddy 的连接故障与校准异常，检查网格和首层问题
+---
+'''
+translate = '''
+---
+sidebar_position: 5
+description: Diagnose Eddy connection, homing, calibration and first layer issues using console messages and print symptoms
+---
+'''
+
+[[block]]
+key = "5b57500e78f471a5"
+type = "heading"
+origin = '''
+# Eddy 系列常见问题
+'''
+translate = '''
+# Eddy Series FAQ
+'''
+
+[[block]]
+key = "1f4c8aacd4ddbb69"
+type = "heading"
+origin = '''
+## 连接与固件
+'''
+translate = '''
+## Connection and firmware
+'''
+
+[[block]]
+key = "09b0149361bf6130"
+type = "heading"
+origin = '''
+### 上位机无法连接探头
+'''
+translate = '''
+### The host cannot connect to the probe
+'''
+
+[[block]]
+key = "479f64a0ea9812d0"
+type = "paragraph"
+origin = '''
+USB 连接先检查数据线和 `serial` 路径。Eddy Duo 核对通信开关位置。Eddy Coil 核对工具板名称和 I2C 总线。
+'''
+translate = '''
+For USB, check the data cable and `serial` path. For Eddy Duo, check the interface switch. For Eddy Coil, verify the toolboard name and I2C bus.
+'''
+
+[[block]]
+key = "bf16a704c77164a0"
+type = "heading"
+origin = '''
+### CAN 总线无法通信
+'''
+translate = '''
+### CAN communication fails
+'''
+
+[[block]]
+key = "c69569736b22f0f3"
+type = "list"
+composite = true
+origin = '''
+{{c69569736b22f0f3-f1f04d2d7c6a69bd}}
+{{c69569736b22f0f3-3bc1080e60bec92e}}
+{{c69569736b22f0f3-1c62fa356e2243f7}}
+'''
+translate = '''
+{{c69569736b22f0f3-f1f04d2d7c6a69bd}}
+{{c69569736b22f0f3-3bc1080e60bec92e}}
+{{c69569736b22f0f3-1c62fa356e2243f7}}
+'''
+
+[[block]]
+key = "c69569736b22f0f3-f1f04d2d7c6a69bd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{c69569736b22f0f3-f1f04d2d7c6a69bd-2f7e74e77d8de6c0}}
+'''
+translate = '''
+1. {{c69569736b22f0f3-f1f04d2d7c6a69bd-2f7e74e77d8de6c0}}
+'''
+
+[[block]]
+key = "c69569736b22f0f3-f1f04d2d7c6a69bd-2f7e74e77d8de6c0"
+type = "paragraph"
+origin = '''
+执行 `ip -details -statistics link show can0`，确认接口已 `UP` 且未进入 `BUS-OFF` 状态。建议使用 `qlen 128`。普通适配器核对 `bitrate`，Klipper USB-to-CAN Bridge 则核对桥接 MCU 固件中的速率。
+'''
+translate = '''
+Run `ip -details -statistics link show can0` and confirm that the interface is `UP` and clear of `BUS-OFF`. The recommended queue length is `qlen 128`. Check `bitrate` for a regular adapter or the bridge MCU firmware speed for Klipper USB-to-CAN Bridge mode.
+'''
+
+[[block]]
+key = "c69569736b22f0f3-3bc1080e60bec92e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{c69569736b22f0f3-3bc1080e60bec92e-41d3ce71b1282f43}}
+'''
+translate = '''
+2. {{c69569736b22f0f3-3bc1080e60bec92e-41d3ce71b1282f43}}
+'''
+
+[[block]]
+key = "c69569736b22f0f3-3bc1080e60bec92e-41d3ce71b1282f43"
+type = "paragraph"
+origin = '''
+断开所有电源，包括 USB 供电。检查 CAN-H 和 CAN-L 是否接反。总线两端各接一个 $120\,\Omega$ 终端电阻时，在完整总线的 CAN-H 和 CAN-L 之间应测得约 $60\,\Omega$。
+'''
+translate = '''
+Disconnect all power, including USB power. Check for reversed CAN-H and CAN-L wires. With one $120\,\Omega$ terminator at each end, expect about $60\,\Omega$ between CAN-H and CAN-L on the assembled bus.
+'''
+
+[[block]]
+key = "c69569736b22f0f3-1c62fa356e2243f7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{c69569736b22f0f3-1c62fa356e2243f7-306f19c9eb0d43ec}}
+'''
+translate = '''
+3. {{c69569736b22f0f3-1c62fa356e2243f7-306f19c9eb0d43ec}}
+'''
+
+[[block]]
+key = "c69569736b22f0f3-1c62fa356e2243f7-306f19c9eb0d43ec"
+type = "paragraph"
+origin = '''
+恢复供电后核对 `canbus_uuid`。已分配地址的节点可能不会出现在查询结果中，勿在打印中查询。
+'''
+translate = '''
+Restore power and verify `canbus_uuid`. Nodes with an assigned address may be absent from discovery results. Never query during a print.
+'''
+
+[[block]]
+key = "e1d3499d14719083"
+type = "heading"
+origin = '''
+### Katapult 无法连接或写入后无法启动
+'''
+translate = '''
+### Katapult cannot connect or Klipper fails to start after flashing
+'''
+
+[[block]]
+key = "80d0a71790a6efc2"
+type = "list"
+composite = true
+origin = '''
+{{80d0a71790a6efc2-02c75e826c49fc50}}
+{{80d0a71790a6efc2-281502748d573392}}
+{{80d0a71790a6efc2-a37dee83b6cd8bc2}}
+'''
+translate = '''
+{{80d0a71790a6efc2-02c75e826c49fc50}}
+{{80d0a71790a6efc2-281502748d573392}}
+{{80d0a71790a6efc2-a37dee83b6cd8bc2}}
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-02c75e826c49fc50"
+type = "listItem"
+composite = true
+origin = '''
+- {{80d0a71790a6efc2-02c75e826c49fc50-0f7084e309eb4f73}}
+'''
+translate = '''
+- {{80d0a71790a6efc2-02c75e826c49fc50-0f7084e309eb4f73}}
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-02c75e826c49fc50-0f7084e309eb4f73"
+type = "paragraph"
+origin = '''
+**只看到 `RPI-RP2`**。探头处于 BOOT 写入模式。按 [固件配置](./eddy-firmware.mdx) 确认已安装 Katapult，松开 BOOT 后重新上电。
+'''
+translate = '''
+**Only `RPI-RP2` appears**. The probe is in BOOT mode. Check the Katapult installation in the [firmware guide](./eddy-firmware.mdx), release BOOT and power cycle the probe.
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-281502748d573392"
+type = "listItem"
+composite = true
+origin = '''
+- {{80d0a71790a6efc2-281502748d573392-eeca6bd13cd39aef}}
+'''
+translate = '''
+- {{80d0a71790a6efc2-281502748d573392-eeca6bd13cd39aef}}
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-281502748d573392-eeca6bd13cd39aef"
+type = "paragraph"
+origin = '''
+**找不到设备**。检查 Eddy Duo 的开关位置。USB 模式核对当前串口路径，CAN 模式核对目标 UUID。更新固件前确认打印机空闲且 Klipper 服务已停止。
+'''
+translate = '''
+**Device not found**. Check the Eddy Duo switch. Verify the current serial path for USB or the target UUID for CAN. Before flashing, make sure the printer is idle and the Klipper service is stopped.
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-a37dee83b6cd8bc2"
+type = "listItem"
+composite = true
+origin = '''
+- {{80d0a71790a6efc2-a37dee83b6cd8bc2-b26ccb8577ef222f}}
+'''
+translate = '''
+- {{80d0a71790a6efc2-a37dee83b6cd8bc2-b26ccb8577ef222f}}
+'''
+
+[[block]]
+key = "80d0a71790a6efc2-a37dee83b6cd8bc2-b26ccb8577ef222f"
+type = "paragraph"
+origin = '''
+**写入后无法启动**。核对 Klipper 编译时是否选择了 `16KiB bootloader` 和正确的通信方式，并确认 Klipper 服务已重新启动。
+'''
+translate = '''
+**Klipper fails to start after flashing**. Verify that you built Klipper with `16KiB bootloader` and the correct interface, then check that the Klipper service has restarted.
+'''
+
+[[block]]
+key = "5837999dde3bef29"
+type = "heading"
+origin = '''
+### 提示 BUS_TIMEOUT 或 NACK
+'''
+translate = '''
+### BUS_TIMEOUT or NACK
+'''
+
+[[block]]
+key = "433275a7492672fa"
+type = "paragraph"
+origin = '''
+先在 `klippy.log` 中确认报错的 MCU 和总线。若为 I2C 通信错误，请断电后按型号检查。
+'''
+translate = '''
+Identify the MCU and bus reporting the error in `klippy.log`. For an I2C error, power down and check the following for your model.
+'''
+
+[[block]]
+key = "243489d5405c707a"
+type = "list"
+composite = true
+origin = '''
+{{243489d5405c707a-38a44f8d38d351e3}}
+{{243489d5405c707a-5557aa0ba5869299}}
+'''
+translate = '''
+{{243489d5405c707a-38a44f8d38d351e3}}
+{{243489d5405c707a-5557aa0ba5869299}}
+'''
+
+[[block]]
+key = "243489d5405c707a-38a44f8d38d351e3"
+type = "listItem"
+composite = true
+origin = '''
+- {{243489d5405c707a-38a44f8d38d351e3-c37af82cf20e07b6}}
+'''
+translate = '''
+- {{243489d5405c707a-38a44f8d38d351e3-c37af82cf20e07b6}}
+'''
+
+[[block]]
+key = "243489d5405c707a-38a44f8d38d351e3-c37af82cf20e07b6"
+type = "paragraph"
+origin = '''
+**Eddy 和 Eddy Duo**。I2C 位于探头内部。检查供电和接头，核对 `i2c_mcu: eddy` 和 `i2c_bus: i2c0f`。若持续报错，请保留日志并联系技术支持。
+'''
+translate = '''
+**Eddy and Eddy Duo**. The I2C connection is internal. Check the power supply and connectors and verify `i2c_mcu: eddy` and `i2c_bus: i2c0f`. If the error persists, save the log and contact support.
+'''
+
+[[block]]
+key = "243489d5405c707a-5557aa0ba5869299"
+type = "listItem"
+composite = true
+origin = '''
+- {{243489d5405c707a-5557aa0ba5869299-6dd9497e27bc5840}}
+'''
+translate = '''
+- {{243489d5405c707a-5557aa0ba5869299-6dd9497e27bc5840}}
+'''
+
+[[block]]
+key = "243489d5405c707a-5557aa0ba5869299-6dd9497e27bc5840"
+type = "paragraph"
+origin = '''
+**Eddy Coil**。检查到工具板的线缆，确认供电和地线正确，SCL 和 SDA 没有接反，`i2c_bus` 与工具板型号及实际接口匹配。
+'''
+translate = '''
+**Eddy Coil**. Check the cable to the toolboard. Verify power and ground, check that SCL and SDA are not reversed and make sure `i2c_bus` matches the board and connector.
+'''
+
+[[block]]
+key = "a099345998ce7828"
+type = "heading"
+origin = '''
+## 归零与校准
+'''
+translate = '''
+## Homing and calibration
+'''
+
+[[block]]
+key = "2a58ee09c8cb52ac"
+type = "heading"
+origin = '''
+### 归零时提示 Trigger analog error
+'''
+translate = '''
+### Trigger analog error during homing
+'''
+
+[[block]]
+key = "d895e5600635e22c"
+type = "paragraph"
+origin = '''
+查看错误信息末尾的代码。若为 `I2C_STATUS_ERROR` 或 `I2C_DATA_ERROR`，断电后检查接头和线缆，使用 Eddy Coil 时还要核对工具板的 I2C 引脚。若为 `SENSOR_REPORTS_ERROR`，请查看 `klippy.log` 中的传感器状态。
+'''
+translate = '''
+Read the code at the end of the message. For `I2C_STATUS_ERROR` or `I2C_DATA_ERROR`, power off and inspect the connectors and cables. For Eddy Coil, also verify the toolboard I2C pins. For `SENSOR_REPORTS_ERROR`, check the sensor status in `klippy.log`.
+'''
+
+[[block]]
+key = "cce61ce3b55d5d80"
+type = "paragraph"
+origin = '''
+检查传感器是否位于金属床面内，确认安装高度和接线。调整支架后重新校准驱动电流和喷嘴高度。若只在调平时出现错误，请检查床面倾斜是否导致探头超出测量范围。
+'''
+translate = '''
+Check that the probe is over the metal bed, then verify mounting height and wiring. Recalibrate drive current and nozzle height after adjusting the mount. If the error occurs only during leveling, check whether bed tilt puts the probe out of range.
+'''
+
+[[block]]
+key = "d6d449d52916b09c"
+type = "heading"
+origin = '''
+### 提示 Invalid probe_eddy_current height
+'''
+translate = '''
+### Invalid probe_eddy_current height
+'''
+
+[[block]]
+key = "11a7cf58714b80de"
+type = "paragraph"
+origin = '''
+`descend_z` 指定的停止高度超出了已保存曲线能换算的范围。检查是否误填首层微调值，核对探头安装高度，并确认已完成 [高度校准](./eddy-calibration.mdx) 和 `SAVE_CONFIG`。不要通过反复降低停止高度来试错。
+'''
+translate = '''
+The stopping height set by `descend_z` falls outside the saved calibration curve. Check for a first layer adjustment entered by mistake, verify the mounting height and confirm that you completed [height calibration](./eddy-calibration.mdx) and ran `SAVE_CONFIG`. Avoid lowering the stopping height by trial and error.
+'''
+
+[[block]]
+key = "9ced8d4f8802d486"
+type = "heading"
+origin = '''
+### 提示 probe_eddy_current sensor not in valid range
+'''
+translate = '''
+### probe_eddy_current sensor not in valid range
+'''
+
+[[block]]
+key = "16dee15d99a9ab88"
+type = "paragraph"
+origin = '''
+实际读数超出校准范围。检查金属打印板是否装好，线圈是否越过床面边缘，扫描时的 `horizontal_move_z` 是否过高。若只在某处报错，请检查该处的床面倾斜和实际间隙。调整扫描高度前先确认整条路径安全。
+'''
+translate = '''
+The measured reading is outside the calibrated range. Check for a missing metal plate, a coil beyond the bed edge or an excessive scan `horizontal_move_z`. If the error occurs only at one point, check the local bed tilt and clearance. Verify the entire path before changing scan height.
+'''
+
+[[block]]
+key = "46a82639bf1983d1"
+type = "heading"
+origin = '''
+### 提示 Failed calibration - No usable data
+'''
+translate = '''
+### Failed calibration - No usable data
+'''
+
+[[block]]
+key = "1ce22f190f54ab23"
+type = "paragraph"
+origin = '''
+Klipper 筛选后可用的采样点不足。检查金属打印板和线圈位置，确认驱动电流已校准并保存。清洁喷嘴后重新做纸张测试，抽动纸张有轻微阻力时取出纸张，再执行 `ACCEPT`。若仍失败，请保留控制台输出和 `klippy.log`，核对传感器读数是否随高度变化。
+'''
+translate = '''
+Too few samples remained after Klipper filtered the data. Check the metal plate and coil position, then verify that you calibrated and saved the drive current. Clean the nozzle and repeat the paper test. Once the paper slides with slight drag, remove it and run `ACCEPT`. If calibration still fails, save the console output and `klippy.log` and check whether readings change with height.
+'''
+
+[[block]]
+key = "b57604ab803dc6cb"
+type = "heading"
+origin = '''
+### 提示 Probe triggered prior to movement
+'''
+translate = '''
+### Probe triggered prior to movement
+'''
+
+[[block]]
+key = "6aeb1938ccae6366"
+type = "paragraph"
+origin = '''
+连续执行两次 `PROBE` 时，先让喷嘴与床面之间的距离增加几毫米，待探头解除触发后再试。
+'''
+translate = '''
+Between consecutive `PROBE` commands, increase the clearance between the nozzle and bed by a few millimeters. Retry after the probe releases.
+'''
+
+[[block]]
+key = "b4d1e38998c6423f"
+type = "paragraph"
+origin = '''
+若首次打印正常，第二次打印才报错，请检查结束宏的停放高度以及开始宏和归零宏的调用顺序。确认前一次探测后已安全抬升，且没有在同一位置重复调用 `PROBE`。
+'''
+translate = '''
+If only the second print fails, check the parking height in the end macro and the order of the start and homing macros. Verify that the nozzle lifts safely after probing and that the macros do not repeat `PROBE` at the same height.
+'''
+
+[[block]]
+key = "9066be333f34ea6d"
+type = "heading"
+origin = '''
+### 线圈温度异常
+'''
+translate = '''
+### Implausible coil temperature
+'''
+
+[[block]]
+key = "404b1a6f774c0d0d"
+type = "paragraph"
+origin = '''
+室温下若显示约 $-18\,^\circ\mathrm{C}$，先暂停温度补偿校准。Eddy 和 Eddy Duo 请检查 `[temperature_probe btt_eddy]` 中的 `sensor_type: Generic 3950` 和 `sensor_pin: eddy:gpio26`。`btt_eddy_mcu` 显示芯片温度，不能代替线圈温度。若读数仍异常，请保留 `klippy.log` 并联系技术支持，勿随意修改热敏电阻曲线。Eddy Coil 不支持线圈温度补偿。
+'''
+translate = '''
+If the reading is around $-18\,^\circ\mathrm{C}$ at room temperature, pause drift calibration. On Eddy and Eddy Duo, verify `sensor_type: Generic 3950` and `sensor_pin: eddy:gpio26` in `[temperature_probe btt_eddy]`. The chip temperature shown by `btt_eddy_mcu` cannot substitute for the coil temperature. If the reading remains implausible, save `klippy.log` and contact support before changing the thermistor curve. Eddy Coil does not support coil temperature compensation.
+'''
+
+[[block]]
+key = "704c3db02c62c831"
+type = "heading"
+origin = '''
+## 网格与首层
+'''
+translate = '''
+## Bed mesh and first layer
+'''
+
+[[block]]
+key = "f14c6b7d1f4420d6"
+type = "heading"
+origin = '''
+### 扫描时频繁抬升 Z 轴或停顿
+'''
+translate = '''
+### Z hops or pauses during scanning
+'''
+
+[[block]]
+key = "09abf0c91afb2480"
+type = "paragraph"
+origin = '''
+逐点扫描会短暂停留。若选择了连续扫描，检查 KAMP 或自定义宏是否将 `METHOD=rapid_scan` 和 `HORIZONTAL_MOVE_Z` 传给原命令。调整高度前确认喷嘴全程有足够间隙。
+'''
+translate = '''
+Pauses are normal during point-by-point scanning. For continuous scans, check that KAMP or custom macros pass `METHOD=rapid_scan` and `HORIZONTAL_MOVE_Z` to the original command. Verify nozzle clearance along the full path before changing the height.
+'''
+
+[[block]]
+key = "8665d556677d7aef"
+type = "heading"
+origin = '''
+### 启用自适应网格后仍扫描整个床面
+'''
+translate = '''
+### Adaptive meshing still scans the entire bed
+'''
+
+[[block]]
+key = "4af6237fb15944c4"
+type = "paragraph"
+origin = '''
+检查 `[exclude_object]` 是否启用，扫描前是否已收到对象轮廓定义，最终命令是否包含 `ADAPTIVE=1`。使用 Klipper 原生自适应网格时，停用重复的 KAMP 网格宏。
+'''
+translate = '''
+Check that `[exclude_object]` is enabled, object outlines are defined before scanning and the final command includes `ADAPTIVE=1`. Disable duplicate KAMP mesh macros when using native Klipper adaptive meshing.
+'''
+
+[[block]]
+key = "432da13e55dffaf4"
+type = "heading"
+origin = '''
+### 重启后首层高度发生变化
+'''
+translate = '''
+### First layer height changes after a restart
+'''
+
+[[block]]
+key = "9ef3370293768c25"
+type = "paragraph"
+origin = '''
+确认已用正确的命令应用微调并执行 `SAVE_CONFIG`，在相同热状态下复测。复用网格时检查是否已加载正确的网格，重新扫描时检查开始宏是否又加载了旧网格。
+'''
+translate = '''
+Check that you applied the adjustment to the correct Z reference and ran `SAVE_CONFIG`. Retest at the same temperatures. For a saved mesh, verify that the right one is loaded. For a fresh scan, check whether the start macro reloads an older mesh afterward.
+'''
+
+[[block]]
+key = "2cda5024ff2c6eec"
+type = "heading"
+origin = '''
+### 重复性良好但首层仍不均匀
+'''
+translate = '''
+### Good repeatability but an uneven first layer
+'''
+
+[[block]]
+key = "968d73abc801057f"
+type = "paragraph"
+origin = '''
+`PROBE_ACCURACY` 只反映同一点的重复性。请先检查当前网格和 X 与 Y 偏移，再在相同热状态下复测。若偏差始终集中在固定区域，检查导轨或横梁是否扭曲，打印板下有无异物，局部磁铁是否影响读数。不要用全局 Z 微调掩盖局部误差。
+'''
+translate = '''
+`PROBE_ACCURACY` measures repeatability at a single point. Check the active mesh and both X and Y offsets, then retest under the same thermal conditions. For persistent local errors, inspect the rails or gantry for twist, check under the plate for debris and look for interference from nearby magnets. Avoid compensating for local errors with a global Z adjustment.
+'''
+
+[[block]]
+key = "4bbed87dbb543255"
+type = "heading"
+origin = '''
+## 旧配置与宏冲突
+'''
+translate = '''
+## Legacy configuration and macro conflicts
+'''
+
+[[block]]
+key = "cbf5728c20f60af1"
+type = "heading"
+origin = '''
+### 提示 gcode command already registered
+'''
+translate = '''
+### G-code command already registered
+'''
+
+[[block]]
+key = "6ea5957076e2b30d"
+type = "paragraph"
+origin = '''
+检查 `printer.cfg` 及其包含的文件中是否重复定义了 `G28` 或 `BED_MESH_CALIBRATE`。使用 KNOMI 时也要检查状态显示宏，避免多个文件同时接管同一命令。
+'''
+translate = '''
+Check `printer.cfg` and its included files for duplicate `G28` or `BED_MESH_CALIBRATE` definitions. With KNOMI, check the status display macros as well. Only one file should override each command.
+'''
+
+[[block]]
+key = "3562c2e8915a54a4"
+type = "heading"
+origin = '''
+### 提示 Existing command 'PROBE_CALIBRATE' not found
+'''
+translate = '''
+### Existing command 'PROBE_CALIBRATE' not found
+'''
+
+[[block]]
+key = "4ef1053838fa8c5b"
+type = "paragraph"
+origin = '''
+检查旧配置是否用 `rename_existing` 接管了 `PROBE_CALIBRATE`。停用依赖该旧命令的宏并检查所有引用。使用主线 Eddy 时，请按校准指南执行 `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`。
+'''
+translate = '''
+Check whether a legacy macro uses `rename_existing` to override `PROBE_CALIBRATE`. Disable macros that rely on that command and review their callers. For Eddy on mainline Klipper, follow the calibration guide and run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`.
+'''

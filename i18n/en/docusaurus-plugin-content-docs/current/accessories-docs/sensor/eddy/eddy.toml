@@ -1,0 +1,214 @@
+[metadata]
+
+[[block]]
+key = "7b0589450f608bf6"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 选择 Eddy 系列电涡流调平传感器，查看硬件规格和 Klipper 使用指南
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Compare Eddy series inductive probes and find specifications and setup instructions for Klipper
+---
+'''
+
+[[block]]
+key = "2381138e50c2b249"
+type = "heading"
+origin = '''
+# Eddy 系列
+'''
+translate = '''
+# Eddy Series
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "d494d6ce385b9978"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{d494d6ce385b9978-382f6a42f3a54fd6}}
+
+{{d494d6ce385b9978-94e9f5a2e7bc4b1c}}
+
+{{d494d6ce385b9978-874e30110f281d6f}}
+
+{{d494d6ce385b9978-ecdcc80e0fd88704}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{d494d6ce385b9978-382f6a42f3a54fd6}}
+
+{{d494d6ce385b9978-94e9f5a2e7bc4b1c}}
+
+{{d494d6ce385b9978-874e30110f281d6f}}
+
+{{d494d6ce385b9978-ecdcc80e0fd88704}}
+
+</div>
+'''
+
+[[block]]
+key = "d494d6ce385b9978-382f6a42f3a54fd6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "d494d6ce385b9978-94e9f5a2e7bc4b1c"
+type = "heading"
+origin = '''
+## 简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "d494d6ce385b9978-874e30110f281d6f"
+type = "paragraph"
+origin = '''
+Eddy 系列是用于 Klipper 3D 打印机的非接触式电涡流传感器。线圈靠近金属打印平台时，谐振频率会发生变化。校准后，Klipper 可根据频率估算距离，在喷嘴不接触床面的情况下扫描床面网格。
+'''
+translate = '''
+The Eddy series uses eddy currents to measure bed height on 3D printers running Klipper. The resonant frequency of the coil changes as it approaches a metal build surface. After calibration, Klipper converts these readings into distances to map the bed without touching it with the nozzle.
+'''
+
+[[block]]
+key = "d494d6ce385b9978-ecdcc80e0fd88704"
+type = "paragraph"
+origin = '''
+在 Klipper v0.14.0 中，三款型号均可在校准后用于 Z 轴归零，也可配合独立 Z 限位开关使用。
+'''
+translate = '''
+In Klipper v0.14.0, all three models can home Z after calibration or work alongside a separate Z endstop.
+'''
+
+[[block]]
+key = "9b7a9c478fb3969c"
+type = "heading"
+origin = '''
+## 型号选择
+'''
+translate = '''
+## Choose a model
+'''
+
+[[block]]
+key = "f812028026e61d21"
+type = "table"
+origin = '''
+| 型号 | 连接方式 | 线长 | 温度补偿 | 固件写入位置 |
+| --- | --- | --- | --- | --- |
+| Eddy（USB 版） | 上位机 USB 接口 | 2.5 m | 支持 | Eddy |
+| Eddy Coil | 工具板 I2C 接口 | 15 cm | 不支持 | 工具板 |
+| Eddy Duo | USB 或 CAN 总线 | 2.5 m | 支持 | Eddy Duo |
+'''
+translate = '''
+| Model | Connection | Cable length | Temperature compensation | Firmware target |
+| --- | --- | --- | --- | --- |
+| Eddy (USB) | Host USB port | 2.5 m | Yes | Eddy |
+| Eddy Coil | Toolboard I2C port | 15 cm | No | Toolboard |
+| Eddy Duo | USB or CAN bus | 2.5 m | Yes | Eddy Duo |
+'''
+
+[[block]]
+key = "110e70503a66d0fb"
+type = "paragraph"
+origin = '''
+封闭腔体内温度变化较大时，建议选用支持温度补偿的 Eddy 或 Eddy Duo。
+'''
+translate = '''
+For enclosed printers with large temperature changes, choose Eddy or Eddy Duo for thermal drift compensation.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "fd15d8330558e577"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| 重量 | 6 g |
+| 供电电压 | 5 V |
+| 静态电流 | 30 mA |
+| 工作电流 | 30 mA |
+| 接口 | Eddy 和 Eddy Duo 使用间距为 1.5 mm 的 4 针接口。Eddy Coil 线缆的工具板端为间距 2.54 mm 的 4 针杜邦母头 |
+| 环境温度 | 不超过 $60\,^\circ\mathrm{C}$ |
+| 标准误差 | $0.5\,\mu\mathrm{m}$ |
+| 适用机型 | 使用 Klipper 且配有金属打印平台的 FDM 打印机 |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| Weight | 6 g |
+| Supply voltage | 5 V |
+| Idle current | 30 mA |
+| Operating current | 30 mA |
+| Connectors | Eddy and Eddy Duo use a 4-pin connector with a 1.5 mm pitch. The toolboard end of the Eddy Coil cable uses a 4-pin female DuPont connector with a 2.54 mm pitch. |
+| Ambient temperature | Up to $60\,^\circ\mathrm{C}$ |
+| Standard error | $0.5\,\mu\mathrm{m}$ |
+| Compatibility | FDM printers running Klipper with a metal build surface |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

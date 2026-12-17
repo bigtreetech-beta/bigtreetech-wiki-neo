@@ -1,0 +1,807 @@
+[metadata]
+
+[[block]]
+key = "b1f219b326eeca9b"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 确定 Eddy 系列传感器的安装高度和线圈中心，按型号查看对应的接线图
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Mount an Eddy probe, locate the coil center, and wire each model for USB, I2C, or CAN
+---
+'''
+
+[[block]]
+key = "adf3e6f948d19c7f"
+type = "heading"
+origin = '''
+# Eddy 系列硬件安装
+'''
+translate = '''
+# Eddy Series Hardware Installation
+'''
+
+[[block]]
+key = "e135cf07ab29e419"
+type = "heading"
+origin = '''
+## 尺寸与线圈中心
+'''
+translate = '''
+## Dimensions and coil center
+'''
+
+[[block]]
+key = "4795fb5627f9286e"
+type = "paragraph"
+origin = '''
+测量 X 和 Y 偏移时，以线圈中心为准。沿各轴用线圈中心相对喷嘴的位置确定正负方向。例如线圈中心在喷嘴的 Y 轴正方向 20 mm 处，则 `y_offset` 为 `20`。
+'''
+translate = '''
+Measure X and Y offsets from the nozzle to the center of the coil. Use the direction of each printer axis to determine the sign. For example, if the coil center is 20 mm from the nozzle in the positive Y direction, set `y_offset` to `20`.
+'''
+
+[[block]]
+key = "f9dd9a3531e365a5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-dimensions.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-dimensions.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "5b0cdb1fe00b1f3b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-coil-center.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-center.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "e0a18511c0591a08"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{e0a18511c0591a08-824c0dcf09f2ddaf}}
+
+:::
+'''
+translate = '''
+:::info[STEP model]
+
+{{e0a18511c0591a08-824c0dcf09f2ddaf}}
+
+:::
+'''
+
+[[block]]
+key = "e0a18511c0591a08-824c0dcf09f2ddaf"
+type = "paragraph"
+origin = '''
+[下载 Eddy 的 STEP 模型](https://github.com/bigtreetech/Eddy/blob/master/3D/EDDY.STEP)，用于核对安装空间或设计支架。
+'''
+translate = '''
+[Download the Eddy STEP model](https://github.com/bigtreetech/Eddy/blob/master/3D/EDDY.STEP) to check clearances or design a mount.
+'''
+
+[[block]]
+key = "5f9d3c0113c12c88"
+type = "heading"
+origin = '''
+## 安装高度
+'''
+translate = '''
+## Mounting height
+'''
+
+[[block]]
+key = "7a1ac9843f755d6c"
+type = "paragraph"
+origin = '''
+喷嘴刚好接触床面时，传感器底面应高出床面 **2 至 3 mm**。固定后检查整个运动范围，确保传感器和线缆不会碰到床夹或机架。
+'''
+translate = '''
+With the nozzle just touching the bed, the bottom of the probe should sit **2 to 3 mm** above the bed. Check the full range of travel to make sure the probe and cable clear the bed clips and frame.
+'''
+
+[[block]]
+key = "e6a9cbd756767fb9"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{e6a9cbd756767fb9-eff6d5ead6b60035}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{e6a9cbd756767fb9-eff6d5ead6b60035}}
+
+:::
+'''
+
+[[block]]
+key = "e6a9cbd756767fb9-eff6d5ead6b60035"
+type = "paragraph"
+origin = '''
+校准驱动电流时需要将传感器移到床面上方约 20 mm。这个距离只用于校准，无需改变传感器与喷嘴的相对安装高度。
+'''
+translate = '''
+For drive current calibration, move the probe to about 20 mm above the bed. Keep the mounting height relative to the nozzle unchanged.
+'''
+
+[[block]]
+key = "844a1d329e79cb95"
+type = "heading"
+origin = '''
+### Voron 2.4
+'''
+translate = '''
+### Voron 2.4
+'''
+
+[[block]]
+key = "a5a9669172dcce66"
+type = "list"
+composite = true
+origin = '''
+{{a5a9669172dcce66-a86cc5943754784e}}
+{{a5a9669172dcce66-cc0b8db64dbff12e}}
+'''
+translate = '''
+{{a5a9669172dcce66-a86cc5943754784e}}
+{{a5a9669172dcce66-cc0b8db64dbff12e}}
+'''
+
+[[block]]
+key = "a5a9669172dcce66-a86cc5943754784e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a5a9669172dcce66-a86cc5943754784e-0af6a04b8a1ea5db}}
+'''
+translate = '''
+1. {{a5a9669172dcce66-a86cc5943754784e-0af6a04b8a1ea5db}}
+'''
+
+[[block]]
+key = "a5a9669172dcce66-a86cc5943754784e-0af6a04b8a1ea5db"
+type = "paragraph"
+origin = '''
+断电后拆下原有的 PL-08N 传感器，将 Eddy 放入 X 轴滑车的原安装位。
+'''
+translate = '''
+Power off the printer. Remove the PL-08N probe and place Eddy in the same slot on the X carriage.
+'''
+
+[[block]]
+key = "a5a9669172dcce66-cc0b8db64dbff12e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a5a9669172dcce66-cc0b8db64dbff12e-331d86d53e6307d5}}
+'''
+translate = '''
+2. {{a5a9669172dcce66-cc0b8db64dbff12e-331d86d53e6307d5}}
+'''
+
+[[block]]
+key = "a5a9669172dcce66-cc0b8db64dbff12e-331d86d53e6307d5"
+type = "paragraph"
+origin = '''
+用随附的两颗 $\mathrm{M3} \times 25\,\mathrm{mm}$ 螺钉固定传感器，再次检查安装高度。
+'''
+translate = '''
+Secure the probe with the two supplied $\mathrm{M3} \times 25\,\mathrm{mm}$ screws and recheck the mounting height.
+'''
+
+[[block]]
+key = "3a6de4113d950157"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-voron-mount.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-voron-mount.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "6ea55d0b72fd5115"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-voron-installed.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-voron-installed.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "0c62d3eefeb93e6f"
+type = "heading"
+origin = '''
+### 其他机型
+'''
+translate = '''
+### Other printers
+'''
+
+[[block]]
+key = "8e07ee4399db9b98"
+type = "paragraph"
+origin = '''
+可在 [Eddy 支架模型库](https://github.com/bigtreetech/Eddy/tree/master/3D/EDDY_PRINT_PARTS) 中选择支架。让传感器的电路板一侧尽量远离热端。USB 线与步进电机线分开布置，避免把多余的线缆绕成线圈。
+'''
+translate = '''
+Check the [Eddy mount files](https://github.com/bigtreetech/Eddy/tree/master/3D/EDDY_PRINT_PARTS) for a suitable bracket. Keep the circuit board side of the probe as far from the hotend as possible. Route the USB cable away from stepper motor cables and avoid winding excess cable into a coil.
+'''
+
+[[block]]
+key = "43b11241709c222f"
+type = "heading"
+origin = '''
+## BOOT 按键
+'''
+translate = '''
+## BOOT button
+'''
+
+[[block]]
+key = "3a3f99d408463c66"
+type = "paragraph"
+origin = '''
+Eddy 和 Eddy Duo 支持通过 BOOT 按键进入 USB 启动模式。下图标出了按键位置，操作时无需拆开外壳。Eddy Coil 上的按键无此功能。
+'''
+translate = '''
+On Eddy and Eddy Duo, use the BOOT button to enter USB boot mode. The illustration shows its location. You can press it without opening the case. The button on Eddy Coil has no boot function.
+'''
+
+[[block]]
+key = "15ffe40bada68b23"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-boot-button.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-boot-button.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "a6f3759d4087f97b"
+type = "heading"
+origin = '''
+## 接线前检查
+'''
+translate = '''
+## Before wiring
+'''
+
+[[block]]
+key = "86c7ee876ec20f57"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{86c7ee876ec20f57-516799dd78a4326c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{86c7ee876ec20f57-516799dd78a4326c}}
+
+:::
+'''
+
+[[block]]
+key = "86c7ee876ec20f57-516799dd78a4326c"
+type = "paragraph"
+origin = '''
+先关闭打印机电源并断开 USB 供电，再接线或切换 Eddy Duo 的通信开关。传感器使用 **5 V** 供电。请按针脚标识核对电源和地线，切勿接入 12 V 或 24 V。
+'''
+translate = '''
+Switch off the printer and disconnect USB power before wiring or changing the communication switch on Eddy Duo. The probe requires **5 V**. Check the power and ground pins against their labels. Never connect the probe to 12 V or 24 V.
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31"
+type = "list"
+composite = true
+origin = '''
+{{5fcbcb0a2fdbfe31-26acf201cd813fca}}
+{{5fcbcb0a2fdbfe31-8dfc8fde1012e211}}
+{{5fcbcb0a2fdbfe31-683917565f5d3f4d}}
+'''
+translate = '''
+{{5fcbcb0a2fdbfe31-26acf201cd813fca}}
+{{5fcbcb0a2fdbfe31-8dfc8fde1012e211}}
+{{5fcbcb0a2fdbfe31-683917565f5d3f4d}}
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-26acf201cd813fca"
+type = "listItem"
+composite = true
+origin = '''
+- {{5fcbcb0a2fdbfe31-26acf201cd813fca-0037155426e10693}}
+'''
+translate = '''
+- {{5fcbcb0a2fdbfe31-26acf201cd813fca-0037155426e10693}}
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-26acf201cd813fca-0037155426e10693"
+type = "paragraph"
+origin = '''
+USB 连接需使用支持数据传输的线缆。Eddy Duo 的开关应拨到 USB 位置。
+'''
+translate = '''
+Use a USB data cable. For Eddy Duo, set the switch to USB.
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-8dfc8fde1012e211"
+type = "listItem"
+composite = true
+origin = '''
+- {{5fcbcb0a2fdbfe31-8dfc8fde1012e211-70de4e3d9b3e4670}}
+'''
+translate = '''
+- {{5fcbcb0a2fdbfe31-8dfc8fde1012e211-70de4e3d9b3e4670}}
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-8dfc8fde1012e211-70de4e3d9b3e4670"
+type = "paragraph"
+origin = '''
+Eddy Coil 的 `SCL` 和 `SDA` 分别连接工具板的 I2C 时钟线和数据线。
+'''
+translate = '''
+Connect `SCL` and `SDA` on Eddy Coil to the I2C clock and data pins on the toolboard, respectively.
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-683917565f5d3f4d"
+type = "listItem"
+composite = true
+origin = '''
+- {{5fcbcb0a2fdbfe31-683917565f5d3f4d-aa0197be6b63154b}}
+'''
+translate = '''
+- {{5fcbcb0a2fdbfe31-683917565f5d3f4d-aa0197be6b63154b}}
+'''
+
+[[block]]
+key = "5fcbcb0a2fdbfe31-683917565f5d3f4d-aa0197be6b63154b"
+type = "paragraph"
+origin = '''
+Eddy Duo 使用 CAN 时，将开关拨到 CAN 位置。`CAN-H` 接 `CAN-H`，`CAN-L` 接 `CAN-L`。总线两端各接一个 $120\,\Omega$ 终端电阻，检查已有的终端电阻后再设置跳线。
+'''
+translate = '''
+For CAN on Eddy Duo, set the switch to CAN. Match `CAN-H` to `CAN-H` and `CAN-L` to `CAN-L`. Use one $120\,\Omega$ termination resistor at each end of the bus. Check for existing termination before fitting jumpers.
+'''
+
+[[block]]
+key = "d068e49e728430c6"
+type = "heading"
+origin = '''
+## Eddy USB 接线
+'''
+translate = '''
+## Eddy USB wiring
+'''
+
+[[block]]
+key = "45a13bba11c918d9"
+type = "heading"
+origin = '''
+### MANTA M5P
+'''
+translate = '''
+### MANTA M5P
+'''
+
+[[block]]
+key = "e3b95fa816764d45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-m5p-usb.webp').default} width="78%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-m5p-usb.webp').default} width="78%"/>
+'''
+
+[[block]]
+key = "3750453cf90a9f8a"
+type = "heading"
+origin = '''
+### MANTA M8P V2.0
+'''
+translate = '''
+### MANTA M8P V2.0
+'''
+
+[[block]]
+key = "adcbbb774d269264"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-m8p-usb.webp').default} width="95%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-m8p-usb.webp').default} width="95%"/>
+'''
+
+[[block]]
+key = "98ba12131504aceb"
+type = "heading"
+origin = '''
+## Eddy Coil 接线
+'''
+translate = '''
+## Eddy Coil wiring
+'''
+
+[[block]]
+key = "44d27d21a29a89ae"
+type = "paragraph"
+origin = '''
+下图中的 EBB36 V1.2 和 EBB42 V1.2 均使用 PB3 作为 SCL，PB4 作为 SDA。其他版本请核对工具板的针脚图。
+'''
+translate = '''
+On the EBB36 V1.2 and EBB42 V1.2 shown below, PB3 is SCL and PB4 is SDA. Check the pinout for other toolboard revisions.
+'''
+
+[[block]]
+key = "f25d75200a234962"
+type = "heading"
+origin = '''
+### EBB36 V1.2
+'''
+translate = '''
+### EBB36 V1.2
+'''
+
+[[block]]
+key = "eb8dd6e75231fca5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-coil-ebb36.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-ebb36.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "6e381de7a7a7e7b5"
+type = "heading"
+origin = '''
+### EBB42 V1.2
+'''
+translate = '''
+### EBB42 V1.2
+'''
+
+[[block]]
+key = "a04142e438901edf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-coil-ebb42.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-ebb42.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "c9e90a9045379c09"
+type = "heading"
+origin = '''
+### EBB SB2209 CAN V1.0
+'''
+translate = '''
+### EBB SB2209 CAN V1.0
+'''
+
+[[block]]
+key = "03909b6f61ba4aea"
+type = "paragraph"
+origin = '''
+以下接线仅适用于使用 STM32G0B1 的 EBB SB2209 CAN V1.0。使用 SPI-OUT 接口上的复用引脚前，确认它们未被其他设备占用。RP2040 版本的引脚分配不同。
+'''
+translate = '''
+This wiring applies only to the STM32G0B1 version of EBB SB2209 CAN V1.0. Before using the alternate functions on the SPI-OUT header, check that no other device uses these pins. The RP2040 version has a different pinout.
+'''
+
+[[block]]
+key = "a66fbddd43cbd6b5"
+type = "table"
+origin = '''
+| Eddy Coil | SPI-OUT |
+| --- | --- |
+| 5 V | +5V |
+| GND | GND |
+| SCL | PA9 |
+| SDA | PA10（NSS） |
+'''
+translate = '''
+| Eddy Coil | SPI-OUT |
+| --- | --- |
+| 5 V | +5V |
+| GND | GND |
+| SCL | PA9 |
+| SDA | PA10 (NSS) |
+'''
+
+[[block]]
+key = "70979c41998aea93"
+type = "heading"
+origin = '''
+## Eddy Duo USB 接线
+'''
+translate = '''
+## Eddy Duo USB wiring
+'''
+
+[[block]]
+key = "5b468b1e829e652e"
+type = "heading"
+origin = '''
+### MANTA M5P USB
+'''
+translate = '''
+### MANTA M5P USB
+'''
+
+[[block]]
+key = "289515d733a2120d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-m5p-usb.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m5p-usb.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "67166c6ea7c902c1"
+type = "heading"
+origin = '''
+### MANTA M8P V2.0 USB
+'''
+translate = '''
+### MANTA M8P V2.0 USB
+'''
+
+[[block]]
+key = "ac8152c3a2b2cc82"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-m8p-usb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m8p-usb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "cd510e4a9194eaaf"
+type = "heading"
+origin = '''
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 USB
+'''
+translate = '''
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 USB
+'''
+
+[[block]]
+key = "af1afacd4eb8483b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-octopus-usb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-usb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "b79b00d19fc97daf"
+type = "heading"
+origin = '''
+### Octopus Pro V1.1 USB
+'''
+translate = '''
+### Octopus Pro V1.1 USB
+'''
+
+[[block]]
+key = "18cce60bae1c7546"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-octopus-pro-v11-usb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-pro-v11-usb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d4d48fc99caf602b"
+type = "heading"
+origin = '''
+## Eddy Duo CAN 接线
+'''
+translate = '''
+## Eddy Duo CAN wiring
+'''
+
+[[block]]
+key = "a588cccdb477fbe1"
+type = "heading"
+origin = '''
+### MANTA M5P CAN
+'''
+translate = '''
+### MANTA M5P CAN
+'''
+
+[[block]]
+key = "49934eb8599d8955"
+type = "paragraph"
+origin = '''
+从主板的 Probe 接口取 5 V 和 GND，将两根信号线接到 CAN 接口同一组 L 和 H 针脚。
+'''
+translate = '''
+Use the 5 V and GND pins on the board's Probe header for power. Connect the two signal wires to a matching pair of L and H pins on the CAN header.
+'''
+
+[[block]]
+key = "14b2747bef4a93af"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-m5p-can.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m5p-can.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "b1ef81fcb8f73e57"
+type = "heading"
+origin = '''
+### MANTA M8P V2.0 CAN
+'''
+translate = '''
+### MANTA M8P V2.0 CAN
+'''
+
+[[block]]
+key = "d4112aeab05e1a5a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-m8p-can.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m8p-can.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "a1d4f767dbc64857"
+type = "heading"
+origin = '''
+### EBB36 CAN
+'''
+translate = '''
+### EBB36 CAN
+'''
+
+[[block]]
+key = "e809fbfac096a731"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-ebb36.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb36.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "fe129daef7615aa3"
+type = "heading"
+origin = '''
+### EBB42 CAN
+'''
+translate = '''
+### EBB42 CAN
+'''
+
+[[block]]
+key = "af9ccfa535e2c6ab"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-ebb42.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb42.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "de0ac7ae96eaa290"
+type = "heading"
+origin = '''
+### EBB SB CAN
+'''
+translate = '''
+### EBB SB CAN
+'''
+
+[[block]]
+key = "96c75896c53f71d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-ebb-sb.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb-sb.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "7f2072dd18884ae3"
+type = "heading"
+origin = '''
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 CAN
+'''
+translate = '''
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 CAN
+'''
+
+[[block]]
+key = "8660860046c049f8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-octopus-can.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-can.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "7decd8de70177868"
+type = "heading"
+origin = '''
+### Octopus Pro V1.1 CAN
+'''
+translate = '''
+### Octopus Pro V1.1 CAN
+'''
+
+[[block]]
+key = "0d182c670c40f102"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eddy-duo-octopus-pro-v11-can.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-pro-v11-can.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f082f0fa80e0f0b2"
+type = "paragraph"
+origin = '''
+接线检查完毕后，按型号继续[配置固件](./eddy-firmware.mdx)。
+'''
+translate = '''
+After checking the wiring, follow the [firmware instructions](./eddy-firmware.mdx) for your model.
+'''
