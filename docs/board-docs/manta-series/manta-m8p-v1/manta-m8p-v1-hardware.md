@@ -79,6 +79,12 @@ FAN4 改为两线可控风扇接口。
 
 ### 步进电机驱动
 
+:::note[第 6 路电机只能单向转动]
+
+此问题仅影响少量 M8P V1.1 主板，V1.0 不受影响。如果遇到此问题，请核对主板版本并[提交支持工单](https://biqu3d.com/pages/submit-a-ticket)。
+
+:::
+
 #### TMC 2208 / TMC 2209 UART 模式
 
 <ImageView src={require('./img/M8P_uart.png').default} width="80%"/>
@@ -123,6 +129,8 @@ FAN4 改为两线可控风扇接口。
 </Tabs>
 
 ### 核心板安装
+
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
 
 <Tabs groupId="m8p-cm">
     <TabItem value="m8p-cm-rpi" label="使用树莓派 CM4/CM5" default>
@@ -220,15 +228,13 @@ TH0–TH3 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT �
 
 ### GPIO（40 Pin）
 
+下图为 Raspberry Pi CM4 的引脚定义。使用 CB1 时，请按 [CB1 的 40 Pin GPIO 引脚表](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio) 接线。
+
 <ImageView src={require('./img/M8P_40_Pin.png').default} width="60%"/>
 
 ### DSI/CSI 接线
 
-:::info
-
-DSI/CSI 需要核心板硬件支持
-
-:::
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 
 <ImageView src={require('./img/M8P_DSI.png').default} width="80%"/>
 

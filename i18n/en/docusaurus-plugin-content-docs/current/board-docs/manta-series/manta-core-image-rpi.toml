@@ -450,3 +450,173 @@ origin = '''
 translate = '''
 Power on the board and wait for the operating system to start.
 '''
+
+[[block]]
+key = "94c1c628dfbb8884"
+type = "heading"
+origin = '''
+## CM4 外设配置
+'''
+translate = '''
+## CM4 Peripheral Setup
+'''
+
+[[block]]
+key = "4d3b5397ca0d49e9"
+type = "paragraph"
+origin = '''
+以下设置适用于 Manta M4P / M5P / M8P 搭配 CM4 和 Raspberry Pi OS。只配置已连接的设备。
+'''
+translate = '''
+These settings apply to a CM4 running Raspberry Pi OS on a Manta M4P, M5P or M8P. Configure only the devices you have connected.
+'''
+
+[[block]]
+key = "79d09404b158cc41"
+type = "paragraph"
+origin = '''
+先备份 `/boot/firmware/config.txt`（旧版系统可能是 `/boot/config.txt`）。保存修改后重启 CM4。
+'''
+translate = '''
+Back up `/boot/firmware/config.txt` first. On older systems, the file may be at `/boot/config.txt`. Save your changes and reboot the CM4.
+'''
+
+[[block]]
+key = "66753be480c1c0e9"
+type = "heading"
+origin = '''
+### USB 2.0 Hub
+'''
+translate = '''
+### USB 2.0 Hub
+'''
+
+[[block]]
+key = "b7d7bc2e25756c9c"
+type = "paragraph"
+origin = '''
+在 CM4 上运行 `lsusb`。如果能看到接入主板的 USB 设备，无需修改配置。
+'''
+translate = '''
+Run `lsusb` on the CM4. If it lists the USB devices connected to the board, no changes are needed.
+'''
+
+[[block]]
+key = "9cfb69fd67ce935d"
+type = "paragraph"
+origin = '''
+如果所有 USB 设备都无法识别，先关机断电，确认拨码开关 4（`USBOTG`）已拨回 `OFF`。重新启动后，检查 `config.txt` 的 `[cm4]` 段。Raspberry Pi OS 默认使用以下配置启用 USB 主机模式。
+'''
+translate = '''
+If no USB devices appear, shut down the CM4, disconnect power and check that DIP switch 4 (`USBOTG`) is back in the `OFF` position. After restarting, check the `[cm4]` section of `config.txt`. Raspberry Pi OS enables USB host mode by default with these settings.
+'''
+
+[[block]]
+key = "96c5700f816729ea"
+type = "code"
+origin = '''
+```ini title="config.txt"
+[cm4]
+otg_mode=1
+```
+'''
+translate = '''
+```ini title="config.txt"
+[cm4]
+otg_mode=1
+```
+'''
+
+[[block]]
+key = "02a429347798ad43"
+type = "paragraph"
+origin = '''
+如果 CM4 已使用 `dtoverlay=dwc2,dr_mode=host`，请勿再为 CM4 启用 `otg_mode=1`。无需修改 `[cm5]` 段。
+'''
+translate = '''
+If the CM4 already uses `dtoverlay=dwc2,dr_mode=host`, do not also enable `otg_mode=1` for the CM4. Leave the `[cm5]` section unchanged.
+'''
+
+[[block]]
+key = "a2ef90dafe3fe4d6"
+type = "heading"
+origin = '''
+### DSI1 显示屏
+'''
+translate = '''
+### DSI1 Display
+'''
+
+[[block]]
+key = "6bf9f0e7c5e0ab0f"
+type = "paragraph"
+origin = '''
+断电后将显示屏接到主板的 DSI 接口。使用下表中的触摸屏时，注释掉 `display_auto_detect=1`，保留 `dtoverlay=vc4-kms-v3d`，在 `[all]` 段只加入与屏幕型号对应的一行。
+'''
+translate = '''
+With power disconnected, connect the display to the DSI port on the board. For the touchscreens listed below, comment out `display_auto_detect=1`, keep `dtoverlay=vc4-kms-v3d` enabled and add only the line for your display to the `[all]` section.
+'''
+
+[[block]]
+key = "2b6b4bda5061cbc1"
+type = "table"
+origin = '''
+| 显示屏型号 | 配置 |
+| --- | --- |
+| Raspberry Pi Touch Display（第一代，7 英寸） | `dtoverlay=vc4-kms-dsi-7inch` |
+| Raspberry Pi Touch Display 2（5 英寸） | `dtoverlay=vc4-kms-dsi-ili9881-5inch` |
+| Raspberry Pi Touch Display 2（7 英寸） | `dtoverlay=vc4-kms-dsi-ili9881-7inch` |
+'''
+translate = '''
+| Display model | Setting |
+| --- | --- |
+| Raspberry Pi Touch Display (first generation, 7-inch) | `dtoverlay=vc4-kms-dsi-7inch` |
+| Raspberry Pi Touch Display 2 (5-inch) | `dtoverlay=vc4-kms-dsi-ili9881-5inch` |
+| Raspberry Pi Touch Display 2 (7-inch) | `dtoverlay=vc4-kms-dsi-ili9881-7inch` |
+'''
+
+[[block]]
+key = "b1468c3cb6d7fad1"
+type = "heading"
+origin = '''
+### CSI1 摄像头
+'''
+translate = '''
+### CSI1 Camera
+'''
+
+[[block]]
+key = "295798d47096d193"
+type = "paragraph"
+origin = '''
+断电后将摄像头接到主板的 CSI 接口。注释掉 `camera_auto_detect=1`，根据摄像头型号在 `[all]` 段加入对应的一行。
+'''
+translate = '''
+With power disconnected, connect the camera to the CSI port on the board. Comment out `camera_auto_detect=1` and add the line for your camera to the `[all]` section.
+'''
+
+[[block]]
+key = "a78043c623dc0855"
+type = "table"
+origin = '''
+| 摄像头型号 | 配置 |
+| --- | --- |
+| Raspberry Pi Camera Module 2 | `dtoverlay=imx219` |
+| Raspberry Pi Camera Module 3 | `dtoverlay=imx708` |
+'''
+translate = '''
+| Camera model | Setting |
+| --- | --- |
+| Raspberry Pi Camera Module 2 | `dtoverlay=imx219` |
+| Raspberry Pi Camera Module 3 | `dtoverlay=imx708` |
+'''
+
+[[block]]
+key = "c561fe1a01791c13"
+type = "paragraph"
+origin = '''
+重启后运行 `rpicam-hello --list-cameras`，确认列表中有对应的传感器型号。
+'''
+translate = '''
+After rebooting, run `rpicam-hello --list-cameras` and check that the list includes your camera sensor model.
+'''

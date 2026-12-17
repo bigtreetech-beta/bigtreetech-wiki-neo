@@ -88,6 +88,8 @@ For a separate 48 V supply, verify the driver rating, set the jumpers as shown a
 
 ### Core Board Install
 
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
+
 <Tabs groupId="m4p-cm">
     <TabItem value="m4p-cm-rpi" label="Use RPI CM4/CM5" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/m4p_cm_rpi.webp').default} width="100%"/>
@@ -129,11 +131,7 @@ The red LED1 at the lower right lights up when the board has power. Fit J8 only 
 
 ### DSI / CSI Connect
 
-:::info[Require Hardware Support]
-
-DSI / CSI Require Hardware Support
-
-:::
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_DSI_CSI_Wiring.webp').default} width="100%"/>
 
@@ -148,6 +146,8 @@ DSI / CSI Require Hardware Support
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_BLTouch_Wiring.webp').default} width="60%"/>
 
 ### ADXL345
+
+After wiring, follow the [ADXL345 configuration example](./manta-m4p-firmware.md#adxl345) to set up Klipper and test the sensor.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_ADXL345.webp').default} width="60%"/>
 

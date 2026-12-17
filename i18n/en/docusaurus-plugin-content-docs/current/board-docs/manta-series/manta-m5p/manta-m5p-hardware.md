@@ -98,6 +98,8 @@ For a separate 48 V supply, verify the driver rating, set the jumpers as shown a
 
 ### Core Board Install
 
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
+
 <Tabs groupId="m5p-cm">
     <TabItem value="m5p-cm-rpi" label="Use RPI CM4/CM5" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/m5p_cm_rpi.png').default} width="80%"/>
@@ -138,13 +140,15 @@ The red D22 LED to the left of the MCU lights up when the board has power. Fit t
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_USB_PS.png').default} width="45%"/>
 
+### GPIO (40 Pin)
+
+The diagram below shows the Raspberry Pi CM4 pinout. For a CB1, use the [CB1 40-pin GPIO table](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio).
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-cm4-gpio.webp').default} width="100%"/>
+
 ### DSI / CSI Connect
 
-:::info[Requires hardware support]
-
-DSI / CSI Requires hardware support
-
-:::
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_DSI.png').default} width="100%"/>
 

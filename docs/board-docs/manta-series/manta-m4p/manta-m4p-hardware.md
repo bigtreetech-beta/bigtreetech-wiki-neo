@@ -88,6 +88,8 @@ Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://gith
 
 ### 核心板安装
 
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
+
 <Tabs groupId="m4p-cm">
     <TabItem value="m4p-cm-rpi" label="使用树莓派 CM4/CM5" default>
         <ImageView src={require('./img/m4p_cm_rpi.webp').default} width="100%"/>
@@ -129,11 +131,7 @@ M4P 主板设有两个用途不同的 SD 卡槽。下图标注主板背面的卡
 
 ### DSI / CSI 连接
 
-:::info[需要硬件支持]
-
-DSI / CSI 需要核心板硬件支持
-
-:::
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 
 <ImageView src={require('./img/M4P_DSI_CSI_Wiring.webp').default} width="100%"/>
 
@@ -148,6 +146,8 @@ DSI / CSI 需要核心板硬件支持
 <ImageView src={require('./img/M4P_BLTouch_Wiring.webp').default} width="60%"/>
 
 ### ADXL345
+
+接线后，按 [ADXL345 配置示例](./manta-m4p-firmware.md#adxl345) 设置 Klipper 并测试传感器。
 
 <ImageView src={require('./img/M4P_ADXL345.webp').default} width="60%"/>
 

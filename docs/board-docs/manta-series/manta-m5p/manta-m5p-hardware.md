@@ -98,6 +98,8 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/big
 
 ### 核心板安装
 
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
+
 <Tabs groupId="m5p-cm">
     <TabItem value="m5p-cm-rpi" label="使用树莓派 CM4/CM5" default>
         <ImageView src={require('./img/m5p_cm_rpi.png').default} width="80%"/>
@@ -138,13 +140,15 @@ M5P 主板设有两个用途不同的 SD 卡槽：SOC-Card 位于正面，MCU-Ca
 
 <ImageView src={require('./img/M5P_USB_PS.png').default} width="45%"/>
 
+### GPIO（40 Pin）
+
+下图为 Raspberry Pi CM4 的引脚定义。使用 CB1 时，请按 [CB1 的 40 Pin GPIO 引脚表](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio) 接线。
+
+<ImageView src={require('./img/manta-m5p-cm4-gpio.webp').default} width="100%"/>
+
 ### DSI / CSI 连接
 
-:::info[需要硬件支持]
-
-DSI / CSI 需要核心板硬件支持
-
-:::
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 
 <ImageView src={require('./img/M5P_DSI.png').default} width="100%"/>
 

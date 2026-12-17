@@ -461,6 +461,35 @@ translate = '''
 '''
 
 [[block]]
+key = "7ff2a6f9e5f906f4"
+type = "admonition"
+composite = true
+origin = '''
+:::note[第 6 路电机只能单向转动]
+
+{{7ff2a6f9e5f906f4-8d435ace086a508d}}
+
+:::
+'''
+translate = '''
+:::note[Motor 6 only turns in one direction]
+
+{{7ff2a6f9e5f906f4-8d435ace086a508d}}
+
+:::
+'''
+
+[[block]]
+key = "7ff2a6f9e5f906f4-8d435ace086a508d"
+type = "paragraph"
+origin = '''
+此问题仅影响少量 M8P V1.1 主板，V1.0 不受影响。如果遇到此问题，请核对主板版本并[提交支持工单](https://biqu3d.com/pages/submit-a-ticket)。
+'''
+translate = '''
+This issue affects a small number of M8P V1.1 boards. V1.0 boards are unaffected. If you encounter this issue, check your board revision and [submit a support ticket](https://biqu3d.com/pages/submit-a-ticket).
+'''
+
+[[block]]
 key = "28a79042c290b3b3"
 type = "heading"
 origin = '''
@@ -703,6 +732,16 @@ origin = '''
 '''
 translate = '''
 ### Compute Module Installation
+'''
+
+[[block]]
+key = "f129e88c36be84a7"
+type = "paragraph"
+origin = '''
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
+'''
+translate = '''
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
 '''
 
 [[block]]
@@ -1220,6 +1259,16 @@ translate = '''
 '''
 
 [[block]]
+key = "a21c7b1176eb776a"
+type = "paragraph"
+origin = '''
+下图为 Raspberry Pi CM4 的引脚定义。使用 CB1 时，请按 [CB1 的 40 Pin GPIO 引脚表](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio) 接线。
+'''
+translate = '''
+The diagram below shows the Raspberry Pi CM4 pinout. For a CB1, use the [CB1 40-pin GPIO table](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio).
+'''
+
+[[block]]
 key = "035ac356a9e03522"
 type = "mdxJsxFlowElement"
 origin = '''
@@ -1240,32 +1289,13 @@ translate = '''
 '''
 
 [[block]]
-key = "4f0fe71cec404fc9"
-type = "admonition"
-composite = true
-origin = '''
-:::info
-
-{{4f0fe71cec404fc9-f32ecea2894352e2}}
-
-:::
-'''
-translate = '''
-:::info
-
-{{4f0fe71cec404fc9-f32ecea2894352e2}}
-
-:::
-'''
-
-[[block]]
-key = "4f0fe71cec404fc9-f32ecea2894352e2"
+key = "8083faaad6674fdb"
 type = "paragraph"
 origin = '''
-DSI/CSI 需要核心板硬件支持
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 '''
 translate = '''
-DSI/CSI requires hardware support from the compute module.
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 '''
 
 [[block]]

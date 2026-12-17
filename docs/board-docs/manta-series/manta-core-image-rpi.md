@@ -53,3 +53,43 @@ description: Manta 系列 Raspberry Pi 核心板系统写入
 - **eMMC**：断开主板电源和 USB 连接，将拨码开关 3 和 4 拨回 `OFF`。
 
 重新上电，等待系统启动。
+
+## CM4 外设配置
+
+以下设置适用于 Manta M4P / M5P / M8P 搭配 CM4 和 Raspberry Pi OS。只配置已连接的设备。
+
+先备份 `/boot/firmware/config.txt`（旧版系统可能是 `/boot/config.txt`）。保存修改后重启 CM4。
+
+### USB 2.0 Hub
+
+在 CM4 上运行 `lsusb`。如果能看到接入主板的 USB 设备，无需修改配置。
+
+如果所有 USB 设备都无法识别，先关机断电，确认拨码开关 4（`USBOTG`）已拨回 `OFF`。重新启动后，检查 `config.txt` 的 `[cm4]` 段。Raspberry Pi OS 默认使用以下配置启用 USB 主机模式。
+
+```ini title="config.txt"
+[cm4]
+otg_mode=1
+```
+
+如果 CM4 已使用 `dtoverlay=dwc2,dr_mode=host`，请勿再为 CM4 启用 `otg_mode=1`。无需修改 `[cm5]` 段。
+
+### DSI1 显示屏
+
+断电后将显示屏接到主板的 DSI 接口。使用下表中的触摸屏时，注释掉 `display_auto_detect=1`，保留 `dtoverlay=vc4-kms-v3d`，在 `[all]` 段只加入与屏幕型号对应的一行。
+
+| 显示屏型号 | 配置 |
+| --- | --- |
+| Raspberry Pi Touch Display（第一代，7 英寸） | `dtoverlay=vc4-kms-dsi-7inch` |
+| Raspberry Pi Touch Display 2（5 英寸） | `dtoverlay=vc4-kms-dsi-ili9881-5inch` |
+| Raspberry Pi Touch Display 2（7 英寸） | `dtoverlay=vc4-kms-dsi-ili9881-7inch` |
+
+### CSI1 摄像头
+
+断电后将摄像头接到主板的 CSI 接口。注释掉 `camera_auto_detect=1`，根据摄像头型号在 `[all]` 段加入对应的一行。
+
+| 摄像头型号 | 配置 |
+| --- | --- |
+| Raspberry Pi Camera Module 2 | `dtoverlay=imx219` |
+| Raspberry Pi Camera Module 3 | `dtoverlay=imx708` |
+
+重启后运行 `rpicam-hello --list-cameras`，确认列表中有对应的传感器型号。

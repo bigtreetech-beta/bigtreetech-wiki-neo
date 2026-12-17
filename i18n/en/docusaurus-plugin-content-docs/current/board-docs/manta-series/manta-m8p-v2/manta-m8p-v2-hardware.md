@@ -95,6 +95,8 @@ Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any
 
 ### Compute Module Installation
 
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
+
 <Tabs groupId="m8p-v2-cm">
     <TabItem value="m8p-cm-rpi" label="Using Raspberry Pi CM4/CM5" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P-v2_cm_rpi.png').default} width="100%"/>
@@ -132,11 +134,7 @@ After powering on the M8P motherboard, the LED in the lower-left corner lights u
 
 ### DSI / CSI Connections
 
-:::info[Hardware Support Required]
-
-DSI / CSI requires hardware support from the compute module.
-
-:::
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_dsi.png').default} width="100%"/>
 
@@ -194,6 +192,12 @@ This connection is less accurate than a MAX31865 module.
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_i2c.png').default} width="80%"/>
 
 ## Other Hardware
+
+### MINI12864 V2.0 Wiring
+
+With power disconnected, use an FPC cable to connect the `EXP` connector on the board to the `Display` connector on the screen. Leave `EXP1` and `EXP2` disconnected. Align the `5V` and `SD-MISO` pins at both ends as shown, then lock the cable in place.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/manta-m8p-v2-mini12864.webp').default} width="100%"/>
 
 ### NeoPixel
 
