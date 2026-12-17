@@ -1,49 +1,54 @@
 ---
 sidebar_position: 1
-description: MMB CAN V1.0 Introduction
+description: Interfaces and power ratings for the MMB CAN V1.0 multi-material controller
 ---
 
 # MMB CAN V1.0
 
 {/* import lib start */}
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<ImageView
-	src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-title.webp').default}
-	width="40%"
-	class="right-image"
-/>
+<div class="div-table">
 
-## Product Introduction
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-1/img/mmb-can-title.webp').default} width="40%" class="right-image"/>
 
-The BIGTREETECH MMB CAN V1.0 is a control board for multi-material 3D printing system, e.g., ERCF. It simplifies wiring by communicating via USB or CAN.
+## Overview
 
-## Feature Highlights
+The BIGTREETECH MMB CAN V1.0 controls a multi-material filament system. Connect motors and sensors to the MMB, then use USB or CAN to communicate with the Klipper host and reduce wiring to the mainboard.
 
-- Equipped with onboard BOOT and RESET buttons, allowing users to enter DFU mode via USB to update firmware.
-- Features a reserved I2C interface, which can be utilized for filament detection or other custom DIY functionalities.
-- The power interface includes reverse polarity protection to prevent the board from burning out due to incorrect wiring during DIY setup.
-- Supports both CAN and USB communication. The 120R CAN termination resistor is selectable via a jumper, and a CAN expansion interface is reserved.
-- An ESD protection chip is integrated into the USB port to prevent the MCU from being damaged by electrostatic discharge.
-- Utilizes an XT30 interface for CAN communication and power supply to simplify wiring.
-- Stepper motor drivers support high and low voltage selection, providing flexibility for DIY applications.
+</div>
+
+## Features
+
+- Use BOOT and RESET to enter DFU mode for firmware updates over USB.
+- The power input has reverse polarity protection and the USB port has ESD protection.
+- The CAN connector carries power and data. The board also provides a CAN expansion port and a selectable `120R` termination jumper.
+- The I2C connector can also be used for filament detection.
 
 ## Specifications
 
-| Dimensions | 125mm x 54mm |
-| :--- | :---: |
-| **Mounting Dimensions** | **For details, please refer to: BIGTREETECH MMB CAN V1.0-SIZE.pdf** |
-| **Microprocessor** | **ARM Cortex-M0+ STM32G0B1CBT6 64MHz** |
-| **Input Voltage** | **DC12V-DC24V 9A** |
-| **Logic Voltage** | **DC 3.3V** |
-| **Servo (MOT) Max Output** | **5V 2A, peak 2.5A** |
-| **Expansion Interfaces** | **STP1-STP11, I2C, RGB, Sensor (IR sensor interface), USB port, CAN port** |
-| **Motor Driver Support** | **EZ Series Drivers (supports voltage selection)** |
-| **Driver Operating Modes** | **STEP/DIR, UART, SPI** |
-| **Motor Interfaces** | **M1, M2, M3, M4** |
-| **USB Communication** | **USB Type-C** |
-| **DCDC 5V Max Current** | **3.6A** |
+| Parameter | Specification |
+| --- | --- |
+| Dimensions | 125 x 54 mm |
+| Mounting dimensions | [Dimension drawing (PDF)](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SIZE.pdf>) |
+| MCU | ARM Cortex-M0+ STM32G0B1CBT6, 64 MHz |
+| Input voltage | 12–24 V DC |
+| Input current | 9 A |
+| Logic voltage | 3.3 V DC |
+| Maximum servo output (MOT) | 5 V, 2 A (2.5 A peak) |
+| Maximum 5 V DC-DC output current | 3.6 A |
+| Expansion ports | STP1–STP11, I2C, RGB, Sensor |
+| Stepper drivers | EZ series with STEP/DIR, UART and SPI |
+| Stepper motor ports | M1–M4 |
+| Communication | USB Type-C, CAN (PB0/PB1) |
+
+:::warning
+
+Disconnect power before wiring or moving jumpers. Check the voltage rating of each driver and peripheral before applying power. The board input range does not apply to every connected device.
+
+:::
+
+<DocCardList />

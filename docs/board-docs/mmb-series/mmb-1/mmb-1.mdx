@@ -1,49 +1,54 @@
 ---
 sidebar_position: 1
-description: MMB CAN V1.0 简介
+description: MMB CAN V1.0 多色供料控制板的接口与供电规格
 ---
 
 # MMB CAN V1.0
 
 {/* import lib start */}
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<ImageView
-	src={require('./img/mmb-can-title.webp').default}
-	width="40%"
-	class="right-image"
-/>
+<div class="div-table">
+
+<ImageView src={require('./img/mmb-can-title.webp').default} width="40%" class="right-image"/>
 
 ## 产品简介
 
-BIGTREETECH MMB CAN V1.0 是必趣创新科技（深圳）有限公司 3D 打印团队针对多色挤出机制作的挤出控制板，可以通过 USB 或者 CAN 进行通讯，大大简化接线。
+BIGTREETECH MMB CAN V1.0 用于控制多色供料系统。将电机和传感器接到 MMB，再通过 USB 或 CAN 与 Klipper 上位机通信，可减少连接主板的线缆。
+
+</div>
 
 ## 功能亮点
 
-- 主板预留 BOOT 和 RESET 按键，用户可以通过 USB 进入 DFU 模式更新固件
-- 预留 I2C 接口，此端口也可用于耗材检测，或者进行其它功能的 DIY 操作
-- 电源接口有防反接保护，避免客户在 DIY 时接反电源线导致板子烧毁
-- 支持 CAN 或 USB 通讯，其中 CAN 的终端电阻 120R 可通过跳线帽选择，且预留 CAN 拓展接口
-- USB 口增设 ESD 保护芯片，防止主控被 USB 口静电击穿
-- 采用艾迈斯接口进行 CAN 通讯及主板供电，让接线简单化
-- 步进电机驱动支持高低压选择，方便客户 DIY 使用
+- 使用 BOOT 和 RESET 按钮可进入 DFU 模式，通过 USB 更新固件。
+- 电源输入有防反接保护，USB 接口有静电保护。
+- CAN 接口可同时连接电源和通信线。板上有 CAN 扩展接口和可选的 `120R` 终端电阻跳线。
+- I2C 接口也可用于耗材检测。
 
-## 规格
+## 产品参数
 
-| 外观尺寸                    |                             125mm x 54mm                             |
-| :--------------------------- | :------------------------------------------------------------------: |
-| **安装尺寸**                |          **详情请参考：BIGTREETECH MMB CAN V1.0-SIZE.pdf**           |
-| **微处理器**                |                **ARM Cortex-M0+ STM32G0B1CBT6 64MHz**                |
-| **输入电压**                |                          **DC12V-DC24V 9A**                          |
-| **逻辑电压**                |                             **DC 3.3V**                              |
-| **舵机接口（MOT）最大输出** |                         **5V 2A, peak 2.5A**                         |
-| **拓展接口**                | **STP1-STP11，I2C，RGB，Sensor（红外传感器接口）,USB 接口,CAN 接口** |
-| **电机驱动支持**            |                   **EZ 系列驱动（支持电压选择）**                    |
-| **驱动工作模式**            |                       **STEP/DIR, UART, SPI**                        |
-| **步进电机接口**            |                          **M1, M2, M3, M4**                          |
-| **USB 通信接口**            |                            **USB Type-C**                            |
-| **DCDC 5V 输出最大电流**    |                               **3.6A**                               |
+| 参数 | 规格 |
+| --- | --- |
+| 外形尺寸 | 125 x 54 mm |
+| 安装尺寸 | [尺寸图（PDF）](<https://github.com/bigtreetech/MMB/blob/master/Hardware/V1.0/BIGTREETECH%20MMB%20CAN%20V1.0-SIZE.pdf>) |
+| 主控 | ARM Cortex-M0+ STM32G0B1CBT6，64 MHz |
+| 输入电压 | 12–24 V DC |
+| 输入电流 | 9 A |
+| 逻辑电压 | 3.3 V DC |
+| 舵机接口（MOT）最大输出 | 5 V，2 A（峰值 2.5 A） |
+| 5 V DC-DC 最大输出电流 | 3.6 A |
+| 扩展接口 | STP1–STP11，I2C，RGB，Sensor |
+| 步进电机驱动 | EZ 系列，支持 STEP/DIR，UART 和 SPI |
+| 步进电机接口 | M1–M4 |
+| 通信接口 | USB Type-C，CAN（PB0/PB1） |
+
+:::warning
+
+接线和更改跳线前请断电。接入电源前，请核对驱动器及外设的额定电压。主板的输入电压范围不代表所有外设的耐压范围。
+
+:::
+
+<DocCardList />

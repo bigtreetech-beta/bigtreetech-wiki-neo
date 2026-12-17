@@ -2,6 +2,7 @@
 
 [[block]]
 key = "8338e2ef667da1af"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
@@ -11,136 +12,230 @@ description: Manta M4P 固件配置
 translate = '''
 ---
 sidebar_position: 3
-description: Manta M4P Firmware
+description: Manta M4P firmware configuration
 ---
 '''
 
 [[block]]
 key = "f52a499a1692b732"
+type = "heading"
 origin = '''
 # Manta M4P 固件配置
 '''
 translate = '''
-# Manta M4P Firmware
+# Manta M4P Firmware Configuration
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "f0fd74681aaa4d6e"
+type = "heading"
 origin = '''
-{/* import lib start */}
+## 准备工作
 '''
 translate = '''
-{/* import lib start */}
+## Preparation
 '''
 
 [[block]]
-key = "160e2c82fbaef13c"
+key = "b60c1c09c21af3c5"
+type = "list"
+composite = true
 origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+{{b60c1c09c21af3c5-6e66bffe5ae3c305}}
+{{b60c1c09c21af3c5-eb3d75bb783cd393}}
 '''
 translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+{{b60c1c09c21af3c5-6e66bffe5ae3c305}}
+{{b60c1c09c21af3c5-eb3d75bb783cd393}}
 '''
 
 [[block]]
-key = "c012cc6c2fca315b"
+key = "b60c1c09c21af3c5-6e66bffe5ae3c305"
+type = "listItem"
+composite = true
 origin = '''
-{/* import lib end */}
+1. {{b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d}}
 '''
 translate = '''
-{/* import lib end */}
+1. {{b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d}}
 '''
 
 [[block]]
-key = "0064b88353759fdb"
+key = "b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d"
+type = "paragraph"
 origin = '''
-## 核心板固件写入
+安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
 '''
 translate = '''
-## Writing Firmware to the Core Board
+Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
 '''
 
 [[block]]
-key = "dabe0960b1ed6dec"
+key = "b60c1c09c21af3c5-eb3d75bb783cd393"
+type = "listItem"
+composite = true
 origin = '''
-Manta M4P 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+2. {{b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa}}
 '''
 translate = '''
-Reference for Flashing the System onto the Manta M4P with CM4/CM5 Core Boards [Manta Series Core Boards Raspberry CM4/CM5](../manta-core-image-rpi.md)
+2. {{b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa}}
 '''
 
 [[block]]
-key = "b074dcb202d66003"
+key = "b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa"
+type = "paragraph"
 origin = '''
-## Klipper
+在上位机安装 Klipper，查看主板上的 MCU 丝印，按芯片型号选择固件。
 '''
 translate = '''
-## Klipper
+Install Klipper on the host and check the MCU marking on the board.
 '''
 
 [[block]]
-key = "594e95cbdcf36cf0"
+key = "7c6b77e36672c6c4"
+type = "list"
+composite = true
 origin = '''
-:::info[开始之前]
-
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
-
-:::
+{{7c6b77e36672c6c4-07982e4908242a8b}}
+{{7c6b77e36672c6c4-c1ff6816c5d4bcba}}
 '''
 translate = '''
-:::info[Before Start]
-
-Before you begin, you need to install the core board and install the Klipper components on it.
-
-:::
+{{7c6b77e36672c6c4-07982e4908242a8b}}
+{{7c6b77e36672c6c4-c1ff6816c5d4bcba}}
 '''
 
 [[block]]
-key = "a23e4e2bb1f793c4"
+key = "7c6b77e36672c6c4-07982e4908242a8b"
+type = "listItem"
+composite = true
 origin = '''
-### 写入 Klipper 固件
+- {{7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
 '''
 translate = '''
-### Flash Klipper
+- {{7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
 '''
 
 [[block]]
-key = "82eeedc7e5bfb596"
+key = "7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2"
+type = "paragraph"
 origin = '''
-Manta M4P 写入 Klipper 固件参考 [Manta M4P 系列固件 (STM32G0B1)](../manta-m4p-firmware-g0b1.md)
+**STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
 '''
 translate = '''
-Manta M4P Klipper Firmware Reference [Manta M4P Series Firmware (STM32G0B1)](../manta-m4p-firmware-g0b1.md)
+**STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
 '''
 
 [[block]]
-key = "b0cfbdebee6191ee"
+key = "7c6b77e36672c6c4-c1ff6816c5d4bcba"
+type = "listItem"
+composite = true
 origin = '''
-### Klipper 配置文件参考
+- {{7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
 '''
 translate = '''
-### Klipper Configuration File Reference
+- {{7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
 '''
 
 [[block]]
-key = "e0a806291f9bb89f"
+key = "7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798"
+type = "paragraph"
 origin = '''
-:::info[Manta M4P 配置文件]
+**STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
+'''
+translate = '''
+**STM32G0B0**: In `make menuconfig`, set `Processor model` to `STM32G0B0`. Verify the bootloader offset and crystal frequency for your board revision before flashing. Do not flash STM32G0B1 firmware.
+'''
 
+[[block]]
+key = "641e311c0c05ff14"
+type = "heading"
+origin = '''
+## 配置主板连接
+'''
+translate = '''
+## Configure the mainboard connection
+'''
+
+[[block]]
+key = "c637c53e96f4a0a5"
+type = "heading"
+origin = '''
+### USB
+'''
+translate = '''
+### USB
+'''
+
+[[block]]
+key = "659e1069b72759ac"
+type = "paragraph"
+origin = '''
+在上位机运行以下命令，将主板的完整设备路径填入 `printer.cfg` 中 `[mcu]` 的 `serial:`。
+'''
+translate = '''
+Run this command on the host. Set `serial:` in the `[mcu]` section of `printer.cfg` to the full device path for the mainboard.
+'''
+
+[[block]]
+key = "f91e7bbb306a1cef"
+type = "code"
+origin = '''
+```bash
+ls /dev/serial/by-id/*
+```
+'''
+translate = '''
+```bash
+ls /dev/serial/by-id/*
+```
+'''
+
+[[block]]
+key = "94bec097acb8dab7"
+type = "paragraph"
+origin = '''
+若未找到主板，请检查 MCU 是否已启动，编译时是否选择了 USB 通信。
+'''
+translate = '''
+If the board is missing, check that the MCU has started and the firmware was built for USB communication.
+'''
+
+[[block]]
+key = "c59a6a88ebc67dfc"
+type = "heading"
+origin = '''
+## Klipper 配置参考
+'''
+translate = '''
+## Klipper configuration examples
+'''
+
+[[block]]
+key = "f3f7811efd262816"
+type = "paragraph"
+origin = '''
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+'''
+translate = '''
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+'''
+
+[[block]]
+key = "7fd542b8a19381ed"
+type = "paragraph"
+origin = '''
 [generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
-
-[generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
-
-:::
 '''
 translate = '''
-:::info[Manta M4P Config File]
-
 [generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
+'''
 
+[[block]]
+key = "572bb62cfbee4155"
+type = "paragraph"
+origin = '''
 [generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
-
-:::
+'''
+translate = '''
+[generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
 '''

@@ -1,0 +1,176 @@
+[metadata]
+
+[[block]]
+key = "83da9bd5ed2dbdb4"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: Manta M8P V1 一体式打印机主板
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Manta M8P V1 integrated 3D printer controller
+---
+'''
+
+[[block]]
+key = "ff8171950ddab35d"
+type = "heading"
+origin = '''
+# Manta M8P V1
+'''
+translate = '''
+# Manta M8P V1
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "ad6547578dbb9732"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{ad6547578dbb9732-7b8c6589527fabdc}}
+
+{{ad6547578dbb9732-94e9f5a2e7bc4b1c}}
+
+{{ad6547578dbb9732-148a41118e1d2b6a}}
+
+{{ad6547578dbb9732-656c8a891ec95aba}}
+
+{{ad6547578dbb9732-5fc491bb7eb1f1f0}}
+
+{{ad6547578dbb9732-69af34a6f41cd0cb}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{ad6547578dbb9732-7b8c6589527fabdc}}
+
+{{ad6547578dbb9732-94e9f5a2e7bc4b1c}}
+
+{{ad6547578dbb9732-148a41118e1d2b6a}}
+
+{{ad6547578dbb9732-656c8a891ec95aba}}
+
+{{ad6547578dbb9732-5fc491bb7eb1f1f0}}
+
+{{ad6547578dbb9732-69af34a6f41cd0cb}}
+
+</div>
+'''
+
+[[block]]
+key = "ad6547578dbb9732-7b8c6589527fabdc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m8p-v1-main.png').default} width="45%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/m8p-v1-main.png').default} width="45%" class="right-image"/>
+'''
+
+[[block]]
+key = "ad6547578dbb9732-94e9f5a2e7bc4b1c"
+type = "heading"
+origin = '''
+## 简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "ad6547578dbb9732-148a41118e1d2b6a"
+type = "paragraph"
+origin = '''
+Manta M8P V1 集成了 8 个步进电机驱动插槽，可直接安装 CB1 或 Raspberry Pi CM4 作为 Klipper 上位机，简化接线。
+'''
+translate = '''
+The Manta M8P V1 has 8 stepper driver sockets. A CB1 or Raspberry Pi CM4 mounts directly on the board as the Klipper host to simplify wiring.
+'''
+
+[[block]]
+key = "ad6547578dbb9732-656c8a891ec95aba"
+type = "paragraph"
+origin = '''
+V1.1 增加了板载 CAN 接口。V1.0 没有此接口。
+'''
+translate = '''
+V1.1 adds an onboard CAN interface, which is unavailable on V1.0.
+'''
+
+[[block]]
+key = "ad6547578dbb9732-5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "ad6547578dbb9732-69af34a6f41cd0cb"
+type = "table"
+origin = '''
+| 项目 | Manta M8P V1 |
+| --- | --- |
+| MCU | STM32G0B1VET6 (Arm Cortex-M0+, 64 MHz) |
+| 主板供电 | 12 V / 24 V DC |
+| 热床供电 | 12 V / 24 V DC |
+| 尺寸 | $170\,\mathrm{mm} \times 102.7\,\mathrm{mm}$ |
+'''
+translate = '''
+| Specification | Manta M8P V1 |
+| --- | --- |
+| MCU | STM32G0B1VET6 (Arm Cortex-M0+, 64 MHz) |
+| Board supply | 12 V / 24 V DC |
+| Bed supply | 12 V / 24 V DC |
+| Dimensions | $170\,\mathrm{mm} \times 102.7\,\mathrm{mm}$ |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

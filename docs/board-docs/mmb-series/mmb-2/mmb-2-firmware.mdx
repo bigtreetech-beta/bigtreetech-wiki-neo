@@ -1,316 +1,141 @@
 ---
 sidebar_position: 3
-description: MMB CAN V2.0 软件配置
+description: 为 MMB CAN V2.0 编译 Klipper 固件并配置 USB 或 CAN 通信
 ---
 
 # MMB CAN V2.0 软件配置
 
-{/* import lib start */}
+## 选择连接和烧录方式
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+先核对板上版本号。MMB CAN V2.0 的 CAN 引脚为 `PD0/PD1`。即使使用 CAN 通信，首次安装 Katapult 或直接写入 Klipper 时也需要 USB 数据线。
 
-{/* import lib end */}
+| 使用方式 | Klipper 通信接口 | Klipper 启动偏移 |
+| --- | --- | --- |
+| USB 直连，DFU 烧录 | `USB (on PA11/PA12)` | `No bootloader` |
+| CAN 通信，DFU 烧录 | `CAN bus (on PD0/PD1)` | `No bootloader` |
+| CAN 通信，通过 Katapult 更新 | `CAN bus (on PD0/PD1)` | 与 Katapult 的应用起始偏移一致 |
 
-## 编译及烧录
+:::warning
 
-## Klipper 固件
+直接写入 `No bootloader` 固件会覆盖已有的 Katapult。要保留 Katapult，请使用下文的 CAN 更新方式。
 
-### 烧录 CANBOOT
+:::
 
-注意：CanBoot 旨在通过 CAN bus 接口直接更新 MCU 固件，若您更倾向于使用 DFU 更新方法，可以跳过此步骤。
+## 配置 CAN 总线
 
-"树莓派或 CB1 烧录 CanBoot"，参考此处说明下载
+使用 USB 直连时跳过本节。使用 CAN 时，先将 U2C 等 CAN 适配器接到上位机。断电后连接 CANH 和 CANL，在总线两端各启用一个 120 欧姆终端电阻。仅当 MMB 位于总线末端时短接 `120R`。
 
-katapult (CanBoot) GitHub Repo: [Arksine/katapult](https://github.com/Arksine/katapult)
+<ImageView src={require('./img/mmb-can-v2-0-canbus.webp').default} width="80%"/>
 
-后文将统一描述为**katapult**
+以下示例使用 1 Mbit/s。已有 CAN 网络请沿用其速率，确保上位机，Katapult 和 Klipper 一致。使用 ifupdown 的系统可在 `/etc/network/interfaces.d/can0` 中配置：
 
-1. 输入
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 128
+```
 
-    ```shell
-    cd ~
-    ```
+重启上位机后运行 `ip -details link show can0`，确认接口已启用且速率正确。其他网络管理方式请参考 [Klipper CAN 总线文档](https://www.klipper3d.org/CANBUS.html)。
 
-    跳转到主目录，输入
+## 进入 DFU 模式
 
-    ```shell
-    git clone https://github.com/Arksine/katapult.git
-    ```
+仅在通过 USB 烧录时执行。正常通过 Katapult 更新时跳过此步骤。
 
-    下载 katapult 工程，然后输入
+1. 断电后按[硬件说明](./mmb-2-hardware.mdx)设置 `VUSB`。按住 BOOT，连接 USB 数据线并上电，然后松开 BOOT。若已供电，按住 BOOT，按下并松开 RESET，再松开 BOOT。
+2. 在上位机运行 `lsusb`，确认出现 `0483:df11`。如果多个设备处于 DFU 模式，请先断开其他 DFU 设备，以免写错主板。
 
-    ```shell
-    cd katapult
-    ```
+## 首次安装 Katapult（可选）
 
-    跳转到 katapult 目录中。
+仅在需要通过 CAN 更新固件时安装 [Arksine/katapult](https://github.com/Arksine/katapult)（原 CanBoot）。若已有 `~/katapult`，跳过克隆命令。
 
-2. 输入`make menuconfig`并按照下图配置:
+```bash
+git clone https://github.com/Arksine/katapult.git ~/katapult
+cd ~/katapult
+make menuconfig
+```
 
-    ```shell
-    make menuconfig
-    ```
+选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PD0/PD1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出，在 DFU 模式下执行：
 
-    <ImageView src={require('./img/mmb-can-v2-0-klipper1.webp').default} />
+```bash
+make
+make flash FLASH_DEVICE=0483:df11
+```
 
-    配置完成后按下`q`退出并使用光标选择`yes`并按下回车保存
+断电后移除 USB 数据线，按硬件说明切换到外部供电，连接 CAN 后重新上电。
 
-3. 输入 `make` 编译固件，当 `make` 执行完成后会在 `home/biqu/katapult/out`文件夹中生成我们所需要的 `katapult.bin` 固件
+## 编译 Klipper 固件
 
-    ```shell
-    make
-    ```
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
 
-    {/* <ImageView src={require('./img/mmb_can_klipper2.webp').default} /> */}
+1. 勾选 `Enable extra low-level configuration options`。
+2. 将 `Micro-controller Architecture` 设为 `STMicroelectronics STM32`，将 `Processor model` 设为 `STM32G0B1`。
+3. 将 `Clock Reference` 设为 `8 MHz crystal`，按页首表格设置通信接口和启动偏移。
 
-4. 请按住 **Boot** 按钮，然后使用 Type-C 线连接至树莓派/CB1，此时芯片进入 DFU 模式
+下图为 CAN 配合 8 KiB Katapult 的示例。
 
-5. 在 SSH 终端命令行中输入`lsusb`查询 DFU 设备 ID
+<ImageView src={require('./img/mmb-can-klipper-config-kc.webp').default} width="85%"/>
 
-    ```shell
-    lsusb
-    ```
+保存退出后运行 `make`。编译成功后会生成 `~/klipper/out/klipper.bin`。下面两种烧录方式只选一种。
 
-    <ImageView src={require('./img/mmb-can-v2-0-klipper2.webp').default} />
+### 通过 DFU 直接写入
 
-6. 请输入以下命令以烧录 katapult
+按上文进入 DFU 模式，然后在上位机执行：
 
-    ```shell
-    make flash FLASH_DEVICE=0483:df11
-    ```
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=0483:df11
+```
 
-    ​其中`0483:df11`需替换为上一步中查询到的实际设备 ID
+复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后查询 UUID。
 
-7. 烧录完成后，请拔下 Type-C 数据线。
+### 通过 Katapult 更新
 
-### 编译 Klipper 固件
+打印机空闲并冷却后停止 Klipper。首次安装 Katapult 后，用下方命令查询 MMB 的 UUID。已有可用配置时，可直接使用其中的 `canbus_uuid`。
 
-1. SSH 连接到 CB1/树莓派后，在命令行输入：
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 
-    ```shell
-    cd ~/klipper/
-    make menuconfig
-    ```
+:::warning[烧录前确认 MMB 的 UUID]
 
-    ​使用下面的配置编译固件(如果没有下列选项，请更新 Klipper 固件源码到最新版本)
-    <Tabs groupId="mmb-can-v1-make-config">
-		<TabItem value="katapult" label="使用katapult" default>
-                <Tabs>
-                    <TabItem value="katapult-with-usb" label="CAN" default>
-                        <ImageView
-                            src={require('./img/mmb-can-klipper-config-kc.webp').default}
-                        />
-                    </TabItem>
-                    <TabItem value="katapult-with-can" label="USB">
+如果查询到多个 UUID，请勿按显示顺序选择，以免将固件写入其他设备。
 
-                        <ImageView
-                            src={require('./img/mmb-can-klipper-config-ku.webp').default}
-                        />
-                    </TabItem>
-                </Tabs>
-		</TabItem>
-		<TabItem value="normal" label="不使用katapult">
-			    <Tabs>
-                    <TabItem value="CAN" label="CAN" default>
-                        <ImageView
-                            src={require('./img/mmb-can-klipper-config-nc.webp').default}
-                        />
-                    </TabItem>
-                    <TabItem value="USB" label="USB">
+首次烧录时，若使用 U2C 等独立 CAN 适配器，可先断电，仅保留适配器和 MMB。确认总线两端各有一个 120 欧姆终端电阻后，重新上电并再次查询。烧录完成后，断电恢复原接线和终端电阻设置。
 
-                        <ImageView
-                            src={require('./img/mmb-can-klipper-config-nu.webp').default}
-                        />
-                    </TabItem>
-                </Tabs>
-		</TabItem>
-	</Tabs>
+:::
 
-2. 配置选择完成后, 按下`q`退出配置界面，当询问是否保存配置时选择`Yes`；
+将 `YOUR_UUID` 替换为 MMB 的实际 UUID，再执行：
 
-3. 输入 `make` 编译固件，当 `make` 执行完成后会在 `home/pi/klipper/out`文件夹中生成我们所需要的`klipper.bin`固件
-
-    ```shell
-    make
-    ```
-
-    {/* <ImageView src={require('./img/mmb_can_klipper5.webp').default} /> */}
-
-### 通过 KATAPULT 进行固件更新
-
-1. 使用 CAN bus 需要接好 CAN bus 线缆以及插上 120R 终端电阻的跳线帽。
-
-2. 输入
-
-    ```shell
-    python3 ~/katapult/scripts/flash_can.py -i can0 -q
-    ```
-
-    查询 canbus ID （需提前接好 CAN 线并通电），如下图已找到设备的 UUID
-
-    <ImageView src={require('./img/mmb-can-v2-0-klipper4.webp').default} />
-
-3. 输入
-
-    ```shell
-    python3 ~/katapult/scripts/flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u be69315a613c
-    ```
-
-    ::::info[注意]
-
-        `be69315a613c`替换为实际的 UUID
-
-        :::warning[注意]
-
-            `klipper.bin` 需要提前 `make` 生成出来
-        :::
-        :::warning[注意]
-
-            `katapult`的 **Application start offset** 为 **8KiB offset**
-
-            所以 `Klipper` 的 **menuconfig** 中 **Bootloader offset** 也要为 **8KiB bootloader**
-        :::
-    ::::
-    如下图已经烧录成功。
-
-    <ImageView src={require('./img/mmb-can-v2-0-klipper5.webp').default} />
-
-4. 再次输入
-
-    ```shell
-    python3 flash_can.py -i can0 -q
-    ```
-
-    查询，此时 **Application** 由之前的 **katapult** 变为 **Klipper**，代表 Klipper 已经正常运行
-
-    <ImageView src={require('./img/mmb-can-v2-0-klipper6.webp').default} />
-
-### 通过 DFU 进行固件更新
-
-树莓派或 CB1 通过 DFU 更新
-
-1. 请按住 **`Boot`** 按钮，然后使用 Type-C 线连接至树莓派/CB1，此时芯片进入 DFU 模式。
-
-2. 在 SSH 终端命令行中输入 `lsusb` 查询 DFU 设备 ID
-
-    ```shell
-    lsusb
-    ```
-
-    {/* <ImageView src={require('./img/mmb_can_klipper9.webp').default} /> */}
-
-3. 输入
-
-    ```shell
-    cd klipper
-    ```
-
-    跳转到 klipper 目录下，输入
-
-    ```shell
-    make flash FLASH_DEVICE=0483:df11
-    ```
-
-    开始烧录固件
-    :::info[注意]
-
-    将 `0483:df11` 更换为上一步中查询到的实际的设备 ID
-
-    :::
-
-4. 固件烧录完成后，输入
-
-    ```shell
-    ls /dev/serial/by-id/
-    ```
-
-    查询设备的 Serial ID（只有通过 USB 通信的方式才会有此 ID，CANBus 方式忽略此步骤)。
-
-5. 如果使用 USB 通信，第一次烧录完成之后，再次更新时无需手动按 Boot按钮进入 DFU 模式，可以直接输入
-
-    ```shell
-    make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_stm32g0b1xx_4550357128922FC8-if00
-    ```
-
-    烧录固件
-    :::info[注意]
-
-    将**/dev/serial/by-id/xxx** 更换为上一步中查询到的实际的ID。
-
-    :::
-
-6. 如果使用 CAN bus 通信，烧录完成后，请拔下 Type-C 数据线。
-
-### CAN bus 配置
-
-搭配 BIGTREETECH U2C 模块使用
-
-<ImageView src={require('./img/mmb-can-v2-0-canbus.webp').default} />
-
-1. 使用 SSH 终端编辑`/etc/network/interfaces.d/can0`:
-
-    ```shell
-    sudo nano /etc/network/interfaces.d/can0
-    ```
-
-    该文件应编辑为以下内容:
-
-    ```shell title="/etc/network/interfaces.d/can0"
-    allow-hotplug can0
-    iface can0 can static
-        bitrate 1000000
-        up ip link set $IFACE txqueuelen 128
-    ```
-
-    将 CAN bus 速度**bitrate**设置为 **1000000**（必须与固件中设置的速度一致(**1000000**) CAN bus speed），修改后保存（Ctrl + S）并退出（Ctrl + X）
-
-    随后执行重启
-
-    ```shell
-    sudo reboot
-    ```
-
-2. CANBus 上的每个设备都会根据 MCU 的 UID 生成一个 canbus_uuid，要查找每个微控制器设备 ID，请确保硬件已通电并正确接线，然后运行：
-
-    ```shell
-    ~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
-    ```
-
-3. 如果检测到未初始化的 CAN 设备，上述命令将报告设备的 canbus_uuid：
-
-    ```shell
-    Found canbus_uuid=0e0d81e4210c
-    ```
-
-    :::tip
-    如果 Klipper 已经正常运行并且连接到此设备，那么 canbus_uuid 将不会被上报，此为正常现象。
-    :::
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
+```
 
 ## 配置 Klipper
 
-### 自行配置
+CAN 用户可在上位机执行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询尚未初始化的节点。已由 Klipper 连接的节点不会列出。
 
-1. 在电脑的浏览器中输入树莓派的 IP 访问，如下图所示的路径中下载名为`sample-bigtreetech-mmb-canbus.cfg`的参考配置，如果找不到此文件，请更新 Klipper 固件源码到最新版本，或者到 GitHub 下载
+在 `printer.cfg` 中只添加与连接方式对应的一段配置，替换示例中的设备路径或 UUID。
 
-    https://github.com/bigtreetech/MMB
+```ini title="USB"
+[mcu MMB]
+serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
+```
 
-    <ImageView src={require('./img/mmb-can-v2-0-klipper7.webp').default} />
+```ini title="CAN"
+[mcu MMB]
+canbus_uuid: YOUR_UUID
+```
 
-2. 将主板的配置文件上传到 Configuration Files 中;
+保存后执行 `sudo systemctl restart klipper`。若提示 `MCU 'MMB' unable to connect`，请核对连接方式和设备 ID。CAN 用户还应检查终端电阻，总线速率及 `PD0/PD1` 引脚选择。
 
-    <ImageView src={require('./img/mmb-can-v2-0-klipper8.webp').default} />
+### 配置供料系统
 
-3. 并在`printer.cfg`文件中添加此主板的配置:
+查看 [sample-bigtreetech-mmb-canbus-v2.0.cfg](https://github.com/bigtreetech/MMB/blob/master/Firmware/sample-bigtreetech-mmb-canbus-v2.0.cfg) 确认对应版本的引脚。示例中的 `[ez_driver1]` 等段落用于列出引脚，不能直接作为标准 Klipper 配置加载。
 
-    ``` klipper_cfg title="/config/printer.cfg"
-    [include sample-bigtreetech-mmb-canbus.cfg]
-    ```
-
-4. 将配置文件中的 ID 号修改为主板实际的 ID（USB serial 或者 canbus）
-
-5. 按照下方链接的说明配置模块的具体功能： https://www.klipper3d.org/Overview.html
-
-### 使用 Happy Hare
-
-参考 Happy Hare 的 GitHub repo [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare)
+使用 [moggieuk/Happy-Hare](https://github.com/moggieuk/Happy-Hare) 时，请在安装向导中选择对应的控制板。若向导已生成 MCU 配置，请使用它指定的 MCU 名称，不要重复添加同一块板。

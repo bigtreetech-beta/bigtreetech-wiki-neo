@@ -2,6 +2,7 @@
 
 [[block]]
 key = "69f06ea5d1bfac29"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
@@ -14,200 +15,421 @@ sidebar_position: 10
 '''
 
 [[block]]
-key = "ed2a7f7762fd008a"
+key = "04fa0e7860cb5647"
+type = "heading"
 origin = '''
-# Manta M8P 系列固件 (STM32H723)
+# Manta M8P V2 固件烧录 (STM32H723)
 '''
 translate = '''
-# Manta M8P Series Firmware (STM32H723)
+# Manta M8P V2 Firmware Flashing (STM32H723)
 '''
 
 [[block]]
-key = "4aa30252c1a83106"
+key = "503f988511e2fa4e"
+type = "paragraph"
 origin = '''
-使用 `STM32H723` MCU 的 Manta M8P 
+本页适用于 M8P V2.0。请勿使用 M8P V1 的固件。
 '''
 translate = '''
-Manta M8P with the `STM32H723` MCU 
+These settings apply to M8P V2.0. Do not use M8P V1 firmware.
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "3d10ffd24956545e"
+type = "heading"
 origin = '''
-{/* import lib start */}
+## 编译 Klipper 固件
 '''
 translate = '''
-{/* import lib start */}
+## Build Klipper firmware
 '''
 
 [[block]]
-key = "160e2c82fbaef13c"
+key = "044c8ed9b489cd27"
+type = "paragraph"
 origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
 '''
 translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+Connect to the Klipper host over SSH and run the following commands.
 '''
 
 [[block]]
-key = "c012cc6c2fca315b"
+key = "99621ed34a99aec7"
+type = "code"
 origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
-'''
-
-[[block]]
-key = "5a72024383e0747b"
-origin = '''
-## 构建固件
-'''
-translate = '''
-## Building the Firmware
-'''
-
-[[block]]
-key = "1b4a9a91ac4d0d89"
-origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
-'''
-translate = '''
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
-'''
-
-[[block]]
-key = "a18bfc19c771a8e5"
-origin = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 translate = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 
 [[block]]
-key = "a85768ad0431e945"
+key = "b05ad5d07a403725"
+type = "paragraph"
 origin = '''
-<Tabs groupId="m8p-v2-make-connect">
-    <TabItem value="bridge" label="CAN 桥接固件" default>
-        按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `Manta M8P` CAN 桥接固件
-        <ImageView
-            src={require('./img/manta-h723-make-bridge.png').default}
-            alt="manta m8p with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB 串口固件">
-        按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `Manta M8P` USB 串口固件
-        <ImageView
-            src={require('./img/manta-h723-make-usb.png').default}
-            alt="manta m8p with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+保留出厂引导程序并使用 microSD 卡更新时，按下表设置。
 '''
 translate = '''
-<Tabs groupId="m8p-v2-make-connect">
-    <TabItem value="bridge" label="CAN Bridge Firmware" default>
-        Build the `Manta M8P` CAN bridge firmware using the `STM32H723` as the `MCU` according to the following options
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/img/manta-h723-make-bridge.png').default}
-            alt="manta m8p with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB Serial Firmware">
-        Build the `Manta M8P` USB serial firmware using the `STM32H723` as the `MCU`, following the options below
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/img/manta-h723-make-usb.png').default}
-            alt="manta m8p with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+Use these settings for a microSD update with the factory bootloader.
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "7bbb27daf3d0ff6a"
+type = "table"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 '''
 translate = '''
-When you're done configuring, use `q` to exit. Use `y` to save the compilation options.
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enabled |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
 '''
 
 [[block]]
-key = "50157bdc559de387"
+key = "a88e5d8ee49852da"
+type = "paragraph"
 origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
+如需桥接 CAN，将 `Communication interface` 改为 `USB to CAN bus bridge (USB on PA11/PA12)`，将 `CAN bus interface` 设为 `CAN bus (on PD0/PD1)`。所有节点的 CAN 速率须一致，例如 `1000000` bit/s。
 '''
 translate = '''
-Then use the `make` command to start compiling the Klipper firmware
+For CAN bridging, change `Communication interface` to `USB to CAN bus bridge (USB on PA11/PA12)` and set `CAN bus interface` to `CAN bus (on PD0/PD1)`. Use the same CAN speed on all nodes, for example `1000000` bit/s.
 '''
 
 [[block]]
-key = "06b3664e30aa8376"
+key = "27026146058f7221"
+type = "paragraph"
 origin = '''
-``` shell
+按 `Q` 退出，按 `Y` 保存，然后编译。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save. Then build the firmware.
+'''
+
+[[block]]
+key = "cdb4e1b7da7966f7"
+type = "code"
+origin = '''
+```bash
 make
 ```
 '''
 translate = '''
-``` shell
+```bash
 make
 ```
 '''
 
 [[block]]
-key = "eb6604a4391e6abd"
+key = "d0e1ba1d01b73f36"
+type = "heading"
 origin = '''
-## 写入固件
+## 通过 microSD 卡更新
 '''
 translate = '''
-## Flash Firmware
+## Update via microSD
 '''
 
 [[block]]
-key = "7b95d1d4c19c37cb"
+key = "8e0345d4a803e96e"
+type = "paragraph"
 origin = '''
-当使用 Klipper 固件编译完成后。然后按住 `Manta M8P` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
+此方式要求主板保留出厂引导程序。若已覆盖，请先恢复与主板型号和硬件版本匹配的出厂引导程序。
 '''
 translate = '''
-Once the Klipper firmware has finished compiling, press and hold the `boot` button on the `Manta M8P`. Then press the `reset` button once and release the `boot` button to enter `DFU` mode.
+This method requires the factory bootloader. If it was overwritten, first restore the factory bootloader for your model and hardware revision.
 '''
 
 [[block]]
-key = "10128e496ad16521"
+key = "6a46c7996e9e331e"
+type = "list"
+composite = true
 origin = '''
-然后可以使用 `lsusb` 命令来确认 `Manta M8P` 是否在 `DFU` 模式中。
+{{6a46c7996e9e331e-259286f93b034a40}}
+{{6a46c7996e9e331e-8646395ae0e7df22}}
+{{6a46c7996e9e331e-db1f328565f8252f}}
 '''
 translate = '''
-You can then use the `lsusb` command to verify whether the `Manta M8P` is in `DFU` mode.
+{{6a46c7996e9e331e-259286f93b034a40}}
+{{6a46c7996e9e331e-8646395ae0e7df22}}
+{{6a46c7996e9e331e-db1f328565f8252f}}
 '''
 
 [[block]]
-key = "335f711d80b084e4"
+key = "6a46c7996e9e331e-259286f93b034a40"
+type = "listItem"
+composite = true
 origin = '''
-当确认 Manta M8P 在 DFU 模式中后。可以使用以下命令来写入固件。
+1. {{6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575}}
 '''
 translate = '''
-Once you have confirmed that the Manta M8P is in DFU mode, you can use the following command to flash the firmware.
+1. {{6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575}}
 '''
 
 [[block]]
-key = "468a92c419bb8844"
+key = "6a46c7996e9e331e-259286f93b034a40-4cbfda0d53032575"
+type = "paragraph"
 origin = '''
-``` shell
+将 `~/klipper/out/klipper.bin` 复制到 microSD 卡根目录，重命名为 `firmware.bin`。
+'''
+translate = '''
+Copy `~/klipper/out/klipper.bin` to the root of a microSD card and rename it `firmware.bin`.
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-8646395ae0e7df22"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923}}
+'''
+translate = '''
+2. {{6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-8646395ae0e7df22-556ee0db2e37a923"
+type = "paragraph"
+origin = '''
+正常关闭上位机并断电，将卡插入主板的 `MCU-Card` 卡槽。系统卡留在 `SOC-Card` 中。
+'''
+translate = '''
+Shut down the host and disconnect power. Insert the card into `MCU-Card`. Leave the system card in `SOC-Card`.
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-db1f328565f8252f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd}}
+'''
+translate = '''
+3. {{6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd}}
+'''
+
+[[block]]
+key = "6a46c7996e9e331e-db1f328565f8252f-df08ae64887b9ebd"
+type = "paragraph"
+origin = '''
+上电并等待更新完成。关机断电后取出固件卡，检查文件是否已改名为 `FIRMWARE.CUR`。若文件名未变，请检查卡槽，文件名和引导程序。
+'''
+translate = '''
+Power on and wait for the update to finish. Shut down and disconnect power before removing the firmware card. Check that the file was renamed to `FIRMWARE.CUR`. If unchanged, check the slot, filename and bootloader.
+'''
+
+[[block]]
+key = "0eaadf8ef8583a94"
+type = "heading"
+origin = '''
+## 通过 DFU 直接烧录（可选）
+'''
+translate = '''
+## Direct DFU flashing (optional)
+'''
+
+[[block]]
+key = "44a493c3d4d781c8"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{44a493c3d4d781c8-3d554846b9cbfcc0}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{44a493c3d4d781c8-3d554846b9cbfcc0}}
+
+:::
+'''
+
+[[block]]
+key = "44a493c3d4d781c8-3d554846b9cbfcc0"
+type = "paragraph"
+origin = '''
+以下方式会覆盖出厂引导程序。恢复对应型号和版本的出厂引导程序后，才能再次通过 MCU-Card 更新。需要保留该功能时，请使用上面的 microSD 卡方式。
+'''
+translate = '''
+This procedure overwrites the factory bootloader. MCU-Card updates will require restoring the factory bootloader for your board revision. Use the microSD procedure above to keep that capability.
+'''
+
+[[block]]
+key = "e59d4719edef262b"
+type = "list"
+composite = true
+origin = '''
+{{e59d4719edef262b-27a30f412608fb4f}}
+
+{{e59d4719edef262b-adbd1f59379bbabb}}
+{{e59d4719edef262b-6e71a76b532d48cf}}
+
+{{e59d4719edef262b-8ba66c1a2f316d3d}}
+'''
+translate = '''
+{{e59d4719edef262b-27a30f412608fb4f}}
+
+{{e59d4719edef262b-adbd1f59379bbabb}}
+{{e59d4719edef262b-6e71a76b532d48cf}}
+
+{{e59d4719edef262b-8ba66c1a2f316d3d}}
+'''
+
+[[block]]
+key = "e59d4719edef262b-27a30f412608fb4f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e59d4719edef262b-27a30f412608fb4f-eac1a294ecc40455}}
+
+   {{e59d4719edef262b-27a30f412608fb4f-f7b2b59d2af85ac3}}
+'''
+translate = '''
+1. {{e59d4719edef262b-27a30f412608fb4f-eac1a294ecc40455}}
+
+   {{e59d4719edef262b-27a30f412608fb4f-f7b2b59d2af85ac3}}
+'''
+
+[[block]]
+key = "e59d4719edef262b-27a30f412608fb4f-eac1a294ecc40455"
+type = "paragraph"
+origin = '''
+重新运行 `make clean` 和 `make menuconfig`，将 `Bootloader offset` 改为 `No bootloader`。保存后运行 `make`。下图为 USB 通信示例。
+'''
+translate = '''
+Run `make clean` and `make menuconfig` again. Set `Bootloader offset` to `No bootloader`, save and run `make`. The example below uses USB communication.
+'''
+
+[[block]]
+key = "e59d4719edef262b-27a30f412608fb4f-f7b2b59d2af85ac3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/manta-h723-make-usb.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/img/manta-h723-make-usb.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "e59d4719edef262b-adbd1f59379bbabb"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e59d4719edef262b-adbd1f59379bbabb-2a11ff4c5c540504}}
+'''
+translate = '''
+2. {{e59d4719edef262b-adbd1f59379bbabb-2a11ff4c5c540504}}
+'''
+
+[[block]]
+key = "e59d4719edef262b-adbd1f59379bbabb-2a11ff4c5c540504"
+type = "paragraph"
+origin = '''
+在主板通电时按住 `BOOT`，按下并松开 `RESET`，再松开 `BOOT`。
+'''
+translate = '''
+With the board powered, hold `BOOT`, press and release `RESET`, then release `BOOT`.
+'''
+
+[[block]]
+key = "e59d4719edef262b-6e71a76b532d48cf"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e59d4719edef262b-6e71a76b532d48cf-4206256cceb20fc6}}
+
+   {{e59d4719edef262b-6e71a76b532d48cf-8318a90d06f6ca4e}}
+'''
+translate = '''
+3. {{e59d4719edef262b-6e71a76b532d48cf-4206256cceb20fc6}}
+
+   {{e59d4719edef262b-6e71a76b532d48cf-8318a90d06f6ca4e}}
+'''
+
+[[block]]
+key = "e59d4719edef262b-6e71a76b532d48cf-4206256cceb20fc6"
+type = "paragraph"
+origin = '''
+在上位机运行 `lsusb`。确认目标主板是唯一显示为 `0483:df11` 的设备后，在 `~/klipper` 中执行以下命令。
+'''
+translate = '''
+Run `lsusb` on the host. Verify that the target board is the only device listed as `0483:df11`, then run the following command in `~/klipper`.
+'''
+
+[[block]]
+key = "e59d4719edef262b-6e71a76b532d48cf-8318a90d06f6ca4e"
+type = "code"
+origin = '''
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
 '''
 translate = '''
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
+'''
+
+[[block]]
+key = "e59d4719edef262b-8ba66c1a2f316d3d"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e59d4719edef262b-8ba66c1a2f316d3d-52ef1bc9964c915f}}
+'''
+translate = '''
+4. {{e59d4719edef262b-8ba66c1a2f316d3d-52ef1bc9964c915f}}
+'''
+
+[[block]]
+key = "e59d4719edef262b-8ba66c1a2f316d3d-52ef1bc9964c915f"
+type = "paragraph"
+origin = '''
+烧录完成后，按 `RESET` 重启主板 MCU。
+'''
+translate = '''
+Once flashing finishes, press `RESET` to restart the MCU.
+'''
+
+[[block]]
+key = "2a48ea9b9be6a451"
+type = "heading"
+origin = '''
+## 确认连接
+'''
+translate = '''
+## Verify the connection
+'''
+
+[[block]]
+key = "68050db271af4aea"
+type = "paragraph"
+origin = '''
+启动上位机后，按所选通信方式配置 [Manta M8P V2 主板](./manta-m8p-v2/manta-m8p-v2-firmware.md)。
+'''
+translate = '''
+Start the host and follow the [Manta M8P V2 configuration guide](./manta-m8p-v2/manta-m8p-v2-firmware.md) for the selected interface.
 '''

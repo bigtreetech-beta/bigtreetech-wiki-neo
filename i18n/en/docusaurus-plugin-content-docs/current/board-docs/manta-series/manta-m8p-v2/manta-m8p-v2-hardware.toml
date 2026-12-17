@@ -2,6 +2,7 @@
 
 [[block]]
 key = "27b7ca5b973eef84"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
@@ -16,16 +17,18 @@ description: Manta M8P V2 Hardware Configuration
 '''
 
 [[block]]
-key = "1c2f8a2afb85935a"
+key = "53904520616f3a61"
+type = "heading"
 origin = '''
-# Manta M8P v2 硬件功能
+# Manta M8P V2 硬件功能
 '''
 translate = '''
-# Manta M8P v2 Hardware
+# Manta M8P V2 Hardware
 '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -35,6 +38,7 @@ translate = '''
 
 [[block]]
 key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
 origin = '''
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -46,6 +50,7 @@ import TabItem from '@theme/TabItem';
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -54,7 +59,37 @@ translate = '''
 '''
 
 [[block]]
+key = "73c7ebdb40a1afe4"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{73c7ebdb40a1afe4-09f4460bc8e32cb5}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{73c7ebdb40a1afe4-09f4460bc8e32cb5}}
+
+:::
+'''
+
+[[block]]
+key = "73c7ebdb40a1afe4-09f4460bc8e32cb5"
+type = "paragraph"
+origin = '''
+请先断开主板电源和 USB 连接，再接线或调整硬件。切勿带电插拔驱动模块或更改跳线。
+'''
+translate = '''
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+'''
+
+[[block]]
 key = "315c24abe8051454"
+type = "heading"
 origin = '''
 ## 外观尺寸
 '''
@@ -63,24 +98,37 @@ translate = '''
 '''
 
 [[block]]
-key = "e19292e082fbb0ff"
+key = "bfd1f136a50a6f92"
+type = "admonition"
+composite = true
 origin = '''
 :::info[STEP 模型]
 
-Manta M8P v2 模型 [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
+{{bfd1f136a50a6f92-2dfe50903ae6ec61}}
 
 :::
 '''
 translate = '''
 :::info[STEP Models]
 
-Manta M8P v2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
+{{bfd1f136a50a6f92-2dfe50903ae6ec61}}
 
 :::
 '''
 
 [[block]]
+key = "bfd1f136a50a6f92-2dfe50903ae6ec61"
+type = "paragraph"
+origin = '''
+Manta M8P V2 模型 [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
+'''
+translate = '''
+Manta M8P V2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
+'''
+
+[[block]]
 key = "ae763e8856aee140"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p-v2-dimensions.png').default} width="100%"/>
 '''
@@ -90,6 +138,7 @@ translate = '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
 ## Pinout
 '''
@@ -98,24 +147,37 @@ translate = '''
 '''
 
 [[block]]
-key = "1809a4302932fe60"
+key = "6f4f0040eb55504a"
+type = "admonition"
+composite = true
 origin = '''
-:::info[原理图 / Schematic]
+:::info[原理图]
 
-Manta M8P v2 原理图 [BIGTREETECH MANTA M8P V2.0-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf)
+{{6f4f0040eb55504a-7299db7a7b8db194}}
 
 :::
 '''
 translate = '''
 :::info[Schematic]
 
-Manta M8P v2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf)
+{{6f4f0040eb55504a-7299db7a7b8db194}}
 
 :::
 '''
 
 [[block]]
+key = "6f4f0040eb55504a-7299db7a7b8db194"
+type = "paragraph"
+origin = '''
+Manta M8P V2 原理图 [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf>)
+'''
+translate = '''
+Manta M8P V2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf>)
+'''
+
+[[block]]
 key = "61cffa6b655b6962"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p-v2-pinout.png').default} width="100%"/>
 '''
@@ -125,6 +187,7 @@ translate = '''
 
 [[block]]
 key = "8e4b84853b9a1edc"
+type = "heading"
 origin = '''
 ## 步进电机驱动
 '''
@@ -133,77 +196,171 @@ translate = '''
 '''
 
 [[block]]
-key = "4f926d35f3e6ce4d"
+key = "e890bfed9c7a8444"
+type = "heading"
 origin = '''
-### 电机驱动配置 (SPI / Uart)
+### 电机驱动配置 (SPI / UART)
 '''
 translate = '''
 ### Motor Driver Configuration (SPI / UART)
 '''
 
 [[block]]
-key = "f333d0611344d52f"
+key = "6c162a6fe15d27ae"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m8p-v2-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
-        <ImageView
-            src={require('./img/m8p_v2_0_tmc_uart.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
-        <ImageView
-            src={require('./img/m8p_v2_0_tmc_spi.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="Step / dir 模式">
-        A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
-
-        :::info[已知问题]
-
-        如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
-
-        :::
-
-        <ImageView src={require('./img/m8p_v2_0_step-dir.png').default} width="100%"/>
-    </TabItem>
+    {{6c162a6fe15d27ae-a76aa709223b04b5}}
+    {{6c162a6fe15d27ae-b795567ffa4371b3}}
+    {{6c162a6fe15d27ae-54d87d27650b9cfa}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v2-stepper-driver">
-    <TabItem value="tmc-uart" label="UART Mode" default>
-        Connect the driver in UART mode.
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_uart.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI Mode">
-        Connect the driver in SPI mode.
-        <ImageView
-            src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_spi.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="STEP/DIR Mode">
-        For A4988 / DRV8825 drivers, use jumper caps to short MS0-MS2 as needed to set the microstepping mode.
-
-        :::info[Known Issues]
-
-        When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
-
-        :::
-
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_step-dir.png').default} width="100%"/>
-    </TabItem>
+    {{6c162a6fe15d27ae-a76aa709223b04b5}}
+    {{6c162a6fe15d27ae-b795567ffa4371b3}}
+    {{6c162a6fe15d27ae-54d87d27650b9cfa}}
 </Tabs>
 '''
 
 [[block]]
+key = "6c162a6fe15d27ae-a76aa709223b04b5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="tmc-uart" label="UART 模式" default>
+    {{6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="tmc-uart" label="UART Mode" default>
+    {{6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b}}
+</TabItem>
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/m8p_v2_0_tmc_uart.png').default}
+    alt="" width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_uart.png').default}
+    alt="" width="100%"
+/>
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-b795567ffa4371b3"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="tmc-spi" label="SPI 模式">
+    {{6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="tmc-spi" label="SPI Mode">
+    {{6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728}}
+</TabItem>
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/m8p_v2_0_tmc_spi.png').default}
+    alt="" width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_tmc_spi.png').default}
+    alt="" width="100%"
+/>
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-54d87d27650b9cfa"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR 模式">
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316}}
+
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438}}
+
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR Mode">
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316}}
+
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438}}
+
+    {{6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa}}
+</TabItem>
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316"
+type = "paragraph"
+origin = '''
+使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+'''
+translate = '''
+For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438"
+type = "admonition"
+composite = true
+origin = '''
+:::info[已知问题]
+
+{{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0}}
+
+:::
+'''
+translate = '''
+:::info[Known Issues]
+
+{{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0}}
+
+:::
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0"
+type = "paragraph"
+origin = '''
+如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
+'''
+translate = '''
+When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
+'''
+
+[[block]]
+key = "6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m8p_v2_0_step-dir.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_step-dir.png').default} width="100%"/>
+'''
+
+[[block]]
 key = "789c47646d1277e3"
+type = "heading"
 origin = '''
 ### 驱动电压选择
 '''
@@ -212,39 +369,124 @@ translate = '''
 '''
 
 [[block]]
-key = "84da41b620f87c1f"
+key = "0d27e34a5de34052"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+
+:::
+'''
+
+[[block]]
+key = "0d27e34a5de34052-7dfbb764b2a6b66e"
+type = "paragraph"
+origin = '''
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+'''
+translate = '''
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+'''
+
+[[block]]
+key = "fd252224b8ab5800"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m8p-v2-driver-power">
-    <TabItem value="m8p-power-24" label="使用 24V 电源" default>
-        <ImageView src={require('./img/M8P_driver_24.png').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m8p-power-48" label="使用 48V 电源">
-        <ImageView src={require('./img/M8P_driver_48.png').default} width="100%"/>
-    </TabItem>
+    {{fd252224b8ab5800-0c83dbaa9db2edc5}}
+    {{fd252224b8ab5800-21454d56f33f5fca}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v2-driver-power">
-    <TabItem value="m8p-power-24" label="Using a 24V Power Supply" default>
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_24.png').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m8p-power-48" label="Using a 48V Power Supply">
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_48.png').default} width="100%"/>
-    </TabItem>
+    {{fd252224b8ab5800-0c83dbaa9db2edc5}}
+    {{fd252224b8ab5800-21454d56f33f5fca}}
 </Tabs>
 '''
 
 [[block]]
-key = "f9e3d6353217d4c6"
+key = "fd252224b8ab5800-0c83dbaa9db2edc5"
+type = "tabItem"
+composite = true
 origin = '''
-### TMC Sensorless
+<TabItem value="m8p-power-24" label="使用 24 V 电源" default>
+    {{fd252224b8ab5800-0c83dbaa9db2edc5-3344718e6734a849}}
+</TabItem>
 '''
 translate = '''
-### TMC Sensorless
+<TabItem value="m8p-power-24" label="Using a 24 V Power Supply" default>
+    {{fd252224b8ab5800-0c83dbaa9db2edc5-3344718e6734a849}}
+</TabItem>
+'''
+
+[[block]]
+key = "fd252224b8ab5800-0c83dbaa9db2edc5-3344718e6734a849"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M8P_driver_24.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_24.png').default} width="100%"/>
+'''
+
+[[block]]
+key = "fd252224b8ab5800-21454d56f33f5fca"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m8p-power-48" label="使用 48 V 电源">
+    {{fd252224b8ab5800-21454d56f33f5fca-9e17c383f221e024}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m8p-power-48" label="Using a 48 V Power Supply">
+    {{fd252224b8ab5800-21454d56f33f5fca-9e17c383f221e024}}
+</TabItem>
+'''
+
+[[block]]
+key = "fd252224b8ab5800-21454d56f33f5fca-9e17c383f221e024"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M8P_driver_48.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P_driver_48.png').default} width="100%"/>
+'''
+
+[[block]]
+key = "6f304dbd17652788"
+type = "heading"
+origin = '''
+### TMC 无感归零
+'''
+translate = '''
+### TMC Sensorless Homing
+'''
+
+[[block]]
+key = "0ec527901471ebbf"
+type = "paragraph"
+origin = '''
+使用无感归零时，按图短接对应轴的 DIAG 跳线。使用机械限位开关时，移除该轴的 DIAG 跳线。
+'''
+translate = '''
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 '''
 
 [[block]]
 key = "b24d4e5b5913aa98"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_tmc_sensorless.png').default} width="100%"/>
 '''
@@ -254,6 +496,7 @@ translate = '''
 
 [[block]]
 key = "7d5aea2fd0230b62"
+type = "heading"
 origin = '''
 ## 核心板
 '''
@@ -263,6 +506,7 @@ translate = '''
 
 [[block]]
 key = "e39b9cab04b56574"
+type = "heading"
 origin = '''
 ### 核心板安装
 '''
@@ -272,29 +516,74 @@ translate = '''
 
 [[block]]
 key = "c720ddfba3815e49"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m8p-v2-cm">
-    <TabItem value="m8p-cm-rpi" label="使用树莓派 CM4/CM5" default>
-        <ImageView src={require('./img/M8P-v2_cm_rpi.png').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m8p-cm-cb" label="使用 CB1/CB2">
-        <ImageView src={require('./img/M8P-v2_cm_cb.png').default} width="100%"/>
-    </TabItem>
+    {{c720ddfba3815e49-9174fb7f040fa9ae}}
+    {{c720ddfba3815e49-00896167e67c9bc5}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v2-cm">
-    <TabItem value="m8p-cm-rpi" label="Using Raspberry Pi CM4/CM5" default>
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P-v2_cm_rpi.png').default} width="100%"/>
-    </TabItem>
-    <TabItem value="m8p-cm-cb" label="Using CB1/CB2">
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P-v2_cm_cb.png').default} width="100%"/>
-    </TabItem>
+    {{c720ddfba3815e49-9174fb7f040fa9ae}}
+    {{c720ddfba3815e49-00896167e67c9bc5}}
 </Tabs>
 '''
 
 [[block]]
+key = "c720ddfba3815e49-9174fb7f040fa9ae"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m8p-cm-rpi" label="使用树莓派 CM4/CM5" default>
+    {{c720ddfba3815e49-9174fb7f040fa9ae-dff19f62f334ba76}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m8p-cm-rpi" label="Using Raspberry Pi CM4/CM5" default>
+    {{c720ddfba3815e49-9174fb7f040fa9ae-dff19f62f334ba76}}
+</TabItem>
+'''
+
+[[block]]
+key = "c720ddfba3815e49-9174fb7f040fa9ae-dff19f62f334ba76"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M8P-v2_cm_rpi.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P-v2_cm_rpi.png').default} width="100%"/>
+'''
+
+[[block]]
+key = "c720ddfba3815e49-00896167e67c9bc5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m8p-cm-cb" label="使用 CB1/CB2">
+    {{c720ddfba3815e49-00896167e67c9bc5-cb34f18624f4bde8}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m8p-cm-cb" label="Using CB1/CB2">
+    {{c720ddfba3815e49-00896167e67c9bc5-cb34f18624f4bde8}}
+</TabItem>
+'''
+
+[[block]]
+key = "c720ddfba3815e49-00896167e67c9bc5-cb34f18624f4bde8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M8P-v2_cm_cb.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/M8P-v2_cm_cb.png').default} width="100%"/>
+'''
+
+[[block]]
 key = "843b31d6625103f4"
+type = "heading"
 origin = '''
 ### SD 卡接口
 '''
@@ -304,6 +593,7 @@ translate = '''
 
 [[block]]
 key = "3beceec8c21c35a2"
+type = "paragraph"
 origin = '''
 M8P V2.0 主板设有两个用途不同的 microSD 卡槽。下图使用 V2.0 的商品背面图标注 SOC-Card 与 MCU-Card 的位置；勿将系统卡与 MCU 固件卡混用。
 '''
@@ -313,6 +603,7 @@ The M8P V2.0 motherboard has two microSD card slots with different purposes. The
 
 [[block]]
 key = "53d3eac73e1f0485"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/manta-m8p-v2-sd-cards.webp').default}
@@ -328,6 +619,7 @@ translate = '''
 
 [[block]]
 key = "aecc69e4d412c78f"
+type = "table"
 origin = '''
 | 卡槽 | 用途 |
 | --- | --- |
@@ -343,23 +635,36 @@ translate = '''
 
 [[block]]
 key = "3e8e61d102c70216"
+type = "admonition"
+composite = true
 origin = '''
 :::warning[MCU-Card 使用条件]
 
-通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
+{{3e8e61d102c70216-d30b71613d3b9295}}
 
 :::
 '''
 translate = '''
 :::warning[MCU-Card Requirements]
 
-Updating firmware through the MCU-Card requires the factory-installed bootloader to remain on the motherboard. If the bootloader is erased or overwritten, this slot cannot perform firmware updates. First restore the factory bootloader for this board model and hardware revision by another flashing method.
+{{3e8e61d102c70216-d30b71613d3b9295}}
 
 :::
 '''
 
 [[block]]
+key = "3e8e61d102c70216-d30b71613d3b9295"
+type = "paragraph"
+origin = '''
+通过 MCU-Card 更新固件，要求主板保留出厂自带的 Bootloader。若 Bootloader 被擦除或覆盖，该卡槽便无法执行固件更新；须先通过其他烧录方式恢复适用于此型号及硬件版本的出厂 Bootloader。
+'''
+translate = '''
+Updating firmware through the MCU-Card requires the factory-installed bootloader to remain on the motherboard. If the bootloader is erased or overwritten, this slot cannot perform firmware updates. First restore the factory bootloader for this board model and hardware revision by another flashing method.
+'''
+
+[[block]]
 key = "c7d9300721ad6579"
+type = "heading"
 origin = '''
 ### USB 供电
 '''
@@ -368,9 +673,10 @@ translate = '''
 '''
 
 [[block]]
-key = "169f17705d708869"
+key = "e6435ef45f3bf49b"
+type = "paragraph"
 origin = '''
-M8P主板上电之后，板子左下角的灯会亮起，表示供电正常。板子中部的VUSB是电源选择端，仅当使用USB给主板供电或需通过USB向外供电时，才需要使用跳帽将它短接。
+主板通电后，主板左下角的指示灯亮起。仅在通过 USB 给主板供电或向外供电时短接 VUSB。
 '''
 translate = '''
 After powering on the M8P motherboard, the LED in the lower-left corner lights up to indicate normal power. VUSB, located in the middle of the board, is the power selection header. Short it with a jumper cap only when powering the motherboard via USB or supplying power to external devices via USB.
@@ -378,6 +684,7 @@ After powering on the M8P motherboard, the LED in the lower-left corner lights u
 
 [[block]]
 key = "3c31c19b50b7dca8"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_usb.png').default} width="50%"/>
 '''
@@ -386,9 +693,10 @@ translate = '''
 '''
 
 [[block]]
-key = "cd538146be940bbc"
+key = "e306383a2331c15e"
+type = "heading"
 origin = '''
-### DSI / CSI连接
+### DSI / CSI 连接
 '''
 translate = '''
 ### DSI / CSI Connections
@@ -396,23 +704,36 @@ translate = '''
 
 [[block]]
 key = "cefaef288862944c"
+type = "admonition"
+composite = true
 origin = '''
 :::info[需要硬件支持]
 
-DSI / CSI 需要核心板硬件支持
+{{cefaef288862944c-2d1bf50a9f250034}}
 
 :::
 '''
 translate = '''
 :::info[Hardware Support Required]
 
-DSI / CSI requires hardware support from the compute module.
+{{cefaef288862944c-2d1bf50a9f250034}}
 
 :::
 '''
 
 [[block]]
+key = "cefaef288862944c-2d1bf50a9f250034"
+type = "paragraph"
+origin = '''
+DSI / CSI 需要核心板硬件支持
+'''
+translate = '''
+DSI / CSI requires hardware support from the compute module.
+'''
+
+[[block]]
 key = "a9ff54e9ff2b56b7"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_dsi.png').default} width="100%"/>
 '''
@@ -422,6 +743,7 @@ translate = '''
 
 [[block]]
 key = "61e5d848d710ccff"
+type = "heading"
 origin = '''
 ## 风扇
 '''
@@ -431,6 +753,7 @@ translate = '''
 
 [[block]]
 key = "07982d3e80d6740c"
+type = "heading"
 origin = '''
 ### 风扇电压选择
 '''
@@ -440,6 +763,7 @@ translate = '''
 
 [[block]]
 key = "71001b00965591db"
+type = "paragraph"
 origin = '''
 使用跳线帽配置输出电压
 '''
@@ -449,23 +773,36 @@ Use jumper caps to configure the output voltage.
 
 [[block]]
 key = "c1021d11f369b6ad"
+type = "admonition"
+composite = true
 origin = '''
 :::warning
 
-在选择电压之前，请确认风扇的工作电压
+{{c1021d11f369b6ad-e2c51e4b794de4e4}}
 
 :::
 '''
 translate = '''
 :::warning
 
-Check the fan's operating voltage before selecting the supply voltage.
+{{c1021d11f369b6ad-e2c51e4b794de4e4}}
 
 :::
 '''
 
 [[block]]
+key = "c1021d11f369b6ad-e2c51e4b794de4e4"
+type = "paragraph"
+origin = '''
+在选择电压之前，请确认风扇的工作电压
+'''
+translate = '''
+Check the fan's operating voltage before selecting the supply voltage.
+'''
+
+[[block]]
 key = "89269a39a31f0972"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_cnc.png').default} width="100%"/>
 '''
@@ -474,9 +811,10 @@ translate = '''
 '''
 
 [[block]]
-key = "6d46e984466769da"
+key = "16bec7a815a862ce"
+type = "heading"
 origin = '''
-### PWM 风扇接线（4Pin）
+### PWM 风扇接线（4 Pin）
 '''
 translate = '''
 ### PWM Fan Wiring (4-Pin)
@@ -484,6 +822,7 @@ translate = '''
 
 [[block]]
 key = "ea5f8ac41dbf59da"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_4pin_fan.png').default} width="60%"/>
 '''
@@ -493,6 +832,7 @@ translate = '''
 
 [[block]]
 key = "acf51ab86a823e47"
+type = "heading"
 origin = '''
 ## 传感器
 '''
@@ -501,50 +841,85 @@ translate = '''
 '''
 
 [[block]]
-key = "a6d5d9bccd04af94"
+key = "ff8048163c706caf"
+type = "heading"
 origin = '''
-### 温度传感器设置（100K NTC 或 PT1000）
+### 温度传感器设置（$100\,\mathrm{k}\Omega$ NTC 或 PT1000）
 '''
 translate = '''
-### Temperature Sensor Settings (100K NTC or PT1000)
+### Temperature Sensor Setup ($100\,\mathrm{k}\Omega$ NTC or PT1000)
 '''
 
 [[block]]
-key = "a08b70bac5412d7f"
+key = "31c7821cffe3e3b0"
+type = "paragraph"
 origin = '''
-当使用100K NTC热敏电阻时，无需插入跳线帽 `TH0` `TH1` `TH2` `TH3` 的上拉电阻为 4.7K 0.1%。
+TH0–TH3 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT 跳线帽。上拉电阻为 $4.7\,\mathrm{k}\Omega$（精度 0.1%），Klipper 中使用 `pullup_resistor: 4700`。
 '''
 translate = '''
-When using a 100K NTC thermistor, no jumper cap is required. The pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are $4.7\,\mathrm{k}\Omega$ with a tolerance of 0.1%.
+For a $100\,\mathrm{k}\Omega$ NTC thermistor on TH0–TH3, remove the corresponding PT jumper. The pull-up is $4.7\,\mathrm{k}\Omega$ (0.1%). Use `pullup_resistor: 4700` in Klipper.
 '''
 
 [[block]]
-key = "ddae1f980d65324a"
+key = "aecd85915b617226"
+type = "admonition"
+composite = true
 origin = '''
 :::info
 
-使用PT1000时，需要插入 PT 的跳线帽。此时 `TH0` `TH1` `TH2` `TH3` 的上拉电阻为2.2K。
+{{aecd85915b617226-8277d4a62d7f9b98}}
 
-这样读取的温度精度将远不如MAX31865读取的精度
+{{aecd85915b617226-167ca7419a85dad0}}
 
+{{aecd85915b617226-7f900f7b400965f5}}
+
+:::
+'''
+translate = '''
+:::info
+
+{{aecd85915b617226-8277d4a62d7f9b98}}
+
+{{aecd85915b617226-167ca7419a85dad0}}
+
+{{aecd85915b617226-7f900f7b400965f5}}
+
+:::
+'''
+
+[[block]]
+key = "aecd85915b617226-8277d4a62d7f9b98"
+type = "paragraph"
+origin = '''
+接 PT1000 时，插上对应的 PT 跳线帽，上拉电阻变为 $2.2\,\mathrm{k}\Omega$。在对应的 Klipper 配置段中设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
+'''
+translate = '''
+For a PT1000, fit the corresponding PT jumper to select a $2.2\,\mathrm{k}\Omega$ pull-up. Set `sensor_type: PT1000` and `pullup_resistor: 2200` in the corresponding Klipper section.
+'''
+
+[[block]]
+key = "aecd85915b617226-167ca7419a85dad0"
+type = "paragraph"
+origin = '''
+这种接法的测温精度低于使用 MAX31865 模块。
+'''
+translate = '''
+This connection is less accurate than a MAX31865 module.
+'''
+
+[[block]]
+key = "aecd85915b617226-7f900f7b400965f5"
+type = "mdxJsxFlowElement"
+origin = '''
 <ImageView src={require('./img/m8p_v2_0_100k.png').default} width="20%"/>
-
-:::
 '''
 translate = '''
-:::info
-
-When using a PT1000, install the PT jumper cap. The pull-up resistance for `TH0`, `TH1`, `TH2`, and `TH3` is then $2.2\,\mathrm{k}\Omega$.
-
-Temperature readings obtained this way are significantly less accurate than those obtained with a MAX31865.
-
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_100k.png').default} width="20%"/>
-
-:::
 '''
 
 [[block]]
 key = "71790fc35f3e9f03"
+type = "heading"
 origin = '''
 ### BLTouch
 '''
@@ -554,6 +929,7 @@ translate = '''
 
 [[block]]
 key = "2d0c73bbcd3b91d2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_bltouch.png').default} width="100%"/>
 '''
@@ -563,6 +939,7 @@ translate = '''
 
 [[block]]
 key = "9104b9a7a2459ae3"
+type = "heading"
 origin = '''
 ### 接近开关接线
 '''
@@ -572,31 +949,76 @@ translate = '''
 
 [[block]]
 key = "b5176a789f4182ad"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="m8p-v2-proximity">
-    <TabItem value="m8p-v2-proximity-npn" label="NPN 接近开关" default>
-        <ImageView src={require('./img/m8p_v2_0_proximity1.png').default} width="80%"/>
-    </TabItem>
-    <TabItem value="m8p-v2-proximity-pnp" label="PNP 接近开关">
-        <ImageView src={require('./img/m8p_v2_0_proximity.png').default} width="80%"/>
-    </TabItem>
+    {{b5176a789f4182ad-81b45707d5ed140d}}
+    {{b5176a789f4182ad-f20300fef5987c75}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v2-proximity">
-    <TabItem value="m8p-v2-proximity-npn" label="NPN Proximity Switch" default>
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_proximity1.png').default} width="80%"/>
-    </TabItem>
-    <TabItem value="m8p-v2-proximity-pnp" label="PNP Proximity Switch">
-        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_proximity.png').default} width="80%"/>
-    </TabItem>
+    {{b5176a789f4182ad-81b45707d5ed140d}}
+    {{b5176a789f4182ad-f20300fef5987c75}}
 </Tabs>
 '''
 
 [[block]]
-key = "9ce73c7ef01f97fd"
+key = "b5176a789f4182ad-81b45707d5ed140d"
+type = "tabItem"
+composite = true
 origin = '''
-### I2C接线 (温湿度传感器)
+<TabItem value="m8p-v2-proximity-npn" label="NPN 接近开关" default>
+    {{b5176a789f4182ad-81b45707d5ed140d-b621a9118cef31a8}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m8p-v2-proximity-npn" label="NPN Proximity Switch" default>
+    {{b5176a789f4182ad-81b45707d5ed140d-b621a9118cef31a8}}
+</TabItem>
+'''
+
+[[block]]
+key = "b5176a789f4182ad-81b45707d5ed140d-b621a9118cef31a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m8p_v2_0_proximity1.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_proximity1.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "b5176a789f4182ad-f20300fef5987c75"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="m8p-v2-proximity-pnp" label="PNP 接近开关">
+    {{b5176a789f4182ad-f20300fef5987c75-1e216329f5590fee}}
+</TabItem>
+'''
+translate = '''
+<TabItem value="m8p-v2-proximity-pnp" label="PNP Proximity Switch">
+    {{b5176a789f4182ad-f20300fef5987c75-1e216329f5590fee}}
+</TabItem>
+'''
+
+[[block]]
+key = "b5176a789f4182ad-f20300fef5987c75-1e216329f5590fee"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/m8p_v2_0_proximity.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_proximity.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "2a9d647f09b8486b"
+type = "heading"
+origin = '''
+### I²C 接线（温湿度传感器）
 '''
 translate = '''
 ### I2C Wiring (Temperature and Humidity Sensor)
@@ -604,6 +1026,7 @@ translate = '''
 
 [[block]]
 key = "d0512dce2c89b082"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_i2c.png').default} width="80%"/>
 '''
@@ -613,6 +1036,7 @@ translate = '''
 
 [[block]]
 key = "23b96587b2ba5ff3"
+type = "heading"
 origin = '''
 ## 其他硬件
 '''
@@ -621,16 +1045,18 @@ translate = '''
 '''
 
 [[block]]
-key = "94803a519ba22631"
+key = "faecd5f770b86812"
+type = "heading"
 origin = '''
-### Neopixel
+### NeoPixel
 '''
 translate = '''
-### Neopixel
+### NeoPixel
 '''
 
 [[block]]
 key = "0ac572e7b5bad251"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_rgb.png').default} width="80%"/>
 '''
@@ -640,6 +1066,7 @@ translate = '''
 
 [[block]]
 key = "e852c3335ae45536"
+type = "heading"
 origin = '''
 ### 舵机接线
 '''
@@ -649,9 +1076,40 @@ translate = '''
 
 [[block]]
 key = "5e4000071bb2ba08"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_servo.png').default} width="80%"/>
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_servo.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "459c50ad8f4145cf"
+type = "heading"
+origin = '''
+### Relay V1.2 继电器模块
+'''
+translate = '''
+### Relay V1.2 Module
+'''
+
+[[block]]
+key = "3022ec829279cf36"
+type = "paragraph"
+origin = '''
+断电后，按图连接主板与 Relay V1.2 的控制线。
+'''
+translate = '''
+With power disconnected, connect the Relay V1.2 control cable to the board as shown.
+'''
+
+[[block]]
+key = "71ed5313625d7554"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/manta-m8p-v2-relay.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/manta-m8p-v2-relay.webp').default} width="80%"/>
 '''

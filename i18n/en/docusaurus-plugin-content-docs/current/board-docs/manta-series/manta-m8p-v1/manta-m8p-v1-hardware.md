@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# Manta M8P v1 Hardware
+# Manta M8P V1 Hardware
 
 {/* import lib start */}
 
@@ -11,13 +11,19 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+
+:::
+
 ## Hardware Dimensions
 
 :::info[STEP Models]
 
-Manta M8P v1.0 Model [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
+Manta M8P V1.0 Model [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
 
-Manta M8P v1.1 Model [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
+Manta M8P V1.1 Model [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
 
 :::
 
@@ -34,22 +40,22 @@ Manta M8P v1.1 Model [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bi
 
 :::info[Schematic]
 
-Manta M8P v1.0 Schematic [BIGTREETECH MANTA M8P V1.0-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf)
+Manta M8P V1.0 Schematic [BIGTREETECH MANTA M8P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf>)
 
-Manta M8P v1.1 Schematic [BIGTREETECH MANTA M8P V1.1-SCH.pdf](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf)
+Manta M8P V1.1 Schematic [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf>)
 
 :::
 
 <Tabs groupId="m8p-pinout">
-    <TabItem value="m8p-pinout-1_1" label="Manta M8P v1.1" default>
+    <TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_pinout-v1_1.png').default} width="100%"/>
     </TabItem>
-    <TabItem value="m8p-pinout-1_0" label="Manta M8P v1.0">
+    <TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_pinout-v1_0.png').default} width="100%"/>
     </TabItem>
 </Tabs>
 
-:::info[Features Added in Manta M8P V1.1]
+:::info[Changes in Manta M8P V1.1]
 
 CAN interface (two 2-pin XH2.54 connectors)
 
@@ -81,13 +87,15 @@ After powering on the M8P motherboard, the red D32 LED to the left of the MCU li
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_spi.png').default} width="80%"/>
 
-#### TMC Sensorless
+#### TMC Sensorless Homing
+
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_Dri_sensorless.png').default} width="80%"/>
 
 #### STEP/DIR-Only Drivers
 
-For A4988 / DRV8825 drivers, use jumper caps to short MS0-MS2 as needed to set the microstepping mode.
+For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
 
 :::info[Known Issues]
 
@@ -99,11 +107,17 @@ When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work pr
 
 ### Driver Voltage Selection
 
+:::warning
+
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+
+:::
+
 <Tabs groupId="m8p-driver-power">
-    <TabItem value="m8p-power-24" label="Using a 24V Power Supply" default>
+    <TabItem value="m8p-power-24" label="Using a 24 V Power Supply" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_driver_24.png').default} width="80%"/>
     </TabItem>
-    <TabItem value="m8p-power-48" label="Using a 48V Power Supply">
+    <TabItem value="m8p-power-48" label="Using a 48 V Power Supply">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_driver_48.png').default} width="80%"/>
     </TabItem>
 </Tabs>
@@ -155,15 +169,15 @@ Check the fan's operating voltage before selecting the supply voltage.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_4_pin_pwm.png').default} width="60%"/>
 
-### Temperature Sensor Settings (100K NTC or PT1000)
+### Temperature Sensor Setup ($100\,\mathrm{k}\Omega$ NTC or PT1000)
 
-When using a 100K NTC thermistor, no jumper cap is required. The pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are $4.7\,\mathrm{k}\Omega$ with a tolerance of 0.1%.
+For a $100\,\mathrm{k}\Omega$ NTC thermistor on TH0–TH3, remove the corresponding PT jumper. The pull-up is $4.7\,\mathrm{k}\Omega$ (0.1%). Use `pullup_resistor: 4700` in Klipper.
 
 :::info
 
-When using a PT1000, install the PT jumper cap. The pull-up resistance for `TH0`, `TH1`, `TH2`, and `TH3` is then $2.2\,\mathrm{k}\Omega$.
+For a PT1000, fit the corresponding PT jumper to select a $2.2\,\mathrm{k}\Omega$ pull-up. Set `sensor_type: PT1000` and `pullup_resistor: 2200` in the corresponding Klipper section.
 
-Temperature readings obtained this way are significantly less accurate than those obtained with a MAX31865.
+This connection is less accurate than a MAX31865 module.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_pt1000.png').default} width="30%"/>
 
@@ -190,13 +204,13 @@ Temperature readings obtained this way are significantly less accurate than thos
 
 For accelerometer usage, refer to Klipper's [Measuring_Resonances](https://www.klipper3d.org/Measuring_Resonances.html)
 
-For the Manta M8P ADXL345 configuration, refer to [Manta M8P ADXL Configuration](./manta-m8p-v1-firmware.md)
+See the [ADXL345 example](./manta-m8p-v1-firmware.md#adxl345) for the Manta M8P V1.
 
 :::
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_ADXL345.png').default} width="80%"/>
 
-### Neopixel
+### NeoPixel
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_RGB.png').default} width="80%"/>
 
@@ -217,3 +231,15 @@ DSI/CSI requires hardware support from the compute module.
 :::
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_DSI.png').default} width="80%"/>
+
+### LCD Wiring (EXP1 / EXP2)
+
+Connect EXP1 and EXP2 on the display to the matching headers on the board.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/manta-m8p-v1-lcd.webp').default} width="80%"/>
+
+### Relay V1.2 Module
+
+With power disconnected, connect the Relay V1.2 control cable to the board as shown.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/manta-m8p-v1-relay.webp').default} width="80%"/>

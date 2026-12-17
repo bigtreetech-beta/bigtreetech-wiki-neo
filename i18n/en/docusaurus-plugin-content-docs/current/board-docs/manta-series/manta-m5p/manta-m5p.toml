@@ -1,22 +1,24 @@
 [metadata]
 
 [[block]]
-key = "6b0e86e3df47e47f"
+key = "bbb1c2671ff78ac5"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
-description: Manta M5P 一体打印板
+description: Manta M5P 一体式打印机主板
 ---
 '''
 translate = '''
 ---
 sidebar_position: 1
-description: Manta M5P Board
+description: Manta M5P integrated 3D printer controller
 ---
 '''
 
 [[block]]
 key = "f868d9dd19124330"
+type = "heading"
 origin = '''
 # Manta M5P
 '''
@@ -26,6 +28,7 @@ translate = '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -35,6 +38,7 @@ translate = '''
 
 [[block]]
 key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
 origin = '''
 import DocCardList from '@theme/DocCardList';
 '''
@@ -44,6 +48,7 @@ import DocCardList from '@theme/DocCardList';
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -52,56 +57,125 @@ translate = '''
 '''
 
 [[block]]
-key = "e114b76f0a1daaa1"
+key = "115eb21ffbbd02c4"
+type = "mdxJsxFlowElement"
+composite = true
 origin = '''
 <div class="div-table">
 
-<ImageView 
-    src={require('./img/M5P_Title.png').default} 
-    width="45%" class="right-image"
-/>
+{{115eb21ffbbd02c4-92465583a992a8ba}}
 
-## 硬件规格
+{{115eb21ffbbd02c4-94e9f5a2e7bc4b1c}}
 
-| Specification    | Manta M5P                          |
-| ---------------- | ---------------------------------- |
-| MCU              | ARM Cortex-M0+ STM32G0B1RET6 64MHz |
-| 主板供电         | DC 24V                             |
-| 驱动供电         | 最高 DC 48V (需要驱动支持)         |
-| 逻辑电压         | DC 3.3V                            |
-| 热端最大电流     | 5A                                 |
-| 热床端口最大电流 | 10A                                |
-| 风扇端口最大电流 | 1A                                 |
-| 风扇总电流       | 2.5A                               |
+{{115eb21ffbbd02c4-d5a30b4c942b70e6}}
+
+{{115eb21ffbbd02c4-28b390c652a6d428}}
+
+{{115eb21ffbbd02c4-5fc491bb7eb1f1f0}}
+
+{{115eb21ffbbd02c4-9e58326814c7a859}}
 
 </div>
 '''
 translate = '''
 <div class="div-table">
 
-<ImageView 
-    src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_Title.png').default} 
-    width="45%" class="right-image"
-/>
+{{115eb21ffbbd02c4-92465583a992a8ba}}
 
-## Hardware Specification
+{{115eb21ffbbd02c4-94e9f5a2e7bc4b1c}}
 
-| Specification    | Manta M5P                          |
-| ---------------- | ---------------------------------- |
-| MCU              | ARM Cortex-M0+ STM32G0B1RET6 64MHz |
-| Mainboard Power Supply | DC 24V                             |
-| Driver Power Supply | Up to DC 48V (driver support required)         |
-| Logic Voltage         | DC 3.3V                            |
-| Maximum Current at Hot End     | 5A                                 |
-| Maximum Current at Heated Bed Port | 10A                                |
-| Maximum Current at Fan Port | 1A                                 |
-| Total Fan Current       | 2.5A                               |
+{{115eb21ffbbd02c4-d5a30b4c942b70e6}}
+
+{{115eb21ffbbd02c4-28b390c652a6d428}}
+
+{{115eb21ffbbd02c4-5fc491bb7eb1f1f0}}
+
+{{115eb21ffbbd02c4-9e58326814c7a859}}
 
 </div>
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-92465583a992a8ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/M5P_Title.png').default} width="45%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/M5P_Title.png').default} width="45%" class="right-image"/>
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-94e9f5a2e7bc4b1c"
+type = "heading"
+origin = '''
+## 简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-d5a30b4c942b70e6"
+type = "paragraph"
+origin = '''
+Manta M5P 集成了 5 个步进电机驱动插槽，可直接安装 CB1 或 Raspberry Pi CM4 作为 Klipper 上位机，简化接线。
+'''
+translate = '''
+The Manta M5P has 5 stepper driver sockets. A CB1 or Raspberry Pi CM4 mounts directly on the board as the Klipper host to simplify wiring.
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-28b390c652a6d428"
+type = "paragraph"
+origin = '''
+板载 CAN 接口可用于连接 CAN 工具板。
+'''
+translate = '''
+The onboard CAN interface can connect to a CAN toolboard.
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "115eb21ffbbd02c4-9e58326814c7a859"
+type = "table"
+origin = '''
+| 项目 | Manta M5P |
+| --- | --- |
+| MCU | STM32G0B1RET6 (Arm Cortex-M0+, 64 MHz) |
+| 主板供电 | 12 V / 24 V DC |
+| 驱动独立供电示例 | 48 V DC |
+| 逻辑电压 | 3.3 V DC |
+| 热端最大电流 | 5 A |
+| 热床端口最大电流 | 10 A |
+| 单个风扇端口最大电流 | 1 A |
+| 风扇接口总电流 | 小于 2.5 A |
+'''
+translate = '''
+| Specification | Manta M5P |
+| --- | --- |
+| MCU | STM32G0B1RET6 (Arm Cortex-M0+, 64 MHz) |
+| Board supply | 12 V / 24 V DC |
+| Separate driver supply example | 48 V DC |
+| Logic voltage | 3.3 V DC |
+| Maximum hotend current | 5 A |
+| Maximum bed output current | 10 A |
+| Maximum current per fan port | 1 A |
+| Total fan current | Less than 2.5 A |
 '''
 
 [[block]]
 key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
 origin = '''
 <DocCardList />
 '''

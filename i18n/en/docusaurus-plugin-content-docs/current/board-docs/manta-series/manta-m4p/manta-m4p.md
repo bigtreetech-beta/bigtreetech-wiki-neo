@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-description: Manta M4P Board
+description: Manta M4P integrated 3D printer controller
 ---
 
 # Manta M4P
@@ -13,27 +13,26 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView 
-    src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Title.webp').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Title.webp').default} width="45%" class="right-image"/>
 
-## 简介
+## Overview
 
-M4P是一款使用CM4 BTB头的4轴主板，可以完美地与CB1或CM4配合使用。
+The Manta M4P has 4 stepper driver sockets. A CB1 or Raspberry Pi CM4 mounts directly on the board as the Klipper host to simplify wiring.
 
-## 硬件规格
+Check the marking on the MCU before compiling firmware.
 
-| Specification    | Manta M4P                          |
-| ---------------- | ---------------------------------- |
-| MCU              | ARM Cortex-M0+ STM32G0B1VET6 64MHz |
-| Mainboard Power Supply | DC 24V                             |
-| Driver Power Supply | Up to DC 48V (driver support required)         |
-| Logic Voltage         | DC 3.3V                            |
-| Maximum Current at Hot End     | 5A                                 |
-| Maximum Current at Heated Bed Port | 10A                                |
-| Maximum Current at Fan Port | 1A                                 |
-| Total Fan Current       | 2.5A                               |
+## Specifications
+
+| Specification | Manta M4P |
+| --- | --- |
+| MCU | STM32G0B0 / STM32G0B1 (Arm Cortex-M0+, 64 MHz) |
+| Board supply | 12 V / 24 V DC |
+| Separate driver supply example | 48 V DC |
+| Logic voltage | 3.3 V DC |
+| Maximum hotend current | 5 A |
+| Maximum bed output current | 10 A |
+| Maximum current per fan port | 1 A |
+| Maximum total fan current | 2.5 A |
 
 </div>
 

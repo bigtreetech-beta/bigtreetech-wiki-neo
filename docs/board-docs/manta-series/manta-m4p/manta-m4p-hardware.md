@@ -12,6 +12,12 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+请先断开主板电源和 USB 连接，再接线或调整硬件。切勿带电插拔驱动模块或更改跳线。
+
+:::
+
 ## 外观尺寸
 
 :::info[STEP 模型]
@@ -24,9 +30,9 @@ Manta M4P 模型 [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/
 
 ## Pinout
 
-:::info[原理图 / Schematic]
+:::info[原理图]
 
-Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf)
+Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
 
 :::
 
@@ -37,37 +43,43 @@ Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://githu
 ### 驱动模式
 
 <Tabs groupId="m4p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
+    <TabItem value="tmc-uart" label="UART 模式" default>
         <ImageView
             src={require('./img/M4P_TMC_UART_Mode.webp').default}
             alt="" width="100%"
         />
     </TabItem>
     <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
         <ImageView
             src={require('./img/M4P_TMC_SPI_Mode.webp').default}
             alt="" width="100%"
         />
     </TabItem>
-    <TabItem value="step-dir" label="Step / dir 模式">
-        A4988 / DRV8825 使用跳线帽短接 MS0-MS2 以调整细分
+    <TabItem value="step-dir" label="STEP/DIR 模式">
+        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
         <ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
 
-### TMC Sensorless
+### TMC 无感归零
+
+使用无感归零时，按图短接对应轴的 DIAG 跳线。使用机械限位开关时，移除该轴的 DIAG 跳线。
 
 <ImageView src={require('./img/M4P_TMC_DIAG_Mode.webp').default} width="100%"/>
 
 ### 驱动电压选择
 
+:::warning
+
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+
+:::
+
 <Tabs groupId="m4p-driver-power">
-    <TabItem value="m4p-power-24" label="使用 24V 电源" default>
+    <TabItem value="m4p-power-24" label="使用 24 V 电源" default>
         <ImageView src={require('./img/M4P_driver_24.webp').default} width="100%"/>
     </TabItem>
-    <TabItem value="m4p-power-48" label="使用 48V 电源">
+    <TabItem value="m4p-power-48" label="使用 48 V 电源">
         <ImageView src={require('./img/M4P_driver_48.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
@@ -107,7 +119,7 @@ M4P 主板设有两个用途不同的 SD 卡槽。下图标注主板背面的卡
 
 ### USB 供电
 
-M4P 开机后，主板右下侧的红色 LED1 会亮起，表示电源正常。板中间的 J8 是电源选择端子，只有当type-C USB用于向主板供电或USB用于外部供电时，才需要短接。type-C的信号连接到 SoC，仅在写入 CM4 eMMC 版本的操作系统映像时使用。
+主板通电后，右下方的红色 LED1 亮起。仅在通过 USB 给主板供电或向外供电时短接 J8。USB Type-C 的数据线连接核心板，可用于写入 CM4 的 eMMC。
 
 <ImageView src={require('./img/M4P_TYPE_C.webp').default} width="45%"/>
 
@@ -115,7 +127,7 @@ M4P 开机后，主板右下侧的红色 LED1 会亮起，表示电源正常。�
 
 <ImageView src={require('./img/m4p-40pin-gpio.webp').default} width="50%"/>
 
-### DSI / CSI连接
+### DSI / CSI 连接
 
 :::info[需要硬件支持]
 
@@ -135,12 +147,18 @@ DSI / CSI 需要核心板硬件支持
 
 <ImageView src={require('./img/M4P_BLTouch_Wiring.webp').default} width="60%"/>
 
-### ADXL 345
+### ADXL345
 
 <ImageView src={require('./img/M4P_ADXL345.webp').default} width="60%"/>
 
 ## 其他硬件
 
-### Neopixel 
+### NeoPixel
 
 <ImageView src={require('./img/M4P_RGB_Wiring.webp').default} width="80%"/>
+
+### LCD 接线（EXP1 / EXP2）
+
+将屏幕的 EXP1 和 EXP2 分别接到主板的同名接口。
+
+<ImageView src={require('./img/manta-m4p-lcd.webp').default} width="80%"/>

@@ -12,6 +12,12 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning
+
+Disconnect power and USB before wiring the board, inserting or removing drivers, or changing jumpers.
+
+:::
+
 ## Hardware Dimensions
 
 :::info[STEP File]
@@ -26,7 +32,7 @@ Manta M4P STEP [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bi
 
 :::info[Schematic]
 
-Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf)
+Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
 
 :::
 
@@ -37,37 +43,43 @@ Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](https://githu
 ### Drive Modes
 
 <Tabs groupId="m4p-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart Mode" default>
-        Connecting the Driver Using UART Mode
+    <TabItem value="tmc-uart" label="UART Mode" default>
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_UART_Mode.webp').default}
             alt="" width="100%"
         />
     </TabItem>
     <TabItem value="tmc-spi" label="SPI Mode">
-        Connecting the Driver Using SPI Mode
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_SPI_Mode.webp').default}
             alt="" width="100%"
         />
     </TabItem>
-    <TabItem value="step-dir" label="Step / dir Mode">
-        A4988 / DRV8825 jumper cap to short MS0 to MS2 to adjust microstepping
+    <TabItem value="step-dir" label="STEP/DIR Mode">
+        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Stepper_Driver.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
 
-### TMC Sensorless
+### TMC Sensorless Homing
+
+Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any axis that uses a mechanical endstop.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TMC_DIAG_Mode.webp').default} width="100%"/>
 
 ### Selecting the Drive Voltage
 
+:::warning
+
+For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+
+:::
+
 <Tabs groupId="m4p-driver-power">
-    <TabItem value="m4p-power-24" label="Use 24V PSU" default>
+    <TabItem value="m4p-power-24" label="Use 24 V PSU" default>
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_24.webp').default} width="100%"/>
     </TabItem>
-    <TabItem value="m4p-power-48" label="Use 48V PSU">
+    <TabItem value="m4p-power-48" label="Use 48 V PSU">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_driver_48.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
@@ -107,7 +119,7 @@ Updating firmware through the MCU-Card requires the factory-installed bootloader
 
 ### USB Power
 
-After powering on the M4P, the red LED1 in the lower-right corner of the motherboard will light up, indicating that the power supply is functioning normally. J8, located in the center of the board, is the power selection terminal; it needs to be shorted only when the Type-C USB port is used to power the motherboard or when an external power supply is used. The Type-C signal connects to the SoC and is used only when writing the operating system image to the CM4 eMMC.
+The red LED1 at the lower right lights up when the board has power. Fit J8 only to supply or draw power via USB. The USB Type-C data lines connect to the compute module for flashing the CM4 eMMC.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_TYPE_C.webp').default} width="45%"/>
 
@@ -135,12 +147,18 @@ DSI / CSI Require Hardware Support
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_BLTouch_Wiring.webp').default} width="60%"/>
 
-### ADXL 345
+### ADXL345
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_ADXL345.webp').default} width="60%"/>
 
 ## Other Hardware
 
-### Neopixel 
+### NeoPixel
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_RGB_Wiring.webp').default} width="80%"/>
+
+### LCD Wiring (EXP1 / EXP2)
+
+Connect EXP1 and EXP2 on the display to the matching headers on the board.
+
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/manta-m4p-lcd.webp').default} width="80%"/>

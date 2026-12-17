@@ -5,33 +5,40 @@ description: Manta M5P 固件配置
 
 # Manta M5P 固件配置
 
-{/* import lib start */}
+## 准备工作
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+1. 安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+2. 在上位机安装 Klipper，然后按 [Manta M5P 烧录指南](../manta-m5p-firmware-g0b1.md) 编译并写入主板固件。
 
-{/* import lib end */}
+## 配置主板连接
 
-## 核心板固件写入
+### USB
 
-Manta M5P 搭配 CM4/CM5 核心板写入系统参考 [Manta 系列核心板 Raspberry CM4/CM5](../manta-core-image-rpi.md)
+在上位机运行以下命令，将主板的完整设备路径填入 `printer.cfg` 中 `[mcu]` 的 `serial:`。
 
-## Klipper
+```bash
+ls /dev/serial/by-id/*
+```
 
-:::info[开始之前]
+若未找到主板，请检查 MCU 是否已启动，编译时是否选择了 USB 通信。
 
-在开始之前需要安装核心板并且在核心板上安装 Klipper 组件
+### USB 转 CAN 桥接
 
-:::
+桥接模式下，主板不会出现在 `/dev/serial/by-id/` 中。总线上至少还需一个正常工作的 CAN 节点，并在总线两端各接一个 120 欧姆终端电阻。
 
-### 写入 Klipper 固件
+按 [Klipper CAN 配置说明](https://www.klipper3d.org/CANBUS.html) 设置上位机的 `can0`。确认接口已启用，首次连接时查询未初始化的节点。
 
-Manta M5P 写入 Klipper 固件参考 [Manta M5P 系列固件 (STM32G0B1)](../manta-m5p-firmware-g0b1.md)
+```bash
+ip link show can0
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
 
-### Klipper 配置文件参考
+查询结果只列出未初始化的节点。若有多个 UUID，请对照已记录的工具板 UUID，逐一核对设备。请勿按显示顺序判断主板的 UUID。
 
-:::info[Manta M5P 配置文件]
+在 `[mcu]` 中删除 `serial:`，将 `canbus_uuid:` 设为已确认的主板 UUID。
+
+## Klipper 配置参考
+
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
 
 [generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
-
-:::
