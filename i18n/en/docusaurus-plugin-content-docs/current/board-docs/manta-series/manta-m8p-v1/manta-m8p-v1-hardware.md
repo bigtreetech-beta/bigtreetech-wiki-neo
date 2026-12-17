@@ -79,6 +79,12 @@ After powering on the M8P motherboard, the red D32 LED to the left of the MCU li
 
 ### Stepper Motor Drivers
 
+:::note[Motor 6 only turns in one direction]
+
+This issue affects a small number of M8P V1.1 boards. V1.0 boards are unaffected. If you encounter this issue, check your board revision and [submit a support ticket](https://biqu3d.com/pages/submit-a-ticket).
+
+:::
+
 #### TMC 2208 / TMC 2209 UART Mode
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_uart.png').default} width="80%"/>
@@ -123,6 +129,8 @@ For a separate 48 V supply, verify the driver rating, set the jumpers as shown a
 </Tabs>
 
 ### Compute Module Installation
+
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
 
 <Tabs groupId="m8p-cm">
     <TabItem value="m8p-cm-rpi" label="Using Raspberry Pi CM4/CM5" default>
@@ -220,15 +228,13 @@ See the [ADXL345 example](./manta-m8p-v1-firmware.md#adxl345) for the Manta M8P 
 
 ### GPIO (40 Pin)
 
+The diagram below shows the Raspberry Pi CM4 pinout. For a CB1, use the [CB1 40-pin GPIO table](../../iot-series/iot-cb1/iot-cb1-hardware.md#40-pin-gpio).
+
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_40_Pin.png').default} width="60%"/>
 
 ### DSI/CSI Wiring
 
-:::info
-
-DSI/CSI requires hardware support from the compute module.
-
-:::
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_DSI.png').default} width="80%"/>
 

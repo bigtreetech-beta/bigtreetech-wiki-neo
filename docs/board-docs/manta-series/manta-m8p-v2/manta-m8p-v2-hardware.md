@@ -95,6 +95,8 @@ Manta M8P V2 原理图 [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/
 
 ### 核心板安装
 
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
+
 <Tabs groupId="m8p-v2-cm">
     <TabItem value="m8p-cm-rpi" label="使用树莓派 CM4/CM5" default>
         <ImageView src={require('./img/M8P-v2_cm_rpi.png').default} width="100%"/>
@@ -132,11 +134,7 @@ M8P V2.0 主板设有两个用途不同的 microSD 卡槽。下图使用 V2.0 �
 
 ### DSI / CSI 连接
 
-:::info[需要硬件支持]
-
-DSI / CSI 需要核心板硬件支持
-
-:::
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 
 <ImageView src={require('./img/m8p_v2_0_dsi.png').default} width="100%"/>
 
@@ -194,6 +192,12 @@ TH0–TH3 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT �
 <ImageView src={require('./img/m8p_v2_0_i2c.png').default} width="80%"/>
 
 ## 其他硬件
+
+### MINI12864 V2.0 接线
+
+断电后，用 FPC 排线连接主板的 `EXP` 接口和屏幕的 `Display` 接口，无需连接 `EXP1` 和 `EXP2`。按图对齐两端的 `5V` 和 `SD-MISO` 引脚，再锁紧排线。
+
+<ImageView src={require('./img/manta-m8p-v2-mini12864.webp').default} width="100%"/>
 
 ### NeoPixel
 

@@ -7,7 +7,7 @@ description: Manta M4P 固件配置
 
 ## 准备工作
 
-1. 安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+1. 安装核心板，按型号写入系统。请参阅 [Raspberry Pi CM4 / CM5 系统写入](../manta-core-image-rpi.md) 或 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md)。
 2. 在上位机安装 Klipper，查看主板上的 MCU 丝印，按芯片型号选择固件。
 
 - **STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
@@ -32,3 +32,15 @@ ls /dev/serial/by-id/*
 [generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
 
 [generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
+
+### ADXL345
+
+按[接线图](./manta-m4p-hardware.md#adxl345)将传感器接到 M4P 的 SPI 接口。在 `printer.cfg` 中添加或更新以下配置。
+
+```ini title="printer.cfg"
+[adxl345]
+cs_pin: PD9
+spi_bus: spi1
+```
+
+保存后执行 `RESTART`，再执行 `ACCELEROMETER_QUERY`。正常时会返回三个轴的加速度值。

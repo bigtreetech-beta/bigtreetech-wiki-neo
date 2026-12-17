@@ -7,7 +7,7 @@ description: Manta M8P V2 firmware configuration
 
 ## Preparation
 
-1. Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
+1. Install the compute module and follow the imaging instructions for your model. See [Raspberry Pi CM4 / CM5 imaging](../manta-core-image-rpi.md) or [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 2. Install Klipper on the host, then follow the [Manta M8P V2 flashing guide](../manta-m8p-firmware-h723.md) to build and flash the MCU firmware.
 
 ## Configure the mainboard connection

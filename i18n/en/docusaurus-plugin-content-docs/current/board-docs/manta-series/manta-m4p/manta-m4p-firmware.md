@@ -7,7 +7,7 @@ description: Manta M4P firmware configuration
 
 ## Preparation
 
-1. Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
+1. Install the compute module and follow the imaging instructions for your model. See [Raspberry Pi CM4 / CM5 imaging](../manta-core-image-rpi.md) or [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 2. Install Klipper on the host and check the MCU marking on the board.
 
 - **STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
@@ -32,3 +32,15 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 [generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
 
 [generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
+
+### ADXL345
+
+Connect the sensor to the SPI port on the M4P as shown in the [wiring diagram](./manta-m4p-hardware.md#adxl345). Add or update the following section in `printer.cfg`.
+
+```ini title="printer.cfg"
+[adxl345]
+cs_pin: PD9
+spi_bus: spi1
+```
+
+Save the file and run `RESTART`, then run `ACCELEROMETER_QUERY`. The command should return acceleration readings for all three axes.

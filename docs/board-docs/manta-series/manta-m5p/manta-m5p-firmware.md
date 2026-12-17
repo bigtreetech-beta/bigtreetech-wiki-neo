@@ -7,7 +7,7 @@ description: Manta M5P 固件配置
 
 ## 准备工作
 
-1. 安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+1. 安装核心板，按型号写入系统。请参阅 [Raspberry Pi CM4 / CM5 系统写入](../manta-core-image-rpi.md) 或 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md)。
 2. 在上位机安装 Klipper，然后按 [Manta M5P 烧录指南](../manta-m5p-firmware-g0b1.md) 编译并写入主板固件。
 
 ## 配置主板连接

@@ -53,3 +53,43 @@ Connect the microSD card to your computer with a card reader.
 - **eMMC**: Disconnect board power and USB, then return switches 3 and 4 to `OFF`.
 
 Power on the board and wait for the operating system to start.
+
+## CM4 Peripheral Setup
+
+These settings apply to a CM4 running Raspberry Pi OS on a Manta M4P, M5P or M8P. Configure only the devices you have connected.
+
+Back up `/boot/firmware/config.txt` first. On older systems, the file may be at `/boot/config.txt`. Save your changes and reboot the CM4.
+
+### USB 2.0 Hub
+
+Run `lsusb` on the CM4. If it lists the USB devices connected to the board, no changes are needed.
+
+If no USB devices appear, shut down the CM4, disconnect power and check that DIP switch 4 (`USBOTG`) is back in the `OFF` position. After restarting, check the `[cm4]` section of `config.txt`. Raspberry Pi OS enables USB host mode by default with these settings.
+
+```ini title="config.txt"
+[cm4]
+otg_mode=1
+```
+
+If the CM4 already uses `dtoverlay=dwc2,dr_mode=host`, do not also enable `otg_mode=1` for the CM4. Leave the `[cm5]` section unchanged.
+
+### DSI1 Display
+
+With power disconnected, connect the display to the DSI port on the board. For the touchscreens listed below, comment out `display_auto_detect=1`, keep `dtoverlay=vc4-kms-v3d` enabled and add only the line for your display to the `[all]` section.
+
+| Display model | Setting |
+| --- | --- |
+| Raspberry Pi Touch Display (first generation, 7-inch) | `dtoverlay=vc4-kms-dsi-7inch` |
+| Raspberry Pi Touch Display 2 (5-inch) | `dtoverlay=vc4-kms-dsi-ili9881-5inch` |
+| Raspberry Pi Touch Display 2 (7-inch) | `dtoverlay=vc4-kms-dsi-ili9881-7inch` |
+
+### CSI1 Camera
+
+With power disconnected, connect the camera to the CSI port on the board. Comment out `camera_auto_detect=1` and add the line for your camera to the `[all]` section.
+
+| Camera model | Setting |
+| --- | --- |
+| Raspberry Pi Camera Module 2 | `dtoverlay=imx219` |
+| Raspberry Pi Camera Module 3 | `dtoverlay=imx708` |
+
+After rebooting, run `rpicam-hello --list-cameras` and check that the list includes your camera sensor model.

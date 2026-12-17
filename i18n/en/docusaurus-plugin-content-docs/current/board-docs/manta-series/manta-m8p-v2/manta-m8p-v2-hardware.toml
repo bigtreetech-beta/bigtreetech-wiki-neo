@@ -515,6 +515,16 @@ translate = '''
 '''
 
 [[block]]
+key = "f129e88c36be84a7"
+type = "paragraph"
+origin = '''
+断电后再插拔核心板。保持核心板周围通风，长时间高负载运行时可加装散热片或风扇。
+'''
+translate = '''
+Disconnect power before installing or removing the compute module. Keep the area around it well ventilated. For sustained heavy workloads, consider adding a heatsink or fan.
+'''
+
+[[block]]
 key = "c720ddfba3815e49"
 type = "tabs"
 composite = true
@@ -703,32 +713,13 @@ translate = '''
 '''
 
 [[block]]
-key = "cefaef288862944c"
-type = "admonition"
-composite = true
-origin = '''
-:::info[需要硬件支持]
-
-{{cefaef288862944c-2d1bf50a9f250034}}
-
-:::
-'''
-translate = '''
-:::info[Hardware Support Required]
-
-{{cefaef288862944c-2d1bf50a9f250034}}
-
-:::
-'''
-
-[[block]]
-key = "cefaef288862944c-2d1bf50a9f250034"
+key = "8083faaad6674fdb"
 type = "paragraph"
 origin = '''
-DSI / CSI 需要核心板硬件支持
+使用 CM4 时，主板的 DSI 和 CSI 接口分别对应 DSI1 和 CSI1。接线后按 [CM4 外设配置](../manta-core-image-rpi.md#cm4-外设配置) 设置驱动。CB1 不支持这两个接口。
 '''
 translate = '''
-DSI / CSI requires hardware support from the compute module.
+On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, respectively. After connecting the cables, follow [CM4 peripheral setup](../manta-core-image-rpi.md#cm4-peripheral-setup) to configure the drivers. The CB1 does not support these ports.
 '''
 
 [[block]]
@@ -1042,6 +1033,36 @@ origin = '''
 '''
 translate = '''
 ## Other Hardware
+'''
+
+[[block]]
+key = "6097c6ac69402e4b"
+type = "heading"
+origin = '''
+### MINI12864 V2.0 接线
+'''
+translate = '''
+### MINI12864 V2.0 Wiring
+'''
+
+[[block]]
+key = "64fa061a1a115aa9"
+type = "paragraph"
+origin = '''
+断电后，用 FPC 排线连接主板的 `EXP` 接口和屏幕的 `Display` 接口，无需连接 `EXP1` 和 `EXP2`。按图对齐两端的 `5V` 和 `SD-MISO` 引脚，再锁紧排线。
+'''
+translate = '''
+With power disconnected, use an FPC cable to connect the `EXP` connector on the board to the `Display` connector on the screen. Leave `EXP1` and `EXP2` disconnected. Align the `5V` and `SD-MISO` pins at both ends as shown, then lock the cable in place.
+'''
+
+[[block]]
+key = "13fa8f94d7fc4b1e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/manta-m8p-v2-mini12864.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/manta-m8p-v2-mini12864.webp').default} width="100%"/>
 '''
 
 [[block]]

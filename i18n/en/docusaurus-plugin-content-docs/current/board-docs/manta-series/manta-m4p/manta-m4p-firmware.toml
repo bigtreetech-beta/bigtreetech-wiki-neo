@@ -37,52 +37,52 @@ translate = '''
 '''
 
 [[block]]
-key = "b60c1c09c21af3c5"
+key = "28a7270acaaeecc4"
 type = "list"
 composite = true
 origin = '''
-{{b60c1c09c21af3c5-6e66bffe5ae3c305}}
-{{b60c1c09c21af3c5-eb3d75bb783cd393}}
+{{28a7270acaaeecc4-77c0cd52891965ee}}
+{{28a7270acaaeecc4-eb3d75bb783cd393}}
 '''
 translate = '''
-{{b60c1c09c21af3c5-6e66bffe5ae3c305}}
-{{b60c1c09c21af3c5-eb3d75bb783cd393}}
+{{28a7270acaaeecc4-77c0cd52891965ee}}
+{{28a7270acaaeecc4-eb3d75bb783cd393}}
 '''
 
 [[block]]
-key = "b60c1c09c21af3c5-6e66bffe5ae3c305"
+key = "28a7270acaaeecc4-77c0cd52891965ee"
 type = "listItem"
 composite = true
 origin = '''
-1. {{b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d}}
+1. {{28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08}}
 '''
 translate = '''
-1. {{b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d}}
+1. {{28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08}}
 '''
 
 [[block]]
-key = "b60c1c09c21af3c5-6e66bffe5ae3c305-f657c480f3f6f04d"
+key = "28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08"
 type = "paragraph"
 origin = '''
-安装核心板并写入系统。使用 Raspberry Pi CM4 或 CM5 时，请参阅[核心板系统写入](../manta-core-image-rpi.md)。
+安装核心板，按型号写入系统。请参阅 [Raspberry Pi CM4 / CM5 系统写入](../manta-core-image-rpi.md) 或 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md)。
 '''
 translate = '''
-Install the compute module and write its operating system. For a Raspberry Pi CM4 or CM5, see [Compute module imaging](../manta-core-image-rpi.md).
+Install the compute module and follow the imaging instructions for your model. See [Raspberry Pi CM4 / CM5 imaging](../manta-core-image-rpi.md) or [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 '''
 
 [[block]]
-key = "b60c1c09c21af3c5-eb3d75bb783cd393"
+key = "28a7270acaaeecc4-eb3d75bb783cd393"
 type = "listItem"
 composite = true
 origin = '''
-2. {{b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa}}
+2. {{28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa}}
 '''
 translate = '''
-2. {{b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa}}
+2. {{28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa}}
 '''
 
 [[block]]
-key = "b60c1c09c21af3c5-eb3d75bb783cd393-399348c0e7d01afa"
+key = "28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa"
 type = "paragraph"
 origin = '''
 在上位机安装 Klipper，查看主板上的 MCU 丝印，按芯片型号选择固件。
@@ -238,4 +238,52 @@ origin = '''
 '''
 translate = '''
 [generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
+'''
+
+[[block]]
+key = "20041f51226e5d0b"
+type = "heading"
+origin = '''
+### ADXL345
+'''
+translate = '''
+### ADXL345
+'''
+
+[[block]]
+key = "9dced8311ed9e811"
+type = "paragraph"
+origin = '''
+按[接线图](./manta-m4p-hardware.md#adxl345)将传感器接到 M4P 的 SPI 接口。在 `printer.cfg` 中添加或更新以下配置。
+'''
+translate = '''
+Connect the sensor to the SPI port on the M4P as shown in the [wiring diagram](./manta-m4p-hardware.md#adxl345). Add or update the following section in `printer.cfg`.
+'''
+
+[[block]]
+key = "07d68d79844ab95c"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
+[adxl345]
+cs_pin: PD9
+spi_bus: spi1
+```
+'''
+translate = '''
+```ini title="printer.cfg"
+[adxl345]
+cs_pin: PD9
+spi_bus: spi1
+```
+'''
+
+[[block]]
+key = "98cbd99e35bca707"
+type = "paragraph"
+origin = '''
+保存后执行 `RESTART`，再执行 `ACCELEROMETER_QUERY`。正常时会返回三个轴的加速度值。
+'''
+translate = '''
+Save the file and run `RESTART`, then run `ACCELEROMETER_QUERY`. The command should return acceleration readings for all three axes.
 '''
