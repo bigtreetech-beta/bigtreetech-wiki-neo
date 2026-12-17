@@ -1,0 +1,41 @@
+---
+sidebar_position: 1
+description: ADXL345 V2.0 USB accelerometer specifications and resonance measurement with Klipper
+---
+
+# ADXL345 V2.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-title.webp').default} width="35%" class="right-image"/>
+
+## Overview
+
+The ADXL345 V2.0 is a three-axis accelerometer module for calibrating input shaping in Klipper. Mount it on the toolhead or bed so Klipper can measure resonance along the relevant axis and recommend input shaper settings.
+
+The onboard RP2040 reads the accelerometer over SPI and sends the data to the host over USB. The module has ESD protection on the USB port, a BOOT button, and USB solder pads.
+
+</div>
+
+## Specifications
+
+| Parameter | ADXL345 V2.0 |
+| --- | --- |
+| PCB dimensions | $33.25 \times 15.5\,\mathrm{mm}$ |
+| Microcontroller | RP2040, dual-core Arm Cortex-M0+, 133 MHz |
+| Input voltage | 5 V DC |
+| Logic voltage | 3.3 V DC |
+| Host interface | USB 2.0 |
+| Sensor | ADXL345, 4-wire SPI |
+| Scale factor in full-resolution mode | 3.9 mg/LSB |
+| Sensor output data rate | 0.1 Hz to 3200 Hz |
+| Sensor operating temperature | $-40\,^\circ\mathrm{C}$ to $+85\,^\circ\mathrm{C}$ |
+| Supported firmware | Klipper |
+
+<DocCardList />

@@ -1,0 +1,724 @@
+[metadata]
+
+[[block]]
+key = "9fc09d85b85b1041"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 5
+description: SKSM V1.0 断电保护模块的供电与接线，以及上位机自动关机配置
+---
+'''
+translate = '''
+---
+sidebar_position: 5
+description: Power, wiring, and automatic host shutdown settings for the SKSM V1.0 power loss protection module
+---
+'''
+
+[[block]]
+key = "4c37dda2e8a9cab7"
+type = "heading"
+origin = '''
+# SKSM
+'''
+translate = '''
+# SKSM
+'''
+
+[[block]]
+key = "a0fdbf2c0300e1b9"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{a0fdbf2c0300e1b9-1387f592bb642372}}
+
+{{a0fdbf2c0300e1b9-9c3aaedc83e362c7}}
+
+{{a0fdbf2c0300e1b9-9342f95674f3dd61}}
+
+{{a0fdbf2c0300e1b9-d99563fc9059fa52}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{a0fdbf2c0300e1b9-1387f592bb642372}}
+
+{{a0fdbf2c0300e1b9-9c3aaedc83e362c7}}
+
+{{a0fdbf2c0300e1b9-9342f95674f3dd61}}
+
+{{a0fdbf2c0300e1b9-d99563fc9059fa52}}
+
+</div>
+'''
+
+[[block]]
+key = "a0fdbf2c0300e1b9-1387f592bb642372"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "a0fdbf2c0300e1b9-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "a0fdbf2c0300e1b9-9342f95674f3dd61"
+type = "paragraph"
+origin = '''
+SKSM V1.0 适用于采用 12 V 至 24 V 直流电源的 Klipper 打印机。主电源中断时，模块通过超级电容短时为上位机供电，并发出关机信号，让上位机有时间将数据写入存储设备并关机。
+'''
+translate = '''
+The SKSM V1.0 works with Klipper printers powered by 12 V to 24 V DC. When the main supply fails, the supercapacitors briefly power the host while the module signals it to shut down. This gives the host time to write data to storage and shut down.
+'''
+
+[[block]]
+key = "a0fdbf2c0300e1b9-d99563fc9059fa52"
+type = "paragraph"
+origin = '''
+SKSM 只为上位机提供应急电源，无法在断电后维持加热器和电机运行，也不提供自动续打功能。
+'''
+translate = '''
+The SKSM protects the host. It cannot keep the heaters or motors running during an outage or automatically resume a print when power returns.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "2c93f4634669ae7c"
+type = "table"
+origin = '''
+| 参数 | SKSM V1.0 |
+| --- | --- |
+| 电路板尺寸 | $51.5 \times 40\,\mathrm{mm}$ |
+| 输入电压 | 12 V 至 24 V DC |
+| USB 输出 | 5 V / 2 A |
+| BAT 应急输出 | 5 V / 2 A |
+| 超级电容 | 2 个，每个 2.7 V / 20 F |
+| 充电时间 | 从上电开始约 100 秒 |
+| 5 W 负载下的放电时间 | 约 13 秒 |
+'''
+translate = '''
+| Parameter | SKSM V1.0 |
+| --- | --- |
+| PCB dimensions | $51.5 \times 40\,\mathrm{mm}$ |
+| Input voltage | 12 V to 24 V DC |
+| USB output | 5 V / 2 A |
+| BAT backup output | 5 V / 2 A |
+| Supercapacitors | 2, rated at 2.7 V / 20 F each |
+| Charging time | About 100 seconds from power-on |
+| Discharge time at 5 W | About 13 seconds |
+'''
+
+[[block]]
+key = "2a170e296111de18"
+type = "paragraph"
+origin = '''
+在 5 V / 1 A 负载下，模块最长可维持约 15 秒的输出。实际时间随负载和电容电量变化。请确认上位机能在实际供电时间内完成关机。
+'''
+translate = '''
+At a load of 5 V / 1 A, the module can maintain its output for up to about 15 seconds. Actual runtime depends on the load and capacitor charge. Check that the host can shut down within the available time under your operating conditions.
+'''
+
+[[block]]
+key = "8c52cdef31573c6b"
+type = "heading"
+origin = '''
+## 尺寸与安装
+'''
+translate = '''
+## Dimensions and Mounting
+'''
+
+[[block]]
+key = "4c9a221270571357"
+type = "paragraph"
+origin = '''
+下图标注的是电路板外形尺寸。安装时请为电容和接线留出空间。
+'''
+translate = '''
+The drawing shows the PCB outline. Allow extra clearance for the capacitors and wiring.
+'''
+
+[[block]]
+key = "08f68e138d56cfa3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-dimensions.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-dimensions.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "37d2c403ad75e056"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{37d2c403ad75e056-3401c6502091ab11}}
+
+{{37d2c403ad75e056-e2dab7da6fa3d506}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{37d2c403ad75e056-3401c6502091ab11}}
+
+{{37d2c403ad75e056-e2dab7da6fa3d506}}
+
+:::
+'''
+
+[[block]]
+key = "37d2c403ad75e056-3401c6502091ab11"
+type = "paragraph"
+origin = '''
+[SKSM V1.0 (STEP)](<https://github.com/bigtreetech/SKSM/blob/master/3D/BIGTREETECH%20SKSM%20V1.0.step>)
+'''
+translate = '''
+[SKSM V1.0 (STEP)](<https://github.com/bigtreetech/SKSM/blob/master/3D/BIGTREETECH%20SKSM%20V1.0.step>)
+'''
+
+[[block]]
+key = "37d2c403ad75e056-e2dab7da6fa3d506"
+type = "paragraph"
+origin = '''
+[DIN 导轨支架及装配说明](https://github.com/bigtreetech/SKSM/tree/master/3D/mounts)
+'''
+translate = '''
+[DIN rail mount and assembly instructions](https://github.com/bigtreetech/SKSM/tree/master/3D/mounts)
+'''
+
+[[block]]
+key = "faa049ac4429dda3"
+type = "heading"
+origin = '''
+## 供电与接口
+'''
+translate = '''
+## Power and Connectors
+'''
+
+[[block]]
+key = "bb59686772d3ce91"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{bb59686772d3ce91-4333c33d25a23948}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{bb59686772d3ce91-4333c33d25a23948}}
+
+:::
+'''
+
+[[block]]
+key = "bb59686772d3ce91-4333c33d25a23948"
+type = "paragraph"
+origin = '''
+接线前请断开主电源和 USB，等待应急输出停止。确认电源极性后再通电。绿色端子只接 12 V 至 24 V 直流电源，切勿将这个电压接入上位机的 5 V 引脚。
+'''
+translate = '''
+Disconnect the main supply and USB and wait for the backup output to turn off before wiring. Check polarity before applying power. Connect only 12 V to 24 V DC to the green terminal block. Never apply this voltage to a 5 V pin on the host.
+'''
+
+[[block]]
+key = "ef198f225256e0d2"
+type = "paragraph"
+origin = '''
+下图为模块正面。左侧绿色端子接打印机直流电源，右侧为五针接口和 USB-C 接口。
+'''
+translate = '''
+This is the top of the module. Connect the printer DC supply to the green terminal block on the left. The five-pin connector and USB-C port are on the right.
+'''
+
+[[block]]
+key = "8549f9b20530fddf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-top.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-top.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "1837743942f7a55b"
+type = "paragraph"
+origin = '''
+下图为模块背面。接线时按丝印核对 XH 2.54 mm 五针接口的线序。表中的输入和输出方向以 SKSM 为准。
+'''
+translate = '''
+This is the underside of the module. Check the pin order on the 2.54 mm XH five-pin connector against the board markings. The table shows signal directions from the perspective of the SKSM.
+'''
+
+[[block]]
+key = "a3fe10a23116af67"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-pinout.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-pinout.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "4d595cf946824eb5"
+type = "table"
+origin = '''
+| 引脚 | 方向 | 功能 |
+| --- | --- | --- |
+| 5V-OUT | 输出 | 断电后为上位机短时提供 5 V 电源 |
+| GND | 地 | 与上位机共地 |
+| PB0 | 输入 | 接收上位机的高电平信号 |
+| PB1 | 输出 | 掉电时输出低电平，通知上位机关机 |
+| PB2 | 输出 | 若应急供电期间恢复主电源，输出低电平以复位支持此功能的上位机 |
+'''
+translate = '''
+| Pin | Direction | Function |
+| --- | --- | --- |
+| 5V-OUT | Output | Briefly supplies 5 V to the host after power loss |
+| GND | Ground | Common ground with the host |
+| PB0 | Input | Receives a high logic level from the host |
+| PB1 | Output | Goes low on power loss to signal the host to shut down |
+| PB2 | Output | Goes low to reset a compatible host if main power returns while backup power is active |
+'''
+
+[[block]]
+key = "0a719422e8be86b1"
+type = "heading"
+origin = '''
+## 接线与系统配置
+'''
+translate = '''
+## Wiring and System Configuration
+'''
+
+[[block]]
+key = "b39d4e2c1d4b0e95"
+type = "paragraph"
+origin = '''
+选择与上位机型号对应的接线图和配置。接线完成后再通电，通过 SSH 登录上位机。修改前备份现有配置文件。如果文件中已有对应参数，请取消注释并修改原有行，保留其他设置。
+'''
+translate = '''
+Use the diagram and settings for your host. Finish wiring before switching on power, then connect to the host over SSH. Back up the existing configuration file first. If the settings are already present, uncomment and edit those lines. Keep other settings intact.
+'''
+
+[[block]]
+key = "6618c770d05d04c6"
+type = "heading"
+origin = '''
+### BIGTREETECH Pi V1.2
+'''
+translate = '''
+### BIGTREETECH Pi V1.2
+'''
+
+[[block]]
+key = "b49d645a1238eb67"
+type = "paragraph"
+origin = '''
+用 SKSM 的 USB-C 接口为上位机正常供电。五针接口的 5V-OUT 只用于应急供电。按图连接 PB0 和 PB1，PB2 留空。
+'''
+translate = '''
+Use the USB-C port on the SKSM to power the host during normal operation. The 5V-OUT pin on the five-pin connector supplies backup power only. Connect PB0 and PB1 as shown and leave PB2 disconnected.
+'''
+
+[[block]]
+key = "d031987246e310d9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-btt-pi.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-btt-pi.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "162bfebe950ee7e2"
+type = "paragraph"
+origin = '''
+使用带有 GPIO 关机选项的 BIGTREETECH 系统镜像时，先运行 `ls /boot/*[Ee]nv.txt` 查看启动配置文件名。若文件为 `BoardEnv.txt`，运行 `sudo nano /boot/BoardEnv.txt`。文件名的大小写以实际输出为准。若系统使用 `armbianEnv.txt`，请先确认镜像支持下列参数，避免新建无效文件。
+'''
+translate = '''
+On BIGTREETECH system images with GPIO shutdown support, run `ls /boot/*[Ee]nv.txt` to find the boot configuration file. For `BoardEnv.txt`, run `sudo nano /boot/BoardEnv.txt`. Match the capitalization shown in the command output. If the system uses `armbianEnv.txt`, check that the image supports the following parameters first. Avoid creating a file that the system will ignore.
+'''
+
+[[block]]
+key = "ec03e0711e88a040"
+type = "code"
+origin = '''
+```ini title="BoardEnv.txt"
+param_gpio_shutdown_pin=PC8
+param_gpio_shutdown_level=0
+```
+'''
+translate = '''
+```ini title="BoardEnv.txt"
+param_gpio_shutdown_pin=PC8
+param_gpio_shutdown_level=0
+```
+'''
+
+[[block]]
+key = "d33ac4eb39f1892c"
+type = "paragraph"
+origin = '''
+`PC8` 对应 PB1 所接的上位机引脚。`0` 表示在下降沿触发关机。
+'''
+translate = '''
+`PC8` is the host pin connected to PB1. A value of `0` triggers shutdown on a falling edge.
+'''
+
+[[block]]
+key = "79ef42b737f7a43e"
+type = "heading"
+origin = '''
+### BIGTREETECH Pi 2 V1.0.1
+'''
+translate = '''
+### BIGTREETECH Pi 2 V1.0.1
+'''
+
+[[block]]
+key = "bcdf6e824d9a938e"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{bcdf6e824d9a938e-ed37b17dd4de0d26}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{bcdf6e824d9a938e-ed37b17dd4de0d26}}
+
+:::
+'''
+
+[[block]]
+key = "bcdf6e824d9a938e-ed37b17dd4de0d26"
+type = "paragraph"
+origin = '''
+此接法要求使用 12 V 至 24 V 直流电源为 Pi 2 供电。请勿通过 USB-C 输入 5 V。若 SKSM 板内的 5 V 电压低于 4.9 V，电容可能持续充电，导致模块持续发热。
+'''
+translate = '''
+Power the Pi 2 from a 12 V to 24 V DC supply in this setup. Do not supply 5 V through USB-C. If the internal 5 V rail on the SKSM drops below 4.9 V, the capacitors may charge continuously and cause the module to heat up.
+'''
+
+[[block]]
+key = "bbd4507fd26ee64a"
+type = "paragraph"
+origin = '''
+下图的上半部分是 Pi 2 背面，下半部分是同一块板的正面。按图将 PB1 接至 40 针排针的第 40 脚（`GPIO4_C2`），将 PB2 接至背面的 RES 焊盘。
+'''
+translate = '''
+The top half of the diagram shows the back of the Pi 2. The bottom half shows the front of the same board. Connect PB1 to physical pin 40 on the 40-pin header (`GPIO4_C2`) and PB2 to the RES pad on the back.
+'''
+
+[[block]]
+key = "867d4ae51622d08a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-btt-pi-2.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-btt-pi-2.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "4658f5b26193b886"
+type = "paragraph"
+origin = '''
+运行 `sudo nano /boot/armbianEnv.txt`，启用以下设置。
+'''
+translate = '''
+Run `sudo nano /boot/armbianEnv.txt` and enable the following settings.
+'''
+
+[[block]]
+key = "173fbe5b49ba9542"
+type = "code"
+origin = '''
+```ini title="armbianEnv.txt"
+param_gpio_shutdown_pin=GPIO4_C2
+param_gpio_shutdown_level=0
+```
+'''
+translate = '''
+```ini title="armbianEnv.txt"
+param_gpio_shutdown_pin=GPIO4_C2
+param_gpio_shutdown_level=0
+```
+'''
+
+[[block]]
+key = "0b0a368d8f13dc9d"
+type = "heading"
+origin = '''
+### 树莓派 4B
+'''
+translate = '''
+### Raspberry Pi 4B
+'''
+
+[[block]]
+key = "61350fe998fe694c"
+type = "paragraph"
+origin = '''
+正常供电使用图中的 USB-C 连接，五针接口的 5V-OUT 仅用于应急供电。PB1 接 GPIO21（物理引脚 40）。PB2 是复位信号，接线前请核对树莓派的版本和复位焊盘。
+'''
+translate = '''
+Use the USB-C connection shown for normal power. The 5V-OUT pin on the five-pin connector supplies backup power only. Connect PB1 to GPIO21 (physical pin 40). PB2 carries the reset signal. Check your Raspberry Pi revision and identify the reset pad before wiring.
+'''
+
+[[block]]
+key = "7f178aa2e15d7f63"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-raspberry-pi.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-raspberry-pi.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "9b6e08a6d145b1c3"
+type = "paragraph"
+origin = '''
+在 Raspberry Pi OS 的启动配置文件中添加以下一行。较新系统通常使用 `/boot/firmware/config.txt`，旧系统通常使用 `/boot/config.txt`。也可以关机断电后将存储卡插入电脑，编辑启动分区中的 `config.txt`。
+'''
+translate = '''
+Add the following line to the Raspberry Pi OS boot configuration. Recent versions typically use `/boot/firmware/config.txt`. Older versions typically use `/boot/config.txt`. You can also shut down the host, disconnect power, insert the card into a computer, and edit `config.txt` on the boot partition.
+'''
+
+[[block]]
+key = "0264678c068ae682"
+type = "code"
+origin = '''
+```ini title="config.txt"
+dtoverlay=gpio-shutdown,gpio_pin=21
+```
+'''
+translate = '''
+```ini title="config.txt"
+dtoverlay=gpio-shutdown,gpio_pin=21
+```
+'''
+
+[[block]]
+key = "558a71819bfdc5db"
+type = "paragraph"
+origin = '''
+`gpio_pin=21` 使用 GPIO 编号。请勿将 PB1 接到物理引脚 21。
+'''
+translate = '''
+`gpio_pin=21` uses GPIO numbering. Do not connect PB1 to physical pin 21.
+'''
+
+[[block]]
+key = "d9a52c1c1856a8b5"
+type = "heading"
+origin = '''
+### Manta M8P V2.0
+'''
+translate = '''
+### Manta M8P V2.0
+'''
+
+[[block]]
+key = "c3b461690ad9e19d"
+type = "paragraph"
+origin = '''
+下图为 Manta M8P V2.0 的 40 针 GPIO 接线示例。图中 PB2 留空。请先确认计算模块型号和运行的系统镜像，按 PB1 实际连接的 GPIO 设置关机引脚。不同计算模块在同一排针位置上的 GPIO 名称可能不同。
+'''
+translate = '''
+This example uses the 40-pin GPIO header on the Manta M8P V2.0. PB2 is left disconnected. Identify the compute module and operating system image, then set the shutdown pin to the GPIO connected to PB1. GPIO names at the same header position can vary by compute module.
+'''
+
+[[block]]
+key = "b88e220760bb4eb7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sksm-manta.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-manta.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "fd42679f207f66a0"
+type = "heading"
+origin = '''
+## 上电与验证
+'''
+translate = '''
+## Power On and Verify
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc"
+type = "list"
+composite = true
+origin = '''
+{{f023d9ea6c21b9bc-731c8060a88218d3}}
+{{f023d9ea6c21b9bc-b7fca1221d9cb284}}
+{{f023d9ea6c21b9bc-07bd6d8328c03ab9}}
+{{f023d9ea6c21b9bc-ee86eb27b987daa1}}
+'''
+translate = '''
+{{f023d9ea6c21b9bc-731c8060a88218d3}}
+{{f023d9ea6c21b9bc-b7fca1221d9cb284}}
+{{f023d9ea6c21b9bc-07bd6d8328c03ab9}}
+{{f023d9ea6c21b9bc-ee86eb27b987daa1}}
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-731c8060a88218d3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f023d9ea6c21b9bc-731c8060a88218d3-2ce1f5d9cf0c7b1b}}
+'''
+translate = '''
+1. {{f023d9ea6c21b9bc-731c8060a88218d3-2ce1f5d9cf0c7b1b}}
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-731c8060a88218d3-2ce1f5d9cf0c7b1b"
+type = "paragraph"
+origin = '''
+在 nano 中按 `Ctrl+O`，按回车保存，再按 `Ctrl+X` 退出。执行 `sudo reboot` 使配置生效。若在电脑上编辑存储卡，请安全弹出后装回上位机再通电。
+'''
+translate = '''
+In nano, press `Ctrl+O`, then Enter to save. Press `Ctrl+X` to exit. Run `sudo reboot` to apply the settings. If you edited the card on a computer, eject it safely and reinstall it in the host before powering on.
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-b7fca1221d9cb284"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f023d9ea6c21b9bc-b7fca1221d9cb284-6faf3555fa2a48c0}}
+'''
+translate = '''
+2. {{f023d9ea6c21b9bc-b7fca1221d9cb284-6faf3555fa2a48c0}}
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-b7fca1221d9cb284-6faf3555fa2a48c0"
+type = "paragraph"
+origin = '''
+检查红色指示灯。电容完全放空时，上电约 15 秒后红灯才开始闪烁。充电时红灯闪烁，BAT 开始正常放电时红灯常亮。
+'''
+translate = '''
+Check the red LED. If the capacitors are fully discharged, the LED may take about 15 seconds to start flashing after power-on. It flashes during charging and stays on when the BAT output starts discharging normally.
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-07bd6d8328c03ab9"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f023d9ea6c21b9bc-07bd6d8328c03ab9-8aabbd5f2b4eeff0}}
+'''
+translate = '''
+3. {{f023d9ea6c21b9bc-07bd6d8328c03ab9-8aabbd5f2b4eeff0}}
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-07bd6d8328c03ab9-8aabbd5f2b4eeff0"
+type = "paragraph"
+origin = '''
+等待电容充电约 100 秒。确认打印机空闲，加热器已关闭，重要数据已保存。通过正常电源开关关闭打印机主电源，不要拔掉 SKSM 到上位机的线缆。
+'''
+translate = '''
+Allow about 100 seconds for charging. Make sure the printer is idle, the heaters are off, and you have saved important data. Turn off the main supply with the normal power switch. Leave the cables between the SKSM and host connected.
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-ee86eb27b987daa1"
+type = "listItem"
+composite = true
+origin = '''
+4. {{f023d9ea6c21b9bc-ee86eb27b987daa1-a06bd97f4afec96e}}
+'''
+translate = '''
+4. {{f023d9ea6c21b9bc-ee86eb27b987daa1-a06bd97f4afec96e}}
+'''
+
+[[block]]
+key = "f023d9ea6c21b9bc-ee86eb27b987daa1-a06bd97f4afec96e"
+type = "paragraph"
+origin = '''
+确认上位机在应急供电期间开始关机。待应急供电结束后恢复主电源，启动上位机并检查上一次关机记录。使用 systemd 且保留历史日志时，可运行 `journalctl -b -1 -e` 查看上次启动周期末尾的日志。
+'''
+translate = '''
+Check that the host starts shutting down while backup power is available. Once backup power ends, restore main power, start the host, and check the previous shutdown log. On systems that use systemd and retain logs across boots, run `journalctl -b -1 -e` to view the last entries from the previous boot.
+'''
+
+[[block]]
+key = "73b45885ed92f2ea"
+type = "heading"
+origin = '''
+## 故障排查
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "4ef92d1f0c3f55d3"
+type = "table"
+origin = '''
+| 现象 | 检查方法 |
+| --- | --- |
+| 断电后上位机立即掉电 | 检查电容是否已充电，5V-OUT 和 GND 是否接好，外接设备负载是否过大。 |
+| 上位机仍有供电但未关机 | 检查 PB1 接线和 GPIO 编号，确认使用了正确的启动配置文件并已重启。 |
+| 短暂停电后上位机停在待机状态 | 若未连接 PB2 或上位机不支持复位，请手动重启上位机。 |
+| Pi 2 搭配 SKSM 时模块持续发热 | 断电并核对供电方式。确认 Pi 2 由 12 V 至 24 V 直流电源供电。 |
+'''
+translate = '''
+| Symptom | What to check |
+| --- | --- |
+| The host loses power immediately | Check the capacitor charge, the 5V-OUT and GND connections, and the load from attached devices. |
+| The host stays powered but does not shut down | Check the PB1 wiring and GPIO number. Verify that you edited the correct boot configuration file and rebooted. |
+| The host stays in standby after a brief outage | Restart the host manually if PB2 is disconnected or the host does not support reset. |
+| The module keeps heating up with a Pi 2 | Disconnect power and check that the Pi 2 uses a 12 V to 24 V DC supply. |
+'''

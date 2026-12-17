@@ -1,0 +1,375 @@
+[metadata]
+
+[[block]]
+key = "25d4a93239b14fea"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: ADXL345 V2.0 的安装孔位，传感器引脚和 USB 接线方法
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Mounting holes, sensor pinout, and USB wiring for the ADXL345 V2.0
+---
+'''
+
+[[block]]
+key = "1611a47191f7c67d"
+type = "heading"
+origin = '''
+# ADXL345 硬件
+'''
+translate = '''
+# ADXL345 Hardware
+'''
+
+[[block]]
+key = "315c24abe8051454"
+type = "heading"
+origin = '''
+## 外观尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "62ddb75b4676bc25"
+type = "paragraph"
+origin = '''
+图中尺寸单位为 mm。两个直径为 3.2 mm 的安装孔中心距为 15.5 mm。
+'''
+translate = '''
+All dimensions are in mm. The two 3.2 mm mounting holes are 15.5 mm apart, measured center to center.
+'''
+
+[[block]]
+key = "fb137c7ba2cc9b3a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-dimensions.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-dimensions.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "3cf59f7ae2741b67"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{3cf59f7ae2741b67-6bae1cd0cb4fe5a5}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{3cf59f7ae2741b67-6bae1cd0cb4fe5a5}}
+
+:::
+'''
+
+[[block]]
+key = "3cf59f7ae2741b67-6bae1cd0cb4fe5a5"
+type = "paragraph"
+origin = '''
+[ADXL345 V2.0 (STEP)](<https://github.com/bigtreetech/ADXL345/blob/master/3D/BIGTREETECH%20ADXL345%20V2.0.step>)
+'''
+translate = '''
+[ADXL345 V2.0 (STEP)](<https://github.com/bigtreetech/ADXL345/blob/master/3D/BIGTREETECH%20ADXL345%20V2.0.step>)
+'''
+
+[[block]]
+key = "732a6bc30f7f35f8"
+type = "heading"
+origin = '''
+## Pinout
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "5b5d805ef19dfd06"
+type = "paragraph"
+origin = '''
+下图标出了传感器和 BOOT 按键的位置。记录安装后板上 X 轴和 Y 轴箭头的方向，配置 `axes_map` 时会用到。
+'''
+translate = '''
+The diagram shows the sensor and the BOOT button. Note the directions of the X and Y arrows on the installed module. You will need them to set `axes_map`.
+'''
+
+[[block]]
+key = "70b9a873614e2313"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-pinout.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-pinout.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "df972d6653d23e7b"
+type = "paragraph"
+origin = '''
+下表是模块内部的 SPI 连接。使用 USB 时，无需将这些引脚接到上位机。
+'''
+translate = '''
+The table shows the SPI connections inside the module. When using USB, you do not need to wire these pins to the host.
+'''
+
+[[block]]
+key = "873a4c6fa7710c5d"
+type = "table"
+origin = '''
+| 信号 | RP2040 引脚 |
+| --- | --- |
+| MISO | GPIO8 |
+| CS | GPIO9 |
+| SCK | GPIO10 |
+| MOSI | GPIO11 |
+'''
+translate = '''
+| Signal | RP2040 pin |
+| --- | --- |
+| MISO | GPIO8 |
+| CS | GPIO9 |
+| SCK | GPIO10 |
+| MOSI | GPIO11 |
+'''
+
+[[block]]
+key = "cea62bd238abf6df"
+type = "paragraph"
+origin = '''
+V2.0.1 还将 INT1 接到 GPIO4，INT2 接到 GPIO3。常规共振测量无需配置这两个中断引脚。
+'''
+translate = '''
+V2.0.1 also connects INT1 to GPIO4 and INT2 to GPIO3. Standard resonance measurements do not require either interrupt pin.
+'''
+
+[[block]]
+key = "338742fc7fabbcff"
+type = "heading"
+origin = '''
+## 安装模块
+'''
+translate = '''
+## Mount the Module
+'''
+
+[[block]]
+key = "ff690fee70cd7925"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ff690fee70cd7925-87ebd8ac9c9e37ca}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ff690fee70cd7925-87ebd8ac9c9e37ca}}
+
+:::
+'''
+
+[[block]]
+key = "ff690fee70cd7925-87ebd8ac9c9e37ca"
+type = "paragraph"
+origin = '''
+安装前请关闭加热器，等待热端和热床完全冷却并断开电源。避免螺钉压到板上元件。固定好线缆，确保打印头和热床在整个行程内都能自由移动。
+'''
+translate = '''
+Turn off the heaters, let the hotend and bed cool completely, and disconnect power before mounting the module. Keep the screws clear of board components. Secure the cable so the toolhead and bed can move freely over their full travel.
+'''
+
+[[block]]
+key = "2b31822d64eb4f3a"
+type = "paragraph"
+origin = '''
+如果打印头沿 X 轴和 Y 轴移动，请将模块牢固地固定在打印头上。如果热床沿 Y 轴移动，测量 X 轴时将模块固定在打印头上，测量 Y 轴时改装到热床上。
+'''
+translate = '''
+If the toolhead moves along both X and Y, mount the module firmly on the toolhead. If the bed moves along Y, mount the module on the toolhead for X measurements and move it to the bed for Y measurements.
+'''
+
+[[block]]
+key = "c42ffb4af1066ecb"
+type = "heading"
+origin = '''
+### 侧面支架
+'''
+translate = '''
+### Side bracket
+'''
+
+[[block]]
+key = "cd787cffa8c74aac"
+type = "paragraph"
+origin = '''
+下图以 Voron 打印头为例。用两颗螺钉将模块固定在侧面支架上，确认模块不会晃动。
+'''
+translate = '''
+This example shows a Voron toolhead. Fasten the module to the side bracket with two screws and check that it cannot move.
+'''
+
+[[block]]
+key = "eb14c6b9fbd9cc9a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-side-mount.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-side-mount.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "58af59188360eeaa"
+type = "heading"
+origin = '''
+### 加热块安装
+'''
+translate = '''
+### Heater block
+'''
+
+[[block]]
+key = "622b7fdc26d977fc"
+type = "paragraph"
+origin = '''
+仅在孔位匹配且热端冷却时使用此方式。按图放置垫片和螺钉。测量期间保持加热器关闭，重新加热前必须拆下模块和安装附件。
+'''
+translate = '''
+Use this method only if the holes line up and the hotend is cold. Fit the spacers and screw as shown. Keep the heater off during measurements. Remove the module and its mounting hardware before heating the hotend again.
+'''
+
+[[block]]
+key = "d02bac1fcd54d6e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-heater-block-mount.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-heater-block-mount.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "6252c6d8a90c9454"
+type = "heading"
+origin = '''
+## 连接 Klipper Host
+'''
+translate = '''
+## Connect to the Klipper Host
+'''
+
+[[block]]
+key = "d948ac3d46fbfb36"
+type = "paragraph"
+origin = '''
+选择一种 USB 连接方式。首次刷写前请先阅读 [ADXL345 固件配置](./adxl345-firmware.mdx)，以便在接通 USB 时按住 BOOT 按键。
+'''
+translate = '''
+Choose one USB connection method. Before flashing for the first time, read [ADXL345 Firmware Configuration](./adxl345-firmware.mdx) so you know when to hold BOOT while connecting USB.
+'''
+
+[[block]]
+key = "fc028dee6f66fca5"
+type = "heading"
+origin = '''
+### 使用上位机的 USB 接口
+'''
+translate = '''
+### USB port on the host
+'''
+
+[[block]]
+key = "ae15d2d49298ab8c"
+type = "paragraph"
+origin = '''
+用支持数据传输的 USB 线将模块的 USB-C 接口接到上位机的 USB 主机端口。下图以 BIGTREETECH Pi V1.2 为例，BIGTREETECH Pi 2 和树莓派也可使用 USB 主机端口。
+'''
+translate = '''
+Connect the USB-C port on the module to a USB host port with a data cable. The example shows a BIGTREETECH Pi V1.2. You can also use a USB host port on a BIGTREETECH Pi 2 or Raspberry Pi.
+'''
+
+[[block]]
+key = "81d2b511ba9419a1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-pi-usb.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-pi-usb.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "e828f2b5d3422b08"
+type = "heading"
+origin = '''
+### 使用 Manta 的 USB 接口
+'''
+translate = '''
+### USB port on a Manta board
+'''
+
+[[block]]
+key = "d21c8c81b1f01d14"
+type = "paragraph"
+origin = '''
+下图以 Manta M8P 为例。使用 M5P 或 M4P 时，请先确认所用 USB 端口连接到运行 Klipper 的计算模块。
+'''
+translate = '''
+The example shows a Manta M8P. On an M5P or M4P, check that the USB port connects to the compute module running Klipper.
+'''
+
+[[block]]
+key = "64526766e258c392"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-manta-usb.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-manta-usb.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "bcba7659d0b17750"
+type = "heading"
+origin = '''
+### 使用 USB 焊盘
+'''
+translate = '''
+### USB solder pads
+'''
+
+[[block]]
+key = "8e3f12898fee1680"
+type = "paragraph"
+origin = '''
+如果需要直接焊线，请断开主电源和 USB，按图将模块背面的 DP 接到 Manta M8P 的 D+，DM 接到 D-。GND 接 GND，5V 接 5V。通电前检查有无短路。使用焊盘时请勿同时连接模块的 USB-C 接口。
+'''
+translate = '''
+Disconnect the main power supply and USB before soldering. Connect DP and DM on the back of the module to D+ and D- on the Manta M8P, respectively. Connect GND to GND and 5V to 5V. Check for shorts before applying power. Leave the USB-C port on the module disconnected when using the pads.
+'''
+
+[[block]]
+key = "5fb06fed0379cb4a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-manta-pads.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-manta-pads.webp').default} width="85%"/>
+'''

@@ -1,0 +1,144 @@
+---
+sidebar_position: 5
+description: Power, wiring, and automatic host shutdown settings for the SKSM V1.0 power loss protection module
+---
+
+# SKSM
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-title.webp').default} width="35%" class="right-image"/>
+
+## Overview
+
+The SKSM V1.0 works with Klipper printers powered by 12 V to 24 V DC. When the main supply fails, the supercapacitors briefly power the host while the module signals it to shut down. This gives the host time to write data to storage and shut down.
+
+The SKSM protects the host. It cannot keep the heaters or motors running during an outage or automatically resume a print when power returns.
+
+</div>
+
+## Specifications
+
+| Parameter | SKSM V1.0 |
+| --- | --- |
+| PCB dimensions | $51.5 \times 40\,\mathrm{mm}$ |
+| Input voltage | 12 V to 24 V DC |
+| USB output | 5 V / 2 A |
+| BAT backup output | 5 V / 2 A |
+| Supercapacitors | 2, rated at 2.7 V / 20 F each |
+| Charging time | About 100 seconds from power-on |
+| Discharge time at 5 W | About 13 seconds |
+
+At a load of 5 V / 1 A, the module can maintain its output for up to about 15 seconds. Actual runtime depends on the load and capacitor charge. Check that the host can shut down within the available time under your operating conditions.
+
+## Dimensions and Mounting
+
+The drawing shows the PCB outline. Allow extra clearance for the capacitors and wiring.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-dimensions.webp').default} width="45%"/>
+
+:::info[STEP Model]
+
+[SKSM V1.0 (STEP)](<https://github.com/bigtreetech/SKSM/blob/master/3D/BIGTREETECH%20SKSM%20V1.0.step>)
+
+[DIN rail mount and assembly instructions](https://github.com/bigtreetech/SKSM/tree/master/3D/mounts)
+
+:::
+
+## Power and Connectors
+
+:::warning
+
+Disconnect the main supply and USB and wait for the backup output to turn off before wiring. Check polarity before applying power. Connect only 12 V to 24 V DC to the green terminal block. Never apply this voltage to a 5 V pin on the host.
+
+:::
+
+This is the top of the module. Connect the printer DC supply to the green terminal block on the left. The five-pin connector and USB-C port are on the right.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-top.webp').default} width="55%"/>
+
+This is the underside of the module. Check the pin order on the 2.54 mm XH five-pin connector against the board markings. The table shows signal directions from the perspective of the SKSM.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-pinout.webp').default} width="55%"/>
+
+| Pin | Direction | Function |
+| --- | --- | --- |
+| 5V-OUT | Output | Briefly supplies 5 V to the host after power loss |
+| GND | Ground | Common ground with the host |
+| PB0 | Input | Receives a high logic level from the host |
+| PB1 | Output | Goes low on power loss to signal the host to shut down |
+| PB2 | Output | Goes low to reset a compatible host if main power returns while backup power is active |
+
+## Wiring and System Configuration
+
+Use the diagram and settings for your host. Finish wiring before switching on power, then connect to the host over SSH. Back up the existing configuration file first. If the settings are already present, uncomment and edit those lines. Keep other settings intact.
+
+### BIGTREETECH Pi V1.2
+
+Use the USB-C port on the SKSM to power the host during normal operation. The 5V-OUT pin on the five-pin connector supplies backup power only. Connect PB0 and PB1 as shown and leave PB2 disconnected.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-btt-pi.webp').default} width="55%"/>
+
+On BIGTREETECH system images with GPIO shutdown support, run `ls /boot/*[Ee]nv.txt` to find the boot configuration file. For `BoardEnv.txt`, run `sudo nano /boot/BoardEnv.txt`. Match the capitalization shown in the command output. If the system uses `armbianEnv.txt`, check that the image supports the following parameters first. Avoid creating a file that the system will ignore.
+
+```ini title="BoardEnv.txt"
+param_gpio_shutdown_pin=PC8
+param_gpio_shutdown_level=0
+```
+
+`PC8` is the host pin connected to PB1. A value of `0` triggers shutdown on a falling edge.
+
+### BIGTREETECH Pi 2 V1.0.1
+
+:::warning
+
+Power the Pi 2 from a 12 V to 24 V DC supply in this setup. Do not supply 5 V through USB-C. If the internal 5 V rail on the SKSM drops below 4.9 V, the capacitors may charge continuously and cause the module to heat up.
+
+:::
+
+The top half of the diagram shows the back of the Pi 2. The bottom half shows the front of the same board. Connect PB1 to physical pin 40 on the 40-pin header (`GPIO4_C2`) and PB2 to the RES pad on the back.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-btt-pi-2.webp').default} width="65%"/>
+
+Run `sudo nano /boot/armbianEnv.txt` and enable the following settings.
+
+```ini title="armbianEnv.txt"
+param_gpio_shutdown_pin=GPIO4_C2
+param_gpio_shutdown_level=0
+```
+
+### Raspberry Pi 4B
+
+Use the USB-C connection shown for normal power. The 5V-OUT pin on the five-pin connector supplies backup power only. Connect PB1 to GPIO21 (physical pin 40). PB2 carries the reset signal. Check your Raspberry Pi revision and identify the reset pad before wiring.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-raspberry-pi.webp').default} width="60%"/>
+
+Add the following line to the Raspberry Pi OS boot configuration. Recent versions typically use `/boot/firmware/config.txt`. Older versions typically use `/boot/config.txt`. You can also shut down the host, disconnect power, insert the card into a computer, and edit `config.txt` on the boot partition.
+
+```ini title="config.txt"
+dtoverlay=gpio-shutdown,gpio_pin=21
+```
+
+`gpio_pin=21` uses GPIO numbering. Do not connect PB1 to physical pin 21.
+
+### Manta M8P V2.0
+
+This example uses the 40-pin GPIO header on the Manta M8P V2.0. PB2 is left disconnected. Identify the compute module and operating system image, then set the shutdown pin to the GPIO connected to PB1. GPIO names at the same header position can vary by compute module.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/sksm/img/sksm-manta.webp').default} width="80%"/>
+
+## Power On and Verify
+
+1. In nano, press `Ctrl+O`, then Enter to save. Press `Ctrl+X` to exit. Run `sudo reboot` to apply the settings. If you edited the card on a computer, eject it safely and reinstall it in the host before powering on.
+2. Check the red LED. If the capacitors are fully discharged, the LED may take about 15 seconds to start flashing after power-on. It flashes during charging and stays on when the BAT output starts discharging normally.
+3. Allow about 100 seconds for charging. Make sure the printer is idle, the heaters are off, and you have saved important data. Turn off the main supply with the normal power switch. Leave the cables between the SKSM and host connected.
+4. Check that the host starts shutting down while backup power is available. Once backup power ends, restore main power, start the host, and check the previous shutdown log. On systems that use systemd and retain logs across boots, run `journalctl -b -1 -e` to view the last entries from the previous boot.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The host loses power immediately | Check the capacitor charge, the 5V-OUT and GND connections, and the load from attached devices. |
+| The host stays powered but does not shut down | Check the PB1 wiring and GPIO number. Verify that you edited the correct boot configuration file and rebooted. |
+| The host stays in standby after a brief outage | Restart the host manually if PB2 is disconnected or the host does not support reset. |
+| The module keeps heating up with a Pi 2 | Disconnect power and check that the Pi 2 uses a 12 V to 24 V DC supply. |

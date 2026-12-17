@@ -1,0 +1,122 @@
+---
+sidebar_position: 3
+description: 为 ADXL345 V2.0 编译和刷写 Klipper 固件，验证连接并校准输入整形
+---
+
+# ADXL345 固件配置
+
+以下步骤适用于通过 USB 连接的 ADXL345 V2.0。请先按 [硬件安装说明](./adxl345-hardware.mdx) 固定模块。编译和刷写命令在上位机的 SSH 终端执行，测量和校准命令在 Mainsail 或 Fluidd 的控制台执行。
+
+## 编译 Klipper 固件
+
+连接到运行 Klipper 的上位机。如果此目录还用于编译打印机主板固件，请先备份原有的 `.config` 文件。
+
+```bash
+cd ~/klipper
+make menuconfig
+```
+
+按下表选择模块的编译选项。启用低级配置后才能看到 Flash 芯片选项。
+
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication Interface | USBSERIAL |
+
+<ImageView src={require('./img/adxl345-menuconfig.webp').default} width="85%"/>
+
+按 `Q` 退出，按 `Y` 保存，再执行以下命令。编译成功后会生成 `out/klipper.uf2`。
+
+```bash
+make
+```
+
+## 写入固件
+
+1. 断开模块的 USB 连接。按住 BOOT 按键，将模块接到上位机，再松开按键。
+2. 在 SSH 终端运行 `lsusb`。确认出现 `2e8a:0003`，表示 RP2040 已进入 USB 启动模式。若有多个相同 ID 的设备，请先断开其他待刷写设备。
+3. 在 `~/klipper` 目录执行以下命令。
+
+    ```bash
+    make flash FLASH_DEVICE=2e8a:0003
+    ```
+
+4. 等待模块重启后，列出 USB 串口。记录插入该模块后新增的完整路径。
+
+    ```bash
+    ls /dev/serial/by-id/
+    ```
+
+后续更新时，若模块已运行 Klipper，可将刷写命令中的 `2e8a:0003` 替换为该模块的完整串口路径。若无法进入启动模式，请重新按住 BOOT 连接 USB。
+
+## 配置 Klipper
+
+在 `printer.cfg` 所在目录创建 `adxl345.cfg`，将以下内容写入文件。也可以使用 [BIGTREETECH 示例配置](https://github.com/bigtreetech/ADXL345/blob/master/Firmware/sample-bigtreetech-adxl345-v2.0.cfg)，两种方式任选其一。
+
+```klipper_cfg title="adxl345.cfg"
+[mcu btt_adxl345]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[adxl345]
+cs_pin: btt_adxl345:gpio9
+spi_bus: spi1_gpio8_gpio11_gpio10
+axes_map: -x,-y,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: adxl345
+```
+
+保存前请核对以下三项。
+
+- `serial` 必须替换为上一步记录的模块串口路径。
+- `axes_map` 依次填写打印机 X，Y 和 Z 正方向对应的传感器轴。若打印机 X 正方向与模块 Y 轴箭头相反，第一项填 `-y`。每次改变安装方向后都要重新核对。
+- `probe_points` 是测量位置的 X，Y 和 Z 坐标，单位为 mm。请选择靠近打印区域中心且喷嘴与热床之间有足够间距的可达位置。
+
+在 `printer.cfg` 中加入以下一行。若使用下载的配置，请将文件名改为实际保存的名称。已有同名配置段时，请先合并设置，避免重复定义。
+
+```klipper_cfg title="printer.cfg"
+[include adxl345.cfg]
+```
+
+保存并执行 `RESTART`。
+
+## 验证连接
+
+保持打印机静止，在控制台依次执行以下命令。
+
+```gcode
+ACCELEROMETER_QUERY
+MEASURE_AXES_NOISE
+```
+
+第一条命令应返回三个轴的加速度值。第二条命令会报告各轴的噪声。若没有读数或噪声明显偏高，请先检查模块固定情况和 USB 连接。
+
+## 校准输入整形
+
+:::warning
+
+校准会使打印机强烈振动。请清空运动范围，确认螺钉紧固且线缆不会被拉扯。出现碰撞或部件松动时立即停止测试。
+
+:::
+
+1. 在 SSH 终端运行 `~/klippy-env/bin/python -c "import numpy"`。若提示缺少 NumPy，请按 [Klipper 软件安装说明](https://www.klipper3d.org/Measuring_Resonances.html#software-installation) 为实际使用的 Python 环境安装依赖。
+2. 确认模块不会妨碍探针或喷嘴接触热床，然后在打印机控制台执行 `G28` 归零。
+3. 确认模块固定在打印头上，执行 `SHAPER_CALIBRATE AXIS=X`。等待测试结束并查看推荐参数，确认后执行 `SAVE_CONFIG`。Klipper 会保存结果并重启。
+4. 如果热床沿 Y 轴移动，请断电后将模块移到热床，重新核对 `axes_map` 并验证连接。若打印头沿 Y 轴移动，保持原安装位置。
+5. 再次归零，执行 `SHAPER_CALIBRATE AXIS=Y`。确认结果后执行 `SAVE_CONFIG`。
+
+`SAVE_CONFIG` 不会自动修改 `max_accel`。如果需要拆除模块，请在 `printer.cfg` 中注释掉对应的 `include` 行，保留已保存的输入整形参数。执行 `RESTART` 后再断电拆除模块。
+
+## 故障排查
+
+| 现象 | 检查方法 |
+| --- | --- |
+| `lsusb` 找不到 `2e8a:0003` | 确认使用 USB 数据线，按住 BOOT 后再连接模块。 |
+| 无法连接 `btt_adxl345` | 核对串口路径。若已拆除模块，检查是否仍加载模块配置。 |
+| `Invalid adxl345 id` | 核对片选引脚和 SPI 总线名称，确认模块固件与上位机的 Klipper 版本匹配。 |
+| 测量时报坐标越界 | 检查是否已归零，并将 `probe_points` 改为实际行程内的坐标。 |

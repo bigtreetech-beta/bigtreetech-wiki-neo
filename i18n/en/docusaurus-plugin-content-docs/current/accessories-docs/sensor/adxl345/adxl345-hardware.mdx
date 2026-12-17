@@ -1,0 +1,79 @@
+---
+sidebar_position: 2
+description: Mounting holes, sensor pinout, and USB wiring for the ADXL345 V2.0
+---
+
+# ADXL345 Hardware
+
+## Dimensions
+
+All dimensions are in mm. The two 3.2 mm mounting holes are 15.5 mm apart, measured center to center.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-dimensions.webp').default} width="75%"/>
+
+:::info[STEP Model]
+
+[ADXL345 V2.0 (STEP)](<https://github.com/bigtreetech/ADXL345/blob/master/3D/BIGTREETECH%20ADXL345%20V2.0.step>)
+
+:::
+
+## Pinout
+
+The diagram shows the sensor and the BOOT button. Note the directions of the X and Y arrows on the installed module. You will need them to set `axes_map`.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-pinout.webp').default} width="75%"/>
+
+The table shows the SPI connections inside the module. When using USB, you do not need to wire these pins to the host.
+
+| Signal | RP2040 pin |
+| --- | --- |
+| MISO | GPIO8 |
+| CS | GPIO9 |
+| SCK | GPIO10 |
+| MOSI | GPIO11 |
+
+V2.0.1 also connects INT1 to GPIO4 and INT2 to GPIO3. Standard resonance measurements do not require either interrupt pin.
+
+## Mount the Module
+
+:::warning
+
+Turn off the heaters, let the hotend and bed cool completely, and disconnect power before mounting the module. Keep the screws clear of board components. Secure the cable so the toolhead and bed can move freely over their full travel.
+
+:::
+
+If the toolhead moves along both X and Y, mount the module firmly on the toolhead. If the bed moves along Y, mount the module on the toolhead for X measurements and move it to the bed for Y measurements.
+
+### Side bracket
+
+This example shows a Voron toolhead. Fasten the module to the side bracket with two screws and check that it cannot move.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-side-mount.webp').default} width="55%"/>
+
+### Heater block
+
+Use this method only if the holes line up and the hotend is cold. Fit the spacers and screw as shown. Keep the heater off during measurements. Remove the module and its mounting hardware before heating the hotend again.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-heater-block-mount.webp').default} width="45%"/>
+
+## Connect to the Klipper Host
+
+Choose one USB connection method. Before flashing for the first time, read [ADXL345 Firmware Configuration](./adxl345-firmware.mdx) so you know when to hold BOOT while connecting USB.
+
+### USB port on the host
+
+Connect the USB-C port on the module to a USB host port with a data cable. The example shows a BIGTREETECH Pi V1.2. You can also use a USB host port on a BIGTREETECH Pi 2 or Raspberry Pi.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-pi-usb.webp').default} width="85%"/>
+
+### USB port on a Manta board
+
+The example shows a Manta M8P. On an M5P or M4P, check that the USB port connects to the compute module running Klipper.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-manta-usb.webp').default} width="85%"/>
+
+### USB solder pads
+
+Disconnect the main power supply and USB before soldering. Connect DP and DM on the back of the module to D+ and D- on the Manta M8P, respectively. Connect GND to GND and 5V to 5V. Check for shorts before applying power. Leave the USB-C port on the module disconnected when using the pads.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-manta-pads.webp').default} width="85%"/>

@@ -1,0 +1,79 @@
+---
+sidebar_position: 2
+description: ADXL345 V2.0 的安装孔位，传感器引脚和 USB 接线方法
+---
+
+# ADXL345 硬件
+
+## 外观尺寸
+
+图中尺寸单位为 mm。两个直径为 3.2 mm 的安装孔中心距为 15.5 mm。
+
+<ImageView src={require('./img/adxl345-dimensions.webp').default} width="75%"/>
+
+:::info[STEP 模型]
+
+[ADXL345 V2.0 (STEP)](<https://github.com/bigtreetech/ADXL345/blob/master/3D/BIGTREETECH%20ADXL345%20V2.0.step>)
+
+:::
+
+## Pinout
+
+下图标出了传感器和 BOOT 按键的位置。记录安装后板上 X 轴和 Y 轴箭头的方向，配置 `axes_map` 时会用到。
+
+<ImageView src={require('./img/adxl345-pinout.webp').default} width="75%"/>
+
+下表是模块内部的 SPI 连接。使用 USB 时，无需将这些引脚接到上位机。
+
+| 信号 | RP2040 引脚 |
+| --- | --- |
+| MISO | GPIO8 |
+| CS | GPIO9 |
+| SCK | GPIO10 |
+| MOSI | GPIO11 |
+
+V2.0.1 还将 INT1 接到 GPIO4，INT2 接到 GPIO3。常规共振测量无需配置这两个中断引脚。
+
+## 安装模块
+
+:::warning
+
+安装前请关闭加热器，等待热端和热床完全冷却并断开电源。避免螺钉压到板上元件。固定好线缆，确保打印头和热床在整个行程内都能自由移动。
+
+:::
+
+如果打印头沿 X 轴和 Y 轴移动，请将模块牢固地固定在打印头上。如果热床沿 Y 轴移动，测量 X 轴时将模块固定在打印头上，测量 Y 轴时改装到热床上。
+
+### 侧面支架
+
+下图以 Voron 打印头为例。用两颗螺钉将模块固定在侧面支架上，确认模块不会晃动。
+
+<ImageView src={require('./img/adxl345-side-mount.webp').default} width="55%"/>
+
+### 加热块安装
+
+仅在孔位匹配且热端冷却时使用此方式。按图放置垫片和螺钉。测量期间保持加热器关闭，重新加热前必须拆下模块和安装附件。
+
+<ImageView src={require('./img/adxl345-heater-block-mount.webp').default} width="45%"/>
+
+## 连接 Klipper Host
+
+选择一种 USB 连接方式。首次刷写前请先阅读 [ADXL345 固件配置](./adxl345-firmware.mdx)，以便在接通 USB 时按住 BOOT 按键。
+
+### 使用上位机的 USB 接口
+
+用支持数据传输的 USB 线将模块的 USB-C 接口接到上位机的 USB 主机端口。下图以 BIGTREETECH Pi V1.2 为例，BIGTREETECH Pi 2 和树莓派也可使用 USB 主机端口。
+
+<ImageView src={require('./img/adxl345-pi-usb.webp').default} width="85%"/>
+
+### 使用 Manta 的 USB 接口
+
+下图以 Manta M8P 为例。使用 M5P 或 M4P 时，请先确认所用 USB 端口连接到运行 Klipper 的计算模块。
+
+<ImageView src={require('./img/adxl345-manta-usb.webp').default} width="85%"/>
+
+### 使用 USB 焊盘
+
+如果需要直接焊线，请断开主电源和 USB，按图将模块背面的 DP 接到 Manta M8P 的 D+，DM 接到 D-。GND 接 GND，5V 接 5V。通电前检查有无短路。使用焊盘时请勿同时连接模块的 USB-C 接口。
+
+<ImageView src={require('./img/adxl345-manta-pads.webp').default} width="85%"/>

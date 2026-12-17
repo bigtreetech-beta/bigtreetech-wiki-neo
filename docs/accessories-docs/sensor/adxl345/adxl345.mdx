@@ -1,0 +1,41 @@
+---
+sidebar_position: 1
+description: ADXL345 V2.0 USB 加速度计的技术规格与 Klipper 共振测量指南
+---
+
+# ADXL345 V2.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/adxl345-title.webp').default} width="35%" class="right-image"/>
+
+## 简介
+
+ADXL345 V2.0 是一款用于 Klipper 输入整形校准的三轴加速度计模块。将模块固定在打印头或热床上，Klipper 即可测量对应运动轴的共振并推荐输入整形参数。
+
+板载 RP2040 通过 SPI 读取加速度计数据，再通过 USB 传给上位机。USB 接口带有静电保护，板上还配有 BOOT 按键和 USB 焊盘。
+
+</div>
+
+## 硬件规格
+
+| 参数 | ADXL345 V2.0 |
+| --- | --- |
+| 电路板尺寸 | $33.25 \times 15.5\,\mathrm{mm}$ |
+| 微控制器 | RP2040，双核 Arm Cortex-M0+，133 MHz |
+| 输入电压 | 5 V DC |
+| 逻辑电压 | 3.3 V DC |
+| 上位机接口 | USB 2.0 |
+| 传感器 | ADXL345，4 线 SPI |
+| 全分辨率模式下的比例因子 | 3.9 mg/LSB |
+| 传感器输出数据速率 | 0.1 Hz 至 3200 Hz |
+| 传感器工作温度 | $-40\,^\circ\mathrm{C}$ 至 $+85\,^\circ\mathrm{C}$ |
+| 支持的固件 | Klipper |
+
+<DocCardList />

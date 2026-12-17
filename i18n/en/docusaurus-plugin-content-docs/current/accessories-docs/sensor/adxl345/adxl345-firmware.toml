@@ -1,0 +1,725 @@
+[metadata]
+
+[[block]]
+key = "aaa6fe0033687b83"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 为 ADXL345 V2.0 编译和刷写 Klipper 固件，验证连接并校准输入整形
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Build and flash Klipper for the ADXL345 V2.0, verify the connection, and calibrate input shaping
+---
+'''
+
+[[block]]
+key = "63d2abf3f04647ee"
+type = "heading"
+origin = '''
+# ADXL345 固件配置
+'''
+translate = '''
+# ADXL345 Firmware Configuration
+'''
+
+[[block]]
+key = "a733a6bed445c979"
+type = "paragraph"
+origin = '''
+以下步骤适用于通过 USB 连接的 ADXL345 V2.0。请先按 [硬件安装说明](./adxl345-hardware.mdx) 固定模块。编译和刷写命令在上位机的 SSH 终端执行，测量和校准命令在 Mainsail 或 Fluidd 的控制台执行。
+'''
+translate = '''
+These steps apply to an ADXL345 V2.0 connected over USB. Mount the module as described in the [hardware guide](./adxl345-hardware.mdx). Run build and flash commands in an SSH terminal on the host. Run measurement and calibration commands in the Mainsail or Fluidd console.
+'''
+
+[[block]]
+key = "3d10ffd24956545e"
+type = "heading"
+origin = '''
+## 编译 Klipper 固件
+'''
+translate = '''
+## Build Klipper Firmware
+'''
+
+[[block]]
+key = "0b5c3e807efb6275"
+type = "paragraph"
+origin = '''
+连接到运行 Klipper 的上位机。如果此目录还用于编译打印机主板固件，请先备份原有的 `.config` 文件。
+'''
+translate = '''
+Connect to the host running Klipper. If you also build firmware for the printer mainboard in this directory, back up the existing `.config` file first.
+'''
+
+[[block]]
+key = "e4d0640398e3e528"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make menuconfig
+```
+'''
+
+[[block]]
+key = "b69f9d1b49fb2934"
+type = "paragraph"
+origin = '''
+按下表选择模块的编译选项。启用低级配置后才能看到 Flash 芯片选项。
+'''
+translate = '''
+Select the settings below. Enable the extra low-level configuration options to display the flash chip setting.
+'''
+
+[[block]]
+key = "d8c6c2c354e66345"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Enable extra low-level configuration options | 启用 |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication Interface | USBSERIAL |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enabled |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication Interface | USBSERIAL |
+'''
+
+[[block]]
+key = "9d3d24184bdc106e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-menuconfig.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-menuconfig.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "aa70c399380704c5"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，再执行以下命令。编译成功后会生成 `out/klipper.uf2`。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save. Run the following command. A successful build produces `out/klipper.uf2`.
+'''
+
+[[block]]
+key = "cdb4e1b7da7966f7"
+type = "code"
+origin = '''
+```bash
+make
+```
+'''
+translate = '''
+```bash
+make
+```
+'''
+
+[[block]]
+key = "eb6604a4391e6abd"
+type = "heading"
+origin = '''
+## 写入固件
+'''
+translate = '''
+## Flash the Firmware
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89"
+type = "list"
+composite = true
+origin = '''
+{{c7ee377d1cd5ca89-cb33646423dddd58}}
+{{c7ee377d1cd5ca89-35390909366108da}}
+{{c7ee377d1cd5ca89-09d50814a03ce15f}}
+
+{{c7ee377d1cd5ca89-e673e79019436c3b}}
+'''
+translate = '''
+{{c7ee377d1cd5ca89-cb33646423dddd58}}
+{{c7ee377d1cd5ca89-35390909366108da}}
+{{c7ee377d1cd5ca89-09d50814a03ce15f}}
+
+{{c7ee377d1cd5ca89-e673e79019436c3b}}
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-cb33646423dddd58"
+type = "listItem"
+composite = true
+origin = '''
+1. {{c7ee377d1cd5ca89-cb33646423dddd58-05ca844635e804cc}}
+'''
+translate = '''
+1. {{c7ee377d1cd5ca89-cb33646423dddd58-05ca844635e804cc}}
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-cb33646423dddd58-05ca844635e804cc"
+type = "paragraph"
+origin = '''
+断开模块的 USB 连接。按住 BOOT 按键，将模块接到上位机，再松开按键。
+'''
+translate = '''
+Disconnect the module from USB. Hold down BOOT, connect the module to the host, then release BOOT.
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-35390909366108da"
+type = "listItem"
+composite = true
+origin = '''
+2. {{c7ee377d1cd5ca89-35390909366108da-7890ab432077bef4}}
+'''
+translate = '''
+2. {{c7ee377d1cd5ca89-35390909366108da-7890ab432077bef4}}
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-35390909366108da-7890ab432077bef4"
+type = "paragraph"
+origin = '''
+在 SSH 终端运行 `lsusb`。确认出现 `2e8a:0003`，表示 RP2040 已进入 USB 启动模式。若有多个相同 ID 的设备，请先断开其他待刷写设备。
+'''
+translate = '''
+Run `lsusb` in the SSH terminal. The ID `2e8a:0003` indicates that the RP2040 is in USB boot mode. If multiple devices have this ID, disconnect the other devices in boot mode first.
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-09d50814a03ce15f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{c7ee377d1cd5ca89-09d50814a03ce15f-c396af4e20ebf52d}}
+
+    {{c7ee377d1cd5ca89-09d50814a03ce15f-686d0bb5963ef256}}
+'''
+translate = '''
+3. {{c7ee377d1cd5ca89-09d50814a03ce15f-c396af4e20ebf52d}}
+
+    {{c7ee377d1cd5ca89-09d50814a03ce15f-686d0bb5963ef256}}
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-09d50814a03ce15f-c396af4e20ebf52d"
+type = "paragraph"
+origin = '''
+在 `~/klipper` 目录执行以下命令。
+'''
+translate = '''
+Run the following command in `~/klipper`.
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-09d50814a03ce15f-686d0bb5963ef256"
+type = "code"
+origin = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+translate = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-e673e79019436c3b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{c7ee377d1cd5ca89-e673e79019436c3b-3b9a44ca02e2244e}}
+
+    {{c7ee377d1cd5ca89-e673e79019436c3b-34211795142d26aa}}
+'''
+translate = '''
+4. {{c7ee377d1cd5ca89-e673e79019436c3b-3b9a44ca02e2244e}}
+
+    {{c7ee377d1cd5ca89-e673e79019436c3b-34211795142d26aa}}
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-e673e79019436c3b-3b9a44ca02e2244e"
+type = "paragraph"
+origin = '''
+等待模块重启后，列出 USB 串口。记录插入该模块后新增的完整路径。
+'''
+translate = '''
+After the module restarts, list the USB serial devices. Note the full path of the device that appeared when you connected the module.
+'''
+
+[[block]]
+key = "c7ee377d1cd5ca89-e673e79019436c3b-34211795142d26aa"
+type = "code"
+origin = '''
+```bash
+ls /dev/serial/by-id/
+```
+'''
+translate = '''
+```bash
+ls /dev/serial/by-id/
+```
+'''
+
+[[block]]
+key = "cdfde6da878171c5"
+type = "paragraph"
+origin = '''
+后续更新时，若模块已运行 Klipper，可将刷写命令中的 `2e8a:0003` 替换为该模块的完整串口路径。若无法进入启动模式，请重新按住 BOOT 连接 USB。
+'''
+translate = '''
+For later updates, if the module is running Klipper, replace `2e8a:0003` in the flash command with the full serial path of the module. If the module fails to enter boot mode, hold BOOT while reconnecting USB.
+'''
+
+[[block]]
+key = "dcfa28be1bad5bbd"
+type = "heading"
+origin = '''
+## 配置 Klipper
+'''
+translate = '''
+## Configure Klipper
+'''
+
+[[block]]
+key = "741d1937c8451fab"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 所在目录创建 `adxl345.cfg`，将以下内容写入文件。也可以使用 [BIGTREETECH 示例配置](https://github.com/bigtreetech/ADXL345/blob/master/Firmware/sample-bigtreetech-adxl345-v2.0.cfg)，两种方式任选其一。
+'''
+translate = '''
+Create `adxl345.cfg` in the same directory as `printer.cfg` and paste in the following settings. You can also use the [BIGTREETECH sample configuration](https://github.com/bigtreetech/ADXL345/blob/master/Firmware/sample-bigtreetech-adxl345-v2.0.cfg). Use only one of these configurations.
+'''
+
+[[block]]
+key = "f595a388404359f6"
+type = "code"
+origin = '''
+```klipper_cfg title="adxl345.cfg"
+[mcu btt_adxl345]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[adxl345]
+cs_pin: btt_adxl345:gpio9
+spi_bus: spi1_gpio8_gpio11_gpio10
+axes_map: -x,-y,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: adxl345
+```
+'''
+translate = '''
+```klipper_cfg title="adxl345.cfg"
+[mcu btt_adxl345]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[adxl345]
+cs_pin: btt_adxl345:gpio9
+spi_bus: spi1_gpio8_gpio11_gpio10
+axes_map: -x,-y,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: adxl345
+```
+'''
+
+[[block]]
+key = "bd79319be84b4f6c"
+type = "paragraph"
+origin = '''
+保存前请核对以下三项。
+'''
+translate = '''
+Check these three settings before saving.
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19"
+type = "list"
+composite = true
+origin = '''
+{{eceee4fbaff3aa19-e5e6888d523f61b5}}
+{{eceee4fbaff3aa19-83cacfa134729929}}
+{{eceee4fbaff3aa19-8db4be927ebdec0e}}
+'''
+translate = '''
+{{eceee4fbaff3aa19-e5e6888d523f61b5}}
+{{eceee4fbaff3aa19-83cacfa134729929}}
+{{eceee4fbaff3aa19-8db4be927ebdec0e}}
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-e5e6888d523f61b5"
+type = "listItem"
+composite = true
+origin = '''
+- {{eceee4fbaff3aa19-e5e6888d523f61b5-eb1d4b811936584a}}
+'''
+translate = '''
+- {{eceee4fbaff3aa19-e5e6888d523f61b5-eb1d4b811936584a}}
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-e5e6888d523f61b5-eb1d4b811936584a"
+type = "paragraph"
+origin = '''
+`serial` 必须替换为上一步记录的模块串口路径。
+'''
+translate = '''
+Replace `serial` with the full serial path you recorded for this module.
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-83cacfa134729929"
+type = "listItem"
+composite = true
+origin = '''
+- {{eceee4fbaff3aa19-83cacfa134729929-598c4d02514beed7}}
+'''
+translate = '''
+- {{eceee4fbaff3aa19-83cacfa134729929-598c4d02514beed7}}
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-83cacfa134729929-598c4d02514beed7"
+type = "paragraph"
+origin = '''
+`axes_map` 依次填写打印机 X，Y 和 Z 正方向对应的传感器轴。若打印机 X 正方向与模块 Y 轴箭头相反，第一项填 `-y`。每次改变安装方向后都要重新核对。
+'''
+translate = '''
+For `axes_map`, list the sensor axes that correspond to positive X, Y, and Z on the printer, in that order. For example, if positive X on the printer points opposite the Y arrow on the module, use `-y` as the first entry. Check the mapping again after changing the mounting orientation.
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-8db4be927ebdec0e"
+type = "listItem"
+composite = true
+origin = '''
+- {{eceee4fbaff3aa19-8db4be927ebdec0e-c136e8e298677e9b}}
+'''
+translate = '''
+- {{eceee4fbaff3aa19-8db4be927ebdec0e-c136e8e298677e9b}}
+'''
+
+[[block]]
+key = "eceee4fbaff3aa19-8db4be927ebdec0e-c136e8e298677e9b"
+type = "paragraph"
+origin = '''
+`probe_points` 是测量位置的 X，Y 和 Z 坐标，单位为 mm。请选择靠近打印区域中心且喷嘴与热床之间有足够间距的可达位置。
+'''
+translate = '''
+Set `probe_points` to the X, Y, and Z coordinates of the measurement position in mm. Choose a reachable point near the center of the print area with enough clearance between the nozzle and the bed.
+'''
+
+[[block]]
+key = "5e79ffa785a14d95"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中加入以下一行。若使用下载的配置，请将文件名改为实际保存的名称。已有同名配置段时，请先合并设置，避免重复定义。
+'''
+translate = '''
+Add the following line to `printer.cfg`. If you downloaded the sample, use the name you saved it under. Merge any existing sections with the same names to avoid duplicate definitions.
+'''
+
+[[block]]
+key = "96bf6f74e4af9502"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include adxl345.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include adxl345.cfg]
+```
+'''
+
+[[block]]
+key = "0e835a445f89e559"
+type = "paragraph"
+origin = '''
+保存并执行 `RESTART`。
+'''
+translate = '''
+Save the file and run `RESTART`.
+'''
+
+[[block]]
+key = "84b9d3983becc2fe"
+type = "heading"
+origin = '''
+## 验证连接
+'''
+translate = '''
+## Verify the Connection
+'''
+
+[[block]]
+key = "ddcaf97c4e22b339"
+type = "paragraph"
+origin = '''
+保持打印机静止，在控制台依次执行以下命令。
+'''
+translate = '''
+Keep the printer stationary and run these commands in order in the console.
+'''
+
+[[block]]
+key = "6bc55156ab365ada"
+type = "code"
+origin = '''
+```gcode
+ACCELEROMETER_QUERY
+MEASURE_AXES_NOISE
+```
+'''
+translate = '''
+```gcode
+ACCELEROMETER_QUERY
+MEASURE_AXES_NOISE
+```
+'''
+
+[[block]]
+key = "374872509ab65c35"
+type = "paragraph"
+origin = '''
+第一条命令应返回三个轴的加速度值。第二条命令会报告各轴的噪声。若没有读数或噪声明显偏高，请先检查模块固定情况和 USB 连接。
+'''
+translate = '''
+The first command should return acceleration values for all three axes. The second reports noise on each axis. If readings are missing or noise is unusually high, check the mounting and the USB connection first.
+'''
+
+[[block]]
+key = "4decc0a721d432ad"
+type = "heading"
+origin = '''
+## 校准输入整形
+'''
+translate = '''
+## Calibrate Input Shaping
+'''
+
+[[block]]
+key = "3fbf5d89982036ef"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{3fbf5d89982036ef-f2e5a009247a0869}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{3fbf5d89982036ef-f2e5a009247a0869}}
+
+:::
+'''
+
+[[block]]
+key = "3fbf5d89982036ef-f2e5a009247a0869"
+type = "paragraph"
+origin = '''
+校准会使打印机强烈振动。请清空运动范围，确认螺钉紧固且线缆不会被拉扯。出现碰撞或部件松动时立即停止测试。
+'''
+translate = '''
+Calibration causes strong vibrations. Clear the travel area, tighten loose screws, and make sure the cables can move freely. Stop the test immediately if parts collide or come loose.
+'''
+
+[[block]]
+key = "5f13d9e3929a0201"
+type = "list"
+composite = true
+origin = '''
+{{5f13d9e3929a0201-4df604b81cbe0599}}
+{{5f13d9e3929a0201-13197c6f3f61dd50}}
+{{5f13d9e3929a0201-da9ba4daf8b3588c}}
+{{5f13d9e3929a0201-62c9b03fb56aa878}}
+{{5f13d9e3929a0201-27e0afae576c1e95}}
+'''
+translate = '''
+{{5f13d9e3929a0201-4df604b81cbe0599}}
+{{5f13d9e3929a0201-13197c6f3f61dd50}}
+{{5f13d9e3929a0201-da9ba4daf8b3588c}}
+{{5f13d9e3929a0201-62c9b03fb56aa878}}
+{{5f13d9e3929a0201-27e0afae576c1e95}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-4df604b81cbe0599"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5f13d9e3929a0201-4df604b81cbe0599-e2e1893777aab4e7}}
+'''
+translate = '''
+1. {{5f13d9e3929a0201-4df604b81cbe0599-e2e1893777aab4e7}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-4df604b81cbe0599-e2e1893777aab4e7"
+type = "paragraph"
+origin = '''
+在 SSH 终端运行 `~/klippy-env/bin/python -c "import numpy"`。若提示缺少 NumPy，请按 [Klipper 软件安装说明](https://www.klipper3d.org/Measuring_Resonances.html#software-installation) 为实际使用的 Python 环境安装依赖。
+'''
+translate = '''
+Run `~/klippy-env/bin/python -c "import numpy"` in the SSH terminal. If NumPy is missing, follow the [Klipper software installation instructions](https://www.klipper3d.org/Measuring_Resonances.html#software-installation) for the Python environment your installation uses.
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-13197c6f3f61dd50"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5f13d9e3929a0201-13197c6f3f61dd50-6f6ffb5991a864b0}}
+'''
+translate = '''
+2. {{5f13d9e3929a0201-13197c6f3f61dd50-6f6ffb5991a864b0}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-13197c6f3f61dd50-6f6ffb5991a864b0"
+type = "paragraph"
+origin = '''
+确认模块不会妨碍探针或喷嘴接触热床，然后在打印机控制台执行 `G28` 归零。
+'''
+translate = '''
+Make sure the module will not interfere with the probe or nozzle during homing. Run `G28` in the printer console to home the printer.
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-da9ba4daf8b3588c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{5f13d9e3929a0201-da9ba4daf8b3588c-d4149150b0e71041}}
+'''
+translate = '''
+3. {{5f13d9e3929a0201-da9ba4daf8b3588c-d4149150b0e71041}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-da9ba4daf8b3588c-d4149150b0e71041"
+type = "paragraph"
+origin = '''
+确认模块固定在打印头上，执行 `SHAPER_CALIBRATE AXIS=X`。等待测试结束并查看推荐参数，确认后执行 `SAVE_CONFIG`。Klipper 会保存结果并重启。
+'''
+translate = '''
+With the module on the toolhead, run `SHAPER_CALIBRATE AXIS=X`. Wait for the test to finish and review the recommended settings. Run `SAVE_CONFIG` to accept them. Klipper saves the results and restarts.
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-62c9b03fb56aa878"
+type = "listItem"
+composite = true
+origin = '''
+4. {{5f13d9e3929a0201-62c9b03fb56aa878-b4a09bbe52b389df}}
+'''
+translate = '''
+4. {{5f13d9e3929a0201-62c9b03fb56aa878-b4a09bbe52b389df}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-62c9b03fb56aa878-b4a09bbe52b389df"
+type = "paragraph"
+origin = '''
+如果热床沿 Y 轴移动，请断电后将模块移到热床，重新核对 `axes_map` 并验证连接。若打印头沿 Y 轴移动，保持原安装位置。
+'''
+translate = '''
+If the bed moves along Y, power off the printer and move the module to the bed. Recheck `axes_map` and verify the connection. If the toolhead moves along Y, leave the module in place.
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-27e0afae576c1e95"
+type = "listItem"
+composite = true
+origin = '''
+5. {{5f13d9e3929a0201-27e0afae576c1e95-e2b97caba107ab63}}
+'''
+translate = '''
+5. {{5f13d9e3929a0201-27e0afae576c1e95-e2b97caba107ab63}}
+'''
+
+[[block]]
+key = "5f13d9e3929a0201-27e0afae576c1e95-e2b97caba107ab63"
+type = "paragraph"
+origin = '''
+再次归零，执行 `SHAPER_CALIBRATE AXIS=Y`。确认结果后执行 `SAVE_CONFIG`。
+'''
+translate = '''
+Home the printer again and run `SHAPER_CALIBRATE AXIS=Y`. Review the results and run `SAVE_CONFIG` to accept them.
+'''
+
+[[block]]
+key = "993b27ac4cc5d496"
+type = "paragraph"
+origin = '''
+`SAVE_CONFIG` 不会自动修改 `max_accel`。如果需要拆除模块，请在 `printer.cfg` 中注释掉对应的 `include` 行，保留已保存的输入整形参数。执行 `RESTART` 后再断电拆除模块。
+'''
+translate = '''
+`SAVE_CONFIG` does not change `max_accel` automatically. To remove the module, comment out its `include` line in `printer.cfg` and keep the saved input shaper settings. Run `RESTART`, then power off the printer and remove the module.
+'''
+
+[[block]]
+key = "73b45885ed92f2ea"
+type = "heading"
+origin = '''
+## 故障排查
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "1fc5598d8ad7cb8c"
+type = "table"
+origin = '''
+| 现象 | 检查方法 |
+| --- | --- |
+| `lsusb` 找不到 `2e8a:0003` | 确认使用 USB 数据线，按住 BOOT 后再连接模块。 |
+| 无法连接 `btt_adxl345` | 核对串口路径。若已拆除模块，检查是否仍加载模块配置。 |
+| `Invalid adxl345 id` | 核对片选引脚和 SPI 总线名称，确认模块固件与上位机的 Klipper 版本匹配。 |
+| 测量时报坐标越界 | 检查是否已归零，并将 `probe_points` 改为实际行程内的坐标。 |
+'''
+translate = '''
+| Symptom | What to check |
+| --- | --- |
+| `lsusb` does not list `2e8a:0003` | Use a USB data cable and hold BOOT before connecting the module. |
+| Cannot connect to `btt_adxl345` | Verify the serial path. If you removed the module, check whether Klipper still loads its configuration. |
+| `Invalid adxl345 id` | Check the chip select pin and SPI bus name. Make sure the module firmware matches the Klipper version on the host. |
+| Move out of range during measurement | Home the printer and set `probe_points` to coordinates within the actual travel limits. |
+'''
