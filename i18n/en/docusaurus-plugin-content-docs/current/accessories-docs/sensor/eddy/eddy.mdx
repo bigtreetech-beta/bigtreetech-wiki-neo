@@ -1,0 +1,49 @@
+---
+sidebar_position: 1
+description: Compare Eddy series inductive probes and find specifications and setup instructions for Klipper
+---
+
+# Eddy Series
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-title.webp').default} width="35%" class="right-image"/>
+
+## Overview
+
+The Eddy series uses eddy currents to measure bed height on 3D printers running Klipper. The resonant frequency of the coil changes as it approaches a metal build surface. After calibration, Klipper converts these readings into distances to map the bed without touching it with the nozzle.
+
+In Klipper v0.14.0, all three models can home Z after calibration or work alongside a separate Z endstop.
+
+</div>
+
+## Choose a model
+
+| Model | Connection | Cable length | Temperature compensation | Firmware target |
+| --- | --- | --- | --- | --- |
+| Eddy (USB) | Host USB port | 2.5 m | Yes | Eddy |
+| Eddy Coil | Toolboard I2C port | 15 cm | No | Toolboard |
+| Eddy Duo | USB or CAN bus | 2.5 m | Yes | Eddy Duo |
+
+For enclosed printers with large temperature changes, choose Eddy or Eddy Duo for thermal drift compensation.
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| Weight | 6 g |
+| Supply voltage | 5 V |
+| Idle current | 30 mA |
+| Operating current | 30 mA |
+| Connectors | Eddy and Eddy Duo use a 4-pin connector with a 1.5 mm pitch. The toolboard end of the Eddy Coil cable uses a 4-pin female DuPont connector with a 2.54 mm pitch. |
+| Ambient temperature | Up to $60\,^\circ\mathrm{C}$ |
+| Standard error | $0.5\,\mu\mathrm{m}$ |
+| Compatibility | FDM printers running Klipper with a metal build surface |
+
+<DocCardList />

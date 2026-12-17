@@ -1,0 +1,49 @@
+---
+sidebar_position: 1
+description: 选择 Eddy 系列电涡流调平传感器，查看硬件规格和 Klipper 使用指南
+---
+
+# Eddy 系列
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/eddy-title.webp').default} width="35%" class="right-image"/>
+
+## 简介
+
+Eddy 系列是用于 Klipper 3D 打印机的非接触式电涡流传感器。线圈靠近金属打印平台时，谐振频率会发生变化。校准后，Klipper 可根据频率估算距离，在喷嘴不接触床面的情况下扫描床面网格。
+
+在 Klipper v0.14.0 中，三款型号均可在校准后用于 Z 轴归零，也可配合独立 Z 限位开关使用。
+
+</div>
+
+## 型号选择
+
+| 型号 | 连接方式 | 线长 | 温度补偿 | 固件写入位置 |
+| --- | --- | --- | --- | --- |
+| Eddy（USB 版） | 上位机 USB 接口 | 2.5 m | 支持 | Eddy |
+| Eddy Coil | 工具板 I2C 接口 | 15 cm | 不支持 | 工具板 |
+| Eddy Duo | USB 或 CAN 总线 | 2.5 m | 支持 | Eddy Duo |
+
+封闭腔体内温度变化较大时，建议选用支持温度补偿的 Eddy 或 Eddy Duo。
+
+## 硬件规格
+
+| 参数 | 规格 |
+| --- | --- |
+| 重量 | 6 g |
+| 供电电压 | 5 V |
+| 静态电流 | 30 mA |
+| 工作电流 | 30 mA |
+| 接口 | Eddy 和 Eddy Duo 使用间距为 1.5 mm 的 4 针接口。Eddy Coil 线缆的工具板端为间距 2.54 mm 的 4 针杜邦母头 |
+| 环境温度 | 不超过 $60\,^\circ\mathrm{C}$ |
+| 标准误差 | $0.5\,\mu\mathrm{m}$ |
+| 适用机型 | 使用 Klipper 且配有金属打印平台的 FDM 打印机 |
+
+<DocCardList />

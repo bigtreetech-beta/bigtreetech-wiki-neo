@@ -1,0 +1,146 @@
+---
+sidebar_position: 2
+description: Mount an Eddy probe, locate the coil center, and wire each model for USB, I2C, or CAN
+---
+
+# Eddy Series Hardware Installation
+
+## Dimensions and coil center
+
+Measure X and Y offsets from the nozzle to the center of the coil. Use the direction of each printer axis to determine the sign. For example, if the coil center is 20 mm from the nozzle in the positive Y direction, set `y_offset` to `20`.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-dimensions.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-center.webp').default} width="60%"/>
+
+:::info[STEP model]
+
+[Download the Eddy STEP model](https://github.com/bigtreetech/Eddy/blob/master/3D/EDDY.STEP) to check clearances or design a mount.
+
+:::
+
+## Mounting height
+
+With the nozzle just touching the bed, the bottom of the probe should sit **2 to 3 mm** above the bed. Check the full range of travel to make sure the probe and cable clear the bed clips and frame.
+
+:::note
+
+For drive current calibration, move the probe to about 20 mm above the bed. Keep the mounting height relative to the nozzle unchanged.
+
+:::
+
+### Voron 2.4
+
+1. Power off the printer. Remove the PL-08N probe and place Eddy in the same slot on the X carriage.
+2. Secure the probe with the two supplied $\mathrm{M3} \times 25\,\mathrm{mm}$ screws and recheck the mounting height.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-voron-mount.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-voron-installed.webp').default} width="65%"/>
+
+### Other printers
+
+Check the [Eddy mount files](https://github.com/bigtreetech/Eddy/tree/master/3D/EDDY_PRINT_PARTS) for a suitable bracket. Keep the circuit board side of the probe as far from the hotend as possible. Route the USB cable away from stepper motor cables and avoid winding excess cable into a coil.
+
+## BOOT button
+
+On Eddy and Eddy Duo, use the BOOT button to enter USB boot mode. The illustration shows its location. You can press it without opening the case. The button on Eddy Coil has no boot function.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-boot-button.webp').default} width="75%"/>
+
+## Before wiring
+
+:::warning
+
+Switch off the printer and disconnect USB power before wiring or changing the communication switch on Eddy Duo. The probe requires **5 V**. Check the power and ground pins against their labels. Never connect the probe to 12 V or 24 V.
+
+:::
+
+- Use a USB data cable. For Eddy Duo, set the switch to USB.
+- Connect `SCL` and `SDA` on Eddy Coil to the I2C clock and data pins on the toolboard, respectively.
+- For CAN on Eddy Duo, set the switch to CAN. Match `CAN-H` to `CAN-H` and `CAN-L` to `CAN-L`. Use one $120\,\Omega$ termination resistor at each end of the bus. Check for existing termination before fitting jumpers.
+
+## Eddy USB wiring
+
+### MANTA M5P
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-m5p-usb.webp').default} width="78%"/>
+
+### MANTA M8P V2.0
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-m8p-usb.webp').default} width="95%"/>
+
+## Eddy Coil wiring
+
+On the EBB36 V1.2 and EBB42 V1.2 shown below, PB3 is SCL and PB4 is SDA. Check the pinout for other toolboard revisions.
+
+### EBB36 V1.2
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-ebb36.webp').default} width="60%"/>
+
+### EBB42 V1.2
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-coil-ebb42.webp').default} width="75%"/>
+
+### EBB SB2209 CAN V1.0
+
+This wiring applies only to the STM32G0B1 version of EBB SB2209 CAN V1.0. Before using the alternate functions on the SPI-OUT header, check that no other device uses these pins. The RP2040 version has a different pinout.
+
+| Eddy Coil | SPI-OUT |
+| --- | --- |
+| 5 V | +5V |
+| GND | GND |
+| SCL | PA9 |
+| SDA | PA10 (NSS) |
+
+## Eddy Duo USB wiring
+
+### MANTA M5P USB
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m5p-usb.webp').default} width="85%"/>
+
+### MANTA M8P V2.0 USB
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m8p-usb.webp').default} width="100%"/>
+
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 USB
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-usb.webp').default} width="100%"/>
+
+### Octopus Pro V1.1 USB
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-pro-v11-usb.webp').default} width="100%"/>
+
+## Eddy Duo CAN wiring
+
+### MANTA M5P CAN
+
+Use the 5 V and GND pins on the board's Probe header for power. Connect the two signal wires to a matching pair of L and H pins on the CAN header.
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m5p-can.webp').default} width="85%"/>
+
+### MANTA M8P V2.0 CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-m8p-can.webp').default} width="100%"/>
+
+### EBB36 CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb36.webp').default} width="75%"/>
+
+### EBB42 CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb42.webp').default} width="85%"/>
+
+### EBB SB CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-ebb-sb.webp').default} width="90%"/>
+
+### Octopus V1.1 / Pro V1.0 / Pro V1.0.1 CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-can.webp').default} width="100%"/>
+
+### Octopus Pro V1.1 CAN
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/eddy/img/eddy-duo-octopus-pro-v11-can.webp').default} width="100%"/>
+
+After checking the wiring, follow the [firmware instructions](./eddy-firmware.mdx) for your model.

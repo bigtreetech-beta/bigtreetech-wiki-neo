@@ -1,0 +1,89 @@
+---
+sidebar_position: 5
+description: Diagnose Eddy connection, homing, calibration and first layer issues using console messages and print symptoms
+---
+
+# Eddy Series FAQ
+
+## Connection and firmware
+
+### The host cannot connect to the probe
+
+For USB, check the data cable and `serial` path. For Eddy Duo, check the interface switch. For Eddy Coil, verify the toolboard name and I2C bus.
+
+### CAN communication fails
+
+1. Run `ip -details -statistics link show can0` and confirm that the interface is `UP` and clear of `BUS-OFF`. The recommended queue length is `qlen 128`. Check `bitrate` for a regular adapter or the bridge MCU firmware speed for Klipper USB-to-CAN Bridge mode.
+2. Disconnect all power, including USB power. Check for reversed CAN-H and CAN-L wires. With one $120\,\Omega$ terminator at each end, expect about $60\,\Omega$ between CAN-H and CAN-L on the assembled bus.
+3. Restore power and verify `canbus_uuid`. Nodes with an assigned address may be absent from discovery results. Never query during a print.
+
+### Katapult cannot connect or Klipper fails to start after flashing
+
+- **Only `RPI-RP2` appears**. The probe is in BOOT mode. Check the Katapult installation in the [firmware guide](./eddy-firmware.mdx), release BOOT and power cycle the probe.
+- **Device not found**. Check the Eddy Duo switch. Verify the current serial path for USB or the target UUID for CAN. Before flashing, make sure the printer is idle and the Klipper service is stopped.
+- **Klipper fails to start after flashing**. Verify that you built Klipper with `16KiB bootloader` and the correct interface, then check that the Klipper service has restarted.
+
+### BUS_TIMEOUT or NACK
+
+Identify the MCU and bus reporting the error in `klippy.log`. For an I2C error, power down and check the following for your model.
+
+- **Eddy and Eddy Duo**. The I2C connection is internal. Check the power supply and connectors and verify `i2c_mcu: eddy` and `i2c_bus: i2c0f`. If the error persists, save the log and contact support.
+- **Eddy Coil**. Check the cable to the toolboard. Verify power and ground, check that SCL and SDA are not reversed and make sure `i2c_bus` matches the board and connector.
+
+## Homing and calibration
+
+### Trigger analog error during homing
+
+Read the code at the end of the message. For `I2C_STATUS_ERROR` or `I2C_DATA_ERROR`, power off and inspect the connectors and cables. For Eddy Coil, also verify the toolboard I2C pins. For `SENSOR_REPORTS_ERROR`, check the sensor status in `klippy.log`.
+
+Check that the probe is over the metal bed, then verify mounting height and wiring. Recalibrate drive current and nozzle height after adjusting the mount. If the error occurs only during leveling, check whether bed tilt puts the probe out of range.
+
+### Invalid probe_eddy_current height
+
+The stopping height set by `descend_z` falls outside the saved calibration curve. Check for a first layer adjustment entered by mistake, verify the mounting height and confirm that you completed [height calibration](./eddy-calibration.mdx) and ran `SAVE_CONFIG`. Avoid lowering the stopping height by trial and error.
+
+### probe_eddy_current sensor not in valid range
+
+The measured reading is outside the calibrated range. Check for a missing metal plate, a coil beyond the bed edge or an excessive scan `horizontal_move_z`. If the error occurs only at one point, check the local bed tilt and clearance. Verify the entire path before changing scan height.
+
+### Failed calibration - No usable data
+
+Too few samples remained after Klipper filtered the data. Check the metal plate and coil position, then verify that you calibrated and saved the drive current. Clean the nozzle and repeat the paper test. Once the paper slides with slight drag, remove it and run `ACCEPT`. If calibration still fails, save the console output and `klippy.log` and check whether readings change with height.
+
+### Probe triggered prior to movement
+
+Between consecutive `PROBE` commands, increase the clearance between the nozzle and bed by a few millimeters. Retry after the probe releases.
+
+If only the second print fails, check the parking height in the end macro and the order of the start and homing macros. Verify that the nozzle lifts safely after probing and that the macros do not repeat `PROBE` at the same height.
+
+### Implausible coil temperature
+
+If the reading is around $-18\,^\circ\mathrm{C}$ at room temperature, pause drift calibration. On Eddy and Eddy Duo, verify `sensor_type: Generic 3950` and `sensor_pin: eddy:gpio26` in `[temperature_probe btt_eddy]`. The chip temperature shown by `btt_eddy_mcu` cannot substitute for the coil temperature. If the reading remains implausible, save `klippy.log` and contact support before changing the thermistor curve. Eddy Coil does not support coil temperature compensation.
+
+## Bed mesh and first layer
+
+### Z hops or pauses during scanning
+
+Pauses are normal during point-by-point scanning. For continuous scans, check that KAMP or custom macros pass `METHOD=rapid_scan` and `HORIZONTAL_MOVE_Z` to the original command. Verify nozzle clearance along the full path before changing the height.
+
+### Adaptive meshing still scans the entire bed
+
+Check that `[exclude_object]` is enabled, object outlines are defined before scanning and the final command includes `ADAPTIVE=1`. Disable duplicate KAMP mesh macros when using native Klipper adaptive meshing.
+
+### First layer height changes after a restart
+
+Check that you applied the adjustment to the correct Z reference and ran `SAVE_CONFIG`. Retest at the same temperatures. For a saved mesh, verify that the right one is loaded. For a fresh scan, check whether the start macro reloads an older mesh afterward.
+
+### Good repeatability but an uneven first layer
+
+`PROBE_ACCURACY` measures repeatability at a single point. Check the active mesh and both X and Y offsets, then retest under the same thermal conditions. For persistent local errors, inspect the rails or gantry for twist, check under the plate for debris and look for interference from nearby magnets. Avoid compensating for local errors with a global Z adjustment.
+
+## Legacy configuration and macro conflicts
+
+### G-code command already registered
+
+Check `printer.cfg` and its included files for duplicate `G28` or `BED_MESH_CALIBRATE` definitions. With KNOMI, check the status display macros as well. Only one file should override each command.
+
+### Existing command 'PROBE_CALIBRATE' not found
+
+Check whether a legacy macro uses `rename_existing` to override `PROBE_CALIBRATE`. Disable macros that rely on that command and review their callers. For Eddy on mainline Klipper, follow the calibration guide and run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`.

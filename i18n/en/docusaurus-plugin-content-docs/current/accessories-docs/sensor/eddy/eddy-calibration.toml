@@ -1,0 +1,1856 @@
+[metadata]
+
+[[block]]
+key = "4894dcf14171420f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 4
+description: 校准 Eddy 的驱动电流和喷嘴高度，验证床面网格，按需设置温度补偿和 Eddy Tap
+---
+'''
+translate = '''
+---
+sidebar_position: 4
+description: Calibrate drive current and nozzle height, verify the bed mesh, and set up optional thermal drift compensation and Eddy Tap
+---
+'''
+
+[[block]]
+key = "88d2ae8305c918a2"
+type = "heading"
+origin = '''
+# Eddy 系列校准指南
+'''
+translate = '''
+# Eddy Series Calibration
+'''
+
+[[block]]
+key = "ccccd3a990dde6d1"
+type = "paragraph"
+origin = '''
+完成 [固件配置](./eddy-firmware.mdx) 后，先校准驱动电流和喷嘴高度，再核对 X 和 Y 偏移并测量网格。温度补偿和 Eddy Tap 均为可选功能。以下命令使用配置中的探头名称 `btt_eddy`。
+'''
+translate = '''
+After [configuring the firmware](./eddy-firmware.mdx), calibrate drive current and nozzle height, verify the X and Y offsets, then measure the mesh. Thermal drift compensation and Eddy Tap are optional. The commands below use the probe name `btt_eddy` from the example configuration.
+'''
+
+[[block]]
+key = "e4d70f7b6c5e3874"
+type = "heading"
+origin = '''
+## 校准驱动电流
+'''
+translate = '''
+## Calibrate the drive current
+'''
+
+[[block]]
+key = "48f65eb52190c4c3"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{48f65eb52190c4c3-da9811803d74ec55}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{48f65eb52190c4c3-da9811803d74ec55}}
+
+:::
+'''
+
+[[block]]
+key = "48f65eb52190c4c3-da9811803d74ec55"
+type = "paragraph"
+origin = '''
+若使用 Eddy 作为 Z 轴限位开关，首次高度校准完成前请勿执行完整的 `G28` 或单独归零 Z 轴。清洁喷嘴，等待喷嘴和热床冷却，检查床面大致水平且运动路径没有障碍物。
+'''
+translate = '''
+If Eddy is your Z endstop, do not run a full `G28` or home Z until the first height calibration is complete. Clean the nozzle, let the nozzle and bed cool, and check that the bed is approximately level and the motion path is clear.
+'''
+
+[[block]]
+key = "54f4182650dbe7a7"
+type = "list"
+composite = true
+origin = '''
+{{54f4182650dbe7a7-3f7d47d2f857b4c4}}
+{{54f4182650dbe7a7-b44c6a9ac7fc245c}}
+{{54f4182650dbe7a7-32f3073ac9675212}}
+'''
+translate = '''
+{{54f4182650dbe7a7-3f7d47d2f857b4c4}}
+{{54f4182650dbe7a7-b44c6a9ac7fc245c}}
+{{54f4182650dbe7a7-32f3073ac9675212}}
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-3f7d47d2f857b4c4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{54f4182650dbe7a7-3f7d47d2f857b4c4-87447c3774e62481}}
+'''
+translate = '''
+1. {{54f4182650dbe7a7-3f7d47d2f857b4c4-87447c3774e62481}}
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-3f7d47d2f857b4c4-87447c3774e62481"
+type = "paragraph"
+origin = '''
+将探头移到床面中心附近，距床面约 20 mm。若使用独立 Z 限位开关，可先正常归零。若使用尚未校准的 Eddy 归零，请在电机未锁定时手动调整位置。
+'''
+translate = '''
+Position the probe near the center of the bed, about 20 mm above the surface. With a separate Z endstop, you can home normally first. If the uncalibrated Eddy is the endstop, position the toolhead manually with the motors disabled.
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-b44c6a9ac7fc245c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{54f4182650dbe7a7-b44c6a9ac7fc245c-5dc57014cfe109b7}}
+'''
+translate = '''
+2. {{54f4182650dbe7a7-b44c6a9ac7fc245c-5dc57014cfe109b7}}
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-b44c6a9ac7fc245c-5dc57014cfe109b7"
+type = "paragraph"
+origin = '''
+在控制台执行 `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`。
+'''
+translate = '''
+Run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy` in the console.
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-32f3073ac9675212"
+type = "listItem"
+composite = true
+origin = '''
+3. {{54f4182650dbe7a7-32f3073ac9675212-3ed67e5d24d713fb}}
+'''
+translate = '''
+3. {{54f4182650dbe7a7-32f3073ac9675212-3ed67e5d24d713fb}}
+'''
+
+[[block]]
+key = "54f4182650dbe7a7-32f3073ac9675212-3ed67e5d24d713fb"
+type = "paragraph"
+origin = '''
+校准成功后执行 `SAVE_CONFIG`，Klipper 将自动重启。
+'''
+translate = '''
+After calibration succeeds, run `SAVE_CONFIG`. Klipper restarts automatically.
+'''
+
+[[block]]
+key = "7c3213522deba4f9"
+type = "heading"
+origin = '''
+## 校准喷嘴高度
+'''
+translate = '''
+## Calibrate nozzle height
+'''
+
+[[block]]
+key = "7a70416f0beef9a6"
+type = "paragraph"
+origin = '''
+根据归零方式选择以下一种操作，然后进行纸张测试。
+'''
+translate = '''
+Choose one of the following procedures for your homing setup, then perform the paper test.
+'''
+
+[[block]]
+key = "c4a59c3cb6123a6c"
+type = "heading"
+origin = '''
+### 使用独立 Z 限位开关
+'''
+translate = '''
+### With a separate Z endstop
+'''
+
+[[block]]
+key = "a20d5ae57257baf7"
+type = "paragraph"
+origin = '''
+正常归零，将喷嘴移到床面中心附近，执行 `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`。跳过下方首次使用 Eddy 归零的步骤。
+'''
+translate = '''
+Home normally, move the nozzle near the bed center and run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`. Skip the steps below for initial Z homing with Eddy.
+'''
+
+[[block]]
+key = "0ffcaf13b019f672"
+type = "heading"
+origin = '''
+### 首次使用 Eddy 归零
+'''
+translate = '''
+### Initial calibration with Eddy as the Z endstop
+'''
+
+[[block]]
+key = "e93668d3b0d17354"
+type = "list"
+composite = true
+origin = '''
+{{e93668d3b0d17354-fc2b559519586668}}
+{{e93668d3b0d17354-1d00858917e7e018}}
+{{e93668d3b0d17354-ae146d5f6981d91f}}
+'''
+translate = '''
+{{e93668d3b0d17354-fc2b559519586668}}
+{{e93668d3b0d17354-1d00858917e7e018}}
+{{e93668d3b0d17354-ae146d5f6981d91f}}
+'''
+
+[[block]]
+key = "e93668d3b0d17354-fc2b559519586668"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e93668d3b0d17354-fc2b559519586668-5b5fa7719661df17}}
+'''
+translate = '''
+1. {{e93668d3b0d17354-fc2b559519586668-5b5fa7719661df17}}
+'''
+
+[[block]]
+key = "e93668d3b0d17354-fc2b559519586668-5b5fa7719661df17"
+type = "paragraph"
+origin = '''
+将喷嘴调整到床面上方约 20 mm。
+'''
+translate = '''
+Position the nozzle about 20 mm above the bed.
+'''
+
+[[block]]
+key = "e93668d3b0d17354-1d00858917e7e018"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e93668d3b0d17354-1d00858917e7e018-ce4bb1bbfb46168e}}
+'''
+translate = '''
+2. {{e93668d3b0d17354-1d00858917e7e018-ce4bb1bbfb46168e}}
+'''
+
+[[block]]
+key = "e93668d3b0d17354-1d00858917e7e018-ce4bb1bbfb46168e"
+type = "paragraph"
+origin = '''
+确认自定义归零宏不会同时归零 Z 轴，再执行 `G28 X Y`。
+'''
+translate = '''
+Check that custom homing macros will leave Z unhomed, then run `G28 X Y`.
+'''
+
+[[block]]
+key = "e93668d3b0d17354-ae146d5f6981d91f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e93668d3b0d17354-ae146d5f6981d91f-44b7d6c18600cb9c}}
+'''
+translate = '''
+3. {{e93668d3b0d17354-ae146d5f6981d91f-44b7d6c18600cb9c}}
+'''
+
+[[block]]
+key = "e93668d3b0d17354-ae146d5f6981d91f-44b7d6c18600cb9c"
+type = "paragraph"
+origin = '''
+将喷嘴移到床面中心附近。归零时的 `z_hop` 可能改变间隙，请复核喷嘴距床面约 20 mm。如需手动调整，先确认 Z 轴电机未锁定。
+'''
+translate = '''
+Move the nozzle near the bed center. The homing `z_hop` may have changed the clearance. Check for about 20 mm again. Make any manual adjustments only with the Z motors disabled.
+'''
+
+[[block]]
+key = "ae360a73304d1e53"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ae360a73304d1e53-be58f653c7703b55}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ae360a73304d1e53-be58f653c7703b55}}
+
+:::
+'''
+
+[[block]]
+key = "ae360a73304d1e53-be58f653c7703b55"
+type = "paragraph"
+origin = '''
+按顺序执行下方三条命令。`SET_KINEMATIC_POSITION Z=25` 设置的是临时坐标，25 mm 并非实测高度。直接移动到 Z 零点可能撞床，请在纸张测试中逐步降低喷嘴。
+'''
+translate = '''
+Run the three commands below in order. `SET_KINEMATIC_POSITION Z=25` assigns a temporary coordinate. The 25 mm value is not a measurement. Moving straight to Z zero could crash the nozzle into the bed. Lower it gradually during the paper test.
+'''
+
+[[block]]
+key = "db688cd925f88e21"
+type = "code"
+origin = '''
+```gcode
+SET_STEPPER_ENABLE STEPPER=stepper_z
+SET_KINEMATIC_POSITION Z=25
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy
+```
+'''
+translate = '''
+```gcode
+SET_STEPPER_ENABLE STEPPER=stepper_z
+SET_KINEMATIC_POSITION Z=25
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy
+```
+'''
+
+[[block]]
+key = "cf5040d5c7f89826"
+type = "heading"
+origin = '''
+### 纸张测试
+'''
+translate = '''
+### Paper test
+'''
+
+[[block]]
+key = "4e34bf7f549c038b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{4e34bf7f549c038b-312a2cf597e58c21}}
+
+{{4e34bf7f549c038b-833299563424d014}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{4e34bf7f549c038b-312a2cf597e58c21}}
+
+{{4e34bf7f549c038b-833299563424d014}}
+
+:::
+'''
+
+[[block]]
+key = "4e34bf7f549c038b-312a2cf597e58c21"
+type = "paragraph"
+origin = '''
+若喷嘴持续下降且有撞床风险，立即执行 `M112` 急停。`ABORT` 只能取消手动测试，无法紧急停止运动。
+'''
+translate = '''
+If the nozzle keeps descending and risks hitting the bed, issue `M112` immediately for an emergency stop. `ABORT` cancels the manual test but does not halt motion.
+'''
+
+[[block]]
+key = "4e34bf7f549c038b-833299563424d014"
+type = "paragraph"
+origin = '''
+首次用 Eddy 归零时，若在设置临时 Z 坐标后取消测试，请先重启 Klipper，再从头校准喷嘴高度。
+'''
+translate = '''
+If you cancel the initial Eddy Z homing calibration after setting a temporary Z coordinate, restart Klipper and repeat the nozzle height calibration from the beginning.
+'''
+
+[[block]]
+key = "14bead7469635e08"
+type = "list"
+composite = true
+origin = '''
+{{14bead7469635e08-6d0869098597cd3b}}
+{{14bead7469635e08-f271b616614ecad5}}
+{{14bead7469635e08-b7d6766e5b285cf1}}
+{{14bead7469635e08-63e3697416364010}}
+'''
+translate = '''
+{{14bead7469635e08-6d0869098597cd3b}}
+{{14bead7469635e08-f271b616614ecad5}}
+{{14bead7469635e08-b7d6766e5b285cf1}}
+{{14bead7469635e08-63e3697416364010}}
+'''
+
+[[block]]
+key = "14bead7469635e08-6d0869098597cd3b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{14bead7469635e08-6d0869098597cd3b-6c8c3d2daeb7cce9}}
+'''
+translate = '''
+1. {{14bead7469635e08-6d0869098597cd3b-6c8c3d2daeb7cce9}}
+'''
+
+[[block]]
+key = "14bead7469635e08-6d0869098597cd3b-6c8c3d2daeb7cce9"
+type = "paragraph"
+origin = '''
+在喷嘴下放一张纸，用校准界面逐步降低喷嘴。也可在控制台执行 `TESTZ Z=-0.1` 使喷嘴靠近床面 0.1 mm，或执行 `TESTZ Z=0.1` 使喷嘴远离床面 0.1 mm。
+'''
+translate = '''
+Place a sheet of paper under the nozzle and lower it gradually using the calibration controls. In the console, use `TESTZ Z=-0.1` to move the nozzle 0.1 mm closer to the bed or `TESTZ Z=0.1` to move it 0.1 mm farther away.
+'''
+
+[[block]]
+key = "14bead7469635e08-f271b616614ecad5"
+type = "listItem"
+composite = true
+origin = '''
+2. {{14bead7469635e08-f271b616614ecad5-9b3cc8a626fe6849}}
+'''
+translate = '''
+2. {{14bead7469635e08-f271b616614ecad5-9b3cc8a626fe6849}}
+'''
+
+[[block]]
+key = "14bead7469635e08-f271b616614ecad5-9b3cc8a626fe6849"
+type = "paragraph"
+origin = '''
+接近纸面时缩小步长，直到抽动纸张时感到轻微阻力。
+'''
+translate = '''
+Reduce the step size near the paper until you feel slight drag when sliding it.
+'''
+
+[[block]]
+key = "14bead7469635e08-b7d6766e5b285cf1"
+type = "listItem"
+composite = true
+origin = '''
+3. {{14bead7469635e08-b7d6766e5b285cf1-d2474c3ae91003dd}}
+'''
+translate = '''
+3. {{14bead7469635e08-b7d6766e5b285cf1-d2474c3ae91003dd}}
+'''
+
+[[block]]
+key = "14bead7469635e08-b7d6766e5b285cf1-d2474c3ae91003dd"
+type = "paragraph"
+origin = '''
+取出纸张并执行 `ACCEPT`。探头将移动到刚才喷嘴所在的位置，自动测量不同高度的读数。
+'''
+translate = '''
+Remove the paper and run `ACCEPT`. The probe moves to the previous nozzle position and automatically measures readings at several heights.
+'''
+
+[[block]]
+key = "14bead7469635e08-63e3697416364010"
+type = "listItem"
+composite = true
+origin = '''
+4. {{14bead7469635e08-63e3697416364010-62a37d9fb4c78b06}}
+'''
+translate = '''
+4. {{14bead7469635e08-63e3697416364010-62a37d9fb4c78b06}}
+'''
+
+[[block]]
+key = "14bead7469635e08-63e3697416364010-62a37d9fb4c78b06"
+type = "paragraph"
+origin = '''
+等待控制台输出校准结果，再执行 `SAVE_CONFIG`。若只为本次校准启用了强制移动，请恢复原设置并重启 Klipper。
+'''
+translate = '''
+Wait for the calibration results in the console, then run `SAVE_CONFIG`. If you enabled force moves only for this calibration, restore the original setting and restart Klipper.
+'''
+
+[[block]]
+key = "5d58d3598f6f4afc"
+type = "heading"
+origin = '''
+## 核对 X 和 Y 偏移
+'''
+translate = '''
+## Verify the X and Y offsets
+'''
+
+[[block]]
+key = "0242fa7a0769a92e"
+type = "paragraph"
+origin = '''
+首次校准可使用安装时估算的偏移量。首次用 Eddy 归零前，确认归零程序会在 Z 轴下降前将线圈移到金属床面内。
+'''
+translate = '''
+You can use estimated offsets for initial calibration. Before homing Z with Eddy for the first time, check that the homing sequence will position the coil over the metal bed before Z descends.
+'''
+
+[[block]]
+key = "9f87fe8461053f00"
+type = "list"
+composite = true
+origin = '''
+{{9f87fe8461053f00-1ee99bf6c477683d}}
+{{9f87fe8461053f00-ddc6598527c93c51}}
+{{9f87fe8461053f00-3f0820b3ff01322a}}
+{{9f87fe8461053f00-1baf0e3e7057c17f}}
+'''
+translate = '''
+{{9f87fe8461053f00-1ee99bf6c477683d}}
+{{9f87fe8461053f00-ddc6598527c93c51}}
+{{9f87fe8461053f00-3f0820b3ff01322a}}
+{{9f87fe8461053f00-1baf0e3e7057c17f}}
+'''
+
+[[block]]
+key = "9f87fe8461053f00-1ee99bf6c477683d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9f87fe8461053f00-1ee99bf6c477683d-83dbbfc47d85dd17}}
+'''
+translate = '''
+1. {{9f87fe8461053f00-1ee99bf6c477683d-83dbbfc47d85dd17}}
+'''
+
+[[block]]
+key = "9f87fe8461053f00-1ee99bf6c477683d-83dbbfc47d85dd17"
+type = "paragraph"
+origin = '''
+归零后在床面中心附近做一个可移除的标记。将线圈中心对准标记，执行 `GET_POSITION`，记录 `toolhead` 行的 X 和 Y 坐标为 A。
+'''
+translate = '''
+Home the printer and make a removable mark near the bed center. Align the coil center with the mark, run `GET_POSITION` and record the X and Y coordinates on the `toolhead` line as A.
+'''
+
+[[block]]
+key = "9f87fe8461053f00-ddc6598527c93c51"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9f87fe8461053f00-ddc6598527c93c51-380ada310cb4cfc5}}
+'''
+translate = '''
+2. {{9f87fe8461053f00-ddc6598527c93c51-380ada310cb4cfc5}}
+'''
+
+[[block]]
+key = "9f87fe8461053f00-ddc6598527c93c51-380ada310cb4cfc5"
+type = "paragraph"
+origin = '''
+抬高喷嘴，移动工具头，使喷嘴尖端对准同一标记。再次执行 `GET_POSITION`，记录 `toolhead` 行的 X 和 Y 坐标为 B，移除标记。
+'''
+translate = '''
+Raise the nozzle and align its tip with the same mark. Run `GET_POSITION` again, record the X and Y coordinates on the `toolhead` line as B, then remove the mark.
+'''
+
+[[block]]
+key = "9f87fe8461053f00-3f0820b3ff01322a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9f87fe8461053f00-3f0820b3ff01322a-0e57c035b84f42bb}}
+'''
+translate = '''
+3. {{9f87fe8461053f00-3f0820b3ff01322a-0e57c035b84f42bb}}
+'''
+
+[[block]]
+key = "9f87fe8461053f00-3f0820b3ff01322a-0e57c035b84f42bb"
+type = "paragraph"
+origin = '''
+用 B 的坐标分别减去 A 的坐标。例如 A 为 (100, 100)，B 为 (100, 120)，则 `x_offset: 0`，`y_offset: 20`。
+'''
+translate = '''
+Subtract A from B on each axis. For example, A (100, 100) and B (100, 120) give `x_offset: 0` and `y_offset: 20`.
+'''
+
+[[block]]
+key = "9f87fe8461053f00-1baf0e3e7057c17f"
+type = "listItem"
+composite = true
+origin = '''
+4. {{9f87fe8461053f00-1baf0e3e7057c17f-a2994ee8ef212809}}
+'''
+translate = '''
+4. {{9f87fe8461053f00-1baf0e3e7057c17f-a2994ee8ef212809}}
+'''
+
+[[block]]
+key = "9f87fe8461053f00-1baf0e3e7057c17f-a2994ee8ef212809"
+type = "paragraph"
+origin = '''
+若修改了任一偏移量，请重新检查归零点和网格边界。执行 `RESTART`，重新归零，将喷嘴移至床面中心附近，执行 `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`，重复纸张测试并执行 `SAVE_CONFIG`。
+'''
+translate = '''
+If either offset changes, recheck the homing point and mesh limits. Run `RESTART`, home the printer, move the nozzle near the bed center, run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`, repeat the paper test and run `SAVE_CONFIG`.
+'''
+
+[[block]]
+key = "6b5bea2de92bef94"
+type = "heading"
+origin = '''
+## 检查探测重复性
+'''
+translate = '''
+## Check probe repeatability
+'''
+
+[[block]]
+key = "aef6fa41a51ed9f8"
+type = "paragraph"
+origin = '''
+归零后将线圈移至床面中心附近，保持足够的起始间隙，执行 `PROBE_ACCURACY`。默认在同一点探测 10 次。比较相同温度和位置下多次测试的极差与标准差。若读数波动明显，请先检查支架松动和温度变化，再测量网格。
+'''
+translate = '''
+Home the printer, move the coil near the bed center with sufficient starting clearance and run `PROBE_ACCURACY`. By default it probes the same point 10 times. Compare the range and standard deviation across tests at the same temperature and position. If readings vary widely, check for a loose mount or temperature changes before measuring the mesh.
+'''
+
+[[block]]
+key = "a3c72e686d460419"
+type = "heading"
+origin = '''
+## 测量床面网格
+'''
+translate = '''
+## Measure the bed mesh
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c"
+type = "list"
+composite = true
+origin = '''
+{{22d884fd5f6a8c7c-c0a722c3c63e48c7}}
+{{22d884fd5f6a8c7c-66470ef6f3b8462a}}
+{{22d884fd5f6a8c7c-996d0dc87e59f56c}}
+'''
+translate = '''
+{{22d884fd5f6a8c7c-c0a722c3c63e48c7}}
+{{22d884fd5f6a8c7c-66470ef6f3b8462a}}
+{{22d884fd5f6a8c7c-996d0dc87e59f56c}}
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-c0a722c3c63e48c7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{22d884fd5f6a8c7c-c0a722c3c63e48c7-e510e33e6d141a29}}
+'''
+translate = '''
+1. {{22d884fd5f6a8c7c-c0a722c3c63e48c7-e510e33e6d141a29}}
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-c0a722c3c63e48c7-e510e33e6d141a29"
+type = "paragraph"
+origin = '''
+校准完成后执行 `G28`。若打印机支持多电机调平，按机型执行 `Z_TILT_ADJUST` 或 `QUAD_GANTRY_LEVEL`，必要时重新归零 Z 轴。
+'''
+translate = '''
+After calibration, run `G28`. If your printer supports motorized leveling, run `Z_TILT_ADJUST` or `QUAD_GANTRY_LEVEL` as appropriate and home Z again if required.
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-66470ef6f3b8462a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{22d884fd5f6a8c7c-66470ef6f3b8462a-634f2404c6b5c2d7}}
+'''
+translate = '''
+2. {{22d884fd5f6a8c7c-66470ef6f3b8462a-634f2404c6b5c2d7}}
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-66470ef6f3b8462a-634f2404c6b5c2d7"
+type = "paragraph"
+origin = '''
+检查 `[bed_mesh]` 中的 `horizontal_move_z`。默认值为 5 mm，可能超出测量范围。`[temperature_probe btt_eddy]` 中的同名选项只用于温度校准。
+'''
+translate = '''
+Check `horizontal_move_z` in `[bed_mesh]`. The default of 5 mm may exceed the measuring range. The setting with the same name in `[temperature_probe btt_eddy]` applies only to temperature calibration.
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-996d0dc87e59f56c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{22d884fd5f6a8c7c-996d0dc87e59f56c-685eb034fdc7ecdc}}
+'''
+translate = '''
+3. {{22d884fd5f6a8c7c-996d0dc87e59f56c-685eb034fdc7ecdc}}
+'''
+
+[[block]]
+key = "22d884fd5f6a8c7c-996d0dc87e59f56c-685eb034fdc7ecdc"
+type = "paragraph"
+origin = '''
+以下示例将本次扫描的喷嘴高度设为 1 mm。确认床面已调平，喷嘴在整个路径上都有足够间隙，且探头处于校准范围内，再选择一种命令。若有刮擦风险，请先停止并重新调平。
+'''
+translate = '''
+These examples set the nozzle height to 1 mm for this scan. Before choosing a command, check that the bed is level, the nozzle clears the entire path, and the probe is within its calibrated range. Stop and relevel if the nozzle could scrape the bed.
+'''
+
+[[block]]
+key = "84c5a0d81ad73f1e"
+type = "table"
+origin = '''
+| 扫描方式 | 命令 |
+| --- | --- |
+| 逐点停留采样 | `BED_MESH_CALIBRATE METHOD=scan HORIZONTAL_MOVE_Z=1` |
+| 连续快速扫描 | `BED_MESH_CALIBRATE METHOD=rapid_scan HORIZONTAL_MOVE_Z=1` |
+'''
+translate = '''
+| Scan mode | Command |
+| --- | --- |
+| Pause at each point | `BED_MESH_CALIBRATE METHOD=scan HORIZONTAL_MOVE_Z=1` |
+| Continuous scanning | `BED_MESH_CALIBRATE METHOD=rapid_scan HORIZONTAL_MOVE_Z=1` |
+'''
+
+[[block]]
+key = "0f15e5a3acec4123"
+type = "paragraph"
+origin = '''
+扫描完成后，新网格立即生效。检查网格是否有局部尖峰或突变，再打印首层测试图案。
+'''
+translate = '''
+The new mesh takes effect immediately. Check for spikes or abrupt changes, then print a first layer test pattern.
+'''
+
+[[block]]
+key = "ae26801c04ae3c91"
+type = "paragraph"
+origin = '''
+快速扫描时每个点的采样时间更短。如果测量波动较大，可改用逐点扫描。设置 `scan_overshoot` 前请确认扫描边界以外仍有足够行程。
+'''
+translate = '''
+Continuous scanning collects fewer samples per point. If results vary, try scanning with a pause at each point. Check the available travel beyond the mesh boundaries before setting `scan_overshoot`.
+'''
+
+[[block]]
+key = "71c0c3ceb3404366"
+type = "heading"
+origin = '''
+### 打印时使用网格
+'''
+translate = '''
+### Use the mesh during printing
+'''
+
+[[block]]
+key = "b8f87fe5032c6096"
+type = "list"
+composite = true
+origin = '''
+{{b8f87fe5032c6096-97db91be19b686a7}}
+{{b8f87fe5032c6096-fad8d133825cea05}}
+{{b8f87fe5032c6096-71c4dcb4c666f313}}
+'''
+translate = '''
+{{b8f87fe5032c6096-97db91be19b686a7}}
+{{b8f87fe5032c6096-fad8d133825cea05}}
+{{b8f87fe5032c6096-71c4dcb4c666f313}}
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-97db91be19b686a7"
+type = "listItem"
+composite = true
+origin = '''
+- {{b8f87fe5032c6096-97db91be19b686a7-e6c9988228d5732a}}
+'''
+translate = '''
+- {{b8f87fe5032c6096-97db91be19b686a7-e6c9988228d5732a}}
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-97db91be19b686a7-e6c9988228d5732a"
+type = "paragraph"
+origin = '''
+**复用固定网格**。用上方命令生成默认网格并执行 `SAVE_CONFIG`。重启后不会自动加载网格。请在打印开始宏或切片软件的起始 G-code 中，归零和调平后执行 `BED_MESH_PROFILE LOAD=default`。
+'''
+translate = '''
+**Reuse a fixed mesh**. Generate the default mesh with a command above and run `SAVE_CONFIG`. Klipper does not load it automatically after a restart. Run `BED_MESH_PROFILE LOAD=default` after homing and leveling in the print start macro or slicer start G-code.
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-fad8d133825cea05"
+type = "listItem"
+composite = true
+origin = '''
+- {{b8f87fe5032c6096-fad8d133825cea05-0be8ad0e4ad88acb}}
+'''
+translate = '''
+- {{b8f87fe5032c6096-fad8d133825cea05-0be8ad0e4ad88acb}}
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-fad8d133825cea05-0be8ad0e4ad88acb"
+type = "paragraph"
+origin = '''
+**每次打印前重新扫描**。直接使用新网格，扫描后不要再加载旧网格。
+'''
+translate = '''
+**Scan before each print**. Use the new mesh without loading an older one afterward.
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-71c4dcb4c666f313"
+type = "listItem"
+composite = true
+origin = '''
+- {{b8f87fe5032c6096-71c4dcb4c666f313-c84c5975df45db33}}
+'''
+translate = '''
+- {{b8f87fe5032c6096-71c4dcb4c666f313-c84c5975df45db33}}
+'''
+
+[[block]]
+key = "b8f87fe5032c6096-71c4dcb4c666f313-c84c5975df45db33"
+type = "paragraph"
+origin = '''
+**按打印区域扫描**。在 `printer.cfg` 中启用 `[exclude_object]`，确认切片文件包含打印对象轮廓，且 Klipper 在扫描前已收到对象定义。在扫描命令后加上 `ADAPTIVE=1`，每次打印重新生成网格。
+'''
+translate = '''
+**Scan only the print area**. Enable `[exclude_object]` in `printer.cfg`. Make sure the sliced file includes object outlines and Klipper receives the object definitions before scanning. Append `ADAPTIVE=1` to the scan command and generate a new mesh for each print.
+'''
+
+[[block]]
+key = "f9ffadbf420c5640"
+type = "heading"
+origin = '''
+### 判断首层高度
+'''
+translate = '''
+### Check first layer height
+'''
+
+[[block]]
+key = "07d878a34221ebf1"
+type = "paragraph"
+origin = '''
+理想的首层线条均匀，相邻线条刚好相接。若整个床面都出现以下现象，可在打印界面微调 Z 高度，每次调整后观察新挤出的线条。
+'''
+translate = '''
+On a good first layer, adjacent lines meet evenly. If either pattern below appears across the bed, adjust Z in small steps in the print interface and inspect the next lines after each adjustment.
+'''
+
+[[block]]
+key = "f8af44077b35e5a9"
+type = "list"
+composite = true
+origin = '''
+{{f8af44077b35e5a9-f3071ccb0931a81e}}
+{{f8af44077b35e5a9-1d43034b2f7e81f1}}
+'''
+translate = '''
+{{f8af44077b35e5a9-f3071ccb0931a81e}}
+{{f8af44077b35e5a9-1d43034b2f7e81f1}}
+'''
+
+[[block]]
+key = "f8af44077b35e5a9-f3071ccb0931a81e"
+type = "listItem"
+composite = true
+origin = '''
+- {{f8af44077b35e5a9-f3071ccb0931a81e-01e42b009fae466f}}
+'''
+translate = '''
+- {{f8af44077b35e5a9-f3071ccb0931a81e-01e42b009fae466f}}
+'''
+
+[[block]]
+key = "f8af44077b35e5a9-f3071ccb0931a81e-01e42b009fae466f"
+type = "paragraph"
+origin = '''
+**线条之间有缝隙**。喷嘴可能过高，适当减小喷嘴与床面的间隙。
+'''
+translate = '''
+**Gaps between lines**. The nozzle may be too high. Reduce the nozzle-to-bed gap slightly.
+'''
+
+[[block]]
+key = "f8af44077b35e5a9-1d43034b2f7e81f1"
+type = "listItem"
+composite = true
+origin = '''
+- {{f8af44077b35e5a9-1d43034b2f7e81f1-6b45e0995833d49f}}
+'''
+translate = '''
+- {{f8af44077b35e5a9-1d43034b2f7e81f1-6b45e0995833d49f}}
+'''
+
+[[block]]
+key = "f8af44077b35e5a9-1d43034b2f7e81f1-6b45e0995833d49f"
+type = "paragraph"
+origin = '''
+**线条过度挤压，边缘隆起**。喷嘴可能过低，适当增大间隙。若喷嘴刮擦床面，立即停止打印。
+'''
+translate = '''
+**Flattened lines with raised edges**. The nozzle may be too low. Increase the gap slightly. Stop the print immediately if the nozzle scrapes the bed.
+'''
+
+[[block]]
+key = "0c817c38b14308a6"
+type = "heading"
+origin = '''
+## 温度补偿校准
+'''
+translate = '''
+## Calibrate thermal drift
+'''
+
+[[block]]
+key = "96287abf84188c6b"
+type = "paragraph"
+origin = '''
+仅适用于 Eddy 和 Eddy Duo。Eddy Coil 跳过本节。确认 `[temperature_probe btt_eddy]` 显示合理的线圈温度。若在高度校准后才添加温度探头，请重新校准喷嘴高度，让 Klipper 记录校准温度。
+'''
+translate = '''
+This procedure applies to Eddy and Eddy Duo. Skip it for Eddy Coil. Check that `[temperature_probe btt_eddy]` reports a plausible coil temperature. If you added the temperature probe after height calibration, repeat the nozzle height calibration so Klipper records the calibration temperature.
+'''
+
+[[block]]
+key = "4a44a342b277b709"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{4a44a342b277b709-2840d6c7c0e688fa}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{4a44a342b277b709-2840d6c7c0e688fa}}
+
+:::
+'''
+
+[[block]]
+key = "4a44a342b277b709-2840d6c7c0e688fa"
+type = "paragraph"
+origin = '''
+校准时热床和喷嘴会升温。请勿触碰高温部件，遵守打印机和打印平台的温度限制，并全程看护设备。
+'''
+translate = '''
+The bed and nozzle heat up during calibration. Keep clear of hot components, observe the temperature limits of the printer and build surface, and stay with the printer throughout calibration.
+'''
+
+[[block]]
+key = "1c2afd2f442db7e3"
+type = "paragraph"
+origin = '''
+`TARGET` 是线圈能达到的目标温度，`STEP` 是采样温度间隔。下方示例的目标为 $56\,^\circ\mathrm{C}$，每升高 $4\,^\circ\mathrm{C}$ 采样一次。请按实际情况调整，至少预留 3 个采样点。若提示预计样本不足，先让设备冷却或减小间隔，勿盲目提高目标温度。
+'''
+translate = '''
+Set `TARGET` to a temperature the coil can reach and `STEP` to the sampling interval. The examples target $56\,^\circ\mathrm{C}$ and sample every $4\,^\circ\mathrm{C}$. Allow for at least three samples. If Klipper expects too few samples, let the printer cool or reduce the interval before considering a higher target.
+'''
+
+[[block]]
+key = "3d69f89f0942227c"
+type = "heading"
+origin = '''
+### 手动采样
+'''
+translate = '''
+### Manual sampling
+'''
+
+[[block]]
+key = "6b7ff97a1b4283b5"
+type = "paragraph"
+origin = '''
+以下步骤适用于未配置自动加热和校准位置的设备。
+'''
+translate = '''
+Use these steps if automatic heating and calibration positions are not configured.
+'''
+
+[[block]]
+key = "3f6704add8e411f6"
+type = "list"
+composite = true
+origin = '''
+{{3f6704add8e411f6-bc98c9f9efa28992}}
+{{3f6704add8e411f6-a524d520a6b073cb}}
+{{3f6704add8e411f6-ffb0be0b8efbab8c}}
+{{3f6704add8e411f6-07bbf9f5cd4857c5}}
+{{3f6704add8e411f6-b9f48c83ff79fcc7}}
+'''
+translate = '''
+{{3f6704add8e411f6-bc98c9f9efa28992}}
+{{3f6704add8e411f6-a524d520a6b073cb}}
+{{3f6704add8e411f6-ffb0be0b8efbab8c}}
+{{3f6704add8e411f6-07bbf9f5cd4857c5}}
+{{3f6704add8e411f6-b9f48c83ff79fcc7}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-bc98c9f9efa28992"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3f6704add8e411f6-bc98c9f9efa28992-60192677c822d0df}}
+'''
+translate = '''
+1. {{3f6704add8e411f6-bc98c9f9efa28992-60192677c822d0df}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-bc98c9f9efa28992-60192677c822d0df"
+type = "paragraph"
+origin = '''
+从冷机开始，清除喷嘴残料，归零并将喷嘴移到床面中心上方至少 30 mm。
+'''
+translate = '''
+Start with a cold printer. Clean the nozzle, home the axes, and move the nozzle at least 30 mm above the center of the bed.
+'''
+
+[[block]]
+key = "3f6704add8e411f6-a524d520a6b073cb"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3f6704add8e411f6-a524d520a6b073cb-311896a6bf1dce25}}
+'''
+translate = '''
+2. {{3f6704add8e411f6-a524d520a6b073cb-311896a6bf1dce25}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-a524d520a6b073cb-311896a6bf1dce25"
+type = "paragraph"
+origin = '''
+将喷嘴预热到高于计划使用的热床温度，等待温度稳定，再将喷嘴移到床面上方约 1 mm。
+'''
+translate = '''
+Preheat the nozzle above the intended bed temperature. Once stable, move the nozzle to about 1 mm above the bed.
+'''
+
+[[block]]
+key = "3f6704add8e411f6-ffb0be0b8efbab8c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3f6704add8e411f6-ffb0be0b8efbab8c-50f372e5d8ac899e}}
+'''
+translate = '''
+3. {{3f6704add8e411f6-ffb0be0b8efbab8c-50f372e5d8ac899e}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-ffb0be0b8efbab8c-50f372e5d8ac899e"
+type = "paragraph"
+origin = '''
+执行 `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4`。
+'''
+translate = '''
+Run `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4`.
+'''
+
+[[block]]
+key = "3f6704add8e411f6-07bbf9f5cd4857c5"
+type = "listItem"
+composite = true
+origin = '''
+4. {{3f6704add8e411f6-07bbf9f5cd4857c5-7ffe1520e22800f0}}
+'''
+translate = '''
+4. {{3f6704add8e411f6-07bbf9f5cd4857c5-7ffe1520e22800f0}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-07bbf9f5cd4857c5-7ffe1520e22800f0"
+type = "paragraph"
+origin = '''
+按提示进行纸张测试并执行 `ACCEPT`。首次采样结束后再加热热床。每次提示时重复纸张测试并确认。
+'''
+translate = '''
+Perform the paper test when prompted and run `ACCEPT`. Turn on bed heating after the first sample. Repeat the paper test and confirm each time you are prompted.
+'''
+
+[[block]]
+key = "3f6704add8e411f6-b9f48c83ff79fcc7"
+type = "listItem"
+composite = true
+origin = '''
+5. {{3f6704add8e411f6-b9f48c83ff79fcc7-9742db4a9678268d}}
+'''
+translate = '''
+5. {{3f6704add8e411f6-b9f48c83ff79fcc7-9742db4a9678268d}}
+'''
+
+[[block]]
+key = "3f6704add8e411f6-b9f48c83ff79fcc7-9742db4a9678268d"
+type = "paragraph"
+origin = '''
+校准成功后关闭加热并执行 `SAVE_CONFIG`。若提前结束或中止，也应确认加热已关闭。
+'''
+translate = '''
+After successful calibration, turn off the heaters and run `SAVE_CONFIG`. Check that the heaters are off even if you finish early or abort.
+'''
+
+[[block]]
+key = "da54f8493cf228bc"
+type = "table"
+origin = '''
+| 命令 | 用途 |
+| --- | --- |
+| `TEMPERATURE_PROBE_NEXT` | 在达到下一个温度间隔前采样 |
+| `TEMPERATURE_PROBE_COMPLETE` | 温度不再上升且样本足够时提前完成 |
+| `ABORT` | 中止并丢弃本次结果 |
+'''
+translate = '''
+| Command | Purpose |
+| --- | --- |
+| `TEMPERATURE_PROBE_NEXT` | Take a sample before reaching the next temperature interval. |
+| `TEMPERATURE_PROBE_COMPLETE` | Finish early if the temperature stops rising and enough samples are available. |
+| `ABORT` | Stop and discard the results. |
+'''
+
+[[block]]
+key = "63876c0c389669fd"
+type = "heading"
+origin = '''
+## Eddy Tap 校准（进阶）
+'''
+translate = '''
+## Eddy Tap calibration (advanced)
+'''
+
+[[block]]
+key = "127014de5562100e"
+type = "paragraph"
+origin = '''
+Eddy Tap 通过喷嘴接触床面来确定 Z 高度，无需安装 Voron Tap 机械探头。普通网格扫描无需启用 `METHOD=tap`。
+'''
+translate = '''
+Eddy Tap determines Z height by touching the nozzle to the bed. It requires no Voron Tap hardware. Standard mesh scanning works without `METHOD=tap`.
+'''
+
+[[block]]
+key = "9666cbcf43940872"
+type = "paragraph"
+origin = '''
+升级 Klipper 后，若 `tap_threshold` 是用 2026 年 5 月 1 日之前的版本校准的，请重新校准。
+'''
+translate = '''
+Recalibrate `tap_threshold` after upgrading if you set it with a Klipper version from before May 1, 2026.
+'''
+
+[[block]]
+key = "ff7ef40099be69aa"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ff7ef40099be69aa-7dee8dded842fa0c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ff7ef40099be69aa-7dee8dded842fa0c}}
+
+:::
+'''
+
+[[block]]
+key = "ff7ef40099be69aa-7dee8dded842fa0c"
+type = "paragraph"
+origin = '''
+Tap 会让喷嘴实际接触床面。阈值过高可能导致喷嘴撞击床面。请全程看护并准备好紧急停止命令 `M112`。若喷嘴接触床面后仍继续下降，立即急停并检查设备。
+'''
+translate = '''
+Tap brings the nozzle into physical contact with the bed. An excessive threshold can cause a nozzle crash. Stay with the printer and be ready to issue `M112`. If the nozzle continues descending after contact, stop the printer immediately and inspect it.
+'''
+
+[[block]]
+key = "18462d8dfddfadf7"
+type = "heading"
+origin = '''
+### 每次使用 Tap 前的检查
+'''
+translate = '''
+### Checks before using Tap
+'''
+
+[[block]]
+key = "779e4690b6cc5209"
+type = "list"
+composite = true
+origin = '''
+{{779e4690b6cc5209-64c91206b71eb96b}}
+{{779e4690b6cc5209-56585ad3914d98f1}}
+{{779e4690b6cc5209-25e9b993db55e7ec}}
+{{779e4690b6cc5209-d911608418fcc6ce}}
+'''
+translate = '''
+{{779e4690b6cc5209-64c91206b71eb96b}}
+{{779e4690b6cc5209-56585ad3914d98f1}}
+{{779e4690b6cc5209-25e9b993db55e7ec}}
+{{779e4690b6cc5209-d911608418fcc6ce}}
+'''
+
+[[block]]
+key = "779e4690b6cc5209-64c91206b71eb96b"
+type = "listItem"
+composite = true
+origin = '''
+- {{779e4690b6cc5209-64c91206b71eb96b-2bc4d6ff31d69ecf}}
+'''
+translate = '''
+- {{779e4690b6cc5209-64c91206b71eb96b-2bc4d6ff31d69ecf}}
+'''
+
+[[block]]
+key = "779e4690b6cc5209-64c91206b71eb96b-2bc4d6ff31d69ecf"
+type = "paragraph"
+origin = '''
+首次校准阈值前，先完成纸张测试并保存高度校准结果。
+'''
+translate = '''
+Before calibrating the threshold for the first time, complete the paper test and save the height calibration.
+'''
+
+[[block]]
+key = "779e4690b6cc5209-56585ad3914d98f1"
+type = "listItem"
+composite = true
+origin = '''
+- {{779e4690b6cc5209-56585ad3914d98f1-1b4ac491e5722b7e}}
+'''
+translate = '''
+- {{779e4690b6cc5209-56585ad3914d98f1-1b4ac491e5722b7e}}
+'''
+
+[[block]]
+key = "779e4690b6cc5209-56585ad3914d98f1-1b4ac491e5722b7e"
+type = "paragraph"
+origin = '''
+清洁喷嘴和床面，确认喷嘴温度不会损伤床面涂层。
+'''
+translate = '''
+Clean the nozzle and bed. Check that the nozzle temperature is safe for the coating.
+'''
+
+[[block]]
+key = "779e4690b6cc5209-25e9b993db55e7ec"
+type = "listItem"
+composite = true
+origin = '''
+- {{779e4690b6cc5209-25e9b993db55e7ec-213a0bfd1c93c7c1}}
+'''
+translate = '''
+- {{779e4690b6cc5209-25e9b993db55e7ec-213a0bfd1c93c7c1}}
+'''
+
+[[block]]
+key = "779e4690b6cc5209-25e9b993db55e7ec-213a0bfd1c93c7c1"
+type = "paragraph"
+origin = '''
+确认限位开关或机械挡块不会阻止喷嘴接触床面。检查 Z 轴行程是否允许工具头移动到标称零点以下。Klipper 以 `[stepper_z]` 中的 `position_min: -1` 为例，实际设置取决于运动结构和安全行程。
+'''
+translate = '''
+Check that endstops and mechanical stops allow the nozzle to contact the bed. The Z travel limits must allow movement below nominal zero. Klipper gives `position_min: -1` in `[stepper_z]` as an example. Use the limits appropriate for your kinematics and safe travel.
+'''
+
+[[block]]
+key = "779e4690b6cc5209-d911608418fcc6ce"
+type = "listItem"
+composite = true
+origin = '''
+- {{779e4690b6cc5209-d911608418fcc6ce-0b94fb5e7b8dd26c}}
+'''
+translate = '''
+- {{779e4690b6cc5209-d911608418fcc6ce-0b94fb5e7b8dd26c}}
+'''
+
+[[block]]
+key = "779e4690b6cc5209-d911608418fcc6ce-0b94fb5e7b8dd26c"
+type = "paragraph"
+origin = '''
+归零后将工具头移至床面中心附近。每次探测前，确认喷嘴和线圈都在床面内，喷嘴距床面 3 至 10 mm。
+'''
+translate = '''
+Home the printer and move near the bed center. Before each probe, check that both the nozzle and coil are over the bed and the nozzle is 3 to 10 mm above it.
+'''
+
+[[block]]
+key = "1d35cef2aec8c407"
+type = "heading"
+origin = '''
+### 确定接触阈值
+'''
+translate = '''
+### Determine the contact threshold
+'''
+
+[[block]]
+key = "e91d2a5d76ab20b3"
+type = "paragraph"
+origin = '''
+请勿直接使用其他打印机的 `tap_threshold`。任一步骤失败时，停止校准，排查原因后再试。
+'''
+translate = '''
+Do not copy `tap_threshold` from another printer. If any step fails, stop calibration and resolve the issue before retrying.
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1"
+type = "list"
+composite = true
+origin = '''
+{{17eaabd60bfe44d1-9072d82624f6cbf9}}
+{{17eaabd60bfe44d1-e13bbc9bcad9b3e1}}
+{{17eaabd60bfe44d1-d908291dca79af45}}
+{{17eaabd60bfe44d1-0ff44f2024733caa}}
+'''
+translate = '''
+{{17eaabd60bfe44d1-9072d82624f6cbf9}}
+{{17eaabd60bfe44d1-e13bbc9bcad9b3e1}}
+{{17eaabd60bfe44d1-d908291dca79af45}}
+{{17eaabd60bfe44d1-0ff44f2024733caa}}
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-9072d82624f6cbf9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{17eaabd60bfe44d1-9072d82624f6cbf9-d3607c050d217923}}
+'''
+translate = '''
+1. {{17eaabd60bfe44d1-9072d82624f6cbf9-d3607c050d217923}}
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-9072d82624f6cbf9-d3607c050d217923"
+type = "paragraph"
+origin = '''
+执行 `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=guess`，根据高度校准数据估算阈值并执行一次接触探测。
+'''
+translate = '''
+Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=guess` to estimate the threshold from the height calibration and test it once.
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-e13bbc9bcad9b3e1"
+type = "listItem"
+composite = true
+origin = '''
+2. {{17eaabd60bfe44d1-e13bbc9bcad9b3e1-e1ecab54a00e9f06}}
+'''
+translate = '''
+2. {{17eaabd60bfe44d1-e13bbc9bcad9b3e1-e1ecab54a00e9f06}}
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-e13bbc9bcad9b3e1-e1ecab54a00e9f06"
+type = "paragraph"
+origin = '''
+确认喷嘴接触后正常抬起，再执行 `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=refine`，调整阈值并再次测试。
+'''
+translate = '''
+Check that the nozzle lifts after contact. Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=refine` to refine the threshold and test it again.
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-d908291dca79af45"
+type = "listItem"
+composite = true
+origin = '''
+3. {{17eaabd60bfe44d1-d908291dca79af45-2ea813782dfd18e1}}
+'''
+translate = '''
+3. {{17eaabd60bfe44d1-d908291dca79af45-2ea813782dfd18e1}}
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-d908291dca79af45-2ea813782dfd18e1"
+type = "paragraph"
+origin = '''
+执行 `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=verify`，观察连续 5 次探测是否稳定。
+'''
+translate = '''
+Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=verify` and monitor all five consecutive probes for consistency.
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-0ff44f2024733caa"
+type = "listItem"
+composite = true
+origin = '''
+4. {{17eaabd60bfe44d1-0ff44f2024733caa-0e53ec46cdd3d5ae}}
+'''
+translate = '''
+4. {{17eaabd60bfe44d1-0ff44f2024733caa-0e53ec46cdd3d5ae}}
+'''
+
+[[block]]
+key = "17eaabd60bfe44d1-0ff44f2024733caa-0e53ec46cdd3d5ae"
+type = "paragraph"
+origin = '''
+验证成功后执行 `SAVE_CONFIG`。重启后重新归零，回到安全起始位置，执行 `PROBE METHOD=tap` 验证单次探测。
+'''
+translate = '''
+After successful verification, run `SAVE_CONFIG`. After the restart, home again, return to the safe starting position and run `PROBE METHOD=tap` to check a single contact probe.
+'''
+
+[[block]]
+key = "cc159ce2848108cb"
+type = "paragraph"
+origin = '''
+如果喷嘴在接触前停止，阈值可能过低。若接触后未能及时停止，阈值可能过高。请先检查喷嘴清洁度和起始高度，按 [Klipper 的 Tap 校准说明](https://www.klipper3d.org/Eddy_Probe.html#tap-calibration) 排查。验证未通过时不要保存。
+'''
+translate = '''
+If the nozzle stops before contact, the threshold may be too low. If it fails to stop on contact, the threshold may be too high. Check nozzle cleanliness and starting height, then follow the [Klipper Tap troubleshooting procedure](https://www.klipper3d.org/Eddy_Probe.html#tap-calibration). Do not save an unverified result.
+'''
+
+[[block]]
+key = "8fd8b0a42b0f981a"
+type = "heading"
+origin = '''
+### 使用 Tap 重新校准喷嘴高度
+'''
+translate = '''
+### Recalibrate nozzle height using Tap
+'''
+
+[[block]]
+key = "de733283bcb38599"
+type = "paragraph"
+origin = '''
+纸张测试通常在室温下进行。用 Tap 代替纸张测试时，在床面涂层允许的范围内，让热床和喷嘴接近打印温度，等待热膨胀稳定并注意防烫。后续常规探测和网格扫描尽量保持相近的温度。
+'''
+translate = '''
+The paper test is usually performed at room temperature. When using Tap instead, bring the bed and nozzle close to printing temperatures within the safe limits of the bed coating. Allow thermal expansion to stabilize and avoid burns. Keep temperatures similar during subsequent regular probing and mesh scans.
+'''
+
+[[block]]
+key = "fb4ff14127c3a2e2"
+type = "paragraph"
+origin = '''
+阈值验证并保存后，执行以下命令。高度校准完成后执行 `SAVE_CONFIG`。
+'''
+translate = '''
+Once the threshold is verified and saved, run the following command. Run `SAVE_CONFIG` when height calibration finishes.
+'''
+
+[[block]]
+key = "575122950c74c8b0"
+type = "code"
+origin = '''
+```gcode
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy MANUAL_METHOD=tap
+```
+'''
+translate = '''
+```gcode
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy MANUAL_METHOD=tap
+```
+'''
+
+[[block]]
+key = "850863db38e1d21f"
+type = "heading"
+origin = '''
+### 使用 Tap 自动采集温漂数据
+'''
+translate = '''
+### Automate drift sampling with Tap
+'''
+
+[[block]]
+key = "210f7e52e0d121d8"
+type = "paragraph"
+origin = '''
+仅适用于已完成 Tap 校准的 Eddy（USB 版）和 Eddy Duo。每次采样时喷嘴自动接触床面，请全程看护，准备好使用 `M112` 急停。
+'''
+translate = '''
+Use this procedure only on Eddy (USB) or Eddy Duo after Tap calibration. The nozzle touches the bed automatically for each sample. Stay with the printer and be ready to issue `M112`.
+'''
+
+[[block]]
+key = "c8a5f07baeb1e995"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{c8a5f07baeb1e995-ba1703f9834a5f4e}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{c8a5f07baeb1e995-ba1703f9834a5f4e}}
+
+:::
+'''
+
+[[block]]
+key = "c8a5f07baeb1e995-ba1703f9834a5f4e"
+type = "paragraph"
+origin = '''
+在 `[temperature_probe btt_eddy]` 中设置了 `calibration_extruder_temp` 时，请同时设置 `calibration_position`。否则喷嘴加热后可能直接从 `extruder_heating_z` 指定的高度（默认 50 mm）开始探测，超出 Tap 建议的起始范围。
+'''
+translate = '''
+If you set `calibration_extruder_temp` in `[temperature_probe btt_eddy]`, also set `calibration_position`. Otherwise, probing may start at the heating height specified by `extruder_heating_z` (50 mm by default), outside the recommended Tap starting range.
+'''
+
+[[block]]
+key = "36d01f99ee25afda"
+type = "list"
+composite = true
+origin = '''
+{{36d01f99ee25afda-bd7810ba99e21e52}}
+{{36d01f99ee25afda-1a0641d6f50cc694}}
+{{36d01f99ee25afda-43e6a93f1ff6f8b5}}
+{{36d01f99ee25afda-54728eb69de8b6a0}}
+{{36d01f99ee25afda-d5ddbd3f5ccbd642}}
+'''
+translate = '''
+{{36d01f99ee25afda-bd7810ba99e21e52}}
+{{36d01f99ee25afda-1a0641d6f50cc694}}
+{{36d01f99ee25afda-43e6a93f1ff6f8b5}}
+{{36d01f99ee25afda-54728eb69de8b6a0}}
+{{36d01f99ee25afda-d5ddbd3f5ccbd642}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-bd7810ba99e21e52"
+type = "listItem"
+composite = true
+origin = '''
+1. {{36d01f99ee25afda-bd7810ba99e21e52-6016e34834cba371}}
+'''
+translate = '''
+1. {{36d01f99ee25afda-bd7810ba99e21e52-6016e34834cba371}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-bd7810ba99e21e52-6016e34834cba371"
+type = "paragraph"
+origin = '''
+选择首次探测位置，确保喷嘴和线圈都在床面内，喷嘴距床面 3 至 10 mm。自动定位时，将这组 XYZ 坐标填入 `calibration_position`。
+'''
+translate = '''
+Choose a starting position with the nozzle and coil over the bed and the nozzle 3 to 10 mm above it. For automatic positioning, enter these XYZ coordinates in `calibration_position`.
+'''
+
+[[block]]
+key = "36d01f99ee25afda-1a0641d6f50cc694"
+type = "listItem"
+composite = true
+origin = '''
+2. {{36d01f99ee25afda-1a0641d6f50cc694-0adf3bb7b5a08785}}
+'''
+translate = '''
+2. {{36d01f99ee25afda-1a0641d6f50cc694-0adf3bb7b5a08785}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-1a0641d6f50cc694-0adf3bb7b5a08785"
+type = "paragraph"
+origin = '''
+将 `resting_z` 设为 3 至 10 mm，确保后续采样从安全高度开始。默认的 0.4 mm 和手动采样时的 1 mm 都过低。
+'''
+translate = '''
+Set `resting_z` to 3 to 10 mm for subsequent samples. Both the default 0.4 mm and the 1 mm manual sampling height are too low.
+'''
+
+[[block]]
+key = "36d01f99ee25afda-43e6a93f1ff6f8b5"
+type = "listItem"
+composite = true
+origin = '''
+3. {{36d01f99ee25afda-43e6a93f1ff6f8b5-cb750414b3fec0d2}}
+'''
+translate = '''
+3. {{36d01f99ee25afda-43e6a93f1ff6f8b5-cb750414b3fec0d2}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-43e6a93f1ff6f8b5-cb750414b3fec0d2"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。从冷机开始，归零并检查探测路径。未配置喷嘴自动加热时，先按手动采样的要求预热喷嘴。未设置 `calibration_position` 时，在采样前将喷嘴移到第 1 步所述的位置。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Start cold, home the printer and check the probing path. If nozzle heating is manual, preheat as described for manual sampling. If `calibration_position` is unset, move the nozzle to the position in step 1 before sampling.
+'''
+
+[[block]]
+key = "36d01f99ee25afda-54728eb69de8b6a0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{36d01f99ee25afda-54728eb69de8b6a0-3eca4879b1de9bb9}}
+'''
+translate = '''
+4. {{36d01f99ee25afda-54728eb69de8b6a0-3eca4879b1de9bb9}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-54728eb69de8b6a0-3eca4879b1de9bb9"
+type = "paragraph"
+origin = '''
+执行 `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4 MANUAL_METHOD=tap`。若未配置热床自动加热，首次采样后再开启热床加热。
+'''
+translate = '''
+Run `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4 MANUAL_METHOD=tap`. If bed heating is manual, turn it on after the first sample.
+'''
+
+[[block]]
+key = "36d01f99ee25afda-d5ddbd3f5ccbd642"
+type = "listItem"
+composite = true
+origin = '''
+5. {{36d01f99ee25afda-d5ddbd3f5ccbd642-daf365026e4f3135}}
+'''
+translate = '''
+5. {{36d01f99ee25afda-d5ddbd3f5ccbd642-daf365026e4f3135}}
+'''
+
+[[block]]
+key = "36d01f99ee25afda-d5ddbd3f5ccbd642-daf365026e4f3135"
+type = "paragraph"
+origin = '''
+结束或中止后确认加热已关闭。仅在校准成功后执行 `SAVE_CONFIG`。
+'''
+translate = '''
+Check that the heaters are off after completion or cancellation. Run `SAVE_CONFIG` only after successful calibration.
+'''
+
+[[block]]
+key = "c4b60147ef826ff5"
+type = "heading"
+origin = '''
+## 保存首层 Z 微调
+'''
+translate = '''
+## Save a first layer Z adjustment
+'''
+
+[[block]]
+key = "00fa757a37cdff89"
+type = "paragraph"
+origin = '''
+打印结束且机器空闲后，确认结束宏没有清零 Z 偏移，当前值只包含要保留的首层微调量。根据 Z 高度基准选择一条命令。
+'''
+translate = '''
+Once the printer is idle after the print, verify that the end macro has not cleared the Z offset and that only the intended first layer adjustment remains. Choose one command based on how you set Z zero.
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d"
+type = "list"
+composite = true
+origin = '''
+{{2c2e5c2e61b9697d-2e049623b918e67a}}
+{{2c2e5c2e61b9697d-4180c23412794304}}
+{{2c2e5c2e61b9697d-b3d5da6df86dfffb}}
+'''
+translate = '''
+{{2c2e5c2e61b9697d-2e049623b918e67a}}
+{{2c2e5c2e61b9697d-4180c23412794304}}
+{{2c2e5c2e61b9697d-b3d5da6df86dfffb}}
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-2e049623b918e67a"
+type = "listItem"
+composite = true
+origin = '''
+- {{2c2e5c2e61b9697d-2e049623b918e67a-4a2dbb2cc73efeaf}}
+'''
+translate = '''
+- {{2c2e5c2e61b9697d-2e049623b918e67a-4a2dbb2cc73efeaf}}
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-2e049623b918e67a-4a2dbb2cc73efeaf"
+type = "paragraph"
+origin = '''
+**独立 Z 限位开关**。若 Eddy 只测网格，执行 `Z_OFFSET_APPLY_ENDSTOP`，更新 `[stepper_z]` 中的 `position_endstop`。
+'''
+translate = '''
+**Separate Z endstop**. If Eddy only measures the mesh, run `Z_OFFSET_APPLY_ENDSTOP` to update `position_endstop` in `[stepper_z]`.
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-4180c23412794304"
+type = "listItem"
+composite = true
+origin = '''
+- {{2c2e5c2e61b9697d-4180c23412794304-fe76774b1e32ee41}}
+'''
+translate = '''
+- {{2c2e5c2e61b9697d-4180c23412794304-fe76774b1e32ee41}}
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-4180c23412794304-fe76774b1e32ee41"
+type = "paragraph"
+origin = '''
+**Eddy 虚拟限位**。执行 `Z_OFFSET_APPLY_PROBE`，更新常规探测及两种扫描模式（`scan` 和 `rapid_scan`）的高度校准曲线。
+'''
+translate = '''
+**Eddy virtual Z endstop**. Run `Z_OFFSET_APPLY_PROBE` to update the height curve for regular probing, `scan` and `rapid_scan`.
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-b3d5da6df86dfffb"
+type = "listItem"
+composite = true
+origin = '''
+- {{2c2e5c2e61b9697d-b3d5da6df86dfffb-da2a226e2ca38f2c}}
+'''
+translate = '''
+- {{2c2e5c2e61b9697d-b3d5da6df86dfffb-da2a226e2ca38f2c}}
+'''
+
+[[block]]
+key = "2c2e5c2e61b9697d-b3d5da6df86dfffb-da2a226e2ca38f2c"
+type = "paragraph"
+origin = '''
+**Tap 接触点**。若以喷嘴接触点为 Z 零点，执行 `Z_OFFSET_APPLY_PROBE METHOD=tap`，仅更新 `tap_z_offset`。
+'''
+translate = '''
+**Tap contact point**. If nozzle contact sets Z zero, run `Z_OFFSET_APPLY_PROBE METHOD=tap` to update only `tap_z_offset`.
+'''
+
+[[block]]
+key = "82b137962fb64dd5"
+type = "paragraph"
+origin = '''
+执行 `SAVE_CONFIG` 保存并重启 Klipper。请勿在打印中执行，也不要用 `descend_z` 调整首层高度。重新归零后再做首层测试。
+'''
+translate = '''
+Run `SAVE_CONFIG` to save and restart Klipper. Never run it during a print. Do not use `descend_z` to tune the first layer. Home again and repeat the first layer test.
+'''
+
+[[block]]
+key = "227bb6b3ea088507"
+type = "heading"
+origin = '''
+## 更换部件后要重新校准什么？
+'''
+translate = '''
+## What should I recalibrate after changing parts?
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6"
+type = "list"
+composite = true
+origin = '''
+{{c7fbf1751e387ac6-347c0b9b2c344d04}}
+{{c7fbf1751e387ac6-ec09cdca05a629bb}}
+{{c7fbf1751e387ac6-656358cb6fd84be9}}
+'''
+translate = '''
+{{c7fbf1751e387ac6-347c0b9b2c344d04}}
+{{c7fbf1751e387ac6-ec09cdca05a629bb}}
+{{c7fbf1751e387ac6-656358cb6fd84be9}}
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-347c0b9b2c344d04"
+type = "listItem"
+composite = true
+origin = '''
+- {{c7fbf1751e387ac6-347c0b9b2c344d04-432769d239e7f5b7}}
+'''
+translate = '''
+- {{c7fbf1751e387ac6-347c0b9b2c344d04-432769d239e7f5b7}}
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-347c0b9b2c344d04-432769d239e7f5b7"
+type = "paragraph"
+origin = '''
+**更换喷嘴**。检查安装间隙，重新校准喷嘴高度并验证首层。使用 Tap 时还要复核接触探测结果。
+'''
+translate = '''
+**New nozzle**. Check the mounting clearance, recalibrate nozzle height and verify the first layer. If you use Tap, check contact probing again.
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-ec09cdca05a629bb"
+type = "listItem"
+composite = true
+origin = '''
+- {{c7fbf1751e387ac6-ec09cdca05a629bb-2e61c86d35d13637}}
+'''
+translate = '''
+- {{c7fbf1751e387ac6-ec09cdca05a629bb-2e61c86d35d13637}}
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-ec09cdca05a629bb-2e61c86d35d13637"
+type = "paragraph"
+origin = '''
+**调整支架或更换探头**。复核安装高度和 X 与 Y 偏移，重新校准驱动电流和喷嘴高度，再次测量网格。使用温度补偿时也要复核温漂，必要时重新校准。
+'''
+translate = '''
+**Adjusted mount or new probe**. Check mounting height and both X and Y offsets, recalibrate drive current and nozzle height, then measure a new mesh. If you use thermal drift compensation, check drift and recalibrate as needed.
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-656358cb6fd84be9"
+type = "listItem"
+composite = true
+origin = '''
+- {{c7fbf1751e387ac6-656358cb6fd84be9-5cc33c1124643b23}}
+'''
+translate = '''
+- {{c7fbf1751e387ac6-656358cb6fd84be9-5cc33c1124643b23}}
+'''
+
+[[block]]
+key = "c7fbf1751e387ac6-656358cb6fd84be9-5cc33c1124643b23"
+type = "paragraph"
+origin = '''
+**更换打印板**。确认金属板安装到位，重新测量网格并验证首层。若材质或厚度变化导致读数异常，请重新校准高度并检查温度补偿。
+'''
+translate = '''
+**New build plate**. Seat the metal plate correctly, measure a new mesh and verify the first layer. If a change in material or thickness affects the readings, recalibrate height and check thermal drift compensation.
+'''
+
+[[block]]
+key = "612770f83449b6c6"
+type = "paragraph"
+origin = '''
+遇到校准或扫描报错时，请按 [常见问题](./eddy-faq.mdx) 中的提示排查。
+'''
+translate = '''
+For calibration or scanning errors, see the [FAQ](./eddy-faq.mdx).
+'''

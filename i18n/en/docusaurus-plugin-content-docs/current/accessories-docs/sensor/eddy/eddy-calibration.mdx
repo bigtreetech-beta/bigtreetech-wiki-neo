@@ -1,0 +1,204 @@
+---
+sidebar_position: 4
+description: Calibrate drive current and nozzle height, verify the bed mesh, and set up optional thermal drift compensation and Eddy Tap
+---
+
+# Eddy Series Calibration
+
+After [configuring the firmware](./eddy-firmware.mdx), calibrate drive current and nozzle height, verify the X and Y offsets, then measure the mesh. Thermal drift compensation and Eddy Tap are optional. The commands below use the probe name `btt_eddy` from the example configuration.
+
+## Calibrate the drive current
+
+:::warning
+
+If Eddy is your Z endstop, do not run a full `G28` or home Z until the first height calibration is complete. Clean the nozzle, let the nozzle and bed cool, and check that the bed is approximately level and the motion path is clear.
+
+:::
+
+1. Position the probe near the center of the bed, about 20 mm above the surface. With a separate Z endstop, you can home normally first. If the uncalibrated Eddy is the endstop, position the toolhead manually with the motors disabled.
+2. Run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy` in the console.
+3. After calibration succeeds, run `SAVE_CONFIG`. Klipper restarts automatically.
+
+## Calibrate nozzle height
+
+Choose one of the following procedures for your homing setup, then perform the paper test.
+
+### With a separate Z endstop
+
+Home normally, move the nozzle near the bed center and run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`. Skip the steps below for initial Z homing with Eddy.
+
+### Initial calibration with Eddy as the Z endstop
+
+1. Position the nozzle about 20 mm above the bed.
+2. Check that custom homing macros will leave Z unhomed, then run `G28 X Y`.
+3. Move the nozzle near the bed center. The homing `z_hop` may have changed the clearance. Check for about 20 mm again. Make any manual adjustments only with the Z motors disabled.
+
+:::warning
+
+Run the three commands below in order. `SET_KINEMATIC_POSITION Z=25` assigns a temporary coordinate. The 25 mm value is not a measurement. Moving straight to Z zero could crash the nozzle into the bed. Lower it gradually during the paper test.
+
+:::
+
+```gcode
+SET_STEPPER_ENABLE STEPPER=stepper_z
+SET_KINEMATIC_POSITION Z=25
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy
+```
+
+### Paper test
+
+:::warning
+
+If the nozzle keeps descending and risks hitting the bed, issue `M112` immediately for an emergency stop. `ABORT` cancels the manual test but does not halt motion.
+
+If you cancel the initial Eddy Z homing calibration after setting a temporary Z coordinate, restart Klipper and repeat the nozzle height calibration from the beginning.
+
+:::
+
+1. Place a sheet of paper under the nozzle and lower it gradually using the calibration controls. In the console, use `TESTZ Z=-0.1` to move the nozzle 0.1 mm closer to the bed or `TESTZ Z=0.1` to move it 0.1 mm farther away.
+2. Reduce the step size near the paper until you feel slight drag when sliding it.
+3. Remove the paper and run `ACCEPT`. The probe moves to the previous nozzle position and automatically measures readings at several heights.
+4. Wait for the calibration results in the console, then run `SAVE_CONFIG`. If you enabled force moves only for this calibration, restore the original setting and restart Klipper.
+
+## Verify the X and Y offsets
+
+You can use estimated offsets for initial calibration. Before homing Z with Eddy for the first time, check that the homing sequence will position the coil over the metal bed before Z descends.
+
+1. Home the printer and make a removable mark near the bed center. Align the coil center with the mark, run `GET_POSITION` and record the X and Y coordinates on the `toolhead` line as A.
+2. Raise the nozzle and align its tip with the same mark. Run `GET_POSITION` again, record the X and Y coordinates on the `toolhead` line as B, then remove the mark.
+3. Subtract A from B on each axis. For example, A (100, 100) and B (100, 120) give `x_offset: 0` and `y_offset: 20`.
+4. If either offset changes, recheck the homing point and mesh limits. Run `RESTART`, home the printer, move the nozzle near the bed center, run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy`, repeat the paper test and run `SAVE_CONFIG`.
+
+## Check probe repeatability
+
+Home the printer, move the coil near the bed center with sufficient starting clearance and run `PROBE_ACCURACY`. By default it probes the same point 10 times. Compare the range and standard deviation across tests at the same temperature and position. If readings vary widely, check for a loose mount or temperature changes before measuring the mesh.
+
+## Measure the bed mesh
+
+1. After calibration, run `G28`. If your printer supports motorized leveling, run `Z_TILT_ADJUST` or `QUAD_GANTRY_LEVEL` as appropriate and home Z again if required.
+2. Check `horizontal_move_z` in `[bed_mesh]`. The default of 5 mm may exceed the measuring range. The setting with the same name in `[temperature_probe btt_eddy]` applies only to temperature calibration.
+3. These examples set the nozzle height to 1 mm for this scan. Before choosing a command, check that the bed is level, the nozzle clears the entire path, and the probe is within its calibrated range. Stop and relevel if the nozzle could scrape the bed.
+
+| Scan mode | Command |
+| --- | --- |
+| Pause at each point | `BED_MESH_CALIBRATE METHOD=scan HORIZONTAL_MOVE_Z=1` |
+| Continuous scanning | `BED_MESH_CALIBRATE METHOD=rapid_scan HORIZONTAL_MOVE_Z=1` |
+
+The new mesh takes effect immediately. Check for spikes or abrupt changes, then print a first layer test pattern.
+
+Continuous scanning collects fewer samples per point. If results vary, try scanning with a pause at each point. Check the available travel beyond the mesh boundaries before setting `scan_overshoot`.
+
+### Use the mesh during printing
+
+- **Reuse a fixed mesh**. Generate the default mesh with a command above and run `SAVE_CONFIG`. Klipper does not load it automatically after a restart. Run `BED_MESH_PROFILE LOAD=default` after homing and leveling in the print start macro or slicer start G-code.
+- **Scan before each print**. Use the new mesh without loading an older one afterward.
+- **Scan only the print area**. Enable `[exclude_object]` in `printer.cfg`. Make sure the sliced file includes object outlines and Klipper receives the object definitions before scanning. Append `ADAPTIVE=1` to the scan command and generate a new mesh for each print.
+
+### Check first layer height
+
+On a good first layer, adjacent lines meet evenly. If either pattern below appears across the bed, adjust Z in small steps in the print interface and inspect the next lines after each adjustment.
+
+- **Gaps between lines**. The nozzle may be too high. Reduce the nozzle-to-bed gap slightly.
+- **Flattened lines with raised edges**. The nozzle may be too low. Increase the gap slightly. Stop the print immediately if the nozzle scrapes the bed.
+
+## Calibrate thermal drift
+
+This procedure applies to Eddy and Eddy Duo. Skip it for Eddy Coil. Check that `[temperature_probe btt_eddy]` reports a plausible coil temperature. If you added the temperature probe after height calibration, repeat the nozzle height calibration so Klipper records the calibration temperature.
+
+:::warning
+
+The bed and nozzle heat up during calibration. Keep clear of hot components, observe the temperature limits of the printer and build surface, and stay with the printer throughout calibration.
+
+:::
+
+Set `TARGET` to a temperature the coil can reach and `STEP` to the sampling interval. The examples target $56\,^\circ\mathrm{C}$ and sample every $4\,^\circ\mathrm{C}$. Allow for at least three samples. If Klipper expects too few samples, let the printer cool or reduce the interval before considering a higher target.
+
+### Manual sampling
+
+Use these steps if automatic heating and calibration positions are not configured.
+
+1. Start with a cold printer. Clean the nozzle, home the axes, and move the nozzle at least 30 mm above the center of the bed.
+2. Preheat the nozzle above the intended bed temperature. Once stable, move the nozzle to about 1 mm above the bed.
+3. Run `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4`.
+4. Perform the paper test when prompted and run `ACCEPT`. Turn on bed heating after the first sample. Repeat the paper test and confirm each time you are prompted.
+5. After successful calibration, turn off the heaters and run `SAVE_CONFIG`. Check that the heaters are off even if you finish early or abort.
+
+| Command | Purpose |
+| --- | --- |
+| `TEMPERATURE_PROBE_NEXT` | Take a sample before reaching the next temperature interval. |
+| `TEMPERATURE_PROBE_COMPLETE` | Finish early if the temperature stops rising and enough samples are available. |
+| `ABORT` | Stop and discard the results. |
+
+## Eddy Tap calibration (advanced)
+
+Eddy Tap determines Z height by touching the nozzle to the bed. It requires no Voron Tap hardware. Standard mesh scanning works without `METHOD=tap`.
+
+Recalibrate `tap_threshold` after upgrading if you set it with a Klipper version from before May 1, 2026.
+
+:::warning
+
+Tap brings the nozzle into physical contact with the bed. An excessive threshold can cause a nozzle crash. Stay with the printer and be ready to issue `M112`. If the nozzle continues descending after contact, stop the printer immediately and inspect it.
+
+:::
+
+### Checks before using Tap
+
+- Before calibrating the threshold for the first time, complete the paper test and save the height calibration.
+- Clean the nozzle and bed. Check that the nozzle temperature is safe for the coating.
+- Check that endstops and mechanical stops allow the nozzle to contact the bed. The Z travel limits must allow movement below nominal zero. Klipper gives `position_min: -1` in `[stepper_z]` as an example. Use the limits appropriate for your kinematics and safe travel.
+- Home the printer and move near the bed center. Before each probe, check that both the nozzle and coil are over the bed and the nozzle is 3 to 10 mm above it.
+
+### Determine the contact threshold
+
+Do not copy `tap_threshold` from another printer. If any step fails, stop calibration and resolve the issue before retrying.
+
+1. Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=guess` to estimate the threshold from the height calibration and test it once.
+2. Check that the nozzle lifts after contact. Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=refine` to refine the threshold and test it again.
+3. Run `PROBE_EDDY_CURRENT_TAP_CALIBRATE TAP=verify` and monitor all five consecutive probes for consistency.
+4. After successful verification, run `SAVE_CONFIG`. After the restart, home again, return to the safe starting position and run `PROBE METHOD=tap` to check a single contact probe.
+
+If the nozzle stops before contact, the threshold may be too low. If it fails to stop on contact, the threshold may be too high. Check nozzle cleanliness and starting height, then follow the [Klipper Tap troubleshooting procedure](https://www.klipper3d.org/Eddy_Probe.html#tap-calibration). Do not save an unverified result.
+
+### Recalibrate nozzle height using Tap
+
+The paper test is usually performed at room temperature. When using Tap instead, bring the bed and nozzle close to printing temperatures within the safe limits of the bed coating. Allow thermal expansion to stabilize and avoid burns. Keep temperatures similar during subsequent regular probing and mesh scans.
+
+Once the threshold is verified and saved, run the following command. Run `SAVE_CONFIG` when height calibration finishes.
+
+```gcode
+PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy MANUAL_METHOD=tap
+```
+
+### Automate drift sampling with Tap
+
+Use this procedure only on Eddy (USB) or Eddy Duo after Tap calibration. The nozzle touches the bed automatically for each sample. Stay with the printer and be ready to issue `M112`.
+
+:::warning
+
+If you set `calibration_extruder_temp` in `[temperature_probe btt_eddy]`, also set `calibration_position`. Otherwise, probing may start at the heating height specified by `extruder_heating_z` (50 mm by default), outside the recommended Tap starting range.
+
+:::
+
+1. Choose a starting position with the nozzle and coil over the bed and the nozzle 3 to 10 mm above it. For automatic positioning, enter these XYZ coordinates in `calibration_position`.
+2. Set `resting_z` to 3 to 10 mm for subsequent samples. Both the default 0.4 mm and the 1 mm manual sampling height are too low.
+3. Save the configuration and run `RESTART`. Start cold, home the printer and check the probing path. If nozzle heating is manual, preheat as described for manual sampling. If `calibration_position` is unset, move the nozzle to the position in step 1 before sampling.
+4. Run `TEMPERATURE_PROBE_CALIBRATE PROBE=btt_eddy TARGET=56 STEP=4 MANUAL_METHOD=tap`. If bed heating is manual, turn it on after the first sample.
+5. Check that the heaters are off after completion or cancellation. Run `SAVE_CONFIG` only after successful calibration.
+
+## Save a first layer Z adjustment
+
+Once the printer is idle after the print, verify that the end macro has not cleared the Z offset and that only the intended first layer adjustment remains. Choose one command based on how you set Z zero.
+
+- **Separate Z endstop**. If Eddy only measures the mesh, run `Z_OFFSET_APPLY_ENDSTOP` to update `position_endstop` in `[stepper_z]`.
+- **Eddy virtual Z endstop**. Run `Z_OFFSET_APPLY_PROBE` to update the height curve for regular probing, `scan` and `rapid_scan`.
+- **Tap contact point**. If nozzle contact sets Z zero, run `Z_OFFSET_APPLY_PROBE METHOD=tap` to update only `tap_z_offset`.
+
+Run `SAVE_CONFIG` to save and restart Klipper. Never run it during a print. Do not use `descend_z` to tune the first layer. Home again and repeat the first layer test.
+
+## What should I recalibrate after changing parts?
+
+- **New nozzle**. Check the mounting clearance, recalibrate nozzle height and verify the first layer. If you use Tap, check contact probing again.
+- **Adjusted mount or new probe**. Check mounting height and both X and Y offsets, recalibrate drive current and nozzle height, then measure a new mesh. If you use thermal drift compensation, check drift and recalibrate as needed.
+- **New build plate**. Seat the metal plate correctly, measure a new mesh and verify the first layer. If a change in material or thickness affects the readings, recalibrate height and check thermal drift compensation.
+
+For calibration or scanning errors, see the [FAQ](./eddy-faq.mdx).
