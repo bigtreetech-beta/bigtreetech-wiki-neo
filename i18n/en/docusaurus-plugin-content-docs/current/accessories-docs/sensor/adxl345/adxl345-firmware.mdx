@@ -1,0 +1,122 @@
+---
+sidebar_position: 3
+description: Build and flash Klipper for the ADXL345 V2.0, verify the connection, and calibrate input shaping
+---
+
+# ADXL345 Firmware Configuration
+
+These steps apply to an ADXL345 V2.0 connected over USB. Mount the module as described in the [hardware guide](./adxl345-hardware.mdx). Run build and flash commands in an SSH terminal on the host. Run measurement and calibration commands in the Mainsail or Fluidd console.
+
+## Build Klipper Firmware
+
+Connect to the host running Klipper. If you also build firmware for the printer mainboard in this directory, back up the existing `.config` file first.
+
+```bash
+cd ~/klipper
+make menuconfig
+```
+
+Select the settings below. Enable the extra low-level configuration options to display the flash chip setting.
+
+| Option | Setting |
+| --- | --- |
+| Enable extra low-level configuration options | Enabled |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication Interface | USBSERIAL |
+
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-menuconfig.webp').default} width="85%"/>
+
+Press `Q` to exit and `Y` to save. Run the following command. A successful build produces `out/klipper.uf2`.
+
+```bash
+make
+```
+
+## Flash the Firmware
+
+1. Disconnect the module from USB. Hold down BOOT, connect the module to the host, then release BOOT.
+2. Run `lsusb` in the SSH terminal. The ID `2e8a:0003` indicates that the RP2040 is in USB boot mode. If multiple devices have this ID, disconnect the other devices in boot mode first.
+3. Run the following command in `~/klipper`.
+
+    ```bash
+    make flash FLASH_DEVICE=2e8a:0003
+    ```
+
+4. After the module restarts, list the USB serial devices. Note the full path of the device that appeared when you connected the module.
+
+    ```bash
+    ls /dev/serial/by-id/
+    ```
+
+For later updates, if the module is running Klipper, replace `2e8a:0003` in the flash command with the full serial path of the module. If the module fails to enter boot mode, hold BOOT while reconnecting USB.
+
+## Configure Klipper
+
+Create `adxl345.cfg` in the same directory as `printer.cfg` and paste in the following settings. You can also use the [BIGTREETECH sample configuration](https://github.com/bigtreetech/ADXL345/blob/master/Firmware/sample-bigtreetech-adxl345-v2.0.cfg). Use only one of these configurations.
+
+```klipper_cfg title="adxl345.cfg"
+[mcu btt_adxl345]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[adxl345]
+cs_pin: btt_adxl345:gpio9
+spi_bus: spi1_gpio8_gpio11_gpio10
+axes_map: -x,-y,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: adxl345
+```
+
+Check these three settings before saving.
+
+- Replace `serial` with the full serial path you recorded for this module.
+- For `axes_map`, list the sensor axes that correspond to positive X, Y, and Z on the printer, in that order. For example, if positive X on the printer points opposite the Y arrow on the module, use `-y` as the first entry. Check the mapping again after changing the mounting orientation.
+- Set `probe_points` to the X, Y, and Z coordinates of the measurement position in mm. Choose a reachable point near the center of the print area with enough clearance between the nozzle and the bed.
+
+Add the following line to `printer.cfg`. If you downloaded the sample, use the name you saved it under. Merge any existing sections with the same names to avoid duplicate definitions.
+
+```klipper_cfg title="printer.cfg"
+[include adxl345.cfg]
+```
+
+Save the file and run `RESTART`.
+
+## Verify the Connection
+
+Keep the printer stationary and run these commands in order in the console.
+
+```gcode
+ACCELEROMETER_QUERY
+MEASURE_AXES_NOISE
+```
+
+The first command should return acceleration values for all three axes. The second reports noise on each axis. If readings are missing or noise is unusually high, check the mounting and the USB connection first.
+
+## Calibrate Input Shaping
+
+:::warning
+
+Calibration causes strong vibrations. Clear the travel area, tighten loose screws, and make sure the cables can move freely. Stop the test immediately if parts collide or come loose.
+
+:::
+
+1. Run `~/klippy-env/bin/python -c "import numpy"` in the SSH terminal. If NumPy is missing, follow the [Klipper software installation instructions](https://www.klipper3d.org/Measuring_Resonances.html#software-installation) for the Python environment your installation uses.
+2. Make sure the module will not interfere with the probe or nozzle during homing. Run `G28` in the printer console to home the printer.
+3. With the module on the toolhead, run `SHAPER_CALIBRATE AXIS=X`. Wait for the test to finish and review the recommended settings. Run `SAVE_CONFIG` to accept them. Klipper saves the results and restarts.
+4. If the bed moves along Y, power off the printer and move the module to the bed. Recheck `axes_map` and verify the connection. If the toolhead moves along Y, leave the module in place.
+5. Home the printer again and run `SHAPER_CALIBRATE AXIS=Y`. Review the results and run `SAVE_CONFIG` to accept them.
+
+`SAVE_CONFIG` does not change `max_accel` automatically. To remove the module, comment out its `include` line in `printer.cfg` and keep the saved input shaper settings. Run `RESTART`, then power off the printer and remove the module.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| `lsusb` does not list `2e8a:0003` | Use a USB data cable and hold BOOT before connecting the module. |
+| Cannot connect to `btt_adxl345` | Verify the serial path. If you removed the module, check whether Klipper still loads its configuration. |
+| `Invalid adxl345 id` | Check the chip select pin and SPI bus name. Make sure the module firmware matches the Klipper version on the host. |
+| Move out of range during measurement | Home the printer and set `probe_points` to coordinates within the actual travel limits. |

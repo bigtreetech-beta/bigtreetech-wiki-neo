@@ -1,0 +1,144 @@
+---
+sidebar_position: 5
+description: SKSM V1.0 断电保护模块的供电与接线，以及上位机自动关机配置
+---
+
+# SKSM
+
+<div class="div-table">
+
+<ImageView src={require('./img/sksm-title.webp').default} width="35%" class="right-image"/>
+
+## 产品简介
+
+SKSM V1.0 适用于采用 12 V 至 24 V 直流电源的 Klipper 打印机。主电源中断时，模块通过超级电容短时为上位机供电，并发出关机信号，让上位机有时间将数据写入存储设备并关机。
+
+SKSM 只为上位机提供应急电源，无法在断电后维持加热器和电机运行，也不提供自动续打功能。
+
+</div>
+
+## 技术规格
+
+| 参数 | SKSM V1.0 |
+| --- | --- |
+| 电路板尺寸 | $51.5 \times 40\,\mathrm{mm}$ |
+| 输入电压 | 12 V 至 24 V DC |
+| USB 输出 | 5 V / 2 A |
+| BAT 应急输出 | 5 V / 2 A |
+| 超级电容 | 2 个，每个 2.7 V / 20 F |
+| 充电时间 | 从上电开始约 100 秒 |
+| 5 W 负载下的放电时间 | 约 13 秒 |
+
+在 5 V / 1 A 负载下，模块最长可维持约 15 秒的输出。实际时间随负载和电容电量变化。请确认上位机能在实际供电时间内完成关机。
+
+## 尺寸与安装
+
+下图标注的是电路板外形尺寸。安装时请为电容和接线留出空间。
+
+<ImageView src={require('./img/sksm-dimensions.webp').default} width="45%"/>
+
+:::info[STEP 模型]
+
+[SKSM V1.0 (STEP)](<https://github.com/bigtreetech/SKSM/blob/master/3D/BIGTREETECH%20SKSM%20V1.0.step>)
+
+[DIN 导轨支架及装配说明](https://github.com/bigtreetech/SKSM/tree/master/3D/mounts)
+
+:::
+
+## 供电与接口
+
+:::warning
+
+接线前请断开主电源和 USB，等待应急输出停止。确认电源极性后再通电。绿色端子只接 12 V 至 24 V 直流电源，切勿将这个电压接入上位机的 5 V 引脚。
+
+:::
+
+下图为模块正面。左侧绿色端子接打印机直流电源，右侧为五针接口和 USB-C 接口。
+
+<ImageView src={require('./img/sksm-top.webp').default} width="55%"/>
+
+下图为模块背面。接线时按丝印核对 XH 2.54 mm 五针接口的线序。表中的输入和输出方向以 SKSM 为准。
+
+<ImageView src={require('./img/sksm-pinout.webp').default} width="55%"/>
+
+| 引脚 | 方向 | 功能 |
+| --- | --- | --- |
+| 5V-OUT | 输出 | 断电后为上位机短时提供 5 V 电源 |
+| GND | 地 | 与上位机共地 |
+| PB0 | 输入 | 接收上位机的高电平信号 |
+| PB1 | 输出 | 掉电时输出低电平，通知上位机关机 |
+| PB2 | 输出 | 若应急供电期间恢复主电源，输出低电平以复位支持此功能的上位机 |
+
+## 接线与系统配置
+
+选择与上位机型号对应的接线图和配置。接线完成后再通电，通过 SSH 登录上位机。修改前备份现有配置文件。如果文件中已有对应参数，请取消注释并修改原有行，保留其他设置。
+
+### BIGTREETECH Pi V1.2
+
+用 SKSM 的 USB-C 接口为上位机正常供电。五针接口的 5V-OUT 只用于应急供电。按图连接 PB0 和 PB1，PB2 留空。
+
+<ImageView src={require('./img/sksm-btt-pi.webp').default} width="55%"/>
+
+使用带有 GPIO 关机选项的 BIGTREETECH 系统镜像时，先运行 `ls /boot/*[Ee]nv.txt` 查看启动配置文件名。若文件为 `BoardEnv.txt`，运行 `sudo nano /boot/BoardEnv.txt`。文件名的大小写以实际输出为准。若系统使用 `armbianEnv.txt`，请先确认镜像支持下列参数，避免新建无效文件。
+
+```ini title="BoardEnv.txt"
+param_gpio_shutdown_pin=PC8
+param_gpio_shutdown_level=0
+```
+
+`PC8` 对应 PB1 所接的上位机引脚。`0` 表示在下降沿触发关机。
+
+### BIGTREETECH Pi 2 V1.0.1
+
+:::warning
+
+此接法要求使用 12 V 至 24 V 直流电源为 Pi 2 供电。请勿通过 USB-C 输入 5 V。若 SKSM 板内的 5 V 电压低于 4.9 V，电容可能持续充电，导致模块持续发热。
+
+:::
+
+下图的上半部分是 Pi 2 背面，下半部分是同一块板的正面。按图将 PB1 接至 40 针排针的第 40 脚（`GPIO4_C2`），将 PB2 接至背面的 RES 焊盘。
+
+<ImageView src={require('./img/sksm-btt-pi-2.webp').default} width="65%"/>
+
+运行 `sudo nano /boot/armbianEnv.txt`，启用以下设置。
+
+```ini title="armbianEnv.txt"
+param_gpio_shutdown_pin=GPIO4_C2
+param_gpio_shutdown_level=0
+```
+
+### 树莓派 4B
+
+正常供电使用图中的 USB-C 连接，五针接口的 5V-OUT 仅用于应急供电。PB1 接 GPIO21（物理引脚 40）。PB2 是复位信号，接线前请核对树莓派的版本和复位焊盘。
+
+<ImageView src={require('./img/sksm-raspberry-pi.webp').default} width="60%"/>
+
+在 Raspberry Pi OS 的启动配置文件中添加以下一行。较新系统通常使用 `/boot/firmware/config.txt`，旧系统通常使用 `/boot/config.txt`。也可以关机断电后将存储卡插入电脑，编辑启动分区中的 `config.txt`。
+
+```ini title="config.txt"
+dtoverlay=gpio-shutdown,gpio_pin=21
+```
+
+`gpio_pin=21` 使用 GPIO 编号。请勿将 PB1 接到物理引脚 21。
+
+### Manta M8P V2.0
+
+下图为 Manta M8P V2.0 的 40 针 GPIO 接线示例。图中 PB2 留空。请先确认计算模块型号和运行的系统镜像，按 PB1 实际连接的 GPIO 设置关机引脚。不同计算模块在同一排针位置上的 GPIO 名称可能不同。
+
+<ImageView src={require('./img/sksm-manta.webp').default} width="80%"/>
+
+## 上电与验证
+
+1. 在 nano 中按 `Ctrl+O`，按回车保存，再按 `Ctrl+X` 退出。执行 `sudo reboot` 使配置生效。若在电脑上编辑存储卡，请安全弹出后装回上位机再通电。
+2. 检查红色指示灯。电容完全放空时，上电约 15 秒后红灯才开始闪烁。充电时红灯闪烁，BAT 开始正常放电时红灯常亮。
+3. 等待电容充电约 100 秒。确认打印机空闲，加热器已关闭，重要数据已保存。通过正常电源开关关闭打印机主电源，不要拔掉 SKSM 到上位机的线缆。
+4. 确认上位机在应急供电期间开始关机。待应急供电结束后恢复主电源，启动上位机并检查上一次关机记录。使用 systemd 且保留历史日志时，可运行 `journalctl -b -1 -e` 查看上次启动周期末尾的日志。
+
+## 故障排查
+
+| 现象 | 检查方法 |
+| --- | --- |
+| 断电后上位机立即掉电 | 检查电容是否已充电，5V-OUT 和 GND 是否接好，外接设备负载是否过大。 |
+| 上位机仍有供电但未关机 | 检查 PB1 接线和 GPIO 编号，确认使用了正确的启动配置文件并已重启。 |
+| 短暂停电后上位机停在待机状态 | 若未连接 PB2 或上位机不支持复位，请手动重启上位机。 |
+| Pi 2 搭配 SKSM 时模块持续发热 | 断电并核对供电方式。确认 Pi 2 由 12 V 至 24 V 直流电源供电。 |

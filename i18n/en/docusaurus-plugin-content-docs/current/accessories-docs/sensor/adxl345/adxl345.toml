@@ -1,0 +1,180 @@
+[metadata]
+
+[[block]]
+key = "a086c88b862b867f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: ADXL345 V2.0 USB 加速度计的技术规格与 Klipper 共振测量指南
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: ADXL345 V2.0 USB accelerometer specifications and resonance measurement with Klipper
+---
+'''
+
+[[block]]
+key = "9274739cec7a7f7e"
+type = "heading"
+origin = '''
+# ADXL345 V2.0
+'''
+translate = '''
+# ADXL345 V2.0
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "8ef37606806cac0f"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{8ef37606806cac0f-a44a2e5a2910e88b}}
+
+{{8ef37606806cac0f-94e9f5a2e7bc4b1c}}
+
+{{8ef37606806cac0f-7c9ec7818e2e14c7}}
+
+{{8ef37606806cac0f-9e1804a795ce2e6f}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{8ef37606806cac0f-a44a2e5a2910e88b}}
+
+{{8ef37606806cac0f-94e9f5a2e7bc4b1c}}
+
+{{8ef37606806cac0f-7c9ec7818e2e14c7}}
+
+{{8ef37606806cac0f-9e1804a795ce2e6f}}
+
+</div>
+'''
+
+[[block]]
+key = "8ef37606806cac0f-a44a2e5a2910e88b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/adxl345-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/adxl345/img/adxl345-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "8ef37606806cac0f-94e9f5a2e7bc4b1c"
+type = "heading"
+origin = '''
+## 简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "8ef37606806cac0f-7c9ec7818e2e14c7"
+type = "paragraph"
+origin = '''
+ADXL345 V2.0 是一款用于 Klipper 输入整形校准的三轴加速度计模块。将模块固定在打印头或热床上，Klipper 即可测量对应运动轴的共振并推荐输入整形参数。
+'''
+translate = '''
+The ADXL345 V2.0 is a three-axis accelerometer module for calibrating input shaping in Klipper. Mount it on the toolhead or bed so Klipper can measure resonance along the relevant axis and recommend input shaper settings.
+'''
+
+[[block]]
+key = "8ef37606806cac0f-9e1804a795ce2e6f"
+type = "paragraph"
+origin = '''
+板载 RP2040 通过 SPI 读取加速度计数据，再通过 USB 传给上位机。USB 接口带有静电保护，板上还配有 BOOT 按键和 USB 焊盘。
+'''
+translate = '''
+The onboard RP2040 reads the accelerometer over SPI and sends the data to the host over USB. The module has ESD protection on the USB port, a BOOT button, and USB solder pads.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "40645a2a3afcbd61"
+type = "table"
+origin = '''
+| 参数 | ADXL345 V2.0 |
+| --- | --- |
+| 电路板尺寸 | $33.25 \times 15.5\,\mathrm{mm}$ |
+| 微控制器 | RP2040，双核 Arm Cortex-M0+，133 MHz |
+| 输入电压 | 5 V DC |
+| 逻辑电压 | 3.3 V DC |
+| 上位机接口 | USB 2.0 |
+| 传感器 | ADXL345，4 线 SPI |
+| 全分辨率模式下的比例因子 | 3.9 mg/LSB |
+| 传感器输出数据速率 | 0.1 Hz 至 3200 Hz |
+| 传感器工作温度 | $-40\,^\circ\mathrm{C}$ 至 $+85\,^\circ\mathrm{C}$ |
+| 支持的固件 | Klipper |
+'''
+translate = '''
+| Parameter | ADXL345 V2.0 |
+| --- | --- |
+| PCB dimensions | $33.25 \times 15.5\,\mathrm{mm}$ |
+| Microcontroller | RP2040, dual-core Arm Cortex-M0+, 133 MHz |
+| Input voltage | 5 V DC |
+| Logic voltage | 3.3 V DC |
+| Host interface | USB 2.0 |
+| Sensor | ADXL345, 4-wire SPI |
+| Scale factor in full-resolution mode | 3.9 mg/LSB |
+| Sensor output data rate | 0.1 Hz to 3200 Hz |
+| Sensor operating temperature | $-40\,^\circ\mathrm{C}$ to $+85\,^\circ\mathrm{C}$ |
+| Supported firmware | Klipper |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''
