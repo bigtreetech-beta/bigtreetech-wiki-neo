@@ -35,7 +35,7 @@ export default function Home(): ReactNode {
     return (
         <Layout
             title={`${siteConfig.title}`}
-            description="Bigtreetech WiKi">
+            description="BIGTREETECH WiKi">
             <HomepageHeader />
             <main>
                 <br />

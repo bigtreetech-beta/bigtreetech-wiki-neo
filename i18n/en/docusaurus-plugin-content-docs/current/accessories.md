@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Bigtreetech Wiki NEO
+# BIGTREETECH Wiki NEO
 
 ## Module Documentation
 

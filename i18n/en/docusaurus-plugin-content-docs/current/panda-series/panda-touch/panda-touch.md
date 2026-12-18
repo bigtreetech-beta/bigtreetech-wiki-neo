@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 :::warning[Known firmware compatibility issues]
 
-Bambu Lab may release a firmware version in the future that affects the usable functionality of the Panda Touch. Bigtreetech will monitor all beta firmware versions and if we find a firmware version that affects the functionality of the Panda Touch, we will send an alert via email, Sizzle Chat, and our social channels. Purchasers can then decide if they want to risk losing functionality by performing the update. Please note that the Panda Touch warranty does not cover loss of functionality due to performing a Bambu Lab firmware update.
+Bambu Lab may release a firmware version in the future that affects the usable functionality of the Panda Touch. BIGTREETECH will monitor all beta firmware versions and if we find a firmware version that affects the functionality of the Panda Touch, we will send an alert via email, Sizzle Chat, and our social channels. Purchasers can then decide if they want to risk losing functionality by performing the update. Please note that the Panda Touch warranty does not cover loss of functionality due to performing a Bambu Lab firmware update.
 
 It is expected that some of the functions of the Panda Touch (e.g. initiating prints, controlling the motion system, adjusting the temperature, fan, AMS setup and calibration) will not be available due to the authorization and authentication mechanism in the new firmware recently announced by Bambu Lab (currently in beta for the X1 series), however, the ability to obtain printer status information such as print progress, nozzle temperature, hotbed temperature, etc. will not be affected. However, the ability to obtain printer status information such as print progress, nozzle temperature, thermal bed temperature, etc. is not affected, and you will still be able to utilize the full functionality of the Panda Touch by manually enabling Developer Mode in LAN Mode on printers with the new firmware.
 
@@ -69,7 +69,7 @@ The maximum supported USB drive capacity is 8GB.
 | Viewing Angle | IPS Full View | 
 | Display Color | 16.7M | 
 | Communication Mode | 2.4G Wi-Fi (IEEE 802.11 b/g/n) | 
-| Operating Temperature | 0-60°C | 
+| Operating Temperature | 0–60$\,^{\circ}\mathrm{C}$ |
 | Operating Current (Fully Charged) | Screen Activated: 0.6A, Screen Inactivated: 0.2A | 
 | Operating Current (Charging) | Screen Activated: 1.25A, (0.95A 2024 After May) Screen inactive: 0.85A | 
 | Logic Voltage | 3.3V | 

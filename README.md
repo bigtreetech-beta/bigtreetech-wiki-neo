@@ -1,4 +1,4 @@
-# Bigtreetech WiKi NEO
+# BIGTREETECH WiKi NEO
 
 ### requirement 
 

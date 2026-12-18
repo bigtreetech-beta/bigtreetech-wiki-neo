@@ -1,6 +1,6 @@
-# Welcome to Bigtreetech NEO WiKi contributing guide
+# Welcome to BIGTREETECH NEO WiKi contributing guide
 
-Thank you for investing your time in contributing to Bigtreetech NEO WiKi project! Currenly we are accpet `pull request` about translate for this Project.
+Thank you for investing your time in contributing to BIGTREETECH NEO WiKi project! Currenly we are accpet `pull request` about translate for this Project.
 
 ## Contributing to i18n Translations
 

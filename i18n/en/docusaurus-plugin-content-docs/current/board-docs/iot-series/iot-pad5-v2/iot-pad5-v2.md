@@ -37,11 +37,11 @@ The BIGTREETECH Pad5 V2.0 is an expansion display board compatible with CM-serie
 
 ## Product Features
 
-| Specification                      | Bigtreetech Pad5 V2.0                                                                                                    |
+| Specification                      | BIGTREETECH Pad5 V2.0                                                                                                    |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Display Size                       | 121.1mm × 75.9mm                                                                                                         |
-| Screen                             | 5-inch 800 × 480 capacitive touchscreen                                                                                  |
-| USB Host Ports                     | 3 × USB 2.0 (5V/1.5A output), 2 × USB 3.0 (5V/2.7A output)                                                               |
+| Display Size                       | $121.1\,\mathrm{mm} \times 75.9\,\mathrm{mm}$                                                                            |
+| Screen                             | 5-inch $800 \times 480$ capacitive touchscreen                                                                           |
+| USB Host Ports                     | 3 $\times$ USB 2.0 (5V/1.5A output), 2 $\times$ USB 3.0 (5V/2.7A output)                                                 |
 | USB OTG Port                       | USB Type-C                                                                                                               |
 | Ethernet Port                      | Gigabit Ethernet                                                                                                         |
 | Power Input                        | USB Type-C, 5V/5A (PD supported)                                                                                         |
