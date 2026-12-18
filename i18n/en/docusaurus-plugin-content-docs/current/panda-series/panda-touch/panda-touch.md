@@ -69,7 +69,7 @@ The maximum supported USB drive capacity is 8GB.
 | Viewing Angle | IPS Full View | 
 | Display Color | 16.7M | 
 | Communication Mode | 2.4G Wi-Fi (IEEE 802.11 b/g/n) | 
-| Operating Temperature | 0-60°C | 
+| Operating Temperature | 0–60$\,^{\circ}\mathrm{C}$ |
 | Operating Current (Fully Charged) | Screen Activated: 0.6A, Screen Inactivated: 0.2A | 
 | Operating Current (Charging) | Screen Activated: 1.25A, (0.95A 2024 After May) Screen inactive: 0.85A | 
 | Logic Voltage | 3.3V | 

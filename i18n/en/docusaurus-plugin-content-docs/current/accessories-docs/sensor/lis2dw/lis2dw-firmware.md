@@ -57,7 +57,7 @@ serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
 
 [lis2dw]
 cs_pin: btt_lis2dw:gpio9
-#spi_bus: spi1a
+# spi_bus: spi1a
 spi_software_sclk_pin: btt_lis2dw:gpio10
 spi_software_mosi_pin: btt_lis2dw:gpio11
 spi_software_miso_pin: btt_lis2dw:gpio8
