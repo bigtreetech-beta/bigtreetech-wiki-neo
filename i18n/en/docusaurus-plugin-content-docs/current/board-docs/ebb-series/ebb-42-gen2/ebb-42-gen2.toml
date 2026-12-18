@@ -1,0 +1,178 @@
+[metadata]
+
+[[block]]
+key = "c951b00d67959140"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: EBB42 GEN2 工具板的规格和通信方式
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Specifications and communication modes for EBB42 GEN2
+---
+'''
+
+[[block]]
+key = "34e9eda9072c36e1"
+type = "heading"
+origin = '''
+# EBB42 GEN2 V1.0
+'''
+translate = '''
+# EBB42 GEN2 V1.0
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "aa6b0e1f2ba4f0a9"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{aa6b0e1f2ba4f0a9-172306555e79e38c}}
+
+{{aa6b0e1f2ba4f0a9-9c3aaedc83e362c7}}
+
+{{aa6b0e1f2ba4f0a9-1fbef8b51db5054c}}
+
+{{aa6b0e1f2ba4f0a9-60d5ffe7bfc06692}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{aa6b0e1f2ba4f0a9-172306555e79e38c}}
+
+{{aa6b0e1f2ba4f0a9-9c3aaedc83e362c7}}
+
+{{aa6b0e1f2ba4f0a9-1fbef8b51db5054c}}
+
+{{aa6b0e1f2ba4f0a9-60d5ffe7bfc06692}}
+
+</div>
+'''
+
+[[block]]
+key = "aa6b0e1f2ba4f0a9-172306555e79e38c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb-42-gen2-title.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/ebb-42-gen2-title.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "aa6b0e1f2ba4f0a9-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "aa6b0e1f2ba4f0a9-1fbef8b51db5054c"
+type = "paragraph"
+origin = '''
+BIGTREETECH EBB42 GEN2 配备 TMC2209 挤出机驱动和 LIS2DW 加速度计。通过转接板连接上位机，用跳线帽选择 USB 或 CAN 通信。
+'''
+translate = '''
+BIGTREETECH EBB42 GEN2 features a TMC2209 extruder driver and a LIS2DW accelerometer. Connect to the host through the adapter and select USB or CAN with a jumper.
+'''
+
+[[block]]
+key = "aa6b0e1f2ba4f0a9-60d5ffe7bfc06692"
+type = "paragraph"
+origin = '''
+请先确认板上标有 `GEN2`。第一代工具板的供电方式和 CAN 引脚不同。
+'''
+translate = '''
+Check for the `GEN2` marking on the board. First-generation boards use different power connections and CAN pins.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "5755cb3e65d2a50c"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| 主控 | STM32G0B1CBT6, 64 MHz |
+| 输入电压 | DC 24–28 V |
+| 逻辑电压 | 3.3 V |
+| 加热棒输出 | 24 V 时为 96 W (4 A) |
+| 温度检测 | PT1000 或 NTC，另有驱动温度传感器 |
+| 风扇 | FAN0 和 FAN1 为两线，FAN2 为三线，支持转速反馈 |
+| 风扇总电流 | 额定 1 A，峰值 1.5 A |
+| 5 V 输出 | 峰值 1.5 A |
+| 扩展接口 | 探针，RGB，I2C，限位，断料检测，USB/CAN 扩展 |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| MCU | STM32G0B1CBT6, 64 MHz |
+| Input voltage | DC 24–28 V |
+| Logic voltage | 3.3 V |
+| Heater output | 96 W (4 A) at 24 V |
+| Temperature sensing | PT1000 or NTC, plus a driver temperature sensor |
+| Fans | Two 2-wire ports (FAN0 and FAN1) and one 3-wire port with tachometer input (FAN2) |
+| Combined fan current | 1 A rated, 1.5 A peak |
+| 5 V output | 1.5 A peak |
+| Expansion | Probe, RGB, I2C, endstop, filament sensor, USB/CAN passthrough |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

@@ -1,0 +1,445 @@
+[metadata]
+
+[[block]]
+key = "7e1bed8a1558a9ee"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: RP2040 USB 固件刷写和 Klipper 引脚配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Flash RP2040 USB firmware and configure Klipper pins
+---
+'''
+
+[[block]]
+key = "a82b1276ad239769"
+type = "heading"
+origin = '''
+# EBB SB2209 USB 固件配置
+'''
+translate = '''
+# EBB SB2209 USB Firmware
+'''
+
+[[block]]
+key = "95490f1ce6305d6b"
+type = "heading"
+origin = '''
+## 编译 Klipper
+'''
+translate = '''
+## Build Klipper
+'''
+
+[[block]]
+key = "1cf79b92b5e7b835"
+type = "paragraph"
+origin = '''
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+'''
+translate = '''
+Connect to the Klipper host over SSH and run the following commands.
+'''
+
+[[block]]
+key = "fb9892b8ce5a9c57"
+type = "code"
+origin = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "49f62cc133c1d445"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`，按下表选择。
+'''
+translate = '''
+Enable `Enable extra low-level configuration options` and select the following settings.
+'''
+
+[[block]]
+key = "46a8a651fa0e951f"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication interface | USBSERIAL |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication interface | USBSERIAL |
+'''
+
+[[block]]
+key = "cc26a7d6cd44514e"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，然后执行 `make`。
+'''
+translate = '''
+Press `Q` to exit, press `Y` to save, then run `make`.
+'''
+
+[[block]]
+key = "b2d5b2b999ab2125"
+type = "heading"
+origin = '''
+## 通过 USB 写入固件
+'''
+translate = '''
+## Flash over USB
+'''
+
+[[block]]
+key = "ecb02968c4f631fc"
+type = "list"
+composite = true
+origin = '''
+{{ecb02968c4f631fc-c4143358870acdcd}}
+{{ecb02968c4f631fc-5e80c49a523c58be}}
+{{ecb02968c4f631fc-84af5e8917b10077}}
+'''
+translate = '''
+{{ecb02968c4f631fc-c4143358870acdcd}}
+{{ecb02968c4f631fc-5e80c49a523c58be}}
+{{ecb02968c4f631fc-84af5e8917b10077}}
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-c4143358870acdcd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ecb02968c4f631fc-c4143358870acdcd-e95c670701a07f52}}
+'''
+translate = '''
+1. {{ecb02968c4f631fc-c4143358870acdcd-e95c670701a07f52}}
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-c4143358870acdcd-e95c670701a07f52"
+type = "paragraph"
+origin = '''
+关闭加热并断电。按硬件页连接工具板，转接板和上位机，接通转接板外部电源。
+'''
+translate = '''
+Turn off the heaters and disconnect power. Connect the toolboard, adapter and host as shown on the hardware page, then power the adapter from the external supply.
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-5e80c49a523c58be"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ecb02968c4f631fc-5e80c49a523c58be-cd2ac753e90f8f0e}}
+'''
+translate = '''
+2. {{ecb02968c4f631fc-5e80c49a523c58be-cd2ac753e90f8f0e}}
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-5e80c49a523c58be-cd2ac753e90f8f0e"
+type = "paragraph"
+origin = '''
+按住 BOOT，按下并松开 RST，再松开 BOOT，进入 RP2040 的 BOOTSEL 模式。运行 `lsusb`，确保只有目标板显示 `2e8a:0003`。
+'''
+translate = '''
+Hold BOOT, press and release RST, then release BOOT to enter RP2040 BOOTSEL mode. Run `lsusb` and make sure only the target board appears as `2e8a:0003`.
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-84af5e8917b10077"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ecb02968c4f631fc-84af5e8917b10077-2c5a242606ce1355}}
+'''
+translate = '''
+3. {{ecb02968c4f631fc-84af5e8917b10077-2c5a242606ce1355}}
+'''
+
+[[block]]
+key = "ecb02968c4f631fc-84af5e8917b10077-2c5a242606ce1355"
+type = "paragraph"
+origin = '''
+在 Klipper 目录中写入固件。工具板重启后，查询串口路径。
+'''
+translate = '''
+Flash from the Klipper directory. After the toolboard restarts, list the serial devices.
+'''
+
+[[block]]
+key = "307e4add6bc3432a"
+type = "code"
+origin = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+ls /dev/serial/by-id/
+```
+'''
+translate = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+ls /dev/serial/by-id/
+```
+'''
+
+[[block]]
+key = "bd0feb3655bd9048"
+type = "paragraph"
+origin = '''
+将以下配置中的路径替换为工具板实际路径，再写入 `printer.cfg`。若已有 `[mcu EBB]`，直接更新原配置。
+'''
+translate = '''
+Replace the path below with the actual toolboard path in `printer.cfg`. Update the existing `[mcu EBB]` section if present.
+'''
+
+[[block]]
+key = "5bf44597d37caa38"
+type = "code"
+origin = '''
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
+```
+'''
+translate = '''
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
+```
+'''
+
+[[block]]
+key = "be20c3abb6e6b020"
+type = "heading"
+origin = '''
+## 后续更新
+'''
+translate = '''
+## Subsequent updates
+'''
+
+[[block]]
+key = "42c93c8ce5f89b2f"
+type = "paragraph"
+origin = '''
+确认打印机空闲且加热已关闭。按上面的编译步骤生成新固件，核对工具板的串口路径，再将下方示例路径替换为实际值。
+'''
+translate = '''
+Make sure the printer is idle and the heaters are off. Rebuild the firmware as described above. Verify the serial path of the toolboard and replace the example path below.
+'''
+
+[[block]]
+key = "db03b3cb231ce270"
+type = "code"
+origin = '''
+```bash
+cd "$HOME/klipper" &&
+sudo systemctl stop klipper &&
+make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00 &&
+sudo systemctl start klipper
+```
+'''
+translate = '''
+```bash
+cd "$HOME/klipper" &&
+sudo systemctl stop klipper &&
+make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00 &&
+sudo systemctl start klipper
+```
+'''
+
+[[block]]
+key = "0734a9c672795072"
+type = "paragraph"
+origin = '''
+写入成功后确认 Klipper 已重新连接工具板。若写入失败，保持服务停止，检查供电和 USB 接线，必要时按上面的 BOOTSEL 步骤重新刷写。成功后执行 `sudo systemctl start klipper`。
+'''
+translate = '''
+After a successful flash, check that Klipper reconnects to the toolboard. If flashing fails, leave the service stopped and check power and USB wiring. If necessary, repeat the BOOTSEL procedure above. Run `sudo systemctl start klipper` after a successful recovery.
+'''
+
+[[block]]
+key = "332e6b46f62f86cf"
+type = "heading"
+origin = '''
+## Klipper 引脚配置
+'''
+translate = '''
+## Klipper pin configuration
+'''
+
+[[block]]
+key = "00b0fc54170baea3"
+type = "paragraph"
+origin = '''
+仅在 IND 或 FAN 接口用作风扇时启用 `[fan_generic fan3]`。没有连接四线风扇时，省略 `[fan_generic 4W_FAN]`。
+'''
+translate = '''
+Enable `[fan_generic fan3]` only when the IND or FAN port drives a fan. Omit `[fan_generic 4W_FAN]` if no 4-wire fan is connected.
+'''
+
+[[block]]
+key = "fe095f8f45a1ed74"
+type = "paragraph"
+origin = '''
+官方示例：
+[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+'''
+translate = '''
+Official example:
+[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+'''
+
+[[block]]
+key = "1973f67aab9108a4"
+type = "paragraph"
+origin = '''
+下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
+'''
+translate = '''
+The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
+'''
+
+[[block]]
+key = "957e16d911ac458e"
+type = "code"
+origin = '''
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBB:gpio27
+
+[lis2dw]
+cs_pin: EBB:gpio1
+spi_bus: spi0a
+axes_map: z,x,y
+
+[extruder]
+step_pin: EBB:gpio18
+dir_pin: !EBB:gpio19
+enable_pin: !EBB:gpio17
+heater_pin: EBB:gpio7
+pullup_resistor: 2200
+sensor_pin: EBB:gpio26
+
+[tmc2209 extruder]
+uart_pin: EBB:gpio20
+
+[fan]
+pin: EBB:gpio14
+
+[heater_fan hotend_fan]
+pin: EBB:gpio4
+
+[fan_generic fan3]
+pin: EBB:gpio5
+
+[fan_generic 4W_FAN]
+pin: EBB:gpio16
+tachometer_pin: EBB:gpio12
+```
+'''
+translate = '''
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBB:gpio27
+
+[lis2dw]
+cs_pin: EBB:gpio1
+spi_bus: spi0a
+axes_map: z,x,y
+
+[extruder]
+step_pin: EBB:gpio18
+dir_pin: !EBB:gpio19
+enable_pin: !EBB:gpio17
+heater_pin: EBB:gpio7
+pullup_resistor: 2200
+sensor_pin: EBB:gpio26
+
+[tmc2209 extruder]
+uart_pin: EBB:gpio20
+
+[fan]
+pin: EBB:gpio14
+
+[heater_fan hotend_fan]
+pin: EBB:gpio4
+
+[fan_generic fan3]
+pin: EBB:gpio5
+
+[fan_generic 4W_FAN]
+pin: EBB:gpio16
+tachometer_pin: EBB:gpio12
+```
+'''
+
+[[block]]
+key = "1e52d4cfab8714c1"
+type = "heading"
+origin = '''
+## 首次检查
+'''
+translate = '''
+## First checks
+'''
+
+[[block]]
+key = "8e05ca83f6f24bf4"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。加热前先核对热端和板载传感器在室温下的读数，检查风扇是否正常运转。若读数异常，请关闭电源，检查传感器接线，型号和上拉电阻。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Before heating, check that the hotend and onboard sensors read close to room temperature and verify fan operation. If a reading is abnormal, power off and check the sensor wiring, type and pull-up resistance.
+'''
+
+[[block]]
+key = "a7181ba48581f1db"
+type = "paragraph"
+origin = '''
+保持工具头静止，在 Klipper 控制台执行 `ACCELEROMETER_QUERY`。确认 LIS2DW 返回 X，Y 和 Z 三轴读数。若配置为 `[lis2dw toolhead]`，请使用 `ACCELEROMETER_QUERY CHIP=toolhead`。
+'''
+translate = '''
+With the toolhead stationary, run `ACCELEROMETER_QUERY` in the Klipper console. Check that the LIS2DW reports X, Y and Z readings. For a sensor configured as `[lis2dw toolhead]`, use `ACCELEROMETER_QUERY CHIP=toolhead`.
+'''
+
+[[block]]
+key = "dfce171475f7d490"
+type = "paragraph"
+origin = '''
+测量共振前，按传感器的实际安装方向核对 `axes_map` 的轴顺序和正负号。静止时的重力读数只能帮助判断竖直方向。
+'''
+translate = '''
+Before measuring resonances, check the axis order and signs in `axes_map` against the sensor's mounting orientation. A stationary gravity reading can only help identify the vertical direction.
+'''

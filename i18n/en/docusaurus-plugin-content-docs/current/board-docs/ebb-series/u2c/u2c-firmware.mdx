@@ -1,0 +1,36 @@
+---
+sidebar_position: 3
+description: Select U2C firmware and verify the CAN connection on Linux
+---
+
+# U2C Firmware and CAN Setup
+
+## Check the connection
+
+Connect U2C to the Linux host and run the commands below. If the CAN interface is present, proceed to bus setup.
+
+```bash
+lsusb
+ip link show type can
+```
+
+Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 1024`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
+
+Power the toolboard and make sure it runs Klipper CAN firmware, then [query its UUID](../ebb-can.mdx#uuid). U2C running candleLight does not appear in this query.
+
+## Update U2C firmware
+
+Use these steps only to update or recover the adapter firmware. Check the PCB revision and MCU before downloading the matching file.
+
+| Revision | MCU | Firmware |
+| --- | --- | --- |
+| V1.0 / V1.1 | STM32F072C8 | [U2C_V1_STM32F072.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V1_STM32F072.bin) |
+| V2.0 / V2.1 | STM32G0B1C8 | [U2C_V2_STM32G0B1.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V2_STM32G0B1.bin) |
+
+1. Disconnect all power and data cables from U2C. Hold BOOT while connecting the board to the computer with a USB-C data cable. Release BOOT once it enters DFU mode.
+2. Select USB in STM32CubeProgrammer, connect to the device and verify the MCU. Open the matching `.bin` file, set the start address to `0x08000000`, program the device and verify the write.
+3. After verification, unplug USB, restore the wiring with power off and repeat the connection checks above.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-dfu.webp').default} width="80%"/>
+
+If the interface is visible but a node does not connect, see [CAN troubleshooting](../ebb-can.mdx#troubleshooting).

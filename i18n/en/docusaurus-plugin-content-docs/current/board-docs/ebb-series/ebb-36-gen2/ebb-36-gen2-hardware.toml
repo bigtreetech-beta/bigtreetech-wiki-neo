@@ -1,0 +1,546 @@
+[metadata]
+
+[[block]]
+key = "4c445f56eac1cbe7"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: EBB36 GEN2 的转接板供电，通信跳线和外设接线
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Adapter power, communication jumpers and peripheral wiring for EBB36 GEN2
+---
+'''
+
+[[block]]
+key = "04f6d2d8d7f3a8f0"
+type = "heading"
+origin = '''
+# EBB36 GEN2 硬件功能
+'''
+translate = '''
+# EBB36 GEN2 Hardware
+'''
+
+[[block]]
+key = "046f9e7f2ba8128e"
+type = "heading"
+origin = '''
+## 接口与尺寸
+'''
+translate = '''
+## Pinout and dimensions
+'''
+
+[[block]]
+key = "59c34818ac96c907"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/interface.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/en-interface.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "19c5b2322bd76641"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/size.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/size.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "8d09644c687816df"
+type = "heading"
+origin = '''
+## 供电与通信 {/* #power */}
+'''
+translate = '''
+## Power and communication {/* #power */}
+'''
+
+[[block]]
+key = "df97e2b8bc763a02"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{df97e2b8bc763a02-f02c9cc6bf5e5a11}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{df97e2b8bc763a02-f02c9cc6bf5e5a11}}
+
+:::
+'''
+
+[[block]]
+key = "df97e2b8bc763a02-f02c9cc6bf5e5a11"
+type = "paragraph"
+origin = '''
+必须通过配套转接板供电。转接板提供反接和保险丝保护，USB-C 无法单独给工具板供电。USB 和 CAN 共用信号线，切勿同时接入。
+'''
+translate = '''
+Always supply power through the included adapter. It provides reverse polarity and fuse protection. USB-C alone cannot power the toolboard. USB and CAN share signal lines. Never connect both at once.
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28"
+type = "list"
+composite = true
+origin = '''
+{{7282a7fc7f79fb28-70f4e4fe169e814e}}
+{{7282a7fc7f79fb28-b9b00c447a6c24fe}}
+{{7282a7fc7f79fb28-d2b683a62a14fa50}}
+'''
+translate = '''
+{{7282a7fc7f79fb28-70f4e4fe169e814e}}
+{{7282a7fc7f79fb28-b9b00c447a6c24fe}}
+{{7282a7fc7f79fb28-d2b683a62a14fa50}}
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-70f4e4fe169e814e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{7282a7fc7f79fb28-70f4e4fe169e814e-00d33ed803d03cd7}}
+'''
+translate = '''
+1. {{7282a7fc7f79fb28-70f4e4fe169e814e-00d33ed803d03cd7}}
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-70f4e4fe169e814e-00d33ed803d03cd7"
+type = "paragraph"
+origin = '''
+断开电源和 USB。将 24 V 电源接到转接板的 `24VIN`，核对 VIN 和 GND 极性。
+'''
+translate = '''
+Disconnect power and USB. Wire the 24 V power supply to `24VIN` on the adapter, checking VIN and GND polarity.
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-b9b00c447a6c24fe"
+type = "listItem"
+composite = true
+origin = '''
+2. {{7282a7fc7f79fb28-b9b00c447a6c24fe-b577c8f3d2a2f679}}
+'''
+translate = '''
+2. {{7282a7fc7f79fb28-b9b00c447a6c24fe-b577c8f3d2a2f679}}
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-b9b00c447a6c24fe-b577c8f3d2a2f679"
+type = "paragraph"
+origin = '''
+用配套屏蔽线将转接板的 MX3.0 输出接到工具板的电源和信号输入接口。仅在 CAN 模式下使用分离线束时，才可改用 `24VOUT` 螺丝端子供电并单独接入 CAN 信号。
+'''
+translate = '''
+Use the supplied shielded cable to connect the adapter's MX3.0 output to the toolboard power and signal input. Only for a split CAN harness, use the `24VOUT` screw terminals for power and route the CAN signals separately.
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-d2b683a62a14fa50"
+type = "listItem"
+composite = true
+origin = '''
+3. {{7282a7fc7f79fb28-d2b683a62a14fa50-079c9777ffd57923}}
+'''
+translate = '''
+3. {{7282a7fc7f79fb28-d2b683a62a14fa50-079c9777ffd57923}}
+'''
+
+[[block]]
+key = "7282a7fc7f79fb28-d2b683a62a14fa50-079c9777ffd57923"
+type = "paragraph"
+origin = '''
+按下表设置工具板通信跳线并连接信号线。检查所有外设接线后再通电。
+'''
+translate = '''
+Set the communication jumper on the toolboard and connect the signal cable as shown below. Check all peripheral wiring before powering on.
+'''
+
+[[block]]
+key = "bba35cecc12121d8"
+type = "table"
+origin = '''
+| 通信方式 | USB/CAN 跳线帽 | 转接板输入 |
+| --- | --- | --- |
+| USB | 取下 | 用 USB 数据线将上位机接到 USB-C |
+| CAN | 装上 | 将 CANH 和 CANL 分别接到 CAN-IN 的 H 和 L |
+'''
+translate = '''
+| Mode | USB/CAN jumper | Adapter input |
+| --- | --- | --- |
+| USB | Removed | Connect the host to USB-C with a data cable |
+| CAN | Installed | Connect CANH to H and CANL to L on CAN-IN |
+'''
+
+[[block]]
+key = "d6640ea3481d0cb0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('../img/ebb-gen2-adapter.webp').default} width="95%"/>
+'''
+translate = '''
+<ImageView src={require('../img/ebb-gen2-adapter-en.webp').default} width="95%"/>
+'''
+
+[[block]]
+key = "2403b0324d03750c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/power-supply.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('./img/en-power-supply.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "64427c1a939a9453"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/communication.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('./img/en-communication.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "8dd86f95fd7d6324"
+type = "paragraph"
+origin = '''
+仅当工具板位于 CAN 总线末端时，才装上 `CAN-120R` 跳线帽。通电前按 [CAN 接线说明](../ebb-can.mdx#wiring) 检查终端电阻。
+'''
+translate = '''
+Fit the `CAN-120R` jumper only if the toolboard is at one end of the CAN bus. Check [bus termination](../ebb-can.mdx#wiring) before powering on.
+'''
+
+[[block]]
+key = "b102519608a1a99a"
+type = "paragraph"
+origin = '''
+扩展口的信号随通信跳线切换。连接下一级设备前，请核对信号和电源引脚。
+'''
+translate = '''
+The passthrough port follows the communication jumper. Check its signal and power pins before connecting another device.
+'''
+
+[[block]]
+key = "c8823b02bdfdf4a2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/passthrough-port.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/passthrough-port.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "aad8ec82480c1efa"
+type = "heading"
+origin = '''
+## 风扇与电压选择
+'''
+translate = '''
+## Fans and voltage selection
+'''
+
+[[block]]
+key = "5a0ae0ae88d1a941"
+type = "paragraph"
+origin = '''
+断电后，按各风扇的额定电压将对应跳线设为 5 V 或 VIN。VIN 档直接使用输入电压。FAN2 可接三线热端风扇，DET 用于读取转速。腔温超过 $60\,^\circ\mathrm{C}$ 时建议为工具板加装散热风扇。
+'''
+translate = '''
+With power off, set each jumper to 5 V or VIN to match the fan rating. VIN supplies the input voltage directly. For a 3-wire hotend fan on FAN2, use DET to read fan speed. Add a cooling fan for the board if the chamber temperature exceeds $60\,^\circ\mathrm{C}$.
+'''
+
+[[block]]
+key = "3e1597e902a8fec1"
+type = "paragraph"
+origin = '''
+**FAN0 和 FAN2 的电压跳线相邻，但 5 V 和 VIN 的排列相反。** 请逐一核对丝印。
+'''
+translate = '''
+**The FAN0 and FAN2 jumpers are adjacent, but their 5 V and VIN pins are reversed.** Check each marking separately.
+'''
+
+[[block]]
+key = "f28c7c081ef5303b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/fan0.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/fan0.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "d980ca124ef5c31d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/fan1.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/fan1.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "348b8e4eb7699ecc"
+type = "heading"
+origin = '''
+## 加热棒与温度传感器
+'''
+translate = '''
+## Heater and temperature sensor
+'''
+
+[[block]]
+key = "c9f5854c01a7de98"
+type = "paragraph"
+origin = '''
+加热棒接 HE。端子输出电压与输入电压相同，输入超过 24 V 时先确认加热棒额定电压。不要将上锡的线头夹在螺丝端子中，以免松动。
+'''
+translate = '''
+Connect the heater to HE. Its output voltage matches the input voltage. Check the heater rating if the input exceeds 24 V. Do not clamp solder-tinned wire ends in the screw terminals as they may loosen.
+'''
+
+[[block]]
+key = "53832729265caeb8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/heater.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/heater.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "bbd1b1805880dd32"
+type = "paragraph"
+origin = '''
+PT1000 或 NTC 接 TH。在 Klipper 中按实际传感器设置 `sensor_type`，并设置 `pullup_resistor: 2200`。
+'''
+translate = '''
+Connect a PT1000 or NTC sensor to TH. Set `sensor_type` to match the sensor in Klipper and use `pullup_resistor: 2200`.
+'''
+
+[[block]]
+key = "20c797d28cb1806f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/thermistor.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/thermistor.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "85627b75bfd0a9fd"
+type = "heading"
+origin = '''
+## 电机与静电防护
+'''
+translate = '''
+## Motor and static protection
+'''
+
+[[block]]
+key = "5888f88c244c5135"
+type = "paragraph"
+origin = '''
+按图核对电机的两组线圈。驱动器下方的 NTC 用于监测驱动温度。安装孔通过 $100\,\mathrm{k}\Omega$ 电阻接地。确保安装孔与电机外壳导通，若支架绝缘，可用两端带环形端子的导线连接。
+'''
+translate = '''
+Match the two motor coils to the diagram. The NTC under the driver monitors driver temperature. The mounting holes connect to ground through $100\,\mathrm{k}\Omega$ resistors. Ensure electrical contact with the motor housing. If the mount is insulating, use a wire with ring terminals to connect a mounting hole to the housing.
+'''
+
+[[block]]
+key = "cd02cfa663ab0a2b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/motor.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('./img/en-motor.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "1c7112de96c7dcc7"
+type = "heading"
+origin = '''
+## 调平探针
+'''
+translate = '''
+## Probe
+'''
+
+[[block]]
+key = "684f30bad2bdd29d"
+type = "paragraph"
+origin = '''
+PROBE 支持 BIQU MicroProbe，BLTouch 或 24 V 电感式探针。按探针规格选择 5 V 或 VIN，探针信号上拉至所选电压。`SERVOS` 直连 MCU，无保护电路，接线前请核对引脚。
+'''
+translate = '''
+PROBE supports a BIQU MicroProbe, BLTouch or 24 V inductive probe. Select 5 V or VIN to match the probe. The probe signal is pulled up to the selected voltage. Double-check the pinout as `SERVOS` connects directly to the MCU without protection.
+'''
+
+[[block]]
+key = "00d7514b533c8f27"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/probe.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/probe.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "0e420b2ae02478e7"
+type = "heading"
+origin = '''
+## 其他接口
+'''
+translate = '''
+## Other connections
+'''
+
+[[block]]
+key = "5b6ad39e7e5f7148"
+type = "list"
+composite = true
+origin = '''
+{{5b6ad39e7e5f7148-5b6ad39e7e5f7148}}
+'''
+translate = '''
+{{5b6ad39e7e5f7148-5b6ad39e7e5f7148}}
+'''
+
+[[block]]
+key = "5b6ad39e7e5f7148-5b6ad39e7e5f7148"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b6ad39e7e5f7148-5b6ad39e7e5f7148-bdbde79f0009ff7a}}
+'''
+translate = '''
+- {{5b6ad39e7e5f7148-5b6ad39e7e5f7148-bdbde79f0009ff7a}}
+'''
+
+[[block]]
+key = "5b6ad39e7e5f7148-5b6ad39e7e5f7148-bdbde79f0009ff7a"
+type = "paragraph"
+origin = '''
+FIL 用于断料检测，ENDSTOP 用于限位开关。两个输入均上拉至 3.3 V。
+'''
+translate = '''
+Use FIL for a filament sensor and ENDSTOP for a limit switch. Both inputs have 3.3 V pull-ups.
+'''
+
+[[block]]
+key = "e5b9cb1e1907875d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/switch.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/switch.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "23b383ba66d5cf5c"
+type = "list"
+composite = true
+origin = '''
+{{23b383ba66d5cf5c-23b383ba66d5cf5c}}
+'''
+translate = '''
+{{23b383ba66d5cf5c-23b383ba66d5cf5c}}
+'''
+
+[[block]]
+key = "23b383ba66d5cf5c-23b383ba66d5cf5c"
+type = "listItem"
+composite = true
+origin = '''
+- {{23b383ba66d5cf5c-23b383ba66d5cf5c-3ec0969b11d85b96}}
+'''
+translate = '''
+- {{23b383ba66d5cf5c-23b383ba66d5cf5c-3ec0969b11d85b96}}
+'''
+
+[[block]]
+key = "23b383ba66d5cf5c-23b383ba66d5cf5c-3ec0969b11d85b96"
+type = "paragraph"
+origin = '''
+RGB 接口输出 5 V 逻辑信号。
+'''
+translate = '''
+The RGB port provides a 5 V logic signal.
+'''
+
+[[block]]
+key = "d7b2404b71341389"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rgb.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/rgb.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "52508b48b2904fea"
+type = "list"
+composite = true
+origin = '''
+{{52508b48b2904fea-52508b48b2904fea}}
+'''
+translate = '''
+{{52508b48b2904fea-52508b48b2904fea}}
+'''
+
+[[block]]
+key = "52508b48b2904fea-52508b48b2904fea"
+type = "listItem"
+composite = true
+origin = '''
+- {{52508b48b2904fea-52508b48b2904fea-c7821d407ecf1400}}
+'''
+translate = '''
+- {{52508b48b2904fea-52508b48b2904fea-c7821d407ecf1400}}
+'''
+
+[[block]]
+key = "52508b48b2904fea-52508b48b2904fea-c7821d407ecf1400"
+type = "paragraph"
+origin = '''
+I2C 信号上拉至 3.3 V，可连接环境传感器或支持 I2C 的 Eddy 模块。
+'''
+translate = '''
+The I2C lines have 3.3 V pull-ups. Use this port for an environmental sensor or an I2C-compatible Eddy module.
+'''
+
+[[block]]
+key = "25f3063a77b19b6d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/i2c.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/i2c.webp').default} width="45%"/>
+'''

@@ -1,0 +1,42 @@
+---
+sidebar_position: 2
+description: U2C ports, power and bus termination
+---
+
+# U2C Hardware
+
+## Ports and dimensions
+
+The diagrams show U2C V1.1. Check the PCB revision and markings before wiring.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-cad.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-pinout.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-dimension.webp').default} width="80%"/>
+
+| Port | Function |
+| --- | --- |
+| CAN_IN | Connect to the host with a USB-C data cable |
+| CAN_OUT | Connect an EBB toolboard or controller with a CAN transceiver |
+| `CAN_OUT*` | Connect a compatible board with a CAN controller but no transceiver |
+| Power | VIN and GND power terminals |
+
+:::warning
+
+The USB-A connector labeled `CAN_OUT*` carries CAN TX/RX signals. Use it only if the target board explicitly supports CAN on those signal pins and its firmware is configured accordingly. Do not connect ordinary USB devices.
+
+:::
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-cad1.webp').default} width="65%"/>
+
+## Connect an EBB toolboard
+
+1. Disconnect external power and USB. Wire CANH to CANH and CANL to CANL from CAN_OUT to the toolboard. Ensure a common ground.
+2. Power the toolboard according to its specifications. When using the VIN terminals, check the polarity of the 12 V or 24 V supply and the load voltage. GEN2 requires power through its supplied adapter.
+3. Enable one `120R` termination resistor at each end of the bus. If U2C is at one end, fit the corresponding `120R` jumper. With the bus unpowered, measure between CANH and CANL. Expect approximately $60\,\Omega$.
+4. Connect the host with a USB-C data cable. Check all connections before restoring external power.
+
+The diagram shows a host, a compatible controller and an EBB toolboard sharing one bus. Omit the controller connection if using only an EBB.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-wiring.webp').default} width="85%"/>

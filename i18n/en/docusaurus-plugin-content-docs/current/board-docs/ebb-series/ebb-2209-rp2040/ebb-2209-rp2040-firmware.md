@@ -1,34 +1,33 @@
 ---
 sidebar_position: 3
-description: EBB 2209 RP2040 Klipper Firmware Configuration 
+description: Klipper pin assignments and startup checks for EBB SB2209 CAN (RP2040)
 ---
 
-# EBB 2209 RP2040 Firmware Configuration
+# EBB SB2209 CAN (RP2040) Firmware
 
-{/* import lib start */}
+## Flash Klipper firmware
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+Follow the [RP2040 firmware guide](../ebb-firmware-rp2040.md). CAN uses RX `gpio4` and TX `gpio5`. Do not use firmware or configurations for STM32G0B1 or SB2209 USB boards.
 
-{/* import lib end */}
+## Connect the toolboard
 
-## Flash Klipper Firmware
+Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace the example UUID or serial path with the actual value.
 
-For flashing the Klipper firmware, refer to [EBB Series Firmware (RP2040)](../ebb-firmware-rp2040.md)
+- CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
+- USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
 
-## Klipper Configuration File Reference
-
-``` klipper_cfg title="printer.cfg"
-# This file contains common pin mappings for the BIGTREETECH EBBCan
-# Canbus board. To use this config, the firmware should be compiled for the
-# RP2040 with "USB" or "CAN bus (on gpio4/gpio5)".
-# The "EBB Can" micro-controller will be used to control the components on the nozzle.
-
-# See docs/Config_Reference.md for a description of parameters.
-
+```ini
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
+```
 
+## Klipper configuration reference
+
+The examples below show pin assignments. Merge settings into existing sections without duplicating section names. Keep your printer's extruder gearing, nozzle diameter, temperature control and temperature limits. Set `run_current` for your motor and verify its direction.
+
+The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
+
+```ini
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:gpio28
@@ -40,41 +39,13 @@ spi_software_mosi_pin: EBBCan:gpio0
 spi_software_miso_pin: EBBCan:gpio3
 axes_map: z,-y,x
 
-[resonance_tester]
-probe_points: 100, 100, 20
-accel_chip: adxl345
-
 [extruder]
 step_pin: EBBCan:gpio18
 dir_pin: !EBBCan:gpio19
 enable_pin: !EBBCan:gpio17
-microsteps: 16
-rotation_distance: 33.500
-nozzle_diameter: 0.400
-filament_diameter: 1.750
 heater_pin: EBBCan:gpio7
 sensor_type: EPCOS 100K B57560G104F
 sensor_pin: EBBCan:gpio27
-control: pid
-pid_Kp: 21.527
-pid_Ki: 1.063
-pid_Kd: 108.982
-min_temp: 0
-max_temp: 250
-
-# sensor_type: MAX31865
-# sensor_pin: EBBCan:gpio9
-# spi_software_sclk_pin: EBBCan:gpio10
-# spi_software_mosi_pin: EBBCan:gpio8
-# spi_software_miso_pin: EBBCan:gpio11
-# rtd_nominal_r: 100
-# rtd_reference_r: 430
-# rtd_num_of_wires: 2
-
-[tmc2209 extruder]
-uart_pin: EBBCan:gpio20
-run_current: 0.650
-stealthchop_threshold: 999999
 
 [fan]
 pin: EBBCan:gpio13
@@ -84,19 +55,47 @@ pin: EBBCan:gpio14
 heater: extruder
 heater_temp: 50.0
 
-[fan_generic 4W_FAN0]
-pin: EBBCan:gpio15
-tachometer_pin: EBBCan:gpio12
-#tachometer_ppr: 1
-
-[neopixel hotend_rgb]
-pin: EBBCan:gpio16
-
-[bltouch]
-sensor_pin: ^EBBCan:gpio21
-control_pin: EBBCan:gpio22
-
-## NPN and PNP proximity switch types can be set by jumper
-#[probe]
-#pin: ^EBBCan:gpio6
+[tmc2209 extruder]
+uart_pin: EBBCan:gpio20
+run_current: 0.650
 ```
+
+[sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg)
+
+### Temperature sensor
+
+For TH0, use `gpio27` with the appropriate `sensor_type`. For a PT1000 use `sensor_type: PT1000`. Do not copy the SB2209 USB pin or pull-up settings.
+
+For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-2209-rp2040-hardware.md#max31865).
+
+```ini
+sensor_type: MAX31865
+sensor_pin: EBBCan:gpio9
+spi_software_sclk_pin: EBBCan:gpio10
+spi_software_mosi_pin: EBBCan:gpio8
+spi_software_miso_pin: EBBCan:gpio11
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+### Optional peripherals
+
+Enable only installed peripherals. For BLTouch, set `sensor_pin` and `control_pin` in `[bltouch]`. Set and calibrate `z_offset` for the installation. Verify probe triggering before use.
+
+| Function | Pin |
+| --- | --- |
+| BLTouch `sensor_pin` | `^EBBCan:gpio21` |
+| BLTouch `control_pin` | `EBBCan:gpio22` |
+| NeoPixel | `EBBCan:gpio16` |
+| Proximity switch | `^EBBCan:gpio6` |
+| 4-wire fan PWM | `EBBCan:gpio15` |
+| Tachometer | `EBBCan:gpio12` |
+
+To measure resonance, set `accel_chip: adxl345` and a safe `probe_points` location within the build area in `[resonance_tester]`. If other accelerometers are installed, give them distinct names and select the sensor to use.
+
+## First power-up checks
+
+1. Save the configuration and run `FIRMWARE_RESTART`. Check that the board connects and the temperature is stable near room temperature. Do not heat if the reading is abnormal.
+2. Check the fans and sensors individually. Run `ACCELEROMETER_QUERY` to check the ADXL345 and adjust `axes_map` for the mounting orientation.
+3. Verify the heater pin and thermal limits, then supervise the first heat-up. Cut power immediately if the hotend heats without a command.

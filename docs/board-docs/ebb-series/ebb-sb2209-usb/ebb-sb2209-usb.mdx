@@ -1,0 +1,42 @@
+---
+sidebar_position: 1
+description: Voron StealthBurner 的 RP2040 USB 工具板
+---
+
+# EBB SB2209 USB V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+BIGTREETECH EBB SB2209 USB V1.0 适用于 Voron StealthBurner。工具板通过双头 XT30 屏蔽线接到转接板，由转接板连接上位机和电源。
+
+本型号通过 USB 通信。请勿使用 EBB SB2209 CAN (RP2040) 的固件或引脚配置。
+
+</div>
+
+## 硬件规格
+
+| 参数 | 规格 |
+| --- | --- |
+| 主控 | RP2040, 133 MHz |
+| 电源输入 | DC 12–24 V, 9 A |
+| 逻辑电压 | 3.3 V |
+| HE0 加热棒输出 | 最大 6 A |
+| TH0 温度检测 | 100K NTC 或 PT1000 |
+| 挤出机驱动 | TMC2209 (UART) |
+| 加速度计 | LIS2DW |
+| 风扇 | FAN1，FAN2 和 4L-FAN |
+| 风扇输出电流 | 1 A，峰值 1.5 A |
+| 5 V 输出 | 最大 1 A |
+| 扩展接口 | 探针，限位，IND 或 FAN，RGB，I2C，三个 USB 2.0 接口 |
+
+<DocCardList />

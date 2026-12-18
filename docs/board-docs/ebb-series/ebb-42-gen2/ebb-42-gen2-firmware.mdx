@@ -1,0 +1,74 @@
+---
+sidebar_position: 3
+description: EBB42 GEN2 的 Klipper 连接和引脚配置
+---
+
+# EBB42 GEN2 固件配置
+
+## 编译与刷写
+
+按 [GEN2 固件说明](../ebb-firmware-gen2.mdx) 编译并写入 Klipper。CAN 使用 `PB12/PB13`，USB 使用 `PA11/PA12`。刷写时也要通过转接板供电。
+
+## 连接工具板 {/* #connect */}
+
+在 `printer.cfg` 中使用 `[mcu EBB]`，以下两种方式只保留一种。将路径或 UUID 换成实际值。
+
+- USB：执行 `ls /dev/serial/by-id/` 查找串口。
+
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
+```
+
+- CAN：按 [CAN 总线配置](../ebb-can.mdx#can0) 设置 `can0` 并查询 UUID。
+
+```ini
+[mcu EBB]
+canbus_uuid: 11aa22bb33cc
+```
+
+使用三线风扇接口 FAN2 作为热端风扇时，将下方 `[heater_fan hotend_fan]` 中的 `pin` 改为 `EBB:PB4`，并添加 `tachometer_pin: EBB:PB9`。
+
+## Klipper 引脚配置
+
+官方示例：
+[sample-bigtreetech-ebb42-gen2-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_GEN2/EBB42_GEN2/sample-bigtreetech-ebb42-gen2-v1.0.cfg)
+
+下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
+
+```ini
+[temperature_sensor EBB42]
+sensor_type: Generic 3950
+sensor_pin: EBB:PA0
+pullup_resistor: 2200
+
+[lis2dw]
+cs_pin: EBB:PB1
+spi_bus: spi2_PB2_PB11_PB10
+axes_map: x,y,z
+
+[extruder]
+step_pin: EBB:PD3
+dir_pin: EBB:PD2
+enable_pin: !EBB:PB6
+heater_pin: EBB:PB0
+pullup_resistor: 2200
+sensor_pin: EBB:PA1
+
+[tmc2209 extruder]
+uart_pin: EBB:PB3
+
+[fan]
+pin: EBB:PB8
+
+[heater_fan hotend_fan]
+pin: EBB:PB15
+```
+
+## 首次检查
+
+保存配置并执行 `RESTART`。加热前先核对热端和板载传感器在室温下的读数，检查风扇是否正常运转。若读数异常，请关闭电源，检查传感器接线，型号和上拉电阻。
+
+保持工具头静止，在 Klipper 控制台执行 `ACCELEROMETER_QUERY`。确认 LIS2DW 返回 X，Y 和 Z 三轴读数。若配置为 `[lis2dw toolhead]`，请使用 `ACCELEROMETER_QUERY CHIP=toolhead`。
+
+测量共振前，按传感器的实际安装方向核对 `axes_map` 的轴顺序和正负号。静止时的重力读数只能帮助判断竖直方向。

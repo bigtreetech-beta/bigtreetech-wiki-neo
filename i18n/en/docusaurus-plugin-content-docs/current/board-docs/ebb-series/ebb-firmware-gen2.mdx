@@ -1,0 +1,54 @@
+---
+sidebar_position: 14
+description: Build and flash USB or CAN firmware for EBB36 GEN2 and EBB42 GEN2
+---
+
+# EBB Firmware (GEN2)
+
+For EBB36 GEN2 and EBB42 GEN2 V1.0 only. Both use the STM32G0B1 with CAN on `PB12/PB13`.
+
+## Build Klipper
+
+Connect to the Klipper host over SSH and run the following commands.
+
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+
+Enable `Enable extra low-level configuration options` and select the following settings.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | `USB (on PA11/PA12)` or `CAN bus (on PB12/PB13)` |
+| CAN bus speed | `1000000` |
+
+Choose the interface you will use for printing. Match the CAN speed across all nodes.
+
+- To flash Klipper directly, set `Bootloader offset` to `No bootloader`.
+- With Katapult, match its `Application start offset`, for example `8KiB bootloader`. To keep Katapult, skip direct USB flashing and follow [Update over CAN](./ebb-can.mdx#katapult).
+
+Press `Q` to exit, press `Y` to save, then run `make`.
+
+## Flash directly over USB {/* #flash */}
+
+1. With power off, disconnect the heater and CAN input. Remove the USB/CAN mode jumper. Connect the toolboard to the adapter using the supplied shielded cable. Connect the adapter to the host over USB, then supply 24 V to the adapter.
+2. Hold BOOT on the toolboard, press and release RST, then release BOOT. Run `lsusb` and verify that only the target board appears as `0483:df11`.
+3. Run the following command in the Klipper directory.
+
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+
+After flashing, disconnect power and USB. Follow the hardware page to reconnect the heater, set the mode jumper and connect the selected interface. Check the wiring before powering on.
+
+## Configure the toolboard
+
+Select the pin configuration for your board. Heater and temperature sensor pins differ between models.
+
+- [EBB36 GEN2](./ebb-36-gen2/ebb-36-gen2-firmware.mdx#connect)
+- [EBB42 GEN2](./ebb-42-gen2/ebb-42-gen2-firmware.mdx#connect)

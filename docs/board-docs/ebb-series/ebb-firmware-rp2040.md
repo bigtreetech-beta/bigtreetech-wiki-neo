@@ -1,51 +1,58 @@
 ---
-sidebar_position: 10
+sidebar_position: 13
+description: RP2040 工具板的固件编译和刷写
 ---
 
 # EBB 系列固件 (RP2040)
 
-使用 `RP2040` MCU 的 EBB
+本页适用于 EBB SB2209 CAN V1.0 (RP2040)。先核对板上型号和 MCU，再选择通信方式。
 
 ## 构建固件
 
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+使用 SSH 登录 Klipper 上位机，在当前使用的 Klipper 目录中配置固件。切换目标板时，请重新检查所有选项。
 
-``` shell
-cd ~/klipper
-make menuconfig 
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
 ```
 
-然后按照以下选项构建使用 `RP2040` 为 `MCU` 的 `EBB` 固件
+启用 `Enable extra low-level configuration options`。下图为直接刷写 CAN 固件的示例。
 
-<ImageView
-    src={require('./img/ebb-rp2040-make-can.webp').default}
-    alt="EBB with RP2040 build config"
-/>
+<ImageView src={require('./img/ebb-rp2040-make-can.webp').default} width="75%"/>
 
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip (No bootloader) | W25Q080 with CLKDIV 2 |
+| CAN | CAN bus, RX `4`, TX `5` |
+| USB | USBSERIAL |
+| CAN bus speed | `1000000` |
 
-然后使用 `make` 命令来开始编译 Klipper 固件
+`Communication interface` 只选一项。通过 USB 线刷写也可以使用 CAN 通信。选择 CAN 时，波特率必须与已有总线一致。
 
-``` shell
-make
-```
+直接刷写 Klipper 时，`Bootloader offset` 选 `No bootloader`。使用 Katapult 时，选 `16KiB bootloader`。RP2040 版 Katapult 的应用程序偏移量固定为 16 KiB，无需查找 STM32 的 `Application start offset` 选项。
+
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
 
 ## 写入固件
 
-:::note[USB 供电]
+已安装 Katapult 且希望保留它时，跳过下面的 USB 直刷步骤，按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 操作。
 
-如果你在写入固件的时候使用 USB Type-C 接口进行供电。`VUSB` 跳线需要接上。
+1. 关闭打印机电源，断开工具板 VIN。使用 USB 单独供电时，接上 `USB_5V` 跳线，用 USB 数据线连接上位机。
+2. 按住 BOOT，按下并松开 RESET，再松开 BOOT，进入 BOOTSEL 模式。执行 `lsusb`，确认只连接了一块 ID 为 `2e8a:0003` 的目标板。
+3. 在 Klipper 目录中执行下列命令。也可以将 `out/klipper.uf2` 复制到 `RPI-RP2` 磁盘，二选一即可。
 
-:::
-
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
-
-然后按住 `EBB` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `Boot` 模式。
-
-然后可以使用 `lsusb` 命令来确认 `EBB` 是否在 `DFU` 模式中。
-
-当确认 EBB 在 DFU 模式中后。可以使用以下命令来写入固件。
-
-``` shell
+```bash
 make flash FLASH_DEVICE=2e8a:0003
 ```
+
+写入完成后断开 USB，取下 USB 供电跳线，检查接线后恢复正常供电。
+
+## 确认连接
+
+- CAN 通信请按 [CAN 总线配置](./ebb-can.mdx) 查询 UUID。
+- USB 通信请重新连接数据线，执行 `ls /dev/serial/by-id/`。在工具板的 MCU 配置段中用 `serial:` 和实际设备路径替换 `canbus_uuid:`。
+
+如果未发现设备，请检查数据线，跳线和供电，再核对 MCU，引导偏移量及固件通信接口。

@@ -1,0 +1,182 @@
+[metadata]
+
+[[block]]
+key = "4a3dfda0f6cdd15c"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: Voron StealthBurner 的 RP2040 USB 工具板
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: RP2040 USB toolboard for the Voron StealthBurner
+---
+'''
+
+[[block]]
+key = "7282405189bcbf70"
+type = "heading"
+origin = '''
+# EBB SB2209 USB V1.0
+'''
+translate = '''
+# EBB SB2209 USB V1.0
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "6b49218ec6fb3770"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{6b49218ec6fb3770-a8256b01eaba8bbd}}
+
+{{6b49218ec6fb3770-9c3aaedc83e362c7}}
+
+{{6b49218ec6fb3770-372721780a924491}}
+
+{{6b49218ec6fb3770-2ad6acff34d264a5}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{6b49218ec6fb3770-a8256b01eaba8bbd}}
+
+{{6b49218ec6fb3770-9c3aaedc83e362c7}}
+
+{{6b49218ec6fb3770-372721780a924491}}
+
+{{6b49218ec6fb3770-2ad6acff34d264a5}}
+
+</div>
+'''
+
+[[block]]
+key = "6b49218ec6fb3770-a8256b01eaba8bbd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/title.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/title.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "6b49218ec6fb3770-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "6b49218ec6fb3770-372721780a924491"
+type = "paragraph"
+origin = '''
+BIGTREETECH EBB SB2209 USB V1.0 适用于 Voron StealthBurner。工具板通过双头 XT30 屏蔽线接到转接板，由转接板连接上位机和电源。
+'''
+translate = '''
+The BIGTREETECH EBB SB2209 USB V1.0 is designed for the Voron StealthBurner. A shielded cable with XT30 connectors links the toolboard to the adapter, which connects to the host and power supply.
+'''
+
+[[block]]
+key = "6b49218ec6fb3770-2ad6acff34d264a5"
+type = "paragraph"
+origin = '''
+本型号通过 USB 通信。请勿使用 EBB SB2209 CAN (RP2040) 的固件或引脚配置。
+'''
+translate = '''
+This model uses USB. Do not use the firmware or pin configuration for the EBB SB2209 CAN (RP2040).
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "c1d7919953183adf"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| 主控 | RP2040, 133 MHz |
+| 电源输入 | DC 12–24 V, 9 A |
+| 逻辑电压 | 3.3 V |
+| HE0 加热棒输出 | 最大 6 A |
+| TH0 温度检测 | 100K NTC 或 PT1000 |
+| 挤出机驱动 | TMC2209 (UART) |
+| 加速度计 | LIS2DW |
+| 风扇 | FAN1，FAN2 和 4L-FAN |
+| 风扇输出电流 | 1 A，峰值 1.5 A |
+| 5 V 输出 | 最大 1 A |
+| 扩展接口 | 探针，限位，IND 或 FAN，RGB，I2C，三个 USB 2.0 接口 |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| MCU | RP2040, 133 MHz |
+| Power input | DC 12–24 V, 9 A |
+| Logic voltage | 3.3 V |
+| HE0 heater output | 6 A maximum |
+| TH0 temperature sensor | 100K NTC or PT1000 |
+| Extruder driver | TMC2209 (UART) |
+| Accelerometer | LIS2DW |
+| Fans | FAN1, FAN2 and 4L-FAN |
+| Fan output current | 1 A, 1.5 A peak |
+| 5 V output | 1 A maximum |
+| Expansion | Probe, endstop, IND or FAN, RGB, I2C, three USB 2.0 ports |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

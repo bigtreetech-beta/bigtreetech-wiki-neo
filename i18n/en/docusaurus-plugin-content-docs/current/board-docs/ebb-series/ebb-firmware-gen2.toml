@@ -1,0 +1,369 @@
+[metadata]
+
+[[block]]
+key = "98e347c1e04b55af"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 14
+description: EBB36 GEN2 和 EBB42 GEN2 的 USB 与 CAN 固件编译和刷写
+---
+'''
+translate = '''
+---
+sidebar_position: 14
+description: Build and flash USB or CAN firmware for EBB36 GEN2 and EBB42 GEN2
+---
+'''
+
+[[block]]
+key = "6a115c766cb4afb1"
+type = "heading"
+origin = '''
+# EBB 系列固件 (GEN2)
+'''
+translate = '''
+# EBB Firmware (GEN2)
+'''
+
+[[block]]
+key = "24b7a59e1f9f2428"
+type = "paragraph"
+origin = '''
+仅适用于 EBB36 GEN2 和 EBB42 GEN2 V1.0。两款均使用 STM32G0B1，CAN 引脚为 `PB12/PB13`。
+'''
+translate = '''
+For EBB36 GEN2 and EBB42 GEN2 V1.0 only. Both use the STM32G0B1 with CAN on `PB12/PB13`.
+'''
+
+[[block]]
+key = "95490f1ce6305d6b"
+type = "heading"
+origin = '''
+## 编译 Klipper
+'''
+translate = '''
+## Build Klipper
+'''
+
+[[block]]
+key = "1cf79b92b5e7b835"
+type = "paragraph"
+origin = '''
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+'''
+translate = '''
+Connect to the Klipper host over SSH and run the following commands.
+'''
+
+[[block]]
+key = "fb9892b8ce5a9c57"
+type = "code"
+origin = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "49f62cc133c1d445"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`，按下表选择。
+'''
+translate = '''
+Enable `Enable extra low-level configuration options` and select the following settings.
+'''
+
+[[block]]
+key = "c9b7f7b03ed1e834"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | `USB (on PA11/PA12)` 或 `CAN bus (on PB12/PB13)` |
+| CAN bus speed | `1000000` |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | `USB (on PA11/PA12)` or `CAN bus (on PB12/PB13)` |
+| CAN bus speed | `1000000` |
+'''
+
+[[block]]
+key = "3abec6df293fe7c6"
+type = "paragraph"
+origin = '''
+通信接口按打印时的连接方式选择。CAN 速率须与总线所有节点一致。
+'''
+translate = '''
+Choose the interface you will use for printing. Match the CAN speed across all nodes.
+'''
+
+[[block]]
+key = "97833ff77fb864ff"
+type = "list"
+composite = true
+origin = '''
+{{97833ff77fb864ff-140eda0562210428}}
+{{97833ff77fb864ff-b8d3c0f5eab335dc}}
+'''
+translate = '''
+{{97833ff77fb864ff-140eda0562210428}}
+{{97833ff77fb864ff-b8d3c0f5eab335dc}}
+'''
+
+[[block]]
+key = "97833ff77fb864ff-140eda0562210428"
+type = "listItem"
+composite = true
+origin = '''
+- {{97833ff77fb864ff-140eda0562210428-ffdab4fb10faada2}}
+'''
+translate = '''
+- {{97833ff77fb864ff-140eda0562210428-ffdab4fb10faada2}}
+'''
+
+[[block]]
+key = "97833ff77fb864ff-140eda0562210428-ffdab4fb10faada2"
+type = "paragraph"
+origin = '''
+直接刷写 Klipper 时，`Bootloader offset` 选 `No bootloader`。
+'''
+translate = '''
+To flash Klipper directly, set `Bootloader offset` to `No bootloader`.
+'''
+
+[[block]]
+key = "97833ff77fb864ff-b8d3c0f5eab335dc"
+type = "listItem"
+composite = true
+origin = '''
+- {{97833ff77fb864ff-b8d3c0f5eab335dc-94a38294f076d1bc}}
+'''
+translate = '''
+- {{97833ff77fb864ff-b8d3c0f5eab335dc-94a38294f076d1bc}}
+'''
+
+[[block]]
+key = "97833ff77fb864ff-b8d3c0f5eab335dc-94a38294f076d1bc"
+type = "paragraph"
+origin = '''
+使用 Katapult 时，偏移量必须与 Katapult 的 `Application start offset` 一致，例如 `8KiB bootloader`。若要保留 Katapult，请跳过 USB 直刷，按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 操作。
+'''
+translate = '''
+With Katapult, match its `Application start offset`, for example `8KiB bootloader`. To keep Katapult, skip direct USB flashing and follow [Update over CAN](./ebb-can.mdx#katapult).
+'''
+
+[[block]]
+key = "cc26a7d6cd44514e"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，然后执行 `make`。
+'''
+translate = '''
+Press `Q` to exit, press `Y` to save, then run `make`.
+'''
+
+[[block]]
+key = "4c6ff0611edc0476"
+type = "heading"
+origin = '''
+## 通过 USB 直接刷写 {/* #flash */}
+'''
+translate = '''
+## Flash directly over USB {/* #flash */}
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41"
+type = "list"
+composite = true
+origin = '''
+{{b6e8bd2264d57f41-7404215d1f033c4d}}
+{{b6e8bd2264d57f41-2c866d649b5645cb}}
+{{b6e8bd2264d57f41-49f564f80765f0a0}}
+'''
+translate = '''
+{{b6e8bd2264d57f41-7404215d1f033c4d}}
+{{b6e8bd2264d57f41-2c866d649b5645cb}}
+{{b6e8bd2264d57f41-49f564f80765f0a0}}
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-7404215d1f033c4d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b6e8bd2264d57f41-7404215d1f033c4d-46ae81c3af0f79b8}}
+'''
+translate = '''
+1. {{b6e8bd2264d57f41-7404215d1f033c4d-46ae81c3af0f79b8}}
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-7404215d1f033c4d-46ae81c3af0f79b8"
+type = "paragraph"
+origin = '''
+断电后断开加热棒和 CAN 输入。取下 USB/CAN 模式跳线帽，通过配套屏蔽线连接工具板和转接板。用 USB 数据线将转接板接到上位机，再给转接板接通 24 V 电源。
+'''
+translate = '''
+With power off, disconnect the heater and CAN input. Remove the USB/CAN mode jumper. Connect the toolboard to the adapter using the supplied shielded cable. Connect the adapter to the host over USB, then supply 24 V to the adapter.
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-2c866d649b5645cb"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b6e8bd2264d57f41-2c866d649b5645cb-b9dcf91d537349c5}}
+'''
+translate = '''
+2. {{b6e8bd2264d57f41-2c866d649b5645cb-b9dcf91d537349c5}}
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-2c866d649b5645cb-b9dcf91d537349c5"
+type = "paragraph"
+origin = '''
+按住工具板的 BOOT，按下并松开 RST，再松开 BOOT。执行 `lsusb`，确认只有目标板显示 `0483:df11`。
+'''
+translate = '''
+Hold BOOT on the toolboard, press and release RST, then release BOOT. Run `lsusb` and verify that only the target board appears as `0483:df11`.
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-49f564f80765f0a0"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b6e8bd2264d57f41-49f564f80765f0a0-41518470021d4d42}}
+'''
+translate = '''
+3. {{b6e8bd2264d57f41-49f564f80765f0a0-41518470021d4d42}}
+'''
+
+[[block]]
+key = "b6e8bd2264d57f41-49f564f80765f0a0-41518470021d4d42"
+type = "paragraph"
+origin = '''
+在 Klipper 目录执行以下命令。
+'''
+translate = '''
+Run the following command in the Klipper directory.
+'''
+
+[[block]]
+key = "8318a90d06f6ca4e"
+type = "code"
+origin = '''
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+translate = '''
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+
+[[block]]
+key = "c9a05c9d8f5affeb"
+type = "paragraph"
+origin = '''
+写入成功后断开电源和 USB。按硬件页恢复加热棒接线，设置通信跳线并接入所选接口。确认接线无误后再通电。
+'''
+translate = '''
+After flashing, disconnect power and USB. Follow the hardware page to reconnect the heater, set the mode jumper and connect the selected interface. Check the wiring before powering on.
+'''
+
+[[block]]
+key = "98e78aa181514840"
+type = "heading"
+origin = '''
+## 配置工具板
+'''
+translate = '''
+## Configure the toolboard
+'''
+
+[[block]]
+key = "9b21760b8cf1b437"
+type = "paragraph"
+origin = '''
+请根据型号选择引脚配置。两款工具板的加热和测温引脚不同。
+'''
+translate = '''
+Select the pin configuration for your board. Heater and temperature sensor pins differ between models.
+'''
+
+[[block]]
+key = "33d9b7974222f091"
+type = "list"
+composite = true
+origin = '''
+{{33d9b7974222f091-7e95e27e2ef3bdf7}}
+{{33d9b7974222f091-5023750f5e9bf77b}}
+'''
+translate = '''
+{{33d9b7974222f091-7e95e27e2ef3bdf7}}
+{{33d9b7974222f091-5023750f5e9bf77b}}
+'''
+
+[[block]]
+key = "33d9b7974222f091-7e95e27e2ef3bdf7"
+type = "listItem"
+composite = true
+origin = '''
+- {{33d9b7974222f091-7e95e27e2ef3bdf7-b5c3b0cc9a68da17}}
+'''
+translate = '''
+- {{33d9b7974222f091-7e95e27e2ef3bdf7-b5c3b0cc9a68da17}}
+'''
+
+[[block]]
+key = "33d9b7974222f091-7e95e27e2ef3bdf7-b5c3b0cc9a68da17"
+type = "paragraph"
+origin = '''
+[EBB36 GEN2](./ebb-36-gen2/ebb-36-gen2-firmware.mdx#connect)
+'''
+translate = '''
+[EBB36 GEN2](./ebb-36-gen2/ebb-36-gen2-firmware.mdx#connect)
+'''
+
+[[block]]
+key = "33d9b7974222f091-5023750f5e9bf77b"
+type = "listItem"
+composite = true
+origin = '''
+- {{33d9b7974222f091-5023750f5e9bf77b-fd3f62e15f036ee3}}
+'''
+translate = '''
+- {{33d9b7974222f091-5023750f5e9bf77b-fd3f62e15f036ee3}}
+'''
+
+[[block]]
+key = "33d9b7974222f091-5023750f5e9bf77b-fd3f62e15f036ee3"
+type = "paragraph"
+origin = '''
+[EBB42 GEN2](./ebb-42-gen2/ebb-42-gen2-firmware.mdx#connect)
+'''
+translate = '''
+[EBB42 GEN2](./ebb-42-gen2/ebb-42-gen2-firmware.mdx#connect)
+'''

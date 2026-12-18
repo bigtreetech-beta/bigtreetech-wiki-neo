@@ -1,0 +1,42 @@
+---
+sidebar_position: 2
+description: U2C 接口，供电和终端电阻设置
+---
+
+# U2C 硬件功能
+
+## 接口与尺寸
+
+下图以 U2C V1.1 为例。先核对 PCB 版本和丝印，再按接口功能接线。
+
+<ImageView src={require('./img/u2c-cad.webp').default} width="80%"/>
+
+<ImageView src={require('./img/u2c-pinout.webp').default} width="100%"/>
+
+<ImageView src={require('./img/u2c-dimension.webp').default} width="80%"/>
+
+| 接口 | 用途 |
+| --- | --- |
+| CAN_IN | 用 USB-C 数据线连接上位机 |
+| CAN_OUT | 连接带 CAN 收发器的 EBB 工具板或主板 |
+| `CAN_OUT*` | 连接有 CAN 控制器但没有收发器的兼容主板 |
+| Power | VIN 和 GND 电源端子 |
+
+:::warning
+
+`CAN_OUT*` 的 USB-A 外形接口传输 CAN TX/RX 信号。仅在目标板明确支持将该接口的信号引脚用作 CAN，且固件已按对应引脚配置时使用。请勿接入普通 USB 设备。
+
+:::
+
+<ImageView src={require('./img/u2c-cad1.webp').default} width="65%"/>
+
+## 连接 EBB 工具板
+
+1. 断开外部电源和 USB。将 CAN_OUT 的 CANH 和 CANL 分别接到工具板的 CANH 和 CANL，确保共地。
+2. 按工具板规格供电。使用 VIN 端子时核对 12 V 或 24 V 电源的极性和负载电压。GEN2 必须通过其配套转接板供电。
+3. 只在总线两端各启用一个 `120R` 终端电阻。若 U2C 位于一端，装上相应的 `120R` 跳线帽。断电测量 CANH 和 CANL 之间的电阻，应约为 $60\,\Omega$。
+4. 用 USB-C 数据线连接上位机，检查无误后再接通外部电源。
+
+下图展示上位机，兼容主板和 EBB 工具板共用一条总线的接法。只连接 EBB 时，可省略主板支路。
+
+<ImageView src={require('./img/u2c-wiring.webp').default} width="85%"/>

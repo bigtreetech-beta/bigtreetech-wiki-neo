@@ -1,0 +1,108 @@
+---
+sidebar_position: 2
+description: 转接板供电，风扇电压和外设接线
+---
+
+# EBB SB2209 USB 硬件功能
+
+## 接口与尺寸
+
+<ImageView src={require('./img/peripheral1.webp').default} width="90%"/>
+
+<ImageView src={require('./img/peripheral2.webp').default} width="90%"/>
+
+<ImageView src={require('./img/dimensions1.webp').default} width="90%"/>
+
+<ImageView src={require('./img/dimensions2.webp').default} width="90%"/>
+
+<ImageView src={require('./img/dimensions3.webp').default} width="90%"/>
+
+## 供电与 USB 连接
+
+断电后用配套 XT30 屏蔽线连接转接板和工具板。将转接板 USB-C 接到上位机，按正负极标记接入外部电源。下图以 24 V 为例。正常供电时 P 灯常亮，程序启动后 S 灯亮起。
+
+<ImageView src={require('./img/power.webp').default} width="75%"/>
+
+## 加热棒与温度传感器
+
+加热棒接 HE0。100K NTC 或 PT1000 接 TH0，设置 `pullup_resistor: 2200`。误设为 `4700` 会导致测温不准。出厂默认未安装 MAX31865 及其配套元件。
+
+<ImageView src={require('./img/heater.webp').default} width="65%"/>
+
+<ImageView src={require('./img/sensor.webp').default} width="65%"/>
+
+## 电机与接地
+
+按图连接挤出机电机。为减少静电干扰，建议将电机外壳接到工具板 GND。
+
+<ImageView src={require('./img/motor.webp').default} width="65%"/>
+
+1. 断电后，用接地套件的螺钉替换挤出机电机上方的固定螺钉。
+2. 将接地线的环形端子套在螺钉上，用两个螺母锁紧。
+3. 在空闲接口中找到 GND。将接地线另一端压接到 JST 插头的对应位置，确认只接 GND 后再插入。
+
+## 风扇电压
+
+:::warning
+
+四线和两线风扇的默认电压不同。改压需要断电并将对应保险丝移焊到目标电压一侧。不要短接两个电压档位。接入风扇前请核对额定电压。
+
+:::
+
+- 4L-FAN 默认 5 V，可改为 24 V。
+
+<ImageView src={require('./img/fan-4w.webp').default} width="80%"/>
+
+- FAN1 和 FAN2 默认 24 V，可改为 5 V。
+
+<ImageView src={require('./img/fan-2w.webp').default} width="80%"/>
+
+## 探针与限位开关
+
+调平探针接 Probe，限位开关接 Endstop。
+
+<ImageView src={require('./img/probe.webp').default} width="65%"/>
+
+<ImageView src={require('./img/endstop.webp').default} width="65%"/>
+
+### IND 或 FAN
+
+此接口可用作 24 V 接近开关输入或风扇输出。断电后按用途设置跳线。
+
+- NPN 接近开关：选择 IND，短接 `pull-up`。
+
+<ImageView src={require('./img/npn.webp').default} width="65%"/>
+
+- PNP 接近开关：选择 IND，取下 `pull-up` 跳线帽。
+
+<ImageView src={require('./img/pnp.webp').default} width="65%"/>
+
+- 风扇：选择 FAN，按下图连接。
+
+<ImageView src={require('./img/ind-fan.webp').default} width="65%"/>
+
+## 扩展接口
+
+### USB 2.0
+
+三个 USB 2.0 接口同时只能连接一个摄像头。建议使用 1080p 或更低分辨率。
+
+<ImageView src={require('./img/usb.webp').default} width="65%"/>
+
+### I2C
+
+<ImageView src={require('./img/i2c.webp').default} width="65%"/>
+
+### RGB
+
+<ImageView src={require('./img/rgb.webp').default} width="65%"/>
+
+### KNOMI 供电 (5V-OUT)
+
+KNOMI
+
+<ImageView src={require('./img/knomi.webp').default} width="65%"/>
+
+KNOMI 2
+
+<ImageView src={require('./img/knomi-2.webp').default} width="65%"/>

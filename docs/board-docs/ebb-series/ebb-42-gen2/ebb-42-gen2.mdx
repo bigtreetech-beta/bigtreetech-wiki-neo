@@ -1,0 +1,40 @@
+---
+sidebar_position: 1
+description: EBB42 GEN2 工具板的规格和通信方式
+---
+
+# EBB42 GEN2 V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/ebb-42-gen2-title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+BIGTREETECH EBB42 GEN2 配备 TMC2209 挤出机驱动和 LIS2DW 加速度计。通过转接板连接上位机，用跳线帽选择 USB 或 CAN 通信。
+
+请先确认板上标有 `GEN2`。第一代工具板的供电方式和 CAN 引脚不同。
+
+</div>
+
+## 硬件规格
+
+| 参数 | 规格 |
+| --- | --- |
+| 主控 | STM32G0B1CBT6, 64 MHz |
+| 输入电压 | DC 24–28 V |
+| 逻辑电压 | 3.3 V |
+| 加热棒输出 | 24 V 时为 96 W (4 A) |
+| 温度检测 | PT1000 或 NTC，另有驱动温度传感器 |
+| 风扇 | FAN0 和 FAN1 为两线，FAN2 为三线，支持转速反馈 |
+| 风扇总电流 | 额定 1 A，峰值 1.5 A |
+| 5 V 输出 | 峰值 1.5 A |
+| 扩展接口 | 探针，RGB，I2C，限位，断料检测，USB/CAN 扩展 |
+
+<DocCardList />

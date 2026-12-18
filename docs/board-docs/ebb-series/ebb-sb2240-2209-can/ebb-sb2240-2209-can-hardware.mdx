@@ -1,0 +1,135 @@
+---
+sidebar_position: 2
+description: 接线和跳线设置
+---
+
+# EBB SB2240/2209 CAN 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning[接线前断电]
+
+关闭打印机并断开 VIN 和 USB，再插拔电机，加热棒或跳线。按引脚图核对电源极性。USB 供电仅用于 MCU，不能驱动加热棒和电机。
+
+:::
+
+## 外观尺寸
+
+<Tabs groupId="ebb-sb-driver" queryString="driver">
+    <TabItem value="sb2240" label="SB2240" default>
+
+        <ImageView src={require('./img/sb-2240-dimensions.webp').default} width="76%"/>
+
+    </TabItem>
+    <TabItem value="sb2209" label="SB2209">
+
+        <ImageView src={require('./img/sb-2209-dimensions.webp').default} width="76%"/>
+
+    </TabItem>
+</Tabs>
+
+## 引脚图 {/* #pinout */}
+
+<Tabs groupId="ebb-sb-driver" queryString="driver">
+    <TabItem value="sb2240" label="SB2240" default>
+
+        <ImageView src={require('./img/sb-2240-pinout.webp').default} width="76%"/>
+
+    </TabItem>
+    <TabItem value="sb2209" label="SB2209">
+
+        <ImageView src={require('./img/sb-2209-pinout.webp').default} width="76%"/>
+
+    </TabItem>
+</Tabs>
+
+## 供电与接线
+
+1. 核对 EBB SB0000 CAN 子板的插接方向，反插可能损坏板卡。
+2. 将电机接到 `E0 MOTOR`，加热棒接到 `HE0`。仅在 USB 单独供电刷写时短接 `USB_5V`。
+3. 将电源及 CAN 信号接到对应端子。CAN RX 为 `PB0`，TX 为 `PB1`。
+
+<ImageView src={require('./img/sb-daughterboard.webp').default} width="65%"/>
+
+工具板位于 CAN 总线末端时接上 `120R` 跳线。中间节点不接。详见 [CAN 接线与终端电阻](../ebb-can.mdx#wiring)。
+
+<ImageView src={require('./img/sb-can.webp').default} width="65%"/>
+
+<ImageView src={require('./img/sb-heater.webp').default} width="65%"/>
+
+### TH0
+
+- 100K NTC：不接 `2.2K` 跳线，使用 $4.7\,\mathrm{k\Omega}$ 上拉电阻。`sensor_type` 必须与热敏电阻型号匹配，`pullup_resistor` 为 `4700`。
+- PT1000：仅在带上拉选择跳线的板上，短接对应跳线，设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。若使用 MAX31865 接口，按下表设置。
+
+<ImageView src={require('./img/sb-th0.webp').default} width="52%"/>
+
+### MAX31865
+
+仅适用于带 MAX31865 的版本。将探头接到专用接口，断电后按开关编号设置拨码。`ON` 方向以开关上的标记为准。
+
+| 探头 | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2 线) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2 线) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4 线) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4 线) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+
+<ImageView src={require('./img/sb-rtd.webp').default} width="65%"/>
+
+## 风扇与 RGB
+
+按风扇额定电压，在对应风扇的跳线区横向短接一组 `5V`，`12V` 或 `VIN`。`VIN` 等于输入电压。不要跨行短接或同时选择多路电源。
+
+<Tabs groupId="sb-fan-voltage">
+    <TabItem value="5v" label="5V" default>
+
+        <ImageView src={require('./img/sb-fan-5v.webp').default} width="52%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12V">
+
+        <ImageView src={require('./img/sb-fan-12v.webp').default} width="52%"/>
+
+    </TabItem>
+    <TabItem value="vin" label="VIN">
+
+        <ImageView src={require('./img/sb-fan-vin.webp').default} width="52%"/>
+
+    </TabItem>
+</Tabs>
+
+两线风扇接子板的 FAN1 和 FAN2。四线风扇接 4W FAN，区分 PWM 和转速反馈线。RGB 数据线接灯带输入端。
+
+<Tabs groupId="sb-outputs">
+    <TabItem value="fan1-fan2" label="FAN1 / FAN2" default>
+
+        <ImageView src={require('./img/sb-ncpin.webp').default} width="65%"/>
+
+    </TabItem>
+    <TabItem value="4w-fan" label="4W FAN">
+
+        <ImageView src={require('./img/sb-linear.webp').default} width="65%"/>
+
+    </TabItem>
+    <TabItem value="rgb" label="RGB">
+
+        <ImageView src={require('./img/sb-rgb.webp').default} width="65%"/>
+
+    </TabItem>
+</Tabs>
+
+## 调平探针
+
+BLTouch 使用 `PB8` 读取信号，`PB9` 控制探针。接近开关使用 `PC13`。根据接近开关额定电压，在 `V_Proximity` 选择一组电压。使用 NPN 时短接 `NPN`，使用 PNP 时取下该跳线。
+
+<ImageView src={require('./img/sb-bltouch.webp').default} width="65%"/>
+
+<ImageView src={require('./img/sb-proximity.webp').default} width="65%"/>
+
+<ImageView src={require('./img/sb-npn.webp').default} width="65%"/>

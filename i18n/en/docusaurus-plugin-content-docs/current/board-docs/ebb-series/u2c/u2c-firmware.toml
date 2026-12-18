@@ -1,0 +1,217 @@
+[metadata]
+
+[[block]]
+key = "21a4e61056de18e7"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 选择 U2C 固件并检查 Linux 上的 CAN 连接
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Select U2C firmware and verify the CAN connection on Linux
+---
+'''
+
+[[block]]
+key = "1cfc28813ef11efa"
+type = "heading"
+origin = '''
+# U2C 固件与 CAN 配置
+'''
+translate = '''
+# U2C Firmware and CAN Setup
+'''
+
+[[block]]
+key = "0c80ec180e468dec"
+type = "heading"
+origin = '''
+## 检查连接
+'''
+translate = '''
+## Check the connection
+'''
+
+[[block]]
+key = "44a29e6c5a8d204e"
+type = "paragraph"
+origin = '''
+将 U2C 连接到 Linux 上位机，执行以下命令。若已识别 CAN 接口，可以直接配置总线。
+'''
+translate = '''
+Connect U2C to the Linux host and run the commands below. If the CAN interface is present, proceed to bus setup.
+'''
+
+[[block]]
+key = "4e2391725b88c049"
+type = "code"
+origin = '''
+```bash
+lsusb
+ip link show type can
+```
+'''
+translate = '''
+```bash
+lsusb
+ip link show type can
+```
+'''
+
+[[block]]
+key = "b82c6d1e7e117bea"
+type = "paragraph"
+origin = '''
+按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 1024`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
+'''
+translate = '''
+Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 1024`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
+'''
+
+[[block]]
+key = "4f1c2273cdb1a292"
+type = "paragraph"
+origin = '''
+确认工具板已通电并运行 Klipper CAN 固件，再 [查询工具板 UUID](../ebb-can.mdx#uuid)。查询结果中不会列出运行 candleLight 的 U2C。
+'''
+translate = '''
+Power the toolboard and make sure it runs Klipper CAN firmware, then [query its UUID](../ebb-can.mdx#uuid). U2C running candleLight does not appear in this query.
+'''
+
+[[block]]
+key = "c19b4eb0288e07f1"
+type = "heading"
+origin = '''
+## 更新 U2C 固件
+'''
+translate = '''
+## Update U2C firmware
+'''
+
+[[block]]
+key = "2a864a7fdf03f22f"
+type = "paragraph"
+origin = '''
+仅在需要更新或恢复适配器固件时执行。请核对 PCB 版本和芯片型号，下载匹配的文件。
+'''
+translate = '''
+Use these steps only to update or recover the adapter firmware. Check the PCB revision and MCU before downloading the matching file.
+'''
+
+[[block]]
+key = "06087c215c26d23b"
+type = "table"
+origin = '''
+| 版本 | MCU | 固件 |
+| --- | --- | --- |
+| V1.0 / V1.1 | STM32F072C8 | [U2C_V1_STM32F072.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V1_STM32F072.bin) |
+| V2.0 / V2.1 | STM32G0B1C8 | [U2C_V2_STM32G0B1.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V2_STM32G0B1.bin) |
+'''
+translate = '''
+| Revision | MCU | Firmware |
+| --- | --- | --- |
+| V1.0 / V1.1 | STM32F072C8 | [U2C_V1_STM32F072.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V1_STM32F072.bin) |
+| V2.0 / V2.1 | STM32G0B1C8 | [U2C_V2_STM32G0B1.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V2_STM32G0B1.bin) |
+'''
+
+[[block]]
+key = "c5842d43f6657930"
+type = "list"
+composite = true
+origin = '''
+{{c5842d43f6657930-5562c852cf63f934}}
+{{c5842d43f6657930-778910b0904d7bc2}}
+{{c5842d43f6657930-79cbf88869e40d4b}}
+'''
+translate = '''
+{{c5842d43f6657930-5562c852cf63f934}}
+{{c5842d43f6657930-778910b0904d7bc2}}
+{{c5842d43f6657930-79cbf88869e40d4b}}
+'''
+
+[[block]]
+key = "c5842d43f6657930-5562c852cf63f934"
+type = "listItem"
+composite = true
+origin = '''
+1. {{c5842d43f6657930-5562c852cf63f934-e5ccd0f4b0cfbc29}}
+'''
+translate = '''
+1. {{c5842d43f6657930-5562c852cf63f934-e5ccd0f4b0cfbc29}}
+'''
+
+[[block]]
+key = "c5842d43f6657930-5562c852cf63f934-e5ccd0f4b0cfbc29"
+type = "paragraph"
+origin = '''
+完全断开 U2C 的电源和数据线。按住 BOOT，用 USB-C 数据线连接电脑，进入 DFU 模式后松开 BOOT。
+'''
+translate = '''
+Disconnect all power and data cables from U2C. Hold BOOT while connecting the board to the computer with a USB-C data cable. Release BOOT once it enters DFU mode.
+'''
+
+[[block]]
+key = "c5842d43f6657930-778910b0904d7bc2"
+type = "listItem"
+composite = true
+origin = '''
+2. {{c5842d43f6657930-778910b0904d7bc2-4bd2ac62d35e0982}}
+'''
+translate = '''
+2. {{c5842d43f6657930-778910b0904d7bc2-4bd2ac62d35e0982}}
+'''
+
+[[block]]
+key = "c5842d43f6657930-778910b0904d7bc2-4bd2ac62d35e0982"
+type = "paragraph"
+origin = '''
+在 STM32CubeProgrammer 中选择 USB，连接目标设备并核对芯片型号。打开对应的 `.bin` 文件，设置起始地址 `0x08000000`，写入并校验。
+'''
+translate = '''
+Select USB in STM32CubeProgrammer, connect to the device and verify the MCU. Open the matching `.bin` file, set the start address to `0x08000000`, program the device and verify the write.
+'''
+
+[[block]]
+key = "c5842d43f6657930-79cbf88869e40d4b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{c5842d43f6657930-79cbf88869e40d4b-bd2f77fdd2e3b118}}
+'''
+translate = '''
+3. {{c5842d43f6657930-79cbf88869e40d4b-bd2f77fdd2e3b118}}
+'''
+
+[[block]]
+key = "c5842d43f6657930-79cbf88869e40d4b-bd2f77fdd2e3b118"
+type = "paragraph"
+origin = '''
+校验通过后拔掉 USB，在断电状态下恢复接线，再按本页开头的步骤检查连接。
+'''
+translate = '''
+After verification, unplug USB, restore the wiring with power off and repeat the connection checks above.
+'''
+
+[[block]]
+key = "233d7ef67babfa87"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/u2c-dfu.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-dfu.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "3056e290820ccab4"
+type = "paragraph"
+origin = '''
+如果能看到 CAN 接口但无法连接节点，请参阅 [CAN 通信排查](../ebb-can.mdx#troubleshooting)。
+'''
+translate = '''
+If the interface is visible but a node does not connect, see [CAN troubleshooting](../ebb-can.mdx#troubleshooting).
+'''

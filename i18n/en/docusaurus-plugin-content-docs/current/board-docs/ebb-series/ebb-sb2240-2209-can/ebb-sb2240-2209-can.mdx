@@ -1,0 +1,41 @@
+---
+sidebar_position: 1
+description: EBB SB2240/2209 CAN driver options and connectors
+---
+
+# EBB SB2240/2209 CAN
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+Both V1.0 toolboards fit the Voron StealthBurner. Connect the EBB SB0000 CAN daughterboard and use USB or CAN to communicate with the Klipper host.
+
+SB2240 uses SPI for the driver. SB2209 uses UART. For a board marked RP2040, follow the [SB2209 CAN (RP2040)](../ebb-2209-rp2040/ebb-2209-rp2040.md) wiring and firmware guide instead.
+
+</div>
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| Dimensions | $68.5 \times 42.5\,\mathrm{mm}$ |
+| MCU | STM32G0B1CBT6, 64 MHz |
+| Power input | DC 12–24 V, 9 A |
+| Logic voltage | 3.3 V |
+| Heater output | 5 A maximum |
+| Extruder driver | TMC2240 (SPI) / TMC2209 (UART) |
+| Fans | Two 2-wire outputs and one 4-wire output, 1 A, 1.5 A peak |
+| Temperature sensing | TH0, MAX31865 |
+| Accelerometer | ADXL345 |
+| Expansion | Endstop, probe, RGB, SPI |
+
+<DocCardList />
