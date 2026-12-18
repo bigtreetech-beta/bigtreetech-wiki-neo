@@ -1,0 +1,87 @@
+---
+sidebar_position: 2
+description: EBB36 GEN2 的转接板供电，通信跳线和外设接线
+---
+
+# EBB36 GEN2 硬件功能
+
+## 接口与尺寸
+
+<ImageView src={require('./img/interface.webp').default} width="100%"/>
+
+<ImageView src={require('./img/size.webp').default} width="70%"/>
+
+## 供电与通信 {/* #power */}
+
+:::warning
+
+必须通过配套转接板供电。转接板提供反接和保险丝保护，USB-C 无法单独给工具板供电。USB 和 CAN 共用信号线，切勿同时接入。
+
+:::
+
+1. 断开电源和 USB。将 24 V 电源接到转接板的 `24VIN`，核对 VIN 和 GND 极性。
+2. 用配套屏蔽线将转接板的 MX3.0 输出接到工具板的电源和信号输入接口。仅在 CAN 模式下使用分离线束时，才可改用 `24VOUT` 螺丝端子供电并单独接入 CAN 信号。
+3. 按下表设置工具板通信跳线并连接信号线。检查所有外设接线后再通电。
+
+| 通信方式 | USB/CAN 跳线帽 | 转接板输入 |
+| --- | --- | --- |
+| USB | 取下 | 用 USB 数据线将上位机接到 USB-C |
+| CAN | 装上 | 将 CANH 和 CANL 分别接到 CAN-IN 的 H 和 L |
+
+<ImageView src={require('../img/ebb-gen2-adapter.webp').default} width="95%"/>
+
+<ImageView src={require('./img/power-supply.webp').default} width="55%"/>
+
+<ImageView src={require('./img/communication.webp').default} width="65%"/>
+
+仅当工具板位于 CAN 总线末端时，才装上 `CAN-120R` 跳线帽。通电前按 [CAN 接线说明](../ebb-can.mdx#wiring) 检查终端电阻。
+
+扩展口的信号随通信跳线切换。连接下一级设备前，请核对信号和电源引脚。
+
+<ImageView src={require('./img/passthrough-port.webp').default} width="55%"/>
+
+## 风扇与电压选择
+
+断电后，按各风扇的额定电压将对应跳线设为 5 V 或 VIN。VIN 档直接使用输入电压。FAN2 可接三线热端风扇，DET 用于读取转速。腔温超过 $60\,^\circ\mathrm{C}$ 时建议为工具板加装散热风扇。
+
+**FAN0 和 FAN2 的电压跳线相邻，但 5 V 和 VIN 的排列相反。** 请逐一核对丝印。
+
+<ImageView src={require('./img/fan0.webp').default} width="55%"/>
+
+<ImageView src={require('./img/fan1.webp').default} width="55%"/>
+
+## 加热棒与温度传感器
+
+加热棒接 HE。端子输出电压与输入电压相同，输入超过 24 V 时先确认加热棒额定电压。不要将上锡的线头夹在螺丝端子中，以免松动。
+
+<ImageView src={require('./img/heater.webp').default} width="45%"/>
+
+PT1000 或 NTC 接 TH。在 Klipper 中按实际传感器设置 `sensor_type`，并设置 `pullup_resistor: 2200`。
+
+<ImageView src={require('./img/thermistor.webp').default} width="45%"/>
+
+## 电机与静电防护
+
+按图核对电机的两组线圈。驱动器下方的 NTC 用于监测驱动温度。安装孔通过 $100\,\mathrm{k}\Omega$ 电阻接地。确保安装孔与电机外壳导通，若支架绝缘，可用两端带环形端子的导线连接。
+
+<ImageView src={require('./img/motor.webp').default} width="55%"/>
+
+## 调平探针
+
+PROBE 支持 BIQU MicroProbe，BLTouch 或 24 V 电感式探针。按探针规格选择 5 V 或 VIN，探针信号上拉至所选电压。`SERVOS` 直连 MCU，无保护电路，接线前请核对引脚。
+
+<ImageView src={require('./img/probe.webp').default} width="55%"/>
+
+## 其他接口
+
+- FIL 用于断料检测，ENDSTOP 用于限位开关。两个输入均上拉至 3.3 V。
+
+<ImageView src={require('./img/switch.webp').default} width="55%"/>
+
+- RGB 接口输出 5 V 逻辑信号。
+
+<ImageView src={require('./img/rgb.webp').default} width="45%"/>
+
+- I2C 信号上拉至 3.3 V，可连接环境传感器或支持 I2C 的 Eddy 模块。
+
+<ImageView src={require('./img/i2c.webp').default} width="45%"/>

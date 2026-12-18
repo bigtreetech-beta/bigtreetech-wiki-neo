@@ -1,0 +1,43 @@
+---
+sidebar_position: 1
+description: EBB42 CAN first-generation revisions and specifications
+---
+
+# EBB42 CAN (Gen 1)
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+BIGTREETECH EBB42 CAN fits size 42 extruder stepper motors. Connect the motor, heater, temperature sensor and fans to the toolboard, then connect it to the Klipper host over USB or CAN.
+
+This guide covers the first generation, V1.0, V1.1 and V1.2. Each version has a different heater pin. Check the PCB revision first. Do not use these settings on GEN2.
+
+</div>
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| Dimensions | $40 \times 40\,\mathrm{mm}$ |
+| V1.0 | STM32F072C8T6, 48 MHz |
+| V1.1 / V1.2 | STM32G0B1CBT6, 64 MHz |
+| Input voltage | DC 12–24 V |
+| Input current (V1.0 / V1.1) | 9 A |
+| Logic voltage | 3.3 V |
+| Heater output | 5 A maximum |
+| Fans | Two controlled outputs, 1 A, 1.5 A peak |
+| Extruder driver | TMC2209 (UART) |
+| Accelerometer | ADXL345 |
+| Temperature sensing | TH0, optional onboard MAX31865 |
+| Expansion | Endstop, leveling probe, filament sensor, RGB, I2C |
+
+<DocCardList />

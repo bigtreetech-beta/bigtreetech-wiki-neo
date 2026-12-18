@@ -1,0 +1,450 @@
+[metadata]
+
+[[block]]
+key = "2fd23febe70c0b31"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: EBB SB2209 CAN (RP2040) 的 Klipper 引脚配置与首次检查
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Klipper pin assignments and startup checks for EBB SB2209 CAN (RP2040)
+---
+'''
+
+[[block]]
+key = "bc3d6e5a9239464f"
+type = "heading"
+origin = '''
+# EBB SB2209 CAN (RP2040) 固件配置
+'''
+translate = '''
+# EBB SB2209 CAN (RP2040) Firmware
+'''
+
+[[block]]
+key = "279f249460302ebd"
+type = "heading"
+origin = '''
+## 写入 Klipper 固件
+'''
+translate = '''
+## Flash Klipper firmware
+'''
+
+[[block]]
+key = "b95a89e73aa7bf44"
+type = "paragraph"
+origin = '''
+按 [RP2040 固件教程](../ebb-firmware-rp2040.md) 操作。CAN 使用 RX `gpio4` 和 TX `gpio5`。请勿使用 STM32G0B1 或 SB2209 USB 的固件和配置。
+'''
+translate = '''
+Follow the [RP2040 firmware guide](../ebb-firmware-rp2040.md). CAN uses RX `gpio4` and TX `gpio5`. Do not use firmware or configurations for STM32G0B1 or SB2209 USB boards.
+'''
+
+[[block]]
+key = "db477d1221facdef"
+type = "heading"
+origin = '''
+## 连接工具板
+'''
+translate = '''
+## Connect the toolboard
+'''
+
+[[block]]
+key = "fa9a56e520bbdab3"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中配置 `[mcu EBBCan]`。CAN 和 USB 二选一，将示例 UUID 或串口路径替换为实际值。
+'''
+translate = '''
+Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace the example UUID or serial path with the actual value.
+'''
+
+[[block]]
+key = "d57bddcd1fbbd71c"
+type = "list"
+composite = true
+origin = '''
+{{d57bddcd1fbbd71c-fca0634ce46d028d}}
+{{d57bddcd1fbbd71c-7dbdbcf42d240c3f}}
+'''
+translate = '''
+{{d57bddcd1fbbd71c-fca0634ce46d028d}}
+{{d57bddcd1fbbd71c-7dbdbcf42d240c3f}}
+'''
+
+[[block]]
+key = "d57bddcd1fbbd71c-fca0634ce46d028d"
+type = "listItem"
+composite = true
+origin = '''
+- {{d57bddcd1fbbd71c-fca0634ce46d028d-2fdb22d281296f38}}
+'''
+translate = '''
+- {{d57bddcd1fbbd71c-fca0634ce46d028d-2fdb22d281296f38}}
+'''
+
+[[block]]
+key = "d57bddcd1fbbd71c-fca0634ce46d028d-2fdb22d281296f38"
+type = "paragraph"
+origin = '''
+CAN：按 [CAN 总线配置](../ebb-can.mdx) 设置 `can0`，查询工具板 UUID。
+'''
+translate = '''
+CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
+'''
+
+[[block]]
+key = "d57bddcd1fbbd71c-7dbdbcf42d240c3f"
+type = "listItem"
+composite = true
+origin = '''
+- {{d57bddcd1fbbd71c-7dbdbcf42d240c3f-6a3b02817e6acc22}}
+'''
+translate = '''
+- {{d57bddcd1fbbd71c-7dbdbcf42d240c3f-6a3b02817e6acc22}}
+'''
+
+[[block]]
+key = "d57bddcd1fbbd71c-7dbdbcf42d240c3f-6a3b02817e6acc22"
+type = "paragraph"
+origin = '''
+USB：执行 `ls /dev/serial/by-id/`，用 `serial: /dev/serial/by-id/...` 替换下面的 `canbus_uuid:` 行。
+'''
+translate = '''
+USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
+'''
+
+[[block]]
+key = "e8cd4015a0948a00"
+type = "code"
+origin = '''
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+translate = '''
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+
+[[block]]
+key = "2dde874b6a3ff80b"
+type = "heading"
+origin = '''
+## Klipper 配置文件参考
+'''
+translate = '''
+## Klipper configuration reference
+'''
+
+[[block]]
+key = "cde5c5e4926fdc2e"
+type = "paragraph"
+origin = '''
+下列内容是引脚示例。将对应参数合并到已有配置段，不要重复添加同名配置段。保留打印机实际的挤出机传动参数，喷嘴直径，温控方式和温度限制。按电机规格设置 `run_current`，并核对方向。
+'''
+translate = '''
+The examples below show pin assignments. Merge settings into existing sections without duplicating section names. Keep your printer's extruder gearing, nozzle diameter, temperature control and temperature limits. Set `run_current` for your motor and verify its direction.
+'''
+
+[[block]]
+key = "6d5818e390907f10"
+type = "paragraph"
+origin = '''
+以下热敏电阻示例仅适用于 EPCOS 100K B57560G104F。使用其他传感器时，先按硬件页和下方说明修改配置，再启动 Klipper。
+'''
+translate = '''
+The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
+'''
+
+[[block]]
+key = "d828ace5ee210619"
+type = "code"
+origin = '''
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBBCan:gpio28
+
+[adxl345]
+cs_pin: EBBCan:gpio1
+spi_software_sclk_pin: EBBCan:gpio2
+spi_software_mosi_pin: EBBCan:gpio0
+spi_software_miso_pin: EBBCan:gpio3
+axes_map: z,-y,x
+
+[extruder]
+step_pin: EBBCan:gpio18
+dir_pin: !EBBCan:gpio19
+enable_pin: !EBBCan:gpio17
+heater_pin: EBBCan:gpio7
+sensor_type: EPCOS 100K B57560G104F
+sensor_pin: EBBCan:gpio27
+
+[fan]
+pin: EBBCan:gpio13
+
+[heater_fan hotend_fan]
+pin: EBBCan:gpio14
+heater: extruder
+heater_temp: 50.0
+
+[tmc2209 extruder]
+uart_pin: EBBCan:gpio20
+run_current: 0.650
+```
+'''
+translate = '''
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBBCan:gpio28
+
+[adxl345]
+cs_pin: EBBCan:gpio1
+spi_software_sclk_pin: EBBCan:gpio2
+spi_software_mosi_pin: EBBCan:gpio0
+spi_software_miso_pin: EBBCan:gpio3
+axes_map: z,-y,x
+
+[extruder]
+step_pin: EBBCan:gpio18
+dir_pin: !EBBCan:gpio19
+enable_pin: !EBBCan:gpio17
+heater_pin: EBBCan:gpio7
+sensor_type: EPCOS 100K B57560G104F
+sensor_pin: EBBCan:gpio27
+
+[fan]
+pin: EBBCan:gpio13
+
+[heater_fan hotend_fan]
+pin: EBBCan:gpio14
+heater: extruder
+heater_temp: 50.0
+
+[tmc2209 extruder]
+uart_pin: EBBCan:gpio20
+run_current: 0.650
+```
+'''
+
+[[block]]
+key = "a515adb5e21b278b"
+type = "paragraph"
+origin = '''
+[sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg)
+'''
+translate = '''
+[sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg)
+'''
+
+[[block]]
+key = "a70e84a0b8ac2762"
+type = "heading"
+origin = '''
+### 温度传感器
+'''
+translate = '''
+### Temperature sensor
+'''
+
+[[block]]
+key = "36f8d6a8d35d516e"
+type = "paragraph"
+origin = '''
+直接接到 TH0 时，使用 `gpio27` 和匹配的 `sensor_type`。接入 PT1000 时使用 `sensor_type: PT1000`，不要沿用 SB2209 USB 的引脚或上拉电阻配置。
+'''
+translate = '''
+For TH0, use `gpio27` with the appropriate `sensor_type`. For a PT1000 use `sensor_type: PT1000`. Do not copy the SB2209 USB pin or pull-up settings.
+'''
+
+[[block]]
+key = "db69e60933b3186f"
+type = "paragraph"
+origin = '''
+改用 MAX31865 时，删除 TH0 的 `sensor_type`，`sensor_pin` 和 `pullup_resistor` 设置，在 `[extruder]` 中换成下列参数。示例为两线 PT100。其他探头须按 [拨码表](./ebb-2209-rp2040-hardware.md#max31865) 同步修改三个 `rtd_` 参数。
+'''
+translate = '''
+For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-2209-rp2040-hardware.md#max31865).
+'''
+
+[[block]]
+key = "4f038b0e8be56427"
+type = "code"
+origin = '''
+```ini
+sensor_type: MAX31865
+sensor_pin: EBBCan:gpio9
+spi_software_sclk_pin: EBBCan:gpio10
+spi_software_mosi_pin: EBBCan:gpio8
+spi_software_miso_pin: EBBCan:gpio11
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+translate = '''
+```ini
+sensor_type: MAX31865
+sensor_pin: EBBCan:gpio9
+spi_software_sclk_pin: EBBCan:gpio10
+spi_software_mosi_pin: EBBCan:gpio8
+spi_software_miso_pin: EBBCan:gpio11
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+
+[[block]]
+key = "55f1954df413fdca"
+type = "heading"
+origin = '''
+### 可选外设
+'''
+translate = '''
+### Optional peripherals
+'''
+
+[[block]]
+key = "082cde2ef0d8f211"
+type = "paragraph"
+origin = '''
+仅启用已安装的外设。BLTouch 需要在 `[bltouch]` 中设置 `sensor_pin` 和 `control_pin`，并按实际安装位置设置和校准 `z_offset`。使用前先验证探针触发状态。
+'''
+translate = '''
+Enable only installed peripherals. For BLTouch, set `sensor_pin` and `control_pin` in `[bltouch]`. Set and calibrate `z_offset` for the installation. Verify probe triggering before use.
+'''
+
+[[block]]
+key = "ee548a626a5c1ecd"
+type = "table"
+origin = '''
+| 功能 | 引脚 |
+| --- | --- |
+| BLTouch `sensor_pin` | `^EBBCan:gpio21` |
+| BLTouch `control_pin` | `EBBCan:gpio22` |
+| NeoPixel | `EBBCan:gpio16` |
+| 接近开关 | `^EBBCan:gpio6` |
+| 四线风扇 PWM | `EBBCan:gpio15` |
+| 转速反馈 | `EBBCan:gpio12` |
+'''
+translate = '''
+| Function | Pin |
+| --- | --- |
+| BLTouch `sensor_pin` | `^EBBCan:gpio21` |
+| BLTouch `control_pin` | `EBBCan:gpio22` |
+| NeoPixel | `EBBCan:gpio16` |
+| Proximity switch | `^EBBCan:gpio6` |
+| 4-wire fan PWM | `EBBCan:gpio15` |
+| Tachometer | `EBBCan:gpio12` |
+'''
+
+[[block]]
+key = "ff19637d6c95f07b"
+type = "paragraph"
+origin = '''
+测量共振时，在 `[resonance_tester]` 中设置 `accel_chip: adxl345` 和打印范围内的 `probe_points`。若已有其他加速度计，请使用不同名称并指定本次测量的传感器。
+'''
+translate = '''
+To measure resonance, set `accel_chip: adxl345` and a safe `probe_points` location within the build area in `[resonance_tester]`. If other accelerometers are installed, give them distinct names and select the sensor to use.
+'''
+
+[[block]]
+key = "9b426c15bb0ed85c"
+type = "heading"
+origin = '''
+## 首次通电检查
+'''
+translate = '''
+## First power-up checks
+'''
+
+[[block]]
+key = "137f2dc83264e6b1"
+type = "list"
+composite = true
+origin = '''
+{{137f2dc83264e6b1-aa9a70b833fac036}}
+{{137f2dc83264e6b1-4fcac10bf7db07d9}}
+{{137f2dc83264e6b1-60f52e4a0adaac6e}}
+'''
+translate = '''
+{{137f2dc83264e6b1-aa9a70b833fac036}}
+{{137f2dc83264e6b1-4fcac10bf7db07d9}}
+{{137f2dc83264e6b1-60f52e4a0adaac6e}}
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-aa9a70b833fac036"
+type = "listItem"
+composite = true
+origin = '''
+1. {{137f2dc83264e6b1-aa9a70b833fac036-e3a65095cac18954}}
+'''
+translate = '''
+1. {{137f2dc83264e6b1-aa9a70b833fac036-e3a65095cac18954}}
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-aa9a70b833fac036-e3a65095cac18954"
+type = "paragraph"
+origin = '''
+保存配置并执行 `FIRMWARE_RESTART`。确认工具板已连接，室温读数合理且稳定。读数异常时不要加热。
+'''
+translate = '''
+Save the configuration and run `FIRMWARE_RESTART`. Check that the board connects and the temperature is stable near room temperature. Do not heat if the reading is abnormal.
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-4fcac10bf7db07d9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{137f2dc83264e6b1-4fcac10bf7db07d9-79ff861ef4a186af}}
+'''
+translate = '''
+2. {{137f2dc83264e6b1-4fcac10bf7db07d9-79ff861ef4a186af}}
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-4fcac10bf7db07d9-79ff861ef4a186af"
+type = "paragraph"
+origin = '''
+分别测试风扇和传感器。执行 `ACCELEROMETER_QUERY` 检查 ADXL345，按实际安装方向调整 `axes_map`。
+'''
+translate = '''
+Check the fans and sensors individually. Run `ACCELEROMETER_QUERY` to check the ADXL345 and adjust `axes_map` for the mounting orientation.
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-60f52e4a0adaac6e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{137f2dc83264e6b1-60f52e4a0adaac6e-3fdda9617ee4cca8}}
+'''
+translate = '''
+3. {{137f2dc83264e6b1-60f52e4a0adaac6e-3fdda9617ee4cca8}}
+'''
+
+[[block]]
+key = "137f2dc83264e6b1-60f52e4a0adaac6e-3fdda9617ee4cca8"
+type = "paragraph"
+origin = '''
+核对加热引脚和温度保护后，在现场监控首次升温。若未下达加热指令就开始升温，立即切断电源。
+'''
+translate = '''
+Verify the heater pin and thermal limits, then supervise the first heat-up. Cut power immediately if the hotend heats without a command.
+'''

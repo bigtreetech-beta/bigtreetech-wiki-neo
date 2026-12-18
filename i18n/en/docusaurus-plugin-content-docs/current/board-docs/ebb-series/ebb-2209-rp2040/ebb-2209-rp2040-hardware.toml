@@ -1,0 +1,344 @@
+[metadata]
+
+[[block]]
+key = "242ed66e14b2ca20"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 供电，接线和传感器选择
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Power, wiring and sensor selection
+---
+'''
+
+[[block]]
+key = "ce63d47d5684e9d3"
+type = "heading"
+origin = '''
+# EBB SB2209 CAN (RP2040) 硬件功能
+'''
+translate = '''
+# EBB SB2209 CAN (RP2040) Hardware
+'''
+
+[[block]]
+key = "4d438fa4a8891e33"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[接线前断电]
+
+{{4d438fa4a8891e33-674a6327b64e8bd0}}
+
+:::
+'''
+translate = '''
+:::warning[Disconnect power before wiring]
+
+{{4d438fa4a8891e33-674a6327b64e8bd0}}
+
+:::
+'''
+
+[[block]]
+key = "4d438fa4a8891e33-674a6327b64e8bd0"
+type = "paragraph"
+origin = '''
+关闭打印机并断开 VIN 和 USB，再插拔电机，加热棒或跳线。按引脚图核对电源极性。USB 供电仅用于 MCU，不能驱动加热棒和电机。
+'''
+translate = '''
+Turn off the printer and disconnect VIN and USB before connecting motors, heaters or jumpers. Check polarity against the pinout. USB power is for the MCU only and cannot power the heater or motor.
+'''
+
+[[block]]
+key = "8325f2baede483b9"
+type = "heading"
+origin = '''
+## 引脚图 {/* #pinout */}
+'''
+translate = '''
+## Pinout {/* #pinout */}
+'''
+
+[[block]]
+key = "ca06de9cca61622c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb-2209-rp2040-pinout.png').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-2209-rp2040/img/ebb-2209-rp2040-pinout.png').default} width="90%"/>
+'''
+
+[[block]]
+key = "187c659fcbcd5853"
+type = "heading"
+origin = '''
+## 供电与 CAN
+'''
+translate = '''
+## Power and CAN
+'''
+
+[[block]]
+key = "af02510c92c7d583"
+type = "list"
+composite = true
+origin = '''
+{{af02510c92c7d583-ad132835c3b437f1}}
+{{af02510c92c7d583-c3d8d988d28c708f}}
+'''
+translate = '''
+{{af02510c92c7d583-ad132835c3b437f1}}
+{{af02510c92c7d583-c3d8d988d28c708f}}
+'''
+
+[[block]]
+key = "af02510c92c7d583-ad132835c3b437f1"
+type = "listItem"
+composite = true
+origin = '''
+1. {{af02510c92c7d583-ad132835c3b437f1-f1266e4fb2db045f}}
+'''
+translate = '''
+1. {{af02510c92c7d583-ad132835c3b437f1-f1266e4fb2db045f}}
+'''
+
+[[block]]
+key = "af02510c92c7d583-ad132835c3b437f1-f1266e4fb2db045f"
+type = "paragraph"
+origin = '''
+常规运行时将电源接到 VIN 和 GND。仅用 USB 供电刷写时接上 `USB_5V` 跳线，刷写结束后拔掉 USB 并取下跳线。
+'''
+translate = '''
+For normal operation connect power to VIN and GND. Fit the `USB_5V` jumper for flashing with USB power alone. Unplug USB and remove the jumper afterwards.
+'''
+
+[[block]]
+key = "af02510c92c7d583-c3d8d988d28c708f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{af02510c92c7d583-c3d8d988d28c708f-4c80e72e606b1012}}
+'''
+translate = '''
+2. {{af02510c92c7d583-c3d8d988d28c708f-4c80e72e606b1012}}
+'''
+
+[[block]]
+key = "af02510c92c7d583-c3d8d988d28c708f-4c80e72e606b1012"
+type = "paragraph"
+origin = '''
+按引脚图连接 CANH 和 CANL，固件中选择 RX `gpio4` 和 TX `gpio5`。
+'''
+translate = '''
+Connect CANH and CANL as shown in the pinout. Select RX `gpio4` and TX `gpio5` in the firmware.
+'''
+
+[[block]]
+key = "7b39d2515364823b"
+type = "paragraph"
+origin = '''
+工具板位于 CAN 总线末端时接上 `120R` 跳线。中间节点不接。详见 [CAN 接线与终端电阻](../ebb-can.mdx#wiring)。
+'''
+translate = '''
+Fit the `120R` jumper only when the toolboard is at an end of the CAN bus. See [CAN wiring and termination](../ebb-can.mdx#wiring).
+'''
+
+[[block]]
+key = "af9f5e1ad2660049"
+type = "heading"
+origin = '''
+## 电机和热端
+'''
+translate = '''
+## Motor and hotend
+'''
+
+[[block]]
+key = "567d1027f0ef73e4"
+type = "paragraph"
+origin = '''
+将散热片装到驱动芯片上，按引脚图连接电机两组线圈。加热棒接 `HE0`。固定线束时为工具头移动预留长度，避免接插件受力。
+'''
+translate = '''
+Install the driver heatsink and connect the two motor coil pairs according to the pinout. Connect the heater to `HE0`. Leave enough slack for toolhead travel without straining the connectors.
+'''
+
+[[block]]
+key = "c3067ee798e99e5f"
+type = "heading"
+origin = '''
+### TH0
+'''
+translate = '''
+### TH0
+'''
+
+[[block]]
+key = "f76fadd54c5488fe"
+type = "paragraph"
+origin = '''
+将热敏电阻接到 `TH0`，在 `[extruder]` 中按实际传感器型号设置 `sensor_type`。`gpio28` 用于板载温度传感器，热端使用 `gpio27`。
+'''
+translate = '''
+Connect the thermistor to `TH0` and set `sensor_type` in `[extruder]` for the installed sensor. The onboard temperature sensor uses `gpio28`. The hotend uses `gpio27`.
+'''
+
+[[block]]
+key = "5e5df113d9d0e7f6"
+type = "heading"
+origin = '''
+### MAX31865
+'''
+translate = '''
+### MAX31865
+'''
+
+[[block]]
+key = "0909052f1422c30b"
+type = "paragraph"
+origin = '''
+仅适用于带 MAX31865 的版本。将探头接到专用接口，断电后按开关编号设置拨码。`ON` 方向以开关上的标记为准。
+'''
+translate = '''
+For boards fitted with a MAX31865, connect the probe to the dedicated input. With power off, set the numbered switches using the `ON` marking on the switch.
+'''
+
+[[block]]
+key = "e10eb79c81c59ded"
+type = "table"
+origin = '''
+| 探头 | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2 线) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2 线) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4 线) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4 线) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+'''
+translate = '''
+| Probe | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2-wire) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2-wire) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4-wire) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4-wire) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+'''
+
+[[block]]
+key = "7d4b464c1b9911ec"
+type = "heading"
+origin = '''
+## 风扇和灯带
+'''
+translate = '''
+## Fans and LED strip
+'''
+
+[[block]]
+key = "c09c6298f9330ce1"
+type = "paragraph"
+origin = '''
+连接 EBB SB0000 CAN 子板前核对插接方向。涡轮风扇和轴流风扇共用电压选择，二者额定电压必须一致。按子板标记选择 5 V，12 V 或 VIN。四线风扇单独选压，每组只能选择一个电源。
+'''
+translate = '''
+Verify alignment before plugging in the EBB SB0000 CAN daughterboard. The blower and axial fan share a voltage selector and must have the same voltage rating. Select 5 V, 12 V or VIN as marked on the board. Set the 4-wire fan voltage separately. Select only one supply per group.
+'''
+
+[[block]]
+key = "6fdf695cacc3d863"
+type = "table"
+origin = '''
+| 接口 | 信号引脚 |
+| --- | --- |
+| 两线风扇 | `gpio13` / `gpio14` |
+| 四线风扇 | PWM `gpio15`，转速反馈 `gpio12` |
+| NeoPixel | `gpio16` |
+'''
+translate = '''
+| Connector | Signal pins |
+| --- | --- |
+| 2-wire fans | `gpio13` / `gpio14` |
+| 4-wire fan | PWM `gpio15`, tachometer `gpio12` |
+| NeoPixel | `gpio16` |
+'''
+
+[[block]]
+key = "c5aabee79c482dab"
+type = "heading"
+origin = '''
+## 探针和限位开关
+'''
+translate = '''
+## Probe and endstop
+'''
+
+[[block]]
+key = "f7641155203a2a1f"
+type = "list"
+composite = true
+origin = '''
+{{f7641155203a2a1f-e18a9befe99575d8}}
+{{f7641155203a2a1f-5a29edfba5dfb9ee}}
+'''
+translate = '''
+{{f7641155203a2a1f-e18a9befe99575d8}}
+{{f7641155203a2a1f-5a29edfba5dfb9ee}}
+'''
+
+[[block]]
+key = "f7641155203a2a1f-e18a9befe99575d8"
+type = "listItem"
+composite = true
+origin = '''
+- {{f7641155203a2a1f-e18a9befe99575d8-d8b11d56f5f26766}}
+'''
+translate = '''
+- {{f7641155203a2a1f-e18a9befe99575d8-d8b11d56f5f26766}}
+'''
+
+[[block]]
+key = "f7641155203a2a1f-e18a9befe99575d8-d8b11d56f5f26766"
+type = "paragraph"
+origin = '''
+BLTouch 信号接 `gpio21`，控制接 `gpio22`。X 限位开关使用 `gpio24`。
+'''
+translate = '''
+Use `gpio21` for the BLTouch sensor, `gpio22` for control and `gpio24` for the X endstop.
+'''
+
+[[block]]
+key = "f7641155203a2a1f-5a29edfba5dfb9ee"
+type = "listItem"
+composite = true
+origin = '''
+- {{f7641155203a2a1f-5a29edfba5dfb9ee-673cbc9cddd41888}}
+'''
+translate = '''
+- {{f7641155203a2a1f-5a29edfba5dfb9ee-673cbc9cddd41888}}
+'''
+
+[[block]]
+key = "f7641155203a2a1f-5a29edfba5dfb9ee-673cbc9cddd41888"
+type = "paragraph"
+origin = '''
+`gpio6` 接口由风扇和接近开关共用。接近开关选择 `IND`，风扇选择 `FAN`。使用 NPN 开关时短接 `NPN`，使用 PNP 时移除该跳线。不要同时启用两种功能。
+'''
+translate = '''
+The fan and proximity switch share `gpio6`. Select `IND` for the switch or `FAN` for the fan. Fit `NPN` for an NPN switch and remove it for PNP. Do not enable both functions at once.
+'''
+
+[[block]]
+key = "5ce8a839aa04b1e6"
+type = "paragraph"
+origin = '''
+完整装配图和线长建议见 [StealthBurner 装配指南](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/Build%20Guide/EBB%20SB2209%20CAN%20V1.0%EF%BC%88RP2040%EF%BC%89Build%20Guide_20250508.pdf)。
+'''
+translate = '''
+See the [StealthBurner assembly guide](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/Build%20Guide/EBB%20SB2209%20CAN%20V1.0%EF%BC%88RP2040%EF%BC%89Build%20Guide_20250508.pdf) for assembly diagrams and cable lengths.
+'''

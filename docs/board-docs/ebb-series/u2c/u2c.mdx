@@ -1,0 +1,35 @@
+---
+sidebar_position: 1
+description: USB 转 CAN 适配器的版本和接口
+---
+
+# U2C
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/u2c-title1.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+BIGTREETECH U2C 将上位机的 USB 接口转换为 CAN 总线，可连接 EBB 工具板和支持 CAN 的打印机主板。
+
+U2C 运行 candleLight 固件。Klipper 通过上位机的 `can0` 接口访问总线上的设备，无需为 U2C 单独添加 `[mcu]`。
+
+</div>
+
+## 硬件规格
+
+| 参数 | 规格 |
+| --- | --- |
+| V1.0 / V1.1 | STM32F072C8 |
+| V2.0 / V2.1 | STM32G0B1C8 |
+| 上位机接口 | USB-C |
+| 固件更新 | USB DFU 或 SWD |
+
+<DocCardList />

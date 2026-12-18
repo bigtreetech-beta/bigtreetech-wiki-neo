@@ -1,43 +1,43 @@
 ---
 sidebar_position: 1
-description: EBB 36 Gen 1 工具板
+description: EBB36 CAN 第一代工具板的版本与规格
 ---
 
-# EBB 36 Gen 1
-
-EBB 36 CAN 板说明文档
+# EBB36 CAN (Gen 1)
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<ImageView
-    src={require('./img/ebb_36_title.png').default}
-    alt="ebb 36 title" width="550"
-/>
+<div class="div-table">
+
+<ImageView src={require('./img/ebb_36_title.png').default} width="40%" class="right-image"/>
 
 ## 产品简介
 
-BIGTREETECH EBB36 CAN V1.0/V1.1/v1.2 是一个用于简化工具头接线的工具头 CAN 板。EBB 36 可以通过 USB 端口或 CAN 总线进行通信，极大的简化了 3D 打印机工具头的接线和走线。
+BIGTREETECH EBB36 CAN 适配 36 系列挤出机步进电机。将工具头上的电机，加热棒，温度传感器和风扇接到工具板，再通过 USB 或 CAN 与 Klipper 上位机通信。
 
-:::info[固件支持]
-EBB 36 V1.0/V1.1/V1.2 目前只支持 Klipper 固件
-:::
+本页适用于第一代 V1.0，V1.1 和 V1.2。三种版本的加热引脚不同。请先核对 PCB 版本，GEN2 请勿使用本页配置。
+
+</div>
 
 ## 硬件规格
 
-| EBB 36 CAN       | Specification                                                                          |
-| ---------------- | -------------------------------------------------------------------------------------- |
-| 外形尺寸         | 51.5mm x 37mm                                                                          |
-| MCU              | ARM Cortex-M0+STM32G0B1CBT6 64MHz (v1.1/v1.2) ARM Cortex-M0 STM32F072C8T6 48MHz (v1.0) |
-| 输入电压         | DC 12V - DC 24V 6A                                                                     |
-| 逻辑电压         | DC 3.3V                                                                                |
-| 热端加热接口     | 5A                                                                                     |
-| 板载加速度传感器 | ADXL345                                                                                |
-| 电机驱动         | TMC 2209                                                                               |
+| 参数 | 规格 |
+| --- | --- |
+| 外形尺寸 | $51.5 \times 37\,\mathrm{mm}$ |
+| V1.0 | STM32F072C8T6, 48 MHz |
+| V1.1 / V1.2 | STM32G0B1CBT6, 64 MHz |
+| 输入电压 | DC 12–24 V |
+| 电源输入电流 | 6 A |
+| 逻辑电压 | 3.3 V |
+| 加热棒输出 | 最大 5 A |
+| 风扇 | 两路可控风扇，1 A，峰值 1.5 A |
+| 挤出机驱动 | TMC2209 (UART) |
+| 加速度计 | ADXL345 |
+| 温度检测 | TH0，部分版本带 MAX31865 |
+| 扩展接口 | 限位开关，调平探针，耗材检测，RGB，I2C |
 
 <DocCardList />

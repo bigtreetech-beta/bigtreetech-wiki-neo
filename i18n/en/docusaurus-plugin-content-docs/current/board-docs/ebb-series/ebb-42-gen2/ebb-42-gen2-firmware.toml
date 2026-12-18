@@ -1,0 +1,309 @@
+[metadata]
+
+[[block]]
+key = "e36f26479417c0f0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: EBB42 GEN2 的 Klipper 连接和引脚配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Klipper connection and pin settings for EBB42 GEN2
+---
+'''
+
+[[block]]
+key = "9364d3b8c9e9ef36"
+type = "heading"
+origin = '''
+# EBB42 GEN2 固件配置
+'''
+translate = '''
+# EBB42 GEN2 Firmware
+'''
+
+[[block]]
+key = "a3483d57347c4fa5"
+type = "heading"
+origin = '''
+## 编译与刷写
+'''
+translate = '''
+## Build and flash
+'''
+
+[[block]]
+key = "9b739079db26df05"
+type = "paragraph"
+origin = '''
+按 [GEN2 固件说明](../ebb-firmware-gen2.mdx) 编译并写入 Klipper。CAN 使用 `PB12/PB13`，USB 使用 `PA11/PA12`。刷写时也要通过转接板供电。
+'''
+translate = '''
+Follow the [GEN2 firmware guide](../ebb-firmware-gen2.mdx) to build and flash Klipper. Use `PB12/PB13` for CAN or `PA11/PA12` for USB. Power the board through the adapter even when flashing.
+'''
+
+[[block]]
+key = "360438f0740a4a0e"
+type = "heading"
+origin = '''
+## 连接工具板 {/* #connect */}
+'''
+translate = '''
+## Connect the toolboard {/* #connect */}
+'''
+
+[[block]]
+key = "47438c4e3ec4b1d7"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中使用 `[mcu EBB]`，以下两种方式只保留一种。将路径或 UUID 换成实际值。
+'''
+translate = '''
+Use `[mcu EBB]` in `printer.cfg`. Keep only one of the following options and replace the example path or UUID with your own.
+'''
+
+[[block]]
+key = "07fc67cc28e73b00"
+type = "list"
+composite = true
+origin = '''
+{{07fc67cc28e73b00-07fc67cc28e73b00}}
+'''
+translate = '''
+{{07fc67cc28e73b00-07fc67cc28e73b00}}
+'''
+
+[[block]]
+key = "07fc67cc28e73b00-07fc67cc28e73b00"
+type = "listItem"
+composite = true
+origin = '''
+- {{07fc67cc28e73b00-07fc67cc28e73b00-9b96b0fc248a2ca2}}
+'''
+translate = '''
+- {{07fc67cc28e73b00-07fc67cc28e73b00-9b96b0fc248a2ca2}}
+'''
+
+[[block]]
+key = "07fc67cc28e73b00-07fc67cc28e73b00-9b96b0fc248a2ca2"
+type = "paragraph"
+origin = '''
+USB：执行 `ls /dev/serial/by-id/` 查找串口。
+'''
+translate = '''
+USB: Run `ls /dev/serial/by-id/` to identify the serial device.
+'''
+
+[[block]]
+key = "c5674f93773b091c"
+type = "code"
+origin = '''
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
+```
+'''
+translate = '''
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
+```
+'''
+
+[[block]]
+key = "cf043f0d4cc20efc"
+type = "list"
+composite = true
+origin = '''
+{{cf043f0d4cc20efc-cf043f0d4cc20efc}}
+'''
+translate = '''
+{{cf043f0d4cc20efc-cf043f0d4cc20efc}}
+'''
+
+[[block]]
+key = "cf043f0d4cc20efc-cf043f0d4cc20efc"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf043f0d4cc20efc-cf043f0d4cc20efc-184c0bf80c09f96f}}
+'''
+translate = '''
+- {{cf043f0d4cc20efc-cf043f0d4cc20efc-184c0bf80c09f96f}}
+'''
+
+[[block]]
+key = "cf043f0d4cc20efc-cf043f0d4cc20efc-184c0bf80c09f96f"
+type = "paragraph"
+origin = '''
+CAN：按 [CAN 总线配置](../ebb-can.mdx#can0) 设置 `can0` 并查询 UUID。
+'''
+translate = '''
+CAN: Follow the [CAN bus guide](../ebb-can.mdx#can0) to set up `can0` and find the UUID.
+'''
+
+[[block]]
+key = "ca64359e00b87830"
+type = "code"
+origin = '''
+```ini
+[mcu EBB]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+translate = '''
+```ini
+[mcu EBB]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+
+[[block]]
+key = "c57e22a78e8d6080"
+type = "paragraph"
+origin = '''
+使用三线风扇接口 FAN2 作为热端风扇时，将下方 `[heater_fan hotend_fan]` 中的 `pin` 改为 `EBB:PB4`，并添加 `tachometer_pin: EBB:PB9`。
+'''
+translate = '''
+For a 3-wire hotend fan on FAN2, change `pin` in `[heater_fan hotend_fan]` below to `EBB:PB4` and add `tachometer_pin: EBB:PB9`.
+'''
+
+[[block]]
+key = "332e6b46f62f86cf"
+type = "heading"
+origin = '''
+## Klipper 引脚配置
+'''
+translate = '''
+## Klipper pin configuration
+'''
+
+[[block]]
+key = "c1b95d6ab62a3301"
+type = "paragraph"
+origin = '''
+官方示例：
+[sample-bigtreetech-ebb42-gen2-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_GEN2/EBB42_GEN2/sample-bigtreetech-ebb42-gen2-v1.0.cfg)
+'''
+translate = '''
+Official example:
+[sample-bigtreetech-ebb42-gen2-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_GEN2/EBB42_GEN2/sample-bigtreetech-ebb42-gen2-v1.0.cfg)
+'''
+
+[[block]]
+key = "1973f67aab9108a4"
+type = "paragraph"
+origin = '''
+下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
+'''
+translate = '''
+The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
+'''
+
+[[block]]
+key = "af5dce082c33732c"
+type = "code"
+origin = '''
+```ini
+[temperature_sensor EBB42]
+sensor_type: Generic 3950
+sensor_pin: EBB:PA0
+pullup_resistor: 2200
+
+[lis2dw]
+cs_pin: EBB:PB1
+spi_bus: spi2_PB2_PB11_PB10
+axes_map: x,y,z
+
+[extruder]
+step_pin: EBB:PD3
+dir_pin: EBB:PD2
+enable_pin: !EBB:PB6
+heater_pin: EBB:PB0
+pullup_resistor: 2200
+sensor_pin: EBB:PA1
+
+[tmc2209 extruder]
+uart_pin: EBB:PB3
+
+[fan]
+pin: EBB:PB8
+
+[heater_fan hotend_fan]
+pin: EBB:PB15
+```
+'''
+translate = '''
+```ini
+[temperature_sensor EBB42]
+sensor_type: Generic 3950
+sensor_pin: EBB:PA0
+pullup_resistor: 2200
+
+[lis2dw]
+cs_pin: EBB:PB1
+spi_bus: spi2_PB2_PB11_PB10
+axes_map: x,y,z
+
+[extruder]
+step_pin: EBB:PD3
+dir_pin: EBB:PD2
+enable_pin: !EBB:PB6
+heater_pin: EBB:PB0
+pullup_resistor: 2200
+sensor_pin: EBB:PA1
+
+[tmc2209 extruder]
+uart_pin: EBB:PB3
+
+[fan]
+pin: EBB:PB8
+
+[heater_fan hotend_fan]
+pin: EBB:PB15
+```
+'''
+
+[[block]]
+key = "1e52d4cfab8714c1"
+type = "heading"
+origin = '''
+## 首次检查
+'''
+translate = '''
+## First checks
+'''
+
+[[block]]
+key = "8e05ca83f6f24bf4"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。加热前先核对热端和板载传感器在室温下的读数，检查风扇是否正常运转。若读数异常，请关闭电源，检查传感器接线，型号和上拉电阻。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Before heating, check that the hotend and onboard sensors read close to room temperature and verify fan operation. If a reading is abnormal, power off and check the sensor wiring, type and pull-up resistance.
+'''
+
+[[block]]
+key = "a7181ba48581f1db"
+type = "paragraph"
+origin = '''
+保持工具头静止，在 Klipper 控制台执行 `ACCELEROMETER_QUERY`。确认 LIS2DW 返回 X，Y 和 Z 三轴读数。若配置为 `[lis2dw toolhead]`，请使用 `ACCELEROMETER_QUERY CHIP=toolhead`。
+'''
+translate = '''
+With the toolhead stationary, run `ACCELEROMETER_QUERY` in the Klipper console. Check that the LIS2DW reports X, Y and Z readings. For a sensor configured as `[lis2dw toolhead]`, use `ACCELEROMETER_QUERY CHIP=toolhead`.
+'''
+
+[[block]]
+key = "dfce171475f7d490"
+type = "paragraph"
+origin = '''
+测量共振前，按传感器的实际安装方向核对 `axes_map` 的轴顺序和正负号。静止时的重力读数只能帮助判断竖直方向。
+'''
+translate = '''
+Before measuring resonances, check the axis order and signs in `axes_map` against the sensor's mounting orientation. A stationary gravity reading can only help identify the vertical direction.
+'''

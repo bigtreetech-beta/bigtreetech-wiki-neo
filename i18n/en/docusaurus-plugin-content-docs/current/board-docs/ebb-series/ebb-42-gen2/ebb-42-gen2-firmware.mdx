@@ -1,0 +1,74 @@
+---
+sidebar_position: 3
+description: Klipper connection and pin settings for EBB42 GEN2
+---
+
+# EBB42 GEN2 Firmware
+
+## Build and flash
+
+Follow the [GEN2 firmware guide](../ebb-firmware-gen2.mdx) to build and flash Klipper. Use `PB12/PB13` for CAN or `PA11/PA12` for USB. Power the board through the adapter even when flashing.
+
+## Connect the toolboard {/* #connect */}
+
+Use `[mcu EBB]` in `printer.cfg`. Keep only one of the following options and replace the example path or UUID with your own.
+
+- USB: Run `ls /dev/serial/by-id/` to identify the serial device.
+
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
+```
+
+- CAN: Follow the [CAN bus guide](../ebb-can.mdx#can0) to set up `can0` and find the UUID.
+
+```ini
+[mcu EBB]
+canbus_uuid: 11aa22bb33cc
+```
+
+For a 3-wire hotend fan on FAN2, change `pin` in `[heater_fan hotend_fan]` below to `EBB:PB4` and add `tachometer_pin: EBB:PB9`.
+
+## Klipper pin configuration
+
+Official example:
+[sample-bigtreetech-ebb42-gen2-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_GEN2/EBB42_GEN2/sample-bigtreetech-ebb42-gen2-v1.0.cfg)
+
+The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
+
+```ini
+[temperature_sensor EBB42]
+sensor_type: Generic 3950
+sensor_pin: EBB:PA0
+pullup_resistor: 2200
+
+[lis2dw]
+cs_pin: EBB:PB1
+spi_bus: spi2_PB2_PB11_PB10
+axes_map: x,y,z
+
+[extruder]
+step_pin: EBB:PD3
+dir_pin: EBB:PD2
+enable_pin: !EBB:PB6
+heater_pin: EBB:PB0
+pullup_resistor: 2200
+sensor_pin: EBB:PA1
+
+[tmc2209 extruder]
+uart_pin: EBB:PB3
+
+[fan]
+pin: EBB:PB8
+
+[heater_fan hotend_fan]
+pin: EBB:PB15
+```
+
+## First checks
+
+Save the configuration and run `RESTART`. Before heating, check that the hotend and onboard sensors read close to room temperature and verify fan operation. If a reading is abnormal, power off and check the sensor wiring, type and pull-up resistance.
+
+With the toolhead stationary, run `ACCELEROMETER_QUERY` in the Klipper console. Check that the LIS2DW reports X, Y and Z readings. For a sensor configured as `[lis2dw toolhead]`, use `ACCELEROMETER_QUERY CHIP=toolhead`.
+
+Before measuring resonances, check the axis order and signs in `axes_map` against the sensor's mounting orientation. A stationary gravity reading can only help identify the vertical direction.

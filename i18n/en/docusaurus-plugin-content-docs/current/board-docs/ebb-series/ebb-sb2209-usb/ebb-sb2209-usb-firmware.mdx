@@ -1,0 +1,111 @@
+---
+sidebar_position: 3
+description: Flash RP2040 USB firmware and configure Klipper pins
+---
+
+# EBB SB2209 USB Firmware
+
+## Build Klipper
+
+Connect to the Klipper host over SSH and run the following commands.
+
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+
+Enable `Enable extra low-level configuration options` and select the following settings.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication interface | USBSERIAL |
+
+Press `Q` to exit, press `Y` to save, then run `make`.
+
+## Flash over USB
+
+1. Turn off the heaters and disconnect power. Connect the toolboard, adapter and host as shown on the hardware page, then power the adapter from the external supply.
+2. Hold BOOT, press and release RST, then release BOOT to enter RP2040 BOOTSEL mode. Run `lsusb` and make sure only the target board appears as `2e8a:0003`.
+3. Flash from the Klipper directory. After the toolboard restarts, list the serial devices.
+
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+ls /dev/serial/by-id/
+```
+
+Replace the path below with the actual toolboard path in `printer.cfg`. Update the existing `[mcu EBB]` section if present.
+
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
+```
+
+## Subsequent updates
+
+Make sure the printer is idle and the heaters are off. Rebuild the firmware as described above. Verify the serial path of the toolboard and replace the example path below.
+
+```bash
+cd "$HOME/klipper" &&
+sudo systemctl stop klipper &&
+make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00 &&
+sudo systemctl start klipper
+```
+
+After a successful flash, check that Klipper reconnects to the toolboard. If flashing fails, leave the service stopped and check power and USB wiring. If necessary, repeat the BOOTSEL procedure above. Run `sudo systemctl start klipper` after a successful recovery.
+
+## Klipper pin configuration
+
+Enable `[fan_generic fan3]` only when the IND or FAN port drives a fan. Omit `[fan_generic 4W_FAN]` if no 4-wire fan is connected.
+
+Official example:
+[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+
+The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
+
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBB:gpio27
+
+[lis2dw]
+cs_pin: EBB:gpio1
+spi_bus: spi0a
+axes_map: z,x,y
+
+[extruder]
+step_pin: EBB:gpio18
+dir_pin: !EBB:gpio19
+enable_pin: !EBB:gpio17
+heater_pin: EBB:gpio7
+pullup_resistor: 2200
+sensor_pin: EBB:gpio26
+
+[tmc2209 extruder]
+uart_pin: EBB:gpio20
+
+[fan]
+pin: EBB:gpio14
+
+[heater_fan hotend_fan]
+pin: EBB:gpio4
+
+[fan_generic fan3]
+pin: EBB:gpio5
+
+[fan_generic 4W_FAN]
+pin: EBB:gpio16
+tachometer_pin: EBB:gpio12
+```
+
+## First checks
+
+Save the configuration and run `RESTART`. Before heating, check that the hotend and onboard sensors read close to room temperature and verify fan operation. If a reading is abnormal, power off and check the sensor wiring, type and pull-up resistance.
+
+With the toolhead stationary, run `ACCELEROMETER_QUERY` in the Klipper console. Check that the LIS2DW reports X, Y and Z readings. For a sensor configured as `[lis2dw toolhead]`, use `ACCELEROMETER_QUERY CHIP=toolhead`.
+
+Before measuring resonances, check the axis order and signs in `axes_map` against the sensor's mounting orientation. A stationary gravity reading can only help identify the vertical direction.

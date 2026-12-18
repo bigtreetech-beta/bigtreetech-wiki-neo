@@ -1,0 +1,174 @@
+[metadata]
+
+[[block]]
+key = "8be666990d131a0f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: Voron StealthBurner 的 RP2040 工具板
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: RP2040 toolboard for the Voron StealthBurner
+---
+'''
+
+[[block]]
+key = "23103345e81fc7f5"
+type = "heading"
+origin = '''
+# EBB SB2209 CAN (RP2040)
+'''
+translate = '''
+# EBB SB2209 CAN (RP2040)
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "e67d5e272a8ceac4"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{e67d5e272a8ceac4-32b633ded21a253f}}
+
+{{e67d5e272a8ceac4-9c3aaedc83e362c7}}
+
+{{e67d5e272a8ceac4-87567bd22a480d25}}
+
+{{e67d5e272a8ceac4-ed7e782bc18d57ec}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{e67d5e272a8ceac4-32b633ded21a253f}}
+
+{{e67d5e272a8ceac4-9c3aaedc83e362c7}}
+
+{{e67d5e272a8ceac4-87567bd22a480d25}}
+
+{{e67d5e272a8ceac4-ed7e782bc18d57ec}}
+
+</div>
+'''
+
+[[block]]
+key = "e67d5e272a8ceac4-32b633ded21a253f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb2209-rp2040-main.png').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-2209-rp2040/img/ebb2209-rp2040-main.png').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "e67d5e272a8ceac4-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "e67d5e272a8ceac4-87567bd22a480d25"
+type = "paragraph"
+origin = '''
+EBB SB2209 CAN V1.0 (RP2040) 适用于 Voron StealthBurner，配合 EBB SB0000 CAN 子板连接风扇和灯带。支持 USB 或 CAN 通信。
+'''
+translate = '''
+EBB SB2209 CAN V1.0 (RP2040) fits the Voron StealthBurner. The EBB SB0000 CAN daughterboard connects the fans and LED strip. The toolboard supports USB or CAN communication.
+'''
+
+[[block]]
+key = "e67d5e272a8ceac4-ed7e782bc18d57ec"
+type = "paragraph"
+origin = '''
+请确认板上主控为 RP2040。使用 STM32G0B1 的 [EBB SB2240/2209 CAN](../ebb-sb2240-2209-can/ebb-sb2240-2209-can.mdx) 和 EBB SB2209 USB 的引脚不同。
+'''
+translate = '''
+Check that the MCU is an RP2040. The STM32G0B1-based [EBB SB2240/2209 CAN](../ebb-sb2240-2209-can/ebb-sb2240-2209-can.mdx) and the EBB SB2209 USB use different pin assignments.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "10a6070ed401d8f9"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| MCU | RP2040 |
+| 挤出机驱动 | TMC2209 (UART) |
+| 加热棒输出 | 最大 5 A |
+| 温度检测 | TH0，MAX31865 |
+| 加速度计 | ADXL345 |
+| 风扇 | 两路两线风扇，一路四线风扇 |
+| 扩展接口 | 限位开关，探针，RGB |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| MCU | RP2040 |
+| Extruder driver | TMC2209 (UART) |
+| Heater output | 5 A maximum |
+| Temperature sensing | TH0, MAX31865 |
+| Accelerometer | ADXL345 |
+| Fans | Two 2-wire outputs and one 4-wire output |
+| Expansion | Endstop, probe, RGB |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

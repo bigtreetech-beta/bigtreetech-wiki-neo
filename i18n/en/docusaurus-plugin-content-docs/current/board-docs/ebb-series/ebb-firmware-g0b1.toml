@@ -1,0 +1,385 @@
+[metadata]
+
+[[block]]
+key = "b06436c0b83b7fb0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 12
+description: STM32G0B1 工具板的固件编译和刷写
+---
+'''
+translate = '''
+---
+sidebar_position: 12
+description: Build and flash Klipper on STM32G0B1 toolboards
+---
+'''
+
+[[block]]
+key = "8fab8a593cc8cfc1"
+type = "heading"
+origin = '''
+# EBB 系列固件 (STM32G0B1)
+'''
+translate = '''
+# EBB Series Firmware (STM32G0B1)
+'''
+
+[[block]]
+key = "308e7c4064c37b26"
+type = "paragraph"
+origin = '''
+本页适用于 EBB36 CAN V1.1/V1.2, EBB42 CAN V1.1/V1.2, EBB SB2240/2209 CAN (STM32G0B1)。先核对板上型号和 MCU，再选择通信方式。
+'''
+translate = '''
+This guide covers EBB36 CAN V1.1/V1.2, EBB42 CAN V1.1/V1.2, EBB SB2240/2209 CAN (STM32G0B1). Verify the board model and MCU before selecting an interface.
+'''
+
+[[block]]
+key = "b00629c0bf581c6c"
+type = "admonition"
+composite = true
+origin = '''
+:::danger[EBB36 / EBB42 V1.1]
+
+{{b00629c0bf581c6c-a5e5c7549d85d10b}}
+
+:::
+'''
+translate = '''
+:::danger[EBB36 / EBB42 V1.1]
+
+{{b00629c0bf581c6c-a5e5c7549d85d10b}}
+
+:::
+'''
+
+[[block]]
+key = "b00629c0bf581c6c-a5e5c7549d85d10b"
+type = "paragraph"
+origin = '''
+V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打印机电源并断开工具板 VIN，确认加热棒无法通电，再通过 USB 单独给 MCU 供电。退出 DFU 并确认配置与版本匹配后，断电恢复接线。
+'''
+translate = '''
+On V1.1, entering DFU drives the heater output `PA2` high. Switch off the printer, disconnect VIN from the toolboard and make sure the heater cannot receive power. Power only the MCU over USB. Exit DFU and verify the board configuration before reconnecting the wiring with power off.
+'''
+
+[[block]]
+key = "5a72024383e0747b"
+type = "heading"
+origin = '''
+## 构建固件
+'''
+translate = '''
+## Build Firmware
+'''
+
+[[block]]
+key = "690e0444b3240a8b"
+type = "paragraph"
+origin = '''
+使用 SSH 登录 Klipper 上位机，在当前使用的 Klipper 目录中配置固件。切换目标板时，请重新检查所有选项。
+'''
+translate = '''
+Connect to the Klipper host over SSH. Configure firmware in the Klipper directory used by the printer. Recheck all options when changing boards.
+'''
+
+[[block]]
+key = "fb9892b8ce5a9c57"
+type = "code"
+origin = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "b473730df1a9354f"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`。下图为直接刷写 CAN 固件的示例。
+'''
+translate = '''
+Enable `Enable extra low-level configuration options`. The screenshot shows a direct CAN firmware build.
+'''
+
+[[block]]
+key = "15a9c6a5fe1386a0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb-g0b1-make-can.png').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/img/ebb-g0b1-make-can.png').default} width="75%"/>
+'''
+
+[[block]]
+key = "7725181922653a20"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| CAN | CAN bus (on PB0/PB1) |
+| USB | USB (on PA11/PA12) |
+| CAN bus speed | `1000000` |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| CAN | CAN bus (on PB0/PB1) |
+| USB | USB (on PA11/PA12) |
+| CAN bus speed | `1000000` |
+'''
+
+[[block]]
+key = "6032a2860cff8fad"
+type = "paragraph"
+origin = '''
+`Communication interface` 只选一项。通过 USB 线刷写也可以使用 CAN 通信。选择 CAN 时，波特率必须与已有总线一致。
+'''
+translate = '''
+Choose one `Communication interface`. Flashing over a USB cable does not prevent using CAN at runtime. For CAN, match the existing bus speed.
+'''
+
+[[block]]
+key = "3e092b3be6655b8c"
+type = "paragraph"
+origin = '''
+这里的 `PB0/PB1` 不适用于 EBB36 GEN2 和 EBB42 GEN2。GEN2 使用 `PB12/PB13`。
+'''
+translate = '''
+The `PB0/PB1` selection does not apply to EBB36 GEN2 or EBB42 GEN2. Those boards use `PB12/PB13`.
+'''
+
+[[block]]
+key = "927f5968a2dc11b8"
+type = "paragraph"
+origin = '''
+直接刷写 Klipper 时，`Bootloader offset` 选择 `No bootloader`。保留 Katapult 时，选择与其 `Application start offset` 相同的偏移量，例如 `8KiB bootloader`。不知道当前偏移量时，请先核实，避免覆盖引导程序。
+'''
+translate = '''
+For direct flashing, select `No bootloader` under `Bootloader offset`. To keep Katapult, match its `Application start offset`, for example `8KiB bootloader`. Verify the installed offset before proceeding to avoid overwriting the bootloader.
+'''
+
+[[block]]
+key = "127f9f9ac0bf5ad2"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
+'''
+translate = '''
+Press `Q` to exit, press `Y` to save and run `make`.
+'''
+
+[[block]]
+key = "eb6604a4391e6abd"
+type = "heading"
+origin = '''
+## 写入固件
+'''
+translate = '''
+## Flash Firmware
+'''
+
+[[block]]
+key = "892d0228c092f3ba"
+type = "paragraph"
+origin = '''
+已安装 Katapult 且希望保留它时，跳过下面的 USB 直刷步骤，按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 操作。
+'''
+translate = '''
+To keep an installed Katapult bootloader, skip the direct USB procedure below and follow [Update firmware over CAN](./ebb-can.mdx#katapult).
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2"
+type = "list"
+composite = true
+origin = '''
+{{f5e6ee7f8c4eadb2-bc69990298331eb5}}
+{{f5e6ee7f8c4eadb2-9145fe8bafb3a97e}}
+{{f5e6ee7f8c4eadb2-1a49f127b6e2c728}}
+'''
+translate = '''
+{{f5e6ee7f8c4eadb2-bc69990298331eb5}}
+{{f5e6ee7f8c4eadb2-9145fe8bafb3a97e}}
+{{f5e6ee7f8c4eadb2-1a49f127b6e2c728}}
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-bc69990298331eb5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f5e6ee7f8c4eadb2-bc69990298331eb5-437e28c9fc65690c}}
+'''
+translate = '''
+1. {{f5e6ee7f8c4eadb2-bc69990298331eb5-437e28c9fc65690c}}
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-bc69990298331eb5-437e28c9fc65690c"
+type = "paragraph"
+origin = '''
+关闭打印机电源并断开工具板 VIN。按板上标记接上 `VUSB` 或 `USB_5V` 跳线，用 USB 数据线连接上位机，单独给 MCU 供电。
+'''
+translate = '''
+Turn off the printer and disconnect toolboard VIN. Fit the `VUSB` or `USB_5V` jumper as marked on the board and connect a USB data cable to the host to power only the MCU.
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-9145fe8bafb3a97e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f5e6ee7f8c4eadb2-9145fe8bafb3a97e-03974c2ae806f537}}
+'''
+translate = '''
+2. {{f5e6ee7f8c4eadb2-9145fe8bafb3a97e-03974c2ae806f537}}
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-9145fe8bafb3a97e-03974c2ae806f537"
+type = "paragraph"
+origin = '''
+按住 BOOT，按下并松开 RESET，再松开 BOOT，进入 DFU 模式。执行 `lsusb`，确认只有目标板显示 `0483:df11`。
+'''
+translate = '''
+Hold BOOT, press and release RESET, then release BOOT to enter DFU mode. Run `lsusb` and verify that only the target board reports `0483:df11`.
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-1a49f127b6e2c728"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f5e6ee7f8c4eadb2-1a49f127b6e2c728-4f1cf16898c2fcd0}}
+'''
+translate = '''
+3. {{f5e6ee7f8c4eadb2-1a49f127b6e2c728-4f1cf16898c2fcd0}}
+'''
+
+[[block]]
+key = "f5e6ee7f8c4eadb2-1a49f127b6e2c728-4f1cf16898c2fcd0"
+type = "paragraph"
+origin = '''
+在 Klipper 目录中执行下列命令。
+'''
+translate = '''
+Run the following command in the Klipper directory.
+'''
+
+[[block]]
+key = "8318a90d06f6ca4e"
+type = "code"
+origin = '''
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+translate = '''
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+'''
+
+[[block]]
+key = "ee7868f541690c34"
+type = "paragraph"
+origin = '''
+写入完成后断开 USB，取下 USB 供电跳线，检查接线后恢复正常供电。
+'''
+translate = '''
+After flashing, unplug USB, remove the USB power jumper and check the wiring before restoring normal power.
+'''
+
+[[block]]
+key = "2a48ea9b9be6a451"
+type = "heading"
+origin = '''
+## 确认连接
+'''
+translate = '''
+## Verify the connection
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb"
+type = "list"
+composite = true
+origin = '''
+{{85d2c6ea8dff58fb-c8119a4f0746ced8}}
+{{85d2c6ea8dff58fb-8cd7fd07a0a1e71a}}
+'''
+translate = '''
+{{85d2c6ea8dff58fb-c8119a4f0746ced8}}
+{{85d2c6ea8dff58fb-8cd7fd07a0a1e71a}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-c8119a4f0746ced8"
+type = "listItem"
+composite = true
+origin = '''
+- {{85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360}}
+'''
+translate = '''
+- {{85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360"
+type = "paragraph"
+origin = '''
+CAN 通信请按 [CAN 总线配置](./ebb-can.mdx) 查询 UUID。
+'''
+translate = '''
+For CAN, follow [CAN setup](./ebb-can.mdx) to find the UUID.
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-8cd7fd07a0a1e71a"
+type = "listItem"
+composite = true
+origin = '''
+- {{85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a}}
+'''
+translate = '''
+- {{85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a"
+type = "paragraph"
+origin = '''
+USB 通信请重新连接数据线，执行 `ls /dev/serial/by-id/`。在工具板的 MCU 配置段中用 `serial:` 和实际设备路径替换 `canbus_uuid:`。
+'''
+translate = '''
+For USB, reconnect the data cable and run `ls /dev/serial/by-id/`. In the toolboard MCU section, replace `canbus_uuid:` with `serial:` and the actual device path.
+'''
+
+[[block]]
+key = "62707b892f6eef8c"
+type = "paragraph"
+origin = '''
+如果未发现设备，请检查数据线，跳线和供电，再核对 MCU，引导偏移量及固件通信接口。
+'''
+translate = '''
+If the board is missing, check the data cable, jumper and power supply. Then verify the MCU, bootloader offset and interface used for the build.
+'''

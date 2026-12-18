@@ -1,0 +1,135 @@
+---
+sidebar_position: 2
+description: Wiring and jumper settings
+---
+
+# EBB SB2240/2209 CAN Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning[Disconnect power before wiring]
+
+Turn off the printer and disconnect VIN and USB before connecting motors, heaters or jumpers. Check polarity against the pinout. USB power is for the MCU only and cannot power the heater or motor.
+
+:::
+
+## Dimensions
+
+<Tabs groupId="ebb-sb-driver">
+    <TabItem value="sb2240" label="SB2240" default>
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-2240-dimensions.webp').default} width="76%"/>
+
+    </TabItem>
+    <TabItem value="sb2209" label="SB2209">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-2209-dimensions.webp').default} width="76%"/>
+
+    </TabItem>
+</Tabs>
+
+## Pinout {/* #pinout */}
+
+<Tabs groupId="ebb-sb-driver">
+    <TabItem value="sb2240" label="SB2240" default>
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-2240-pinout.webp').default} width="76%"/>
+
+    </TabItem>
+    <TabItem value="sb2209" label="SB2209">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-2209-pinout.webp').default} width="76%"/>
+
+    </TabItem>
+</Tabs>
+
+## Power and wiring
+
+1. Check the orientation of the EBB SB0000 CAN daughterboard. Reversing it can damage the boards.
+2. Connect the motor to `E0 MOTOR` and the heater to `HE0`. Fit `USB_5V` only for flashing with USB power alone.
+3. Connect power and CAN to the matching terminals. CAN RX uses `PB0` and TX uses `PB1`.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-daughterboard.webp').default} width="65%"/>
+
+Fit the `120R` jumper only when the toolboard is at an end of the CAN bus. See [CAN wiring and termination](../ebb-can.mdx#wiring).
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-can.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-heater.webp').default} width="65%"/>
+
+### TH0
+
+- 100K NTC: Leave the `2.2K` jumper open for a $4.7\,\mathrm{k\Omega}$ pull-up. Match `sensor_type` to the thermistor and set `pullup_resistor` to `4700`.
+- PT1000: On boards with a pull-up selector, fit the jumper and set `sensor_type: PT1000` and `pullup_resistor: 2200`. For the MAX31865 input, use the table below.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-th0.webp').default} width="52%"/>
+
+### MAX31865
+
+For boards fitted with a MAX31865, connect the probe to the dedicated input. With power off, set the numbered switches using the `ON` marking on the switch.
+
+| Probe | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2-wire) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2-wire) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4-wire) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4-wire) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-rtd.webp').default} width="65%"/>
+
+## Fans and RGB
+
+For each fan, fit one jumper horizontally across the matching `5V`, `12V` or `VIN` pair. `VIN` is the input voltage. Never bridge rows or select multiple supply rails.
+
+<Tabs groupId="sb-fan-voltage">
+    <TabItem value="5v" label="5V" default>
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-fan-5v.webp').default} width="52%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12V">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-fan-12v.webp').default} width="52%"/>
+
+    </TabItem>
+    <TabItem value="vin" label="VIN">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-fan-vin.webp').default} width="52%"/>
+
+    </TabItem>
+</Tabs>
+
+Connect the 2-wire fans to FAN1 and FAN2 on the daughterboard. Use 4W FAN for a 4-wire fan and distinguish PWM from tachometer feedback. Connect RGB data to the input end of the strip.
+
+<Tabs groupId="sb-outputs">
+    <TabItem value="fan1-fan2" label="FAN1 / FAN2" default>
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-ncpin.webp').default} width="65%"/>
+
+    </TabItem>
+    <TabItem value="4w-fan" label="4W FAN">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-linear.webp').default} width="65%"/>
+
+    </TabItem>
+    <TabItem value="rgb" label="RGB">
+
+        <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-rgb.webp').default} width="65%"/>
+
+    </TabItem>
+</Tabs>
+
+## Leveling probe
+
+BLTouch uses `PB8` for the sensor and `PB9` for control. The proximity switch uses `PC13`. Select one supply at `V_Proximity` to match the switch voltage. Fit the `NPN` jumper for NPN or remove it for PNP.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-bltouch.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-proximity.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2240-2209-can/img/sb-npn.webp').default} width="65%"/>

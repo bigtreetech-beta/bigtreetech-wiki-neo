@@ -1,0 +1,36 @@
+---
+sidebar_position: 3
+description: 选择 U2C 固件并检查 Linux 上的 CAN 连接
+---
+
+# U2C 固件与 CAN 配置
+
+## 检查连接
+
+将 U2C 连接到 Linux 上位机，执行以下命令。若已识别 CAN 接口，可以直接配置总线。
+
+```bash
+lsusb
+ip link show type can
+```
+
+按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 1024`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
+
+确认工具板已通电并运行 Klipper CAN 固件，再 [查询工具板 UUID](../ebb-can.mdx#uuid)。查询结果中不会列出运行 candleLight 的 U2C。
+
+## 更新 U2C 固件
+
+仅在需要更新或恢复适配器固件时执行。请核对 PCB 版本和芯片型号，下载匹配的文件。
+
+| 版本 | MCU | 固件 |
+| --- | --- | --- |
+| V1.0 / V1.1 | STM32F072C8 | [U2C_V1_STM32F072.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V1_STM32F072.bin) |
+| V2.0 / V2.1 | STM32G0B1C8 | [U2C_V2_STM32G0B1.bin](https://raw.githubusercontent.com/bigtreetech/U2C/master/firmware/U2C_V2_STM32G0B1.bin) |
+
+1. 完全断开 U2C 的电源和数据线。按住 BOOT，用 USB-C 数据线连接电脑，进入 DFU 模式后松开 BOOT。
+2. 在 STM32CubeProgrammer 中选择 USB，连接目标设备并核对芯片型号。打开对应的 `.bin` 文件，设置起始地址 `0x08000000`，写入并校验。
+3. 校验通过后拔掉 USB，在断电状态下恢复接线，再按本页开头的步骤检查连接。
+
+<ImageView src={require('./img/u2c-dfu.webp').default} width="80%"/>
+
+如果能看到 CAN 接口但无法连接节点，请参阅 [CAN 通信排查](../ebb-can.mdx#troubleshooting)。

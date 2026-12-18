@@ -1,0 +1,42 @@
+---
+sidebar_position: 1
+description: RP2040 USB toolboard for the Voron StealthBurner
+---
+
+# EBB SB2209 USB V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+The BIGTREETECH EBB SB2209 USB V1.0 is designed for the Voron StealthBurner. A shielded cable with XT30 connectors links the toolboard to the adapter, which connects to the host and power supply.
+
+This model uses USB. Do not use the firmware or pin configuration for the EBB SB2209 CAN (RP2040).
+
+</div>
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| MCU | RP2040, 133 MHz |
+| Power input | DC 12–24 V, 9 A |
+| Logic voltage | 3.3 V |
+| HE0 heater output | 6 A maximum |
+| TH0 temperature sensor | 100K NTC or PT1000 |
+| Extruder driver | TMC2209 (UART) |
+| Accelerometer | LIS2DW |
+| Fans | FAN1, FAN2 and 4L-FAN |
+| Fan output current | 1 A, 1.5 A peak |
+| 5 V output | 1 A maximum |
+| Expansion | Probe, endstop, IND or FAN, RGB, I2C, three USB 2.0 ports |
+
+<DocCardList />

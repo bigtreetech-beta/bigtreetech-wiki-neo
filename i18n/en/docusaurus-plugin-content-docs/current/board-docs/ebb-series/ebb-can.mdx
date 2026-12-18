@@ -1,0 +1,128 @@
+---
+sidebar_position: 9
+description: Connect the bus, configure can0, find a UUID and diagnose communication errors
+---
+
+# EBB CAN setup and troubleshooting
+
+Follow this guide for an EBB connected over CAN. For a direct USB connection to Klipper, skip this page and find the serial port with `ls /dev/serial/by-id/`.
+
+## Check the wiring {/* #wiring */}
+
+1. With power off, connect the host to the toolboard through a USB-to-CAN adapter such as U2C. Match CANH to CANH and CANL to CANL by the markings on the boards. Supply the rated toolboard voltage and use a common ground.
+2. Fit one `120R` termination resistor at each end of the bus. Leave termination disabled on intermediate nodes. Check whether the adapter already has a built-in terminator.
+3. With the entire bus powered off, measure the resistance between CANH and CANL. Two terminators in parallel should measure about $60\,\Omega$. Verify polarity and wiring before powering on.
+
+## Configure can0 {/* #can0 */}
+
+This example is for Linux hosts using ifupdown. Check whether `can0` is already configured. If you use NetworkManager or systemd-networkd, set the equivalent parameters there and avoid configuring the interface twice.
+
+Set the following options in `/etc/network/interfaces.d/can0`. On an existing bus, keep its bit rate and match the adapter, Klipper firmware on all nodes and any CAN-enabled Katapult bootloaders.
+
+```text
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+
+`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `1024`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
+
+In Klipper USB-to-CAN bridge mode, the bridge firmware determines the bus speed.
+
+With the printer idle and heaters off, restart the host. Reconnect over SSH and check the interface.
+
+```bash
+ip -details -statistics link show can0
+```
+
+For a standard USB-to-CAN adapter, look for the `UP` flag and verify `bitrate` and `qlen`.
+
+## Find the toolboard UUID {/* #uuid */}
+
+For initial setup, power the toolboard and make sure it runs CAN firmware. Add one unidentified node at a time and run this command on the host.
+
+```bash
+$HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
+```
+
+Find the `canbus_uuid` for `Application: Klipper`. Replace the example value below with your UUID in `printer.cfg`. Edit the existing MCU section if one is already present.
+
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+
+The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results. Avoid repeated queries during a print.
+
+If `canbus_query.py` reports `Application: CanBoot`, the toolboard is running the bootloader. Katapult's `flashtool.py` reports the same state as `Application: Katapult`. [Flash Klipper](#katapult) before continuing.
+
+## Troubleshooting {/* #troubleshooting */}
+
+| Symptom | What to check |
+| --- | --- |
+| No `can0` | Use `ip link` and `lsusb` to check the interface name, adapter firmware and USB data cable. |
+| `BUS-OFF` or increasing error counters | Stop printing and turn off heaters. Power down, inspect termination and CANH/CANL, and check that all bit rates match. |
+| New node missing | Check toolboard power, the firmware interface and CAN pins. Verify that the node is not running USB firmware. |
+| MCU protocol mismatch | Rebuild from the host's current Klipper source and update the affected MCU. |
+
+## Update firmware over CAN {/* #katapult */}
+
+Use this section only with Katapult. Direct USB flashing of Klipper does not require Katapult.
+
+### First installation
+
+Installing a bootloader replaces the existing firmware. Identify the board and its recovery procedure first. If Katapult is already installed, go straight to the update steps.
+
+```bash
+cd "$HOME"
+git clone https://github.com/Arksine/katapult.git
+cd katapult
+make menuconfig
+```
+
+Select the MCU and CAN interface for your board. Use the CAN pins and applicable clock settings on its firmware page. Set the bit rate to `1000000` or the existing bus rate. We recommend enabling double-reset entry for recovery.
+
+| MCU | Katapult setting | Klipper `Bootloader offset` |
+| --- | --- | --- |
+| STM32F072 / STM32G0B1 | Note the `Application start offset`, e.g. `8KiB offset` | Match the selected offset, e.g. `8KiB bootloader` |
+| RP2040 | Fixed application offset of 16 KiB | `16KiB bootloader` |
+
+Save and run `make`. Follow your board's firmware page for power and programming mode instructions.
+
+:::warning[Before the first installation]
+
+A full chip erase removes the existing firmware and bootloader from the target MCU. Verify the target and recovery procedure first. Routine updates with Katapult already installed do not require an erase.
+
+:::
+
+- STM32F072 / STM32G0B1: For GEN2, disconnect the heater and power the board through its adapter. For the other STM32 boards listed here, disconnect VIN and power the MCU over USB. On EBB36 and EBB42 V1.1, entering DFU activates the heater output.
+
+    Enter DFU and connect to the board in STM32CubeProgrammer. For the first installation, we recommend a full chip erase. Then write `out/katapult.bin` to `0x08000000` and verify the write. This leaves the application area empty so Katapult starts automatically on reset. If you keep the old application, ensure another bootloader entry method is available.
+
+- RP2040: Enter BOOTSEL mode and copy `out/katapult.uf2` to the `RPI-RP2` drive. Installing Katapult erases the old application.
+
+Power down before reconnecting CAN and restoring power. Set `Bootloader offset` as shown above, select the matching CAN interface and bit rate, and rebuild Klipper.
+
+### Update Klipper
+
+1. Make sure the printer is idle, heaters are off and the matching `$HOME/klipper/out/klipper.bin` has been built. Stop the Klipper service.
+
+    ```bash
+    sudo systemctl stop klipper
+    cd "$HOME/katapult/scripts"
+    ```
+
+2. Use the known UUID if available. Only for initial discovery, with the target as the sole node besides the adapter, run `python3 flashtool.py -i can0 -q` and record the UUID for `Application: Katapult`.
+3. Replace `11aa22bb33cc` with the toolboard UUID. Start Klipper only after the upload succeeds.
+
+    ```bash
+    python3 flashtool.py -i can0 -f "$HOME/klipper/out/klipper.bin" -u 11aa22bb33cc &&
+    sudo systemctl start klipper
+    ```
+
+### If Katapult does not start
+
+Check `can0`, termination, CAN pins and bus speed first. If double-reset entry was enabled when building Katapult, press reset twice within 500 ms and retry the upload using the known UUID.
+
+If entry still fails, follow the power instructions for your model and return to DFU or BOOTSEL. Repeat the initial installation to restore Katapult, then flash Klipper with the matching offset. See the [Katapult instructions](https://github.com/Arksine/katapult#uploading-klipper).

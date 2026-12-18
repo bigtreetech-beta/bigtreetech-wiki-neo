@@ -1,0 +1,132 @@
+---
+sidebar_position: 3
+description: Klipper pin assignments and startup checks for EBB SB2240/2209 CAN
+---
+
+# EBB SB2240/2209 CAN Firmware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Flash Klipper firmware
+
+Both STM32 models use the [STM32G0B1 firmware guide](../ebb-firmware-g0b1.md) and `PB0/PB1` for CAN. After flashing, select the configuration for your driver below.
+
+## Connect the toolboard
+
+Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace the example UUID or serial path with the actual value.
+
+- CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
+- USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
+
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+
+## Klipper configuration reference
+
+The examples below show pin assignments. Merge settings into existing sections without duplicating section names. Keep your printer's extruder gearing, nozzle diameter, temperature control and temperature limits. Set `run_current` for your motor and verify its direction.
+
+The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
+
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBBCan:PA2
+
+[adxl345]
+cs_pin: EBBCan:PB12
+spi_bus: spi2_PB2_PB11_PB10
+axes_map: z,-y,x
+
+[extruder]
+step_pin: EBBCan:PD0
+dir_pin: !EBBCan:PD1
+enable_pin: !EBBCan:PD2
+heater_pin: EBBCan:PB13
+sensor_type: EPCOS 100K B57560G104F
+sensor_pin: EBBCan:PA3
+
+[fan]
+pin: EBBCan:PA1
+
+[heater_fan hotend_fan]
+pin: EBBCan:PA0
+heater: extruder
+heater_temp: 50.0
+```
+
+[sample-bigtreetech-ebb-sb-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2240_2209%20CAN/sample-bigtreetech-ebb-sb-canbus-v1.0.cfg)
+
+### Extruder driver
+
+Enable only the section matching the driver on your board. SB2240 and ADXL345 share an SPI bus with separate chip-select pins.
+
+<Tabs groupId="ebb-sb-driver">
+    <TabItem value="sb2240" label="SB2240" default>
+
+        ```ini
+        [tmc2240 extruder]
+        cs_pin: EBBCan:PA15
+        spi_bus: spi2_PB2_PB11_PB10
+        driver_TPFD: 0
+        run_current: 0.650
+        ```
+
+    </TabItem>
+    <TabItem value="sb2209" label="SB2209">
+
+        ```ini
+        [tmc2209 extruder]
+        uart_pin: EBBCan:PA15
+        run_current: 0.650
+        ```
+
+    </TabItem>
+</Tabs>
+
+### Temperature sensor
+
+For TH0, set `pullup_resistor` for the actual jumper position. For example, with a PT1000 and a $2.2\,\mathrm{k\Omega}$ pull-up, keep the TH0 pin for the board revision and set these options in `[extruder]`.
+
+```ini
+sensor_type: PT1000
+pullup_resistor: 2200
+```
+
+For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-sb2240-2209-can-hardware.mdx#max31865).
+
+```ini
+sensor_type: MAX31865
+sensor_pin: EBBCan:PA4
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+### Optional peripherals
+
+Enable only installed peripherals. For BLTouch, set `sensor_pin` and `control_pin` in `[bltouch]`. Set and calibrate `z_offset` for the installation. Verify probe triggering before use.
+
+| Function | Pin |
+| --- | --- |
+| BLTouch `sensor_pin` | `^EBBCan:PB8` |
+| BLTouch `control_pin` | `EBBCan:PB9` |
+| NeoPixel | `EBBCan:PD3` |
+| Proximity switch | `^EBBCan:PC13` |
+| 4-wire fan PWM | `EBBCan:PB14` |
+| Tachometer | `EBBCan:PB15` |
+
+To measure resonance, set `accel_chip: adxl345` and a safe `probe_points` location within the build area in `[resonance_tester]`. If other accelerometers are installed, give them distinct names and select the sensor to use.
+
+## First power-up checks
+
+1. Save the configuration and run `FIRMWARE_RESTART`. Check that the board connects and the temperature is stable near room temperature. Do not heat if the reading is abnormal.
+2. Check the fans and sensors individually. Run `ACCELEROMETER_QUERY` to check the ADXL345 and adjust `axes_map` for the mounting orientation.
+3. Verify the heater pin and thermal limits, then supervise the first heat-up. Cut power immediately if the hotend heats without a command.

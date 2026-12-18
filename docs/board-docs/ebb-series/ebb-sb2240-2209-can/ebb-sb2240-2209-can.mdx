@@ -1,0 +1,41 @@
+---
+sidebar_position: 1
+description: EBB SB2240/2209 CAN 驱动型号与接口规格
+---
+
+# EBB SB2240/2209 CAN
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/sb-title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+这两款 V1.0 工具板适用于 Voron StealthBurner。连接 EBB SB0000 CAN 子板后，可通过 USB 或 CAN 与 Klipper 上位机通信。
+
+SB2240 通过 SPI 控制驱动，SB2209 通过 UART 控制驱动。若主控标有 RP2040，请改用 [SB2209 CAN (RP2040)](../ebb-2209-rp2040/ebb-2209-rp2040.md) 的接线和固件。
+
+</div>
+
+## 硬件规格
+
+| 参数 | 规格 |
+| --- | --- |
+| 外形尺寸 | $68.5 \times 42.5\,\mathrm{mm}$ |
+| MCU | STM32G0B1CBT6, 64 MHz |
+| 电源输入 | DC 12–24 V，9 A |
+| 逻辑电压 | 3.3 V |
+| 加热棒输出 | 最大 5 A |
+| 挤出机驱动 | TMC2240 (SPI) / TMC2209 (UART) |
+| 风扇 | 两路两线风扇，一路四线风扇，1 A，峰值 1.5 A |
+| 温度检测 | TH0，MAX31865 |
+| 加速度计 | ADXL345 |
+| 扩展接口 | 限位开关，探针，RGB，SPI |
+
+<DocCardList />

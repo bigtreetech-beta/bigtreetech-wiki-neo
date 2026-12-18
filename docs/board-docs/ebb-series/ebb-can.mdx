@@ -1,0 +1,128 @@
+---
+sidebar_position: 9
+description: 接线，配置 can0，查询 UUID 和排查通信故障
+---
+
+# EBB CAN 总线配置与排查
+
+本页适用于通过 CAN 连接的 EBB 工具板。直接使用 USB 连接 Klipper 时，跳过本页，用 `ls /dev/serial/by-id/` 查找串口。
+
+## 检查接线 {/* #wiring */}
+
+1. 断电后，用 U2C 等 USB 转 CAN 适配器连接上位机和工具板。核对板上标记，分别连接 CANH 和 CANL，不要依赖线色判断。按工具板规格接入电源并共地。
+2. 总线两端各接一个 `120R` 终端电阻。中间节点不要启用终端电阻。检查适配器是否已内置终端电阻。
+3. 在整条总线断电时测量 CANH 与 CANL 之间的电阻。两个终端电阻并联时，读数约为 $60\,\Omega$。确认供电极性和接线后再通电。
+
+## 配置 can0 {/* #can0 */}
+
+以下示例适用于使用 ifupdown 的 Linux 上位机。先检查系统是否已经配置了 `can0`。如果使用 NetworkManager 或 systemd-networkd，请在对应的网络管理工具中设置相同参数，避免重复配置。
+
+在 `/etc/network/interfaces.d/can0` 中设置以下内容。已有总线请沿用原速率，确保适配器，所有节点的 Klipper 固件和使用 CAN 的 Katapult 配置一致。
+
+```text
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+
+`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `1024`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
+
+如果使用 Klipper 的 USB 转 CAN 桥接模式，总线速率由桥接固件决定。
+
+确认打印机空闲且加热已关闭后，重启上位机。重新连接 SSH 并检查接口状态。
+
+```bash
+ip -details -statistics link show can0
+```
+
+使用普通 USB 转 CAN 适配器时，检查接口标志是否包含 `UP`，并核对 `bitrate` 和 `qlen`。
+
+## 查询工具板 UUID {/* #uuid */}
+
+首次连接时，确保工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
+
+```bash
+$HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
+```
+
+找到 `Application: Klipper` 对应的 `canbus_uuid`，将下面的示例值替换为实际值，写入 `printer.cfg`。如果配置文件中已有该 MCU，请修改原配置段，不要重复添加。
+
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+
+GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。不要在打印时反复查询。
+
+若 `canbus_query.py` 显示 `Application: CanBoot`，工具板正在运行引导程序。Katapult 的 `flashtool.py` 将同一状态显示为 `Application: Katapult`。请先 [写入 Klipper 固件](#katapult)。
+
+## 常见问题 {/* #troubleshooting */}
+
+| 现象 | 检查方法 |
+| --- | --- |
+| 找不到 `can0` | 用 `ip link` 和 `lsusb` 检查接口名称，适配器固件及 USB 数据线。 |
+| 出现 `BUS-OFF` 或错误计数持续增长 | 停止打印并关闭加热。断电检查终端电阻和 CANH/CANL，确认所有节点速率一致。 |
+| 查不到新节点 | 检查工具板供电，固件通信接口和 CAN 引脚。确认没有把 USB 固件写入 CAN 节点。 |
+| 连接后报告 MCU 协议版本不匹配 | 使用当前上位机的 Klipper 源码重新编译并更新对应 MCU。 |
+
+## 通过 CAN 更新固件 {/* #katapult */}
+
+仅在使用 Katapult 时执行本节。通过 USB 直接刷写 Klipper 无需安装 Katapult。
+
+### 首次安装
+
+安装引导程序会替换原有固件。先确认工具板型号和恢复方法。已有 Katapult 时直接跳到更新步骤。
+
+```bash
+cd "$HOME"
+git clone https://github.com/Arksine/katapult.git
+cd katapult
+make menuconfig
+```
+
+选择对应型号的 MCU 和 CAN 接口，按固件页设置 CAN 引脚和适用的时钟选项。速率选 `1000000` 或已有总线的实际速率。建议启用双击复位进入引导程序的选项，方便后续恢复。
+
+| 主控 | Katapult 设置 | Klipper 的 `Bootloader offset` |
+| --- | --- | --- |
+| STM32F072 / STM32G0B1 | 记录 `Application start offset`，例如 `8KiB offset` | 与左侧一致，例如 `8KiB bootloader` |
+| RP2040 | 应用程序偏移量固定为 16 KiB | `16KiB bootloader` |
+
+保存并执行 `make`。按对应型号的固件页准备供电并进入刷写模式。
+
+:::warning[首次安装前]
+
+整片擦除会清除目标 MCU 上的原有固件和引导程序。先确认目标设备和恢复方法。已安装 Katapult 的常规更新无需擦除。
+
+:::
+
+- STM32F072 / STM32G0B1：GEN2 断开加热棒后通过配套转接板供电，其他上述 STM32 板卡断开 VIN 后用 USB 给 MCU 供电。EBB36 和 EBB42 V1.1 进入 DFU 时会开启加热输出。
+
+    进入 DFU 后，用 STM32CubeProgrammer 连接目标板。首次安装建议先整片擦除，再将 `out/katapult.bin` 写入 `0x08000000` 并校验。这样应用区为空，复位后会自动进入 Katapult。若保留旧应用，须确保有其他进入引导程序的方式。
+
+- RP2040：进入 BOOTSEL 模式，将 `out/katapult.uf2` 复制到 `RPI-RP2` 磁盘。写入 Katapult 会清除旧应用。
+
+断电后恢复 CAN 接线和供电。按上表设置 `Bootloader offset`，选择对应的 CAN 接口和速率，重新编译 Klipper。
+
+### 更新 Klipper
+
+1. 确认打印机空闲，加热已关闭，且已生成匹配的 `$HOME/klipper/out/klipper.bin`。停止 Klipper 服务。
+
+    ```bash
+    sudo systemctl stop klipper
+    cd "$HOME/katapult/scripts"
+    ```
+
+2. 已知 UUID 时直接使用。仅在首次安装且 CAN 总线上除适配器外只有目标节点时，运行 `python3 flashtool.py -i can0 -q`，记录 `Application: Katapult` 对应的 UUID。
+3. 将 `11aa22bb33cc` 替换为工具板的 UUID。确认写入成功后再启动 Klipper。
+
+    ```bash
+    python3 flashtool.py -i can0 -f "$HOME/klipper/out/klipper.bin" -u 11aa22bb33cc &&
+    sudo systemctl start klipper
+    ```
+
+### 无法进入 Katapult 时
+
+先检查 `can0`，终端电阻，CAN 引脚和总线速率。若编译 Katapult 时启用了双击复位，在 500 ms 内按两次复位键，再用已知 UUID 重试写入。
+
+仍无法进入时，按对应型号的供电要求重新进入 DFU 或 BOOTSEL，按首次安装步骤恢复 Katapult，再刷写偏移量匹配的 Klipper 固件。详见 [Katapult 官方说明](https://github.com/Arksine/katapult#uploading-klipper)。

@@ -1,0 +1,704 @@
+[metadata]
+
+[[block]]
+key = "395f11dca668d562"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 转接板供电，风扇电压和外设接线
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Adapter power, fan voltages and peripheral wiring
+---
+'''
+
+[[block]]
+key = "ac60a55c14e73807"
+type = "heading"
+origin = '''
+# EBB SB2209 USB 硬件功能
+'''
+translate = '''
+# EBB SB2209 USB Hardware
+'''
+
+[[block]]
+key = "046f9e7f2ba8128e"
+type = "heading"
+origin = '''
+## 接口与尺寸
+'''
+translate = '''
+## Pinout and dimensions
+'''
+
+[[block]]
+key = "bbba65d66aa05408"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/peripheral1.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/peripheral1.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "60d21caf9a257d34"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/peripheral2.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/peripheral2.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "73ee90c5995584fe"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/dimensions1.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions1.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "42181fec68438ab0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/dimensions2.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions2.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "5d388b357bce9c92"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/dimensions3.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions3.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "fb3e57c76ca8e072"
+type = "heading"
+origin = '''
+## 供电与 USB 连接
+'''
+translate = '''
+## Power and USB connection
+'''
+
+[[block]]
+key = "707442ad911c1754"
+type = "paragraph"
+origin = '''
+断电后用配套 XT30 屏蔽线连接转接板和工具板。将转接板 USB-C 接到上位机，按正负极标记接入外部电源。下图以 24 V 为例。正常供电时 P 灯常亮，程序启动后 S 灯亮起。
+'''
+translate = '''
+With power off, connect the adapter to the toolboard using the supplied shielded XT30 cable. Connect USB-C to the host and wire the external power supply according to the polarity markings. The example shows 24 V. The P indicator stays on when powered and S lights up when the program starts.
+'''
+
+[[block]]
+key = "85e52cf26e0444a7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/power.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/power.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "348b8e4eb7699ecc"
+type = "heading"
+origin = '''
+## 加热棒与温度传感器
+'''
+translate = '''
+## Heater and temperature sensor
+'''
+
+[[block]]
+key = "e928e436eb9fec3a"
+type = "paragraph"
+origin = '''
+加热棒接 HE0。100K NTC 或 PT1000 接 TH0，设置 `pullup_resistor: 2200`。误设为 `4700` 会导致测温不准。出厂默认未安装 MAX31865 及其配套元件。
+'''
+translate = '''
+Connect the heater to HE0 and a 100K NTC or PT1000 to TH0. Set `pullup_resistor: 2200`. A value of `4700` gives incorrect readings. The MAX31865 and its supporting components are not fitted by default.
+'''
+
+[[block]]
+key = "a429208cdcdc6b57"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/heater.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/heater.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "0f7f70f0cc1301b4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/sensor.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "54f14ac7c58ca147"
+type = "heading"
+origin = '''
+## 电机与接地
+'''
+translate = '''
+## Motor and grounding
+'''
+
+[[block]]
+key = "369c1f1e5bfb1d7c"
+type = "paragraph"
+origin = '''
+按图连接挤出机电机。为减少静电干扰，建议将电机外壳接到工具板 GND。
+'''
+translate = '''
+Connect the extruder motor as shown. Ground the motor housing to toolboard GND to reduce static discharge.
+'''
+
+[[block]]
+key = "3994cef25cc1420c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/motor.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/motor.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "f3d66499ebe86a65"
+type = "list"
+composite = true
+origin = '''
+{{f3d66499ebe86a65-dc80429924b23f47}}
+{{f3d66499ebe86a65-e185e1e078951a7f}}
+{{f3d66499ebe86a65-8f56ddef7694df36}}
+'''
+translate = '''
+{{f3d66499ebe86a65-dc80429924b23f47}}
+{{f3d66499ebe86a65-e185e1e078951a7f}}
+{{f3d66499ebe86a65-8f56ddef7694df36}}
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-dc80429924b23f47"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f3d66499ebe86a65-dc80429924b23f47-8209e28eef649df6}}
+'''
+translate = '''
+1. {{f3d66499ebe86a65-dc80429924b23f47-8209e28eef649df6}}
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-dc80429924b23f47-8209e28eef649df6"
+type = "paragraph"
+origin = '''
+断电后，用接地套件的螺钉替换挤出机电机上方的固定螺钉。
+'''
+translate = '''
+With power off, replace the upper extruder motor screw with the screw from the grounding kit.
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-e185e1e078951a7f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f3d66499ebe86a65-e185e1e078951a7f-8ef30f27fa535efa}}
+'''
+translate = '''
+2. {{f3d66499ebe86a65-e185e1e078951a7f-8ef30f27fa535efa}}
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-e185e1e078951a7f-8ef30f27fa535efa"
+type = "paragraph"
+origin = '''
+将接地线的环形端子套在螺钉上，用两个螺母锁紧。
+'''
+translate = '''
+Place the ring terminal over the screw and secure it with the two nuts.
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-8f56ddef7694df36"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f3d66499ebe86a65-8f56ddef7694df36-d18cd1418f80203f}}
+'''
+translate = '''
+3. {{f3d66499ebe86a65-8f56ddef7694df36-d18cd1418f80203f}}
+'''
+
+[[block]]
+key = "f3d66499ebe86a65-8f56ddef7694df36-d18cd1418f80203f"
+type = "paragraph"
+origin = '''
+在空闲接口中找到 GND。将接地线另一端压接到 JST 插头的对应位置，确认只接 GND 后再插入。
+'''
+translate = '''
+Identify a GND pin on an unused port. Crimp the other end into the matching JST connector. Verify that it connects only to GND before plugging it in.
+'''
+
+[[block]]
+key = "8a33e14f39f7ba2a"
+type = "heading"
+origin = '''
+## 风扇电压
+'''
+translate = '''
+## Fan voltage
+'''
+
+[[block]]
+key = "1e58a7c6307c81ec"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1e58a7c6307c81ec-4b878496fce622b6}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1e58a7c6307c81ec-4b878496fce622b6}}
+
+:::
+'''
+
+[[block]]
+key = "1e58a7c6307c81ec-4b878496fce622b6"
+type = "paragraph"
+origin = '''
+四线和两线风扇的默认电压不同。改压需要断电并将对应保险丝移焊到目标电压一侧。不要短接两个电压档位。接入风扇前请核对额定电压。
+'''
+translate = '''
+The 4-wire and 2-wire fan ports have different default voltages. To change the voltage, disconnect power and resolder the corresponding fuse to the desired side. Never bridge both voltage positions. Check the fan rating before connecting it.
+'''
+
+[[block]]
+key = "92e9aa749d0588b9"
+type = "list"
+composite = true
+origin = '''
+{{92e9aa749d0588b9-92e9aa749d0588b9}}
+'''
+translate = '''
+{{92e9aa749d0588b9-92e9aa749d0588b9}}
+'''
+
+[[block]]
+key = "92e9aa749d0588b9-92e9aa749d0588b9"
+type = "listItem"
+composite = true
+origin = '''
+- {{92e9aa749d0588b9-92e9aa749d0588b9-041260945b128220}}
+'''
+translate = '''
+- {{92e9aa749d0588b9-92e9aa749d0588b9-041260945b128220}}
+'''
+
+[[block]]
+key = "92e9aa749d0588b9-92e9aa749d0588b9-041260945b128220"
+type = "paragraph"
+origin = '''
+4L-FAN 默认 5 V，可改为 24 V。
+'''
+translate = '''
+4L-FAN defaults to 5 V and can be changed to 24 V.
+'''
+
+[[block]]
+key = "2e87e6034ace5137"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/fan-4w.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/fan-4w.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "e83a40ea54fe349b"
+type = "list"
+composite = true
+origin = '''
+{{e83a40ea54fe349b-e83a40ea54fe349b}}
+'''
+translate = '''
+{{e83a40ea54fe349b-e83a40ea54fe349b}}
+'''
+
+[[block]]
+key = "e83a40ea54fe349b-e83a40ea54fe349b"
+type = "listItem"
+composite = true
+origin = '''
+- {{e83a40ea54fe349b-e83a40ea54fe349b-a2583ac75a963a29}}
+'''
+translate = '''
+- {{e83a40ea54fe349b-e83a40ea54fe349b-a2583ac75a963a29}}
+'''
+
+[[block]]
+key = "e83a40ea54fe349b-e83a40ea54fe349b-a2583ac75a963a29"
+type = "paragraph"
+origin = '''
+FAN1 和 FAN2 默认 24 V，可改为 5 V。
+'''
+translate = '''
+FAN1 and FAN2 default to 24 V and can be changed to 5 V.
+'''
+
+[[block]]
+key = "05c361178dba2917"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/fan-2w.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/fan-2w.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "5f536a3c1cdff566"
+type = "heading"
+origin = '''
+## 探针与限位开关
+'''
+translate = '''
+## Probe and endstop
+'''
+
+[[block]]
+key = "ca0f2d1c249486a2"
+type = "paragraph"
+origin = '''
+调平探针接 Probe，限位开关接 Endstop。
+'''
+translate = '''
+Connect the leveling probe to Probe and the limit switch to Endstop.
+'''
+
+[[block]]
+key = "77847c8d76550785"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/probe.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/probe.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "7d101b1252f38e0c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/endstop.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/endstop.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "fbce09606bc7501e"
+type = "heading"
+origin = '''
+### IND 或 FAN
+'''
+translate = '''
+### IND or FAN
+'''
+
+[[block]]
+key = "df0d5422384ce25d"
+type = "paragraph"
+origin = '''
+此接口可用作 24 V 接近开关输入或风扇输出。断电后按用途设置跳线。
+'''
+translate = '''
+This port accepts a 24 V proximity switch or drives a fan. Set the jumper with power off.
+'''
+
+[[block]]
+key = "1bdb5273305b4bac"
+type = "list"
+composite = true
+origin = '''
+{{1bdb5273305b4bac-1bdb5273305b4bac}}
+'''
+translate = '''
+{{1bdb5273305b4bac-1bdb5273305b4bac}}
+'''
+
+[[block]]
+key = "1bdb5273305b4bac-1bdb5273305b4bac"
+type = "listItem"
+composite = true
+origin = '''
+- {{1bdb5273305b4bac-1bdb5273305b4bac-c74e351285a898ac}}
+'''
+translate = '''
+- {{1bdb5273305b4bac-1bdb5273305b4bac-c74e351285a898ac}}
+'''
+
+[[block]]
+key = "1bdb5273305b4bac-1bdb5273305b4bac-c74e351285a898ac"
+type = "paragraph"
+origin = '''
+NPN 接近开关：选择 IND，短接 `pull-up`。
+'''
+translate = '''
+NPN proximity switch: Select IND and fit the `pull-up` jumper.
+'''
+
+[[block]]
+key = "2eb7c75c726194f2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/npn.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/npn.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "720b5af6275656a9"
+type = "list"
+composite = true
+origin = '''
+{{720b5af6275656a9-720b5af6275656a9}}
+'''
+translate = '''
+{{720b5af6275656a9-720b5af6275656a9}}
+'''
+
+[[block]]
+key = "720b5af6275656a9-720b5af6275656a9"
+type = "listItem"
+composite = true
+origin = '''
+- {{720b5af6275656a9-720b5af6275656a9-f5f18fbde899f867}}
+'''
+translate = '''
+- {{720b5af6275656a9-720b5af6275656a9-f5f18fbde899f867}}
+'''
+
+[[block]]
+key = "720b5af6275656a9-720b5af6275656a9-f5f18fbde899f867"
+type = "paragraph"
+origin = '''
+PNP 接近开关：选择 IND，取下 `pull-up` 跳线帽。
+'''
+translate = '''
+PNP proximity switch: Select IND and remove the `pull-up` jumper.
+'''
+
+[[block]]
+key = "0246689647b308e3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/pnp.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/pnp.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "33cf6b08bf54d567"
+type = "list"
+composite = true
+origin = '''
+{{33cf6b08bf54d567-33cf6b08bf54d567}}
+'''
+translate = '''
+{{33cf6b08bf54d567-33cf6b08bf54d567}}
+'''
+
+[[block]]
+key = "33cf6b08bf54d567-33cf6b08bf54d567"
+type = "listItem"
+composite = true
+origin = '''
+- {{33cf6b08bf54d567-33cf6b08bf54d567-447bef4aa855e0ed}}
+'''
+translate = '''
+- {{33cf6b08bf54d567-33cf6b08bf54d567-447bef4aa855e0ed}}
+'''
+
+[[block]]
+key = "33cf6b08bf54d567-33cf6b08bf54d567-447bef4aa855e0ed"
+type = "paragraph"
+origin = '''
+风扇：选择 FAN，按下图连接。
+'''
+translate = '''
+Fan: Select FAN and wire it as shown.
+'''
+
+[[block]]
+key = "002d236c7cbe709e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ind-fan.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/ind-fan.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "5b5bdabe22108b9d"
+type = "heading"
+origin = '''
+## 扩展接口
+'''
+translate = '''
+## Expansion ports
+'''
+
+[[block]]
+key = "cf02afdfa15e477e"
+type = "heading"
+origin = '''
+### USB 2.0
+'''
+translate = '''
+### USB 2.0
+'''
+
+[[block]]
+key = "fdae126078e69d26"
+type = "paragraph"
+origin = '''
+三个 USB 2.0 接口同时只能连接一个摄像头。建议使用 1080p 或更低分辨率。
+'''
+translate = '''
+The three USB 2.0 ports support only one camera at a time. Use a resolution of 1080p or lower for smoother video.
+'''
+
+[[block]]
+key = "6c91e66a6a8ffe1a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/usb.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/usb.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "d281ef6e3168d638"
+type = "heading"
+origin = '''
+### I2C
+'''
+translate = '''
+### I2C
+'''
+
+[[block]]
+key = "cb09cfcb23bc6156"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/i2c.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/i2c.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "0f3bb763d10307c8"
+type = "heading"
+origin = '''
+### RGB
+'''
+translate = '''
+### RGB
+'''
+
+[[block]]
+key = "e74abdaa6f877620"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rgb.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/rgb.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "c4f2d405c09ca42c"
+type = "heading"
+origin = '''
+### KNOMI 供电 (5V-OUT)
+'''
+translate = '''
+### KNOMI power (5V-OUT)
+'''
+
+[[block]]
+key = "e24c615c95f26874"
+type = "paragraph"
+origin = '''
+KNOMI
+'''
+translate = '''
+KNOMI
+'''
+
+[[block]]
+key = "28651c60fdb9cfec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/knomi.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/knomi.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "55d8335eac7a3b1a"
+type = "paragraph"
+origin = '''
+KNOMI 2
+'''
+translate = '''
+KNOMI 2
+'''
+
+[[block]]
+key = "da3309cf173ef68c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/knomi-2.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/knomi-2.webp').default} width="65%"/>
+'''

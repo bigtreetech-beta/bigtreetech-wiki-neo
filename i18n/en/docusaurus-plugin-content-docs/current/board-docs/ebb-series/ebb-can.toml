@@ -1,0 +1,705 @@
+[metadata]
+
+[[block]]
+key = "bea69e2333db152d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 9
+description: 接线，配置 can0，查询 UUID 和排查通信故障
+---
+'''
+translate = '''
+---
+sidebar_position: 9
+description: Connect the bus, configure can0, find a UUID and diagnose communication errors
+---
+'''
+
+[[block]]
+key = "61173640fb708206"
+type = "heading"
+origin = '''
+# EBB CAN 总线配置与排查
+'''
+translate = '''
+# EBB CAN setup and troubleshooting
+'''
+
+[[block]]
+key = "088ad59312f5ad97"
+type = "paragraph"
+origin = '''
+本页适用于通过 CAN 连接的 EBB 工具板。直接使用 USB 连接 Klipper 时，跳过本页，用 `ls /dev/serial/by-id/` 查找串口。
+'''
+translate = '''
+Follow this guide for an EBB connected over CAN. For a direct USB connection to Klipper, skip this page and find the serial port with `ls /dev/serial/by-id/`.
+'''
+
+[[block]]
+key = "24c7818691c921c1"
+type = "heading"
+origin = '''
+## 检查接线 {/* #wiring */}
+'''
+translate = '''
+## Check the wiring {/* #wiring */}
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76"
+type = "list"
+composite = true
+origin = '''
+{{b3db08cbbd8eaf76-3842edeeb9097357}}
+{{b3db08cbbd8eaf76-894f723d32955ae2}}
+{{b3db08cbbd8eaf76-6c788a2c18d49d9b}}
+'''
+translate = '''
+{{b3db08cbbd8eaf76-3842edeeb9097357}}
+{{b3db08cbbd8eaf76-894f723d32955ae2}}
+{{b3db08cbbd8eaf76-6c788a2c18d49d9b}}
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-3842edeeb9097357"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b3db08cbbd8eaf76-3842edeeb9097357-3468a0abb90a0bcb}}
+'''
+translate = '''
+1. {{b3db08cbbd8eaf76-3842edeeb9097357-3468a0abb90a0bcb}}
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-3842edeeb9097357-3468a0abb90a0bcb"
+type = "paragraph"
+origin = '''
+断电后，用 U2C 等 USB 转 CAN 适配器连接上位机和工具板。核对板上标记，分别连接 CANH 和 CANL，不要依赖线色判断。按工具板规格接入电源并共地。
+'''
+translate = '''
+With power off, connect the host to the toolboard through a USB-to-CAN adapter such as U2C. Match CANH to CANH and CANL to CANL by the markings on the boards. Supply the rated toolboard voltage and use a common ground.
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-894f723d32955ae2"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b3db08cbbd8eaf76-894f723d32955ae2-df03902a41acf11b}}
+'''
+translate = '''
+2. {{b3db08cbbd8eaf76-894f723d32955ae2-df03902a41acf11b}}
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-894f723d32955ae2-df03902a41acf11b"
+type = "paragraph"
+origin = '''
+总线两端各接一个 `120R` 终端电阻。中间节点不要启用终端电阻。检查适配器是否已内置终端电阻。
+'''
+translate = '''
+Fit one `120R` termination resistor at each end of the bus. Leave termination disabled on intermediate nodes. Check whether the adapter already has a built-in terminator.
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-6c788a2c18d49d9b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b3db08cbbd8eaf76-6c788a2c18d49d9b-0d33f42b84d2298e}}
+'''
+translate = '''
+3. {{b3db08cbbd8eaf76-6c788a2c18d49d9b-0d33f42b84d2298e}}
+'''
+
+[[block]]
+key = "b3db08cbbd8eaf76-6c788a2c18d49d9b-0d33f42b84d2298e"
+type = "paragraph"
+origin = '''
+在整条总线断电时测量 CANH 与 CANL 之间的电阻。两个终端电阻并联时，读数约为 $60\,\Omega$。确认供电极性和接线后再通电。
+'''
+translate = '''
+With the entire bus powered off, measure the resistance between CANH and CANL. Two terminators in parallel should measure about $60\,\Omega$. Verify polarity and wiring before powering on.
+'''
+
+[[block]]
+key = "c28763ed4c32689c"
+type = "heading"
+origin = '''
+## 配置 can0 {/* #can0 */}
+'''
+translate = '''
+## Configure can0 {/* #can0 */}
+'''
+
+[[block]]
+key = "999e385b6f7c2847"
+type = "paragraph"
+origin = '''
+以下示例适用于使用 ifupdown 的 Linux 上位机。先检查系统是否已经配置了 `can0`。如果使用 NetworkManager 或 systemd-networkd，请在对应的网络管理工具中设置相同参数，避免重复配置。
+'''
+translate = '''
+This example is for Linux hosts using ifupdown. Check whether `can0` is already configured. If you use NetworkManager or systemd-networkd, set the equivalent parameters there and avoid configuring the interface twice.
+'''
+
+[[block]]
+key = "b4b648d0980dcb66"
+type = "paragraph"
+origin = '''
+在 `/etc/network/interfaces.d/can0` 中设置以下内容。已有总线请沿用原速率，确保适配器，所有节点的 Klipper 固件和使用 CAN 的 Katapult 配置一致。
+'''
+translate = '''
+Set the following options in `/etc/network/interfaces.d/can0`. On an existing bus, keep its bit rate and match the adapter, Klipper firmware on all nodes and any CAN-enabled Katapult bootloaders.
+'''
+
+[[block]]
+key = "a41d53fb734dbe47"
+type = "code"
+origin = '''
+```text
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+'''
+translate = '''
+```text
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+'''
+
+[[block]]
+key = "84ea048ef17ae9ee"
+type = "paragraph"
+origin = '''
+`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `1024`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
+'''
+translate = '''
+`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `1024`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
+'''
+
+[[block]]
+key = "3d90b7b45be865af"
+type = "paragraph"
+origin = '''
+如果使用 Klipper 的 USB 转 CAN 桥接模式，总线速率由桥接固件决定。
+'''
+translate = '''
+In Klipper USB-to-CAN bridge mode, the bridge firmware determines the bus speed.
+'''
+
+[[block]]
+key = "3d673668078a01d4"
+type = "paragraph"
+origin = '''
+确认打印机空闲且加热已关闭后，重启上位机。重新连接 SSH 并检查接口状态。
+'''
+translate = '''
+With the printer idle and heaters off, restart the host. Reconnect over SSH and check the interface.
+'''
+
+[[block]]
+key = "de5bed0736a7b478"
+type = "code"
+origin = '''
+```bash
+ip -details -statistics link show can0
+```
+'''
+translate = '''
+```bash
+ip -details -statistics link show can0
+```
+'''
+
+[[block]]
+key = "626b9e9464f27e4d"
+type = "paragraph"
+origin = '''
+使用普通 USB 转 CAN 适配器时，检查接口标志是否包含 `UP`，并核对 `bitrate` 和 `qlen`。
+'''
+translate = '''
+For a standard USB-to-CAN adapter, look for the `UP` flag and verify `bitrate` and `qlen`.
+'''
+
+[[block]]
+key = "5715f920ffdf5da2"
+type = "heading"
+origin = '''
+## 查询工具板 UUID {/* #uuid */}
+'''
+translate = '''
+## Find the toolboard UUID {/* #uuid */}
+'''
+
+[[block]]
+key = "4a7859dcde68bc62"
+type = "paragraph"
+origin = '''
+首次连接时，确保工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
+'''
+translate = '''
+For initial setup, power the toolboard and make sure it runs CAN firmware. Add one unidentified node at a time and run this command on the host.
+'''
+
+[[block]]
+key = "7003c85a5bd95d4f"
+type = "code"
+origin = '''
+```bash
+$HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
+```
+'''
+translate = '''
+```bash
+$HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
+```
+'''
+
+[[block]]
+key = "f3f3b685e74cc460"
+type = "paragraph"
+origin = '''
+找到 `Application: Klipper` 对应的 `canbus_uuid`，将下面的示例值替换为实际值，写入 `printer.cfg`。如果配置文件中已有该 MCU，请修改原配置段，不要重复添加。
+'''
+translate = '''
+Find the `canbus_uuid` for `Application: Klipper`. Replace the example value below with your UUID in `printer.cfg`. Edit the existing MCU section if one is already present.
+'''
+
+[[block]]
+key = "e8cd4015a0948a00"
+type = "code"
+origin = '''
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+translate = '''
+```ini
+[mcu EBBCan]
+canbus_uuid: 11aa22bb33cc
+```
+'''
+
+[[block]]
+key = "281505c272b0314b"
+type = "paragraph"
+origin = '''
+GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。不要在打印时反复查询。
+'''
+translate = '''
+The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results. Avoid repeated queries during a print.
+'''
+
+[[block]]
+key = "a96d9c00aeb8da92"
+type = "paragraph"
+origin = '''
+若 `canbus_query.py` 显示 `Application: CanBoot`，工具板正在运行引导程序。Katapult 的 `flashtool.py` 将同一状态显示为 `Application: Katapult`。请先 [写入 Klipper 固件](#katapult)。
+'''
+translate = '''
+If `canbus_query.py` reports `Application: CanBoot`, the toolboard is running the bootloader. Katapult's `flashtool.py` reports the same state as `Application: Katapult`. [Flash Klipper](#katapult) before continuing.
+'''
+
+[[block]]
+key = "7001eaf4c7a01643"
+type = "heading"
+origin = '''
+## 常见问题 {/* #troubleshooting */}
+'''
+translate = '''
+## Troubleshooting {/* #troubleshooting */}
+'''
+
+[[block]]
+key = "2c41f482eb3fa26a"
+type = "table"
+origin = '''
+| 现象 | 检查方法 |
+| --- | --- |
+| 找不到 `can0` | 用 `ip link` 和 `lsusb` 检查接口名称，适配器固件及 USB 数据线。 |
+| 出现 `BUS-OFF` 或错误计数持续增长 | 停止打印并关闭加热。断电检查终端电阻和 CANH/CANL，确认所有节点速率一致。 |
+| 查不到新节点 | 检查工具板供电，固件通信接口和 CAN 引脚。确认没有把 USB 固件写入 CAN 节点。 |
+| 连接后报告 MCU 协议版本不匹配 | 使用当前上位机的 Klipper 源码重新编译并更新对应 MCU。 |
+'''
+translate = '''
+| Symptom | What to check |
+| --- | --- |
+| No `can0` | Use `ip link` and `lsusb` to check the interface name, adapter firmware and USB data cable. |
+| `BUS-OFF` or increasing error counters | Stop printing and turn off heaters. Power down, inspect termination and CANH/CANL, and check that all bit rates match. |
+| New node missing | Check toolboard power, the firmware interface and CAN pins. Verify that the node is not running USB firmware. |
+| MCU protocol mismatch | Rebuild from the host's current Klipper source and update the affected MCU. |
+'''
+
+[[block]]
+key = "536bc18b6395beda"
+type = "heading"
+origin = '''
+## 通过 CAN 更新固件 {/* #katapult */}
+'''
+translate = '''
+## Update firmware over CAN {/* #katapult */}
+'''
+
+[[block]]
+key = "7d91e8a95b683fc7"
+type = "paragraph"
+origin = '''
+仅在使用 Katapult 时执行本节。通过 USB 直接刷写 Klipper 无需安装 Katapult。
+'''
+translate = '''
+Use this section only with Katapult. Direct USB flashing of Klipper does not require Katapult.
+'''
+
+[[block]]
+key = "b799d525ee4f0a56"
+type = "heading"
+origin = '''
+### 首次安装
+'''
+translate = '''
+### First installation
+'''
+
+[[block]]
+key = "82ad4e366c3c86d8"
+type = "paragraph"
+origin = '''
+安装引导程序会替换原有固件。先确认工具板型号和恢复方法。已有 Katapult 时直接跳到更新步骤。
+'''
+translate = '''
+Installing a bootloader replaces the existing firmware. Identify the board and its recovery procedure first. If Katapult is already installed, go straight to the update steps.
+'''
+
+[[block]]
+key = "39cf16fc8e299fef"
+type = "code"
+origin = '''
+```bash
+cd "$HOME"
+git clone https://github.com/Arksine/katapult.git
+cd katapult
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd "$HOME"
+git clone https://github.com/Arksine/katapult.git
+cd katapult
+make menuconfig
+```
+'''
+
+[[block]]
+key = "6dac64bb0ba56e82"
+type = "paragraph"
+origin = '''
+选择对应型号的 MCU 和 CAN 接口，按固件页设置 CAN 引脚和适用的时钟选项。速率选 `1000000` 或已有总线的实际速率。建议启用双击复位进入引导程序的选项，方便后续恢复。
+'''
+translate = '''
+Select the MCU and CAN interface for your board. Use the CAN pins and applicable clock settings on its firmware page. Set the bit rate to `1000000` or the existing bus rate. We recommend enabling double-reset entry for recovery.
+'''
+
+[[block]]
+key = "4f601176f09f9499"
+type = "table"
+origin = '''
+| 主控 | Katapult 设置 | Klipper 的 `Bootloader offset` |
+| --- | --- | --- |
+| STM32F072 / STM32G0B1 | 记录 `Application start offset`，例如 `8KiB offset` | 与左侧一致，例如 `8KiB bootloader` |
+| RP2040 | 应用程序偏移量固定为 16 KiB | `16KiB bootloader` |
+'''
+translate = '''
+| MCU | Katapult setting | Klipper `Bootloader offset` |
+| --- | --- | --- |
+| STM32F072 / STM32G0B1 | Note the `Application start offset`, e.g. `8KiB offset` | Match the selected offset, e.g. `8KiB bootloader` |
+| RP2040 | Fixed application offset of 16 KiB | `16KiB bootloader` |
+'''
+
+[[block]]
+key = "8cc5217b6ab26f8e"
+type = "paragraph"
+origin = '''
+保存并执行 `make`。按对应型号的固件页准备供电并进入刷写模式。
+'''
+translate = '''
+Save and run `make`. Follow your board's firmware page for power and programming mode instructions.
+'''
+
+[[block]]
+key = "4395140b46280edf"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[首次安装前]
+
+{{4395140b46280edf-f7e0c10db2f00d58}}
+
+:::
+'''
+translate = '''
+:::warning[Before the first installation]
+
+{{4395140b46280edf-f7e0c10db2f00d58}}
+
+:::
+'''
+
+[[block]]
+key = "4395140b46280edf-f7e0c10db2f00d58"
+type = "paragraph"
+origin = '''
+整片擦除会清除目标 MCU 上的原有固件和引导程序。先确认目标设备和恢复方法。已安装 Katapult 的常规更新无需擦除。
+'''
+translate = '''
+A full chip erase removes the existing firmware and bootloader from the target MCU. Verify the target and recovery procedure first. Routine updates with Katapult already installed do not require an erase.
+'''
+
+[[block]]
+key = "10ff7238a435f259"
+type = "list"
+composite = true
+origin = '''
+{{10ff7238a435f259-f1e34dd085a88d1a}}
+
+{{10ff7238a435f259-424c75cce1d9e84d}}
+'''
+translate = '''
+{{10ff7238a435f259-f1e34dd085a88d1a}}
+
+{{10ff7238a435f259-424c75cce1d9e84d}}
+'''
+
+[[block]]
+key = "10ff7238a435f259-f1e34dd085a88d1a"
+type = "listItem"
+composite = true
+origin = '''
+- {{10ff7238a435f259-f1e34dd085a88d1a-b38afda6d85f40e7}}
+
+    {{10ff7238a435f259-f1e34dd085a88d1a-09e5988dee893826}}
+'''
+translate = '''
+- {{10ff7238a435f259-f1e34dd085a88d1a-b38afda6d85f40e7}}
+
+    {{10ff7238a435f259-f1e34dd085a88d1a-09e5988dee893826}}
+'''
+
+[[block]]
+key = "10ff7238a435f259-f1e34dd085a88d1a-b38afda6d85f40e7"
+type = "paragraph"
+origin = '''
+STM32F072 / STM32G0B1：GEN2 断开加热棒后通过配套转接板供电，其他上述 STM32 板卡断开 VIN 后用 USB 给 MCU 供电。EBB36 和 EBB42 V1.1 进入 DFU 时会开启加热输出。
+'''
+translate = '''
+STM32F072 / STM32G0B1: For GEN2, disconnect the heater and power the board through its adapter. For the other STM32 boards listed here, disconnect VIN and power the MCU over USB. On EBB36 and EBB42 V1.1, entering DFU activates the heater output.
+'''
+
+[[block]]
+key = "10ff7238a435f259-f1e34dd085a88d1a-09e5988dee893826"
+type = "paragraph"
+origin = '''
+进入 DFU 后，用 STM32CubeProgrammer 连接目标板。首次安装建议先整片擦除，再将 `out/katapult.bin` 写入 `0x08000000` 并校验。这样应用区为空，复位后会自动进入 Katapult。若保留旧应用，须确保有其他进入引导程序的方式。
+'''
+translate = '''
+Enter DFU and connect to the board in STM32CubeProgrammer. For the first installation, we recommend a full chip erase. Then write `out/katapult.bin` to `0x08000000` and verify the write. This leaves the application area empty so Katapult starts automatically on reset. If you keep the old application, ensure another bootloader entry method is available.
+'''
+
+[[block]]
+key = "10ff7238a435f259-424c75cce1d9e84d"
+type = "listItem"
+composite = true
+origin = '''
+- {{10ff7238a435f259-424c75cce1d9e84d-78dba9bd0e19f46f}}
+'''
+translate = '''
+- {{10ff7238a435f259-424c75cce1d9e84d-78dba9bd0e19f46f}}
+'''
+
+[[block]]
+key = "10ff7238a435f259-424c75cce1d9e84d-78dba9bd0e19f46f"
+type = "paragraph"
+origin = '''
+RP2040：进入 BOOTSEL 模式，将 `out/katapult.uf2` 复制到 `RPI-RP2` 磁盘。写入 Katapult 会清除旧应用。
+'''
+translate = '''
+RP2040: Enter BOOTSEL mode and copy `out/katapult.uf2` to the `RPI-RP2` drive. Installing Katapult erases the old application.
+'''
+
+[[block]]
+key = "a9fc22643b4b18d7"
+type = "paragraph"
+origin = '''
+断电后恢复 CAN 接线和供电。按上表设置 `Bootloader offset`，选择对应的 CAN 接口和速率，重新编译 Klipper。
+'''
+translate = '''
+Power down before reconnecting CAN and restoring power. Set `Bootloader offset` as shown above, select the matching CAN interface and bit rate, and rebuild Klipper.
+'''
+
+[[block]]
+key = "171caf5f696ee34f"
+type = "heading"
+origin = '''
+### 更新 Klipper
+'''
+translate = '''
+### Update Klipper
+'''
+
+[[block]]
+key = "0c21f15a0d30be37"
+type = "list"
+composite = true
+origin = '''
+{{0c21f15a0d30be37-b65a97d407153488}}
+
+{{0c21f15a0d30be37-242528543bd1856a}}
+{{0c21f15a0d30be37-0d0359dd3802900d}}
+'''
+translate = '''
+{{0c21f15a0d30be37-b65a97d407153488}}
+
+{{0c21f15a0d30be37-242528543bd1856a}}
+{{0c21f15a0d30be37-0d0359dd3802900d}}
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-b65a97d407153488"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c21f15a0d30be37-b65a97d407153488-1c539e118534a0c1}}
+
+    {{0c21f15a0d30be37-b65a97d407153488-0ff65123093d2d3d}}
+'''
+translate = '''
+1. {{0c21f15a0d30be37-b65a97d407153488-1c539e118534a0c1}}
+
+    {{0c21f15a0d30be37-b65a97d407153488-0ff65123093d2d3d}}
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-b65a97d407153488-1c539e118534a0c1"
+type = "paragraph"
+origin = '''
+确认打印机空闲，加热已关闭，且已生成匹配的 `$HOME/klipper/out/klipper.bin`。停止 Klipper 服务。
+'''
+translate = '''
+Make sure the printer is idle, heaters are off and the matching `$HOME/klipper/out/klipper.bin` has been built. Stop the Klipper service.
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-b65a97d407153488-0ff65123093d2d3d"
+type = "code"
+origin = '''
+```bash
+sudo systemctl stop klipper
+cd "$HOME/katapult/scripts"
+```
+'''
+translate = '''
+```bash
+sudo systemctl stop klipper
+cd "$HOME/katapult/scripts"
+```
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-242528543bd1856a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c21f15a0d30be37-242528543bd1856a-b469fa1e07f6a67f}}
+'''
+translate = '''
+2. {{0c21f15a0d30be37-242528543bd1856a-b469fa1e07f6a67f}}
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-242528543bd1856a-b469fa1e07f6a67f"
+type = "paragraph"
+origin = '''
+已知 UUID 时直接使用。仅在首次安装且 CAN 总线上除适配器外只有目标节点时，运行 `python3 flashtool.py -i can0 -q`，记录 `Application: Katapult` 对应的 UUID。
+'''
+translate = '''
+Use the known UUID if available. Only for initial discovery, with the target as the sole node besides the adapter, run `python3 flashtool.py -i can0 -q` and record the UUID for `Application: Katapult`.
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-0d0359dd3802900d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c21f15a0d30be37-0d0359dd3802900d-4194837a6aabffe8}}
+
+    {{0c21f15a0d30be37-0d0359dd3802900d-d873cc6e9e61e460}}
+'''
+translate = '''
+3. {{0c21f15a0d30be37-0d0359dd3802900d-4194837a6aabffe8}}
+
+    {{0c21f15a0d30be37-0d0359dd3802900d-d873cc6e9e61e460}}
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-0d0359dd3802900d-4194837a6aabffe8"
+type = "paragraph"
+origin = '''
+将 `11aa22bb33cc` 替换为工具板的 UUID。确认写入成功后再启动 Klipper。
+'''
+translate = '''
+Replace `11aa22bb33cc` with the toolboard UUID. Start Klipper only after the upload succeeds.
+'''
+
+[[block]]
+key = "0c21f15a0d30be37-0d0359dd3802900d-d873cc6e9e61e460"
+type = "code"
+origin = '''
+```bash
+python3 flashtool.py -i can0 -f "$HOME/klipper/out/klipper.bin" -u 11aa22bb33cc &&
+sudo systemctl start klipper
+```
+'''
+translate = '''
+```bash
+python3 flashtool.py -i can0 -f "$HOME/klipper/out/klipper.bin" -u 11aa22bb33cc &&
+sudo systemctl start klipper
+```
+'''
+
+[[block]]
+key = "6dcebf8954ddc0f8"
+type = "heading"
+origin = '''
+### 无法进入 Katapult 时
+'''
+translate = '''
+### If Katapult does not start
+'''
+
+[[block]]
+key = "75d090c25799cb8b"
+type = "paragraph"
+origin = '''
+先检查 `can0`，终端电阻，CAN 引脚和总线速率。若编译 Katapult 时启用了双击复位，在 500 ms 内按两次复位键，再用已知 UUID 重试写入。
+'''
+translate = '''
+Check `can0`, termination, CAN pins and bus speed first. If double-reset entry was enabled when building Katapult, press reset twice within 500 ms and retry the upload using the known UUID.
+'''
+
+[[block]]
+key = "741ff37039ea493f"
+type = "paragraph"
+origin = '''
+仍无法进入时，按对应型号的供电要求重新进入 DFU 或 BOOTSEL，按首次安装步骤恢复 Katapult，再刷写偏移量匹配的 Klipper 固件。详见 [Katapult 官方说明](https://github.com/Arksine/katapult#uploading-klipper)。
+'''
+translate = '''
+If entry still fails, follow the power instructions for your model and return to DFU or BOOTSEL. Repeat the initial installation to restore Katapult, then flash Klipper with the matching offset. See the [Katapult instructions](https://github.com/Arksine/katapult#uploading-klipper).
+'''

@@ -1,0 +1,111 @@
+---
+sidebar_position: 3
+description: RP2040 USB 固件刷写和 Klipper 引脚配置
+---
+
+# EBB SB2209 USB 固件配置
+
+## 编译 Klipper
+
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+
+启用 `Enable extra low-level configuration options`，按下表选择。
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | No bootloader |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Communication interface | USBSERIAL |
+
+按 `Q` 退出，按 `Y` 保存，然后执行 `make`。
+
+## 通过 USB 写入固件
+
+1. 关闭加热并断电。按硬件页连接工具板，转接板和上位机，接通转接板外部电源。
+2. 按住 BOOT，按下并松开 RST，再松开 BOOT，进入 RP2040 的 BOOTSEL 模式。运行 `lsusb`，确保只有目标板显示 `2e8a:0003`。
+3. 在 Klipper 目录中写入固件。工具板重启后，查询串口路径。
+
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+ls /dev/serial/by-id/
+```
+
+将以下配置中的路径替换为工具板实际路径，再写入 `printer.cfg`。若已有 `[mcu EBB]`，直接更新原配置。
+
+```ini
+[mcu EBB]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
+```
+
+## 后续更新
+
+确认打印机空闲且加热已关闭。按上面的编译步骤生成新固件，核对工具板的串口路径，再将下方示例路径替换为实际值。
+
+```bash
+cd "$HOME/klipper" &&
+sudo systemctl stop klipper &&
+make flash FLASH_DEVICE=/dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00 &&
+sudo systemctl start klipper
+```
+
+写入成功后确认 Klipper 已重新连接工具板。若写入失败，保持服务停止，检查供电和 USB 接线，必要时按上面的 BOOTSEL 步骤重新刷写。成功后执行 `sudo systemctl start klipper`。
+
+## Klipper 引脚配置
+
+仅在 IND 或 FAN 接口用作风扇时启用 `[fan_generic fan3]`。没有连接四线风扇时，省略 `[fan_generic 4W_FAN]`。
+
+官方示例：
+[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+
+下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
+
+```ini
+[temperature_sensor EBB_NTC]
+sensor_type: Generic 3950
+sensor_pin: EBB:gpio27
+
+[lis2dw]
+cs_pin: EBB:gpio1
+spi_bus: spi0a
+axes_map: z,x,y
+
+[extruder]
+step_pin: EBB:gpio18
+dir_pin: !EBB:gpio19
+enable_pin: !EBB:gpio17
+heater_pin: EBB:gpio7
+pullup_resistor: 2200
+sensor_pin: EBB:gpio26
+
+[tmc2209 extruder]
+uart_pin: EBB:gpio20
+
+[fan]
+pin: EBB:gpio14
+
+[heater_fan hotend_fan]
+pin: EBB:gpio4
+
+[fan_generic fan3]
+pin: EBB:gpio5
+
+[fan_generic 4W_FAN]
+pin: EBB:gpio16
+tachometer_pin: EBB:gpio12
+```
+
+## 首次检查
+
+保存配置并执行 `RESTART`。加热前先核对热端和板载传感器在室温下的读数，检查风扇是否正常运转。若读数异常，请关闭电源，检查传感器接线，型号和上拉电阻。
+
+保持工具头静止，在 Klipper 控制台执行 `ACCELEROMETER_QUERY`。确认 LIS2DW 返回 X，Y 和 Z 三轴读数。若配置为 `[lis2dw toolhead]`，请使用 `ACCELEROMETER_QUERY CHIP=toolhead`。
+
+测量共振前，按传感器的实际安装方向核对 `axes_map` 的轴顺序和正负号。静止时的重力读数只能帮助判断竖直方向。

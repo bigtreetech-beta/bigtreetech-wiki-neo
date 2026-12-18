@@ -1,20 +1,24 @@
 [metadata]
 
 [[block]]
-key = "69f06ea5d1bfac29"
+key = "55df782a86d3f1ba"
+type = "yaml"
 origin = '''
 ---
-sidebar_position: 10
+sidebar_position: 13
+description: RP2040 工具板的固件编译和刷写
 ---
 '''
 translate = '''
 ---
-sidebar_position: 10
+sidebar_position: 13
+description: Build and flash Klipper on RP2040 toolboards
 ---
 '''
 
 [[block]]
 key = "841e6ec98f5c878e"
+type = "heading"
 origin = '''
 # EBB 系列固件 (RP2040)
 '''
@@ -23,16 +27,18 @@ translate = '''
 '''
 
 [[block]]
-key = "f042faee94dec6c5"
+key = "c7d056374127471b"
+type = "paragraph"
 origin = '''
-使用 `RP2040` MCU 的 EBB
+本页适用于 EBB SB2209 CAN V1.0 (RP2040)。先核对板上型号和 MCU，再选择通信方式。
 '''
 translate = '''
-EBB use `RP2040` MCU
+This guide covers EBB SB2209 CAN V1.0 (RP2040). Verify the board model and MCU before selecting an interface.
 '''
 
 [[block]]
 key = "5a72024383e0747b"
+type = "heading"
 origin = '''
 ## 构建固件
 '''
@@ -41,86 +47,110 @@ translate = '''
 '''
 
 [[block]]
-key = "1b4a9a91ac4d0d89"
+key = "690e0444b3240a8b"
+type = "paragraph"
 origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+使用 SSH 登录 Klipper 上位机，在当前使用的 Klipper 目录中配置固件。切换目标板时，请重新检查所有选项。
 '''
 translate = '''
-Use SSH to connect to the Klipper host. Then use the following command to enter the Klipper directory, and run `make menuconfig` to configure the firmware.
+Connect to the Klipper host over SSH. Configure firmware in the Klipper directory used by the printer. Recheck all options when changing boards.
 '''
 
 [[block]]
-key = "a18bfc19c771a8e5"
+key = "fb9892b8ce5a9c57"
+type = "code"
 origin = '''
-``` shell
-cd ~/klipper
-make menuconfig 
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
 ```
 '''
 translate = '''
-``` shell
-cd ~/klipper
-make menuconfig 
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
 ```
 '''
 
 [[block]]
-key = "26ffc53ea728fa29"
+key = "b473730df1a9354f"
+type = "paragraph"
 origin = '''
-然后按照以下选项构建使用 `RP2040` 为 `MCU` 的 `EBB` 固件
+启用 `Enable extra low-level configuration options`。下图为直接刷写 CAN 固件的示例。
 '''
 translate = '''
-Then build the EBB firmware using `RP2040` as the `MCU` according to the following options.
+Enable `Enable extra low-level configuration options`. The screenshot shows a direct CAN firmware build.
 '''
 
 [[block]]
-key = "c40d792c20b5ff98"
+key = "e79d2b7e1c465f33"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/ebb-rp2040-make-can.webp').default}
-    alt="EBB with RP2040 build config"
-/>
+<ImageView src={require('./img/ebb-rp2040-make-can.webp').default} width="75%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/ebb-series/img/ebb-rp2040-make-can.webp').default}
-    alt="EBB with RP2040 build config"
-/>
+<ImageView src={require('@site/docs/board-docs/ebb-series/img/ebb-rp2040-make-can.webp').default} width="75%"/>
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "f2cdd9ba4ea797f9"
+type = "table"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip (No bootloader) | W25Q080 with CLKDIV 2 |
+| CAN | CAN bus, RX `4`, TX `5` |
+| USB | USBSERIAL |
+| CAN bus speed | `1000000` |
 '''
 translate = '''
-After the configuration is complete, press `q` to exit and press `y` to save the build options.
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip (No bootloader) | W25Q080 with CLKDIV 2 |
+| CAN | CAN bus, RX `4`, TX `5` |
+| USB | USBSERIAL |
+| CAN bus speed | `1000000` |
 '''
 
 [[block]]
-key = "50157bdc559de387"
+key = "6032a2860cff8fad"
+type = "paragraph"
 origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
+`Communication interface` 只选一项。通过 USB 线刷写也可以使用 CAN 通信。选择 CAN 时，波特率必须与已有总线一致。
 '''
 translate = '''
-Then use the `make` command to start compiling the Klipper firmware.
+Choose one `Communication interface`. Flashing over a USB cable does not prevent using CAN at runtime. For CAN, match the existing bus speed.
 '''
 
 [[block]]
-key = "06b3664e30aa8376"
+key = "6a8b832a4896145c"
+type = "paragraph"
 origin = '''
-``` shell
-make
-```
+直接刷写 Klipper 时，`Bootloader offset` 选 `No bootloader`。使用 Katapult 时，选 `16KiB bootloader`。RP2040 版 Katapult 的应用程序偏移量固定为 16 KiB，无需查找 STM32 的 `Application start offset` 选项。
 '''
 translate = '''
-``` shell
-make
-```
+Set `Bootloader offset` to `No bootloader` when flashing Klipper directly or `16KiB bootloader` when using Katapult. Katapult on RP2040 uses a fixed 16 KiB application offset. The STM32 `Application start offset` setting does not apply.
+'''
+
+[[block]]
+key = "127f9f9ac0bf5ad2"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
+'''
+translate = '''
+Press `Q` to exit, press `Y` to save and run `make`.
 '''
 
 [[block]]
 key = "eb6604a4391e6abd"
+type = "heading"
 origin = '''
 ## 写入固件
 '''
@@ -129,67 +159,188 @@ translate = '''
 '''
 
 [[block]]
-key = "81dbc1f3939710e6"
+key = "892d0228c092f3ba"
+type = "paragraph"
 origin = '''
-:::note[USB 供电]
-
-如果你在写入固件的时候使用 USB Type-C 接口进行供电。`VUSB` 跳线需要接上。
-
-:::
+已安装 Katapult 且希望保留它时，跳过下面的 USB 直刷步骤，按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 操作。
 '''
 translate = '''
-:::note[Power via USB]
-
-If you are powering the board via the USB Type-C port when flashing the firmware, the `VUSB` jumper needs to be installed.
-
-:::
+To keep an installed Katapult bootloader, skip the direct USB procedure below and follow [Update firmware over CAN](./ebb-can.mdx#katapult).
 '''
 
 [[block]]
-key = "6678b67b107074df"
+key = "6aa7b2772d3d7175"
+type = "list"
+composite = true
 origin = '''
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+{{6aa7b2772d3d7175-1579ac62336ab0a0}}
+{{6aa7b2772d3d7175-a1770526eaf66425}}
+{{6aa7b2772d3d7175-a383b3c24bf11ee0}}
 '''
 translate = '''
-After the Klipper firmware has been compiled, use a USB Type-C cable to connect the EBB to the Klipper host.
+{{6aa7b2772d3d7175-1579ac62336ab0a0}}
+{{6aa7b2772d3d7175-a1770526eaf66425}}
+{{6aa7b2772d3d7175-a383b3c24bf11ee0}}
 '''
 
 [[block]]
-key = "33633ed631b9649a"
+key = "6aa7b2772d3d7175-1579ac62336ab0a0"
+type = "listItem"
+composite = true
 origin = '''
-然后按住 `EBB` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `Boot` 模式。
+1. {{6aa7b2772d3d7175-1579ac62336ab0a0-dd3553c328de5c8f}}
 '''
 translate = '''
-Then press and hold the `boot` button on the EBB, press the `reset` button once, and then release the `boot` button to enter `Boot` mode.
+1. {{6aa7b2772d3d7175-1579ac62336ab0a0-dd3553c328de5c8f}}
 '''
 
 [[block]]
-key = "917f644316a9a90b"
+key = "6aa7b2772d3d7175-1579ac62336ab0a0-dd3553c328de5c8f"
+type = "paragraph"
 origin = '''
-然后可以使用 `lsusb` 命令来确认 `EBB` 是否在 `DFU` 模式中。
+关闭打印机电源，断开工具板 VIN。使用 USB 单独供电时，接上 `USB_5V` 跳线，用 USB 数据线连接上位机。
 '''
 translate = '''
-After that, you can use the `lsusb` command to verify whether the EBB is in `DFU` mode.
+Turn off the printer and disconnect toolboard VIN. Fit the `USB_5V` jumper for USB power and connect a USB data cable to the host.
 '''
 
 [[block]]
-key = "80a0155176dddb67"
+key = "6aa7b2772d3d7175-a1770526eaf66425"
+type = "listItem"
+composite = true
 origin = '''
-当确认 EBB 在 DFU 模式中后。可以使用以下命令来写入固件。
+2. {{6aa7b2772d3d7175-a1770526eaf66425-85f6ad642b910dea}}
 '''
 translate = '''
-Once you have confirmed that the EBB is in DFU mode, you can use the following command to flash the firmware.
+2. {{6aa7b2772d3d7175-a1770526eaf66425-85f6ad642b910dea}}
 '''
 
 [[block]]
-key = "921ca3a27b9b8bab"
+key = "6aa7b2772d3d7175-a1770526eaf66425-85f6ad642b910dea"
+type = "paragraph"
 origin = '''
-``` shell
+按住 BOOT，按下并松开 RESET，再松开 BOOT，进入 BOOTSEL 模式。执行 `lsusb`，确认只连接了一块 ID 为 `2e8a:0003` 的目标板。
+'''
+translate = '''
+Hold BOOT, press and release RESET, then release BOOT to enter BOOTSEL mode. Run `lsusb` and make sure only the intended board has ID `2e8a:0003`.
+'''
+
+[[block]]
+key = "6aa7b2772d3d7175-a383b3c24bf11ee0"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6aa7b2772d3d7175-a383b3c24bf11ee0-eba9073da5fa307b}}
+'''
+translate = '''
+3. {{6aa7b2772d3d7175-a383b3c24bf11ee0-eba9073da5fa307b}}
+'''
+
+[[block]]
+key = "6aa7b2772d3d7175-a383b3c24bf11ee0-eba9073da5fa307b"
+type = "paragraph"
+origin = '''
+在 Klipper 目录中执行下列命令。也可以将 `out/klipper.uf2` 复制到 `RPI-RP2` 磁盘，二选一即可。
+'''
+translate = '''
+Run the command below from the Klipper directory. Alternatively, copy `out/klipper.uf2` to the `RPI-RP2` drive. Use only one method.
+'''
+
+[[block]]
+key = "686d0bb5963ef256"
+type = "code"
+origin = '''
+```bash
 make flash FLASH_DEVICE=2e8a:0003
 ```
 '''
 translate = '''
-``` shell
+```bash
 make flash FLASH_DEVICE=2e8a:0003
 ```
+'''
+
+[[block]]
+key = "ee7868f541690c34"
+type = "paragraph"
+origin = '''
+写入完成后断开 USB，取下 USB 供电跳线，检查接线后恢复正常供电。
+'''
+translate = '''
+After flashing, unplug USB, remove the USB power jumper and check the wiring before restoring normal power.
+'''
+
+[[block]]
+key = "2a48ea9b9be6a451"
+type = "heading"
+origin = '''
+## 确认连接
+'''
+translate = '''
+## Verify the connection
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb"
+type = "list"
+composite = true
+origin = '''
+{{85d2c6ea8dff58fb-c8119a4f0746ced8}}
+{{85d2c6ea8dff58fb-8cd7fd07a0a1e71a}}
+'''
+translate = '''
+{{85d2c6ea8dff58fb-c8119a4f0746ced8}}
+{{85d2c6ea8dff58fb-8cd7fd07a0a1e71a}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-c8119a4f0746ced8"
+type = "listItem"
+composite = true
+origin = '''
+- {{85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360}}
+'''
+translate = '''
+- {{85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-c8119a4f0746ced8-3a02e807b051f360"
+type = "paragraph"
+origin = '''
+CAN 通信请按 [CAN 总线配置](./ebb-can.mdx) 查询 UUID。
+'''
+translate = '''
+For CAN, follow [CAN setup](./ebb-can.mdx) to find the UUID.
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-8cd7fd07a0a1e71a"
+type = "listItem"
+composite = true
+origin = '''
+- {{85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a}}
+'''
+translate = '''
+- {{85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a}}
+'''
+
+[[block]]
+key = "85d2c6ea8dff58fb-8cd7fd07a0a1e71a-6130d70b3f583a4a"
+type = "paragraph"
+origin = '''
+USB 通信请重新连接数据线，执行 `ls /dev/serial/by-id/`。在工具板的 MCU 配置段中用 `serial:` 和实际设备路径替换 `canbus_uuid:`。
+'''
+translate = '''
+For USB, reconnect the data cable and run `ls /dev/serial/by-id/`. In the toolboard MCU section, replace `canbus_uuid:` with `serial:` and the actual device path.
+'''
+
+[[block]]
+key = "62707b892f6eef8c"
+type = "paragraph"
+origin = '''
+如果未发现设备，请检查数据线，跳线和供电，再核对 MCU，引导偏移量及固件通信接口。
+'''
+translate = '''
+If the board is missing, check the data cable, jumper and power supply. Then verify the MCU, bootloader offset and interface used for the build.
 '''

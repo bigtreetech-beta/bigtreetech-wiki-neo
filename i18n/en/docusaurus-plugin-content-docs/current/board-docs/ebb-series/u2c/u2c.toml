@@ -1,0 +1,168 @@
+[metadata]
+
+[[block]]
+key = "449187a0a275bebd"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: USB 转 CAN 适配器的版本和接口
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: USB to CAN adapter versions and interfaces
+---
+'''
+
+[[block]]
+key = "9ee6a16572049a26"
+type = "heading"
+origin = '''
+# U2C
+'''
+translate = '''
+# U2C
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "ae8a5ff0fbdf654c"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{ae8a5ff0fbdf654c-cd25f0326ff0373f}}
+
+{{ae8a5ff0fbdf654c-9c3aaedc83e362c7}}
+
+{{ae8a5ff0fbdf654c-36447e7bcff7645e}}
+
+{{ae8a5ff0fbdf654c-1f5cbcad4a0c7564}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{ae8a5ff0fbdf654c-cd25f0326ff0373f}}
+
+{{ae8a5ff0fbdf654c-9c3aaedc83e362c7}}
+
+{{ae8a5ff0fbdf654c-36447e7bcff7645e}}
+
+{{ae8a5ff0fbdf654c-1f5cbcad4a0c7564}}
+
+</div>
+'''
+
+[[block]]
+key = "ae8a5ff0fbdf654c-cd25f0326ff0373f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/u2c-title1.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-title1.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "ae8a5ff0fbdf654c-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "ae8a5ff0fbdf654c-36447e7bcff7645e"
+type = "paragraph"
+origin = '''
+BIGTREETECH U2C 将上位机的 USB 接口转换为 CAN 总线，可连接 EBB 工具板和支持 CAN 的打印机主板。
+'''
+translate = '''
+BIGTREETECH U2C connects the host's USB port to a CAN bus for EBB toolboards and CAN-capable printer controllers.
+'''
+
+[[block]]
+key = "ae8a5ff0fbdf654c-1f5cbcad4a0c7564"
+type = "paragraph"
+origin = '''
+U2C 运行 candleLight 固件。Klipper 通过上位机的 `can0` 接口访问总线上的设备，无需为 U2C 单独添加 `[mcu]`。
+'''
+translate = '''
+U2C runs candleLight firmware. Klipper communicates with the devices on the bus through the host's `can0` interface. U2C does not need its own `[mcu]` section.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "25f0fc06b71ae885"
+type = "table"
+origin = '''
+| 参数 | 规格 |
+| --- | --- |
+| V1.0 / V1.1 | STM32F072C8 |
+| V2.0 / V2.1 | STM32G0B1C8 |
+| 上位机接口 | USB-C |
+| 固件更新 | USB DFU 或 SWD |
+'''
+translate = '''
+| Parameter | Specification |
+| --- | --- |
+| V1.0 / V1.1 | STM32F072C8 |
+| V2.0 / V2.1 | STM32G0B1C8 |
+| Host interface | USB-C |
+| Firmware update | USB DFU or SWD |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

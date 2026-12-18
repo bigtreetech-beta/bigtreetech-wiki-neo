@@ -1,0 +1,40 @@
+---
+sidebar_position: 1
+description: Specifications and communication modes for EBB36 GEN2
+---
+
+# EBB36 GEN2 V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36-gen2/img/ebb-36-gen2-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+BIGTREETECH EBB36 GEN2 features a TMC2209 extruder driver and a LIS2DW accelerometer. Connect to the host through the adapter and select USB or CAN with a jumper.
+
+Check for the `GEN2` marking on the board. First-generation boards use different power connections and CAN pins.
+
+</div>
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| MCU | STM32G0B1CBT6, 64 MHz |
+| Input voltage | DC 24–28 V |
+| Logic voltage | 3.3 V |
+| Heater output | 96 W (4 A) at 24 V |
+| Temperature sensing | PT1000 or NTC, plus a driver temperature sensor |
+| Fans | Two 2-wire ports (FAN0 and FAN1) and one 3-wire port with tachometer input (FAN2) |
+| Combined fan current | 1 A rated, 1.5 A peak |
+| 5 V output | 1.5 A peak |
+| Expansion | Probe, RGB, I2C, endstop, filament sensor, USB/CAN passthrough |
+
+<DocCardList />

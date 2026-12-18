@@ -1,0 +1,89 @@
+---
+sidebar_position: 2
+description: Adapter power, communication jumpers and peripheral wiring for EBB42 GEN2
+---
+
+# EBB42 GEN2 Hardware
+
+## Pinout and dimensions
+
+<ImageView src={require('./img/en-interface.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/size.webp').default} width="70%"/>
+
+## Power and communication {/* #power */}
+
+:::warning
+
+Always supply power through the included adapter. It provides reverse polarity and fuse protection. USB-C alone cannot power the toolboard. USB and CAN share signal lines. Never connect both at once.
+
+:::
+
+1. Disconnect power and USB. Wire the 24 V power supply to `24VIN` on the adapter, checking VIN and GND polarity.
+2. Use the supplied shielded cable to connect the adapter's MX3.0 output to the toolboard power and signal input. Only for a split CAN harness, use the `24VOUT` screw terminals for power and route the CAN signals separately.
+3. Set the communication jumper on the toolboard and connect the signal cable as shown below. Check all peripheral wiring before powering on.
+
+| Mode | USB/CAN jumper | Adapter input |
+| --- | --- | --- |
+| USB | Removed | Connect the host to USB-C with a data cable |
+| CAN | Installed | Connect CANH to H and CANL to L on CAN-IN |
+
+<ImageView src={require('../img/ebb-gen2-adapter-en.webp').default} width="95%"/>
+
+<ImageView src={require('./img/en-power-supply.webp').default} width="55%"/>
+
+<ImageView src={require('./img/en-communication.webp').default} width="65%"/>
+
+Fit the `CAN-120R` jumper only if the toolboard is at one end of the CAN bus. Check [bus termination](../ebb-can.mdx#wiring) before powering on.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/communication2.webp').default} width="40%"/>
+
+The passthrough port follows the communication jumper. Check its signal and power pins before connecting another device.
+
+<ImageView src={require('./img/en-passthrough-port.webp').default} width="55%"/>
+
+## Fans and voltage selection
+
+With power off, set each jumper to 5 V or VIN to match the fan rating. VIN supplies the input voltage directly. For a 3-wire hotend fan on FAN2, use DET to read fan speed. Add a cooling fan for the board if the chamber temperature exceeds $60\,^\circ\mathrm{C}$.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/fan0.webp').default} width="55%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/fan1.webp').default} width="55%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/fan2.webp').default} width="55%"/>
+
+## Heater and temperature sensor
+
+Connect the heater to HE. Its output voltage matches the input voltage. Check the heater rating if the input exceeds 24 V. Do not clamp solder-tinned wire ends in the screw terminals as they may loosen.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/heater.webp').default} width="45%"/>
+
+Connect a PT1000 or NTC sensor to TH. Set `sensor_type` to match the sensor in Klipper and use `pullup_resistor: 2200`.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/thermistor.webp').default} width="45%"/>
+
+## Motor and static protection
+
+Match the two motor coils to the diagram. The NTC under the driver monitors driver temperature. The mounting holes connect to ground through $100\,\mathrm{k}\Omega$ resistors. Ensure electrical contact with the motor housing. If the mount is insulating, use a wire with ring terminals to connect a mounting hole to the housing.
+
+<ImageView src={require('./img/en-motor.webp').default} width="55%"/>
+
+## Probe
+
+PROBE supports a BIQU MicroProbe, BLTouch or 24 V inductive probe. Select 5 V or VIN to match the probe. The probe signal is pulled up to the selected voltage. Double-check the pinout as `SERVOS` connects directly to the MCU without protection.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/probe.webp').default} width="55%"/>
+
+## Other connections
+
+- Use FIL for a filament sensor and ENDSTOP for a limit switch. Both inputs have 3.3 V pull-ups.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/switch.webp').default} width="55%"/>
+
+- The RGB port provides a 5 V logic signal.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/rgb.webp').default} width="45%"/>
+
+- The I2C lines have 3.3 V pull-ups. Use this port for an environmental sensor or an I2C-compatible Eddy module.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42-gen2/img/i2c.webp').default} width="45%"/>

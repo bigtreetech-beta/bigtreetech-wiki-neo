@@ -1,0 +1,35 @@
+---
+sidebar_position: 1
+description: USB to CAN adapter versions and interfaces
+---
+
+# U2C
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/u2c/img/u2c-title1.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+BIGTREETECH U2C connects the host's USB port to a CAN bus for EBB toolboards and CAN-capable printer controllers.
+
+U2C runs candleLight firmware. Klipper communicates with the devices on the bus through the host's `can0` interface. U2C does not need its own `[mcu]` section.
+
+</div>
+
+## Specifications
+
+| Parameter | Specification |
+| --- | --- |
+| V1.0 / V1.1 | STM32F072C8 |
+| V2.0 / V2.1 | STM32G0B1C8 |
+| Host interface | USB-C |
+| Firmware update | USB DFU or SWD |
+
+<DocCardList />

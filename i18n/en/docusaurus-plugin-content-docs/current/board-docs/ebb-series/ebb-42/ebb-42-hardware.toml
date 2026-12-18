@@ -1,0 +1,1028 @@
+[metadata]
+
+[[block]]
+key = "85320c5f6a8b54d3"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: EBB42 CAN 引脚和接线
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: EBB42 CAN pinout and wiring
+---
+'''
+
+[[block]]
+key = "364c0bbc328f1a4a"
+type = "heading"
+origin = '''
+# EBB42 CAN 硬件功能
+'''
+translate = '''
+# EBB42 CAN Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "4d438fa4a8891e33"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[接线前断电]
+
+{{4d438fa4a8891e33-674a6327b64e8bd0}}
+
+:::
+'''
+translate = '''
+:::warning[Disconnect power before wiring]
+
+{{4d438fa4a8891e33-674a6327b64e8bd0}}
+
+:::
+'''
+
+[[block]]
+key = "4d438fa4a8891e33-674a6327b64e8bd0"
+type = "paragraph"
+origin = '''
+关闭打印机并断开 VIN 和 USB，再插拔电机，加热棒或跳线。按引脚图核对电源极性。USB 供电仅用于 MCU，不能驱动加热棒和电机。
+'''
+translate = '''
+Turn off the printer and disconnect VIN and USB before connecting motors, heaters or jumpers. Check polarity against the pinout. USB power is for the MCU only and cannot power the heater or motor.
+'''
+
+[[block]]
+key = "315c24abe8051454"
+type = "heading"
+origin = '''
+## 外观尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "1d08a5c3658745f9"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{1d08a5c3658745f9-101721bfefe51221}}
+    {{1d08a5c3658745f9-a2d796df48f79ac4}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{1d08a5c3658745f9-101721bfefe51221}}
+    {{1d08a5c3658745f9-a2d796df48f79ac4}}
+</Tabs>
+'''
+
+[[block]]
+key = "1d08a5c3658745f9-101721bfefe51221"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{1d08a5c3658745f9-101721bfefe51221-cb6b901b32f995dd}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{1d08a5c3658745f9-101721bfefe51221-cb6b901b32f995dd}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d08a5c3658745f9-101721bfefe51221-cb6b901b32f995dd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-diagram.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-diagram.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "1d08a5c3658745f9-a2d796df48f79ac4"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{1d08a5c3658745f9-a2d796df48f79ac4-69c375af329a721a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{1d08a5c3658745f9-a2d796df48f79ac4-69c375af329a721a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d08a5c3658745f9-a2d796df48f79ac4-69c375af329a721a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-diagram.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-diagram.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "8325f2baede483b9"
+type = "heading"
+origin = '''
+## 引脚图 {/* #pinout */}
+'''
+translate = '''
+## Pinout {/* #pinout */}
+'''
+
+[[block]]
+key = "0e4684380fbd202f"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{0e4684380fbd202f-f87183c72e7cb549}}
+    {{0e4684380fbd202f-f9c48f1da6c1cd83}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{0e4684380fbd202f-f87183c72e7cb549}}
+    {{0e4684380fbd202f-f9c48f1da6c1cd83}}
+</Tabs>
+'''
+
+[[block]]
+key = "0e4684380fbd202f-f87183c72e7cb549"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{0e4684380fbd202f-f87183c72e7cb549-2ef8a9eaa3243c97}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{0e4684380fbd202f-f87183c72e7cb549-2ef8a9eaa3243c97}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0e4684380fbd202f-f87183c72e7cb549-2ef8a9eaa3243c97"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-pinout.webp').default} width="76%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-pinout.webp').default} width="76%"/>
+'''
+
+[[block]]
+key = "0e4684380fbd202f-f9c48f1da6c1cd83"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{0e4684380fbd202f-f9c48f1da6c1cd83-e2927077797a1b85}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{0e4684380fbd202f-f9c48f1da6c1cd83-e2927077797a1b85}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0e4684380fbd202f-f9c48f1da6c1cd83-e2927077797a1b85"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-pinout.webp').default} width="76%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-pinout.webp').default} width="76%"/>
+'''
+
+[[block]]
+key = "23b31a0b2371e1f0"
+type = "table"
+origin = '''
+| 版本 | CAN RX / TX | 加热棒 | TH0 |
+| --- | --- | --- | --- |
+| V1.0 | PB8 / PB9 | PB1 | PA0 |
+| V1.1 | PB0 / PB1 | PA2 | PA3 |
+| V1.2 | PB0 / PB1 | PB13 | PA3 |
+'''
+translate = '''
+| Revision | CAN RX / TX | Heater | TH0 |
+| --- | --- | --- | --- |
+| V1.0 | PB8 / PB9 | PB1 | PA0 |
+| V1.1 | PB0 / PB1 | PA2 | PA3 |
+| V1.2 | PB0 / PB1 | PB13 | PA3 |
+'''
+
+[[block]]
+key = "22474d1e13bee64d"
+type = "heading"
+origin = '''
+## 硬件功能配置
+'''
+translate = '''
+## Hardware configuration
+'''
+
+[[block]]
+key = "b9bee56e52c644df"
+type = "heading"
+origin = '''
+### USB 接口供电
+'''
+translate = '''
+### USB power
+'''
+
+[[block]]
+key = "29a635d07780b28d"
+type = "paragraph"
+origin = '''
+仅在使用 USB 单独给 MCU 供电时短接 `VUSB`。恢复 VIN 供电前，先断开 USB 并取下跳线帽。
+'''
+translate = '''
+Fit `VUSB` only when using USB alone to power the MCU. Unplug USB and remove the jumper before restoring VIN.
+'''
+
+[[block]]
+key = "16592f9f9fd36c4f"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{16592f9f9fd36c4f-02088143c1b92877}}
+    {{16592f9f9fd36c4f-a8eb29aa52c5e0cf}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{16592f9f9fd36c4f-02088143c1b92877}}
+    {{16592f9f9fd36c4f-a8eb29aa52c5e0cf}}
+</Tabs>
+'''
+
+[[block]]
+key = "16592f9f9fd36c4f-02088143c1b92877"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{16592f9f9fd36c4f-02088143c1b92877-538d2f7117084881}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{16592f9f9fd36c4f-02088143c1b92877-538d2f7117084881}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "16592f9f9fd36c4f-02088143c1b92877-538d2f7117084881"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-usb-power.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-usb-power.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "16592f9f9fd36c4f-a8eb29aa52c5e0cf"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{16592f9f9fd36c4f-a8eb29aa52c5e0cf-9d26ff2869873bea}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{16592f9f9fd36c4f-a8eb29aa52c5e0cf-9d26ff2869873bea}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "16592f9f9fd36c4f-a8eb29aa52c5e0cf-9d26ff2869873bea"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-usb-power.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-usb-power.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "b00629c0bf581c6c"
+type = "admonition"
+composite = true
+origin = '''
+:::danger[EBB36 / EBB42 V1.1]
+
+{{b00629c0bf581c6c-a5e5c7549d85d10b}}
+
+:::
+'''
+translate = '''
+:::danger[EBB36 / EBB42 V1.1]
+
+{{b00629c0bf581c6c-a5e5c7549d85d10b}}
+
+:::
+'''
+
+[[block]]
+key = "b00629c0bf581c6c-a5e5c7549d85d10b"
+type = "paragraph"
+origin = '''
+V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打印机电源并断开工具板 VIN，确认加热棒无法通电，再通过 USB 单独给 MCU 供电。退出 DFU 并确认配置与版本匹配后，断电恢复接线。
+'''
+translate = '''
+On V1.1, entering DFU drives the heater output `PA2` high. Switch off the printer, disconnect VIN from the toolboard and make sure the heater cannot receive power. Power only the MCU over USB. Exit DFU and verify the board configuration before reconnecting the wiring with power off.
+'''
+
+[[block]]
+key = "844bcd63b8a9d65d"
+type = "heading"
+origin = '''
+### CAN
+'''
+translate = '''
+### CAN
+'''
+
+[[block]]
+key = "7b39d2515364823b"
+type = "paragraph"
+origin = '''
+工具板位于 CAN 总线末端时接上 `120R` 跳线。中间节点不接。详见 [CAN 接线与终端电阻](../ebb-can.mdx#wiring)。
+'''
+translate = '''
+Fit the `120R` jumper only when the toolboard is at an end of the CAN bus. See [CAN wiring and termination](../ebb-can.mdx#wiring).
+'''
+
+[[block]]
+key = "75b4c3afaaf15afe"
+type = "heading"
+origin = '''
+## 硬件安装
+'''
+translate = '''
+## Hardware installation
+'''
+
+[[block]]
+key = "583884311f0398b5"
+type = "paragraph"
+origin = '''
+将挤出机电机接到电机接口，加热棒接到加热输出。风扇电源取自 VIN，风扇额定电压必须与输入电压一致。
+'''
+translate = '''
+Connect the extruder motor to the motor output and the heater cartridge to the heater output. The fan supply comes from VIN. Match the fan voltage rating to the input voltage.
+'''
+
+[[block]]
+key = "c3067ee798e99e5f"
+type = "heading"
+origin = '''
+### TH0
+'''
+translate = '''
+### TH0
+'''
+
+[[block]]
+key = "35ebfdafbfaa3351"
+type = "list"
+composite = true
+origin = '''
+{{35ebfdafbfaa3351-fdc1f0acbbd7db3e}}
+{{35ebfdafbfaa3351-e9b7caec3c729518}}
+'''
+translate = '''
+{{35ebfdafbfaa3351-fdc1f0acbbd7db3e}}
+{{35ebfdafbfaa3351-e9b7caec3c729518}}
+'''
+
+[[block]]
+key = "35ebfdafbfaa3351-fdc1f0acbbd7db3e"
+type = "listItem"
+composite = true
+origin = '''
+- {{35ebfdafbfaa3351-fdc1f0acbbd7db3e-aae8881835a164fa}}
+'''
+translate = '''
+- {{35ebfdafbfaa3351-fdc1f0acbbd7db3e-aae8881835a164fa}}
+'''
+
+[[block]]
+key = "35ebfdafbfaa3351-fdc1f0acbbd7db3e-aae8881835a164fa"
+type = "paragraph"
+origin = '''
+100K NTC：不接 `2.2K` 跳线，使用 $4.7\,\mathrm{k\Omega}$ 上拉电阻。`sensor_type` 必须与热敏电阻型号匹配，`pullup_resistor` 为 `4700`。
+'''
+translate = '''
+100K NTC: Leave the `2.2K` jumper open for a $4.7\,\mathrm{k\Omega}$ pull-up. Match `sensor_type` to the thermistor and set `pullup_resistor` to `4700`.
+'''
+
+[[block]]
+key = "35ebfdafbfaa3351-e9b7caec3c729518"
+type = "listItem"
+composite = true
+origin = '''
+- {{35ebfdafbfaa3351-e9b7caec3c729518-10ab24225a10de87}}
+'''
+translate = '''
+- {{35ebfdafbfaa3351-e9b7caec3c729518-10ab24225a10de87}}
+'''
+
+[[block]]
+key = "35ebfdafbfaa3351-e9b7caec3c729518-10ab24225a10de87"
+type = "paragraph"
+origin = '''
+PT1000：仅在带上拉选择跳线的板上，短接对应跳线，设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。若使用 MAX31865 接口，按下表设置。
+'''
+translate = '''
+PT1000: On boards with a pull-up selector, fit the jumper and set `sensor_type: PT1000` and `pullup_resistor: 2200`. For the MAX31865 input, use the table below.
+'''
+
+[[block]]
+key = "edaba32f51059996"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{edaba32f51059996-09460537491698cc}}
+    {{edaba32f51059996-f14016b3a434a151}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{edaba32f51059996-09460537491698cc}}
+    {{edaba32f51059996-f14016b3a434a151}}
+</Tabs>
+'''
+
+[[block]]
+key = "edaba32f51059996-09460537491698cc"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{edaba32f51059996-09460537491698cc-774473bad00e0139}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{edaba32f51059996-09460537491698cc-774473bad00e0139}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "edaba32f51059996-09460537491698cc-774473bad00e0139"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-th0.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-th0.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "edaba32f51059996-f14016b3a434a151"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{edaba32f51059996-f14016b3a434a151-0b02f8fdc071bf25}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{edaba32f51059996-f14016b3a434a151-0b02f8fdc071bf25}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "edaba32f51059996-f14016b3a434a151-0b02f8fdc071bf25"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-th0.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-th0.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "5e5df113d9d0e7f6"
+type = "heading"
+origin = '''
+### MAX31865
+'''
+translate = '''
+### MAX31865
+'''
+
+[[block]]
+key = "0909052f1422c30b"
+type = "paragraph"
+origin = '''
+仅适用于带 MAX31865 的版本。将探头接到专用接口，断电后按开关编号设置拨码。`ON` 方向以开关上的标记为准。
+'''
+translate = '''
+For boards fitted with a MAX31865, connect the probe to the dedicated input. With power off, set the numbered switches using the `ON` marking on the switch.
+'''
+
+[[block]]
+key = "e10eb79c81c59ded"
+type = "table"
+origin = '''
+| 探头 | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2 线) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2 线) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4 线) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4 线) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+'''
+translate = '''
+| Probe | 1 | 2 | 3 | 4 | `rtd_nominal_r` | `rtd_reference_r` | `rtd_num_of_wires` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PT100 (2-wire) | ON | ON | ON | OFF | 100 | 430 | 2 |
+| PT1000 (2-wire) | ON | ON | OFF | ON | 1000 | 4300 | 2 |
+| PT100 (4-wire) | OFF | OFF | ON | OFF | 100 | 430 | 4 |
+| PT1000 (4-wire) | OFF | OFF | OFF | ON | 1000 | 4300 | 4 |
+'''
+
+[[block]]
+key = "fb57d82217a17b30"
+type = "paragraph"
+origin = '''
+下图依次为两线和四线接法。
+'''
+translate = '''
+The diagrams show two-wire and four-wire connections, respectively.
+'''
+
+[[block]]
+key = "c421df5db59c2461"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{c421df5db59c2461-1b1bbc3026ada082}}
+    {{c421df5db59c2461-57e3bfc87b47ec48}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{c421df5db59c2461-1b1bbc3026ada082}}
+    {{c421df5db59c2461-57e3bfc87b47ec48}}
+</Tabs>
+'''
+
+[[block]]
+key = "c421df5db59c2461-1b1bbc3026ada082"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{c421df5db59c2461-1b1bbc3026ada082-a960f1c166ecd444}}
+
+    {{c421df5db59c2461-1b1bbc3026ada082-3bfec5058694bd59}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{c421df5db59c2461-1b1bbc3026ada082-a960f1c166ecd444}}
+
+    {{c421df5db59c2461-1b1bbc3026ada082-3bfec5058694bd59}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c421df5db59c2461-1b1bbc3026ada082-a960f1c166ecd444"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-two-wire.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-two-wire.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "c421df5db59c2461-1b1bbc3026ada082-3bfec5058694bd59"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-four-wire.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-four-wire.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "c421df5db59c2461-57e3bfc87b47ec48"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{c421df5db59c2461-57e3bfc87b47ec48-63913e8f0c82deca}}
+
+    {{c421df5db59c2461-57e3bfc87b47ec48-e50f40a5d55ed21e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{c421df5db59c2461-57e3bfc87b47ec48-63913e8f0c82deca}}
+
+    {{c421df5db59c2461-57e3bfc87b47ec48-e50f40a5d55ed21e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c421df5db59c2461-57e3bfc87b47ec48-63913e8f0c82deca"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-two-wire.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-two-wire.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "c421df5db59c2461-57e3bfc87b47ec48-e50f40a5d55ed21e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-four-wire.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-four-wire.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "71790fc35f3e9f03"
+type = "heading"
+origin = '''
+### BLTouch
+'''
+translate = '''
+### BLTouch
+'''
+
+[[block]]
+key = "17894b0a27662b3b"
+type = "paragraph"
+origin = '''
+核对信号线，电源和地线的位置。接好后按实际安装位置校准探针偏移量。
+'''
+translate = '''
+Match the signal, power and ground pins. Calibrate probe offsets for the installation.
+'''
+
+[[block]]
+key = "fed663c666a548b4"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{fed663c666a548b4-1897894815c567ae}}
+    {{fed663c666a548b4-04901f1fcb009ec9}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{fed663c666a548b4-1897894815c567ae}}
+    {{fed663c666a548b4-04901f1fcb009ec9}}
+</Tabs>
+'''
+
+[[block]]
+key = "fed663c666a548b4-1897894815c567ae"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{fed663c666a548b4-1897894815c567ae-92ba9175141afbc0}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{fed663c666a548b4-1897894815c567ae-92ba9175141afbc0}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "fed663c666a548b4-1897894815c567ae-92ba9175141afbc0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-bltouch.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-bltouch.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "fed663c666a548b4-04901f1fcb009ec9"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{fed663c666a548b4-04901f1fcb009ec9-615beb06039d85e4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{fed663c666a548b4-04901f1fcb009ec9-615beb06039d85e4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "fed663c666a548b4-04901f1fcb009ec9-615beb06039d85e4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-bltouch.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-bltouch.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "c318b6f96aeafcfa"
+type = "heading"
+origin = '''
+### 耗材传感器
+'''
+translate = '''
+### Filament sensor
+'''
+
+[[block]]
+key = "c6133701dc664125"
+type = "paragraph"
+origin = '''
+图中单路断料开关的信号线在 V1.0 上接 `PB6`，在 V1.1 / V1.2 上接 `PB3`。若使用官方示例的双信号接法，V1.1 / V1.2 的断料开关接 `PB4`，运动传感器接 `PB3`。请按接线设置 `switch_pin`，不要让两个传感器共用一个信号引脚。
+'''
+translate = '''
+The diagrams show a single runout switch wired to `PB6` on V1.0 or `PB3` on V1.1 / V1.2. For the dual-signal setup in the official example on V1.1 / V1.2, wire the runout switch to `PB4` and the motion sensor to `PB3`. Match `switch_pin` to the wiring and use a separate signal pin for each sensor.
+'''
+
+[[block]]
+key = "9bc536851cbf4cc9"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{9bc536851cbf4cc9-048312b02bae5ad4}}
+    {{9bc536851cbf4cc9-3892e7c7f5ab5729}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{9bc536851cbf4cc9-048312b02bae5ad4}}
+    {{9bc536851cbf4cc9-3892e7c7f5ab5729}}
+</Tabs>
+'''
+
+[[block]]
+key = "9bc536851cbf4cc9-048312b02bae5ad4"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{9bc536851cbf4cc9-048312b02bae5ad4-793bf4daacf79d4e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{9bc536851cbf4cc9-048312b02bae5ad4-793bf4daacf79d4e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9bc536851cbf4cc9-048312b02bae5ad4-793bf4daacf79d4e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-filament.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-filament.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "9bc536851cbf4cc9-3892e7c7f5ab5729"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{9bc536851cbf4cc9-3892e7c7f5ab5729-af62fa137d10f0c6}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{9bc536851cbf4cc9-3892e7c7f5ab5729-af62fa137d10f0c6}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9bc536851cbf4cc9-3892e7c7f5ab5729-af62fa137d10f0c6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-filament.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-filament.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "faecd5f770b86812"
+type = "heading"
+origin = '''
+### NeoPixel
+'''
+translate = '''
+### NeoPixel
+'''
+
+[[block]]
+key = "342efb6c8ca07eab"
+type = "paragraph"
+origin = '''
+按 `5V`，数据和 `GND` 标记连接，数据线接灯带输入端。
+'''
+translate = '''
+Match `5V`, data and `GND`. Connect the data wire to the input end of the strip.
+'''
+
+[[block]]
+key = "9aa5390d03502ff8"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{9aa5390d03502ff8-151de78db119b12e}}
+    {{9aa5390d03502ff8-70314492275fcc1d}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="ebb-gen1-layout">
+    {{9aa5390d03502ff8-151de78db119b12e}}
+    {{9aa5390d03502ff8-70314492275fcc1d}}
+</Tabs>
+'''
+
+[[block]]
+key = "9aa5390d03502ff8-151de78db119b12e"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{9aa5390d03502ff8-151de78db119b12e-2cd7175f0a381856}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
+
+    {{9aa5390d03502ff8-151de78db119b12e-2cd7175f0a381856}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9aa5390d03502ff8-151de78db119b12e-2cd7175f0a381856"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-1-1-2-rgb.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-1-1-2-rgb.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "9aa5390d03502ff8-70314492275fcc1d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{9aa5390d03502ff8-70314492275fcc1d-1c7de1f067357537}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0">
+
+    {{9aa5390d03502ff8-70314492275fcc1d-1c7de1f067357537}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9aa5390d03502ff8-70314492275fcc1d-1c7de1f067357537"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ebb42-v1-0-rgb.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-42/img/ebb42-v1-0-rgb.webp').default} width="60%"/>
+'''

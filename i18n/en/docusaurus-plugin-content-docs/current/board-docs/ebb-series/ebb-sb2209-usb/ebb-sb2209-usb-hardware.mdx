@@ -1,0 +1,108 @@
+---
+sidebar_position: 2
+description: Adapter power, fan voltages and peripheral wiring
+---
+
+# EBB SB2209 USB Hardware
+
+## Pinout and dimensions
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/peripheral1.webp').default} width="90%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/peripheral2.webp').default} width="90%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions1.webp').default} width="90%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions2.webp').default} width="90%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/dimensions3.webp').default} width="90%"/>
+
+## Power and USB connection
+
+With power off, connect the adapter to the toolboard using the supplied shielded XT30 cable. Connect USB-C to the host and wire the external power supply according to the polarity markings. The example shows 24 V. The P indicator stays on when powered and S lights up when the program starts.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/power.webp').default} width="75%"/>
+
+## Heater and temperature sensor
+
+Connect the heater to HE0 and a 100K NTC or PT1000 to TH0. Set `pullup_resistor: 2200`. A value of `4700` gives incorrect readings. The MAX31865 and its supporting components are not fitted by default.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/heater.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/sensor.webp').default} width="65%"/>
+
+## Motor and grounding
+
+Connect the extruder motor as shown. Ground the motor housing to toolboard GND to reduce static discharge.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/motor.webp').default} width="65%"/>
+
+1. With power off, replace the upper extruder motor screw with the screw from the grounding kit.
+2. Place the ring terminal over the screw and secure it with the two nuts.
+3. Identify a GND pin on an unused port. Crimp the other end into the matching JST connector. Verify that it connects only to GND before plugging it in.
+
+## Fan voltage
+
+:::warning
+
+The 4-wire and 2-wire fan ports have different default voltages. To change the voltage, disconnect power and resolder the corresponding fuse to the desired side. Never bridge both voltage positions. Check the fan rating before connecting it.
+
+:::
+
+- 4L-FAN defaults to 5 V and can be changed to 24 V.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/fan-4w.webp').default} width="80%"/>
+
+- FAN1 and FAN2 default to 24 V and can be changed to 5 V.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/fan-2w.webp').default} width="80%"/>
+
+## Probe and endstop
+
+Connect the leveling probe to Probe and the limit switch to Endstop.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/probe.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/endstop.webp').default} width="65%"/>
+
+### IND or FAN
+
+This port accepts a 24 V proximity switch or drives a fan. Set the jumper with power off.
+
+- NPN proximity switch: Select IND and fit the `pull-up` jumper.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/npn.webp').default} width="65%"/>
+
+- PNP proximity switch: Select IND and remove the `pull-up` jumper.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/pnp.webp').default} width="65%"/>
+
+- Fan: Select FAN and wire it as shown.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/ind-fan.webp').default} width="65%"/>
+
+## Expansion ports
+
+### USB 2.0
+
+The three USB 2.0 ports support only one camera at a time. Use a resolution of 1080p or lower for smoother video.
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/usb.webp').default} width="65%"/>
+
+### I2C
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/i2c.webp').default} width="65%"/>
+
+### RGB
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/rgb.webp').default} width="65%"/>
+
+### KNOMI power (5V-OUT)
+
+KNOMI
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/knomi.webp').default} width="65%"/>
+
+KNOMI 2
+
+<ImageView src={require('@site/docs/board-docs/ebb-series/ebb-sb2209-usb/img/knomi-2.webp').default} width="65%"/>

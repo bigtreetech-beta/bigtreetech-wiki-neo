@@ -1,0 +1,54 @@
+---
+sidebar_position: 14
+description: EBB36 GEN2 和 EBB42 GEN2 的 USB 与 CAN 固件编译和刷写
+---
+
+# EBB 系列固件 (GEN2)
+
+仅适用于 EBB36 GEN2 和 EBB42 GEN2 V1.0。两款均使用 STM32G0B1，CAN 引脚为 `PB12/PB13`。
+
+## 编译 Klipper
+
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+
+```bash
+cd "$HOME/klipper"
+make clean
+make menuconfig
+```
+
+启用 `Enable extra low-level configuration options`，按下表选择。
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | `USB (on PA11/PA12)` 或 `CAN bus (on PB12/PB13)` |
+| CAN bus speed | `1000000` |
+
+通信接口按打印时的连接方式选择。CAN 速率须与总线所有节点一致。
+
+- 直接刷写 Klipper 时，`Bootloader offset` 选 `No bootloader`。
+- 使用 Katapult 时，偏移量必须与 Katapult 的 `Application start offset` 一致，例如 `8KiB bootloader`。若要保留 Katapult，请跳过 USB 直刷，按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 操作。
+
+按 `Q` 退出，按 `Y` 保存，然后执行 `make`。
+
+## 通过 USB 直接刷写 {/* #flash */}
+
+1. 断电后断开加热棒和 CAN 输入。取下 USB/CAN 模式跳线帽，通过配套屏蔽线连接工具板和转接板。用 USB 数据线将转接板接到上位机，再给转接板接通 24 V 电源。
+2. 按住工具板的 BOOT，按下并松开 RST，再松开 BOOT。执行 `lsusb`，确认只有目标板显示 `0483:df11`。
+3. 在 Klipper 目录执行以下命令。
+
+```bash
+make flash FLASH_DEVICE=0483:df11
+```
+
+写入成功后断开电源和 USB。按硬件页恢复加热棒接线，设置通信跳线并接入所选接口。确认接线无误后再通电。
+
+## 配置工具板
+
+请根据型号选择引脚配置。两款工具板的加热和测温引脚不同。
+
+- [EBB36 GEN2](./ebb-36-gen2/ebb-36-gen2-firmware.mdx#connect)
+- [EBB42 GEN2](./ebb-42-gen2/ebb-42-gen2-firmware.mdx#connect)
