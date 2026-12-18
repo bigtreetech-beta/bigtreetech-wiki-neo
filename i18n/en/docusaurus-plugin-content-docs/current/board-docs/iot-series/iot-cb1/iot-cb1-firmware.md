@@ -49,11 +49,13 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
             <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_3.webp').default} width="600"/>
     </TabItem>
     <TabItem value="cb1-emmc" label="Using eMMC">
+
         :::info
 
         We can write the system to eMMC using either the `balanaEtcher Flashing` or `SD Card Flashing` steps. Just choose a way that suits you.
 
         :::
+
         <Tabs groupId="emmc-usage">
             <TabItem value="emmc-balena-etcher" label="balenaEtcher Flashing" default>
                 1. Download [sunxi-fel tool](https://github.com/bigtreetech/sunxi-tools)(don't support Mac OS yet) and [CB1 eMMC uboot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) to the same path on the computer.
@@ -86,7 +88,7 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 6. Run the following command to check if USB communication is working properly.
 
-                    <Tabs groupId="system">
+                    <Tabs groupId="cb1-system" queryString="os">
                         <TabItem value="windows" label="Windows system" default>
                             ```shell
                             .\sunxi-fel.exe -v ver
@@ -114,7 +116,7 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 7. Run the following command to write u-boot to CB1.
 
-                    <Tabs groupId="system">
+                    <Tabs groupId="cb1-system" queryString="os">
                         <TabItem value="windows" label="Windows system" default>
                             ```shell
                             .\sunxi-fel.exe uboot .\u-boot-sunxi-cb1-emmc.bin
@@ -168,7 +170,7 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 4. After configuration is complete, save and execute the command to write the system to eMMC.
 
-                    :::info
+                    :::warning
 
                     Note that after changing the `fdtfile` configuration in the SD card to eMMC, restarting it again will not start unless the configuration is changed back to the SD configuration. So after modifying the configuration, please immediately write the modified system into eMMC.
 
@@ -212,7 +214,7 @@ Once the system image has been flashed, the Micro SD card will contain a FAT32 p
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/system.webp').default} width="60%"/>
 
-Open it in Notepad, replace “WIFI-SSID” with your actual Wi-Fi name, and replace “PASSWORD” with your actual password.
+Open it in Notepad, replace "WIFI-SSID" with your actual Wi-Fi name, and replace "PASSWORD" with your actual password.
 
 Example: `WIFI_SSID="CB1 Tester"`
 
@@ -228,7 +230,7 @@ Configure the settings as needed, as shown in the figure below.
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/overlays.webp').default} width="60%"/>
 
-The default value is “console=display,” which means that CB1's ‘UART0’ is used as the debug port by default. We can use “MobaXterm” to connect to CB1 via UART0 and perform debugging. If Klipper needs to use `UART0` to control the motherboard, we need to set it to `console=serial`; now Klipper can use `UART0` as `/dev/ttyS0`.
+The default value is "console=display", which means that CB1's 'UART0' is used as the debug port by default. We can use "MobaXterm" to connect to CB1 via UART0 and perform debugging. If Klipper needs to use `UART0` to control the motherboard, we need to set it to `console=serial`; now Klipper can use `UART0` as `/dev/ttyS0`.
 
 CB1 automatically detects HDMI resolutions, but if your HDMI display cannot report its resolution correctly via EDID, we can force CB1 to output a specific resolution by uncommenting `extraargs=video` and setting the actual resolution.
 For example:
@@ -275,7 +277,7 @@ MCP2515_IRQ=PC9
 
 3. Once the device connects to Wi-Fi or an Ethernet cable, it will be automatically assigned an IP address.
 
-4. Go to the router's management interface and locate the device’s IP address (which should be `BIGTREETECH-CB1`/`BTT-CB1`).
+4. Go to the router's management interface and locate the device's IP address (which should be `BIGTREETECH-CB1`/`BTT-CB1`).
 
     <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Router.webp').default} width="60%"/>
 
@@ -283,7 +285,7 @@ MCP2515_IRQ=PC9
 
     <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/AngryIP.webp').default} width="60%"/>
 
-5. Open the Mobaxterm software you have already installed, click “Session,” click ‘SSH’ in the pop-up window, enter the device's IP address in the “Remote host” field, and click “OK.”
+5. Open the Mobaxterm software you have already installed, click "Session", click 'SSH' in the pop-up window, enter the device's IP address in the "Remote host" field, and click "OK."
 
     :::note
 

@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi CM4/CM5" default>
         下载系统镜像。根据需求下载合适的系统镜像，例如[树莓派官方镜像](https://www.raspberrypi.com/software/operating-systems)或者[Mainsail系统镜像](https://github.com/mainsail-crew/MainsailOS/releases)
 
@@ -154,11 +154,11 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
@@ -167,7 +167,7 @@ import TabItem from '@theme/TabItem';
                     dtoverlay=edt-ft5406,i2c_csi_dsi
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtoverlay=vc4-kms-v3d
@@ -254,18 +254,18 @@ import TabItem from '@theme/TabItem';
 
 ### CAM 摄像头
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效。这里以0v5647型号的摄像头为例，如果使用其他的型号请配置为实际使用的型号。
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
                     dtoverlay=ov5647,cam0
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtoverlay=ov5647
@@ -322,11 +322,11 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
@@ -334,7 +334,7 @@ import TabItem from '@theme/TabItem';
                     dtoverlay=i2c-rtc,pcf8563,i2c_csi_dsi0
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtparam=i2c_vc=on
@@ -383,6 +383,7 @@ import TabItem from '@theme/TabItem';
             查找RTC挂载的设备号，如果`pcf8563`挂载为 `rtc0`时，读写rtc的命令就需要使用rtc0，如果挂载为`rtc1`，就需要使用`rtc1`。
 
         3. 测试RTC，以`pcf8563`挂载为`rtc0`为例
+
             将系统时间写入RTC：
 
             ``` shell
@@ -408,7 +409,7 @@ import TabItem from '@theme/TabItem';
 
 ### CANBus
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. 在 /boot/firmware/config.txt 文件里面配置, CM5与CM4都使用如下配置
 

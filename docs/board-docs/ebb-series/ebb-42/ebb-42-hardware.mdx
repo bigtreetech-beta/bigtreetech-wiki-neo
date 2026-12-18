@@ -20,7 +20,7 @@ import TabItem from '@theme/TabItem';
 
 ## 外观尺寸
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-diagram.webp').default} width="60%"/>
@@ -35,7 +35,7 @@ import TabItem from '@theme/TabItem';
 
 ## 引脚图 {/* #pinout */}
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-pinout.webp').default} width="76%"/>
@@ -60,7 +60,7 @@ import TabItem from '@theme/TabItem';
 
 仅在使用 USB 单独给 MCU 供电时短接 `VUSB`。恢复 VIN 供电前，先断开 USB 并取下跳线帽。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-usb-power.webp').default} width="60%"/>
@@ -92,7 +92,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 - 100K NTC：不接 `2.2K` 跳线，使用 $4.7\,\mathrm{k\Omega}$ 上拉电阻。`sensor_type` 必须与热敏电阻型号匹配，`pullup_resistor` 为 `4700`。
 - PT1000：仅在带上拉选择跳线的板上，短接对应跳线，设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。若使用 MAX31865 接口，按下表设置。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-th0.webp').default} width="60%"/>
@@ -118,7 +118,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 
 下图依次为两线和四线接法。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-two-wire.webp').default} width="45%"/>
@@ -139,7 +139,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 
 核对信号线，电源和地线的位置。接好后按实际安装位置校准探针偏移量。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-bltouch.webp').default} width="60%"/>
@@ -156,7 +156,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 
 图中单路断料开关的信号线在 V1.0 上接 `PB6`，在 V1.1 / V1.2 上接 `PB3`。若使用官方示例的双信号接法，V1.1 / V1.2 的断料开关接 `PB4`，运动传感器接 `PB3`。请按接线设置 `switch_pin`，不要让两个传感器共用一个信号引脚。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-filament.webp').default} width="60%"/>
@@ -173,7 +173,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 
 按 `5V`，数据和 `GND` 标记连接，数据线接灯带输入端。
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-42-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('./img/ebb42-v1-1-1-2-rgb.webp').default} width="60%"/>

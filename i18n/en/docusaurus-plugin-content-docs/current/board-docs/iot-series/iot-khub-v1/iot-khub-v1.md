@@ -59,9 +59,9 @@ The BIGTREETECH K HUB V1.0 is a high-performance USB 2.0 expansion board enginee
 
 | Part Name | Specification | Quantity |
 | -------- | ------ | ---- |
-| Screw | Round-head hex socket self-tapping screw M2.6×14 | 7 |
-| Screw | Round-head hex socket self-tapping screw M2.6×10 | 2 |
-| Screw | BHCS M3×10 | 2 |
+| Screw | Round-head hex socket self-tapping screw $\mathrm{M}2.6 \times 14$ | 7 |
+| Screw | Round-head hex socket self-tapping screw $\mathrm{M}2.6 \times 10$ | 2 |
+| Screw | BHCS $\mathrm{M}3 \times 10$ | 2 |
 | Boat Nut | M3 Boat Nut | 2 |
 | Fan | 24V | 1 |
 
@@ -69,7 +69,7 @@ The BIGTREETECH K HUB V1.0 is a high-performance USB 2.0 expansion board enginee
 
 ### Step 1 Install DIN Mounting Bracket
 
-Use 2 M2.6×10 self-tapping screws to connect the base housing to the DIN mounting bracket (required for DIN version, not required for profile version).
+Use 2 $\mathrm{M}2.6 \times 10$ self-tapping screws to connect the base housing to the DIN mounting bracket (required for DIN version, not required for profile version).
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step1.webp').default} width="60%"/>
 
@@ -77,7 +77,7 @@ Use 2 M2.6×10 self-tapping screws to connect the base housing to the DIN mounti
 
 ### Step 2 Board and Top Cover
 
-Attach the top cover to the motherboard and bottom cover using four M2.6×14 self-tapping screws.
+Attach the top cover to the motherboard and bottom cover using four $\mathrm{M}2.6 \times 14$ self-tapping screws.
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step3.webp').default} width="60%"/>
 
@@ -85,19 +85,19 @@ Attach the top cover to the motherboard and bottom cover using four M2.6×14 sel
 
 Using one filament (1.75mm), secure the cover to the top plate.
 
-<img src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step4.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step4.webp').default} width="60%"/>
 
-<img src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step5.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step5.webp').default} width="60%"/>
 
 ### Step 4 Install Fan
 
-Install the fan to the printed part using three M2.6×14 screws.
+Install the fan to the printed part using three $\mathrm{M}2.6 \times 14$ screws.
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step6.webp').default} width="60%"/>
 
 ## Exploded view diagram
 
-<Tabs groupId="khub-version">
+<Tabs groupId="khub-version" queryString="mount">
     <TabItem value="khub-din" label="DIN Version exploded view diagram" default>
         <ImageView src={require('./img/k-hub-install-step7-en.webp').default} width="60%"/>
     </TabItem>
@@ -108,13 +108,13 @@ Install the fan to the printed part using three M2.6×14 screws.
 
 ## Install Reference
 
-<Tabs groupId="khub-version">
+<Tabs groupId="khub-version" queryString="mount">
     <TabItem value="khub-din" label="DIN Install Reference" default>
         <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step9.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="khub-extrusion" label="Extrusion Install Reference">
 
-        Use two M3×10 screws and two M3 boat-shaped nuts to mount the K HUB onto the Extrusion.
+        Use two $\mathrm{M}3 \times 10$ screws and two M3 boat-shaped nuts to mount the K HUB onto the Extrusion.
 
         <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-install-step10.webp').default} width="60%"/>
     </TabItem>

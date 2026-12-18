@@ -34,8 +34,8 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
             <ImageView src={require('./img/Etcher_1.webp').default} width="600"/>
 
-        4. 选择待烧录的 Micro SD 卡，点击“烧录”
-        
+        4. 选择待烧录的 Micro SD 卡，点击"烧录"
+
             :::warning
 
             烧录镜像会将 Micro SD 卡格式化
@@ -49,11 +49,13 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
             <ImageView src={require('./img/Etcher_3.webp').default} width="600"/>
     </TabItem>
     <TabItem value="cb1-emmc" label="使用eMMC">
+
         :::info
 
         使用 `balenaEtcher烧录` 或者 `MicroSD卡烧录` 步骤，均可正常的将系统烧录到eMMC中，任选一种适合您的方式即可。
 
         :::
+
         <Tabs groupId="emmc-usage">
             <TabItem value="emmc-balena-etcher" label="balenaEtcher烧录" default>
                 1. 下载[sunxi-fel 工具](https://github.com/bigtreetech/sunxi-tools)(还不支持Mac OS)以及[CB1 eMMC uboot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin)到电脑的相同路径中。
@@ -86,7 +88,7 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 6. 运行以下命令检查USB通信是否正常。
 
-                    <Tabs groupId="system">
+                    <Tabs groupId="cb1-system" queryString="os">
                         <TabItem value="windows" label="Windows系统" default>
                             ```shell
                             .\sunxi-fel.exe -v ver
@@ -114,7 +116,7 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 7. 运行以下命令，将u-boot写入到CB1中。
 
-                    <Tabs groupId="system">
+                    <Tabs groupId="cb1-system" queryString="os">
                         <TabItem value="windows" label="Windows系统" default>
                             ```shell
                             .\sunxi-fel.exe uboot .\u-boot-sunxi-cb1-emmc.bin
@@ -158,7 +160,7 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 3. CB1 eMMC版本的配置与不带 eMMC版本的不同，所以我们需要先修改配置后，再将系统从SD卡写入到eMMC中。
 
-                    打开配置文件 `/BOOT/armbianEnv.txt`(或者旧版本系统为`/BOOT/BoardEnv.txt`)，将 fdtfile 由默认的 sd 版本配置修改为 emmc 版本：
+                    打开配置文件 `/BOOT/armbianEnv.txt`(或者旧版本系统为`/BOOT/BoardEnv.txt`)，将 fdtfile 由默认的 sd 版本配置修改为 emmc 版本：
 
                     ```shell
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
@@ -228,7 +230,7 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
 <ImageView src={require('./img/overlays.webp').default} width="60%"/>
 
-默认值为“console=display”，这意味着CB1的“UART0”默认用作调试端口。我们可以使用“MobaXterm”通过UART0连接到CB1并进行调试。如果klipper想要使用`UART0`来控制主板，我们需要将其设置为`console=serial`，现在klippe可以将`UART0'用作`/dev/ttyS0`。
+默认值为"console=display"，这意味着CB1的"UART0"默认用作调试端口。我们可以使用"MobaXterm"通过UART0连接到CB1并进行调试。如果klipper想要使用`UART0`来控制主板，我们需要将其设置为`console=serial`，现在klippe可以将`UART0'用作`/dev/ttyS0`。
 
 CB1会自动识别HDMI分辨率，但如果您的HDMI屏幕无法正常通过EDID报告分辨率，我们可以通过取消注释extraargs=video来强制指定CB1输出的分辨率，并设置实际分辨率。
 比如:
@@ -283,7 +285,7 @@ MCP2515_IRQ=PC9
 
     <ImageView src={require('./img/AngryIP.webp').default} width="60%"/>
 
-5. 打开已经安装的 Mobaxterm 软件，点击“Session”，在弹出的窗口中点击“SSH”，在Remote host 一栏中输入设备的 IP 地址，点击“OK”
+5. 打开已经安装的 Mobaxterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在Remote host 一栏中输入设备的 IP 地址，点击"OK"
 
     :::note
 

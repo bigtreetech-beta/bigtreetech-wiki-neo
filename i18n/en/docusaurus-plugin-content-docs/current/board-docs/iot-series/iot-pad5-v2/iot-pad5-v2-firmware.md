@@ -22,7 +22,7 @@ When using Pad5's USB OTG flash system to eMMC version hardware, please refer to
 
 :::
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi CM4/CM5" default>
         Download the appropriate system image based on your requirements, such as the [official Raspberry Pi image](https://www.raspberrypi.com/software/operating-systems) or the [Mainsail system image](https://github.com/mainsail-crew/MainsailOS/releases).
 
@@ -154,11 +154,11 @@ Set both 2-pin I2C DIP switches to ON; this enables the touch signal line for th
 
 :::
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. Edit the `/boot/firmware/config.txt` file as follows. And restart the device after editing the configuration.
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
@@ -167,7 +167,7 @@ Set both 2-pin I2C DIP switches to ON; this enables the touch signal line for th
                     dtoverlay=edt-ft5406,i2c_csi_dsi
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtoverlay=vc4-kms-v3d
@@ -254,18 +254,18 @@ Set both 2-pin I2C DIP switches to ON; this enables the touch signal line for th
 
 ### CAM Camera
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. Edit ` /boot/firmware/config.txt` as follows. And restart the device after editing the configuration. The OV5647 camera is used here as an example. If you are using a different camera model, replace the overlay with the appropriate one.
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
                     dtoverlay=ov5647,cam0
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtoverlay=ov5647
@@ -322,11 +322,11 @@ The onboard RTC chip is `PCF8563`; a CR1220 coin cell battery must be installed 
 
 :::
 
-<Tabs groupId="core-board">
-    <TabItem value="rtc-rpi" label="Raspberry Pi" default>
+<Tabs groupId="core-board" queryString="core-board">
+    <TabItem value="rpi" label="Raspberry Pi" default>
         1. Edit `/boot/firmware/config.txt` as follows. And restart the device after editing the configuration.
 
-            <Tabs groupId="core-rpi">
+            <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm5]
@@ -334,7 +334,7 @@ The onboard RTC chip is `PCF8563`; a CR1220 coin cell battery must be installed 
                     dtoverlay=i2c-rtc,pcf8563,i2c_csi_dsi0
                     ```
                 </TabItem>
-                <TabItem value="cm4" label="CM4" default>
+                <TabItem value="cm4" label="CM4">
                     ``` systemd title="/boot/firmware/config.txt"
                     [cm4]
                     dtparam=i2c_vc=on
@@ -383,6 +383,7 @@ The onboard RTC chip is `PCF8563`; a CR1220 coin cell battery must be installed 
             Check which RTC device number has been assigned. If `pcf8563` is mounted as `rtc0`, use `rtc0` in the following commands. If it is mounted as `rtc1`, use `rtc1` instead.
 
         3. RTC Test Example: Using rtc0 as an example.
+
             Write the system time to RTC:
 
             ``` shell
@@ -408,7 +409,7 @@ The onboard RTC chip is `PCF8563`; a CR1220 coin cell battery must be installed 
 
 ### CANBus
 
-<Tabs groupId="core-board">
+<Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
         1. Edit `/boot/firmware/config.txt` as follows; the same configuration applies to both CM5 and CM4.
 

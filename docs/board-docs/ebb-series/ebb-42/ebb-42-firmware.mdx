@@ -44,7 +44,7 @@ canbus_uuid: 11aa22bb33cc
 
 以下热敏电阻示例仅适用于 EPCOS 100K B57560G104F。使用其他传感器时，先按硬件页和下方说明修改配置，再启动 Klipper。
 
-<Tabs groupId="ebb-42-gen1-pins">
+<Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
         ```ini
@@ -154,7 +154,7 @@ pullup_resistor: 2200
 
 改用 MAX31865 时，删除 TH0 的 `sensor_type`，`sensor_pin` 和 `pullup_resistor` 设置，在 `[extruder]` 中换成下列参数。示例为两线 PT100。其他探头须按 [拨码表](./ebb-42-hardware.mdx#max31865) 同步修改三个 `rtd_` 参数。
 
-<Tabs groupId="ebb-42-gen1-pins">
+<Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
         ```ini

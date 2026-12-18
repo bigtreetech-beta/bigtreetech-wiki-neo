@@ -59,9 +59,9 @@ BIGTREETECH K HUB V1 是必趣创新（深圳）科技有限公司推出的一�
 
 | 配件名称 | 规格 | 数量 |
 | -------- | ------ | ---- |
-| 螺丝 | 圆头内六角自攻螺丝 M2.6×14 | 7 |
-| 螺丝 | 圆头内六角自攻螺丝 M2.6×10 | 2 |
-| 螺丝 | BHCS M3×10 | 2 |
+| 螺丝 | 圆头内六角自攻螺丝 $\mathrm{M}2.6 \times 14$ | 7 |
+| 螺丝 | 圆头内六角自攻螺丝 $\mathrm{M}2.6 \times 10$ | 2 |
+| 螺丝 | BHCS $\mathrm{M}3 \times 10$ | 2 |
 | 船型螺母 | M3 船型螺母 | 2 |
 | 风扇 | 24V | 1 |
 
@@ -69,7 +69,7 @@ BIGTREETECH K HUB V1 是必趣创新（深圳）科技有限公司推出的一�
 
 ### Step 1 安装DIN固定架
 
-使用2颗M2.6×10自攻螺丝，将底壳与DIN固定架连接到一起（DIN版本需要，型材版本不需要）。
+使用2颗$\mathrm{M}2.6 \times 10$自攻螺丝，将底壳与DIN固定架连接到一起（DIN版本需要，型材版本不需要）。
 
 <ImageView src={require('./img/k-hub-install-step1.webp').default} width="60%"/>
 
@@ -77,7 +77,7 @@ BIGTREETECH K HUB V1 是必趣创新（深圳）科技有限公司推出的一�
 
 ### Step 2 固定主板与上壳
 
-使用4颗M2.6×14自攻螺丝透过底壳与主板，将上壳固定。
+使用4颗$\mathrm{M}2.6 \times 14$自攻螺丝透过底壳与主板，将上壳固定。
 
 <ImageView src={require('./img/k-hub-install-step3.webp').default} width="60%"/>
 
@@ -85,19 +85,19 @@ BIGTREETECH K HUB V1 是必趣创新（深圳）科技有限公司推出的一�
 
 使用一根耗材（1.75mm），将盖子固定在上盖上。
 
-<img src={require('./img/k-hub-install-step4.webp').default} width="60%"/>
+<ImageView src={require('./img/k-hub-install-step4.webp').default} width="60%"/>
 
-<img src={require('./img/k-hub-install-step5.webp').default} width="60%"/>
+<ImageView src={require('./img/k-hub-install-step5.webp').default} width="60%"/>
 
 ### Step 4 安装风扇
 
-使用3颗M2.6×14螺丝将风扇固定在打印件上。
+使用3颗$\mathrm{M}2.6 \times 14$螺丝将风扇固定在打印件上。
 
 <ImageView src={require('./img/k-hub-install-step6.webp').default} width="60%"/>
 
 ## 爆炸图
 
-<Tabs groupId="khub-version">
+<Tabs groupId="khub-version" queryString="mount">
     <TabItem value="khub-din" label="DIN版本爆炸图" default>
         <ImageView src={require('./img/k-hub-install-step7.webp').default} width="60%"/>
     </TabItem>
@@ -108,13 +108,13 @@ BIGTREETECH K HUB V1 是必趣创新（深圳）科技有限公司推出的一�
 
 ## 安装效果图
 
-<Tabs groupId="khub-version">
+<Tabs groupId="khub-version" queryString="mount">
     <TabItem value="khub-din" label="装到DIN导轨效果图" default>
         <ImageView src={require('./img/k-hub-install-step9.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="khub-extrusion" label="装到型材效果图">
 
-        使用2颗M3×10螺丝和2个M3船型螺母将K HUB固定到型材上。
+        使用2颗$\mathrm{M}3 \times 10$螺丝和2个M3船型螺母将K HUB固定到型材上。
 
         <ImageView src={require('./img/k-hub-install-step10.webp').default} width="60%"/>
     </TabItem>

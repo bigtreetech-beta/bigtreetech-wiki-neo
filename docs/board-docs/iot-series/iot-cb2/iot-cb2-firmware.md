@@ -34,8 +34,8 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
             <ImageView src={require('./img/CB2_System1.webp').default} width="60%"/>
 
-        4. 选择待烧录的 Micro SD 卡，点击“烧录”
-        
+        4. 选择待烧录的 Micro SD 卡，点击"烧录"
+
             :::warning
 
             烧录镜像会将 Micro SD 卡格式化
@@ -49,13 +49,16 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
             <ImageView src={require('./img/CB2_System3.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="cb2-emmc" label="使用eMMC">
+
         :::info
 
         使用 `电脑 (Windows) 烧录` 或者 `MicroSD卡烧录` 步骤，均可正常的将系统烧录到eMMC中，任选一种适合您的方式即可。
 
         :::
-        <Tabs groupId="emmc-write">
+
+        <Tabs groupId="emmc-write" queryString="emmc-method">
             <TabItem value="emmc-windows" label="电脑 (Windows) 烧录" default>
+
                 :::note
 
                 设备中不要插入 Micro SD 卡。
@@ -83,7 +86,7 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
                     3. 可以通过软件擦除eMMC中的所有内容。
 
                 4. 若设备被识别为UMS设备，则参考下面的`UMS`步骤，若识别为LOADER设备吗，则参考下面的`LOADER`步骤
-                <Tabs groupId="device-mode">
+                <Tabs groupId="device-mode" queryString="device-mode">
                     <TabItem value="ums-mode" label="UMS" default>
                         参考`写入系统`->`使用SD卡`中的步骤使用balenaEtcher软件烧录系统
                     </TabItem>
@@ -92,15 +95,15 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                         2. 安装驱动
 
-                            1. 在 “设备管理器” 中，如果发现“未知设备”意味着电脑缺少驱动
+                            1. 在 "设备管理器" 中，如果发现"未知设备"意味着电脑缺少驱动
 
                                 <ImageView src={require('./img/CB2_System5.webp').default} width="60%"/>
 
-                            2. 打开下载的 RKDevTool 中的 DriverAssitant 工具，先点击 “驱动卸载”，再点击 “驱动安装”，这样可以保证安装的驱动为最新版本的。
+                            2. 打开下载的 RKDevTool 中的 DriverAssitant 工具，先点击 "驱动卸载"，再点击 "驱动安装"，这样可以保证安装的驱动为最新版本的。
 
                                 <ImageView src={require('./img/CB2_System6.webp').default} width="60%"/>
 
-                            3. 等待安装完成后，重新拔插一下 Type-C 线，“设备管理器” 会识别出 “Rockusb Device”，意味着驱动已经安装成功
+                            3. 等待安装完成后，重新拔插一下 Type-C 线，"设备管理器" 会识别出 "Rockusb Device"，意味着驱动已经安装成功
 
                                 <ImageView src={require('./img/CB2_System7.webp').default} width="60%"/>
 
@@ -110,7 +113,7 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                             :::info
 
-                            软件中的参数默认如图所示，正常情况下仅需要设置 .img 系统实际的路径”即可。如果您软件中的参数与图中不一致，请手动修改为一致。
+                            软件中的参数默认如图所示，正常情况下仅需要设置 .img 系统实际的路径即可。如果您软件中的参数与图中不一致，请手动修改为一致。
 
                             :::
 
@@ -120,13 +123,13 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                             2. 打开 RKDevTool 工具
 
-                            3. 软件会识别出一个“LOADER”或者“MASKROOM”的设备
+                            3. 软件会识别出一个"LOADER"或者"MASKROOM"的设备
 
                             4. 选择要烧录的系统（系统镜像需要提前解压为.img 文件，此工具不支持直接烧录压缩后的.xz 文件）
 
-                            5. 勾选“Write by Address”
+                            5. 勾选"Write by Address"
 
-                            6. 点击“Run”，开始烧录系统
+                            6. 点击"Run"，开始烧录系统
 
                             7. `Download image OK` 意味着系统已经烧录成功
                     </TabItem>
@@ -216,12 +219,12 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
 :::
 
-<Tabs groupId="emmc-write">
+<Tabs groupId="emmc-write" queryString="emmc-method">
     <TabItem value="emmc-windows" label="使用电脑擦除 (Windows)" default>
         1. 参照 `写入系统`->`使用eMMC`->`电脑 (Windows) 烧录` 中的步骤，将主板连接到电脑。
 
         2. 若设备被识别为UMS设备，则参考下面的`UMS`步骤，若识别为LOADER设备吗，则参考下面的`LOADER`步骤
-        <Tabs groupId="device-mode">
+        <Tabs groupId="device-mode" queryString="device-mode">
             <TabItem value="ums-mode" label="UMS (Windows)" default>
                 安装 [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) 软件，格式化eMMC的UMS设备。
 
@@ -230,9 +233,10 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
                 请不要直接使用windows系统提供的格式化功能，因为它无法完全擦除eMMC中的数据
 
                 :::
+
             </TabItem>
             <TabItem value="loader-mode" label="LOADER">
-                1. 参照 `电脑 (Windows) 烧录`->`LOADER` 中的步骤，下载软件、安装驱动、识别设备为LOADER设备。
+                1. 参照 `电脑 (Windows) 烧录`->`LOADER` 中的步骤，下载软件，安装驱动，识别设备为LOADER设备。
 
                 2. 使用 `RKDevTool` 软件擦除数据
 
@@ -307,12 +311,12 @@ overlays=dsi mcp2515 i2c1
 
     :::
 
-    其中“tft_35”还有一个参数“tft35_spi_rotate”在系统级旋转显示界面，默认的“0”代表不旋转，可使用的参数还有“90”，“180”，“270”。
+    其中"tft_35"还有一个参数"tft35_spi_rotate"在系统级旋转显示界面，默认的"0"代表不旋转，可使用的参数还有"90"，"180"，"270"。
 
     :::info
 
     屏幕只能选择使用其中的一个，无法同时使用多个屏幕
-    
+
     :::
 
 3. 设置 KlipperScreen，打开 BOOT 分区下的 system.cfg 文件，设置屏幕的类`ks_src`，和旋转角度`ks_angle`
@@ -321,7 +325,7 @@ overlays=dsi mcp2515 i2c1
 
 ### SPI 转 CAN 的使用
 
-打开 BOOT 分区下的 armbianEnv.txt 文件，将“mcp2515”添加到 overlays 的配置中
+打开 BOOT 分区下的 armbianEnv.txt 文件，将"mcp2515"添加到 overlays 的配置中
 
 <ImageView src={require('./img/CB2_System21.webp').default} width="60%"/>
 
@@ -396,7 +400,7 @@ aplay -l
 <ImageView src={require('./img/CB2_System29.webp').default} width="60%"/>
 
 ```shll
-amixer -c 0 contents # 0 表示的上述的 aplay -l 所找到的 card 0
+amixer -c 0 contents # 0 表示的上述的 aplay -l 所找到的 card 0
 ```
 
 查看播放通道和录音通道设置，如下图所示：
@@ -449,7 +453,7 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
     <ImageView src={require('./img/CB2_System33.webp').default} width="60%"/>
 
-5. 打开已经安装的 Mobaxterm 软件，点击“Session”，在弹出的窗口中点击“SSH”，在 Remote host 一栏中输入设备的 IP 地址，点击“OK”（注意：电脑和设备必须要在同一个局域网下）
+5. 打开已经安装的 Mobaxterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在 Remote host 一栏中输入设备的 IP 地址，点击"OK"（注意：电脑和设备必须要在同一个局域网下）
 
     <ImageView src={require('./img/CB2_System34.webp').default} width="60%"/>
 

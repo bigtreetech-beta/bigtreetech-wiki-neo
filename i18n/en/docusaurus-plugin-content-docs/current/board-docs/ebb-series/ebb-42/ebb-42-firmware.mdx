@@ -44,7 +44,7 @@ The examples below show pin assignments. Merge settings into existing sections w
 
 The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
 
-<Tabs groupId="ebb-42-gen1-pins">
+<Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
         ```ini
@@ -154,7 +154,7 @@ pullup_resistor: 2200
 
 For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-42-hardware.mdx#max31865).
 
-<Tabs groupId="ebb-42-gen1-pins">
+<Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
         ```ini

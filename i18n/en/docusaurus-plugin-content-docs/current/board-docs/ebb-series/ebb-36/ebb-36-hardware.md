@@ -20,7 +20,7 @@ Turn off the printer and disconnect VIN and USB before connecting motors, heater
 
 ## Dimensions
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_Diagram.png').default} width="60%"/>
@@ -35,7 +35,7 @@ Turn off the printer and disconnect VIN and USB before connecting motors, heater
 
 ## Pinout {/* #pinout */}
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_Pin.png').default} width="76%"/>
@@ -60,7 +60,7 @@ Turn off the printer and disconnect VIN and USB before connecting motors, heater
 
 Fit `VUSB` only when using USB alone to power the MCU. Unplug USB and remove the jumper before restoring VIN.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_USB_Power.png').default} width="60%"/>
@@ -92,7 +92,7 @@ Connect the extruder motor to the motor output and the heater cartridge to the h
 - 100K NTC: Leave the `2.2K` jumper open for a $4.7\,\mathrm{k\Omega}$ pull-up. Match `sensor_type` to the thermistor and set `pullup_resistor` to `4700`.
 - PT1000: On boards with a pull-up selector, fit the jumper and set `sensor_type: PT1000` and `pullup_resistor: 2200`. For the MAX31865 input, use the table below.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_PT100.png').default} width="60%"/>
@@ -118,7 +118,7 @@ For boards fitted with a MAX31865, connect the probe to the dedicated input. Wit
 
 The diagrams show two-wire and four-wire connections, respectively.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_TwoW.png').default} width="45%"/>
@@ -139,7 +139,7 @@ The diagrams show two-wire and four-wire connections, respectively.
 
 Match the signal, power and ground pins. Calibrate probe offsets for the installation.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_BLTouch.png').default} width="60%"/>
@@ -156,7 +156,7 @@ Match the signal, power and ground pins. Calibrate probe offsets for the install
 
 The diagrams show a single runout switch wired to `PB6` on V1.0 or `PB3` on V1.1 / V1.2. For the dual-signal setup in the official example on V1.1 / V1.2, wire the runout switch to `PB4` and the motion sensor to `PB3`. Match `switch_pin` to the wiring and use a separate signal pin for each sensor.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_Broke.png').default} width="60%"/>
@@ -173,7 +173,7 @@ The diagrams show a single runout switch wired to `PB6` on V1.0 or `PB3` on V1.1
 
 Match `5V`, data and `GND`. Connect the data wire to the input end of the strip.
 
-<Tabs groupId="ebb-gen1-layout">
+<Tabs groupId="ebb-36-gen1-layout" queryString="layout">
     <TabItem value="v1-1-v1-2" label="V1.1 / V1.2" default>
 
         <ImageView src={require('@site/docs/board-docs/ebb-series/ebb-36/img/G0B1/EBB_G0B1_RGB.png').default} width="60%"/>

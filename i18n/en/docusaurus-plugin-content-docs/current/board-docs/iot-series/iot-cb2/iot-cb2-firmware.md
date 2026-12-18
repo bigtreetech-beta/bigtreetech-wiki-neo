@@ -49,13 +49,16 @@ CB2 System image [CB2/releases](https://github.com/bigtreetech/CB2/releases)
             <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System3.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="cb2-emmc" label="Using eMMC">
+
         :::info
 
         We can write the system to eMMC using either the `Computer (Windows) Flashing` or `SD Card Flashing` steps. Just choose a way that suits you.
 
         :::
-        <Tabs groupId="emmc-write">
+
+        <Tabs groupId="emmc-write" queryString="emmc-method">
             <TabItem value="emmc-windows" label="Computer (Windows) Flashing" default>
+
                 :::note
 
                 Do not insert a Micro SD card into the device.
@@ -83,7 +86,7 @@ CB2 System image [CB2/releases](https://github.com/bigtreetech/CB2/releases)
                     3. All content in eMMC can be erased through software
 
                 4. If the device is identified as a UMS device, refer to the `UMS` steps below. If it is identified as a LOADER device, refer to the `LOADER` steps below.
-                <Tabs groupId="device-mode">
+                <Tabs groupId="device-mode" queryString="device-mode">
                     <TabItem value="ums-mode" label="UMS" default>
                         Refer to the steps in `Write system`->`Using SD Card` and use balenaEtcher software to write the system
                     </TabItem>
@@ -216,12 +219,12 @@ If your hardware is the eMMC version and you have previously written the system 
 
 :::
 
-<Tabs groupId="emmc-write">
+<Tabs groupId="emmc-write" queryString="emmc-method">
     <TabItem value="emmc-windows" label="Using Computer to Erase (Windows)" default>
         1. Refer to the steps in `Write system`->`Using eMMC`->`Computer (Windows) Flashing`, connect the device to the computer.
 
         2. If the device is identified as a UMS device, refer to the `UMS` steps below. If it is identified as a LOADER device, refer to the `LOADER` steps below.
-        <Tabs groupId="device-mode">
+        <Tabs groupId="device-mode" queryString="device-mode">
             <TabItem value="ums-mode" label="UMS (Windows)" default>
                 Install [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) software to format UMS devices for eMMC.
 
@@ -230,6 +233,7 @@ If your hardware is the eMMC version and you have previously written the system 
                 Please do not directly use the formatting function provided by the Windows system, as it cannot completely erase the data in eMMC
 
                 :::
+
             </TabItem>
             <TabItem value="loader-mode" label="LOADER">
                 1. Refer to the steps in `Computer (Windows) Flashing`->`LOADER`, download RKDevTool, install the driver, identify the device as a LOADER device.
@@ -312,7 +316,7 @@ overlays=dsi mcp2515 i2c1
     :::info
 
     You can only select one screen; you cannot use multiple screens at the same time.
-    
+
     :::
 
 3. Configure KlipperScreen by opening the `system.cfg` file in the BOOT partition and setting the screen type `ks_src` and rotation angle `ks_angle`.
@@ -347,7 +351,7 @@ custom_flags: --format=UYVY # The current system CSI camera does not support the
 
     <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System23.webp').default} width="60%"/>
 
-2. Locate your Bluetooth device—for example, my Bluetooth device is named “HONOR xSport PRO”—and find the corresponding Bluetooth MAC ID in the device list, as shown in the image below.
+2. Locate your Bluetooth device—for example, my Bluetooth device is named "HONOR xSport PRO"—and find the corresponding Bluetooth MAC ID in the device list, as shown in the image below.
 
     <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System24.webp').default} width="60%"/>
 
@@ -396,7 +400,7 @@ Check the corresponding sound card, as shown in the figure below: (As shown in t
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System29.webp').default} width="60%"/>
 
 ```shll
-amixer -c 0 contents # 0 refers to the “card 0” identified by the `aplay -l` command mentioned above
+amixer -c 0 contents # 0 refers to the "card 0" identified by the `aplay -l` command mentioned above
 ```
 
 View the playback and recording channel settings, as shown in the figure below:
@@ -419,7 +423,7 @@ Set the recording channel as shown in the figure below
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System32.webp').default} width="60%"/>
 
-Enter the following command to play the audio file: Replace “xxx” with the directory containing the audio file and “xxxxx.wav” with the actual filename.
+Enter the following command to play the audio file: Replace "xxx" with the directory containing the audio file and "xxxxx.wav" with the actual filename.
 
 ```shell
 aplay -D plughw:0,0 /xxx/xxxxx.wav
@@ -445,7 +449,7 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
 3. Once the device connects to Wi-Fi or an Ethernet cable, it will be automatically assigned an IP address.
 
-4. Go to the router's management interface and locate the device’s IP address (which should be `BIGTREETECH-CB2`/`BTT-CB2`).
+4. Go to the router's management interface and locate the device's IP address (which should be `BIGTREETECH-CB2`/`BTT-CB2`).
 
     <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System33.webp').default} width="60%"/>
 
