@@ -13,7 +13,7 @@ import rehypeKatex from 'rehype-katex';
 const productNames = new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
 
 const config: Config = {
-  title: 'Bigtreetech WiKi NEO',
+  title: 'BIGTREETECH WiKi NEO',
   tagline: 'WiKi 试运行中...',
   favicon: 'img/favicon.ico',
 
@@ -163,9 +163,9 @@ const config: Config = {
       defaultMode: 'dark',
     },
     navbar: {
-      title: 'Bigtreetech Wiki',
+      title: 'BIGTREETECH Wiki',
       logo: {
-        alt: 'bigtreetech-logo',
+        alt: 'BIGTREETECH logo',
         src: 'img/logo.svg',
       },
       items: [

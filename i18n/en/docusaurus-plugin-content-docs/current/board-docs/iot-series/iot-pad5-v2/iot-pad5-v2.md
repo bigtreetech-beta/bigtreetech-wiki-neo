@@ -37,7 +37,7 @@ The BIGTREETECH Pad5 V2.0 is an expansion display board compatible with CM-serie
 
 ## Product Features
 
-| Specification                      | Bigtreetech Pad5 V2.0                                                                                                    |
+| Specification                      | BIGTREETECH Pad5 V2.0                                                                                                    |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Display Size                       | 121.1mm × 75.9mm                                                                                                         |
 | Screen                             | 5-inch 800 × 480 capacitive touchscreen                                                                                  |

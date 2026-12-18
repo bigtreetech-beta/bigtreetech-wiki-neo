@@ -37,7 +37,7 @@ BIGTREETECH Pad5 V2.0是深圳必趣创新科技有限公司推出的一款搭�
 
 ## 硬件规格
 
-| Specification    | Bigtreetech Pad5 v2.0              |
+| Specification    | BIGTREETECH Pad5 v2.0              |
 | ---------------- | ---------------------------------- |
 | 屏幕尺寸         | 121.1mm*75.9mm |
 | 屏幕参数         | 5寸 800x480 带电容触摸屏                           |

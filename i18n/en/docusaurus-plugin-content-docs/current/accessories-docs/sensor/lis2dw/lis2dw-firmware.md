@@ -45,7 +45,7 @@ make flash FLASH_DEVICE=2e8a:0003
 ## 配置 Klipper
 
 ``` klipper_cfg title="printer.cfg"
-# This file contains common pin mappings for the bigtreetech lis2dw v1.0
+# This file contains common pin mappings for the BIGTREETECH lis2dw v1.0
 # To use this config, the firmware should be compiled for the
 # RP2040 with "USB"
 # The micro-controller will be used to control the components on the nozzle.
