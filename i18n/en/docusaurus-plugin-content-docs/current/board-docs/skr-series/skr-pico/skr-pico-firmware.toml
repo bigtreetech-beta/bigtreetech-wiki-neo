@@ -67,56 +67,56 @@ Use these pin assignments as examples. Merge only the sections you need without 
 '''
 
 [[block]]
-key = "2172699d3a4832f0"
+key = "4c0948e30c037e67"
 type = "list"
 composite = true
 origin = '''
-{{2172699d3a4832f0-ad0a2a08541471e3}}
-{{2172699d3a4832f0-d84af56d23ba9d0d}}
-{{2172699d3a4832f0-83c926334aeeb529}}
-{{2172699d3a4832f0-65dbe54bd49eaf8f}}
+{{4c0948e30c037e67-49335f8081970bb8}}
+{{4c0948e30c037e67-d84af56d23ba9d0d}}
+{{4c0948e30c037e67-83c926334aeeb529}}
+{{4c0948e30c037e67-65dbe54bd49eaf8f}}
 '''
 translate = '''
-{{2172699d3a4832f0-ad0a2a08541471e3}}
-{{2172699d3a4832f0-d84af56d23ba9d0d}}
-{{2172699d3a4832f0-83c926334aeeb529}}
-{{2172699d3a4832f0-65dbe54bd49eaf8f}}
+{{4c0948e30c037e67-49335f8081970bb8}}
+{{4c0948e30c037e67-d84af56d23ba9d0d}}
+{{4c0948e30c037e67-83c926334aeeb529}}
+{{4c0948e30c037e67-65dbe54bd49eaf8f}}
 '''
 
 [[block]]
-key = "2172699d3a4832f0-ad0a2a08541471e3"
+key = "4c0948e30c037e67-49335f8081970bb8"
 type = "listItem"
 composite = true
 origin = '''
-- {{2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911}}
+- {{4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0}}
 '''
 translate = '''
-- {{2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911}}
+- {{4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0}}
 '''
 
 [[block]]
-key = "2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911"
+key = "4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0"
 type = "paragraph"
 origin = '''
-示例使用 USB 和机械限位开关。将 `serial` 替换为 `ls /dev/serial/by-id/` 返回的路径。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
+示例使用 USB 和机械限位开关。在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
 '''
 translate = '''
-This example uses USB and mechanical endstops. Replace `serial` with the path from `ls /dev/serial/by-id/`. For UART, keep only the actual host UART path and disable the login console on that port.
+This example uses USB and mechanical endstops. Run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board. For UART, keep only the actual host UART path and disable the login console on that port.
 '''
 
 [[block]]
-key = "2172699d3a4832f0-d84af56d23ba9d0d"
+key = "4c0948e30c037e67-d84af56d23ba9d0d"
 type = "listItem"
 composite = true
 origin = '''
-- {{2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1}}
+- {{4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1}}
 '''
 translate = '''
-- {{2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1}}
+- {{4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1}}
 '''
 
 [[block]]
-key = "2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1"
+key = "4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1"
 type = "paragraph"
 origin = '''
 使用无感归零时，按硬件页设置跳线，移除对应轴的 TMC2209 配置中的 `hold_current`。用该轴的 `virtual_endstop` 替换机械限位引脚，启用 `homing_retract_dist: 0` 和对应的 `diag_pin`，再调试 `driver_SGTHRS`。
@@ -126,18 +126,18 @@ For sensorless homing, set the jumpers as shown on the hardware page and remove 
 '''
 
 [[block]]
-key = "2172699d3a4832f0-83c926334aeeb529"
+key = "4c0948e30c037e67-83c926334aeeb529"
 type = "listItem"
 composite = true
 origin = '''
-- {{2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86}}
+- {{4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86}}
 '''
 translate = '''
-- {{2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86}}
+- {{4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86}}
 '''
 
 [[block]]
-key = "2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86"
+key = "4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86"
 type = "paragraph"
 origin = '''
 使用探针归零 Z 轴时，先配置并测试探针，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。
@@ -147,18 +147,18 @@ For Z homing with a probe, configure and test the probe first. Replace `^gpio25`
 '''
 
 [[block]]
-key = "2172699d3a4832f0-65dbe54bd49eaf8f"
+key = "4c0948e30c037e67-65dbe54bd49eaf8f"
 type = "listItem"
 composite = true
 origin = '''
-- {{2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+- {{4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5}}
 '''
 translate = '''
-- {{2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+- {{4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5}}
 '''
 
 [[block]]
-key = "2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5"
+key = "4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5"
 type = "paragraph"
 origin = '''
 两种耗材传感器共用 `GPIO16`，只能启用一种。示例默认使用断料开关。使用智能耗材传感器时，注释掉整个 `[filament_switch_sensor runout_sensor]` 配置段，再取消 `[filament_motion_sensor smart_sensor]` 配置段的注释。

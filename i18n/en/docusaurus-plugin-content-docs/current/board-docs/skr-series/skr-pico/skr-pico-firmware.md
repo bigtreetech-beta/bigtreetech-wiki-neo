@@ -13,7 +13,7 @@ Follow the [RP2040 firmware guide](../skr-firmware-rp2040.md) to build and copy 
 
 Use these pin assignments as examples. Merge only the sections you need without duplicating existing sections. Check travel limits, motor direction and current, sensor types, PID settings and temperature limits against your printer.
 
-- This example uses USB and mechanical endstops. Replace `serial` with the path from `ls /dev/serial/by-id/`. For UART, keep only the actual host UART path and disable the login console on that port.
+- This example uses USB and mechanical endstops. Run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board. For UART, keep only the actual host UART path and disable the login console on that port.
 - For sensorless homing, set the jumpers as shown on the hardware page and remove `hold_current` from the TMC2209 section for that axis. Replace the mechanical endstop pin with the corresponding `virtual_endstop`, enable `homing_retract_dist: 0` and the matching `diag_pin`, then tune `driver_SGTHRS`.
 - For Z homing with a probe, configure and test the probe first. Replace `^gpio25` with `probe:z_virtual_endstop`, remove `position_endstop` and configure a safe homing position.
 - Both filament sensors use `GPIO16`. Enable only one at a time. The example uses a runout switch by default. To use a smart filament sensor, comment out the entire `[filament_switch_sensor runout_sensor]` section and uncomment the entire `[filament_motion_sensor smart_sensor]` section.

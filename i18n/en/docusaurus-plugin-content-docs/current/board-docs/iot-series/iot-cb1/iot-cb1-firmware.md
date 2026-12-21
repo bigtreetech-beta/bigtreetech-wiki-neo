@@ -58,7 +58,9 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
         <Tabs groupId="emmc-usage">
             <TabItem value="emmc-balena-etcher" label="balenaEtcher Flashing" default>
-                1. Download [sunxi-fel](https://github.com/bigtreetech/sunxi-tools) and [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) to the same directory on Windows or Linux.
+                Choose the tool that matches the operating system and CPU architecture of the computer you use for flashing. The repository provides builds for Windows and for Linux on `armhf` and `aarch64`. For `x86_64` Linux, switch to the "SD Card Flashing" tab.
+
+                1. Download [sunxi-fel](https://github.com/bigtreetech/sunxi-tools) and [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) to the same directory.
 
                 2. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
 
@@ -96,11 +98,13 @@ Writing the image overwrites the target drive. Back up your files and check the 
                         </TabItem>
                         <TabItem value="linux-armhf" label="linux-armhf system">
                             ```shell
+                            chmod +x sunxi-fel-armhf
                             sudo ./sunxi-fel-armhf -v ver
                             ```
                         </TabItem>
                         <TabItem value="linux-aarch64" label="linux-aarch64 system">
                             ```shell
+                            chmod +x sunxi-fel-aarch64
                             sudo ./sunxi-fel-aarch64 -v ver
                             ```
                         </TabItem>

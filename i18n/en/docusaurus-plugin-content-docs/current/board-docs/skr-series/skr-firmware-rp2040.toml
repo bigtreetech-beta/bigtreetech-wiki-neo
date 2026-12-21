@@ -105,35 +105,45 @@ translate = '''
 '''
 
 [[block]]
-key = "b03269967cb50f98"
+key = "dc36f5f4fdc9d53f"
+type = "paragraph"
+origin = '''
+若使用另一台电脑烧录，请先通过 SFTP 将上位机上的 `~/klipper/out/klipper.uf2` 下载到该电脑。
+'''
+translate = '''
+If you use a different computer for flashing, use SFTP to download `~/klipper/out/klipper.uf2` from the Klipper host to that computer first.
+'''
+
+[[block]]
+key = "cc5d19f259051b06"
 type = "list"
 composite = true
 origin = '''
-{{b03269967cb50f98-380c748cca98914d}}
-{{b03269967cb50f98-17f100f6b0b35d0d}}
-{{b03269967cb50f98-9d44861f3c861270}}
-{{b03269967cb50f98-9b616deb28c10ac3}}
+{{cc5d19f259051b06-380c748cca98914d}}
+{{cc5d19f259051b06-17f100f6b0b35d0d}}
+{{cc5d19f259051b06-aa042472f0c734f4}}
+{{cc5d19f259051b06-9b616deb28c10ac3}}
 '''
 translate = '''
-{{b03269967cb50f98-380c748cca98914d}}
-{{b03269967cb50f98-17f100f6b0b35d0d}}
-{{b03269967cb50f98-9d44861f3c861270}}
-{{b03269967cb50f98-9b616deb28c10ac3}}
+{{cc5d19f259051b06-380c748cca98914d}}
+{{cc5d19f259051b06-17f100f6b0b35d0d}}
+{{cc5d19f259051b06-aa042472f0c734f4}}
+{{cc5d19f259051b06-9b616deb28c10ac3}}
 '''
 
 [[block]]
-key = "b03269967cb50f98-380c748cca98914d"
+key = "cc5d19f259051b06-380c748cca98914d"
 type = "listItem"
 composite = true
 origin = '''
-1. {{b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a}}
+1. {{cc5d19f259051b06-380c748cca98914d-62fbc5901ab68b9a}}
 '''
 translate = '''
-1. {{b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a}}
+1. {{cc5d19f259051b06-380c748cca98914d-62fbc5901ab68b9a}}
 '''
 
 [[block]]
-key = "b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a"
+key = "cc5d19f259051b06-380c748cca98914d-62fbc5901ab68b9a"
 type = "paragraph"
 origin = '''
 断开主板电源和 USB，短接 BOOT。仅通过 USB 供电时，接上 VUSB 跳线。
@@ -143,18 +153,18 @@ Disconnect board power and USB. Fit the BOOT jumper. Fit the VUSB jumper if powe
 '''
 
 [[block]]
-key = "b03269967cb50f98-17f100f6b0b35d0d"
+key = "cc5d19f259051b06-17f100f6b0b35d0d"
 type = "listItem"
 composite = true
 origin = '''
-2. {{b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f}}
+2. {{cc5d19f259051b06-17f100f6b0b35d0d-8929c4513869438f}}
 '''
 translate = '''
-2. {{b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f}}
+2. {{cc5d19f259051b06-17f100f6b0b35d0d-8929c4513869438f}}
 '''
 
 [[block]]
-key = "b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f"
+key = "cc5d19f259051b06-17f100f6b0b35d0d-8929c4513869438f"
 type = "paragraph"
 origin = '''
 用 USB 数据线连接电脑，按 RESET。电脑应识别到 `RPI-RP2` 移动磁盘。
@@ -164,39 +174,39 @@ Connect the board to the computer with a USB data cable and press RESET. Look fo
 '''
 
 [[block]]
-key = "b03269967cb50f98-9d44861f3c861270"
+key = "cc5d19f259051b06-aa042472f0c734f4"
 type = "listItem"
 composite = true
 origin = '''
-3. {{b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123}}
+3. {{cc5d19f259051b06-aa042472f0c734f4-ffff9d193c82cac2}}
 '''
 translate = '''
-3. {{b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123}}
+3. {{cc5d19f259051b06-aa042472f0c734f4-ffff9d193c82cac2}}
 '''
 
 [[block]]
-key = "b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123"
+key = "cc5d19f259051b06-aa042472f0c734f4-ffff9d193c82cac2"
 type = "paragraph"
 origin = '''
-将 `out/klipper.uf2` 复制到该磁盘。等待写入完成，磁盘会自动断开。
+将 `klipper.uf2` 复制到该磁盘。等待写入完成，磁盘会自动断开。
 '''
 translate = '''
-Copy `out/klipper.uf2` to the drive. Wait for the transfer to finish and the drive to disconnect.
+Copy `klipper.uf2` to the drive. Wait for the transfer to finish and the drive to disconnect.
 '''
 
 [[block]]
-key = "b03269967cb50f98-9b616deb28c10ac3"
+key = "cc5d19f259051b06-9b616deb28c10ac3"
 type = "listItem"
 composite = true
 origin = '''
-4. {{b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00}}
+4. {{cc5d19f259051b06-9b616deb28c10ac3-a77bcfc39fe3aa00}}
 '''
 translate = '''
-4. {{b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00}}
+4. {{cc5d19f259051b06-9b616deb28c10ac3-a77bcfc39fe3aa00}}
 '''
 
 [[block]]
-key = "b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00"
+key = "cc5d19f259051b06-9b616deb28c10ac3-a77bcfc39fe3aa00"
 type = "paragraph"
 origin = '''
 断开 USB，移除 BOOT 跳线，按实际供电方式恢复 VUSB 跳线，再连接上位机并上电。
@@ -216,11 +226,11 @@ translate = '''
 '''
 
 [[block]]
-key = "2298df896d582c33"
+key = "4b30e7fa0abf2262"
 type = "paragraph"
 origin = '''
-USB 固件可用 `ls /dev/serial/by-id/` 确认串口。UART 固件使用上位机的硬件串口，不会生成 USB 串口。
+使用 USB 固件时，在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。UART 固件使用上位机的硬件串口，不会生成 USB 串口。
 '''
 translate = '''
-For USB firmware, check the serial path with `ls /dev/serial/by-id/`. UART firmware uses the host hardware serial port and does not create a USB serial device.
+For USB firmware, run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board. UART firmware uses the host hardware serial port and does not create a USB serial device.
 '''

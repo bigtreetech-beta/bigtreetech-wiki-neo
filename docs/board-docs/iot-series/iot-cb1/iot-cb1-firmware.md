@@ -58,7 +58,9 @@ import TabItem from '@theme/TabItem';
 
         <Tabs groupId="emmc-usage">
             <TabItem value="emmc-balena-etcher" label="balenaEtcher 烧录" default>
-                1. 将 [sunxi-fel 工具](https://github.com/bigtreetech/sunxi-tools) 和 [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) 下载到同一目录。以下步骤适用于 Windows 或 Linux。
+                请按烧录电脑的操作系统和处理器架构选择工具。仓库仅提供 Windows 版和 Linux 的 `armhf` 与 `aarch64` 版本。若电脑运行 `x86_64` Linux，请切换到「microSD 卡烧录」。
+
+                1. 将 [sunxi-fel 工具](https://github.com/bigtreetech/sunxi-tools) 和 [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) 下载到同一目录。
 
                 2. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
 
@@ -96,11 +98,13 @@ import TabItem from '@theme/TabItem';
                         </TabItem>
                         <TabItem value="linux-armhf" label="linux-armhf 系统">
                             ```shell
+                            chmod +x sunxi-fel-armhf
                             sudo ./sunxi-fel-armhf -v ver
                             ```
                         </TabItem>
                         <TabItem value="linux-aarch64" label="linux-aarch64 系统">
                             ```shell
+                            chmod +x sunxi-fel-aarch64
                             sudo ./sunxi-fel-aarch64 -v ver
                             ```
                         </TabItem>

@@ -13,7 +13,7 @@ description: SKR Pico 固件配置
 
 以下为引脚示例。只合并实际接线所需的配置段，不要重复添加已有配置段。按打印机实际结构核对运动范围，电机方向和电流，温度传感器型号，PID 参数及温度限制。
 
-- 示例使用 USB 和机械限位开关。将 `serial` 替换为 `ls /dev/serial/by-id/` 返回的路径。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
+- 示例使用 USB 和机械限位开关。在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
 - 使用无感归零时，按硬件页设置跳线，移除对应轴的 TMC2209 配置中的 `hold_current`。用该轴的 `virtual_endstop` 替换机械限位引脚，启用 `homing_retract_dist: 0` 和对应的 `diag_pin`，再调试 `driver_SGTHRS`。
 - 使用探针归零 Z 轴时，先配置并测试探针，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。
 - 两种耗材传感器共用 `GPIO16`，只能启用一种。示例默认使用断料开关。使用智能耗材传感器时，注释掉整个 `[filament_switch_sensor runout_sensor]` 配置段，再取消 `[filament_motion_sensor smart_sensor]` 配置段的注释。

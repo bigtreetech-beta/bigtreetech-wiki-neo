@@ -35,7 +35,9 @@ Press `Q` to exit, press `Y` to save, then run `make`.
 
 ## Flashing the Firmware {/* #flash-firmware */}
 
-1. Copy `out/klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
+If the card reader is connected to a different computer, use SFTP to download `~/klipper/out/klipper.bin` from the Klipper host to that computer first.
+
+1. Copy `klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
 2. Power off the board, insert the card and leave BOOT open or released. Power on and wait for the update to finish.
 3. Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchanged, check the card format, file name and bootloader offset.
 
@@ -53,5 +55,5 @@ After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the
 
 ## Verify the connection
 
-- USB serial firmware: Run `ls /dev/serial/by-id/` and set `serial` in `[mcu]` to the actual path.
+- USB serial firmware: Run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board.
 - CAN bridge firmware: Connect and terminate the CAN bus. Follow [CAN setup](../ebb-series/ebb-can.mdx#can0) to configure `can0` and `txqueuelen 1024`. Find the mainboard UUID and set `canbus_uuid` in `[mcu]`. Omit `serial`.

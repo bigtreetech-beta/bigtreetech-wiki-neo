@@ -35,7 +35,9 @@ Octopus Pro V1.0 使用 STM32F429 时，选择 `STM32F429` 和 `8 MHz crystal`�
 
 ## 写入固件
 
-1. 将 `out/klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。确认文件名没有重复的扩展名。
+若读卡器连接的是另一台电脑，请先通过 SFTP 将上位机上的 `~/klipper/out/klipper.bin` 下载到该电脑。
+
+1. 将 `klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。确认文件名没有重复的扩展名。
 2. 主板断电后插入卡，确认 BOOT 未短接且未按下，重新上电并等待更新完成。
 3. 断电取卡，确认文件已改名为 `FIRMWARE.CUR`。若文件名未变，检查卡格式，文件名和引导程序偏移量。
 
@@ -53,5 +55,5 @@ make flash FLASH_DEVICE=0483:df11
 
 ## 确认连接
 
-- USB 串口固件：执行 `ls /dev/serial/by-id/`，将实际路径填入 `[mcu]` 的 `serial`。
+- USB 串口固件：在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。
 - CAN 桥接固件：连接 CAN 总线并在两端接入终端电阻，按 [CAN 配置](../ebb-series/ebb-can.mdx#can0) 设置 `can0` 和 `txqueuelen 1024`，查询主板 UUID，填入 `[mcu]` 的 `canbus_uuid`。不要同时填写 `serial`。
