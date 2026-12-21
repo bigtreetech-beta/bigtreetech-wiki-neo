@@ -1,10 +1,9 @@
 ---
 sidebar_position: 2
+description: Octopus Max EZ Hardware
 ---
 
-# Octopus Max EZ Hardware Features
-
-Max EZ Hardware Details
+# Octopus Max EZ Hardware
 
 {/* import lib start */}
 
@@ -13,148 +12,117 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+:::warning[Disconnect power before wiring]
+
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
+
+:::
+
 ## Dimensions
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-size-v1.png').default}
-    alt="max ez size" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-v1-0-dimensions.webp').default} width="80%"/>
 
 ## Pinout
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-pinout-v1.png').default}
-    alt="max ez pinout" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-v1-0-pinout.webp').default} width="100%"/>
 
-## Hardware Features and Specifications
+## Hardware configuration {/* #hardware-features-and-specifications */}
 
-### Powered via USB Port
+### USB power {/* #powered-via-usb-port */}
 
-When the Octopus Max EZ is powered on, the red LED `D32` on the left side of the MCU will light up, indicating that the power is on. When powering the board using only `USB` or via `USB`, insert the jumper cap into `VUSB`.
+The red D32 LED to the left of the MCU lights up when power is present. Fit the `VUSB` jumper for USB-only power.
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware1.png').default}
-    alt="max ez vusb" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-usb-power.webp').default} width="70%"/>
 
-### EZ Drive Mode Configuration
+### EZ drive mode configuration
 
-Configure directly via firmware; no need to manually select jumper caps.
+Set the driver communication mode in firmware. No mode jumper is needed.
 
-### TMC Driver DIAG PIN (Sensorless Homing)
+### TMC driver DIAG pin (sensorless homing)
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware2.png').default}
-    alt="max ez tmc" width="70%"
-/>
+Fit the DIAG jumper for each axis using sensorless homing. Remove it when using a mechanical endstop.
 
-### Driver Power Supply
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-tmc-diag.webp').default} width="70%"/>
 
-<Tabs groupId="maxez-v">
-    <TabItem value="VBB" label="Max EZ VBB" default>
-        When using `VBB` for power, the source is the motherboard's `Power` input. The maximum voltage is `24V`.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-vbb.png').default}
-            alt="max ez vbb" width="70%"
-        />
+### Motor power {/* #driver-power-supply */}
+
+Set each jumper for the voltage rating of the installed driver. Use the high-voltage input only with compatible drivers.
+
+<Tabs groupId="max-ez-power">
+    <TabItem value="vbb" label="VBB" default>
+
+        Uses the main power input, up to 24 V.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-vbb.webp').default} width="65%"/>
+
     </TabItem>
-    <TabItem value="high-oltage" label="Max EZ High Voltage">
-        When using `High Voltage` for power supply, the source is the motherboard's `Motor Power` input. The maximum voltage is `56V`. Be sure to observe the driver’s maximum voltage range.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-hv.png').default}
-            alt="max ez high voltage" width="70%"
-        />
+    <TabItem value="high-voltage" label="Motor Power">
+
+        Uses the motor power input, up to 56 V.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-hv.webp').default} width="65%"/>
+
     </TabItem>
 </Tabs>
 
-### Fan Voltage Selection
+### Fan voltage {/* #fan-voltage-selection */}
 
-:::warning
+Select 5 V, 12 V or 24 V to match the fan rating. `MFAN` and `FAN6` share `VFAN6`, so use fans with the same voltage rating.
 
-Before selecting a voltage, be sure to check the fan's maximum voltage. Excessively high voltage may damage the fan.111
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-fan-voltage.webp').default} width="70%"/>
 
-:::
+### Thermistor jumpers {/* #100k-ntc-or-pt1000-jumper-configuration */}
 
-Use jumpers to set the output voltage to `5V`, `12V`, or `24V`. (Note that `MFAN` and `FAN6` share the `VFAN6` power supply.)
+- 100K NTC: Leave the corresponding jumper open. TH0 through TH3 use a $4.7\,\mathrm{k\Omega}$ (0.1%) pull-up by default.
+- PT1000: Fit the corresponding jumper to add a $4.12\,\mathrm{k\Omega}$ (0.1%) resistor in parallel. The effective pull-up is about $2.2\,\mathrm{k\Omega}$. This method is less accurate than a MAX31865.
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware5.png').default}
-    alt="max ez fan" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-thermistor-jumpers.webp').default} width="70%"/>
 
-### 100K NTC or PT1000 Jumper Configuration
+### BLTouch {/* #bltouch-wiring */}
 
-When using a 100K NTC, no jumper is required, and the pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are **4.7K 0.1%**. When using a `PT1000`, you must connect the pins shown in the figure below using jumpers and connect **4.12K 0.1%** resistors in parallel; the pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are **2.2K**.
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-bltouch.webp').default} width="70%"/>
 
-:::info
+### Automatic power-off (Relay V1.2) {/* #automatic-power-off-module-v12-wiring */}
 
-This method of connecting a PT1000 results in much lower temperature reading accuracy than the `MAX31865`.
+Disconnect mains power before wiring.
 
-:::
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-relay.webp').default} width="70%"/>
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware6.png').default}
-    alt="max ez ntc" width="70%"
-/>
+### MINI12864 / TFT {/* #mini12864--tft-screen */}
 
-### BLTouch Wiring
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-mini12864-tft.webp').default} width="70%"/>
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware7.png').default}
-    alt="max ez bltouch" width="70%"
-/>
+### NeoPixel
 
-### Automatic Power-Off Module (v1.2) Wiring
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-neopixel.webp').default} width="70%"/>
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware8.png').default}
-    alt="max ez auto power" width="70%"
-/>
+### Filament sensor {/* #filament-sensors */}
 
-### MINI12864 / TFT Screen
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-filament-sensor.webp').default} width="70%"/>
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware9.png').default}
-    alt="max ez screen" width="70%"
-/>
+### Proximity switch
 
-### Neopixel
-
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware10.png').default}
-    alt="max ez Neopixel" width="70%"
-/>
-
-### Filament Sensors
-
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware11.png').default}
-    alt="max ez Filament sensor" width="70%"
-/>
-
-### Proximity Switch
+Set the jumper for the sensor output type. The diagrams show a 24 V supply.
 
 <Tabs groupId="maxez-pro-switch">
-    <TabItem value="VBB" label="Normally Open NPN Proximity Switch" default>
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware12.png').default}
-            alt="max ez npn" width="70%"
-        />
+    <TabItem value="npn" label="NPN" default>
+
+        Normally open NPN example. Leave the jumper open.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-npn-probe.webp').default} width="70%"/>
+
     </TabItem>
-    <TabItem value="high-oltage" label="Normally Closed PNP Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware13.png').default}
-            alt="max ez pnp" width="70%"
-        />
+    <TabItem value="pnp" label="PNP">
+
+        Normally closed PNP example. Fit the jumper.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-pnp-probe.webp').default} width="70%"/>
+
     </TabItem>
 </Tabs>
 
-### 4-Pin PWM Fan or Water Cooling
+### Four-wire PWM fans and liquid cooling {/* #4-pin-pwm-fan-or-water-cooling */}
 
-Below are the wiring instructions for a 12V system.
+The example uses a 12 V supply.
 
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware14.png').default}
-    alt="max ez pnp" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-pwm-fan.webp').default} width="70%"/>

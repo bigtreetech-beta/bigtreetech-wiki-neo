@@ -1,67 +1,34 @@
 [metadata]
 
 [[block]]
-key = "edb066065a032166"
+key = "cf5def7e6b32cada"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
+description: Octopus Max EZ 固件配置
 ---
 '''
 translate = '''
 ---
 sidebar_position: 3
+description: Octopus Max EZ Firmware
 ---
 '''
 
 [[block]]
 key = "e69640eab095221b"
+type = "heading"
 origin = '''
 # Octopus Max EZ 固件配置
 '''
 translate = '''
-# Octopus Max EZ Firmware Configuration
-'''
-
-[[block]]
-key = "e3c2ca4a89b36495"
-origin = '''
-Max EZ 固件配置
-'''
-translate = '''
-Max EZ Firmware Configuration
-'''
-
-[[block]]
-key = "9e2c16dcc92bf7ce"
-origin = '''
-{/* import lib start */}
-'''
-translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "160e2c82fbaef13c"
-origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
+# Octopus Max EZ Firmware
 '''
 
 [[block]]
 key = "b074dcb202d66003"
+type = "heading"
 origin = '''
 ## Klipper
 '''
@@ -71,38 +38,72 @@ translate = '''
 
 [[block]]
 key = "a23e4e2bb1f793c4"
+type = "heading"
 origin = '''
 ### 写入 Klipper 固件
 '''
 translate = '''
-### Flashing the Klipper Firmware
+### Flash Klipper {/* #flashing-the-klipper-firmware */}
 '''
 
 [[block]]
-key = "b6813dcd86565787"
+key = "a50c64d73a2fbf07"
+type = "paragraph"
 origin = '''
-Octopus Max EZ 写入 Klipper 固件参考 [Octopus 系列固件 (STM32H723)](../octopus-firmware-h723.md)
+按 [STM32H723 固件教程](../octopus-firmware-h723.md) 编译和刷写。出厂引导程序偏移量为 128 KiB，晶振为 25 MHz。
 '''
 translate = '''
-Octopus Max EZ Klipper Firmware Reference [Octopus Series Firmware (STM32H723)](../octopus-firmware-h723.md)
+Follow the [STM32H723 firmware guide](../octopus-firmware-h723.md). Use the factory 128 KiB bootloader offset and 25 MHz crystal.
 '''
 
 [[block]]
 key = "b0cfbdebee6191ee"
+type = "heading"
 origin = '''
 ### Klipper 配置文件参考
 '''
 translate = '''
-### Klipper Configuration File Reference
+### Klipper configuration reference {/* #klipper-configuration-file-reference */}
 '''
 
 [[block]]
-key = "0d37719931019ba1"
+key = "3b4604b0d7680c68"
+type = "paragraph"
 origin = '''
-``` klipper_cfg title="printer.cfg"
+USB 串口连接时，删除 `canbus_uuid` 行，取消 `serial` 行的注释并填入实际路径。使用 CAN 时，将示例 UUID 替换为主板的 UUID。
+'''
+translate = '''
+For USB serial, remove the `canbus_uuid` line, uncomment `serial` and enter the actual path. For CAN, replace the sample UUID with the mainboard UUID.
+'''
+
+[[block]]
+key = "d85109a8aaece034"
+type = "paragraph"
+origin = '''
+以下为引脚示例。只合并实际接线所需的配置段，不要重复添加已有配置段。按打印机实际结构核对运动范围，电机方向和电流，温度传感器型号，PID 参数及温度限制。
+'''
+translate = '''
+Use these pin assignments as examples. Merge only the sections you need without duplicating existing sections. Check travel limits, motor direction and current, sensor types, PID settings and temperature limits against your printer.
+'''
+
+[[block]]
+key = "86036e280a10f06c"
+type = "paragraph"
+origin = '''
+使用 PT1000 时，先按硬件页设置对应跳线，再将该通道设为 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
+'''
+translate = '''
+For a PT1000, set the jumper as shown on the hardware page, then set `sensor_type: PT1000` and `pullup_resistor: 2200` for that channel.
+'''
+
+[[block]]
+key = "e8597b4f95b9ba72"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
-# serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
+; serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
 
 [printer]
 kinematics: cartesian
@@ -111,7 +112,7 @@ max_accel: 3000
 max_z_velocity: 5
 max_z_accel: 100
 
-# Motor-1
+; Motor-1
 [stepper_x]
 step_pin: PC13
 dir_pin: PC14
@@ -123,7 +124,7 @@ position_endstop: 0
 position_max: 200
 homing_speed: 50
 
-# Motor-2
+; Motor-2
 [stepper_y]
 step_pin: PE4
 dir_pin: PE5
@@ -135,7 +136,7 @@ position_endstop: 0
 position_max: 200
 homing_speed: 50
 
-# Motor-3
+; Motor-3
 [stepper_z]
 step_pin: PE1
 dir_pin: PE0
@@ -146,17 +147,17 @@ endstop_pin: PF4
 position_endstop: 0.5
 position_max: 200
 
-# Motor-4
-# The Octopus only has 4 heater outputs which leaves an extra stepper
-# This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-# or other accesory such as an MMU
-# [stepper_]
-# step_pin: PB8
-# dir_pin: PB9
-# enable_pin: PB7
-# endstop_pin: PF3
+; Motor-4
+; The Octopus only has 4 heater outputs which leaves an extra stepper
+; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
+; or other accessory such as an MMU
+; [stepper_]
+; step_pin: PB8
+; dir_pin: PB9
+; enable_pin: PB7
+; endstop_pin: PF3
 
-# Motor-5
+; Motor-5
 [extruder]
 step_pin: PB5
 dir_pin: PB4
@@ -175,47 +176,47 @@ pid_Kd: 114
 min_temp: 0
 max_temp: 250
 
-# [filament_switch_sensor material_0]
-# switch_pin: PF1
+; [filament_switch_sensor material_0]
+; switch_pin: PF1
 
-# Motor-6
-# [extruder1]
-# step_pin: PG15
-# dir_pin: PB3
-# enable_pin: !PD5
-# heater_pin: PA0 # HE1
-# sensor_pin: PC5 # T1
+; Motor-6
+; [extruder1]
+; step_pin: PG15
+; dir_pin: PB3
+; enable_pin: !PD5
+; heater_pin: PA0 # HE1
+; sensor_pin: PC5 # T1
 
-# [filament_switch_sensor material_1]
-# switch_pin: PC15
+; [filament_switch_sensor material_1]
+; switch_pin: PC15
 
-# Motor-7
-# [extruder2]
-# step_pin: PD3
-# dir_pin: PD2
-# enable_pin: !PD4
-# heater_pin: PF9 # HE2
-# sensor_pin: PC4 # T2
+; Motor-7
+; [extruder2]
+; step_pin: PD3
+; dir_pin: PD2
+; enable_pin: !PD4
+; heater_pin: PF9 # HE2
+; sensor_pin: PC4 # T2
 
-# Motor-8
-# [extruder3]
-# step_pin: PA10
-# dir_pin: PA9
-# enable_pin: !PA15
-# heater_pin: PF7 # HE3
-# sensor_pin: PA7 # T3
+; Motor-8
+; [extruder3]
+; step_pin: PA10
+; dir_pin: PA9
+; enable_pin: !PA15
+; heater_pin: PF7 # HE3
+; sensor_pin: PA7 # T3
 
-# Motor-9
-# [extruder4]
-# step_pin: PA8
-# dir_pin: PC7
-# enable_pin: !PC9
+; Motor-9
+; [extruder4]
+; step_pin: PA8
+; dir_pin: PC7
+; enable_pin: !PC9
 
-# Motor-10
-# [extruder5]
-# step_pin: PG6
-# dir_pin: PC6
-# enable_pin: !PC8
+; Motor-10
+; [extruder5]
+; step_pin: PG6
+; dir_pin: PC6
+; enable_pin: !PC8
 
 [heater_bed]
 heater_pin: PF5
@@ -228,205 +229,205 @@ max_temp: 130
 [fan]
 pin: PA6
 
-# [heater_fan fan1]
-# pin: PA5
+; [heater_fan fan1]
+; pin: PA5
 
-# [heater_fan fan2]
-# pin: PA4
+; [heater_fan fan2]
+; pin: PA4
 
-# [heater_fan fan3]
-# pin: PA3
+; [heater_fan fan3]
+; pin: PA3
 
-# [heater_fan fan4]
-# pin: PA1
-# tachometer_pin: PC3
+; [heater_fan fan4]
+; pin: PA1
+; tachometer_pin: PC3
 
-# [heater_fan fan5]
-# pin: PF8
-# tachometer_pin: PC1
+; [heater_fan fan5]
+; pin: PF8
+; tachometer_pin: PC1
 
-# [heater_fan fan6]
-# pin: PA2
-# tachometer_pin: PC2
+; [heater_fan fan6]
+; pin: PA2
+; tachometer_pin: PC2
 
-########################################
-# TMC2209 configuration
-########################################
+;#######################################
+; TMC2209 configuration
+;#######################################
 
-# [tmc2209 stepper_x]
-# uart_pin: PG14
-# diag_pin: PF0
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_x]
+; uart_pin: PG14
+; diag_pin: PF0
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_y]
-# uart_pin: PG13
-# diag_pin: PF2
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_y]
+; uart_pin: PG13
+; diag_pin: PF2
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_z]
-# uart_pin: PG12
-# diag_pin: PF4
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_z]
+; uart_pin: PG12
+; diag_pin: PF4
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_]
-# uart_pin: PG11
-# diag_pin: PF3
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_]
+; uart_pin: PG11
+; diag_pin: PF3
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder]
-# uart_pin: PG10
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder]
+; uart_pin: PG10
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder1]
-# uart_pin: PG9
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder1]
+; uart_pin: PG9
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder2]
-# uart_pin: PD7
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder2]
+; uart_pin: PD7
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder3]
-# uart_pin: PD6
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder3]
+; uart_pin: PD6
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder4]
-# uart_pin: PG8
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder4]
+; uart_pin: PG8
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder5]
-# uart_pin: PG7
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder5]
+; uart_pin: PG7
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-########################################
-# TMC2130 configuration
-########################################
+;#######################################
+; TMC2130 configuration
+;#######################################
 
-# [tmc2130 stepper_x]
-# cs_pin: PG14
-# spi_bus: spi4
-# diag1_pin: PF0
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_x]
+; cs_pin: PG14
+; spi_bus: spi4
+; diag1_pin: PF0
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_y]
-# cs_pin: PG13
-# spi_bus: spi4
-# diag1_pin: PF2
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_y]
+; cs_pin: PG13
+; spi_bus: spi4
+; diag1_pin: PF2
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_z]
-# cs_pin: PG12
-# spi_bus: spi4
-# diag1_pin: PF4
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_z]
+; cs_pin: PG12
+; spi_bus: spi4
+; diag1_pin: PF4
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_]
-# cs_pin: PG11
-# spi_bus: spi4
-# diag1_pin: PF3
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_]
+; cs_pin: PG11
+; spi_bus: spi4
+; diag1_pin: PF3
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder]
-# cs_pin: PG10
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder]
+; cs_pin: PG10
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder1]
-# cs_pin: PG9
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder1]
+; cs_pin: PG9
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder2]
-# cs_pin: PD7
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder2]
+; cs_pin: PD7
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder3]
-# cs_pin: PD6
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder3]
+; cs_pin: PD6
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder4]
-# cs_pin: PG8
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder4]
+; cs_pin: PG8
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-#[tmc2130 extruder5]
-#cs_pin: PG7
-#spi_bus: spi4
-#run_current: 0.800
-#stealthchop_threshold: 999999
+;[tmc2130 extruder5]
+;cs_pin: PG7
+;spi_bus: spi4
+;run_current: 0.800
+;stealthchop_threshold: 999999
 
 [board_pins]
 aliases:
-    # FPC header, Aliases EXP1 & EXP2 for mini12864
+    ; FPC header, Aliases EXP1 & EXP2 for mini12864
     EXP1_1=PG2, EXP1_2=PD15,
     EXP1_3=PD14, EXP1_4=PD13,
     EXP1_5=PD12, EXP1_6=PD11,
     EXP1_7=PD10, EXP1_8=PE15,
     EXP1_9=<GND>, EXP1_10=<5V>,
 
-    # EXP2 header
+    ; EXP2 header
     EXP2_1=PE13, EXP2_2=PE12,
     EXP2_3=PG5, EXP2_4=PE11,
     EXP2_5=PG4, EXP2_6=PE14,
     EXP2_7=PG3, EXP2_8=<RST>,
     EXP2_9=<GND>, EXP2_10=<NC>
 
-# See the sample-lcd.cfg file for definitions of common LCD displays.
+; See the sample-lcd.cfg file for definitions of common LCD displays.
 
-# [bltouch]
-# sensor_pin: PB15
-# control_pin: PB14
+; [bltouch]
+; sensor_pin: ^PB15
+; control_pin: PB14
 
-# Proximity switch
-# [probe]
-# pin: PF11
+; Proximity switch
+; [probe]
+; pin: PF11
 
-# [output_pin ps_on_pin]
-# pin: PF13
+; [output_pin ps_on_pin]
+; pin: PF13
 
-# [output_pin pf12_pin]
-# pin: PF12
+; [output_pin pf12_pin]
+; pin: PF12
 
-# [neopixel my_neopixel_1]
-# pin: PE10
+; [neopixel my_neopixel_1]
+; pin: PE10
 
-# [neopixel my_neopixel_2]
-# pin: PE9
+; [neopixel my_neopixel_2]
+; pin: PE9
 
-# [hall_filament_width_sensor]
-# adc1: PC0
-# adc2: PF10
+; [hall_filament_width_sensor]
+; adc1: PC0
+; adc2: PF10
 
-# [adxl345]
-# cs_pin: PF14
-# spi_bus: spi4
+; [adxl345]
+; cs_pin: PF14
+; spi_bus: spi4
 ```
 '''
 translate = '''
-``` klipper_cfg title="printer.cfg"
+```ini title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
-# serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
+; serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00
 
 [printer]
 kinematics: cartesian
@@ -435,7 +436,7 @@ max_accel: 3000
 max_z_velocity: 5
 max_z_accel: 100
 
-# Motor-1
+; Motor-1
 [stepper_x]
 step_pin: PC13
 dir_pin: PC14
@@ -447,7 +448,7 @@ position_endstop: 0
 position_max: 200
 homing_speed: 50
 
-# Motor-2
+; Motor-2
 [stepper_y]
 step_pin: PE4
 dir_pin: PE5
@@ -459,7 +460,7 @@ position_endstop: 0
 position_max: 200
 homing_speed: 50
 
-# Motor-3
+; Motor-3
 [stepper_z]
 step_pin: PE1
 dir_pin: PE0
@@ -470,17 +471,17 @@ endstop_pin: PF4
 position_endstop: 0.5
 position_max: 200
 
-# Motor-4
-# The Octopus only has 4 heater outputs which leaves an extra stepper
-# This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-# or other accesory such as an MMU
-# [stepper_]
-# step_pin: PB8
-# dir_pin: PB9
-# enable_pin: PB7
-# endstop_pin: PF3
+; Motor-4
+; The Octopus only has 4 heater outputs which leaves an extra stepper
+; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
+; or other accessory such as an MMU
+; [stepper_]
+; step_pin: PB8
+; dir_pin: PB9
+; enable_pin: PB7
+; endstop_pin: PF3
 
-# Motor-5
+; Motor-5
 [extruder]
 step_pin: PB5
 dir_pin: PB4
@@ -499,47 +500,47 @@ pid_Kd: 114
 min_temp: 0
 max_temp: 250
 
-# [filament_switch_sensor material_0]
-# switch_pin: PF1
+; [filament_switch_sensor material_0]
+; switch_pin: PF1
 
-# Motor-6
-# [extruder1]
-# step_pin: PG15
-# dir_pin: PB3
-# enable_pin: !PD5
-# heater_pin: PA0 # HE1
-# sensor_pin: PC5 # T1
+; Motor-6
+; [extruder1]
+; step_pin: PG15
+; dir_pin: PB3
+; enable_pin: !PD5
+; heater_pin: PA0 # HE1
+; sensor_pin: PC5 # T1
 
-# [filament_switch_sensor material_1]
-# switch_pin: PC15
+; [filament_switch_sensor material_1]
+; switch_pin: PC15
 
-# Motor-7
-# [extruder2]
-# step_pin: PD3
-# dir_pin: PD2
-# enable_pin: !PD4
-# heater_pin: PF9 # HE2
-# sensor_pin: PC4 # T2
+; Motor-7
+; [extruder2]
+; step_pin: PD3
+; dir_pin: PD2
+; enable_pin: !PD4
+; heater_pin: PF9 # HE2
+; sensor_pin: PC4 # T2
 
-# Motor-8
-# [extruder3]
-# step_pin: PA10
-# dir_pin: PA9
-# enable_pin: !PA15
-# heater_pin: PF7 # HE3
-# sensor_pin: PA7 # T3
+; Motor-8
+; [extruder3]
+; step_pin: PA10
+; dir_pin: PA9
+; enable_pin: !PA15
+; heater_pin: PF7 # HE3
+; sensor_pin: PA7 # T3
 
-# Motor-9
-# [extruder4]
-# step_pin: PA8
-# dir_pin: PC7
-# enable_pin: !PC9
+; Motor-9
+; [extruder4]
+; step_pin: PA8
+; dir_pin: PC7
+; enable_pin: !PC9
 
-# Motor-10
-# [extruder5]
-# step_pin: PG6
-# dir_pin: PC6
-# enable_pin: !PC8
+; Motor-10
+; [extruder5]
+; step_pin: PG6
+; dir_pin: PC6
+; enable_pin: !PC8
 
 [heater_bed]
 heater_pin: PF5
@@ -552,203 +553,292 @@ max_temp: 130
 [fan]
 pin: PA6
 
-# [heater_fan fan1]
-# pin: PA5
+; [heater_fan fan1]
+; pin: PA5
 
-# [heater_fan fan2]
-# pin: PA4
+; [heater_fan fan2]
+; pin: PA4
 
-# [heater_fan fan3]
-# pin: PA3
+; [heater_fan fan3]
+; pin: PA3
 
-# [heater_fan fan4]
-# pin: PA1
-# tachometer_pin: PC3
+; [heater_fan fan4]
+; pin: PA1
+; tachometer_pin: PC3
 
-# [heater_fan fan5]
-# pin: PF8
-# tachometer_pin: PC1
+; [heater_fan fan5]
+; pin: PF8
+; tachometer_pin: PC1
 
-# [heater_fan fan6]
-# pin: PA2
-# tachometer_pin: PC2
+; [heater_fan fan6]
+; pin: PA2
+; tachometer_pin: PC2
 
-########################################
-# TMC2209 configuration
-########################################
+;#######################################
+; TMC2209 configuration
+;#######################################
 
-# [tmc2209 stepper_x]
-# uart_pin: PG14
-# diag_pin: PF0
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_x]
+; uart_pin: PG14
+; diag_pin: PF0
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_y]
-# uart_pin: PG13
-# diag_pin: PF2
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_y]
+; uart_pin: PG13
+; diag_pin: PF2
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_z]
-# uart_pin: PG12
-# diag_pin: PF4
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_z]
+; uart_pin: PG12
+; diag_pin: PF4
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2209 stepper_]
-# uart_pin: PG11
-# diag_pin: PF3
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2209 stepper_]
+; uart_pin: PG11
+; diag_pin: PF3
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder]
-# uart_pin: PG10
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder]
+; uart_pin: PG10
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder1]
-# uart_pin: PG9
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder1]
+; uart_pin: PG9
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder2]
-# uart_pin: PD7
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder2]
+; uart_pin: PD7
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder3]
-# uart_pin: PD6
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder3]
+; uart_pin: PD6
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder4]
-# uart_pin: PG8
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder4]
+; uart_pin: PG8
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2209 extruder5]
-# uart_pin: PG7
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2209 extruder5]
+; uart_pin: PG7
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-########################################
-# TMC2130 configuration
-########################################
+;#######################################
+; TMC2130 configuration
+;#######################################
 
-# [tmc2130 stepper_x]
-# cs_pin: PG14
-# spi_bus: spi4
-# diag1_pin: PF0
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_x]
+; cs_pin: PG14
+; spi_bus: spi4
+; diag1_pin: PF0
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_y]
-# cs_pin: PG13
-# spi_bus: spi4
-# diag1_pin: PF2
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_y]
+; cs_pin: PG13
+; spi_bus: spi4
+; diag1_pin: PF2
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_z]
-# cs_pin: PG12
-# spi_bus: spi4
-# diag1_pin: PF4
-# run_current: 0.650
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_z]
+; cs_pin: PG12
+; spi_bus: spi4
+; diag1_pin: PF4
+; run_current: 0.650
+; stealthchop_threshold: 999999
 
-# [tmc2130 stepper_]
-# cs_pin: PG11
-# spi_bus: spi4
-# diag1_pin: PF3
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 stepper_]
+; cs_pin: PG11
+; spi_bus: spi4
+; diag1_pin: PF3
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder]
-# cs_pin: PG10
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder]
+; cs_pin: PG10
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder1]
-# cs_pin: PG9
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder1]
+; cs_pin: PG9
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder2]
-# cs_pin: PD7
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder2]
+; cs_pin: PD7
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder3]
-# cs_pin: PD6
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder3]
+; cs_pin: PD6
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-# [tmc2130 extruder4]
-# cs_pin: PG8
-# spi_bus: spi4
-# run_current: 0.800
-# stealthchop_threshold: 999999
+; [tmc2130 extruder4]
+; cs_pin: PG8
+; spi_bus: spi4
+; run_current: 0.800
+; stealthchop_threshold: 999999
 
-#[tmc2130 extruder5]
-#cs_pin: PG7
-#spi_bus: spi4
-#run_current: 0.800
-#stealthchop_threshold: 999999
+;[tmc2130 extruder5]
+;cs_pin: PG7
+;spi_bus: spi4
+;run_current: 0.800
+;stealthchop_threshold: 999999
 
 [board_pins]
 aliases:
-    # FPC header, Aliases EXP1 & EXP2 for mini12864
+    ; FPC header, Aliases EXP1 & EXP2 for mini12864
     EXP1_1=PG2, EXP1_2=PD15,
     EXP1_3=PD14, EXP1_4=PD13,
     EXP1_5=PD12, EXP1_6=PD11,
     EXP1_7=PD10, EXP1_8=PE15,
     EXP1_9=<GND>, EXP1_10=<5V>,
 
-    # EXP2 header
+    ; EXP2 header
     EXP2_1=PE13, EXP2_2=PE12,
     EXP2_3=PG5, EXP2_4=PE11,
     EXP2_5=PG4, EXP2_6=PE14,
     EXP2_7=PG3, EXP2_8=<RST>,
     EXP2_9=<GND>, EXP2_10=<NC>
 
-# See the sample-lcd.cfg file for definitions of common LCD displays.
+; See the sample-lcd.cfg file for definitions of common LCD displays.
 
-# [bltouch]
-# sensor_pin: PB15
-# control_pin: PB14
+; [bltouch]
+; sensor_pin: ^PB15
+; control_pin: PB14
 
-# Proximity switch
-# [probe]
-# pin: PF11
+; Proximity switch
+; [probe]
+; pin: PF11
 
-# [output_pin ps_on_pin]
-# pin: PF13
+; [output_pin ps_on_pin]
+; pin: PF13
 
-# [output_pin pf12_pin]
-# pin: PF12
+; [output_pin pf12_pin]
+; pin: PF12
 
-# [neopixel my_neopixel_1]
-# pin: PE10
+; [neopixel my_neopixel_1]
+; pin: PE10
 
-# [neopixel my_neopixel_2]
-# pin: PE9
+; [neopixel my_neopixel_2]
+; pin: PE9
 
-# [hall_filament_width_sensor]
-# adc1: PC0
-# adc2: PF10
+; [hall_filament_width_sensor]
+; adc1: PC0
+; adc2: PF10
 
-# [adxl345]
-# cs_pin: PF14
-# spi_bus: spi4
+; [adxl345]
+; cs_pin: PF14
+; spi_bus: spi4
 ```
+'''
+
+[[block]]
+key = "4685669a577a6e67"
+type = "heading"
+origin = '''
+### 首次通电检查
+'''
+translate = '''
+### First power-up checks
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c"
+type = "list"
+composite = true
+origin = '''
+{{2f58a0e61763ad7c-d65dae37ca7bbe68}}
+{{2f58a0e61763ad7c-1f32fdcc53bd9696}}
+{{2f58a0e61763ad7c-8e71fc46cca2357f}}
+'''
+translate = '''
+{{2f58a0e61763ad7c-d65dae37ca7bbe68}}
+{{2f58a0e61763ad7c-1f32fdcc53bd9696}}
+{{2f58a0e61763ad7c-8e71fc46cca2357f}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-d65dae37ca7bbe68"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245}}
+'''
+translate = '''
+1. {{2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245"
+type = "paragraph"
+origin = '''
+先核对温度传感器类型和加热引脚。保持加热负载断开，确认喷嘴和热床的读数接近室温。
+'''
+translate = '''
+Check the temperature sensor types and heater pins. Leave the heaters disconnected and verify that the nozzle and bed readings are near room temperature.
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-1f32fdcc53bd9696"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3}}
+'''
+translate = '''
+2. {{2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3"
+type = "paragraph"
+origin = '''
+执行 `QUERY_ENDSTOPS`，逐个触发限位开关并检查状态变化。用 `STEPPER_BUZZ STEPPER=stepper_x` 测试 X 轴，再逐轴检查其他电机。确认方向和限位正确后再归零。
+'''
+translate = '''
+Run `QUERY_ENDSTOPS` and trigger each switch to check its state. Test X with `STEPPER_BUZZ STEPPER=stepper_x`, then test the other motors individually. Verify directions and endstops before homing.
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-8e71fc46cca2357f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f}}
+'''
+translate = '''
+3. {{2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f"
+type = "paragraph"
+origin = '''
+断电后接回加热负载。分别测试喷嘴和热床，确认只有对应的温度上升。若未下达加热指令就开始升温，立即断电。
+'''
+translate = '''
+Power off before reconnecting the heaters. Test the nozzle and bed separately. Only the selected heater should warm up. Cut power immediately if heating starts without a command.
 '''
 
 [[block]]
 key = "96a4f8ee978883e5"
+type = "heading"
 origin = '''
 ## Marlin
 '''
@@ -758,9 +848,157 @@ translate = '''
 
 [[block]]
 key = "fd9b4e923cb10f6a"
+type = "heading"
 origin = '''
 ### 配置 Marlin
 '''
 translate = '''
 ### Configuring Marlin
+'''
+
+[[block]]
+key = "2684c86ca01228fb"
+type = "list"
+composite = true
+origin = '''
+{{2684c86ca01228fb-42b94d47395bb097}}
+{{2684c86ca01228fb-7bc0bbe944e619e6}}
+{{2684c86ca01228fb-5898c9dff0269698}}
+{{2684c86ca01228fb-6cfd59cfedd49833}}
+'''
+translate = '''
+{{2684c86ca01228fb-42b94d47395bb097}}
+{{2684c86ca01228fb-7bc0bbe944e619e6}}
+{{2684c86ca01228fb-5898c9dff0269698}}
+{{2684c86ca01228fb-6cfd59cfedd49833}}
+'''
+
+[[block]]
+key = "2684c86ca01228fb-42b94d47395bb097"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2684c86ca01228fb-42b94d47395bb097-b26c2170d6905c6d}}
+'''
+translate = '''
+1. {{2684c86ca01228fb-42b94d47395bb097-b26c2170d6905c6d}}
+'''
+
+[[block]]
+key = "2684c86ca01228fb-42b94d47395bb097-b26c2170d6905c6d"
+type = "paragraph"
+origin = '''
+下载 [Marlin 固件](https://github.com/MarlinFirmware/Marlin)，在 VS Code 中使用 PlatformIO 打开固件根目录。
+'''
+translate = '''
+Download [Marlin](https://github.com/MarlinFirmware/Marlin) and open its root directory in VS Code with PlatformIO.
+'''
+
+[[block]]
+key = "2684c86ca01228fb-7bc0bbe944e619e6"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2684c86ca01228fb-7bc0bbe944e619e6-a37de4a99638e380}}
+'''
+translate = '''
+2. {{2684c86ca01228fb-7bc0bbe944e619e6-a37de4a99638e380}}
+'''
+
+[[block]]
+key = "2684c86ca01228fb-7bc0bbe944e619e6-a37de4a99638e380"
+type = "paragraph"
+origin = '''
+在 `Marlin/src/core/boards.h` 查找 Octopus Max EZ V1.0 的主板标识，在 `Configuration.h` 中设置 `MOTHERBOARD`。例如 Marlin 2.1.x 使用 `BOARD_BTT_OCTOPUS_MAX_EZ_V1_0`。
+'''
+translate = '''
+Find the Octopus Max EZ V1.0 identifier in `Marlin/src/core/boards.h` and set `MOTHERBOARD` in `Configuration.h`. For example, Marlin 2.1.x uses `BOARD_BTT_OCTOPUS_MAX_EZ_V1_0`.
+'''
+
+[[block]]
+key = "2684c86ca01228fb-5898c9dff0269698"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2684c86ca01228fb-5898c9dff0269698-74a443bef4b44cf5}}
+'''
+translate = '''
+3. {{2684c86ca01228fb-5898c9dff0269698-74a443bef4b44cf5}}
+'''
+
+[[block]]
+key = "2684c86ca01228fb-5898c9dff0269698-74a443bef4b44cf5"
+type = "paragraph"
+origin = '''
+按接线设置各轴驱动型号，限位开关和热敏电阻。使用 BLTouch 时，启用 `BLTOUCH` 并设置探针偏移。使用无感归零时，先核对 DIAG 跳线，再在 `Configuration_adv.h` 启用 `SENSORLESS_HOMING` 并调整灵敏度。
+'''
+translate = '''
+Match driver types, endstops and thermistors to your wiring. For BLTouch, enable `BLTOUCH` and set the probe offsets. For sensorless homing, check the DIAG jumpers, then enable `SENSORLESS_HOMING` in `Configuration_adv.h` and tune sensitivity.
+'''
+
+[[block]]
+key = "2684c86ca01228fb-6cfd59cfedd49833"
+type = "listItem"
+composite = true
+origin = '''
+4. {{2684c86ca01228fb-6cfd59cfedd49833-c1a39c5876a9caae}}
+'''
+translate = '''
+4. {{2684c86ca01228fb-6cfd59cfedd49833-c1a39c5876a9caae}}
+'''
+
+[[block]]
+key = "2684c86ca01228fb-6cfd59cfedd49833-c1a39c5876a9caae"
+type = "paragraph"
+origin = '''
+使用 Auto Build Marlin 选择与 STM32H723ZE 和引导程序匹配的环境并编译。使用出厂引导程序时，将生成的 `firmware.bin` 复制到 FAT32 格式的 microSD 卡根目录。断电插卡，重新上电，等待更新完成后断电取卡。
+'''
+translate = '''
+In Auto Build Marlin, select the environment matching the STM32H723ZE and bootloader, then build. With the factory bootloader, copy `firmware.bin` to the root of a FAT32 microSD card. Insert it with the power off, power on, wait for the update, then power off before removing the card.
+'''
+
+[[block]]
+key = "02adad1ac2dc6510"
+type = "heading"
+origin = '''
+### Marlin 可选功能
+'''
+translate = '''
+### Optional Marlin features
+'''
+
+[[block]]
+key = "f8b3350b32424194"
+type = "paragraph"
+origin = '''
+按实际接线启用所需功能。以下引脚适用于 Octopus Max EZ V1.0。
+'''
+translate = '''
+Enable only the features you have wired. These pin assignments apply to Octopus Max EZ V1.0.
+'''
+
+[[block]]
+key = "27773260da1758fd"
+type = "table"
+origin = '''
+| 功能 | 接口和配置 |
+| --- | --- |
+| 热端测温 | TH0 使用 `PB0`。`TEMP_SENSOR_0` 必须同时匹配传感器型号和上拉电阻。 |
+| Relay V1.2 | PS-ON 使用 `PF13`。启用 `PSU_CONTROL`，将 `PSU_ACTIVE_STATE` 设为 `HIGH`。 |
+| 断电续打 | PWRDET 使用 `PF12`。启用 `POWER_LOSS_RECOVERY`，根据检测模块设置 `POWER_LOSS_STATE`。 |
+| NeoPixel | 启用 `NEOPIXEL_LED`，按灯带设置 `NEOPIXEL_TYPE` 和 `NEOPIXEL_PIXELS`。两路信号为 `PE10` 和 `PE9`。 |
+| 断料检测 | M5-DET 和 M6-DET 分别使用 `PF1` 和 `PC15`。启用 `FILAMENT_RUNOUT_SENSOR`，按传感器输出设置 `FIL_RUNOUT_STATE`。 |
+| SFS V1.0 | 启用 `FILAMENT_MOTION_SENSOR`。`FILAMENT_RUNOUT_DISTANCE_MM` 建议从 7 mm 开始调试。 |
+| ESP3D | 使用板载 Wi-Fi 扩展接口时，为模块分配串口 7，确保波特率与模块一致。 |
+'''
+translate = '''
+| Feature | Port and configuration |
+| --- | --- |
+| Hotend temperature | TH0 uses `PB0`. Match `TEMP_SENSOR_0` to both the sensor and the pull-up resistor. |
+| Relay V1.2 | PS-ON uses `PF13`. Enable `PSU_CONTROL` and set `PSU_ACTIVE_STATE` to `HIGH`. |
+| Power loss recovery | PWRDET uses `PF12`. Enable `POWER_LOSS_RECOVERY` and set `POWER_LOSS_STATE` for the detection module. |
+| NeoPixel | Enable `NEOPIXEL_LED` and set `NEOPIXEL_TYPE` and `NEOPIXEL_PIXELS` for the strip. The two signals are `PE10` and `PE9`. |
+| Runout detection | M5-DET and M6-DET use `PF1` and `PC15` respectively. Enable `FILAMENT_RUNOUT_SENSOR` and match `FIL_RUNOUT_STATE` to the sensor output. |
+| SFS V1.0 | Enable `FILAMENT_MOTION_SENSOR`. Start with 7 mm for `FILAMENT_RUNOUT_DISTANCE_MM` and tune as needed. |
+| ESP3D | For the onboard Wi-Fi expansion port, assign serial port 7 and match the module baud rate. |
 '''

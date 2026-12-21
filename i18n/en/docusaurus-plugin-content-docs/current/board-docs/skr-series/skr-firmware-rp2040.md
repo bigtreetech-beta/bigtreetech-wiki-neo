@@ -1,51 +1,35 @@
 ---
 sidebar_position: 10
+description: SKR Series Firmware (RP2040)
 ---
 
 # SKR Series Firmware (RP2040)
 
-SKR using the `RP2040` MCU
-
 ## Building the Firmware
 
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+Connect to the Klipper host over SSH and run the following commands.
 
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-然后按照以下选项构建使用 `RP2040` 为 `MCU` 的 `SKR` 固件
+For SKR Pico V1.0, select `RP2040` and `No bootloader`. Choose `USBSERIAL` for USB or `UART0 on GPIO0/GPIO1` for UART.
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/img/skr-rp2040-make-usb.png').default}
-    alt="skr rp2040 usb"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/img/skr-rp2040-make-usb.webp').default} width="80%"/>
 
-When you're done configuring, use `q` to exit. Use `y` to save the compilation options.
+Press `Q` to exit, press `Y` to save, then run `make`. Check that `out/klipper.uf2` was created.
 
-Then use the `make` command to start compiling the Klipper firmware
+## Flashing the Firmware {/* #flash-firmware */}
 
-``` shell
-make
-```
+If you use a different computer for flashing, use SFTP to download `~/klipper/out/klipper.uf2` from the Klipper host to that computer first.
 
-## Flash Firmware
+1. Disconnect board power and USB. Fit the BOOT jumper. Fit the VUSB jumper if powering the board from USB alone.
+2. Connect the board to the computer with a USB data cable and press RESET. Look for the `RPI-RP2` drive.
+3. Copy `klipper.uf2` to the drive. Wait for the transfer to finish and the drive to disconnect.
+4. Disconnect USB, remove the BOOT jumper and set VUSB for your power source. Reconnect the host and power on the board.
 
-:::note[USB Power]
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-boot.webp').default} width="60%"/>
 
-If you are using the USB Type-C port for power while flashing the firmware, the `VUSB` jumper must be connected.
-
-:::
-
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
-
-Next, insert the `boot` jumper on the `SKR`. Then press the `reset` button once to enter `Boot` mode.
-
-You can then use the `lsusb` command to verify whether the `MCU` is in `Boot` mode.
-
-Once you have confirmed that the `MCU` is in `Boot` mode, you can use the following command to write the firmware.
-
-``` shell
-make flash FLASH_DEVICE=2e8a:0003
-```
+For USB firmware, run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board. UART firmware uses the host hardware serial port and does not create a USB serial device.

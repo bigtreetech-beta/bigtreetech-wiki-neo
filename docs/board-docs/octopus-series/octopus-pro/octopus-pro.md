@@ -7,39 +7,31 @@ description: Octopus Pro
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-## Specification
+<div class="div-table">
 
-| Octopus Pro H7 version | Specification                      |
-| ---------------------- | ---------------------------------- |
-| MCU                    | Arm Cortex-M7 STM32H723ZET6 550MHz |
-| 主板供电               | DC 12V - DC 24V                    |
-| 驱动供电               | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电           | DC 12V - DC 24V                    |  |
-| 热床最大电流           | 10A (峰值 12A)                     |
-| 热端加热最大电流       | 5.5A (峰值 6A)                     |
+<ImageView src={require('./img/octopus-pro-title.webp').default} width="42%" class="right-image"/>
 
-| Octopus Pro F446 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F446ZET6 180MHz |
-| 主板供电                 | DC 12V - DC 24V                    |
-| 驱动供电                 | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电             | DC 12V - DC 24V                    |  |
-| 热床最大电流             | 10A (峰值 12A)                     |
-| 热端加热最大电流         | 5.5A (峰值 6A)                     |
+## 产品简介
 
-| Octopus Pro F429 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F429ZGT6 180MHz |
-| 主板供电                 | DC 12V - DC 24V                    |
-| 驱动供电                 | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电             | DC 12V - DC 24V                    |  |
-| 热床最大电流             | 10A (峰值 12A)                     |
-| 热端加热最大电流         | 5.5A (峰值 6A)                     |
+Octopus Pro 支持 8 路步进电机驱动。请先核对 PCB 版本和主控芯片，再查看对应的接线图和固件配置。
+
+</div>
+
+## 硬件规格 {/* #specification */}
+
+| 项目 | 规格 |
+| --- | --- |
+| MCU (H723) | STM32H723ZET6 (Arm Cortex-M7，最高 550 MHz) |
+| MCU (F446) | STM32F446ZET6 (Arm Cortex-M4，最高 180 MHz) |
+| MCU (F429) | STM32F429ZGT6 (Arm Cortex-M4，最高 180 MHz) |
+| 主板输入电压 | DC 15–24 V |
+| 电机输入电压 | DC 12–56 V |
+| 热床输入电压 | DC 12–24 V |
+| 热床最大电流 | 10 A (峰值 12 A) |
+| 热端加热最大电流 | 5.5 A (峰值 6 A) |
 
 <DocCardList />

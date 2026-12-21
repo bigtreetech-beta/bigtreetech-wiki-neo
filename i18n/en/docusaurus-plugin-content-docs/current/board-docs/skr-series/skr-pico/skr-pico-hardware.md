@@ -1,84 +1,63 @@
 ---
 sidebar_position: 2
+description: SKR Pico Hardware
 ---
 
-# SKR Pico Hardware Features
+# SKR Pico Hardware
 
-SKR Pico Hardware Details
+:::warning[Disconnect power before wiring]
 
-{/* import lib start */}
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+:::
 
-{/* import lib end */}
+## Dimensions {/* #appearance-dimensions */}
 
-## Appearance Dimensions
-
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-size.png').default}
-    alt="size" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-size.webp').default} width="80%"/>
 
 ## Pinout
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-pin.png').default}
-    alt="pinout" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-pinout.webp').default} width="100%"/>
 
-## Hardware Feature Configuration
+## Status LEDs
 
-### TMC 2209 Sensorless
+| LED | Function |
+| --- | --- |
+| LED6 | Power |
+| LED4 / LED5 | Bed / hotend heater output |
+| LED1 - LED3 | Fan outputs |
+| LED7 | Programmable RGB LED |
 
-:::warning
+## Hardware configuration {/* #hardware-feature-configuration */}
 
-After enabling Sensorless for the corresponding axis, external ENDSTOP cannot be used.
+### TMC2209 sensorless homing {/* #tmc-2209-sensorless */}
 
-:::
+For sensorless homing, fit the jumper and disconnect the mechanical endstop for that axis. To restore a mechanical endstop, remove the jumper and update the firmware configuration.
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Sensorless.png').default}
-    alt="sensorless" width="550"
-/>
+Active fan cooling is recommended at driver currents of 0.8 A or higher. When refitting the heatsink, check that the thermal pad sits flush and no components are shorted.
 
-### Neopixel
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-sensorless-homing.webp').default} width="65%"/>
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_RGB.png').default}
-    alt="neopixel" width="550"
-/>
+### NeoPixel
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-neopixel.webp').default} width="65%"/>
 
 ### BLTouch
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_BLtouch.png').default}
-    alt="bltouch" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-bltouch.webp').default} width="65%"/>
 
-### Proximity Switch
+### Proximity switch
 
-:::info[NPN and PNP Type Sensor Selection]
+Set the NPN or PNP jumper to match the sensor output.
 
-The connection of the proximity switch can be set to either PNP or NPN type via a jumper cap.
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-proximity-sensor.webp').default} width="65%"/>
 
-:::
+### USB connection
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Proximity.png').default}
-    alt="proximity" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-raspberry-pi-usb.webp').default} width="65%"/>
 
-### USB Connection
+### UART connection
 
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp.png').default}
-    alt="rpi_usb" width="550"
-/>
+Cross TX and RX and connect the grounds.
 
-### UART Connection
-
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp3.png').default}
-    alt="rpi_uart" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-raspberry-pi-uart.webp').default} width="65%"/>

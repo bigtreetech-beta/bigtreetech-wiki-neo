@@ -18,51 +18,53 @@ import TabItem from '@theme/TabItem';
 
 :::info[CB1 System]
 
-CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
+[CB1 system images](https://github.com/bigtreetech/CB1/releases)
 
 :::
 
-### Write system
+### Write the system image {/* #write-system */}
+
+:::warning[Back up your data first]
+
+Writing the image overwrites the target drive. Back up your files and check the device name and capacity first.
+
+:::
 
 <Tabs groupId="cb1-emmc-sd">
-    <TabItem value="cb1-sd" label="Using SD Card" default>
-        1. Download [balenaEtcher](https://www.balena.io/etcher/)
+    <TabItem value="cb1-sd" label="Using microSD Card" default>
+        1. Download [balenaEtcher](https://etcher.balena.io/).
 
-        2. Insert the microSD card into your computer using a card reader.
+        2. Connect the microSD card to your computer with a card reader.
 
-        3. Select the image file downloaded to your computer.
+        3. Select the downloaded image.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_1.webp').default} width="600"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-select-image.webp').default} width="70%"/>
 
-        4. Select the Micro SD card you want to flash, then click "Flash"
+        4. Verify that the microSD card is selected and click `Flash!`.
 
-            :::warning
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-flash.webp').default} width="70%"/>
 
-            Flashing the image will format the microSD card
+        5. Wait for flashing and verification to finish, then safely eject the card.
 
-            :::
-
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_2.webp').default} width="600"/>
-
-        5. Wait for the burn process to complete
-
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_3.webp').default} width="600"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-complete.webp').default} width="70%"/>
     </TabItem>
     <TabItem value="cb1-emmc" label="Using eMMC">
 
         :::info
 
-        We can write the system to eMMC using either the `balanaEtcher Flashing` or `SD Card Flashing` steps. Just choose a way that suits you.
+        For CB1 modules with eMMC, choose either method below.
 
         :::
 
         <Tabs groupId="emmc-usage">
             <TabItem value="emmc-balena-etcher" label="balenaEtcher Flashing" default>
-                1. Download [sunxi-fel tool](https://github.com/bigtreetech/sunxi-tools)(don't support Mac OS yet) and [CB1 eMMC uboot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) to the same path on the computer.
+                Choose the tool that matches the operating system and CPU architecture of the computer you use for flashing. The repository provides builds for Windows and for Linux on `armhf` and `aarch64`. For `x86_64` Linux, switch to the "SD Card Flashing" tab.
 
-                2. Set DIP switches `nRPIBOOT`，`USB_OTG` to `ON` to enter BOOT mode(As shown in the figure below, taking Pad5 V2 as an example)
+                1. Download [sunxi-fel](https://github.com/bigtreetech/sunxi-tools) and [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) to the same directory.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/boot.webp').default} width="60%"/>
+                2. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
+
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-boot-switches.webp').default} width="60%"/>
 
                 3. Connect the USB OTG of the device to the computer
 
@@ -72,19 +74,19 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     :::
 
-                4. Linux systems have built-in drivers, while Windows systems require additional driver installation. Please refer to the [AllWinner official instructions](https://linux-sunxi.org/FEL/USBBoot)
+                4. Linux needs no additional driver. On Windows, install the [FEL driver](https://linux-sunxi.org/FEL/USBBoot).
 
                     1. Download [Zadig](https://zadig.akeo.ie/)
 
                     2. Enable `Options->List All Devices`
 
-                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/zadig1.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-zadig-list-devices.webp').default} width="60%"/>
 
-                    3. Select CB1 USB device, mostly displayed as `unknown device`，the USB ID is `1F3A:EFE8`. After ensuring it's the correct USB device, click `Install Driver`
+                    3. Select CB1 USB device, mostly displayed as `unknown device`, the USB ID is `1F3A:EFE8`. After ensuring it's the correct USB device, click `Install Driver`
 
-                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/zadig2.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-zadig-install-driver.webp').default} width="60%"/>
 
-                5. Open `PowerShell (Windows)` or `console terminal (Linux)` in the path of the downloaded sunxi-fel tool`
+                5. Open Windows PowerShell or a Linux terminal in the sunxi-fel directory.
 
                 6. Run the following command to check if USB communication is working properly.
 
@@ -95,12 +97,14 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
                             ```
                         </TabItem>
                         <TabItem value="linux-armhf" label="linux-armhf system">
-                            ``` shell
+                            ```shell
+                            chmod +x sunxi-fel-armhf
                             sudo ./sunxi-fel-armhf -v ver
                             ```
                         </TabItem>
                         <TabItem value="linux-aarch64" label="linux-aarch64 system">
-                            ``` shell
+                            ```shell
+                            chmod +x sunxi-fel-aarch64
                             sudo ./sunxi-fel-aarch64 -v ver
                             ```
                         </TabItem>
@@ -112,9 +116,9 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     As shown in the figure below, the result of the first command is that CB1 is not inserted, and the result of the second command is that CB1 is recognized normally.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-fel-device-check.webp').default} width="60%"/>
 
-                7. Run the following command to write u-boot to CB1.
+                7. Load U-Boot with the following command.
 
                     <Tabs groupId="cb1-system" queryString="os">
                         <TabItem value="windows" label="Windows system" default>
@@ -123,35 +127,35 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
                             ```
                         </TabItem>
                         <TabItem value="linux-armhf" label="linux-armhf system">
-                            ``` shell
+                            ```shell
                             sudo ./sunxi-fel-armhf uboot ./u-boot-sunxi-cb1-emmc.bin
                             ```
                         </TabItem>
                         <TabItem value="linux-aarch64" label="linux-aarch64 system">
-                            ``` shell
+                            ```shell
                             sudo ./sunxi-fel-aarch64 uboot ./u-boot-sunxi-cb1-emmc.bin
                             ```
                         </TabItem>
                     </Tabs>
 
-                    After u-boot writing is completed, eMMC will be mounted as a USB drive on the computer.
+                    The computer detects the eMMC as USB storage.
 
-                8. Use balenaEtcher software to write the system image, following the same steps as writing to a MicroSD card.
+                8. Use balenaEtcher software to write the system image, following the same steps as writing to a microSD card.
 
-                    After the CB1 eMMC version is written, additional configuration modifications are required. Open the configuration file `/BOOT/armbianEnv.txt` (or `/BOOT/BoardEnv.txt` for older versions), and change the `fdtfile` configuration from the default SD version to the eMMC version:
+                    Open `armbianEnv.txt` on the BOOT partition (`BoardEnv.txt` on older images) and set `fdtfile` as follows.
 
                     ```shell
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
                     ```
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/emmc.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-device-tree.webp').default} width="60%"/>
 
-                9. After the configuration is completed, save and power off, and then turn the `nRPIBOOT` and `USB-OTG` of the dip switch back to `OFF`. After powering on again, enter normal working mode.
+                9. Save the changes and safely eject the device. Power off, set `nRPIBOOT` and `USB_OTG` back to `OFF`, then power on.
             </TabItem>
             <TabItem value="emmc-micro-sd" label="SD Card Flashing">
-                1. Write the system onto the MicroSD card. Then, insert the MicroSD card into the motherboard's card slot and wait for the system to boot.
+                1. Write the system onto the microSD card. Then, insert the microSD card into the motherboard's card slot and wait for the system to boot.
 
-                2. Connect to the system terminal via Ethernet cable, WiFi, or USB to UART, and log in to the system.
+                2. Log in to the terminal over Ethernet, Wi-Fi or a USB-to-UART adapter. On the minimal image, follow the prompts at first boot to create a user account and log in with it. The default credentials below apply only to the Klipper image.
 
                     ```shell title="biqu User"
                     Login: biqu
@@ -160,13 +164,13 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                 3. The configuration of CB1 eMMC version is different from that without eMMC version, so we need to modify the configuration first before writing the system from SD card to eMMC.
 
-                    Open the configuration file `/BOOT/armbianEnv.txt` (or `/BOOT/BoardEnv.txt` for older versions), and change the `fdtfile` configuration from the default SD version to the eMMC version:
+                    Open `armbianEnv.txt` on the BOOT partition (`BoardEnv.txt` on older images) and set `fdtfile` as follows.
 
                     ```shell
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
                     ```
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/emmc.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-device-tree.webp').default} width="60%"/>
 
                 4. After configuration is complete, save and execute the command to write the system to eMMC.
 
@@ -176,27 +180,27 @@ CB1 System image [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     :::
 
-                5. Run `sudo nand-sata-install `, Select `2 Boot From eMMC - system on eMMC`, and then select `OK`
+                5. Run `sudo armbian-install`. If an older image provides only `sudo nand-sata-install`, use that command instead. Verify that the target is the eMMC, select `Boot from eMMC - system on eMMC` and choose `OK`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/ok.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-install-target.webp').default} width="60%"/>
 
                 6. Select `Yes`, Start erasing and writing the system to eMMC
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/yes.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-erase-confirmation.webp').default} width="60%"/>
 
                 7. Select `1 ext4`, and then select `OK`
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/ext4.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-ext4.webp').default} width="60%"/>
 
                 8. Wait for the write process to complete
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/wait.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-install-progress.webp').default} width="60%"/>
 
                 9. After writing is completed, it will prompt whether to power off. Please select `Power off`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/off.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-power-off.webp').default} width="60%"/>
 
-                10. After power off, unplug the MicroSD card and turn it back on to start from eMMC.
+                10. After power off, unplug the microSD card and turn it back on to start from eMMC.
             </TabItem>
         </Tabs>
     </TabItem>
@@ -210,68 +214,64 @@ The Ethernet cable is plug-and-play and requires no additional setup.
 
 ### Setting Up Wi-Fi
 
-Once the system image has been flashed, the Micro SD card will contain a FAT32 partition that is recognized by the computer. Within this partition, there is a configuration file named `system.cfg`.
+Open `system.cfg` on the BOOT partition and locate `WIFI_SSID` and `WIFI_PASSWD`. Remove the leading `#` from each line if present. Enter your Wi-Fi network name and password, respectively, inside the quotes and save the file.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/system.webp').default} width="60%"/>
+```shell title="system.cfg"
+WIFI_SSID='Your SSID'
+WIFI_PASSWD='Your Password'
+```
 
-Open it in Notepad, replace "WIFI-SSID" with your actual Wi-Fi name, and replace "PASSWORD" with your actual password.
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-system-config.webp').default} width="60%"/>
 
-Example: `WIFI_SSID="CB1 Tester"`
+The screenshot below shows the Wi-Fi settings on an older image.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/wifi.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-wifi-settings.webp').default} width="60%"/>
 
 ### Config overlays
 
-After the operating system is written to the SD card, there will be a FAT32 partition named `BOOT`. Open the `BoardEnv.txt` file in `VSCode`.
+Open `armbianEnv.txt` on the BOOT partition (`BoardEnv.txt` on older images).
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/BoardEnv.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-boot-config.webp').default} width="60%"/>
 
 Configure the settings as needed, as shown in the figure below.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/overlays.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-overlays.webp').default} width="60%"/>
 
-The default value is "console=display", which means that CB1's 'UART0' is used as the debug port by default. We can use "MobaXterm" to connect to CB1 via UART0 and perform debugging. If Klipper needs to use `UART0` to control the motherboard, we need to set it to `console=serial`; now Klipper can use `UART0` as `/dev/ttyS0`.
+On images with these settings, `console=display` uses UART0 for debugging. To use `/dev/ttyS0` with Klipper, set `console=serial` and reboot.
 
 CB1 automatically detects HDMI resolutions, but if your HDMI display cannot report its resolution correctly via EDID, we can force CB1 to output a specific resolution by uncommenting `extraargs=video` and setting the actual resolution.
 For example:
 
-BTT-HDMI7 resolution = 1024x600: `extraargs=video=HDMI-A-1:1024x600-24@60`
+BIGTREETECH HDMI7 resolution = 1024x600: `extraargs=video=HDMI-A-1:1024x600-24@60`
 
-BTT-HDMI5 resolution = 800x480: `extraargs=video=HDMI-A-1:800x480-24@60`
+BIGTREETECH HDMI5 resolution = 800x480: `extraargs=video=HDMI-A-1:800x480-24@60`
 
-Uncomment `overlays=tft35_spi` to enable the tft35 SPI display.
+On V3.1.0, keep a single `overlays` line in `armbianEnv.txt`. Separate options with spaces and keep the features you still need. Save the file and reboot.
 
-Uncomment `overlays=mcp2515` to enable the mcp2515 SPI-to-CAN bus module.
+- To keep HDMI enabled and add the MCP2515 module, append `mcp2515` after `hdmi` so the line reads `overlays=hdmi mcp2515`.
+- To switch to a TFT35 SPI or TFT43 SPI display, replace `hdmi` with `tft35_spi` or `tft43_spi`, respectively. Set the display rotation in `armbianEnv.txt` only.
+- To use TFT35 SPI and MCP2515 together, set `overlays=tft35_spi mcp2515`. For timing-sensitive applications, reserve SPI1 for the MCP2515.
 
-Uncomment `overlays=tft35_spi mcp2515` if you want to use both the TFT35 SPI screen and the mcp2515 SPI-to-CAN bus module simultaneously.
-
-Uncomment the following overlays and parameters to release `spidev1.1` to user space; note that `spidev1.1` cannot be used in conjunction with TFT35_SPI and MCP2515.
-
-```systemd title="BoardEnv.txt"
-overlays=spi-spidev
-param_spidev_spi_bus=1
-param_spidev_spi_cs=1
-param_spidev_max_freq=1000000
-```
+To enable `spidev1.2` on supported images, append `spidev1_2` to the `overlays` line. MCP2515 uses `spidev1.0` and TFT35 SPI uses `spidev1.1`.
 
 :::note
 
-TFT35 SPI and MCP2515 multiplex a single SPI1 bus
+Both CB1 versions share the SPI1 clock and data pins but differ in chip select and interrupt pins.
 
 :::
 
-```systemd title="BoardEnv.txt"
-SPI1_CLK=PH6
-SPI1_MISO=PH8
-SPI1_MOSI=PH7
-TFT35_SPI_CS=PC7
-MCP2515_CS=PC11
-MCP2515_IRQ=PC9
-```
+| Signal | CB1 (microSD) | CB1 (eMMC) |
+| --- | --- | --- |
+| SPI1_CLK | PH6 | PH6 |
+| SPI1_MISO | PH8 | PH8 |
+| SPI1_MOSI | PH7 | PH7 |
+| TFT35_SPI_CS | PC7 | PI14 |
+| MCP2515_CS | PC11 | PI5 |
+| MCP2515_IRQ | PC9 | PI3 |
 
 ## SSH Connect
 
-1. Install [Mobaxterm](https://mobaxterm.mobatek.net/download-home-edition.html)
+1. Install [MobaXterm](https://mobaxterm.mobatek.net/download-home-edition.html)
 
 2. After powering on, wait for the system to boot up, which takes about 1–2 minutes.
 
@@ -279,13 +279,13 @@ MCP2515_IRQ=PC9
 
 4. Go to the router's management interface and locate the device's IP address (which should be `BIGTREETECH-CB1`/`BTT-CB1`).
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Router.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-router-ip.webp').default} width="60%"/>
 
     Alternatively, use [angryip](https://angryip.org) to scan all IP addresses on your network and locate the one named `BIGTREETECH-CB1`/`BTT-CB1`.
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/AngryIP.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-angry-ip-scanner.webp').default} width="60%"/>
 
-5. Open the Mobaxterm software you have already installed, click "Session", click 'SSH' in the pop-up window, enter the device's IP address in the "Remote host" field, and click "OK."
+5. Open the MobaXterm software you have already installed, click "Session", click 'SSH' in the pop-up window, enter the device's IP address in the "Remote host" field, and click "OK."
 
     :::note
 
@@ -293,9 +293,9 @@ MCP2515_IRQ=PC9
 
     :::
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/MobaXterm_Login.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-mobaxterm-ssh.webp').default} width="60%"/>
 
-6. Enter your username and password to access the SSH terminal interface
+6. The initial accounts below are for the Klipper image. On the minimal image, follow the first-boot prompts to create a regular user. Change the default passwords after signing in.
 
     ```shell title="root Admin"
     Login: root

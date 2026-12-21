@@ -1,68 +1,59 @@
 ---
 sidebar_position: 10
+description: Octopus Series Firmware (STM32F446)
 ---
 
 # Octopus Series Firmware (STM32F446)
 
-Octopus with the `STM32F446` MCU 
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
-
 ## Building the Firmware
 
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+These steps preserve the factory bootloader. If you installed Katapult, use its configured offset and update method.
 
-``` shell
+Connect to the Klipper host over SSH and run the following commands.
+
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-<Tabs groupId="octopus-make-connect">
-    <TabItem value="bridge" label="CAN Bridge Firmware" default>
-        Build the `Octopus` CAN bridge firmware using the `STM32F446` as the `MCU` according to the following options
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/img/octopus-f446-make-bridge.png').default}
-            alt="octopus with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB Serial Firmware">
-        Build the `Octopus` USB serial firmware using the `STM32F446` as the `MCU` according to the following options
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/img/octopus-f446-make-usb.png').default}
-            alt="octopus with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+Enable `Enable extra low-level configuration options` and match the settings to the marking on the MCU.
 
-When you're done configuring, use `q` to exit. Use `y` to save the compilation options.
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32F446 |
+| Bootloader offset | 32KiB bootloader |
+| Clock Reference | 12 MHz crystal |
 
-Then use the `make` command to start compiling the Klipper firmware
+For an Octopus Pro V1.0 with an STM32F429, select `STM32F429` and `8 MHz crystal`. Keep `32KiB bootloader` for the factory bootloader.
 
-``` shell
-make
-```
+- For a USB serial connection, select `USB (on PA11/PA12)`.
+- To bridge a CAN toolboard over USB, select `USB to CAN bus bridge` with USB on `PA11/PA12` and CAN on `PD0/PD1`. Set a new bus to `1000000` or match every node on an existing bus.
 
-## Flash Firmware
+Press `Q` to exit, press `Y` to save, then run `make`.
 
-:::note[USB Power]
+## Flashing the Firmware {/* #flash-firmware */}
 
-If you are using the USB Type-C port for power while flashing the firmware, the `VUSB` jumper must be connected.
+If the card reader is connected to a different computer, use SFTP to download `~/klipper/out/klipper.bin` from the Klipper host to that computer first.
 
-:::
+1. Copy `klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
+2. Power off the board, insert the card and leave BOOT open or released. Power on and wait for the update to finish.
+3. Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchanged, check the card format, file name and bootloader offset.
 
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
+### Flashing via DFU
 
-Next, hold down the `boot` button on the `Octopus`. Then press the `reset` button once and release the `boot` button to enter `DFU` mode.
+For a USB update with the factory bootloader, keep the offset listed above. With power off, disconnect the heaters and set the USB power jumper as marked on the board. If the board has a BOOT jumper, fit it, connect USB and reset the board. For a BOOT button, connect USB, hold BOOT, press RESET and release BOOT.
 
-You can then use the `lsusb` command to verify whether `Octopus` is in `DFU` mode.
+Run `lsusb`. Only proceed if the target board is the only device listed as `0483:df11`. In the same Klipper directory, run the following command.
 
-Once you have confirmed that Octopus is in DFU mode, you can use the following command to flash the firmware.
-
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
+
+After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the power jumper. Verify the configuration before reconnecting loads.
+
+## Verify the connection
+
+- USB serial firmware: Run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board.
+- CAN bridge firmware: Connect and terminate the CAN bus. Follow [CAN setup](../ebb-series/ebb-can.mdx#can0) to configure `can0` and `txqueuelen 1024`. Find the mainboard UUID and set `canbus_uuid` in `[mcu]`. Omit `serial`.

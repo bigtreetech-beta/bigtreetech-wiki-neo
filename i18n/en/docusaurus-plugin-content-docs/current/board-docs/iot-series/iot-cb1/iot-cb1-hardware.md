@@ -9,15 +9,21 @@ description: CB1 Hardware
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-size.webp').default} width="80%"/>
 
-## SCH
+## Schematic {/* #sch */}
 
-[BIGTREETECH_CB1_V22_220812_SCH](https://raw.githack.com/bigtreetech/docs/master/docs/download/BIGTREETECH_CB1_V22_220812_SCH.pdf)
+[CB1 V2.2 (PDF)](<https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf>)
 
 ## Interface
 
-### 40 pin GPIO
+### GPIO (40-pin) {/* #40-pin-gpio */}
 
-When the CB1 is used with motherboards such as the Manta M4P, M5P, M8P, and PI4B_Adapter, the 40-pin GPIO header on the motherboard
+:::warning[Check the PCB revision before wiring]
+
+Pins PC6 through PC15 use 1.8 V logic on CB1 V2.1 and 3.3 V logic on V2.2. Use peripherals with matching logic levels. Never apply 3.3 V signals to these pins on V2.1.
+
+:::
+
+The table below applies to the microSD version of CB1 with a Manta M4P, M5P, M8P or PI4B Adapter. Some pins differ on the eMMC version. Check the comparison table below before connecting SPI1 peripherals.
 
 | Pin | Signal | Description        | Pin | Signal | Description       |
 | --- | ------ | ------------------ | --- | ------ | ----------------- |
@@ -42,7 +48,17 @@ When the CB1 is used with motherboards such as the Manta M4P, M5P, M8P, and PI4B
 | 37  | PC15   | GPIO79             | 38  | PH10   | GPIO234, IR_RX    |
 | 39  | GND    |                    | 40  | PC8    | GPIO72            |
 
-### 2 * 100 pins
+Both versions share the SPI1 clock and data pins. The following signals use different GPIOs.
+
+| Pin on 40-pin header | Signal | CB1 (microSD) | CB1 (eMMC) |
+| --- | --- | --- | --- |
+| 7 | TFT35_SPI_CS | PC7 | PI14 |
+| 16 | MCP2515_CS | PC11 | PI5 |
+| 18 | MCP2515_IRQ | PC9 | PI3 |
+
+### BTB connectors (100 pins each) {/* #2--100-pins */}
+
+The following two tables show the BTB pin assignments for the microSD version of CB1.
 
 | Pin A | Signal   | Description      | Pin A | Signal   | Description          |
 | ----- | -------- | ---------------- | ----- | -------- | -------------------- |
@@ -83,12 +99,12 @@ When the CB1 is used with motherboards such as the Manta M4P, M5P, M8P, and PI4B
 | 69    | SDC0-D2  | MicroSD Card     | 70    | PG13     |                      |
 | 71    | GND      |                  | 72    | PG14     |                      |
 | 73    | PG16     |                  | 74    | GND      |                      |
-| 75    | NC       |                  | 76    | PI16     | MicroSD Card         |
+| 75    | NC       |                  | 76    | SDC0-DET | Card detect, not connected on V2.2 |
 | 77    | 5V       |                  | 78    | NC       |                      |
 | 79    | 5V       | In 2A            | 80    | NC       |                      |
 | 81    | 5V       | In 2A            | 82    | NC       |                      |
-| 83    | 5V       | In 2A            | 84    | 3.3V     | Out 200mA            |
-| 85    | 5V       | In 2A            | 86    | 3.3V     | Out 200mA            |
+| 83    | 5V       | In 2A            | 84    | 3.3V     | Out 100 mA            |
+| 85    | 5V       | In 2A            | 86    | 3.3V     | Out 100 mA            |
 | 87    | 5V       | In 2A            | 88    | 1.8V     | Out 100mA            |
 | 89    | NC       |                  | 90    | 1.8V     | Out 100mA            |
 | 91    | NC       |                  | 92    | PWRON    |                      |
@@ -116,7 +132,7 @@ When the CB1 is used with motherboards such as the Manta M4P, M5P, M8P, and PI4B
 | 129   | NC      |               | 130   | USB3-DP   | Host USB3         |
 | 131   | GND     |               | 132   | GND       |                   |
 | 133   | NC      |               | 134   | USB2-DM   | Host USB2         |
-| 135   | NC      |               | 136   | USB2-DP   | Host USB3         |
+| 135   | NC      |               | 136   | USB2-DP   | Host USB2         |
 | 137   | GND     |               | 138   | GND       |                   |
 | 139   | NC      |               | 140   | USB0-DM   | OTG USB           |
 | 141   | NC      |               | 142   | USB0-DP   | OTG USB           |
