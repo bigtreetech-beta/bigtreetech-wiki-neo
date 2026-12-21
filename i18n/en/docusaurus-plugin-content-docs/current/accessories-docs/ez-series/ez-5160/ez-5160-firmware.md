@@ -11,7 +11,7 @@ These examples use the X axis on an SKR 3 EZ. Disconnect the main supply and USB
 
 Each EZ socket has its own chip select pin. In SPI mode, use the pins in the UART column at the top right of the diagram for chip select.
 
-<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="85%"/>
 
 All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Set the chip select pin for each socket as follows.
 
