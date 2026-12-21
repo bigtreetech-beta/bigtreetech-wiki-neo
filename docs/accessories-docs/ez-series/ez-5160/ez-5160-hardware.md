@@ -48,11 +48,11 @@ description: EZ5160 Pro 步进电机驱动模块的接线和安装注意事项
 
 **使用主板电源**。电机和主板共用 12–24 V DC 电源。
 
-<ImageView src={require('./img/ez-5160-skr-3-ez-board-power.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-vbb.webp').default} width="85%"/>
 
 **使用独立电机电源**。按下图设置跳线。SKR 3 EZ 的电机电源输入支持 12–48 V DC，主板供电仍为 12–24 V DC。
 
-<ImageView src={require('./img/ez-5160-skr-3-ez-motor-power.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-hv.webp').default} width="85%"/>
 
 [配置 Klipper 或 Marlin](./ez-5160-firmware.md)
 

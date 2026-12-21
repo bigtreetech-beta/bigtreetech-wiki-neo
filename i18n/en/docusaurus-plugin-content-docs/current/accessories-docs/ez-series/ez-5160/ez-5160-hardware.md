@@ -48,11 +48,11 @@ With all power disconnected, select one power source for each socket in use. The
 
 **Mainboard supply**. The motor and board share a 12–24 V DC supply.
 
-<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-board-power.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-vbb.webp').default} width="85%"/>
 
 **Separate motor supply**. Set the jumpers as shown below. The SKR 3 EZ accepts 12–48 V DC on the motor power input. Keep the mainboard supply at 12–24 V DC.
 
-<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-skr-3-ez-motor-power.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-hv.webp').default} width="85%"/>
 
 [Configure Klipper or Marlin](./ez-5160-firmware.md)
 

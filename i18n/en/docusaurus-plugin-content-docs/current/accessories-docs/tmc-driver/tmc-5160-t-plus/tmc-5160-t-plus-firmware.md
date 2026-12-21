@@ -17,7 +17,7 @@ Select SPI on MODE. With the $0.022 \Omega$ sense resistors, set both `sense_res
 
 Disconnect power and USB. Each SPI socket on the SKR 3 needs four jumpers. Fit one horizontally per row as shown. The table lists the sockets from left to right.
 
-<ImageView src={require('@site/docs/accessories-docs/tmc-driver/img/skr-3-spi-jumpers.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
 
 All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Set the chip select pin for each socket as follows.
 

@@ -1,0 +1,41 @@
+---
+sidebar_position: 1
+description: SKR 3
+---
+
+# SKR 3
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/skr-3-title.webp').default} width="42%" class="right-image"/>
+
+## 产品简介
+
+SKR 3 有 5 路可插拔驱动，支持 STEP/DIR，UART 和 SPI。USB 接口可切换为 CAN 模式。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32H743VI / STM32H723VG |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.85 mm $\times$ 76.30 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | 5 路驱动，两个 Z 电机接口共用一路驱动 |
+| EEPROM | 24C32 (32 Kbit) |
+| 温度输入 | TB / TH0 / TH1，TH0 和 TH1 支持 PT1000 |
+| 风扇 | 3 路 PWM，2 路常开 |
+| 热床输出 | 最大 10 A，峰值 11 A |
+| 加热棒输出 | 最大 5.5 A，峰值 6 A |
+| 风扇输出 | 最大 1 A，峰值 1.5 A |
+| 加热棒 + 驱动 + 风扇 | 总电流小于 10 A |
+
+<DocCardList />

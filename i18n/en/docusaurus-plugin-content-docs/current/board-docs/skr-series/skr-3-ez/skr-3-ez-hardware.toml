@@ -1,0 +1,631 @@
+[metadata]
+
+[[block]]
+key = "c7ed5590f5a95fb8"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: SKR 3 EZ 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: SKR 3 EZ Hardware
+---
+'''
+
+[[block]]
+key = "0b34550a7ef1bd95"
+type = "heading"
+origin = '''
+# SKR 3 EZ 硬件功能
+'''
+translate = '''
+# SKR 3 EZ Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "648c463500c4025a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+
+[[block]]
+key = "648c463500c4025a-01e5c45a16054fb7"
+type = "paragraph"
+origin = '''
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+'''
+translate = '''
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "fe2a5c850f4701a0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "f61fb07cf16587c0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-interfaces.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/skr-3-ez-interfaces.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "526566ddfcb5caf4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "9289eca36dc22fb7"
+type = "heading"
+origin = '''
+## 供电与通信
+'''
+translate = '''
+## Power and communication
+'''
+
+[[block]]
+key = "2aa70ed9e3897894"
+type = "paragraph"
+origin = '''
+正常供电时 D7 红灯常亮。仅通过 USB 给主板供电时短接 VUSB。
+'''
+translate = '''
+The red D7 LED stays on when the board is powered. Fit VUSB to power the board from USB alone.
+'''
+
+[[block]]
+key = "8c4846c78552f3f8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-usb-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-usb-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "ef80ad93ea00d24a"
+type = "heading"
+origin = '''
+### 电机电源选择
+'''
+translate = '''
+### Motor power selection
+'''
+
+[[block]]
+key = "37a3315bd30fb367"
+type = "paragraph"
+origin = '''
+按驱动模块的额定电压逐路选择供电。第一张图使用主板电源，第二张图使用独立电机电源。禁止将独立电机电源的高电压接入 DCIN。
+'''
+translate = '''
+Select the supply for each driver according to its voltage rating. The first diagram uses board power and the second uses the separate motor supply. Never apply the higher motor voltage to DCIN.
+'''
+
+[[block]]
+key = "8ed1b2177209b637"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-motor-vbb.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-vbb.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "29135c6ed77dcf6c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-motor-hv.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-hv.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "282b03452f583d01"
+type = "heading"
+origin = '''
+### USB 与 CAN
+'''
+translate = '''
+### USB and CAN
+'''
+
+[[block]]
+key = "2408fb3d456afd2d"
+type = "paragraph"
+origin = '''
+断电后切换接口。开关弹起时为 USB，按下时为 CAN。连接电脑前确认开关已弹起。
+'''
+translate = '''
+Switch modes with power off. Release the switch for USB or press it for CAN. Check that it is released before connecting to a computer.
+'''
+
+[[block]]
+key = "97905cc50513d096"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-usb-can.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-usb-can.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "01132fe98daf8ec4"
+type = "heading"
+origin = '''
+## 步进驱动配置
+'''
+translate = '''
+## Stepper driver setup
+'''
+
+[[block]]
+key = "1c3a57b094279c56"
+type = "paragraph"
+origin = '''
+每路只安装一个驱动模块。使用常规 TMC 插槽时，所有驱动统一使用 UART 或 SPI。使用 EZ 插槽时，不同轴可分别使用 UART 和 SPI。独立模式下在固件中设置细分引脚电平。
+'''
+translate = '''
+Install only one driver per channel. Use a single communication mode, UART or SPI, across conventional TMC sockets. EZ sockets allow UART on one axis and SPI on another. For standalone mode, set the microstep pin levels in firmware.
+'''
+
+[[block]]
+key = "00cb30c4121be4fa"
+type = "heading"
+origin = '''
+### 无感归零
+'''
+translate = '''
+### Sensorless homing
+'''
+
+[[block]]
+key = "5547d14cd12519f4"
+type = "paragraph"
+origin = '''
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+'''
+translate = '''
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+'''
+
+[[block]]
+key = "bf2329040a2ed6d1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-diag.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-diag.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "7fd1b95aa92ce86b"
+type = "heading"
+origin = '''
+## 风扇电压选择
+'''
+translate = '''
+## Fan voltage selection
+'''
+
+[[block]]
+key = "f4ad7f9e897a72bf"
+type = "paragraph"
+origin = '''
+三个可控风扇共用该电压。
+'''
+translate = '''
+All three controlled fans share the selected voltage.
+'''
+
+[[block]]
+key = "0936306c150895c8"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skr-3-ez-fan-voltage">
+    {{0936306c150895c8-fcc836ef1a5cd304}}
+    {{0936306c150895c8-3a63a1b7fdaf060c}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skr-3-ez-fan-voltage">
+    {{0936306c150895c8-fcc836ef1a5cd304}}
+    {{0936306c150895c8-3a63a1b7fdaf060c}}
+</Tabs>
+'''
+
+[[block]]
+key = "0936306c150895c8-fcc836ef1a5cd304"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vin" label="VIN" default>
+
+    {{0936306c150895c8-fcc836ef1a5cd304-13cffe60c1b07588}}
+
+    {{0936306c150895c8-fcc836ef1a5cd304-eb95983c2d131064}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vin" label="VIN" default>
+
+    {{0936306c150895c8-fcc836ef1a5cd304-13cffe60c1b07588}}
+
+    {{0936306c150895c8-fcc836ef1a5cd304-eb95983c2d131064}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0936306c150895c8-fcc836ef1a5cd304-13cffe60c1b07588"
+type = "paragraph"
+origin = '''
+使用输入电压时，短接 VIN。
+'''
+translate = '''
+Bridge VIN for the input voltage.
+'''
+
+[[block]]
+key = "0936306c150895c8-fcc836ef1a5cd304-eb95983c2d131064"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-fan-vin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-fan-vin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0936306c150895c8-3a63a1b7fdaf060c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="dc-mode" label="DC MODE (5 V / 12 V)">
+
+    {{0936306c150895c8-3a63a1b7fdaf060c-c28d4bc32e047df4}}
+
+    {{0936306c150895c8-3a63a1b7fdaf060c-34aaa95aacca134e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="dc-mode" label="DC MODE (5 V / 12 V)">
+
+    {{0936306c150895c8-3a63a1b7fdaf060c-c28d4bc32e047df4}}
+
+    {{0936306c150895c8-3a63a1b7fdaf060c-34aaa95aacca134e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0936306c150895c8-3a63a1b7fdaf060c-c28d4bc32e047df4"
+type = "paragraph"
+origin = '''
+使用 5 V 或 12 V 时，安装 SKR 3-DC MODE 模块，在模块上选择输出电压并短接 VOT。
+'''
+translate = '''
+For 5 V or 12 V, install the SKR 3-DC MODE module, select its output voltage and bridge VOT.
+'''
+
+[[block]]
+key = "0936306c150895c8-3a63a1b7fdaf060c-34aaa95aacca134e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-dc-mode.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-dc-mode.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "94d123e447b2b0d0"
+type = "heading"
+origin = '''
+## 热端温度传感器
+'''
+translate = '''
+## Hotend temperature sensors
+'''
+
+[[block]]
+key = "35fd0dfc3e5f43d8"
+type = "paragraph"
+origin = '''
+TH0 和 TH1 使用 100 $\mathrm{k}\Omega$ NTC 时移除对应跳帽，上拉电阻为 4.7 $\mathrm{k}\Omega$。使用 PT1000 时接上对应跳帽，上拉电阻为 2.2 $\mathrm{k}\Omega$。同步修改固件中的传感器和上拉电阻设置。
+'''
+translate = '''
+For a 100 $\mathrm{k}\Omega$ NTC on TH0 or TH1, remove the corresponding jumper for a 4.7 $\mathrm{k}\Omega$ pull-up. For a PT1000, fit the jumper for a 2.2 $\mathrm{k}\Omega$ pull-up. Match the sensor and pull-up settings in firmware.
+'''
+
+[[block]]
+key = "311fca110c90e268"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-temperature.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-temperature.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "cd7555df28fe4a26"
+type = "heading"
+origin = '''
+## 外设接线
+'''
+translate = '''
+## Peripheral wiring
+'''
+
+[[block]]
+key = "71790fc35f3e9f03"
+type = "heading"
+origin = '''
+### BLTouch
+'''
+translate = '''
+### BLTouch
+'''
+
+[[block]]
+key = "96b4c73d709a66d9"
+type = "paragraph"
+origin = '''
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+'''
+translate = '''
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+'''
+
+[[block]]
+key = "dbe60f1bee9bb6f0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-bltouch.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-bltouch.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "6a6eb5c4088aa8bf"
+type = "heading"
+origin = '''
+### 自动关机模块 Relay V1.2
+'''
+translate = '''
+### Relay V1.2 power-off module
+'''
+
+[[block]]
+key = "ae8e67f12fc8ca4a"
+type = "paragraph"
+origin = '''
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+'''
+translate = '''
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+'''
+
+[[block]]
+key = "778598a2ba3042e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-relay.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-relay.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b9dc8260e2e5252c"
+type = "heading"
+origin = '''
+### 断电续打模块 UPS 24V V1.0
+'''
+translate = '''
+### UPS 24V V1.0 power loss recovery module
+'''
+
+[[block]]
+key = "b5f8163e28969427"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-power-loss.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-power-loss.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "daf49e1762f8f157"
+type = "heading"
+origin = '''
+### NeoPixel 灯带
+'''
+translate = '''
+### NeoPixel strip
+'''
+
+[[block]]
+key = "c951b17667380587"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-neopixel.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-neopixel.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "43349304617d5f61"
+type = "heading"
+origin = '''
+### 断料检测
+'''
+translate = '''
+### Filament sensor
+'''
+
+[[block]]
+key = "fb13d0c661b020fb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-filament.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-filament.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "32e9938c5c04df30"
+type = "heading"
+origin = '''
+### TFT 触摸屏
+'''
+translate = '''
+### TFT touchscreen
+'''
+
+[[block]]
+key = "5cb2bb046fbef262"
+type = "paragraph"
+origin = '''
+交叉连接 TX 和 RX，确保屏幕和主板使用相同的波特率。
+'''
+translate = '''
+Cross TX and RX and set the same baud rate on the screen and board.
+'''
+
+[[block]]
+key = "cfe8b8cb51acc542"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-tft.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-tft.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "e0b1424bf89b37d1"
+type = "heading"
+origin = '''
+### 加热输出跳线
+'''
+translate = '''
+### Heater output jumpers
+'''
+
+[[block]]
+key = "12adf6bf2fc9aa84"
+type = "paragraph"
+origin = '''
+使用加热棒时保留对应跳帽，使控制信号接通 MOSFET。拔掉跳帽后可引出 PWM 信号。该信号高电平为 5 V，仅供输出，不能直接驱动负载。
+'''
+translate = '''
+Keep the jumper fitted to route the heater signal to the MOSFET. Removing it exposes a PWM signal with a 5 V high level. This output cannot serve as an input or drive a load directly.
+'''
+
+[[block]]
+key = "2d82ec1485edc31f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-ez-heater-io.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-heater-io.webp').default} width="80%"/>
+'''

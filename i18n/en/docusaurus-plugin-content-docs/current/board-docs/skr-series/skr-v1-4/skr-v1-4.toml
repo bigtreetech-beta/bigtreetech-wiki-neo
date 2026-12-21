@@ -1,0 +1,162 @@
+[metadata]
+
+[[block]]
+key = "67cb2fc7163773a7"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: SKR V1.4
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: SKR V1.4
+---
+'''
+
+[[block]]
+key = "a8bb5fc645b582f9"
+type = "heading"
+origin = '''
+# SKR V1.4
+'''
+translate = '''
+# SKR V1.4
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "617e8ee20c1f3490"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{617e8ee20c1f3490-d369d402d10b00d7}}
+
+{{617e8ee20c1f3490-9c3aaedc83e362c7}}
+
+{{617e8ee20c1f3490-afc814bad52ad67e}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{617e8ee20c1f3490-d369d402d10b00d7}}
+
+{{617e8ee20c1f3490-9c3aaedc83e362c7}}
+
+{{617e8ee20c1f3490-afc814bad52ad67e}}
+
+</div>
+'''
+
+[[block]]
+key = "617e8ee20c1f3490-d369d402d10b00d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-title.webp').default} width="42%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-title.webp').default} width="42%" class="right-image"/>
+'''
+
+[[block]]
+key = "617e8ee20c1f3490-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "617e8ee20c1f3490-afc814bad52ad67e"
+type = "paragraph"
+origin = '''
+SKR V1.4 有 5 路可插拔驱动，支持外接闭环驱动器。标准版和 Turbo 版的主控不同，编译前请核对芯片丝印。
+'''
+translate = '''
+SKR V1.4 has five driver sockets and supports external closed-loop drivers. The standard and Turbo boards use different MCUs. Check the chip marking before building firmware.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "36fff20602333d51"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU | LPC1768 (V1.4) / LPC1769 (V1.4 Turbo) |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.85 mm $\times$ 76.30 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | X / Y / Z / E0 / E1，支持 STEP/DIR，UART 和 SPI |
+| 热床 | 直连功率不超过 144 W |
+| 温度输入 | TH0 / TH1 / TB (100 $\mathrm{k}\Omega$ NTC) |
+| 扩展接口 | TFT / EXP1 / EXP2 / ESP-01S / BLTouch |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | LPC1768 (V1.4) / LPC1769 (V1.4 Turbo) |
+| Dimensions | 109.67 mm $\times$ 84.30 mm |
+| Mounting hole spacing | 101.85 mm $\times$ 76.30 mm |
+| Power input | DC 12–24 V |
+| Stepper drivers | X / Y / Z / E0 / E1 with STEP/DIR, UART and SPI support |
+| Heated bed | 144 W maximum when connected directly |
+| Temperature inputs | TH0 / TH1 / TB (100 $\mathrm{k}\Omega$ NTC) |
+| Expansion | TFT / EXP1 / EXP2 / ESP-01S / BLTouch |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

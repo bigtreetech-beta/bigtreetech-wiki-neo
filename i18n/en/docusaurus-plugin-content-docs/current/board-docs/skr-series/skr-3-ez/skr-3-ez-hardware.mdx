@@ -1,0 +1,124 @@
+---
+sidebar_position: 2
+description: SKR 3 EZ Hardware
+---
+
+# SKR 3 EZ Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+<ImageView src={require('./img/skr-3-ez-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="100%"/>
+
+## Power and communication
+
+The red D7 LED stays on when the board is powered. Fit VUSB to power the board from USB alone.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-usb-power.webp').default} width="80%"/>
+
+### Motor power selection
+
+Select the supply for each driver according to its voltage rating. The first diagram uses board power and the second uses the separate motor supply. Never apply the higher motor voltage to DCIN.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-vbb.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-motor-hv.webp').default} width="80%"/>
+
+### USB and CAN
+
+Switch modes with power off. Release the switch for USB or press it for CAN. Check that it is released before connecting to a computer.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-usb-can.webp').default} width="80%"/>
+
+## Stepper driver setup
+
+Install only one driver per channel. Use a single communication mode, UART or SPI, across conventional TMC sockets. EZ sockets allow UART on one axis and SPI on another. For standalone mode, set the microstep pin levels in firmware.
+
+### Sensorless homing
+
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-diag.webp').default} width="80%"/>
+
+## Fan voltage selection
+
+All three controlled fans share the selected voltage.
+
+<Tabs groupId="skr-3-ez-fan-voltage">
+    <TabItem value="vin" label="VIN" default>
+
+        Bridge VIN for the input voltage.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-fan-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="dc-mode" label="DC MODE (5 V / 12 V)">
+
+        For 5 V or 12 V, install the SKR 3-DC MODE module, select its output voltage and bridge VOT.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-dc-mode.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+## Hotend temperature sensors
+
+For a 100 $\mathrm{k}\Omega$ NTC on TH0 or TH1, remove the corresponding jumper for a 4.7 $\mathrm{k}\Omega$ pull-up. For a PT1000, fit the jumper for a 2.2 $\mathrm{k}\Omega$ pull-up. Match the sensor and pull-up settings in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-temperature.webp').default} width="80%"/>
+
+## Peripheral wiring
+
+### BLTouch
+
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-bltouch.webp').default} width="80%"/>
+
+### Relay V1.2 power-off module
+
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-relay.webp').default} width="80%"/>
+
+### UPS 24V V1.0 power loss recovery module
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-power-loss.webp').default} width="80%"/>
+
+### NeoPixel strip
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-neopixel.webp').default} width="80%"/>
+
+### Filament sensor
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-filament.webp').default} width="80%"/>
+
+### TFT touchscreen
+
+Cross TX and RX and set the same baud rate on the screen and board.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-tft.webp').default} width="80%"/>
+
+### Heater output jumpers
+
+Keep the jumper fitted to route the heater signal to the MOSFET. Removing it exposes a PWM signal with a 5 V high level. This output cannot serve as an input or drive a load directly.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-heater-io.webp').default} width="80%"/>

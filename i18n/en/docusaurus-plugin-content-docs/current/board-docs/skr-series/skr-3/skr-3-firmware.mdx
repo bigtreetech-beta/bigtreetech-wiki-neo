@@ -1,0 +1,60 @@
+---
+sidebar_position: 3
+description: SKR 3 Firmware
+---
+
+# SKR 3 Firmware
+
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+
+## Klipper build settings
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H743 / STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+
+Leave the USB / CAN switch released for USB. Press it down for CAN.
+
+### Connect over CAN
+
+With a separate CAN adapter, select `CAN bus (on PB8/PB9)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+
+After [setting up can0](../../ebb-series/ebb-can.mdx#can0), run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` to find unassigned nodes. In `[mcu]`, replace `serial` with `canbus_uuid` and enter the board UUID.
+
+## Klipper pins
+
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PD4 | PD3 | !PD6 | PD5 |
+| Y | PA15 | !PA8 | !PD1 | PD0 |
+| Z | PE2 | PE3 | !PE0 | PE1 |
+| E0 | PD15 | PD14 | !PC7 | PC6 |
+| E1 | PD11 | PD10 | !PD13 | PD12 |
+
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `^PC1 / ^PC3 / ^PC0` |
+| Hotend heaters | PB3 / PB4 |
+| Hotend sensors | PA2 / PA3 |
+| Bed heater / sensor | PD7 / PA1 |
+| FAN0 – FAN2 | PB7 / PB6 / PB5 |
+| BLTouch (control / sensor) | PE5 / PC13 |
+
+For a PT1000 on TH0 or TH1, fit the corresponding jumper and set `sensor_type: PT1000` and `pullup_resistor: 1000` in the relevant heater section. For a 100 $\mathrm{k}\Omega$ NTC sensor, remove the jumper, restore `pullup_resistor: 4700` and set the actual sensor type.
+
+[View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-3.cfg)
+
+## Marlin build settings
+
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| STM32H743 | `BOARD_BTT_SKR_V3_0` | `STM32H743VI_btt` |
+| STM32H723 | `BOARD_BTT_SKR_V3_0` | `STM32H723VG_btt` |
+
+With the PT1000 jumper fitted, set the corresponding `TEMP_SENSOR_0` or `TEMP_SENSOR_1` to `1010`.

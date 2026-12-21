@@ -1,0 +1,199 @@
+---
+sidebar_position: 2
+description: SKRat Hardware
+---
+
+# SKRat Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+<ImageView src={require('./img/skrat-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-pinout.webp').default} width="100%"/>
+
+## Power and LEDs
+
+Fit USB_5V for USB power alone. The red Power LED stays on when the board has power. D10 indicates bed output. D3 and D6 indicate HE0 and HE1 respectively.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-usb-power.webp').default} width="80%"/>
+
+### Entering DFU mode
+
+Use a microSD card for normal updates. To enter DFU, disconnect heaters, hold BOOT while powering on, then release it and connect the board to a computer via USB-C.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-dfu.webp').default} width="80%"/>
+
+## Stepper driver setup
+
+<Tabs groupId="skrat-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Sensorless homing
+
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-diag.webp').default} width="80%"/>
+
+## Fan voltage and wiring
+
+Select the voltage independently for each connector. Bridge only the horizontal pair shown for the desired voltage. Never bridge the pins in the red boxes below vertically. Doing so can damage the board.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-warning.webp').default} width="80%"/>
+
+<Tabs groupId="skrat-fan-voltage">
+    <TabItem value="vin" label="VIN" default>
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12 V">
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-12v.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="5v" label="5 V">
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-5v.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Fan wiring
+
+<Tabs groupId="skrat-fan-wiring">
+    <TabItem value="two-wire" label="Two-wire fans" default>
+
+        FAN0 through FAN3 are switched outputs. MFAN is always on.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-2pin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="four-wire" label="Four-wire fans">
+
+        Use Four-Wire FAN0 or FAN1. Check the supply, tachometer and PWM pins against the pinout.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-4pin.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+## Proximity sensor
+
+Select VIN, 12 V or 5 V to match the sensor rating. Each red box marks one voltage option. Fit a single jumper vertically across only the selected pair.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-voltage.webp').default} width="80%"/>
+
+### Sensor type
+
+Remove the type jumper for PNP or fit it for NPN. The image shows the type jumper location.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-type.webp').default} width="80%"/>
+
+:::danger
+
+The image below shows an incorrect connection. Bridging any two voltage selection pins horizontally will damage the board.
+
+:::
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-warning.webp').default} width="80%"/>
+
+### Proximity switch wiring
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-proximity.webp').default} width="80%"/>
+
+## Temperature sensors
+
+Connect a 100 $\mathrm{k}\Omega$ NTC to THB or TH0 through TH3. TH0 through TH3 use 4.7 $\mathrm{k}\Omega$ pull-ups.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-ntc.webp').default} width="80%"/>
+
+### PT100 / PT1000
+
+Power off the board and connect the sensor to the MAX31865 port outlined in red. Set DIP switches 1 through 4 as shown in the table. Match the sensor type and wire count in firmware to the actual wiring.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-max31865.webp').default} width="50%"/>
+
+| Sensor | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| 2-wire PT100 | ON | ON | ON | OFF |
+| 2-wire PT1000 | ON | ON | OFF | ON |
+| 4-wire PT100 | OFF | OFF | ON | OFF |
+| 4-wire PT1000 | OFF | OFF | OFF | ON |
+
+## CAN bus
+
+The CAN connector supplies the board input voltage. Check the peripheral rating before connecting it. Match CANH and CANL at both ends and fit one 120 $\Omega$ terminator at each end of the bus.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-can.webp').default} width="80%"/>
+
+## Peripheral wiring
+
+### Relay V1.2 power-off module
+
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-relay.webp').default} width="80%"/>
+
+### UPS 24V V1.0 power loss recovery module
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-ups.webp').default} width="80%"/>
+
+### NeoPixel strip
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-neopixel.webp').default} width="80%"/>
+
+### BLTouch
+
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-bltouch.webp').default} width="80%"/>
+
+### Filament sensor
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-filament.webp').default} width="80%"/>
+
+### LCD display
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-lcd.webp').default} width="80%"/>
+
+### SPI / I2C / UART expansion
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-expansion.webp').default} width="80%"/>

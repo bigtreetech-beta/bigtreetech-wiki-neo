@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+description: SKR Mini E3 硬件功能
+---
+
+# SKR Mini E3 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 按版本查看接线
+
+按 PCB 版本选择下方标签。图中电机接口朝上。使用机械限位时，不要短接相应轴的 DIAG 跳线。风扇额定电压必须与主板输入电压相同。
+
+<Tabs groupId="skr-mini-e3-board" queryString="board">
+    <TabItem value="v3-0" label="V3.0" default>
+
+        **V3.0 (STM32G0B1)**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-dimensions.webp').default} width="90%"/>
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-interfaces.webp').default} width="100%"/>
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-pinout.webp').default} width="100%"/>
+
+        使用无感归零时，断开对应轴的机械限位开关，按图接上 DIAG 跳帽。
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-diag.webp').default} width="80%"/>
+
+        为 BLTouch，TFT 和 RGB 选择 5 V 电源。使用板载电源时短接 Neo-PWR1 中间和右侧引脚。
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-onboard.webp').default} width="80%"/>
+
+        使用外接 DCDC5V V1.0 模块时，短接中间和左侧引脚。
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-dcdc.webp').default} width="80%"/>
+
+        **风扇**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-fans.webp').default} width="80%"/>
+
+        **自动关机模块 Relay V1.2**
+
+        连接继电器前断开市电。
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-relay.webp').default} width="80%"/>
+
+        **断电续打模块 UPS 24V V1.0**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-ups.webp').default} width="80%"/>
+
+        **NeoPixel 灯带**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-neopixel.webp').default} width="80%"/>
+
+        **BLTouch**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-bltouch.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="v3-0-1" label="V3.0.1">
+
+        **V3.0.1 (STM32F401)**
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-1-dimensions.webp').default} width="90%"/>
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-1-layout.webp').default} width="100%"/>
+
+        USB 单独供电时短接 USB_5V。选择板载 5 V 电源时短接 RGB-PWR1 中间和右侧引脚。使用 DCDC5V V1.0 模块时，改为短接中间和左侧引脚。
+
+        使用无感归零时，断开该轴的机械限位开关并接上对应的 DIAG 跳帽。X-STOP 信号为 `PB5`。
+
+        | 接口 | 信号引脚 |
+        | --- | --- |
+        | X-STOP / Y-STOP / Z-STOP | PB5 / PB6 / PB7 |
+        | TH0 / THB | PC5 / PC4 |
+        | E0 / HB | PA15 / PB3 |
+        | FAN0 / FAN1 / FAN2 | PC9 / PA8 / PC8 |
+        | Z-PROBE (Servo / Probe) | PA0 / PA1 |
+        | RGB / E0-STOP | PA14 / PC15 |
+        | PS-ON / PWR-DET | PC14 / PC13 |
+        | TFT (TX / RX) | PA2 / PA3 |
+
+        热床直连负载不超过 10 A，加热棒不超过 8 A，每路风扇不超过 1 A。加热棒，驱动和风扇的总电流须小于 15 A。
+
+    </TabItem>
+</Tabs>
+
+## 状态指示灯
+
+电源灯常亮表示主板已供电。更新固件时状态灯闪烁，更新完成后由固件控制。
+
+| 指示灯 | 亮起时的状态 |
+| --- | --- |
+| D8 / D6 | 热床 / 热端正在加热 |
+| D10 / D7 / D3 | FAN0 / FAN1 / FAN2 输出开启 |
+| D9 | 已插入 microSD 卡 |

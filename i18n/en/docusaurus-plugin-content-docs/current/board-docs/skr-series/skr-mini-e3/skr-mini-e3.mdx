@@ -1,0 +1,38 @@
+---
+sidebar_position: 1
+description: SKR Mini E3
+---
+
+# SKR Mini E3
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-title.webp').default} width="42%" class="right-image"/>
+
+## Overview
+
+SKR Mini E3 is designed for the Ender 3 series and has four onboard TMC2209 drivers. Check the PCB revision and MCU marking before selecting the matching version on the hardware and firmware pages.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| V3.0 MCU | STM32G0B1RET6 |
+| V3.0.1 MCU | STM32F401RCT6 |
+| Dimensions | 103.75 mm $\times$ 70.25 mm |
+| Power input | DC 12 / 24 V |
+| Stepper drivers | UART mode, with one driver shared by ZAM and ZBM |
+| Temperature inputs | TH0 / THB (100 $\mathrm{k}\Omega$ NTC) |
+| Fans | 3 PWM outputs at the input voltage |
+| Displays | Ender 3 LCD12864 / TFT |
+| USB | Micro-USB |
+
+<DocCardList />

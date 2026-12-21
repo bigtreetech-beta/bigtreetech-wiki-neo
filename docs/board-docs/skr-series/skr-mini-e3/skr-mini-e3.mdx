@@ -1,0 +1,38 @@
+---
+sidebar_position: 1
+description: SKR Mini E3
+---
+
+# SKR Mini E3
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/skr-mini-e3-title.webp').default} width="42%" class="right-image"/>
+
+## 产品简介
+
+SKR Mini E3 面向 Ender 3 系列，板载 4 路 TMC2209。先查看 PCB 上的版本号和主控芯片丝印，再在硬件页和固件页选择对应版本。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| V3.0 主控 | STM32G0B1RET6 |
+| V3.0.1 主控 | STM32F401RCT6 |
+| 外形尺寸 | 103.75 mm $\times$ 70.25 mm |
+| 电源输入 | DC 12 / 24 V |
+| 电机驱动 | UART 模式，ZAM 和 ZBM 共用一路驱动 |
+| 温度输入 | TH0 / THB (100 $\mathrm{k}\Omega$ NTC) |
+| 风扇 | 3 路 PWM，电压与电源输入相同 |
+| 显示屏 | Ender 3 LCD12864 / TFT |
+| USB | Micro-USB |
+
+<DocCardList />

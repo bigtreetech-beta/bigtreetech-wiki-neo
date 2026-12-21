@@ -1,0 +1,40 @@
+---
+sidebar_position: 1
+description: SKRat
+---
+
+# SKRat
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-title.webp').default} width="42%" class="right-image"/>
+
+## Overview
+
+BIGTREETECH and Rat Rig developed SKRat V1.0 together. The board supports CAN and has an onboard MAX31865 for a PT100 or PT1000 sensor.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | STM32G0B1VET6 |
+| Dimensions | 109.67 mm $\times$ 84.30 mm |
+| Mounting hole spacing | 101.35 mm $\times$ 76.10 mm |
+| Power input | DC 12–24 V |
+| Stepper drivers | 5 drivers, with one driver shared by the two Z motor connectors |
+| Temperature inputs | 5 NTC inputs and 1 PT100 / PT1000 input |
+| Fans | 4 switched two-wire, 1 always on, 2 four-wire PWM |
+| Bed output | 10 A max, 15 A peak |
+| Heater output | 8 A max, 10 A peak |
+| Fan output | 1 A max, 1.5 A peak |
+| Heaters + drivers + fans | Combined current below 15 A |
+
+<DocCardList />

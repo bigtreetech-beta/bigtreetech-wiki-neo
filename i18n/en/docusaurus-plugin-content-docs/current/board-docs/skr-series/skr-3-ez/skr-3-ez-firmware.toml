@@ -1,0 +1,231 @@
+[metadata]
+
+[[block]]
+key = "6594b65786dce7cc"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: SKR 3 EZ 固件配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: SKR 3 EZ Firmware
+---
+'''
+
+[[block]]
+key = "b3122a67fd9b00dd"
+type = "heading"
+origin = '''
+# SKR 3 EZ 固件配置
+'''
+translate = '''
+# SKR 3 EZ Firmware
+'''
+
+[[block]]
+key = "71339b07a360e0fb"
+type = "paragraph"
+origin = '''
+核对主板版本和主控丝印，选择 Klipper 或 Marlin。使用下方参数，按 [SKR 系列固件编译与写入](../skr-firmware-setup.mdx) 完成更新和首次检查。
+'''
+translate = '''
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+'''
+
+[[block]]
+key = "7159ac1d54d153c7"
+type = "heading"
+origin = '''
+## Klipper 编译参数
+'''
+translate = '''
+## Klipper build settings
+'''
+
+[[block]]
+key = "d04ce0bcd1fa554a"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H743 / STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H743 / STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+'''
+
+[[block]]
+key = "94e0015c18957c05"
+type = "paragraph"
+origin = '''
+使用 USB 时，让 USB / CAN 切换开关保持弹起。使用 CAN 时按下开关。
+'''
+translate = '''
+Leave the USB / CAN switch released for USB. Press it down for CAN.
+'''
+
+[[block]]
+key = "ea5f17a238c2f70a"
+type = "heading"
+origin = '''
+### 通过 CAN 连接
+'''
+translate = '''
+### Connect over CAN
+'''
+
+[[block]]
+key = "77e2042016bb4b66"
+type = "paragraph"
+origin = '''
+已有 CAN 适配器时，将通信接口改为 `CAN bus (on PB8/PB9)`。新建总线时，固件和上位机速率均设为 `1000000`，上位机设 `txqueuelen 1024`。接入已有总线时，所有节点保持相同速率。
+'''
+translate = '''
+With a separate CAN adapter, select `CAN bus (on PB8/PB9)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+'''
+
+[[block]]
+key = "3e5c8f25be2b30bd"
+type = "paragraph"
+origin = '''
+在上位机上 [配置 can0](../../ebb-series/ebb-can.mdx#can0) 后，运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询未分配的节点。在 `[mcu]` 中用 `canbus_uuid` 替换 `serial`，填入主板的 UUID。
+'''
+translate = '''
+After [setting up can0](../../ebb-series/ebb-can.mdx#can0), run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` to find unassigned nodes. In `[mcu]`, replace `serial` with `canbus_uuid` and enter the board UUID.
+'''
+
+[[block]]
+key = "e687456f8be1999a"
+type = "heading"
+origin = '''
+## Klipper 引脚
+'''
+translate = '''
+## Klipper pins
+'''
+
+[[block]]
+key = "84f2dfca709755d7"
+type = "paragraph"
+origin = '''
+以下为 Klipper 配置示例。`!` 表示反相，`^` 表示启用上拉。只复制所需的配置段，按实际接线和机型核对电机方向，驱动电流，限位逻辑，行程，传感器类型和 PID 参数。
+'''
+translate = '''
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+'''
+
+[[block]]
+key = "aa975412e5879dfe"
+type = "table"
+origin = '''
+| 接口 | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PD4 | PD3 | !PD6 | PD5 |
+| Y | PA15 | !PA8 | !PD1 | PD0 |
+| Z | PE2 | PE3 | !PE0 | PE1 |
+| E0 | PD15 | PD14 | !PC7 | PC6 |
+| E1 | PD11 | PD10 | !PD13 | PD12 |
+'''
+translate = '''
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PD4 | PD3 | !PD6 | PD5 |
+| Y | PA15 | !PA8 | !PD1 | PD0 |
+| Z | PE2 | PE3 | !PE0 | PE1 |
+| E0 | PD15 | PD14 | !PC7 | PC6 |
+| E1 | PD11 | PD10 | !PD13 | PD12 |
+'''
+
+[[block]]
+key = "d70a93db965950e9"
+type = "table"
+origin = '''
+| 功能 | 引脚 |
+| --- | --- |
+| X / Y / Z 限位 | `^PC1 / ^PC3 / ^PC0` |
+| 热端加热输出 | PB3 / PB4 |
+| 热端温度输入 | PA2 / PA3 |
+| 热床加热 / 温度输入 | PD7 / PA1 |
+| FAN0 – FAN2 | PB7 / PB6 / PB5 |
+| BLTouch (control / sensor) | PE5 / PC13 |
+'''
+translate = '''
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `^PC1 / ^PC3 / ^PC0` |
+| Hotend heaters | PB3 / PB4 |
+| Hotend sensors | PA2 / PA3 |
+| Bed heater / sensor | PD7 / PA1 |
+| FAN0 – FAN2 | PB7 / PB6 / PB5 |
+| BLTouch (control / sensor) | PE5 / PC13 |
+'''
+
+[[block]]
+key = "8328904c941255a1"
+type = "paragraph"
+origin = '''
+TH0 或 TH1 使用 PT1000 时，装上对应跳帽，在相应加热器配置段中设置 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。改回 100 $\mathrm{k}\Omega$ NTC 时，取下跳帽，恢复 `pullup_resistor: 4700` 并填写实际传感器型号。
+'''
+translate = '''
+For a PT1000 on TH0 or TH1, fit the corresponding jumper and set `sensor_type: PT1000` and `pullup_resistor: 2200` in the relevant heater section. For a 100 $\mathrm{k}\Omega$ NTC sensor, remove the jumper, restore `pullup_resistor: 4700` and set the actual sensor type.
+'''
+
+[[block]]
+key = "58719e3fa8b3f252"
+type = "paragraph"
+origin = '''
+[查看 Klipper 配置示例](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-3.cfg)
+'''
+translate = '''
+[View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-3.cfg)
+'''
+
+[[block]]
+key = "79ff963a42e15a5f"
+type = "heading"
+origin = '''
+## Marlin 编译参数
+'''
+translate = '''
+## Marlin build settings
+'''
+
+[[block]]
+key = "df291a713af4f026"
+type = "table"
+origin = '''
+| 版本或主控 | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| STM32H743 | `BOARD_BTT_SKR_V3_0_EZ` | `STM32H743VI_btt` |
+| STM32H723 | `BOARD_BTT_SKR_V3_0_EZ` | `STM32H723VG_btt` |
+'''
+translate = '''
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| STM32H743 | `BOARD_BTT_SKR_V3_0_EZ` | `STM32H743VI_btt` |
+| STM32H723 | `BOARD_BTT_SKR_V3_0_EZ` | `STM32H723VG_btt` |
+'''
+
+[[block]]
+key = "c61c062935b64125"
+type = "paragraph"
+origin = '''
+装上 PT1000 跳帽后，将对应的 `TEMP_SENSOR_0` 或 `TEMP_SENSOR_1` 设为 `1022`。
+'''
+translate = '''
+With the PT1000 jumper fitted, set the corresponding `TEMP_SENSOR_0` or `TEMP_SENSOR_1` to `1022`.
+'''

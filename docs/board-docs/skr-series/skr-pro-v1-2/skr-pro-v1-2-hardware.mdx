@@ -1,0 +1,111 @@
+---
+sidebar_position: 2
+description: SKR Pro V1.2 硬件功能
+---
+
+# SKR Pro V1.2 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/skr-pro-v1-2-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+<ImageView src={require('./img/skr-pro-v1-2-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('./img/skr-pro-v1-2-pinout.webp').default} width="100%"/>
+
+## 供电与接线
+
+打印时短接 IN 和 VCC。仅通过 USB 给逻辑电路供电时，改为短接 USB 和 VCC。
+
+<ImageView src={require('./img/skr-pro-v1-2-power.webp').default} width="80%"/>
+
+### 主板与热床
+
+按端子标识分别连接主板电源，电机电源和热床电源。热床输出接加热负载。超过 180 W 的热床需使用外置功率模块。
+
+<ImageView src={require('./img/skr-pro-v1-2-wiring.webp').default} width="80%"/>
+
+### 双 Z 电机
+
+两个 Z 电机接口串联。左图为单电机接法，右图为双电机接法。只接一个电机时按左图保留跳帽。
+
+<ImageView src={require('./img/skr-pro-v1-2-dual-z.webp').default} width="80%"/>
+
+## 步进驱动配置
+
+<Tabs groupId="skr-pro-v1-2-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+
+        <ImageView src={require('./img/skr-pro-v1-2-uart.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/skr-pro-v1-2-uart-pin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+
+        <ImageView src={require('./img/skr-pro-v1-2-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。
+
+        <ImageView src={require('./img/skr-pro-v1-2-step-dir.webp').default} width="80%"/>
+
+        A4988 或 DRV8825 还需短接图中紫框内的两个引脚。使用其他驱动时移除此跳帽。
+
+        <ImageView src={require('./img/skr-pro-v1-2-enable.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 机械限位与 DIAG
+
+TMC2209 的 DIAG 输出可能干扰机械限位。使用机械开关时，先确认驱动模块的 DIAG 引脚位置，再将该引脚与限位信号隔离。使用无感归零时保留 DIAG 连接。
+
+<ImageView src={require('./img/skr-pro-v1-2-diag.webp').default} width="80%"/>
+
+### 限位指示灯
+
+未接开关时指示灯常亮。常闭开关触发时灯亮，常开开关触发时灯灭。用固件查询限位状态后再归零。
+
+<ImageView src={require('./img/skr-pro-v1-2-endstops.webp').default} width="80%"/>
+
+## USB 与扩展接口
+
+### USB 通信
+
+左图为 USB 通信模式，用于连接电脑或 Klipper 上位机。右图为 U 盘模式，需要固件支持。
+
+<ImageView src={require('./img/skr-pro-v1-2-usb.webp').default} width="80%"/>
+
+### SPI 扩展
+
+扩展口与 SPI 驱动共用信号线。使用 SPI 驱动时，请勿再使用该扩展口。
+
+<ImageView src={require('./img/skr-pro-v1-2-spi-port.webp').default} width="80%"/>
+
+### Wi-Fi 模块
+
+按图核对模块方向，天线端朝向板外。
+
+<ImageView src={require('./img/skr-pro-v1-2-wifi.webp').default} width="80%"/>

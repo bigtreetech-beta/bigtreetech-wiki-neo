@@ -1,0 +1,37 @@
+---
+sidebar_position: 1
+description: SKR V1.4
+---
+
+# SKR V1.4
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/skr-v1-4-title.webp').default} width="42%" class="right-image"/>
+
+## 产品简介
+
+SKR V1.4 有 5 路可插拔驱动，支持外接闭环驱动器。标准版和 Turbo 版的主控不同，编译前请核对芯片丝印。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| MCU | LPC1768 (V1.4) / LPC1769 (V1.4 Turbo) |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.85 mm $\times$ 76.30 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | X / Y / Z / E0 / E1，支持 STEP/DIR，UART 和 SPI |
+| 热床 | 直连功率不超过 144 W |
+| 温度输入 | TH0 / TH1 / TB (100 $\mathrm{k}\Omega$ NTC) |
+| 扩展接口 | TFT / EXP1 / EXP2 / ESP-01S / BLTouch |
+
+<DocCardList />

@@ -1,0 +1,138 @@
+---
+sidebar_position: 2
+description: SKR 3 Hardware
+---
+
+# SKR 3 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+<ImageView src={require('./img/skr-3-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-pinout.webp').default} width="100%"/>
+
+## Power and communication
+
+The red D7 LED stays on when the board is powered. Fit VUSB to power the board from USB alone.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-usb-power.webp').default} width="80%"/>
+
+### USB and CAN
+
+Switch modes with power off. Release the switch for USB or press it for CAN. Check that it is released before connecting to a computer.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-usb-can.webp').default} width="80%"/>
+
+## Stepper driver setup
+
+<Tabs groupId="skr-3-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers. For an A4988 or DRV8825, also fit a jumper across `RST` and `SLP` so the driver can operate.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Sensorless homing
+
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-diag.webp').default} width="80%"/>
+
+## Fan voltage selection
+
+All three controlled fans share the selected voltage.
+
+<Tabs groupId="skr-3-fan-voltage">
+    <TabItem value="vin" label="VIN" default>
+
+        Bridge VIN for the input voltage.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-fan-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="dc-mode" label="DC MODE (5 V / 12 V)">
+
+        For 5 V or 12 V, install the SKR 3-DC MODE module, select its output voltage and bridge VOT.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-dc-mode.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+## Hotend temperature sensors
+
+For a 100 $\mathrm{k}\Omega$ NTC on TH0 or TH1, remove the corresponding jumper for a 4.7 $\mathrm{k}\Omega$ pull-up. For a PT1000, fit the jumper for a 1 $\mathrm{k}\Omega$ pull-up. Match the sensor and pull-up settings in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-temperature.webp').default} width="80%"/>
+
+## Peripheral wiring
+
+### BLTouch
+
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-bltouch.webp').default} width="80%"/>
+
+### Relay V1.2 power-off module
+
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-relay.webp').default} width="80%"/>
+
+### UPS 24V V1.0 power loss recovery module
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-power-loss.webp').default} width="80%"/>
+
+### NeoPixel strip
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-neopixel.webp').default} width="80%"/>
+
+### Filament sensor
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-filament.webp').default} width="80%"/>
+
+### TFT touchscreen
+
+Cross TX and RX and set the same baud rate on the screen and board.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-tft.webp').default} width="80%"/>
+
+### Heater output jumpers
+
+Keep the jumper fitted to route the heater signal to the MOSFET. Removing it exposes a PWM signal with a 5 V high level. This output cannot serve as an input or drive a load directly.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-heater-io.webp').default} width="80%"/>

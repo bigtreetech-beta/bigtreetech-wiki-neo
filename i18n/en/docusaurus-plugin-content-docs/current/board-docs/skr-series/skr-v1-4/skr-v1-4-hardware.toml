@@ -1,0 +1,516 @@
+[metadata]
+
+[[block]]
+key = "4445f0eafcb77ebc"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: SKR V1.4 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: SKR V1.4 Hardware
+---
+'''
+
+[[block]]
+key = "d3e024f09021d471"
+type = "heading"
+origin = '''
+# SKR V1.4 硬件功能
+'''
+translate = '''
+# SKR V1.4 Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "648c463500c4025a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+
+[[block]]
+key = "648c463500c4025a-01e5c45a16054fb7"
+type = "paragraph"
+origin = '''
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+'''
+translate = '''
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "d186f0ac13e8cd96"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "a5bc6756f9223f7f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-interfaces.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/skr-v1-4-interfaces.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "cea6e2199b91c004"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "b993ae8a913b32d8"
+type = "heading"
+origin = '''
+## 电源选择
+'''
+translate = '''
+## Power selection
+'''
+
+[[block]]
+key = "d7db8e1d3395a504"
+type = "paragraph"
+origin = '''
+通过 USB 调试时，按第一张图将 5V SEL 切到 USB。打印前断电，按第二张图短接 VDD 和 +5V，再接入主电源。
+'''
+translate = '''
+For USB setup, set 5V SEL to USB as shown in the first image. Before printing, disconnect power, bridge VDD and +5V as shown in the second image and connect the main supply.
+'''
+
+[[block]]
+key = "0edf20904e7cc481"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-usb.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-usb.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "69b4f186ca8b6f17"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-main-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-main-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "c59e427b9cbe861f"
+type = "paragraph"
+origin = '''
+热床功率超过 144 W 时，使用外置热床功率模块。
+'''
+translate = '''
+Use an external bed power module for loads above 144 W.
+'''
+
+[[block]]
+key = "01132fe98daf8ec4"
+type = "heading"
+origin = '''
+## 步进驱动配置
+'''
+translate = '''
+## Stepper driver setup
+'''
+
+[[block]]
+key = "29389fe4d8508d82"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skr-v1-4-driver-mode">
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2}}
+    {{29389fe4d8508d82-e67f03568e16fed8}}
+    {{29389fe4d8508d82-d93bb6fa8315329c}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skr-v1-4-driver-mode">
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2}}
+    {{29389fe4d8508d82-e67f03568e16fed8}}
+    {{29389fe4d8508d82-d93bb6fa8315329c}}
+</Tabs>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-adb6ec1c0cfc39b2"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="uart" label="UART" default>
+
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2-614bc603ae9fe3e8}}
+
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2-ccee9a11dc91c899}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="uart" label="UART" default>
+
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2-614bc603ae9fe3e8}}
+
+    {{29389fe4d8508d82-adb6ec1c0cfc39b2-ccee9a11dc91c899}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-adb6ec1c0cfc39b2-614bc603ae9fe3e8"
+type = "paragraph"
+origin = '''
+TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+'''
+translate = '''
+Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+'''
+
+[[block]]
+key = "29389fe4d8508d82-adb6ec1c0cfc39b2-ccee9a11dc91c899"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-uart.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-uart.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-e67f03568e16fed8"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="spi" label="SPI">
+
+    {{29389fe4d8508d82-e67f03568e16fed8-aaad6cad5e3b8a9a}}
+
+    {{29389fe4d8508d82-e67f03568e16fed8-7e5b8b8f226028e7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="spi" label="SPI">
+
+    {{29389fe4d8508d82-e67f03568e16fed8-aaad6cad5e3b8a9a}}
+
+    {{29389fe4d8508d82-e67f03568e16fed8-7e5b8b8f226028e7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-e67f03568e16fed8-aaad6cad5e3b8a9a"
+type = "paragraph"
+origin = '''
+TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+'''
+translate = '''
+For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+'''
+
+[[block]]
+key = "29389fe4d8508d82-e67f03568e16fed8-7e5b8b8f226028e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-spi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-spi.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-d93bb6fa8315329c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{29389fe4d8508d82-d93bb6fa8315329c-8818b5e7cb33e1c8}}
+
+    {{29389fe4d8508d82-d93bb6fa8315329c-8c579fee26a4b90a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{29389fe4d8508d82-d93bb6fa8315329c-8818b5e7cb33e1c8}}
+
+    {{29389fe4d8508d82-d93bb6fa8315329c-8c579fee26a4b90a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "29389fe4d8508d82-d93bb6fa8315329c-8818b5e7cb33e1c8"
+type = "paragraph"
+origin = '''
+按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。使用 A4988 或 DRV8825 时，还需用跳帽短接 `RST` 和 `SLP`，否则驱动无法正常工作。
+'''
+translate = '''
+Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers. For an A4988 or DRV8825, also fit a jumper across `RST` and `SLP` so the driver can operate.
+'''
+
+[[block]]
+key = "29389fe4d8508d82-d93bb6fa8315329c-8c579fee26a4b90a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-step-dir.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-step-dir.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "878dfa79dff35eb1"
+type = "heading"
+origin = '''
+### 机械限位与 DIAG
+'''
+translate = '''
+### Mechanical endstops and DIAG
+'''
+
+[[block]]
+key = "3481277ffac10849"
+type = "paragraph"
+origin = '''
+TMC2209 的 DIAG 输出可能干扰机械限位。使用机械开关时，先确认驱动模块的 DIAG 引脚位置，再将该引脚与限位信号隔离。使用无感归零时保留 DIAG 连接。
+'''
+translate = '''
+The DIAG output on a TMC2209 can interfere with a mechanical endstop. Identify the DIAG pin on your driver and isolate it from the endstop signal when using a switch. Keep DIAG connected for sensorless homing.
+'''
+
+[[block]]
+key = "b1b23e96f1140876"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-diag.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-diag.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "cd7555df28fe4a26"
+type = "heading"
+origin = '''
+## 外设接线
+'''
+translate = '''
+## Peripheral wiring
+'''
+
+[[block]]
+key = "71790fc35f3e9f03"
+type = "heading"
+origin = '''
+### BLTouch
+'''
+translate = '''
+### BLTouch
+'''
+
+[[block]]
+key = "96b4c73d709a66d9"
+type = "paragraph"
+origin = '''
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+'''
+translate = '''
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+'''
+
+[[block]]
+key = "96637f48acdaa1f2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-bltouch.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-bltouch.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "6a6eb5c4088aa8bf"
+type = "heading"
+origin = '''
+### 自动关机模块 Relay V1.2
+'''
+translate = '''
+### Relay V1.2 power-off module
+'''
+
+[[block]]
+key = "ae8e67f12fc8ca4a"
+type = "paragraph"
+origin = '''
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+'''
+translate = '''
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+'''
+
+[[block]]
+key = "2c8159b2a67c6fbc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-relay.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-relay.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b9dc8260e2e5252c"
+type = "heading"
+origin = '''
+### 断电续打模块 UPS 24V V1.0
+'''
+translate = '''
+### UPS 24V V1.0 power loss recovery module
+'''
+
+[[block]]
+key = "1f7dae9b05beca3f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-ups.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-ups.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0864b89145dd8a65"
+type = "heading"
+origin = '''
+### 树莓派
+'''
+translate = '''
+### Raspberry Pi
+'''
+
+[[block]]
+key = "5b73b33f4be97173"
+type = "paragraph"
+origin = '''
+使用 UART 时，TX 接对端 RX，RX 接对端 TX，并共地。
+'''
+translate = '''
+For UART, connect TX to RX, RX to TX and share ground.
+'''
+
+[[block]]
+key = "a69f6799dc527550"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-raspberry-pi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-raspberry-pi.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "201c25677d8a56b3"
+type = "heading"
+origin = '''
+### 闭环驱动器
+'''
+translate = '''
+### Closed-loop driver
+'''
+
+[[block]]
+key = "16975adfd7e7d0c2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-v1-4-closed-loop.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-closed-loop.webp').default} width="80%"/>
+'''

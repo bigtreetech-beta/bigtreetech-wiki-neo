@@ -1,0 +1,588 @@
+[metadata]
+
+[[block]]
+key = "1d328a10931ea517"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: SKR Pro V1.2 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: SKR Pro V1.2 Hardware
+---
+'''
+
+[[block]]
+key = "62bd1ae8fcc46e04"
+type = "heading"
+origin = '''
+# SKR Pro V1.2 硬件功能
+'''
+translate = '''
+# SKR Pro V1.2 Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "648c463500c4025a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+
+[[block]]
+key = "648c463500c4025a-01e5c45a16054fb7"
+type = "paragraph"
+origin = '''
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+'''
+translate = '''
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "0018c121b1627859"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "a2b8837722ad6d45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-interfaces.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/skr-pro-v1-2-interfaces.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "a0639fc8bb667094"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f4591034f32e3fd0"
+type = "heading"
+origin = '''
+## 供电与接线
+'''
+translate = '''
+## Power and wiring
+'''
+
+[[block]]
+key = "3b5329ed2f4ed49b"
+type = "paragraph"
+origin = '''
+打印时短接 IN 和 VCC。仅通过 USB 给逻辑电路供电时，改为短接 USB 和 VCC。
+'''
+translate = '''
+Bridge IN and VCC for printing. To power the logic from USB alone, bridge USB and VCC instead.
+'''
+
+[[block]]
+key = "31168ccd3eb4ac75"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "733a73aa14455832"
+type = "heading"
+origin = '''
+### 主板与热床
+'''
+translate = '''
+### Board and bed
+'''
+
+[[block]]
+key = "1ca38b2d0c7628cc"
+type = "paragraph"
+origin = '''
+按端子标识分别连接主板电源，电机电源和热床电源。热床输出接加热负载。超过 180 W 的热床需使用外置功率模块。
+'''
+translate = '''
+Wire the board, motor and bed supplies to the labeled inputs. Connect the heater to the bed output. Use an external power module for beds above 180 W.
+'''
+
+[[block]]
+key = "dc3631dcd755011c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-wiring.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-wiring.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "f17d148190006dcf"
+type = "heading"
+origin = '''
+### 双 Z 电机
+'''
+translate = '''
+### Dual Z motors
+'''
+
+[[block]]
+key = "f7c40df8e5a129be"
+type = "paragraph"
+origin = '''
+两个 Z 电机接口串联。左图为单电机接法，右图为双电机接法。只接一个电机时按左图保留跳帽。
+'''
+translate = '''
+The Z connectors are wired in series. Follow the left diagram for one motor, including its jumpers, or the right diagram for two motors.
+'''
+
+[[block]]
+key = "c4358b9ec859b42c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-dual-z.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-dual-z.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "01132fe98daf8ec4"
+type = "heading"
+origin = '''
+## 步进驱动配置
+'''
+translate = '''
+## Stepper driver setup
+'''
+
+[[block]]
+key = "8d61c824494192ca"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skr-pro-v1-2-driver-mode">
+    {{8d61c824494192ca-9cb7c580a3843479}}
+    {{8d61c824494192ca-199a4a1619e78e77}}
+    {{8d61c824494192ca-6b79f16d26554476}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skr-pro-v1-2-driver-mode">
+    {{8d61c824494192ca-9cb7c580a3843479}}
+    {{8d61c824494192ca-199a4a1619e78e77}}
+    {{8d61c824494192ca-6b79f16d26554476}}
+</Tabs>
+'''
+
+[[block]]
+key = "8d61c824494192ca-9cb7c580a3843479"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="uart" label="UART" default>
+
+    {{8d61c824494192ca-9cb7c580a3843479-614bc603ae9fe3e8}}
+
+    {{8d61c824494192ca-9cb7c580a3843479-ba7b2d2d70ea82f8}}
+
+    {{8d61c824494192ca-9cb7c580a3843479-b3c500fb9f9e2e59}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="uart" label="UART" default>
+
+    {{8d61c824494192ca-9cb7c580a3843479-614bc603ae9fe3e8}}
+
+    {{8d61c824494192ca-9cb7c580a3843479-ba7b2d2d70ea82f8}}
+
+    {{8d61c824494192ca-9cb7c580a3843479-b3c500fb9f9e2e59}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8d61c824494192ca-9cb7c580a3843479-614bc603ae9fe3e8"
+type = "paragraph"
+origin = '''
+TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+'''
+translate = '''
+Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+'''
+
+[[block]]
+key = "8d61c824494192ca-9cb7c580a3843479-ba7b2d2d70ea82f8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-uart.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-uart.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8d61c824494192ca-9cb7c580a3843479-b3c500fb9f9e2e59"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-uart-pin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-uart-pin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8d61c824494192ca-199a4a1619e78e77"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="spi" label="SPI">
+
+    {{8d61c824494192ca-199a4a1619e78e77-aaad6cad5e3b8a9a}}
+
+    {{8d61c824494192ca-199a4a1619e78e77-35c85fbb0060ac29}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="spi" label="SPI">
+
+    {{8d61c824494192ca-199a4a1619e78e77-aaad6cad5e3b8a9a}}
+
+    {{8d61c824494192ca-199a4a1619e78e77-35c85fbb0060ac29}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8d61c824494192ca-199a4a1619e78e77-aaad6cad5e3b8a9a"
+type = "paragraph"
+origin = '''
+TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+'''
+translate = '''
+For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+'''
+
+[[block]]
+key = "8d61c824494192ca-199a4a1619e78e77-35c85fbb0060ac29"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-spi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-spi.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8d61c824494192ca-6b79f16d26554476"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{8d61c824494192ca-6b79f16d26554476-3258d9c79334aefa}}
+
+    {{8d61c824494192ca-6b79f16d26554476-1d22fb35cb07922c}}
+
+    {{8d61c824494192ca-6b79f16d26554476-798b1bc5e8ec9d67}}
+
+    {{8d61c824494192ca-6b79f16d26554476-766a36520957c4cf}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{8d61c824494192ca-6b79f16d26554476-3258d9c79334aefa}}
+
+    {{8d61c824494192ca-6b79f16d26554476-1d22fb35cb07922c}}
+
+    {{8d61c824494192ca-6b79f16d26554476-798b1bc5e8ec9d67}}
+
+    {{8d61c824494192ca-6b79f16d26554476-766a36520957c4cf}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8d61c824494192ca-6b79f16d26554476-3258d9c79334aefa"
+type = "paragraph"
+origin = '''
+按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。
+'''
+translate = '''
+Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers.
+'''
+
+[[block]]
+key = "8d61c824494192ca-6b79f16d26554476-1d22fb35cb07922c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-step-dir.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-step-dir.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8d61c824494192ca-6b79f16d26554476-798b1bc5e8ec9d67"
+type = "paragraph"
+origin = '''
+A4988 或 DRV8825 还需短接图中紫框内的两个引脚。使用其他驱动时移除此跳帽。
+'''
+translate = '''
+For A4988 or DRV8825, also bridge the pins in the purple box. Remove this jumper for other drivers.
+'''
+
+[[block]]
+key = "8d61c824494192ca-6b79f16d26554476-766a36520957c4cf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-enable.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-enable.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "878dfa79dff35eb1"
+type = "heading"
+origin = '''
+### 机械限位与 DIAG
+'''
+translate = '''
+### Mechanical endstops and DIAG
+'''
+
+[[block]]
+key = "3481277ffac10849"
+type = "paragraph"
+origin = '''
+TMC2209 的 DIAG 输出可能干扰机械限位。使用机械开关时，先确认驱动模块的 DIAG 引脚位置，再将该引脚与限位信号隔离。使用无感归零时保留 DIAG 连接。
+'''
+translate = '''
+The DIAG output on a TMC2209 can interfere with a mechanical endstop. Identify the DIAG pin on your driver and isolate it from the endstop signal when using a switch. Keep DIAG connected for sensorless homing.
+'''
+
+[[block]]
+key = "212efd863fc9410e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-diag.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-diag.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "97a773d922d09fb0"
+type = "heading"
+origin = '''
+### 限位指示灯
+'''
+translate = '''
+### Endstop LEDs
+'''
+
+[[block]]
+key = "23d7dbd1037f1de4"
+type = "paragraph"
+origin = '''
+未接开关时指示灯常亮。常闭开关触发时灯亮，常开开关触发时灯灭。用固件查询限位状态后再归零。
+'''
+translate = '''
+The LED stays on with no switch connected. Triggering a normally closed switch turns it on. Triggering a normally open switch turns it off. Verify endstop states in firmware before homing.
+'''
+
+[[block]]
+key = "a3c0fdc8f979c0bf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-endstops.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-endstops.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "bb5f95bb5129587b"
+type = "heading"
+origin = '''
+## USB 与扩展接口
+'''
+translate = '''
+## USB and expansion
+'''
+
+[[block]]
+key = "84d5c05a6cce249b"
+type = "heading"
+origin = '''
+### USB 通信
+'''
+translate = '''
+### USB communication
+'''
+
+[[block]]
+key = "458aa7c417db79b9"
+type = "paragraph"
+origin = '''
+左图为 USB 通信模式，用于连接电脑或 Klipper 上位机。右图为 U 盘模式，需要固件支持。
+'''
+translate = '''
+The left photo shows USB communication mode for a PC or Klipper host. The right photo shows USB flash drive mode, which requires firmware support.
+'''
+
+[[block]]
+key = "18aa51a226061e09"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-usb.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-usb.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "138e3df14bf20823"
+type = "heading"
+origin = '''
+### SPI 扩展
+'''
+translate = '''
+### SPI expansion
+'''
+
+[[block]]
+key = "7193cc2270355d6d"
+type = "paragraph"
+origin = '''
+扩展口与 SPI 驱动共用信号线。使用 SPI 驱动时，请勿再使用该扩展口。
+'''
+translate = '''
+The expansion port shares signal lines with SPI drivers. Leave it unused if you use SPI drivers.
+'''
+
+[[block]]
+key = "35b5e24238cc4cfb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-spi-port.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-spi-port.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "91f848ee749573e3"
+type = "heading"
+origin = '''
+### Wi-Fi 模块
+'''
+translate = '''
+### Wi-Fi module
+'''
+
+[[block]]
+key = "917c387d12f7d1eb"
+type = "paragraph"
+origin = '''
+按图核对模块方向，天线端朝向板外。
+'''
+translate = '''
+Check the orientation shown below. Point the antenna end away from the board.
+'''
+
+[[block]]
+key = "97a8ba5d41b91737"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pro-v1-2-wifi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-wifi.webp').default} width="80%"/>
+'''

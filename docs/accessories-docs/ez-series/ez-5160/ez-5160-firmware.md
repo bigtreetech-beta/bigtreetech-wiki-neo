@@ -11,7 +11,7 @@ description: EZ5160 Pro 步进电机驱动模块的 Klipper 和 Marlin 配置
 
 每个 EZ 插座有独立的片选引脚。下图右上角 UART 列中的引脚在 SPI 模式下用作片选。
 
-<ImageView src={require('./img/ez-5160-skr-3-ez-pins.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="85%"/>
 
 各轴共用 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。片选引脚按下表设置。
 

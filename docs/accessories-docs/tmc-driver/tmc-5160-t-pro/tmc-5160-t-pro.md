@@ -86,7 +86,7 @@ TMC5160T Pro 采用外置功率 MOSFET，通过 STEP 和 DIR 信号控制电机�
 
 断开电源和 USB。在 SKR 3 上，每个使用 SPI 的插座需要 4 个跳线帽。按图示方向，每排横向安装 1 个。图中从左到右依次对应下表的插座。
 
-<ImageView src={require('@site/docs/accessories-docs/tmc-driver/img/skr-3-spi-jumpers.webp').default} width="85%"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
 
 各轴共用 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。片选引脚按下表设置。
 

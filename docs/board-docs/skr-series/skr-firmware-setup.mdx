@@ -1,0 +1,105 @@
+---
+sidebar_position: 11
+description: SKR 系列固件编译与写入
+---
+
+# SKR 系列固件编译与写入
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+以下步骤适用于保留出厂引导程序的主板。已安装 Katapult 或其他引导程序时，请沿用安装时的偏移量和更新方式。更新前备份打印机配置，断电并断开加热负载。
+
+:::
+
+## 编译固件
+
+<Tabs groupId="skr-firmware" queryString="firmware">
+    <TabItem value="klipper" label="Klipper" default>
+
+        通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
+
+        ```bash
+        cd ~/klipper
+        make clean
+        make menuconfig
+        ```
+
+        1. 按产品固件页选择芯片架构和处理器。启用 `Enable extra low-level configuration options` 后，核对引导程序偏移量，时钟和通信接口。
+        2. 按 `Q` 退出，按 `Y` 保存。运行 `make`，确认生成 `~/klipper/out/klipper.bin`。
+        3. 若读卡器连接的是另一台电脑，通过 SFTP 将该文件下载到该电脑。
+
+    </TabItem>
+    <TabItem value="marlin" label="Marlin">
+
+        各主板固件页的 Marlin 参数以 2.1.3 为准。使用其他版本时，请先核对主板支持情况和编译环境名称。
+
+        安装 VS Code 和 PlatformIO IDE 扩展。下载 [Marlin](https://marlinfw.org/meta/download/) 并打开包含 `platformio.ini` 的项目根目录。使用与源码版本一致的打印机配置。
+
+        1. 在 `Marlin/Configuration.h` 中设置 `MOTHERBOARD`。在 `platformio.ini` 中设置 `default_envs`。两项都要与产品固件页的板号和主控对应。
+        2. 核对 `X_DRIVER_TYPE` 等驱动型号，限位逻辑，运动范围和轴方向。按实际传感器和上拉电阻配置 `TEMP_SENSOR_0` 和 `TEMP_SENSOR_BED`，保留热失控保护。
+        3. 在 PlatformIO 中选择对应环境并运行 `Build`。编译成功后，在 `.pio/build/` 下对应的环境目录中找到 `firmware.bin`。
+
+        **按需启用的功能**
+
+        | 功能 | 设置 |
+        | --- | --- |
+        | 无感归零 | 核对 DIAG 接线，在 `Configuration_adv.h` 中启用 `SENSORLESS_HOMING` 并逐轴调节灵敏度。 |
+        | BLTouch 探针 | 启用 `BLTOUCH`，设置探针偏移和安全归零位置。 |
+        | 断料检测 | 启用 `FILAMENT_RUNOUT_SENSOR`。按传感器输出设置 `FIL_RUNOUT_STATE`。使用运动传感器时再启用 `FILAMENT_MOTION_SENSOR`。 |
+        | 电源控制 | 继电器使用 `PSU_CONTROL`。断电续打使用 `POWER_LOSS_RECOVERY`。先核对接口和有效电平。 |
+        | 灯带 | 启用 `NEOPIXEL_LED`，设置 `NEOPIXEL_TYPE` 和 `NEOPIXEL_PIXELS`。 |
+
+    </TabItem>
+</Tabs>
+
+## 通过 microSD 卡写入
+
+1. 备份卡内数据，使用 FAT32 格式的 microSD 卡。将选定的固件复制到卡的根目录，文件名为 `firmware.bin`。检查是否多了一层 `.bin` 扩展名。
+2. 断开主板电源和 USB，插入卡，重新上电。更新期间不要断电或取卡。
+3. 更新完成后断电取卡。检查 `firmware.bin` 是否变为 `FIRMWARE.CUR`。若未改名，检查卡格式，文件名和引导程序偏移量。
+
+## 首次通电检查
+
+保持加热负载断开，确认各轴有足够的移动空间。按所用固件完成以下检查。
+
+<Tabs groupId="skr-firmware" queryString="firmware">
+    <TabItem value="klipper" label="Klipper" default>
+
+        **确认 Klipper 连接**
+
+        使用 USB 固件时，用数据线连接上位机并执行以下命令。
+
+        ```bash
+        ls -1 /dev/serial/by-id/*
+        ```
+
+        将目标主板的完整路径填入 `printer.cfg` 中 `[mcu]` 的 `serial`。若有多个设备，断开再接入目标主板的 USB，比较两次输出。若找不到设备，检查数据线，供电和编译时选择的通信接口。
+
+        保存 `printer.cfg` 后，在 Klipper 控制台执行 `RESTART`。待 Klipper 重启后，执行 `STATUS`，确认状态为 `Ready` 后再进行以下检查。
+
+        1. 确认喷嘴和热床温度接近室温。若读数异常，先检查传感器类型和引脚。
+        2. 执行 `QUERY_ENDSTOPS`，逐个触发限位开关并再次查询，确认只有对应限位的状态改变。
+        3. 执行 `STEPPER_BUZZ STEPPER=stepper_x` 测试 X 轴。将轴名依次改为 `stepper_y` 和 `stepper_z`，确认各轴能短距离移动并返回原位。
+
+    </TabItem>
+    <TabItem value="marlin" label="Marlin">
+
+        1. 发送 `M105`，确认喷嘴和热床温度接近室温。若读数异常，先检查传感器类型和引脚。
+        2. 发送 `M119`。逐个按住机械限位开关并再次查询，确认对应状态从 `open` 变为 `TRIGGERED`，松开后恢复。
+        3. 若固件要求先归零，确认限位和归零方向后再归零，不要关闭归零保护。
+        4. 确认各轴正方向至少有 1 mm 的移动空间。发送 `G91` 切换到相对定位，再发送 `G1 X1 F60`。确认 X 轴以 1 mm/s 向正方向移动 1 mm。
+        5. 分别发送 `G1 Y1 F60` 和 `G1 Z1 F60`，逐轴确认方向和距离。发送 `G90` 恢复绝对定位。
+
+    </TabItem>
+</Tabs>
+
+## 加热测试
+
+确认温度读数和运动正常后，断电接回加热负载。重新上电，分别测试热端和热床，确认只有对应温度上升。若未发送加热指令就升温，或升温位置不符，立即断电。

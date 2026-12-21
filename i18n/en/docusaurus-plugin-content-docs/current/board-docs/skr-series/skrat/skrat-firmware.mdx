@@ -1,0 +1,70 @@
+---
+sidebar_position: 3
+description: SKRat Firmware
+---
+
+# SKRat Firmware
+
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+
+## Klipper build settings
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+| GPIO pins to set at micro-controller startup | PA4 |
+
+### Connect over CAN
+
+With a separate CAN adapter, select `CAN bus (on PD0/PD1)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+
+After [setting up can0](../../ebb-series/ebb-can.mdx#can0), run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` to find unassigned nodes. In `[mcu]`, replace `serial` with `canbus_uuid` and enter the board UUID.
+
+## Klipper pins
+
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PF9 | !PD7 | !PD6 | PF10 |
+| Y | PD3 | !PD2 | !PD5 | PD4 |
+| Z | PA15 | PF8 | !PC9 | PC8 |
+| E0 | PC7 | !PC6 | !PD9 | PD8 |
+| E1 | PB10 | PE15 | !PA8 | PB11 |
+
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `^PB5 / ^PC1 / ^PC0` |
+| Hotend heaters | PE11 / PE13 |
+| Hotend sensors | PA3 / PA2 |
+| Bed heater / sensor | PB3 / PB2 |
+| FAN0 – FAN3 | PD15 / PD14 / PD13 / PD12 |
+| BLTouch (control / sensor) | PE6 / PE5 |
+| Four-Wire FAN0 / FAN1 (PWM) | PE9 / PE14 |
+
+### Onboard MAX31865
+
+Connect the hotend sensor to the MAX31865 and set the DIP switches as shown on the hardware page. Replace the temperature sensor settings in `[extruder]`. This example uses a 2-wire PT100.
+
+```ini
+sensor_type: MAX31865
+sensor_pin: PA4
+spi_bus: spi1_PA6_PA7_PA5
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+For a PT1000, change `rtd_nominal_r` to `1000` and `rtd_reference_r` to `4300`. For a 4-wire sensor, set `rtd_num_of_wires` to `4`.
+
+[View the Klipper configuration example](https://github.com/bigtreetech/SKRat/blob/master/Firmware/Klipper/generic-bigtreetech-skrat-v1.0.cfg)
+
+## Marlin build settings
+
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.0 | `BOARD_BTT_SKRAT_V1_0` | `STM32G0B1VE_btt` |

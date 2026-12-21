@@ -1,0 +1,137 @@
+---
+sidebar_position: 2
+description: Octopus Hardware
+---
+
+# Octopus Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+Some early boards have incorrect fan polarity, SPI3 and Raspberry Pi UART markings on the back. Follow the pinout below.
+
+<ImageView src={require('./img/octopus-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-pinout.webp').default} width="100%"/>
+
+## Power wiring
+
+Connect the board, motor and bed supplies to their respective inputs. Use a common ground for separate supplies. Do not swap the bed supply input and the heater output.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-power.webp').default} width="80%"/>
+
+### USB power
+
+Fit the jumper to power the MCU from USB-C alone. With the jumper removed, the board needs its main supply for USB communication.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-usb-power.webp').default} width="80%"/>
+
+## Stepper driver setup
+
+Microstep pins share SPI signals. If you combine standalone and SPI drivers, check that the microstep jumpers leave the SPI signals free.
+
+<Tabs groupId="octopus-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers. For an A4988 or DRV8825, also fit a jumper across `RST` and `SLP` so the driver can operate.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-step-dir.webp').default} width="80%"/>
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-microsteps.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Sensorless homing
+
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-diag.webp').default} width="80%"/>
+
+## Fans and proximity sensor
+
+Select the voltage separately for each port. Check polarity and fit only one jumper per group. Never bridge voltage rails.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-fans.webp').default} width="80%"/>
+
+<Tabs groupId="octopus-fan-voltage">
+    <TabItem value="vin" label="VIN (24 V)" default>
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12 V">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-12v.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="5v" label="5 V">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-5v.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Proximity sensor signal
+
+The PROBE input is optically isolated. For an open-collector NPN sensor without an internal pull-up, check its specifications before fitting a 4.7 $\mathrm{k}\Omega$ pull-up between supply positive and signal. Test the trigger state before homing.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-probe.webp').default} width="80%"/>
+
+## Peripheral wiring
+
+### Relay V1.2 power-off module
+
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-relay.webp').default} width="80%"/>
+
+### BLTouch
+
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-bltouch.webp').default} width="80%"/>
+
+### Power loss detection
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-power-loss.webp').default} width="80%"/>
+
+### NeoPixel strip
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-neopixel.webp').default} width="80%"/>
+
+### Raspberry Pi
+
+For UART, connect TX to RX, RX to TX and share ground.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-raspberry-pi.webp').default} width="80%"/>

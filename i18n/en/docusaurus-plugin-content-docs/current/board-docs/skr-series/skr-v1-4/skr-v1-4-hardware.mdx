@@ -1,0 +1,99 @@
+---
+sidebar_position: 2
+description: SKR V1.4 Hardware
+---
+
+# SKR V1.4 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+<ImageView src={require('./img/skr-v1-4-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-pinout.webp').default} width="100%"/>
+
+## Power selection
+
+For USB setup, set 5V SEL to USB as shown in the first image. Before printing, disconnect power, bridge VDD and +5V as shown in the second image and connect the main supply.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-usb.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-main-power.webp').default} width="80%"/>
+
+Use an external bed power module for loads above 144 W.
+
+## Stepper driver setup
+
+<Tabs groupId="skr-v1-4-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers. For an A4988 or DRV8825, also fit a jumper across `RST` and `SLP` so the driver can operate.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Mechanical endstops and DIAG
+
+The DIAG output on a TMC2209 can interfere with a mechanical endstop. Identify the DIAG pin on your driver and isolate it from the endstop signal when using a switch. Keep DIAG connected for sensorless homing.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-diag.webp').default} width="80%"/>
+
+## Peripheral wiring
+
+### BLTouch
+
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-bltouch.webp').default} width="80%"/>
+
+### Relay V1.2 power-off module
+
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-relay.webp').default} width="80%"/>
+
+### UPS 24V V1.0 power loss recovery module
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-ups.webp').default} width="80%"/>
+
+### Raspberry Pi
+
+For UART, connect TX to RX, RX to TX and share ground.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-raspberry-pi.webp').default} width="80%"/>
+
+### Closed-loop driver
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-v1-4/img/skr-v1-4-closed-loop.webp').default} width="80%"/>

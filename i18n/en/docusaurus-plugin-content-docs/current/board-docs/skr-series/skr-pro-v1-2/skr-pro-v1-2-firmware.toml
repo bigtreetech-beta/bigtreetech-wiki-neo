@@ -1,0 +1,181 @@
+[metadata]
+
+[[block]]
+key = "0042e31d748227f3"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: SKR Pro V1.2 固件配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: SKR Pro V1.2 Firmware
+---
+'''
+
+[[block]]
+key = "2a41a0a8924b4e70"
+type = "heading"
+origin = '''
+# SKR Pro V1.2 固件配置
+'''
+translate = '''
+# SKR Pro V1.2 Firmware
+'''
+
+[[block]]
+key = "71339b07a360e0fb"
+type = "paragraph"
+origin = '''
+核对主板版本和主控丝印，选择 Klipper 或 Marlin。使用下方参数，按 [SKR 系列固件编译与写入](../skr-firmware-setup.mdx) 完成更新和首次检查。
+'''
+translate = '''
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+'''
+
+[[block]]
+key = "7159ac1d54d153c7"
+type = "heading"
+origin = '''
+## Klipper 编译参数
+'''
+translate = '''
+## Klipper build settings
+'''
+
+[[block]]
+key = "d495cd388b83133b"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32F407 |
+| Bootloader offset | 32KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32F407 |
+| Bootloader offset | 32KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+'''
+
+[[block]]
+key = "e687456f8be1999a"
+type = "heading"
+origin = '''
+## Klipper 引脚
+'''
+translate = '''
+## Klipper pins
+'''
+
+[[block]]
+key = "84f2dfca709755d7"
+type = "paragraph"
+origin = '''
+以下为 Klipper 配置示例。`!` 表示反相，`^` 表示启用上拉。只复制所需的配置段，按实际接线和机型核对电机方向，驱动电流，限位逻辑，行程，传感器类型和 PID 参数。
+'''
+translate = '''
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+'''
+
+[[block]]
+key = "9579862a3ff435af"
+type = "table"
+origin = '''
+| 接口 | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PE9 | PF1 | !PF2 | PC13 / PA15 |
+| Y | PE11 | PE8 | !PD7 | PE3 / PB8 |
+| Z | PE13 | PC2 | !PC0 | PE1 / PB9 |
+| E0 | PE14 | PA0 | !PC3 | PD4 / PB3 |
+| E1 | PD15 | PE7 | !PA3 | PD1 / PG15 |
+| E2 | PD13 | PG9 | !PF0 | PD6 / PG12 |
+'''
+translate = '''
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PE9 | PF1 | !PF2 | PC13 / PA15 |
+| Y | PE11 | PE8 | !PD7 | PE3 / PB8 |
+| Z | PE13 | PC2 | !PC0 | PE1 / PB9 |
+| E0 | PE14 | PA0 | !PC3 | PD4 / PB3 |
+| E1 | PD15 | PE7 | !PA3 | PD1 / PG15 |
+| E2 | PD13 | PG9 | !PF0 | PD6 / PG12 |
+'''
+
+[[block]]
+key = "ebc91e9456bced4a"
+type = "table"
+origin = '''
+| 功能 | 引脚 |
+| --- | --- |
+| X / Y / Z 限位 | `PB10 / PE12 / PG8` |
+| 热端加热输出 | PB1 / PD14 / PB0 |
+| 热端温度输入 | PF4 / PF5 / PF6 |
+| 热床加热 / 温度输入 | PD12 / PF3 |
+| FAN0 – FAN2 | PC8 / PE5 / PE6 |
+| BLTouch (control / sensor) | PA1 / PA2 |
+'''
+translate = '''
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `PB10 / PE12 / PG8` |
+| Hotend heaters | PB1 / PD14 / PB0 |
+| Hotend sensors | PF4 / PF5 / PF6 |
+| Bed heater / sensor | PD12 / PF3 |
+| FAN0 – FAN2 | PC8 / PE5 / PE6 |
+| BLTouch (control / sensor) | PA1 / PA2 |
+'''
+
+[[block]]
+key = "f018628df5f529b0"
+type = "paragraph"
+origin = '''
+热床传感器接 T0，第一路热端传感器接 T1。驱动表最后一列中，UART 模式使用前一个引脚，SPI 模式使用后一个引脚作为 CS。
+'''
+translate = '''
+Connect the bed sensor to T0 and the first hotend sensor to T1. In the last driver column, use the first pin for UART or the second for SPI chip select.
+'''
+
+[[block]]
+key = "8daf38a47e8ecc97"
+type = "paragraph"
+origin = '''
+[查看 Klipper 配置示例](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-pro.cfg)
+'''
+translate = '''
+[View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-pro.cfg)
+'''
+
+[[block]]
+key = "79ff963a42e15a5f"
+type = "heading"
+origin = '''
+## Marlin 编译参数
+'''
+translate = '''
+## Marlin build settings
+'''
+
+[[block]]
+key = "e026e15890045575"
+type = "table"
+origin = '''
+| 版本或主控 | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.2 | `BOARD_BTT_SKR_PRO_V1_2` | `BTT_SKR_PRO` |
+'''
+translate = '''
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.2 | `BOARD_BTT_SKR_PRO_V1_2` | `BTT_SKR_PRO` |
+'''

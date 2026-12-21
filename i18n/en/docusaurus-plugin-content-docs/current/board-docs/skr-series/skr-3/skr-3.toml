@@ -1,0 +1,170 @@
+[metadata]
+
+[[block]]
+key = "589d02fa16df552d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: SKR 3
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: SKR 3
+---
+'''
+
+[[block]]
+key = "19fed99cf658a3c5"
+type = "heading"
+origin = '''
+# SKR 3
+'''
+translate = '''
+# SKR 3
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "92a31ac77fb3dbf2"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{92a31ac77fb3dbf2-171fd158eaac844f}}
+
+{{92a31ac77fb3dbf2-9c3aaedc83e362c7}}
+
+{{92a31ac77fb3dbf2-affb766ce53abc78}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{92a31ac77fb3dbf2-171fd158eaac844f}}
+
+{{92a31ac77fb3dbf2-9c3aaedc83e362c7}}
+
+{{92a31ac77fb3dbf2-affb766ce53abc78}}
+
+</div>
+'''
+
+[[block]]
+key = "92a31ac77fb3dbf2-171fd158eaac844f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-3-title.webp').default} width="42%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-title.webp').default} width="42%" class="right-image"/>
+'''
+
+[[block]]
+key = "92a31ac77fb3dbf2-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "92a31ac77fb3dbf2-affb766ce53abc78"
+type = "paragraph"
+origin = '''
+SKR 3 有 5 路可插拔驱动，支持 STEP/DIR，UART 和 SPI。USB 接口可切换为 CAN 模式。
+'''
+translate = '''
+SKR 3 has five sockets for STEP/DIR, UART or SPI drivers. The USB connector can switch to CAN mode.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "21ed35c9f2efdf90"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32H743VI / STM32H723VG |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.85 mm $\times$ 76.30 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | 5 路驱动，两个 Z 电机接口共用一路驱动 |
+| EEPROM | 24C32 (32 Kbit) |
+| 温度输入 | TB / TH0 / TH1，TH0 和 TH1 支持 PT1000 |
+| 风扇 | 3 路 PWM，2 路常开 |
+| 热床输出 | 最大 10 A，峰值 11 A |
+| 加热棒输出 | 最大 5.5 A，峰值 6 A |
+| 风扇输出 | 最大 1 A，峰值 1.5 A |
+| 加热棒 + 驱动 + 风扇 | 总电流小于 10 A |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | STM32H743VI / STM32H723VG |
+| Dimensions | 109.67 mm $\times$ 84.30 mm |
+| Mounting hole spacing | 101.85 mm $\times$ 76.30 mm |
+| Power input | DC 12–24 V |
+| Stepper drivers | 5 drivers, with one driver shared by the two Z motor connectors |
+| EEPROM | 24C32 (32 Kbit) |
+| Temperature inputs | TB / TH0 / TH1, with PT1000 support on TH0 and TH1 |
+| Fans | 3 PWM, 2 always on |
+| Bed output | 10 A max, 11 A peak |
+| Heater output | 5.5 A max, 6 A peak |
+| Fan output | 1 A max, 1.5 A peak |
+| Heaters + drivers + fans | Combined current below 10 A |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

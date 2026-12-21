@@ -1,0 +1,726 @@
+[metadata]
+
+[[block]]
+key = "60b95746758dfd7d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: Octopus 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Octopus Hardware
+---
+'''
+
+[[block]]
+key = "fbd308a4f2f6f895"
+type = "heading"
+origin = '''
+# Octopus 硬件功能
+'''
+translate = '''
+# Octopus Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "648c463500c4025a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+
+[[block]]
+key = "648c463500c4025a-01e5c45a16054fb7"
+type = "paragraph"
+origin = '''
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+'''
+translate = '''
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "0ff83d3e46d15325"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "7df6c646be9b2605"
+type = "paragraph"
+origin = '''
+部分早期主板背面的风扇极性及 SPI3 和树莓派 UART 引脚丝印有误。请按下方引脚图接线。
+'''
+translate = '''
+Some early boards have incorrect fan polarity, SPI3 and Raspberry Pi UART markings on the back. Follow the pinout below.
+'''
+
+[[block]]
+key = "27b7333efb676fda"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-interfaces.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/octopus-interfaces.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "3967fb99a8a8bd72"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "e12376a8e161fd40"
+type = "heading"
+origin = '''
+## 供电接线
+'''
+translate = '''
+## Power wiring
+'''
+
+[[block]]
+key = "2d94b5d0ce4e4ccd"
+type = "paragraph"
+origin = '''
+分别接入主板电源，电机电源和热床电源。使用多个电源时必须共地。切勿将热床电源输入与热床加热输出接反。
+'''
+translate = '''
+Connect the board, motor and bed supplies to their respective inputs. Use a common ground for separate supplies. Do not swap the bed supply input and the heater output.
+'''
+
+[[block]]
+key = "dfbfcfa4db9fc713"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "c7d9300721ad6579"
+type = "heading"
+origin = '''
+### USB 供电
+'''
+translate = '''
+### USB power
+'''
+
+[[block]]
+key = "93fd6fb4b2afaa23"
+type = "paragraph"
+origin = '''
+仅通过 USB-C 给 MCU 供电时，按图接上跳帽。移除跳帽后，USB 通信需要主板供电。
+'''
+translate = '''
+Fit the jumper to power the MCU from USB-C alone. With the jumper removed, the board needs its main supply for USB communication.
+'''
+
+[[block]]
+key = "f8d52c7216aa3d33"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-usb-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-usb-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "01132fe98daf8ec4"
+type = "heading"
+origin = '''
+## 步进驱动配置
+'''
+translate = '''
+## Stepper driver setup
+'''
+
+[[block]]
+key = "20cdbb6ad2e14edc"
+type = "paragraph"
+origin = '''
+细分引脚与 SPI 共用。混用独立驱动和 SPI 驱动前，确认细分跳线不会占用 SPI 信号线。
+'''
+translate = '''
+Microstep pins share SPI signals. If you combine standalone and SPI drivers, check that the microstep jumpers leave the SPI signals free.
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="octopus-driver-mode">
+    {{eb84f209bd4e4a2b-7380ec008d454c08}}
+    {{eb84f209bd4e4a2b-cba25df50a80a34d}}
+    {{eb84f209bd4e4a2b-ff5642de90523086}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="octopus-driver-mode">
+    {{eb84f209bd4e4a2b-7380ec008d454c08}}
+    {{eb84f209bd4e4a2b-cba25df50a80a34d}}
+    {{eb84f209bd4e4a2b-ff5642de90523086}}
+</Tabs>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-7380ec008d454c08"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="uart" label="UART" default>
+
+    {{eb84f209bd4e4a2b-7380ec008d454c08-614bc603ae9fe3e8}}
+
+    {{eb84f209bd4e4a2b-7380ec008d454c08-fa31935721f9ed91}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="uart" label="UART" default>
+
+    {{eb84f209bd4e4a2b-7380ec008d454c08-614bc603ae9fe3e8}}
+
+    {{eb84f209bd4e4a2b-7380ec008d454c08-fa31935721f9ed91}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-7380ec008d454c08-614bc603ae9fe3e8"
+type = "paragraph"
+origin = '''
+TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+'''
+translate = '''
+Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-7380ec008d454c08-fa31935721f9ed91"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-uart.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-uart.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-cba25df50a80a34d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="spi" label="SPI">
+
+    {{eb84f209bd4e4a2b-cba25df50a80a34d-aaad6cad5e3b8a9a}}
+
+    {{eb84f209bd4e4a2b-cba25df50a80a34d-4b291ad93c1168b2}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="spi" label="SPI">
+
+    {{eb84f209bd4e4a2b-cba25df50a80a34d-aaad6cad5e3b8a9a}}
+
+    {{eb84f209bd4e4a2b-cba25df50a80a34d-4b291ad93c1168b2}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-cba25df50a80a34d-aaad6cad5e3b8a9a"
+type = "paragraph"
+origin = '''
+TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+'''
+translate = '''
+For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-cba25df50a80a34d-4b291ad93c1168b2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-spi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-spi.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-ff5642de90523086"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-8818b5e7cb33e1c8}}
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-9fcbc375f71578b0}}
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-b6d458f7247a9114}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-8818b5e7cb33e1c8}}
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-9fcbc375f71578b0}}
+
+    {{eb84f209bd4e4a2b-ff5642de90523086-b6d458f7247a9114}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-ff5642de90523086-8818b5e7cb33e1c8"
+type = "paragraph"
+origin = '''
+按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。使用 A4988 或 DRV8825 时，还需用跳帽短接 `RST` 和 `SLP`，否则驱动无法正常工作。
+'''
+translate = '''
+Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers. For an A4988 or DRV8825, also fit a jumper across `RST` and `SLP` so the driver can operate.
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-ff5642de90523086-9fcbc375f71578b0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-step-dir.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-step-dir.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "eb84f209bd4e4a2b-ff5642de90523086-b6d458f7247a9114"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-microsteps.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-microsteps.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "00cb30c4121be4fa"
+type = "heading"
+origin = '''
+### 无感归零
+'''
+translate = '''
+### Sensorless homing
+'''
+
+[[block]]
+key = "5547d14cd12519f4"
+type = "paragraph"
+origin = '''
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+'''
+translate = '''
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+'''
+
+[[block]]
+key = "3947c59fb9a3e83d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-diag.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-diag.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "99fa1420cb36c459"
+type = "heading"
+origin = '''
+## 风扇与接近开关
+'''
+translate = '''
+## Fans and proximity sensor
+'''
+
+[[block]]
+key = "f2ecd5cb3e7b2ead"
+type = "paragraph"
+origin = '''
+每个接口可单独选择供电电压。按图核对正负极，每组仅接一个跳帽，禁止跨接不同电压。
+'''
+translate = '''
+Select the voltage separately for each port. Check polarity and fit only one jumper per group. Never bridge voltage rails.
+'''
+
+[[block]]
+key = "c9e6cccdef0453ef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-fans.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-fans.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="octopus-fan-voltage">
+    {{94d13afe9cc8e30f-0ce4d08a2c8a5938}}
+    {{94d13afe9cc8e30f-666073c0b1e0ec5f}}
+    {{94d13afe9cc8e30f-087121844923aedc}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="octopus-fan-voltage">
+    {{94d13afe9cc8e30f-0ce4d08a2c8a5938}}
+    {{94d13afe9cc8e30f-666073c0b1e0ec5f}}
+    {{94d13afe9cc8e30f-087121844923aedc}}
+</Tabs>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-0ce4d08a2c8a5938"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vin" label="VIN (24 V)" default>
+
+    {{94d13afe9cc8e30f-0ce4d08a2c8a5938-577dfa0680645b43}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vin" label="VIN (24 V)" default>
+
+    {{94d13afe9cc8e30f-0ce4d08a2c8a5938-577dfa0680645b43}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-0ce4d08a2c8a5938-577dfa0680645b43"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-vin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-vin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-666073c0b1e0ec5f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="12v" label="12 V">
+
+    {{94d13afe9cc8e30f-666073c0b1e0ec5f-c84ea61ceae86cd7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="12v" label="12 V">
+
+    {{94d13afe9cc8e30f-666073c0b1e0ec5f-c84ea61ceae86cd7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-666073c0b1e0ec5f-c84ea61ceae86cd7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-12v.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-12v.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-087121844923aedc"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="5v" label="5 V">
+
+    {{94d13afe9cc8e30f-087121844923aedc-382690ec22419a87}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="5v" label="5 V">
+
+    {{94d13afe9cc8e30f-087121844923aedc-382690ec22419a87}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "94d13afe9cc8e30f-087121844923aedc-382690ec22419a87"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-5v.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-5v.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "d3c7acb8a53dd287"
+type = "heading"
+origin = '''
+### 接近开关信号
+'''
+translate = '''
+### Proximity sensor signal
+'''
+
+[[block]]
+key = "f9915fcca8c94c8b"
+type = "paragraph"
+origin = '''
+PROBE 接口带光耦。NPN 开集电极传感器若无内置上拉，可按传感器规格在电源正极和信号间接入 4.7 $\mathrm{k}\Omega$ 上拉电阻。归零前先测试触发状态。
+'''
+translate = '''
+The PROBE input is optically isolated. For an open-collector NPN sensor without an internal pull-up, check its specifications before fitting a 4.7 $\mathrm{k}\Omega$ pull-up between supply positive and signal. Test the trigger state before homing.
+'''
+
+[[block]]
+key = "877063516ad282ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-probe.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-probe.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "cd7555df28fe4a26"
+type = "heading"
+origin = '''
+## 外设接线
+'''
+translate = '''
+## Peripheral wiring
+'''
+
+[[block]]
+key = "6a6eb5c4088aa8bf"
+type = "heading"
+origin = '''
+### 自动关机模块 Relay V1.2
+'''
+translate = '''
+### Relay V1.2 power-off module
+'''
+
+[[block]]
+key = "ae8e67f12fc8ca4a"
+type = "paragraph"
+origin = '''
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+'''
+translate = '''
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+'''
+
+[[block]]
+key = "417e84f906e95900"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-relay.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-relay.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "71790fc35f3e9f03"
+type = "heading"
+origin = '''
+### BLTouch
+'''
+translate = '''
+### BLTouch
+'''
+
+[[block]]
+key = "96b4c73d709a66d9"
+type = "paragraph"
+origin = '''
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+'''
+translate = '''
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+'''
+
+[[block]]
+key = "7789bda58ca92f06"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-bltouch.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-bltouch.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b28aac42a497f11f"
+type = "heading"
+origin = '''
+### 断电检测
+'''
+translate = '''
+### Power loss detection
+'''
+
+[[block]]
+key = "094cfbf6e6ad2246"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-power-loss.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-power-loss.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "daf49e1762f8f157"
+type = "heading"
+origin = '''
+### NeoPixel 灯带
+'''
+translate = '''
+### NeoPixel strip
+'''
+
+[[block]]
+key = "138619df5bc6505a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-neopixel.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-neopixel.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0864b89145dd8a65"
+type = "heading"
+origin = '''
+### 树莓派
+'''
+translate = '''
+### Raspberry Pi
+'''
+
+[[block]]
+key = "5b73b33f4be97173"
+type = "paragraph"
+origin = '''
+使用 UART 时，TX 接对端 RX，RX 接对端 TX，并共地。
+'''
+translate = '''
+For UART, connect TX to RX, RX to TX and share ground.
+'''
+
+[[block]]
+key = "0704e3c70a9c5e2e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-raspberry-pi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-raspberry-pi.webp').default} width="80%"/>
+'''

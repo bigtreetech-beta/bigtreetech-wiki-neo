@@ -1,0 +1,138 @@
+---
+sidebar_position: 2
+description: SKR 3 硬件功能
+---
+
+# SKR 3 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/skr-3-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+<ImageView src={require('./img/skr-3-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('./img/skr-3-pinout.webp').default} width="100%"/>
+
+## 供电与通信
+
+正常供电时 D7 红灯常亮。仅通过 USB 给主板供电时短接 VUSB。
+
+<ImageView src={require('./img/skr-3-usb-power.webp').default} width="80%"/>
+
+### USB 与 CAN
+
+断电后切换接口。开关弹起时为 USB，按下时为 CAN。连接电脑前确认开关已弹起。
+
+<ImageView src={require('./img/skr-3-usb-can.webp').default} width="80%"/>
+
+## 步进驱动配置
+
+<Tabs groupId="skr-3-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+
+        <ImageView src={require('./img/skr-3-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+
+        <ImageView src={require('./img/skr-3-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。使用 A4988 或 DRV8825 时，还需用跳帽短接 `RST` 和 `SLP`，否则驱动无法正常工作。
+
+        <ImageView src={require('./img/skr-3-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 无感归零
+
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+
+<ImageView src={require('./img/skr-3-diag.webp').default} width="80%"/>
+
+## 风扇电压选择
+
+三个可控风扇共用该电压。
+
+<Tabs groupId="skr-3-fan-voltage">
+    <TabItem value="vin" label="VIN" default>
+
+        使用输入电压时，短接 VIN。
+
+        <ImageView src={require('./img/skr-3-fan-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="dc-mode" label="DC MODE (5 V / 12 V)">
+
+        使用 5 V 或 12 V 时，安装 SKR 3-DC MODE 模块，在模块上选择输出电压并短接 VOT。
+
+        <ImageView src={require('./img/skr-3-dc-mode.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+## 热端温度传感器
+
+TH0 和 TH1 使用 100 $\mathrm{k}\Omega$ NTC 时移除对应跳帽，上拉电阻为 4.7 $\mathrm{k}\Omega$。使用 PT1000 时接上对应跳帽，上拉电阻为 1 $\mathrm{k}\Omega$。同步修改固件中的传感器和上拉电阻设置。
+
+<ImageView src={require('./img/skr-3-temperature.webp').default} width="80%"/>
+
+## 外设接线
+
+### BLTouch
+
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+
+<ImageView src={require('./img/skr-3-bltouch.webp').default} width="80%"/>
+
+### 自动关机模块 Relay V1.2
+
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+
+<ImageView src={require('./img/skr-3-relay.webp').default} width="80%"/>
+
+### 断电续打模块 UPS 24V V1.0
+
+<ImageView src={require('./img/skr-3-power-loss.webp').default} width="80%"/>
+
+### NeoPixel 灯带
+
+<ImageView src={require('./img/skr-3-neopixel.webp').default} width="80%"/>
+
+### 断料检测
+
+<ImageView src={require('./img/skr-3-filament.webp').default} width="80%"/>
+
+### TFT 触摸屏
+
+交叉连接 TX 和 RX，确保屏幕和主板使用相同的波特率。
+
+<ImageView src={require('./img/skr-3-tft.webp').default} width="80%"/>
+
+### 加热输出跳线
+
+使用加热棒时保留对应跳帽，使控制信号接通 MOSFET。拔掉跳帽后可引出 PWM 信号。该信号高电平为 5 V，仅供输出，不能直接驱动负载。
+
+<ImageView src={require('./img/skr-3-heater-io.webp').default} width="80%"/>
