@@ -11,13 +11,19 @@ description: CB1 硬件
 
 ## 原理图
 
-[BIGTREETECH_CB1_V22_220812_SCH](https://raw.githack.com/bigtreetech/docs/master/docs/download/BIGTREETECH_CB1_V22_220812_SCH.pdf)
+[CB1 V2.2 (PDF)](<https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf>)
 
 ## 外设接口
 
-### 40 pin GPIO
+### GPIO (40 针) {/* #40-pin-gpio */}
 
-当CB1与Manta M4P M5P M8P PI4B_Adapter 等主板一起使用时，主板上的40引脚GPIO
+:::warning[接线前确认 PCB 版本]
+
+CB1 V2.1 的 PC6 至 PC15 逻辑电压为 1.8 V，V2.2 为 3.3 V。请使用电平匹配的外设，切勿向 V2.1 的这些引脚输入 3.3 V 信号。
+
+:::
+
+下表适用于搭配 Manta M4P，M5P，M8P 或 PI4B Adapter 的 CB1 microSD 版。eMMC 版的部分引脚不同，使用 SPI1 外设时请核对下方的对照表。
 
 | 引脚 | 信号 | 描述               | 引脚 | 信号 | 描述              |
 | ---- | ---- | ------------------ | ---- | ---- | ----------------- |
@@ -42,16 +48,26 @@ description: CB1 硬件
 | 37   | PC15 | GPIO79             | 38   | PH10 | GPIO234, IR_RX    |
 | 39   | GND  |                    | 40   | PC8  | GPIO72            |
 
-### 2 * 100 pins
+两种版本的 SPI1 时钟和数据引脚相同，以下信号使用不同的 GPIO。
+
+| 40 针接口引脚 | 信号 | CB1 (microSD) | CB1 (eMMC) |
+| --- | --- | --- | --- |
+| 7 | TFT35_SPI_CS | PC7 | PI14 |
+| 16 | MCP2515_CS | PC11 | PI5 |
+| 18 | MCP2515_IRQ | PC9 | PI3 |
+
+### BTB 连接器 (每组 100 针) {/* #2--100-pins */}
+
+以下两张表列出 CB1 microSD 版的 BTB 引脚定义。
 
 | A 引脚 | 信号     | 描述         | A 引脚 | 信号     | 描述              |
 | ------ | -------- | ------------ | ------ | -------- | ----------------- |
 | 1      | GND      |              | 2      | GND      |                   |
-| 3      | NC       |              | 4      | EPHY-TXP | 以太网TX正极      |
-| 5      | NC       |              | 6      | EPHY-TXN | 以太网TX负极      |
+| 3      | NC       |              | 4      | EPHY-TXP | 以太网 TX 正极      |
+| 5      | NC       |              | 6      | EPHY-TXN | 以太网 TX 负极      |
 | 7      | GND      |              | 8      | GND      |                   |
-| 9      | NC       |              | 10     | EPHY-RXP | 以太网RX正极      |
-| 11     | NC       |              | 12     | EPHY-RXN | 以太网RX负极      |
+| 9      | NC       |              | 10     | EPHY-RXP | 以太网 RX 正极      |
+| 11     | NC       |              | 12     | EPHY-RXN | 以太网 RX 负极      |
 | 13     | GND      |              | 14     | GND      |                   |
 | 15     | LINK_LED | 以太网灯     | 16     | NC       |                   |
 | 17     | SPD_LED  | 以太网灯     | 18     | NC       |                   |
@@ -83,12 +99,12 @@ description: CB1 硬件
 | 69     | SDC0-D2  | MicroSD Card | 70     | PG13     |                   |
 | 71     | GND      |              | 72     | PG14     |                   |
 | 73     | PG16     |              | 74     | GND      |                   |
-| 75     | NC       |              | 76     | PI16     | MicroSD Card 检测 |
+| 75     | NC       |              | 76     | SDC0-DET | microSD 卡检测，V2.2 未连接 |
 | 77     | 5V       |              | 78     | NC       |                   |
 | 79     | 5V       | In 2A        | 80     | NC       |                   |
 | 81     | 5V       | In 2A        | 82     | NC       |                   |
-| 83     | 5V       | In 2A        | 84     | 3.3V     | Out 200mA         |
-| 85     | 5V       | In 2A        | 86     | 3.3V     | Out 200mA         |
+| 83     | 5V       | In 2A        | 84     | 3.3V     | Out 100 mA         |
+| 85     | 5V       | In 2A        | 86     | 3.3V     | Out 100 mA         |
 | 87     | 5V       | In 2A        | 88     | 1.8V     | Out 100mA         |
 | 89     | NC       |              | 90     | 1.8V     | Out 100mA         |
 | 91     | NC       |              | 92     | PWRON    |                   |
@@ -116,7 +132,7 @@ description: CB1 硬件
 | 129    | NC      |             | 130    | USB3-DP   | Host USB3     |
 | 131    | GND     |             | 132    | GND       |               |
 | 133    | NC      |             | 134    | USB2-DM   | Host USB2     |
-| 135    | NC      |             | 136    | USB2-DP   | Host USB3     |
+| 135    | NC      |             | 136    | USB2-DP   | Host USB2     |
 | 137    | GND     |             | 138    | GND       |               |
 | 139    | NC      |             | 140    | USB0-DM   | OTG USB       |
 | 141    | NC      |             | 142    | USB0-DP   | OTG USB       |

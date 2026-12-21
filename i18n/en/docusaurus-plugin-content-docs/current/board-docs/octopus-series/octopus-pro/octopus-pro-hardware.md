@@ -3,181 +3,187 @@ sidebar_position: 2
 description: Octopus Pro Hardware
 ---
 
-# Octopus Pro Hardware Features
+# Octopus Pro Hardware
 
 {/* import lib start */}
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import ThemedImage from '@theme/ThemedImage';
 
 {/* import lib end */}
 
-## Dimensions
+:::warning[Disconnect power before wiring]
 
-:::info
-
-Size reference: GitHub Repo [bigtreetech/BIGTREETECH-OCTOPUS-Pro/Hardware/BIGTREETECH Octopus Pro - SIZE](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/Hardware/BIGTREETECH%20Octopus%20Pro%20-%20SIZE.pdf)
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
 
 :::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-dimensions.webp').default} width="80%"/>
 
 ## Pinout
 
-<a href={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default} target="_blank">
-    <ThemedImage
-        alt="octopus-pro-pinout"
-        sources={{
-            light: require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default,
-            dark: require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-dark.png').default,
-        }} width="100%"
-    />
-</a>
+Select the pinout by PCB revision. V1.0 / V1.0.1 use an RJ11 CAN connector. V1.1 uses a two-pin XH2.54 connector.
 
-## Hardware Feature Configuration
+<Tabs groupId="octopus-pro-board" queryString="board">
+    <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-### USB Power Supply
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default} width="100%"/>
 
-Simply insert a jumper to power the octopus via USB-C. This makes it easier to compile and download firmware directly to the mainboard using DFU mode.
+    </TabItem>
+    <TabItem value="v1-1" label="V1.1">
 
-If you do not connect this jumper, you must power the board through the main input power supply if you want to communicate via USB-C.
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+
+    </TabItem>
+</Tabs>
+
+| Signal | V1.0 / V1.0.1 | V1.1 |
+| --- | --- | --- |
+| HE0 | PA2 | PA0 |
+| HE2 | PB10 | PB0 |
+| MOTOR3 EN | PA0 | PA2 |
+| RGB | PB0 | PB10 |
+
+## Hardware configuration {/* #hardware-feature-configuration */}
+
+### Power inputs
+
+| Terminal | Supply | Input voltage |
+| --- | --- | --- |
+| `POWER` | Mainboard | DC 15–24 V |
+| `MOTOR_POWER` | Motors | DC 12–56 V |
+| `BED_POWER` | Heated bed | DC 12–24 V |
+
+Do not connect 12 V to `POWER`. Use a common ground for multiple supplies. Connect the heated bed to `BED_OUT` and verify polarity against the markings on the underside.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-power.webp').default} width="80%"/>
+
+### USB power {/* #usb-power-supply */}
+
+Fit the USB power jumper to power the MCU from USB-C alone. With the jumper removed, the board needs main power even for USB communication.
 
 <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-usb-power.png').default} width="80%"/>
 
-### Automatic Power Off Wiring
+### Automatic power-off {/* #automatic-power-off-wiring */}
 
-When using the BIGTREETECH Relay V1.2 module, you can wire it as shown in the figure below.
+:::danger[Relay V1.2]
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-relay.png').default} width="80%"/>
-
-:::warning
-
-The `Relay 1.2` module continues to supply power even after the mainboard power is cut, making it extremely dangerous to touch while the printer is still connected to power. Always disconnect all main power before handling this wiring.
+The relay input can remain live after it switches off the board. Disconnect mains power before wiring.
 
 :::
 
-### BL TOUCH
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-relay.png').default} width="80%"/>
 
-When using the BL Touch, connect it to the motherboard as shown in the figure below.
+### Power loss detection
+
+Connect the power loss detection signal to `POWER_DET`. Check the supply and ground connections against the diagram.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-power-loss.webp').default} width="80%"/>
+
+### BLTouch {/* #bl-touch */}
 
 <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-bltouch.png').default} width="80%"/>
 
-### Neopixel
+### Proximity switch
+
+Connect the sensor to `PROBE` (signal `PC5`). Match the supply voltage to the sensor and set the pull-up jumper for its output type. For an open-collector NPN output that requires a pull-up, use the jumper shown to enable the onboard $12\,\mathrm{k\Omega}$ resistor.
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-probe.webp').default} width="80%"/>
+
+### NeoPixel
 
 <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-neopix.png').default} width="80%"/>
 
 ### Raspberry Pi
 
-Octopus Pro supports connecting to a Raspberry Pi for printing. There are several connection methods available for connecting to a Raspberry Pi.
+Use a USB-C data cable or wire UART2 as shown. For UART, cross TX and RX and connect the grounds.
 
-- Connect Raspberry Pi directly to USB-C port
-- Connect Raspberry Pi using direct serial connection via UART or SPI
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-uart.webp').default} width="80%"/>
 
-### Motor Driver Configuration
+### Stepper driver modes {/* #motor-driver-configuration */}
 
 <Tabs groupId="octopus-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart Mode" default>
-        Use Uart to connect
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="tmc-uart" label="UART" default>
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="tmc-spi" label="SPI Mode">
-        Connecting the Driver Using SPI Mode
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="tmc-spi" label="SPI">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="step-dir" label="Step / dir Mode">
-        Use a driver that does not support UART or SPI.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.png').default}
-            alt="" width="100%"
-        />
-        The following is a jumper reference; different drivers may have different jumper configurations.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.png').default} width="80%"/>
+
+        Set the microstep jumpers for the installed driver.
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+
     </TabItem>
 </Tabs>
 
-### Motor Drive Voltage Selection
+### Motor power {/* #motor-drive-voltage-selection */}
 
-:::warning
+Set each jumper for the voltage rating of the installed driver. Use the high-voltage input only with compatible drivers.
 
-Do not plug or unplug the jumper caps while powered.
+<Tabs groupId="octopus-pro-power">
+    <TabItem value="vbb" label="VBB" default>
 
-:::
+        Uses `POWER` (DC 15–24 V).
 
-<Tabs groupId="octopus-driver-v">
-    <TabItem value="VBB" label="Octopus Pro VBB" default>
-        When using `VBB` for power, the source is the motherboard's `Power` input. The maximum voltage is `24V`.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.png').default}
-            alt="octo pro vbb" width="60%"
-        />
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.png').default} width="65%"/>
+
     </TabItem>
-    <TabItem value="high-oltage" label="Octopus Pro High Voltage">
-        When using `High Voltage` for power supply, the source is the motherboard's `Motor Power` input. The maximum voltage is `56V`. Be sure to observe the driver's maximum voltage range.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.png').default}
-            alt="octo pro high voltage" width="60%"
-        />
+    <TabItem value="high-voltage" label="Motor Power">
+
+        Uses `MOTOR_POWER` (DC 12–56 V).
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.png').default} width="65%"/>
+
     </TabItem>
 </Tabs>
 
-### Fan Voltage Selection
+### Fan and proximity switch voltages {/* #fan-voltage-selection */}
 
-Octopus_Pro features 6 PWM fan outputs and two "always-on" fan outputs. It also includes a dedicated pin for proximity sensors or probes.
-
-All fan outputs and proximity sensor inputs can be individually selected to derive their voltage from the respective pin headers by configuring the jumpers associated with each header.
-
-Configure the jumpers as shown below to select 24V (note that all jumpers are displayed in the same configuration, even though they can be configured individually).
+Set the supply voltage separately for the six PWM fans, two always-on fans and proximity switch. Select only one voltage per port.
 
 <Tabs groupId="octopus-fan-v">
-    <TabItem value="24v-fan" label="24V Fan / Proximity Switch" default>
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.png').default}
-            alt="octo pro fan 24" width="100%"
-        />
+    <TabItem value="24v-fan" label="24 V" default>
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="12v-fan" label="12V Fan / Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.png').default}
-            alt="octo pro fan 12" width="100%"
-        />
+    <TabItem value="12v-fan" label="12 V">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="5v-fan" label=" 5V Fan / Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.png').default}
-            alt="octo pro fan 5" width="100%"
-        />
+    <TabItem value="5v-fan" label="5 V">
+
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.png').default} width="80%"/>
+
     </TabItem>
 </Tabs>
 
-### TMC STALLGUARD Jumpers Configuration
+### TMC StallGuard {/* #tmc-stallguard-jumpers-configuration */}
 
-The "diag" jumper for connecting the diagnostic output pin to the driver's endstop input supporting the stall guard feature (e.g., TMC2209/TMC2226) can be found at the location shown in the following figure.
+For sensorless homing, fit the corresponding DIAG jumper to route the driver signal to the endstop input. Remove it when using a mechanical switch.
 
-The exact diag number can be found by checking the pinout file or silkscreen under the board.
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-tmc-diag.png').default} width="80%"/>
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.png').default} width="80%"/>
+### MAX31865 {/* #max-31865 */}
 
-### MAX 31865
+Set the DIP switches for the sensor type and wire count.
 
-<div class="div-table">
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max-31865.png').default} width="55%"/>
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max-31865.png').default} width="50%" class="right-image"/>
-
-MAX 31865 PT100/PT1000 2-wire or 4-wire configuration
-
-| 1   | 2   | 3   | 4   | Sensor Model  |
-| --- | --- | --- | --- | ------------- |
-| ON  | ON  | ON  | OFF | 2 wire PT100  |
-| ON  | ON  | OFF | ON  | 2 wire PT1000 |
-| OFF | OFF | ON  | OFF | 4 wire PT100  |
-| OFF | OFF | OFF | ON  | 4 wire PT1000 |
-
-</div>
+| Sensor | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| PT100 (2-wire) | ON | ON | ON | OFF |
+| PT1000 (2-wire) | ON | ON | OFF | ON |
+| PT100 (4-wire) | OFF | OFF | ON | OFF |
+| PT1000 (4-wire) | OFF | OFF | OFF | ON |

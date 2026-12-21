@@ -1,91 +1,83 @@
 [metadata]
 
 [[block]]
-key = "b017d67f50a55c67"
+key = "f488813fbf2ec0c3"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
+description: SKR Pico 硬件功能
 ---
 '''
 translate = '''
 ---
 sidebar_position: 2
+description: SKR Pico Hardware
 ---
 '''
 
 [[block]]
 key = "240661e96b89c1de"
+type = "heading"
 origin = '''
 # SKR Pico 硬件功能
 '''
 translate = '''
-# SKR Pico Hardware Features
+# SKR Pico Hardware
 '''
 
 [[block]]
-key = "335855ff57815b6e"
+key = "4a792cbf278d212a"
+type = "admonition"
+composite = true
 origin = '''
-SKR Pico 硬件详细
+:::warning[接线前断电]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
 '''
 translate = '''
-SKR Pico Hardware Details
+:::warning[Disconnect power before wiring]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "4a792cbf278d212a-ee48abb848d81206"
+type = "paragraph"
 origin = '''
-{/* import lib start */}
+断开所有电源和 USB，再插拔电机，驱动或跳线。上电前检查电源极性和各接口的电压。
 '''
 translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "160e2c82fbaef13c"
-origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
 '''
 
 [[block]]
 key = "315c24abe8051454"
+type = "heading"
 origin = '''
 ## 外观尺寸
 '''
 translate = '''
-## Appearance Dimensions
+## Dimensions {/* #appearance-dimensions */}
 '''
 
 [[block]]
-key = "a3531c1d1ef6f084"
+key = "22eea6f44aeadc22"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/skr-pico-size.png').default}
-    alt="size" width="800"
-/>
+<ImageView src={require('./img/skr-pico-size.png').default} width="80%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-size.png').default}
-    alt="size" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-size.png').default} width="80%"/>
 '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
 ## Pinout
 '''
@@ -94,203 +86,211 @@ translate = '''
 '''
 
 [[block]]
-key = "d5615c348b0b764b"
+key = "2df8f84372e765e0"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/skr-pico-pin.png').default}
-    alt="pinout" width="800"
-/>
+<ImageView src={require('./img/skr-pico-pin.png').default} width="100%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-pin.png').default}
-    alt="pinout" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-pin.png').default} width="100%"/>
+'''
+
+[[block]]
+key = "1f85a1a6fda3651a"
+type = "heading"
+origin = '''
+## 主板指示灯
+'''
+translate = '''
+## Status LEDs
+'''
+
+[[block]]
+key = "f163a7ac415cbd49"
+type = "table"
+origin = '''
+| 指示灯 | 功能 |
+| --- | --- |
+| LED6 | 电源指示 |
+| LED4 / LED5 | 热床 / 热端加热输出 |
+| LED1 - LED3 | 风扇输出 |
+| LED7 | 可编程 RGB 灯 |
+'''
+translate = '''
+| LED | Function |
+| --- | --- |
+| LED6 | Power |
+| LED4 / LED5 | Bed / hotend heater output |
+| LED1 - LED3 | Fan outputs |
+| LED7 | Programmable RGB LED |
 '''
 
 [[block]]
 key = "22474d1e13bee64d"
+type = "heading"
 origin = '''
 ## 硬件功能配置
 '''
 translate = '''
-## Hardware Feature Configuration
+## Hardware configuration {/* #hardware-feature-configuration */}
 '''
 
 [[block]]
-key = "d46ab5d181a14e69"
+key = "bb4168118a3ca1a5"
+type = "heading"
 origin = '''
-### TMC 2209 Sensorless
+### TMC2209 无感归零 {/* #tmc-2209-sensorless */}
 '''
 translate = '''
-### TMC 2209 Sensorless
+### TMC2209 sensorless homing {/* #tmc-2209-sensorless */}
 '''
 
 [[block]]
-key = "bf6f3bee87edab62"
+key = "8b4abc56eecd62b9"
+type = "paragraph"
 origin = '''
-:::warning
-
-对应轴使用了 Sensorless 后。不能使用外部ENDSTOP。
-
-:::
+使用无感归零时接上对应轴的跳线，并断开该轴的机械限位开关。恢复机械限位时，移除跳线并同步修改固件配置。
 '''
 translate = '''
-:::warning
-
-After enabling Sensorless for the corresponding axis, external ENDSTOP cannot be used.
-
-:::
+For sensorless homing, fit the jumper and disconnect the mechanical endstop for that axis. To restore a mechanical endstop, remove the jumper and update the firmware configuration.
 '''
 
 [[block]]
-key = "696644bb79ff4804"
+key = "b1712b1a22e31822"
+type = "paragraph"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_Sensorless.png').default}
-    alt="sensorless" width="550"
-/>
+驱动电流达到 0.8 A 或更高时，建议用风扇主动散热。重新安装散热片时，确保导热垫贴合且不会引起短路。
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Sensorless.png').default}
-    alt="sensorless" width="550"
-/>
+Active fan cooling is recommended at driver currents of 0.8 A or higher. When refitting the heatsink, check that the thermal pad sits flush and no components are shorted.
 '''
 
 [[block]]
-key = "94803a519ba22631"
+key = "1008d94d183d7d20"
+type = "mdxJsxFlowElement"
 origin = '''
-### Neopixel
+<ImageView src={require('./img/SKR_Pico_Sensorless.png').default} width="65%"/>
 '''
 translate = '''
-### Neopixel
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Sensorless.png').default} width="65%"/>
 '''
 
 [[block]]
-key = "bd431383baeab33a"
+key = "faecd5f770b86812"
+type = "heading"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_RGB.png').default}
-    alt="neopixel" width="550"
-/>
+### NeoPixel
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_RGB.png').default}
-    alt="neopixel" width="550"
-/>
+### NeoPixel
+'''
+
+[[block]]
+key = "83f611228906ff74"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/SKR_Pico_RGB.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_RGB.png').default} width="65%"/>
 '''
 
 [[block]]
 key = "71790fc35f3e9f03"
+type = "heading"
 origin = '''
-### BLTouch 
+### BLTouch
 '''
 translate = '''
 ### BLTouch
 '''
 
 [[block]]
-key = "31cda10d864ba8c9"
+key = "0d065f0d302f72b4"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_BLtouch.png').default}
-    alt="bltouch" width="550"
-/>
+<ImageView src={require('./img/SKR_Pico_BLtouch.png').default} width="65%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_BLtouch.png').default}
-    alt="bltouch" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_BLtouch.png').default} width="65%"/>
 '''
 
 [[block]]
 key = "227ecfa435f152a2"
+type = "heading"
 origin = '''
 ### 接近开关
 '''
 translate = '''
-### Proximity Switch
+### Proximity switch
 '''
 
 [[block]]
-key = "e3ba5a38730b703b"
+key = "82a68c8596f797d5"
+type = "paragraph"
 origin = '''
-:::info[NPN 与 PNP 类型传感器选择] 
-
-与接近开关的连接，可通过跳帽选择接近开关的类型为PNP或者NPN
-
-:::
+根据接近开关的输出类型设置 NPN 或 PNP 跳线。
 '''
 translate = '''
-:::info[NPN and PNP Type Sensor Selection]
-
-The connection of the proximity switch can be set to either PNP or NPN type via a jumper cap.
-
-:::
+Set the NPN or PNP jumper to match the sensor output.
 '''
 
 [[block]]
-key = "a89a3263312aed28"
+key = "2c1a64bbbff333b6"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_Proximity.png').default}
-    alt="proximity" width="550"
-/>
+<ImageView src={require('./img/SKR_Pico_Proximity.png').default} width="65%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Proximity.png').default}
-    alt="proximity" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Proximity.png').default} width="65%"/>
 '''
 
 [[block]]
 key = "04c5a77897424e4a"
+type = "heading"
 origin = '''
 ### USB 连接
 '''
 translate = '''
-### USB Connection
+### USB connection
 '''
 
 [[block]]
-key = "94dbbcaadfde6117"
+key = "8dba07c50ab62118"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_Rasp.png').default}
-    alt="rpi_usb" width="550"
-/>
+<ImageView src={require('./img/SKR_Pico_Rasp.png').default} width="65%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp.png').default}
-    alt="rpi_usb" width="550"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp.png').default} width="65%"/>
 '''
 
 [[block]]
 key = "c479c4ae938703cd"
+type = "heading"
 origin = '''
 ### UART 连接
 '''
 translate = '''
-### UART Connection
+### UART connection
 '''
 
 [[block]]
-key = "6a6a211f5ee88566"
+key = "d0b2db4a69738482"
+type = "paragraph"
 origin = '''
-<ImageView
-    src={require('./img/SKR_Pico_Rasp3.png').default}
-    alt="rpi_uart" width="550"
-/>
+确认 TX 与对端 RX 交叉连接并共地。
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp3.png').default}
-    alt="rpi_uart" width="550"
-/>
+Cross TX and RX and connect the grounds.
+'''
+
+[[block]]
+key = "5aed288512688af1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/SKR_Pico_Rasp3.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/SKR_Pico_Rasp3.png').default} width="65%"/>
 '''

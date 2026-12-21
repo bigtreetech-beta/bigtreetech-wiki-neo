@@ -18,49 +18,49 @@ import TabItem from '@theme/TabItem';
 
 :::info[CB1 系统]
 
-CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
+[CB1 系统镜像](https://github.com/bigtreetech/CB1/releases)
 
 :::
 
 ### 写入系统
 
+:::warning[先备份数据]
+
+写入镜像会覆盖目标盘。先备份文件，按容量及设备名称核对目标盘。
+
+:::
+
 <Tabs groupId="cb1-emmc-sd">
-    <TabItem value="cb1-sd" label="使用SD卡" default>
-        1. 下载 [balenaEtcher](https://www.balena.io/etcher/)
+    <TabItem value="cb1-sd" label="使用 microSD 卡" default>
+        1. 下载 [balenaEtcher](https://etcher.balena.io/)。
 
-        2. 将 Micro SD 卡通过读卡器插入到电脑。
+        2. 用读卡器将 microSD 卡连接到电脑。
 
-        3. 选择下载到电脑中的镜像。
+        3. 选择已下载的系统镜像。
 
-            <ImageView src={require('./img/Etcher_1.webp').default} width="600"/>
+            <ImageView src={require('./img/Etcher_1.webp').default} width="70%"/>
 
-        4. 选择待烧录的 Micro SD 卡，点击"烧录"
+        4. 确认目标为 microSD 卡，点击 `Flash!`。
 
-            :::warning
+            <ImageView src={require('./img/Etcher_2.webp').default} width="70%"/>
 
-            烧录镜像会将 Micro SD 卡格式化
+        5. 等待写入和校验完成，安全弹出卡。
 
-            :::
-
-            <ImageView src={require('./img/Etcher_2.webp').default} width="600"/>
-
-        5. 等待烧录完成
-
-            <ImageView src={require('./img/Etcher_3.webp').default} width="600"/>
+            <ImageView src={require('./img/Etcher_3.webp').default} width="70%"/>
     </TabItem>
-    <TabItem value="cb1-emmc" label="使用eMMC">
+    <TabItem value="cb1-emmc" label="使用 eMMC">
 
         :::info
 
-        使用 `balenaEtcher烧录` 或者 `MicroSD卡烧录` 步骤，均可正常的将系统烧录到eMMC中，任选一种适合您的方式即可。
+        仅带 eMMC 的 CB1 可使用以下两种方法。任选一种即可。
 
         :::
 
         <Tabs groupId="emmc-usage">
-            <TabItem value="emmc-balena-etcher" label="balenaEtcher烧录" default>
-                1. 下载[sunxi-fel 工具](https://github.com/bigtreetech/sunxi-tools)(还不支持Mac OS)以及[CB1 eMMC uboot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin)到电脑的相同路径中。
+            <TabItem value="emmc-balena-etcher" label="balenaEtcher 烧录" default>
+                1. 将 [sunxi-fel 工具](https://github.com/bigtreetech/sunxi-tools) 和 [CB1 eMMC U-Boot](https://github.com/bigtreetech/sunxi-tools/raw/master/u-boot-sunxi-cb1-emmc.bin) 下载到同一目录。以下步骤适用于 Windows 或 Linux。
 
-                2. 将拨码开关的`nRPIBOOT`，`USB_OTG`拨到 `ON` 进入BOOT模式(如下图以 Pad5 V2 为例)
+                2. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
 
                     <ImageView src={require('./img/boot.webp').default} width="60%"/>
 
@@ -72,7 +72,7 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     :::
 
-                4. Linux系统内置了驱动，Windows系统需要额外安装驱动，可以参考[AllWinner官方说明](https://linux-sunxi.org/FEL/USBBoot)
+                4. Linux 无需额外驱动。Windows 需要安装 [FEL 驱动](https://linux-sunxi.org/FEL/USBBoot)。
 
                     1. 下载[Zadig](https://zadig.akeo.ie/)
 
@@ -80,65 +80,65 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                         <ImageView src={require('./img/zadig1.webp').default} width="60%"/>
 
-                    3. 选择CB1的USB设备，大多时候显示为 `unknown 未知的设备`，设备的USB ID为`1F3A:EFE8`。确保选择了正确的USB设备后，点击`Install Driver`安装驱动
+                    3. 选择 CB1 的 USB 设备，大多时候显示为 `unknown 未知的设备`，设备的 USB ID 为 `1F3A:EFE8`。确保选择了正确的 USB 设备后，点击 `Install Driver` 安装驱动
 
                         <ImageView src={require('./img/zadig2.webp').default} width="60%"/>
 
-                5. 在下载的sunxi-fel工具的路径下，打开`Powershell(windows)` 或者 `console terminal(linux)`
+                5. 在 sunxi-fel 所在目录打开 Windows PowerShell 或 Linux 终端。
 
-                6. 运行以下命令检查USB通信是否正常。
+                6. 运行以下命令检查 USB 通信是否正常。
 
                     <Tabs groupId="cb1-system" queryString="os">
-                        <TabItem value="windows" label="Windows系统" default>
+                        <TabItem value="windows" label="Windows 系统" default>
                             ```shell
                             .\sunxi-fel.exe -v ver
                             ```
                         </TabItem>
-                        <TabItem value="linux-armhf" label="linux-armhf系统">
-                            ``` shell
+                        <TabItem value="linux-armhf" label="linux-armhf 系统">
+                            ```shell
                             sudo ./sunxi-fel-armhf -v ver
                             ```
                         </TabItem>
-                        <TabItem value="linux-aarch64" label="linux-aarch64系统">
-                            ``` shell
+                        <TabItem value="linux-aarch64" label="linux-aarch64 系统">
+                            ```shell
                             sudo ./sunxi-fel-aarch64 -v ver
                             ```
                         </TabItem>
                     </Tabs>
 
-                    如果显示 `ERROR: Allwinner USB FEL device not found!` 代表未识别到正确的USB，请重新检查连接和驱动是否正常安装。
+                    如果显示 `ERROR: Allwinner USB FEL device not found!` 代表未识别到正确的 USB，请重新检查连接和驱动是否正常安装。
 
-                    如果显示 `AWUSBFEX soc=00001823(H616)` 代表正常识别到CB1设备了。
+                    如果显示 `AWUSBFEX soc=00001823(H616)` 代表正常识别到 CB1 设备了。
 
-                    如下图所示，第一个命令的结果是未插入CB1设备，第二个命令的结果是正常识别到了CB1。
+                    如下图所示，第一个命令的结果是未插入 CB1 设备，第二个命令的结果是正常识别到了 CB1。
 
                     <ImageView src={require('./img/cb1.webp').default} width="60%"/>
 
-                7. 运行以下命令，将u-boot写入到CB1中。
+                7. 运行以下命令加载 U-Boot。
 
                     <Tabs groupId="cb1-system" queryString="os">
-                        <TabItem value="windows" label="Windows系统" default>
+                        <TabItem value="windows" label="Windows 系统" default>
                             ```shell
                             .\sunxi-fel.exe uboot .\u-boot-sunxi-cb1-emmc.bin
                             ```
                         </TabItem>
                         <TabItem value="linux-armhf" label="linux-armhf 系统">
-                            ``` shell
+                            ```shell
                             sudo ./sunxi-fel-armhf uboot ./u-boot-sunxi-cb1-emmc.bin
                             ```
                         </TabItem>
                         <TabItem value="linux-aarch64" label="linux-aarch64 系统">
-                            ``` shell
+                            ```shell
                             sudo ./sunxi-fel-aarch64 uboot ./u-boot-sunxi-cb1-emmc.bin
                             ```
                         </TabItem>
                     </Tabs>
 
-                    当u-boot写入完成后，会将eMMC挂载为一个U盘到电脑上。
+                    电脑会将 eMMC 识别为 USB 存储设备。
 
-                8. 使用balenaEtcher软件烧录系统镜像，步骤与烧录到Micro SD卡完全相同。
+                8. 使用 balenaEtcher 软件烧录系统镜像，步骤与烧录到 microSD 卡完全相同。
 
-                    CB1 eMMC版本烧录完成后，还需要额外修改配置。打开配置文件 `/BOOT/armbianEnv.txt`(或者旧版本系统为`/BOOT/BoardEnv.xt`)，将 fdtfile 由默认的 sd 版本配置修改为 emmc 版本：
+                    打开 BOOT 分区的 `armbianEnv.txt` (旧版镜像为 `BoardEnv.txt`)，将 `fdtfile` 改为以下值。
 
                     ```shell
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
@@ -146,21 +146,21 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     <ImageView src={require('./img/emmc.webp').default} width="60%"/>
 
-                9. 配置完成后，保存并断电后将拨码开关的 `nRPIBOOT`, `USB_OTG` 拨回到 `OFF`，重新上电后进入正常工作模式。
+                9. 保存并安全弹出设备。断电后将 `nRPIBOOT` 和 `USB_OTG` 拨回 `OFF`，再上电启动。
             </TabItem>
-            <TabItem value="emmc-micro-sd" label="MicroSD卡烧录">
-                1. 先将系统烧录到MicroSD卡中，然后将MicroSD卡插到主板的卡槽，然后等待系统启动。
+            <TabItem value="emmc-micro-sd" label="microSD 卡烧录">
+                1. 先将系统烧录到 microSD 卡中，然后将 microSD 卡插到主板的卡槽，然后等待系统启动。
 
-                2. 通过网线，WiFi或者USB转UART连接到系统的终端，登录系统
+                2. 通过以太网，Wi-Fi 或 USB 转 UART 登录终端。使用 minimal 镜像时，首次启动按提示创建普通用户并用该账号登录。以下默认账号仅适用于 Klipper 镜像。
 
                     ```shell title="biqu 普通用户"
                     Login: biqu
                     Password: biqu
                     ```
 
-                3. CB1 eMMC版本的配置与不带 eMMC版本的不同，所以我们需要先修改配置后，再将系统从SD卡写入到eMMC中。
+                3. CB1 eMMC 版本的配置与不带 eMMC 版本的不同，所以我们需要先修改配置后，再将系统从 SD 卡写入到 eMMC 中。
 
-                    打开配置文件 `/BOOT/armbianEnv.txt`(或者旧版本系统为`/BOOT/BoardEnv.txt`)，将 fdtfile 由默认的 sd 版本配置修改为 emmc 版本：
+                    打开 BOOT 分区的 `armbianEnv.txt` (旧版镜像为 `BoardEnv.txt`)，将 `fdtfile` 改为以下值。
 
                     ```shell
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
@@ -168,19 +168,19 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     <ImageView src={require('./img/emmc.webp').default} width="60%"/>
 
-                4. 配置完成后，保存并执行命令将系统写入到eMMC中。
+                4. 配置完成后，保存并执行命令将系统写入到 eMMC 中。
 
                     :::warning
 
-                    SD卡中的系统配置修改为eMMC后，再次重启是无法启动的，除非将配置修改回 sd 的配置。所以修改完成配置后，请立刻将修改后的系统写入到 eMMC 中。
+                    SD 卡中的系统配置修改为 eMMC 后，再次重启是无法启动的，除非将配置修改回 sd 的配置。所以修改完成配置后，请立刻将修改后的系统写入到 eMMC 中。
 
                     :::
 
-                5. 运行 `sudo nand-sata-install `命令，在弹出的界面中，选择 `2 Boot From eMMC - system on eMMC`, 然后选择 `OK`
+                5. 运行 `sudo armbian-install`。旧版镜像如仅提供 `sudo nand-sata-install`，请使用该命令。确认目标为 eMMC 后选择 `Boot from eMMC - system on eMMC`，再选择 `OK`。
 
                     <ImageView src={require('./img/ok.webp').default} width="60%"/>
 
-                6. 选择 `Yes`，开始擦除并烧录系统到eMMC
+                6. 选择 `Yes`，开始擦除并烧录系统到 eMMC
 
                     <ImageView src={require('./img/yes.webp').default} width="60%"/>
 
@@ -192,11 +192,11 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
                     <ImageView src={require('./img/wait.webp').default} width="60%"/>
 
-                9. 烧录完成后会弹窗提示是否关机，选择`Power off`关机
+                9. 烧录完成后会弹窗提示是否关机，选择 `Power off` 关机
 
                     <ImageView src={require('./img/off.webp').default} width="60%"/>
 
-                10. 关机后断电，然后拔出MicroSD卡，重新再通电即可从eMMC启动
+                10. 关机后断电，然后拔出 microSD 卡，重新再通电即可从 eMMC 启动
             </TabItem>
         </Tabs>
     </TabItem>
@@ -210,19 +210,22 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
 ### 设置 WiFi
 
-系统镜像烧录完成后，MicroSD 卡会有一个被电脑识别的 FAT32 分区，此分区下有个名为"system.cfg" 的配置文件
+打开 BOOT 分区的 `system.cfg`，找到 `WIFI_SSID` 和 `WIFI_PASSWD`。如果行首有 `#`，请将其删除。将引号内的内容分别替换为 Wi-Fi 名称和密码，保留引号并保存。
+
+```shell title="system.cfg"
+WIFI_SSID='Your SSID'
+WIFI_PASSWD='Your Password'
+```
 
 <ImageView src={require('./img/system.webp').default} width="60%"/>
 
-打开后将 Your SSID 替换为实际的 WIFI 名称，Your Password 替换为实际的密码
-
-例如: `WIFI_SSID="CB1 Tester"`
+下图为旧版镜像的 Wi-Fi 设置。
 
 <ImageView src={require('./img/wifi.webp').default} width="60%"/>
 
 ### 配置 overlays
 
-操作系统写入SD卡后，有一个名为 `BOOT` 的FAT32分区。`VSCode` 打开 `/BOOT/armbianEnv.txt`(或者旧版本系统为`/BOOT/BoardEnv.xt`) 文件。
+打开 BOOT 分区的 `armbianEnv.txt` (旧版镜像为 `BoardEnv.txt`)。
 
 <ImageView src={require('./img/BoardEnv.webp').default} width="60%"/>
 
@@ -230,48 +233,41 @@ CB1 系统镜像 [CB1/release](https://github.com/bigtreetech/CB1/releases)
 
 <ImageView src={require('./img/overlays.webp').default} width="60%"/>
 
-默认值为"console=display"，这意味着CB1的"UART0"默认用作调试端口。我们可以使用"MobaXterm"通过UART0连接到CB1并进行调试。如果klipper想要使用`UART0`来控制主板，我们需要将其设置为`console=serial`，现在klippe可以将`UART0'用作`/dev/ttyS0`。
+在使用以下配置的镜像中，`console=display` 时 UART0 用作调试串口。如需让 Klipper 使用 `/dev/ttyS0`，将其改为 `console=serial` 并重启。
 
-CB1会自动识别HDMI分辨率，但如果您的HDMI屏幕无法正常通过EDID报告分辨率，我们可以通过取消注释extraargs=video来强制指定CB1输出的分辨率，并设置实际分辨率。
+CB1 会自动识别 HDMI 分辨率，但如果您的 HDMI 屏幕无法正常通过 EDID 报告分辨率，我们可以通过取消注释 extraargs=video 来强制指定 CB1 输出的分辨率，并设置实际分辨率。
 比如:
 
-BTT-HDMI7 resolution = 1024x600: `extraargs=video=HDMI-A-1:1024x600-24@60`
+BIGTREETECH HDMI7 resolution = 1024x600: `extraargs=video=HDMI-A-1:1024x600-24@60`
 
-BTT-HDMI5 resolution = 800x480: `extraargs=video=HDMI-A-1:800x480-24@60`
+BIGTREETECH HDMI5 resolution = 800x480: `extraargs=video=HDMI-A-1:800x480-24@60`
 
-取消注释 `overlays=tft35_spi` 以启用tft35 spi屏幕。
+V3.1.0 的 `armbianEnv.txt` 中只保留一行 `overlays`，多个选项用空格分隔。修改时保留仍需使用的功能，保存后重启系统。
 
-取消注释 `overlays=mcp2515` 以启用mcp2515 spi到canbus模块。
+- 保留 HDMI 显示并启用 MCP2515 时，在 `hdmi` 后追加 `mcp2515`，即 `overlays=hdmi mcp2515`。
+- 改用 TFT35 SPI 或 TFT43 SPI 屏幕时，将 `hdmi` 替换为 `tft35_spi` 或 `tft43_spi`。屏幕旋转只需在 `armbianEnv.txt` 中设置。
+- 同时使用 TFT35 SPI 和 MCP2515 时，设置 `overlays=tft35_spi mcp2515`。MCP2515 对时序要求较高，建议让它独占 SPI1。
 
-取消注释 `overlays=tft35_spi mcp2515` 如果要同时使用tft35 spi屏幕和mcp2515 spi到can总线模块。
-
-取消注释以下覆盖和参数以将 `spidev1.1` 释放到用户空间，并且 `spidev1.1` 不能与 TFT35_SPI 和 MCP2515 一起使用。
-
-```systemd title="armbianEnv.txt"
-overlays=spi-spidev
-param_spidev_spi_bus=1
-param_spidev_spi_cs=1
-param_spidev_max_freq=1000000
-```
+如需启用 `spidev1.2`，在支持该功能的镜像中将 `spidev1_2` 追加到 `overlays` 行。`spidev1.0` 和 `spidev1.1` 分别用于 MCP2515 和 TFT35 SPI。
 
 :::note
 
-TFT35 SPI和MCP2515多路复用一组SPI1
+两种 CB1 共用 SPI1 时钟和数据引脚，片选和中断引脚不同。
 
 :::
 
-```systemd title="armbianEnv.txt"
-SPI1_CLK=PH6
-SPI1_MISO=PH8
-SPI1_MOSI=PH7
-TFT35_SPI_CS=PC7
-MCP2515_CS=PC11
-MCP2515_IRQ=PC9
-```
+| 信号 | CB1 (microSD) | CB1 (eMMC) |
+| --- | --- | --- |
+| SPI1_CLK | PH6 | PH6 |
+| SPI1_MISO | PH8 | PH8 |
+| SPI1_MOSI | PH7 | PH7 |
+| TFT35_SPI_CS | PC7 | PI14 |
+| MCP2515_CS | PC11 | PI5 |
+| MCP2515_IRQ | PC9 | PI3 |
 
 ## SSH 连接
 
-1. 安装 [Mobaxterm](https://mobaxterm.mobatek.net/download-home-edition.html)
+1. 安装 [MobaXterm](https://mobaxterm.mobatek.net/download-home-edition.html)
 
 2. 通电后等待系统启动，大概 1~2 分钟
 
@@ -281,11 +277,11 @@ MCP2515_IRQ=PC9
 
     <ImageView src={require('./img/Router.webp').default} width="60%"/>
 
-    或者使用 [angryip](https://angryip.org)，扫描当前网络中的所有IP地址，找到名为 `BIGTREETECH-CB1`/`BTT-CB1` 的 IP。
+    或者使用 [angryip](https://angryip.org)，扫描当前网络中的所有 IP 地址，找到名为 `BIGTREETECH-CB1`/`BTT-CB1` 的 IP。
 
     <ImageView src={require('./img/AngryIP.webp').default} width="60%"/>
 
-5. 打开已经安装的 Mobaxterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在Remote host 一栏中输入设备的 IP 地址，点击"OK"
+5. 打开已经安装的 MobaXterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在 Remote host 一栏中输入设备的 IP 地址，点击"OK"
 
     :::note
 
@@ -295,7 +291,7 @@ MCP2515_IRQ=PC9
 
     <ImageView src={require('./img/MobaXterm_Login.webp').default} width="60%"/>
 
-6. 输入登录名和登录密码进入 SSH 终端界面
+6. 以下为 Klipper 镜像的初始账号。minimal 镜像首次启动时按提示创建普通用户。首次登录后请修改默认密码。
 
     ```shell title="root 管理员"
     Login: root

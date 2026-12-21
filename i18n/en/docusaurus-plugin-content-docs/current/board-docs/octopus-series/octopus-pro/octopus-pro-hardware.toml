@@ -1,11 +1,12 @@
 [metadata]
 
 [[block]]
-key = "bfe4cb9de31e7bbd"
+key = "7b401a2cee2c5bce"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
-description: Octopus Pro 硬件详细
+description: Octopus Pro 硬件功能
 ---
 '''
 translate = '''
@@ -17,15 +18,17 @@ description: Octopus Pro Hardware
 
 [[block]]
 key = "fb18bc76ad7a7eea"
+type = "heading"
 origin = '''
 # Octopus Pro 硬件功能
 '''
 translate = '''
-# Octopus Pro Hardware Features
+# Octopus Pro Hardware
 '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -34,20 +37,20 @@ translate = '''
 '''
 
 [[block]]
-key = "eb4ead46707cdd82"
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
 origin = '''
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import ThemedImage from '@theme/ThemedImage';
 '''
 translate = '''
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import ThemedImage from '@theme/ThemedImage';
 '''
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -56,110 +59,250 @@ translate = '''
 '''
 
 [[block]]
-key = "93fd81700bb8a61e"
+key = "4a792cbf278d212a"
+type = "admonition"
+composite = true
 origin = '''
-## 尺寸
+:::warning[接线前断电]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
+'''
+translate = '''
+:::warning[Disconnect power before wiring]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
+'''
+
+[[block]]
+key = "4a792cbf278d212a-ee48abb848d81206"
+type = "paragraph"
+origin = '''
+断开所有电源和 USB，再插拔电机，驱动或跳线。上电前检查电源极性和各接口的电压。
+'''
+translate = '''
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
+'''
+
+[[block]]
+key = "fda390524e156d96"
+type = "heading"
+origin = '''
+## 外观尺寸 {/* #尺寸 */}
 '''
 translate = '''
 ## Dimensions
 '''
 
 [[block]]
-key = "a2cfdcf67de9c0c0"
+key = "5a2cc6a016341668"
+type = "mdxJsxFlowElement"
 origin = '''
-:::info
-
-尺寸参考 GitHub Repo [bigtreetech/BIGTREETECH-OCTOPUS-Pro/Hardware/BIGTREETECH Octopus Pro - SIZE](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/Hardware/BIGTREETECH%20Octopus%20Pro%20-%20SIZE.pdf)
-
-:::
+<ImageView src={require('./img/octopus-pro-dimensions.webp').default} width="80%"/>
 '''
 translate = '''
-:::info
-
-Size reference: GitHub Repo [bigtreetech/BIGTREETECH-OCTOPUS-Pro/Hardware/BIGTREETECH Octopus Pro - SIZE](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/Hardware/BIGTREETECH%20Octopus%20Pro%20-%20SIZE.pdf)
-
-:::
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-dimensions.webp').default} width="80%"/>
 '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
-## Pinout 
+## Pinout
 '''
 translate = '''
 ## Pinout
 '''
 
 [[block]]
-key = "5b9d4c13e8024255"
+key = "382b95cfb21926e4"
+type = "paragraph"
 origin = '''
-<a href={require('./img/octopus-pro-pinout-light.png').default} target="_blank">
-    <ThemedImage
-        alt="octopus-pro-pinout"
-        sources={{
-            light: require('./img/octopus-pro-pinout-light.png').default,
-            dark: require('./img/octopus-pro-pinout-dark.png').default,
-        }} width="100%"
-    />
+对照 PCB 版本选择引脚图。V1.0 / V1.0.1 的 CAN 接口为 RJ11，V1.1 为 2 针 XH2.54。
 '''
 translate = '''
-<a href={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default} target="_blank">
-    <ThemedImage
-        alt="octopus-pro-pinout"
-        sources={{
-            light: require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default,
-            dark: require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-dark.png').default,
-        }} width="100%"
-    />
+Select the pinout by PCB revision. V1.0 / V1.0.1 use an RJ11 CAN connector. V1.1 uses a two-pin XH2.54 connector.
 '''
 
 [[block]]
-key = "ecd5b806462c7dfd"
+key = "94deff28eb4ae52a"
+type = "tabs"
+composite = true
 origin = '''
-</a>
+<Tabs groupId="octopus-pro-board" queryString="board">
+    {{94deff28eb4ae52a-8fefffa017d11b45}}
+    {{94deff28eb4ae52a-80cb067e1b351da6}}
+</Tabs>
 '''
 translate = '''
-</a>
+<Tabs groupId="octopus-pro-board" queryString="board">
+    {{94deff28eb4ae52a-8fefffa017d11b45}}
+    {{94deff28eb4ae52a-80cb067e1b351da6}}
+</Tabs>
+'''
+
+[[block]]
+key = "94deff28eb4ae52a-8fefffa017d11b45"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0 / V1.0.1" default>
+
+    {{94deff28eb4ae52a-8fefffa017d11b45-fc8030f8f44290cd}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0 / V1.0.1" default>
+
+    {{94deff28eb4ae52a-8fefffa017d11b45-fc8030f8f44290cd}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "94deff28eb4ae52a-8fefffa017d11b45-fc8030f8f44290cd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-pinout-light.png').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default} width="100%"/>
+'''
+
+[[block]]
+key = "94deff28eb4ae52a-80cb067e1b351da6"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{94deff28eb4ae52a-80cb067e1b351da6-0e0299eb3f7ebb65}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{94deff28eb4ae52a-80cb067e1b351da6-0e0299eb3f7ebb65}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "94deff28eb4ae52a-80cb067e1b351da6-0e0299eb3f7ebb65"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+'''
+
+[[block]]
+key = "3062cbccd6542b1d"
+type = "table"
+origin = '''
+| 信号 | V1.0 / V1.0.1 | V1.1 |
+| --- | --- | --- |
+| HE0 | PA2 | PA0 |
+| HE2 | PB10 | PB0 |
+| MOTOR3 EN | PA0 | PA2 |
+| RGB | PB0 | PB10 |
+'''
+translate = '''
+| Signal | V1.0 / V1.0.1 | V1.1 |
+| --- | --- | --- |
+| HE0 | PA2 | PA0 |
+| HE2 | PB10 | PB0 |
+| MOTOR3 EN | PA0 | PA2 |
+| RGB | PB0 | PB10 |
 '''
 
 [[block]]
 key = "22474d1e13bee64d"
+type = "heading"
 origin = '''
 ## 硬件功能配置
 '''
 translate = '''
-## Hardware Feature Configuration
+## Hardware configuration {/* #hardware-feature-configuration */}
+'''
+
+[[block]]
+key = "8864681e4796dc2f"
+type = "heading"
+origin = '''
+### 电源接线
+'''
+translate = '''
+### Power inputs
+'''
+
+[[block]]
+key = "206f9f854bd4d733"
+type = "table"
+origin = '''
+| 输入端子 | 用途 | 输入电压 |
+| --- | --- | --- |
+| `POWER` | 主板 | DC 15–24 V |
+| `MOTOR_POWER` | 电机 | DC 12–56 V |
+| `BED_POWER` | 热床 | DC 12–24 V |
+'''
+translate = '''
+| Terminal | Supply | Input voltage |
+| --- | --- | --- |
+| `POWER` | Mainboard | DC 15–24 V |
+| `MOTOR_POWER` | Motors | DC 12–56 V |
+| `BED_POWER` | Heated bed | DC 12–24 V |
+'''
+
+[[block]]
+key = "05b4e91c8391c3ea"
+type = "paragraph"
+origin = '''
+请勿将 12 V 接入 `POWER`。使用多个电源时须共地。将热床接到 `BED_OUT`，按主板背面丝印核对正负极。
+'''
+translate = '''
+Do not connect 12 V to `POWER`. Use a common ground for multiple supplies. Connect the heated bed to `BED_OUT` and verify polarity against the markings on the underside.
+'''
+
+[[block]]
+key = "86632c646f5a23da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-power.webp').default} width="80%"/>
 '''
 
 [[block]]
 key = "b9bee56e52c644df"
+type = "heading"
 origin = '''
 ### USB 接口供电
 '''
 translate = '''
-### USB Power Supply
+### USB power {/* #usb-power-supply */}
 '''
 
 [[block]]
-key = "95037648b3d54852"
+key = "705e994d860287c1"
+type = "paragraph"
 origin = '''
-插入跳线即可使用 `USB-C` 为 `octopus` 供电。这可以使使用DFU模式直接编译和下载固件到主板更容易。
+仅通过 USB-C 给 MCU 供电时接上 USB 供电跳线。移除跳线后，使用 USB 通信时也需要主板电源。
 '''
 translate = '''
-Simply insert a jumper to power the octopus via USB-C. This makes it easier to compile and download firmware directly to the mainboard using DFU mode.
-'''
-
-[[block]]
-key = "776d4b812569501d"
-origin = '''
-如果您不连接此跳线，那么如果您想通过 `USB-C` 进行通信，则必须通过主输入电源为板供电。
-'''
-translate = '''
-If you do not connect this jumper, you must power the board through the main input power supply if you want to communicate via USB-C.
+Fit the USB power jumper to power the MCU from USB-C alone. With the jumper removed, the board needs main power even for USB communication.
 '''
 
 [[block]]
 key = "6bdf17d4fcad8cdd"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/octopus-pro-usb-power.png').default} width="80%"/>
 '''
@@ -169,24 +312,46 @@ translate = '''
 
 [[block]]
 key = "bbf88df2d17b8fdd"
+type = "heading"
 origin = '''
 ### 自动断电接线
 '''
 translate = '''
-### Automatic Power Off Wiring
+### Automatic power-off {/* #automatic-power-off-wiring */}
 '''
 
 [[block]]
-key = "0f8c3776a7eb929a"
+key = "d20392ead09820e6"
+type = "admonition"
+composite = true
 origin = '''
-当使用 BIGTREETECH 继电器 V1.2 模块时，可以按照下图所示进行接线。
+:::danger[Relay V1.2]
+
+{{d20392ead09820e6-3355d0f9f5d246e3}}
+
+:::
 '''
 translate = '''
-When using the BIGTREETECH Relay V1.2 module, you can wire it as shown in the figure below.
+:::danger[Relay V1.2]
+
+{{d20392ead09820e6-3355d0f9f5d246e3}}
+
+:::
+'''
+
+[[block]]
+key = "d20392ead09820e6-3355d0f9f5d246e3"
+type = "paragraph"
+origin = '''
+继电器切断主板供电后，模块输入端仍可能带电。接线前必须断开市电。
+'''
+translate = '''
+The relay input can remain live after it switches off the board. Disconnect mains power before wiring.
 '''
 
 [[block]]
 key = "fb2496bfa94837ae"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/octopus-pro-relay.png').default} width="80%"/>
 '''
@@ -195,42 +360,48 @@ translate = '''
 '''
 
 [[block]]
-key = "42673f3c7fd4472c"
+key = "b28aac42a497f11f"
+type = "heading"
 origin = '''
-:::warning
-
-由于 `Relay 1.2` 模块在切断主板电源后仍将供电，因此在打印机仍连接到电源时触摸它是极其危险的。在处理此接线时，请务必断开所有主电源。
-
-:::
+### 断电检测
 '''
 translate = '''
-:::warning
-
-The `Relay 1.2` module continues to supply power even after the mainboard power is cut, making it extremely dangerous to touch while the printer is still connected to power. Always disconnect all main power before handling this wiring.
-
-:::
+### Power loss detection
 '''
 
 [[block]]
-key = "41bd1ea12badc801"
+key = "3360a82e24c62e2c"
+type = "paragraph"
 origin = '''
-### BL TOUCH
+将断电检测模块的信号线接到 `POWER_DET`，按图核对供电和地线。
 '''
 translate = '''
-### BL TOUCH
+Connect the power loss detection signal to `POWER_DET`. Check the supply and ground connections against the diagram.
 '''
 
 [[block]]
-key = "7a098e90ed66fea1"
+key = "8e556f3002e48503"
+type = "mdxJsxFlowElement"
 origin = '''
-使用BL Touch时，如下图所示将其连接到主板。
+<ImageView src={require('./img/octopus-pro-power-loss.webp').default} width="80%"/>
 '''
 translate = '''
-When using the BL Touch, connect it to the motherboard as shown in the figure below.
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-power-loss.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "4b2c8b9e9da51afc"
+type = "heading"
+origin = '''
+### BLTouch {/* #bl-touch */}
+'''
+translate = '''
+### BLTouch {/* #bl-touch */}
 '''
 
 [[block]]
 key = "5c3b51289f2d4946"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/octopus-pro-bltouch.png').default} width="80%"/>
 '''
@@ -239,16 +410,48 @@ translate = '''
 '''
 
 [[block]]
-key = "94803a519ba22631"
+key = "227ecfa435f152a2"
+type = "heading"
 origin = '''
-### Neopixel
+### 接近开关
 '''
 translate = '''
-### Neopixel
+### Proximity switch
+'''
+
+[[block]]
+key = "f84e5e5c0f37027a"
+type = "paragraph"
+origin = '''
+将传感器接到 `PROBE`，信号引脚为 `PC5`。先选择与传感器匹配的供电电压，再按输出类型设置上拉跳线。需要上拉的 NPN 开集电极输出可通过下图跳线启用板载 $12\,\mathrm{k\Omega}$ 上拉电阻。
+'''
+translate = '''
+Connect the sensor to `PROBE` (signal `PC5`). Match the supply voltage to the sensor and set the pull-up jumper for its output type. For an open-collector NPN output that requires a pull-up, use the jumper shown to enable the onboard $12\,\mathrm{k\Omega}$ resistor.
+'''
+
+[[block]]
+key = "9898dc2b7af43c70"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-probe.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-probe.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "faecd5f770b86812"
+type = "heading"
+origin = '''
+### NeoPixel
+'''
+translate = '''
+### NeoPixel
 '''
 
 [[block]]
 key = "e939aadd9ee8368e"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/octopus-pro-neopix.png').default} width="80%"/>
 '''
@@ -258,6 +461,7 @@ translate = '''
 
 [[block]]
 key = "2e02f70b9a9a2274"
+type = "heading"
 origin = '''
 ### Raspberry Pi
 '''
@@ -266,274 +470,105 @@ translate = '''
 '''
 
 [[block]]
-key = "bea2bedb26c1e5b7"
+key = "2fd02139aaccc1d2"
+type = "paragraph"
 origin = '''
-Octopus Pro 支持连接到树莓派进行打印。有几种连接方式可用于连接 Raspberry Pi。
+使用 USB-C 数据线，或按下图连接 UART2。串口连接时 TX 接对端 RX，RX 接对端 TX，并共地。
 '''
 translate = '''
-Octopus Pro supports connecting to a Raspberry Pi for printing. There are several connection methods available for connecting to a Raspberry Pi.
+Use a USB-C data cable or wire UART2 as shown. For UART, cross TX and RX and connect the grounds.
 '''
 
 [[block]]
-key = "2658dcd795812423"
+key = "56b0ce1a80696f2a"
+type = "mdxJsxFlowElement"
 origin = '''
-- Raspberry Pi 直接连接到 USB-C 端口
-- 使用 UART 或 SPI 使用直接串行连接将 Raspberry Pi 连接
+<ImageView src={require('./img/octopus-pro-uart.webp').default} width="80%"/>
 '''
 translate = '''
-- Connect Raspberry Pi directly to USB-C port
-- Connect Raspberry Pi using direct serial connection via UART or SPI
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-uart.webp').default} width="80%"/>
 '''
 
 [[block]]
 key = "98290b977c478d27"
+type = "heading"
 origin = '''
 ### 电机驱动配置
 '''
 translate = '''
-### Motor Driver Configuration
+### Stepper driver modes {/* #motor-driver-configuration */}
 '''
 
 [[block]]
-key = "39e59258920341e4"
+key = "5c6d1977b3708cd7"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="octopus-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
-        <ImageView
-            src={require('./img/octopus-pro-driver-uart.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
-        <ImageView
-            src={require('./img/octopus-pro-driver-spi.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="Step / dir 模式">
-        使用不支持 Uart 或者 SPI 的驱动。
-        <ImageView
-            src={require('./img/octopus-pro-driver-step-dir.png').default}
-            alt="" width="100%"
-        />
-        以下是跳线参考，不同的驱动会有不同的跳线配置
-        <ImageView
-            src={require('./img/octopus-pro-driver-step-dir-config.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
+    {{5c6d1977b3708cd7-5b525f7965c82d5d}}
+    {{5c6d1977b3708cd7-088a1299e65bfa11}}
+    {{5c6d1977b3708cd7-26f36798818f368e}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="octopus-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart Mode" default>
-        Use Uart to connect
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="tmc-spi" label="SPI Mode">
-        Connecting the Driver Using SPI Mode
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
-    <TabItem value="step-dir" label="Step / dir Mode">
-        Use a driver that does not support UART or SPI.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.png').default}
-            alt="" width="100%"
-        />
-        The following is a jumper reference; different drivers may have different jumper configurations.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.png').default}
-            alt="" width="100%"
-        />
-    </TabItem>
+    {{5c6d1977b3708cd7-5b525f7965c82d5d}}
+    {{5c6d1977b3708cd7-088a1299e65bfa11}}
+    {{5c6d1977b3708cd7-26f36798818f368e}}
 </Tabs>
 '''
 
 [[block]]
-key = "1e5d168760b721c4"
+key = "5c6d1977b3708cd7-5b525f7965c82d5d"
+type = "tabItem"
+composite = true
 origin = '''
-### 电机驱动电压选择
+<TabItem value="tmc-uart" label="UART" default>
+
+    {{5c6d1977b3708cd7-5b525f7965c82d5d-a7aa2831bc726e6f}}
+
+</TabItem>
 '''
 translate = '''
-### Motor Drive Voltage Selection
+<TabItem value="tmc-uart" label="UART" default>
+
+    {{5c6d1977b3708cd7-5b525f7965c82d5d-a7aa2831bc726e6f}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "6ca2cc58742ed522"
+key = "5c6d1977b3708cd7-5b525f7965c82d5d-a7aa2831bc726e6f"
+type = "mdxJsxFlowElement"
 origin = '''
-:::warning
-
-请勿在通电状态下插拔跳线帽
-
-:::
+<ImageView src={require('./img/octopus-pro-driver-uart.png').default} width="80%"/>
 '''
 translate = '''
-:::warning
-
-Do not plug or unplug the jumper caps while powered.
-
-:::
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.png').default} width="80%"/>
 '''
 
 [[block]]
-key = "e34b8645e6f03142"
+key = "5c6d1977b3708cd7-088a1299e65bfa11"
+type = "tabItem"
+composite = true
 origin = '''
-<Tabs groupId="octopus-driver-v">
-    <TabItem value="VBB" label="Octopus Pro VBB" default>
-        当使用 `VBB` 进行供电的时候。来源为主板 `Power` 输入。最高电压为 `24V`。
-        <ImageView
-            src={require('./img/octopus-pro-driver-vbb.png').default}
-            alt="octo pro vbb" width="60%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="Octopus Pro High Voltage">
-        当使用 `High Voltage` 进行供电的时候。来源为主板 `Motor Power` 输入。最高电压为 `56V`。需要注意驱动最大电压范围。
-        <ImageView
-            src={require('./img/octopus-pro-driver-hv.png').default}
-            alt="octo pro high voltage" width="60%"
-        />
-    </TabItem>
-</Tabs>
+<TabItem value="tmc-spi" label="SPI">
+
+    {{5c6d1977b3708cd7-088a1299e65bfa11-101dae2bbaf59a60}}
+
+</TabItem>
 '''
 translate = '''
-<Tabs groupId="octopus-driver-v">
-    <TabItem value="VBB" label="Octopus Pro VBB" default>
-        When using `VBB` for power, the source is the motherboard's `Power` input. The maximum voltage is `24V`.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.png').default}
-            alt="octo pro vbb" width="60%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="Octopus Pro High Voltage">
-        When using `High Voltage` for power supply, the source is the motherboard's `Motor Power` input. The maximum voltage is `56V`. Be sure to observe the driver's maximum voltage range.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.png').default}
-            alt="octo pro high voltage" width="60%"
-        />
-    </TabItem>
-</Tabs>
+<TabItem value="tmc-spi" label="SPI">
+
+    {{5c6d1977b3708cd7-088a1299e65bfa11-101dae2bbaf59a60}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "07982d3e80d6740c"
-origin = '''
-### 风扇电压选择
-'''
-translate = '''
-### Fan Voltage Selection
-'''
-
-[[block]]
-key = "03675b1a7f0fb108"
-origin = '''
-Octopus_Pro具有6个PWM风扇输出和两个“常开”风扇输出。还有一个用于接近传感器或探针的专用针头。
-'''
-translate = '''
-Octopus_Pro features 6 PWM fan outputs and two "always-on" fan outputs. It also includes a dedicated pin for proximity sensors or probes.
-'''
-
-[[block]]
-key = "8cfa10e51b9c8be0"
-origin = '''
-所有风扇输出和接近传感器输入都可以通过配置与每个插头相关的跳线来分别选择由其引脚插头提供的电压。
-'''
-translate = '''
-All fan outputs and proximity sensor inputs can be individually selected to derive their voltage from the respective pin headers by configuring the jumpers associated with each header.
-'''
-
-[[block]]
-key = "0eacba54e0f932f7"
-origin = '''
-按以下方式配置跳线以选择24V（注意，所有跳线都显示在相同的配置中，即使它们可以单独配置）。
-'''
-translate = '''
-Configure the jumpers as shown below to select 24V (note that all jumpers are displayed in the same configuration, even though they can be configured individually).
-'''
-
-[[block]]
-key = "1e2e03647862cf94"
-origin = '''
-<Tabs groupId="octopus-fan-v">
-    <TabItem value="24v-fan" label="24V 风扇 / 接近开关" default>
-        <ImageView
-            src={require('./img/octopus-pro-fan-24.png').default}
-            alt="octo pro fan 24" width="100%"
-        />
-    </TabItem>
-    <TabItem value="12v-fan" label="12V 风扇 / 接近开关">
-        <ImageView
-            src={require('./img/octopus-pro-fan-12.png').default}
-            alt="octo pro fan 12" width="100%"
-        />
-    </TabItem>
-    <TabItem value="5v-fan" label=" 5V 风扇 / 接近开关">
-        <ImageView
-            src={require('./img/octopus-pro-fan-5.png').default}
-            alt="octo pro fan 5" width="100%"
-        />
-    </TabItem>
-</Tabs>
-'''
-translate = '''
-<Tabs groupId="octopus-fan-v">
-    <TabItem value="24v-fan" label="24V Fan / Proximity Switch" default>
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.png').default}
-            alt="octo pro fan 24" width="100%"
-        />
-    </TabItem>
-    <TabItem value="12v-fan" label="12V Fan / Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.png').default}
-            alt="octo pro fan 12" width="100%"
-        />
-    </TabItem>
-    <TabItem value="5v-fan" label=" 5V Fan / Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.png').default}
-            alt="octo pro fan 5" width="100%"
-        />
-    </TabItem>
-</Tabs>
-'''
-
-[[block]]
-key = "afeeabdea3e81560"
-origin = '''
-### TMC STALLGUARD 跳线设置
-'''
-translate = '''
-### TMC STALLGUARD Jumpers Configuration
-'''
-
-[[block]]
-key = "cd6db4c599ed624e"
-origin = '''
-可在下图所示的位置找到用于将诊断输出引脚连接到支持安装保护功能（TMC2209/TMC2226等）的驱动器端部停止输入的“diag”跳线。
-'''
-translate = '''
-The "diag" jumper for connecting the diagnostic output pin to the driver's endstop input supporting the stall guard feature (e.g., TMC2209/TMC2226) can be found at the location shown in the following figure.
-'''
-
-[[block]]
-key = "410702af54521b8d"
-origin = '''
-确切的diag编号可以通过查看引脚文件或板下的丝印来找到。
-'''
-translate = '''
-The exact diag number can be found by checking the pinout file or silkscreen under the board.
-'''
-
-[[block]]
-key = "101dae2bbaf59a60"
+key = "5c6d1977b3708cd7-088a1299e65bfa11-101dae2bbaf59a60"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/octopus-pro-driver-spi.png').default} width="80%"/>
 '''
@@ -542,45 +577,387 @@ translate = '''
 '''
 
 [[block]]
-key = "23a70f1df1302b82"
+key = "5c6d1977b3708cd7-26f36798818f368e"
+type = "tabItem"
+composite = true
 origin = '''
-### MAX 31865
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{5c6d1977b3708cd7-26f36798818f368e-e14f15cb72aecbc8}}
+
+    {{5c6d1977b3708cd7-26f36798818f368e-8778e96aff048bbc}}
+
+    {{5c6d1977b3708cd7-26f36798818f368e-39c41944d862ce97}}
+
+</TabItem>
 '''
 translate = '''
-### MAX 31865
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{5c6d1977b3708cd7-26f36798818f368e-e14f15cb72aecbc8}}
+
+    {{5c6d1977b3708cd7-26f36798818f368e-8778e96aff048bbc}}
+
+    {{5c6d1977b3708cd7-26f36798818f368e-39c41944d862ce97}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "e6370d8b8fd55d35"
+key = "5c6d1977b3708cd7-26f36798818f368e-e14f15cb72aecbc8"
+type = "mdxJsxFlowElement"
 origin = '''
-<div class="div-table">
-
-<ImageView src={require('./img/octopus-pro-max-31865.png').default} width="50%" class="right-image"/>
-
-MAX 31865 选择 PT100/PT1000 2线或4线配置
-
-| 1   | 2   | 3   | 4   | Sensor Model  |
-| --- | --- | --- | --- | ------------- |
-| ON  | ON  | ON  | OFF | 2 wire PT100  |
-| ON  | ON  | OFF | ON  | 2 wire PT1000 |
-| OFF | OFF | ON  | OFF | 4 wire PT100  |
-| OFF | OFF | OFF | ON  | 4 wire PT1000 |
-
-</div>
+<ImageView src={require('./img/octopus-pro-driver-step-dir.png').default} width="80%"/>
 '''
 translate = '''
-<div class="div-table">
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.png').default} width="80%"/>
+'''
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max-31865.png').default} width="50%" class="right-image"/>
+[[block]]
+key = "5c6d1977b3708cd7-26f36798818f368e-8778e96aff048bbc"
+type = "paragraph"
+origin = '''
+按驱动型号设置细分跳线。
+'''
+translate = '''
+Set the microstep jumpers for the installed driver.
+'''
 
-MAX 31865 PT100/PT1000 2-wire or 4-wire configuration
+[[block]]
+key = "5c6d1977b3708cd7-26f36798818f368e-39c41944d862ce97"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+'''
 
-| 1   | 2   | 3   | 4   | Sensor Model  |
-| --- | --- | --- | --- | ------------- |
-| ON  | ON  | ON  | OFF | 2 wire PT100  |
-| ON  | ON  | OFF | ON  | 2 wire PT1000 |
-| OFF | OFF | ON  | OFF | 4 wire PT100  |
-| OFF | OFF | OFF | ON  | 4 wire PT1000 |
+[[block]]
+key = "422ff9e8c785f133"
+type = "heading"
+origin = '''
+### 驱动供电 {/* #电机驱动电压选择 */}
+'''
+translate = '''
+### Motor power {/* #motor-drive-voltage-selection */}
+'''
 
-</div>
+[[block]]
+key = "a5b0193fb0be60af"
+type = "paragraph"
+origin = '''
+按驱动额定电压分别设置各插槽跳线。高压输入仅适用于支持该电压的驱动。
+'''
+translate = '''
+Set each jumper for the voltage rating of the installed driver. Use the high-voltage input only with compatible drivers.
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="octopus-pro-power">
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f}}
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="octopus-pro-power">
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f}}
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2}}
+</Tabs>
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-a10decd5e6b71f9f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vbb" label="VBB" default>
+
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f-b3e551ea8f064475}}
+
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f-cc95ee16fbc37a05}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vbb" label="VBB" default>
+
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f-b3e551ea8f064475}}
+
+    {{e14b74eeb0565bfb-a10decd5e6b71f9f-cc95ee16fbc37a05}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-a10decd5e6b71f9f-b3e551ea8f064475"
+type = "paragraph"
+origin = '''
+由 `POWER` 供电，输入电压为 DC 15–24 V。
+'''
+translate = '''
+Uses `POWER` (DC 15–24 V).
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-a10decd5e6b71f9f-cc95ee16fbc37a05"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-driver-vbb.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.png').default} width="65%"/>
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-ddbf57aed60f4cc2"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="high-voltage" label="Motor Power">
+
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2-2f8ed7ded4fa9b0f}}
+
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2-92dbd09db5add533}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="high-voltage" label="Motor Power">
+
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2-2f8ed7ded4fa9b0f}}
+
+    {{e14b74eeb0565bfb-ddbf57aed60f4cc2-92dbd09db5add533}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-ddbf57aed60f4cc2-2f8ed7ded4fa9b0f"
+type = "paragraph"
+origin = '''
+由 `MOTOR_POWER` 供电，输入电压为 DC 12–56 V。
+'''
+translate = '''
+Uses `MOTOR_POWER` (DC 12–56 V).
+'''
+
+[[block]]
+key = "e14b74eeb0565bfb-ddbf57aed60f4cc2-92dbd09db5add533"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-driver-hv.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.png').default} width="65%"/>
+'''
+
+[[block]]
+key = "be7322d868f33e3f"
+type = "heading"
+origin = '''
+### 风扇和接近开关电压 {/* #风扇电压选择 */}
+'''
+translate = '''
+### Fan and proximity switch voltages {/* #fan-voltage-selection */}
+'''
+
+[[block]]
+key = "6aa2eb8a46184b11"
+type = "paragraph"
+origin = '''
+6 路 PWM 风扇，2 路常开风扇和接近开关分别设置供电电压。每个接口只接一组电压选择跳线。
+'''
+translate = '''
+Set the supply voltage separately for the six PWM fans, two always-on fans and proximity switch. Select only one voltage per port.
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="octopus-fan-v">
+    {{ab464c2b9fa768f2-17aac104c32646bd}}
+    {{ab464c2b9fa768f2-5c453c5d787b5615}}
+    {{ab464c2b9fa768f2-60976a45895a2af2}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="octopus-fan-v">
+    {{ab464c2b9fa768f2-17aac104c32646bd}}
+    {{ab464c2b9fa768f2-5c453c5d787b5615}}
+    {{ab464c2b9fa768f2-60976a45895a2af2}}
+</Tabs>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-17aac104c32646bd"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="24v-fan" label="24 V" default>
+
+    {{ab464c2b9fa768f2-17aac104c32646bd-e6bd2564beb2de3e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="24v-fan" label="24 V" default>
+
+    {{ab464c2b9fa768f2-17aac104c32646bd-e6bd2564beb2de3e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-17aac104c32646bd-e6bd2564beb2de3e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-fan-24.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-5c453c5d787b5615"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="12v-fan" label="12 V">
+
+    {{ab464c2b9fa768f2-5c453c5d787b5615-90fd75895f12aed9}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="12v-fan" label="12 V">
+
+    {{ab464c2b9fa768f2-5c453c5d787b5615-90fd75895f12aed9}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-5c453c5d787b5615-90fd75895f12aed9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-fan-12.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-60976a45895a2af2"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="5v-fan" label="5 V">
+
+    {{ab464c2b9fa768f2-60976a45895a2af2-2fcdef76921d365c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="5v-fan" label="5 V">
+
+    {{ab464c2b9fa768f2-60976a45895a2af2-2fcdef76921d365c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ab464c2b9fa768f2-60976a45895a2af2-2fcdef76921d365c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-fan-5.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "6f2a4bb9c9913785"
+type = "heading"
+origin = '''
+### TMC StallGuard {/* #tmc-stallguard-跳线设置 */}
+'''
+translate = '''
+### TMC StallGuard {/* #tmc-stallguard-jumpers-configuration */}
+'''
+
+[[block]]
+key = "a2a24dd79f7ab286"
+type = "paragraph"
+origin = '''
+无感归零时，接上对应驱动的 DIAG 跳线，将诊断信号接到限位输入。使用机械限位开关时移除该跳线。
+'''
+translate = '''
+For sensorless homing, fit the corresponding DIAG jumper to route the driver signal to the endstop input. Remove it when using a mechanical switch.
+'''
+
+[[block]]
+key = "b99cc1a068e952f0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-tmc-diag.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-tmc-diag.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "5a1a7b58804c133c"
+type = "heading"
+origin = '''
+### MAX31865 {/* #max-31865 */}
+'''
+translate = '''
+### MAX31865 {/* #max-31865 */}
+'''
+
+[[block]]
+key = "4c633fa615b391c0"
+type = "paragraph"
+origin = '''
+按传感器类型和线数设置拨码开关。
+'''
+translate = '''
+Set the DIP switches for the sensor type and wire count.
+'''
+
+[[block]]
+key = "b7b73fdf2879a00a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-pro-max-31865.png').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max-31865.png').default} width="55%"/>
+'''
+
+[[block]]
+key = "651551b858ce9cc5"
+type = "table"
+origin = '''
+| 传感器 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| PT100 (两线) | ON | ON | ON | OFF |
+| PT1000 (两线) | ON | ON | OFF | ON |
+| PT100 (四线) | OFF | OFF | ON | OFF |
+| PT1000 (四线) | OFF | OFF | OFF | ON |
+'''
+translate = '''
+| Sensor | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| PT100 (2-wire) | ON | ON | ON | OFF |
+| PT1000 (2-wire) | ON | ON | OFF | ON |
+| PT100 (4-wire) | OFF | OFF | ON | OFF |
+| PT1000 (4-wire) | OFF | OFF | OFF | ON |
 '''

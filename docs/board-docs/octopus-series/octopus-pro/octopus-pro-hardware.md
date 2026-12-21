@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: Octopus Pro 硬件详细
+description: Octopus Pro 硬件功能
 ---
 
 # Octopus Pro 硬件功能
@@ -9,175 +9,181 @@ description: Octopus Pro 硬件详细
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import ThemedImage from '@theme/ThemedImage';
 
 {/* import lib end */}
 
-## 尺寸
+:::warning[接线前断电]
 
-:::info
-
-尺寸参考 GitHub Repo [bigtreetech/BIGTREETECH-OCTOPUS-Pro/Hardware/BIGTREETECH Octopus Pro - SIZE](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/Hardware/BIGTREETECH%20Octopus%20Pro%20-%20SIZE.pdf)
+断开所有电源和 USB，再插拔电机，驱动或跳线。上电前检查电源极性和各接口的电压。
 
 :::
 
-## Pinout 
+## 外观尺寸 {/* #尺寸 */}
 
-<a href={require('./img/octopus-pro-pinout-light.png').default} target="_blank">
-    <ThemedImage
-        alt="octopus-pro-pinout"
-        sources={{
-            light: require('./img/octopus-pro-pinout-light.png').default,
-            dark: require('./img/octopus-pro-pinout-dark.png').default,
-        }} width="100%"
-    />
-</a>
+<ImageView src={require('./img/octopus-pro-dimensions.webp').default} width="80%"/>
+
+## Pinout
+
+对照 PCB 版本选择引脚图。V1.0 / V1.0.1 的 CAN 接口为 RJ11，V1.1 为 2 针 XH2.54。
+
+<Tabs groupId="octopus-pro-board" queryString="board">
+    <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
+
+        <ImageView src={require('./img/octopus-pro-pinout-light.png').default} width="100%"/>
+
+    </TabItem>
+    <TabItem value="v1-1" label="V1.1">
+
+        <ImageView src={require('./img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+
+    </TabItem>
+</Tabs>
+
+| 信号 | V1.0 / V1.0.1 | V1.1 |
+| --- | --- | --- |
+| HE0 | PA2 | PA0 |
+| HE2 | PB10 | PB0 |
+| MOTOR3 EN | PA0 | PA2 |
+| RGB | PB0 | PB10 |
 
 ## 硬件功能配置
 
+### 电源接线
+
+| 输入端子 | 用途 | 输入电压 |
+| --- | --- | --- |
+| `POWER` | 主板 | DC 15–24 V |
+| `MOTOR_POWER` | 电机 | DC 12–56 V |
+| `BED_POWER` | 热床 | DC 12–24 V |
+
+请勿将 12 V 接入 `POWER`。使用多个电源时须共地。将热床接到 `BED_OUT`，按主板背面丝印核对正负极。
+
+<ImageView src={require('./img/octopus-pro-power.webp').default} width="80%"/>
+
 ### USB 接口供电
 
-插入跳线即可使用 `USB-C` 为 `octopus` 供电。这可以使使用DFU模式直接编译和下载固件到主板更容易。
-
-如果您不连接此跳线，那么如果您想通过 `USB-C` 进行通信，则必须通过主输入电源为板供电。
+仅通过 USB-C 给 MCU 供电时接上 USB 供电跳线。移除跳线后，使用 USB 通信时也需要主板电源。
 
 <ImageView src={require('./img/octopus-pro-usb-power.png').default} width="80%"/>
 
 ### 自动断电接线
 
-当使用 BIGTREETECH 继电器 V1.2 模块时，可以按照下图所示进行接线。
+:::danger[Relay V1.2]
 
-<ImageView src={require('./img/octopus-pro-relay.png').default} width="80%"/>
-
-:::warning
-
-由于 `Relay 1.2` 模块在切断主板电源后仍将供电，因此在打印机仍连接到电源时触摸它是极其危险的。在处理此接线时，请务必断开所有主电源。
+继电器切断主板供电后，模块输入端仍可能带电。接线前必须断开市电。
 
 :::
 
-### BL TOUCH
+<ImageView src={require('./img/octopus-pro-relay.png').default} width="80%"/>
 
-使用BL Touch时，如下图所示将其连接到主板。
+### 断电检测
+
+将断电检测模块的信号线接到 `POWER_DET`，按图核对供电和地线。
+
+<ImageView src={require('./img/octopus-pro-power-loss.webp').default} width="80%"/>
+
+### BLTouch {/* #bl-touch */}
 
 <ImageView src={require('./img/octopus-pro-bltouch.png').default} width="80%"/>
 
-### Neopixel
+### 接近开关
+
+将传感器接到 `PROBE`，信号引脚为 `PC5`。先选择与传感器匹配的供电电压，再按输出类型设置上拉跳线。需要上拉的 NPN 开集电极输出可通过下图跳线启用板载 $12\,\mathrm{k\Omega}$ 上拉电阻。
+
+<ImageView src={require('./img/octopus-pro-probe.webp').default} width="80%"/>
+
+### NeoPixel
 
 <ImageView src={require('./img/octopus-pro-neopix.png').default} width="80%"/>
 
 ### Raspberry Pi
 
-Octopus Pro 支持连接到树莓派进行打印。有几种连接方式可用于连接 Raspberry Pi。
+使用 USB-C 数据线，或按下图连接 UART2。串口连接时 TX 接对端 RX，RX 接对端 TX，并共地。
 
-- Raspberry Pi 直接连接到 USB-C 端口
-- 使用 UART 或 SPI 使用直接串行连接将 Raspberry Pi 连接
+<ImageView src={require('./img/octopus-pro-uart.webp').default} width="80%"/>
 
 ### 电机驱动配置
 
 <Tabs groupId="octopus-stepper-driver">
-    <TabItem value="tmc-uart" label="Uart 模式" default>
-        使用 Uart 模式连接驱动
-        <ImageView
-            src={require('./img/octopus-pro-driver-uart.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="tmc-uart" label="UART" default>
+
+        <ImageView src={require('./img/octopus-pro-driver-uart.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="tmc-spi" label="SPI 模式">
-        使用 SPI 模式连接驱动
-        <ImageView
-            src={require('./img/octopus-pro-driver-spi.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="tmc-spi" label="SPI">
+
+        <ImageView src={require('./img/octopus-pro-driver-spi.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="step-dir" label="Step / dir 模式">
-        使用不支持 Uart 或者 SPI 的驱动。
-        <ImageView
-            src={require('./img/octopus-pro-driver-step-dir.png').default}
-            alt="" width="100%"
-        />
-        以下是跳线参考，不同的驱动会有不同的跳线配置
-        <ImageView
-            src={require('./img/octopus-pro-driver-step-dir-config.png').default}
-            alt="" width="100%"
-        />
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        <ImageView src={require('./img/octopus-pro-driver-step-dir.png').default} width="80%"/>
+
+        按驱动型号设置细分跳线。
+
+        <ImageView src={require('./img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+
     </TabItem>
 </Tabs>
 
-### 电机驱动电压选择
+### 驱动供电 {/* #电机驱动电压选择 */}
 
-:::warning
+按驱动额定电压分别设置各插槽跳线。高压输入仅适用于支持该电压的驱动。
 
-请勿在通电状态下插拔跳线帽
+<Tabs groupId="octopus-pro-power">
+    <TabItem value="vbb" label="VBB" default>
 
-:::
+        由 `POWER` 供电，输入电压为 DC 15–24 V。
 
-<Tabs groupId="octopus-driver-v">
-    <TabItem value="VBB" label="Octopus Pro VBB" default>
-        当使用 `VBB` 进行供电的时候。来源为主板 `Power` 输入。最高电压为 `24V`。
-        <ImageView
-            src={require('./img/octopus-pro-driver-vbb.png').default}
-            alt="octo pro vbb" width="60%"
-        />
+        <ImageView src={require('./img/octopus-pro-driver-vbb.png').default} width="65%"/>
+
     </TabItem>
-    <TabItem value="high-oltage" label="Octopus Pro High Voltage">
-        当使用 `High Voltage` 进行供电的时候。来源为主板 `Motor Power` 输入。最高电压为 `56V`。需要注意驱动最大电压范围。
-        <ImageView
-            src={require('./img/octopus-pro-driver-hv.png').default}
-            alt="octo pro high voltage" width="60%"
-        />
+    <TabItem value="high-voltage" label="Motor Power">
+
+        由 `MOTOR_POWER` 供电，输入电压为 DC 12–56 V。
+
+        <ImageView src={require('./img/octopus-pro-driver-hv.png').default} width="65%"/>
+
     </TabItem>
 </Tabs>
 
-### 风扇电压选择
+### 风扇和接近开关电压 {/* #风扇电压选择 */}
 
-Octopus_Pro具有6个PWM风扇输出和两个“常开”风扇输出。还有一个用于接近传感器或探针的专用针头。
-
-所有风扇输出和接近传感器输入都可以通过配置与每个插头相关的跳线来分别选择由其引脚插头提供的电压。
-
-按以下方式配置跳线以选择24V（注意，所有跳线都显示在相同的配置中，即使它们可以单独配置）。
+6 路 PWM 风扇，2 路常开风扇和接近开关分别设置供电电压。每个接口只接一组电压选择跳线。
 
 <Tabs groupId="octopus-fan-v">
-    <TabItem value="24v-fan" label="24V 风扇 / 接近开关" default>
-        <ImageView
-            src={require('./img/octopus-pro-fan-24.png').default}
-            alt="octo pro fan 24" width="100%"
-        />
+    <TabItem value="24v-fan" label="24 V" default>
+
+        <ImageView src={require('./img/octopus-pro-fan-24.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="12v-fan" label="12V 风扇 / 接近开关">
-        <ImageView
-            src={require('./img/octopus-pro-fan-12.png').default}
-            alt="octo pro fan 12" width="100%"
-        />
+    <TabItem value="12v-fan" label="12 V">
+
+        <ImageView src={require('./img/octopus-pro-fan-12.png').default} width="80%"/>
+
     </TabItem>
-    <TabItem value="5v-fan" label=" 5V 风扇 / 接近开关">
-        <ImageView
-            src={require('./img/octopus-pro-fan-5.png').default}
-            alt="octo pro fan 5" width="100%"
-        />
+    <TabItem value="5v-fan" label="5 V">
+
+        <ImageView src={require('./img/octopus-pro-fan-5.png').default} width="80%"/>
+
     </TabItem>
 </Tabs>
 
-### TMC STALLGUARD 跳线设置
+### TMC StallGuard {/* #tmc-stallguard-跳线设置 */}
 
-可在下图所示的位置找到用于将诊断输出引脚连接到支持安装保护功能（TMC2209/TMC2226等）的驱动器端部停止输入的“diag”跳线。
+无感归零时，接上对应驱动的 DIAG 跳线，将诊断信号接到限位输入。使用机械限位开关时移除该跳线。
 
-确切的diag编号可以通过查看引脚文件或板下的丝印来找到。
+<ImageView src={require('./img/octopus-pro-tmc-diag.png').default} width="80%"/>
 
-<ImageView src={require('./img/octopus-pro-driver-spi.png').default} width="80%"/>
+### MAX31865 {/* #max-31865 */}
 
-### MAX 31865
+按传感器类型和线数设置拨码开关。
 
-<div class="div-table">
+<ImageView src={require('./img/octopus-pro-max-31865.png').default} width="55%"/>
 
-<ImageView src={require('./img/octopus-pro-max-31865.png').default} width="50%" class="right-image"/>
-
-MAX 31865 选择 PT100/PT1000 2线或4线配置
-
-| 1   | 2   | 3   | 4   | Sensor Model  |
-| --- | --- | --- | --- | ------------- |
-| ON  | ON  | ON  | OFF | 2 wire PT100  |
-| ON  | ON  | OFF | ON  | 2 wire PT1000 |
-| OFF | OFF | ON  | OFF | 4 wire PT100  |
-| OFF | OFF | OFF | ON  | 4 wire PT1000 |
-
-</div>
+| 传感器 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| PT100 (两线) | ON | ON | ON | OFF |
+| PT1000 (两线) | ON | ON | OFF | ON |
+| PT100 (四线) | OFF | OFF | ON | OFF |
+| PT1000 (四线) | OFF | OFF | OFF | ON |

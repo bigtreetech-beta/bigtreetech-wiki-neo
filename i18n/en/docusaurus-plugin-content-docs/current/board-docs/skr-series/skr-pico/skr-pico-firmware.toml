@@ -1,96 +1,177 @@
 [metadata]
 
 [[block]]
-key = "edb066065a032166"
+key = "4ffc209312c1c29b"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
+description: SKR Pico 固件配置
 ---
 '''
 translate = '''
 ---
 sidebar_position: 3
+description: SKR Pico Firmware
 ---
 '''
 
 [[block]]
 key = "feaf0f62263935e2"
+type = "heading"
 origin = '''
 # SKR Pico 固件配置
 '''
 translate = '''
-# SKR Pico Firmware Configuration
-'''
-
-[[block]]
-key = "1691e9314168efda"
-origin = '''
-SKR Pico 固件配置
-'''
-translate = '''
-SKR Pico Firmware Configuration
-'''
-
-[[block]]
-key = "9e2c16dcc92bf7ce"
-origin = '''
-{/* import lib start */}
-'''
-translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "160e2c82fbaef13c"
-origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
+# SKR Pico Firmware
 '''
 
 [[block]]
 key = "279f249460302ebd"
+type = "heading"
 origin = '''
 ## 写入 Klipper 固件
 '''
 translate = '''
-## Flashing Klipper Firmware
+## Flash Klipper {/* #flashing-klipper-firmware */}
 '''
 
 [[block]]
-key = "859bb97d84d6af9d"
+key = "1f68dd59e123a364"
+type = "paragraph"
 origin = '''
-SKR Pico 写入 Klipper 固件参考 [SKR 系列固件 (RP2040)](../skr-firmware-rp2040.md)
+按 [RP2040 固件教程](../skr-firmware-rp2040.md) 编译并复制 `klipper.uf2`。
 '''
 translate = '''
-Reference for writing Klipper firmware to SKR Pico [SKR Series Firmware (RP2040)](../skr-firmware-rp2040.md)
+Follow the [RP2040 firmware guide](../skr-firmware-rp2040.md) to build and copy `klipper.uf2`.
 '''
 
 [[block]]
 key = "2dde874b6a3ff80b"
+type = "heading"
 origin = '''
 ## Klipper 配置文件参考
 '''
 translate = '''
-## Klipper Configuration File Reference
+## Klipper configuration reference {/* #klipper-configuration-file-reference */}
 '''
 
 [[block]]
-key = "49f545b7d9f79564"
+key = "d85109a8aaece034"
+type = "paragraph"
 origin = '''
-``` klipper_cfg title="printer.cfg"
+以下为引脚示例。只合并实际接线所需的配置段，不要重复添加已有配置段。按打印机实际结构核对运动范围，电机方向和电流，温度传感器型号，PID 参数及温度限制。
+'''
+translate = '''
+Use these pin assignments as examples. Merge only the sections you need without duplicating existing sections. Check travel limits, motor direction and current, sensor types, PID settings and temperature limits against your printer.
+'''
+
+[[block]]
+key = "2172699d3a4832f0"
+type = "list"
+composite = true
+origin = '''
+{{2172699d3a4832f0-ad0a2a08541471e3}}
+{{2172699d3a4832f0-d84af56d23ba9d0d}}
+{{2172699d3a4832f0-83c926334aeeb529}}
+{{2172699d3a4832f0-65dbe54bd49eaf8f}}
+'''
+translate = '''
+{{2172699d3a4832f0-ad0a2a08541471e3}}
+{{2172699d3a4832f0-d84af56d23ba9d0d}}
+{{2172699d3a4832f0-83c926334aeeb529}}
+{{2172699d3a4832f0-65dbe54bd49eaf8f}}
+'''
+
+[[block]]
+key = "2172699d3a4832f0-ad0a2a08541471e3"
+type = "listItem"
+composite = true
+origin = '''
+- {{2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911}}
+'''
+translate = '''
+- {{2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911}}
+'''
+
+[[block]]
+key = "2172699d3a4832f0-ad0a2a08541471e3-ce7b2e16d0bd7911"
+type = "paragraph"
+origin = '''
+示例使用 USB 和机械限位开关。将 `serial` 替换为 `ls /dev/serial/by-id/` 返回的路径。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
+'''
+translate = '''
+This example uses USB and mechanical endstops. Replace `serial` with the path from `ls /dev/serial/by-id/`. For UART, keep only the actual host UART path and disable the login console on that port.
+'''
+
+[[block]]
+key = "2172699d3a4832f0-d84af56d23ba9d0d"
+type = "listItem"
+composite = true
+origin = '''
+- {{2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1}}
+'''
+translate = '''
+- {{2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1}}
+'''
+
+[[block]]
+key = "2172699d3a4832f0-d84af56d23ba9d0d-8222290b235caad1"
+type = "paragraph"
+origin = '''
+使用无感归零时，按硬件页设置跳线，移除对应轴的 TMC2209 配置中的 `hold_current`。用该轴的 `virtual_endstop` 替换机械限位引脚，启用 `homing_retract_dist: 0` 和对应的 `diag_pin`，再调试 `driver_SGTHRS`。
+'''
+translate = '''
+For sensorless homing, set the jumpers as shown on the hardware page and remove `hold_current` from the TMC2209 section for that axis. Replace the mechanical endstop pin with the corresponding `virtual_endstop`, enable `homing_retract_dist: 0` and the matching `diag_pin`, then tune `driver_SGTHRS`.
+'''
+
+[[block]]
+key = "2172699d3a4832f0-83c926334aeeb529"
+type = "listItem"
+composite = true
+origin = '''
+- {{2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86}}
+'''
+translate = '''
+- {{2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86}}
+'''
+
+[[block]]
+key = "2172699d3a4832f0-83c926334aeeb529-91ede30826b55d86"
+type = "paragraph"
+origin = '''
+使用探针归零 Z 轴时，先配置并测试探针，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。
+'''
+translate = '''
+For Z homing with a probe, configure and test the probe first. Replace `^gpio25` with `probe:z_virtual_endstop`, remove `position_endstop` and configure a safe homing position.
+'''
+
+[[block]]
+key = "2172699d3a4832f0-65dbe54bd49eaf8f"
+type = "listItem"
+composite = true
+origin = '''
+- {{2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+'''
+translate = '''
+- {{2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+'''
+
+[[block]]
+key = "2172699d3a4832f0-65dbe54bd49eaf8f-6d37008ad5c349a5"
+type = "paragraph"
+origin = '''
+两种耗材传感器共用 `GPIO16`，只能启用一种。示例默认使用断料开关。使用智能耗材传感器时，注释掉整个 `[filament_switch_sensor runout_sensor]` 配置段，再取消 `[filament_motion_sensor smart_sensor]` 配置段的注释。
+'''
+translate = '''
+Both filament sensors use `GPIO16`. Enable only one at a time. The example uses a runout switch by default. To use a smart filament sensor, comment out the entire `[filament_switch_sensor runout_sensor]` section and uncomment the entire `[filament_motion_sensor smart_sensor]` section.
+'''
+
+[[block]]
+key = "9416d64980ec4efa"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
 [stepper_x]
 step_pin: gpio11
 dir_pin: !gpio10
@@ -98,8 +179,8 @@ enable_pin: !gpio12
 microsteps: 16
 rotation_distance: 40
 endstop_pin: ^gpio4
-# endstop_pin: tmc2209_stepper_x:virtual_endstop
-# homing_retract_dist: 0
+; endstop_pin: tmc2209_stepper_x:virtual_endstop
+; homing_retract_dist: 0
 position_endstop: 0
 position_max: 235
 homing_speed: 50
@@ -111,8 +192,8 @@ uart_address: 0
 run_current: 0.8
 hold_current: 0.6
 stealthchop_threshold: 999999
-# diag_pin: ^gpio4
-# driver_SGTHRS: 100
+; diag_pin: ^gpio4
+; driver_SGTHRS: 100
 
 [stepper_y]
 step_pin: gpio6
@@ -121,8 +202,8 @@ enable_pin: !gpio7
 microsteps: 16
 rotation_distance: 40
 endstop_pin: ^gpio3
-# endstop_pin: tmc2209_stepper_y:virtual_endstop
-# homing_retract_dist: 0
+; endstop_pin: tmc2209_stepper_y:virtual_endstop
+; homing_retract_dist: 0
 position_endstop: 0
 position_max: 235
 homing_speed: 50
@@ -134,8 +215,8 @@ uart_address: 2
 run_current: 0.8
 hold_current: 0.6
 stealthchop_threshold: 999999
-diag_pin: ^gpio3
-driver_SGTHRS: 100
+; diag_pin: ^gpio3
+; driver_SGTHRS: 100
 
 [stepper_z]
 step_pin: gpio19
@@ -143,10 +224,10 @@ dir_pin: gpio28
 enable_pin: !gpio2
 microsteps: 16
 rotation_distance: 8
-# endstop_pin: ^gpio25
-# position_endstop: 0
-endstop_pin: probe:z_virtual_endstop
-position_min: -2.0
+endstop_pin: ^gpio25
+position_endstop: 0
+; endstop_pin: probe:z_virtual_endstop
+; position_min: -2.0
 position_max: 250
 homing_speed: 12
 
@@ -174,8 +255,7 @@ pid_Kp: 22.2
 pid_Ki: 1.08
 pid_Kd: 114
 min_temp: 0
-max_temp: 300
-max_extrude_cross_section:2
+max_temp: 250
 
 [tmc2209 extruder]
 uart_pin: gpio9
@@ -189,9 +269,10 @@ stealthchop_threshold: 999999
 switch_pin: ^gpio16
 pause_on_runout: True
 
-# [filament_motion_sensor smart_sensor]
-# switch_pin: ^gpio16
-# detection_length: 2.5
+; [filament_motion_sensor smart_sensor]
+; switch_pin: ^gpio16
+; extruder: extruder
+; detection_length: 2.5
 
 [heater_bed]
 heater_pin: gpio21
@@ -218,8 +299,8 @@ heater: heater_bed
 heater_temp: 45.0
 
 [mcu]
-# serial: /dev/serial/by-id/usb-Klipper_rp2040_E66094A027854422-if00
-serial: /dev/ttyAMA0
+serial: /dev/serial/by-id/usb-Klipper_rp2040_E66094A027854422-if00
+; serial: /dev/ttyAMA0
 restart_method: command
 
 [printer]
@@ -229,9 +310,9 @@ max_accel: 3000
 max_z_velocity: 25
 max_z_accel: 30
 
-#[bltouch]
-#sensor_pin: gpio22
-#control_pin: gpio29
+;[bltouch]
+;sensor_pin: gpio22
+;control_pin: gpio29
 
 [neopixel board_rgb]
 pin: gpio24
@@ -243,7 +324,7 @@ initial_BLUE: 0.3
 ```
 '''
 translate = '''
-``` klipper_cfg title="printer.cfg"
+```ini title="printer.cfg"
 [stepper_x]
 step_pin: gpio11
 dir_pin: !gpio10
@@ -251,8 +332,8 @@ enable_pin: !gpio12
 microsteps: 16
 rotation_distance: 40
 endstop_pin: ^gpio4
-# endstop_pin: tmc2209_stepper_x:virtual_endstop
-# homing_retract_dist: 0
+; endstop_pin: tmc2209_stepper_x:virtual_endstop
+; homing_retract_dist: 0
 position_endstop: 0
 position_max: 235
 homing_speed: 50
@@ -264,8 +345,8 @@ uart_address: 0
 run_current: 0.8
 hold_current: 0.6
 stealthchop_threshold: 999999
-# diag_pin: ^gpio4
-# driver_SGTHRS: 100
+; diag_pin: ^gpio4
+; driver_SGTHRS: 100
 
 [stepper_y]
 step_pin: gpio6
@@ -274,8 +355,8 @@ enable_pin: !gpio7
 microsteps: 16
 rotation_distance: 40
 endstop_pin: ^gpio3
-# endstop_pin: tmc2209_stepper_y:virtual_endstop
-# homing_retract_dist: 0
+; endstop_pin: tmc2209_stepper_y:virtual_endstop
+; homing_retract_dist: 0
 position_endstop: 0
 position_max: 235
 homing_speed: 50
@@ -287,8 +368,8 @@ uart_address: 2
 run_current: 0.8
 hold_current: 0.6
 stealthchop_threshold: 999999
-diag_pin: ^gpio3
-driver_SGTHRS: 100
+; diag_pin: ^gpio3
+; driver_SGTHRS: 100
 
 [stepper_z]
 step_pin: gpio19
@@ -296,10 +377,10 @@ dir_pin: gpio28
 enable_pin: !gpio2
 microsteps: 16
 rotation_distance: 8
-# endstop_pin: ^gpio25
-# position_endstop: 0
-endstop_pin: probe:z_virtual_endstop
-position_min: -2.0
+endstop_pin: ^gpio25
+position_endstop: 0
+; endstop_pin: probe:z_virtual_endstop
+; position_min: -2.0
 position_max: 250
 homing_speed: 12
 
@@ -327,8 +408,7 @@ pid_Kp: 22.2
 pid_Ki: 1.08
 pid_Kd: 114
 min_temp: 0
-max_temp: 300
-max_extrude_cross_section: 2
+max_temp: 250
 
 [tmc2209 extruder]
 uart_pin: gpio9
@@ -342,9 +422,10 @@ stealthchop_threshold: 999999
 switch_pin: ^gpio16
 pause_on_runout: True
 
-# [filament_motion_sensor smart_sensor]
-# switch_pin: ^gpio16
-# detection_length: 2.5
+; [filament_motion_sensor smart_sensor]
+; switch_pin: ^gpio16
+; extruder: extruder
+; detection_length: 2.5
 
 [heater_bed]
 heater_pin: gpio21
@@ -371,8 +452,8 @@ heater: heater_bed
 heater_temp: 45.0
 
 [mcu]
-# serial: /dev/serial/by-id/usb-Klipper_rp2040_E66094A027854422-if00
-serial: /dev/ttyAMA0
+serial: /dev/serial/by-id/usb-Klipper_rp2040_E66094A027854422-if00
+; serial: /dev/ttyAMA0
 restart_method: command
 
 [printer]
@@ -382,9 +463,9 @@ max_accel: 3000
 max_z_velocity: 25
 max_z_accel: 30
 
-#[bltouch]
-#sensor_pin: gpio22
-#control_pin: gpio29
+;[bltouch]
+;sensor_pin: gpio22
+;control_pin: gpio29
 
 [neopixel board_rgb]
 pin: gpio24
@@ -394,4 +475,92 @@ initial_RED: 0.3
 initial_GREEN: 0.3
 initial_BLUE: 0.3
 ```
+'''
+
+[[block]]
+key = "9b426c15bb0ed85c"
+type = "heading"
+origin = '''
+## 首次通电检查
+'''
+translate = '''
+## First power-up checks
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c"
+type = "list"
+composite = true
+origin = '''
+{{2f58a0e61763ad7c-d65dae37ca7bbe68}}
+{{2f58a0e61763ad7c-1f32fdcc53bd9696}}
+{{2f58a0e61763ad7c-8e71fc46cca2357f}}
+'''
+translate = '''
+{{2f58a0e61763ad7c-d65dae37ca7bbe68}}
+{{2f58a0e61763ad7c-1f32fdcc53bd9696}}
+{{2f58a0e61763ad7c-8e71fc46cca2357f}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-d65dae37ca7bbe68"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245}}
+'''
+translate = '''
+1. {{2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-d65dae37ca7bbe68-21ded9adc4aa0245"
+type = "paragraph"
+origin = '''
+先核对温度传感器类型和加热引脚。保持加热负载断开，确认喷嘴和热床的读数接近室温。
+'''
+translate = '''
+Check the temperature sensor types and heater pins. Leave the heaters disconnected and verify that the nozzle and bed readings are near room temperature.
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-1f32fdcc53bd9696"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3}}
+'''
+translate = '''
+2. {{2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-1f32fdcc53bd9696-65fd478110170da3"
+type = "paragraph"
+origin = '''
+执行 `QUERY_ENDSTOPS`，逐个触发限位开关并检查状态变化。用 `STEPPER_BUZZ STEPPER=stepper_x` 测试 X 轴，再逐轴检查其他电机。确认方向和限位正确后再归零。
+'''
+translate = '''
+Run `QUERY_ENDSTOPS` and trigger each switch to check its state. Test X with `STEPPER_BUZZ STEPPER=stepper_x`, then test the other motors individually. Verify directions and endstops before homing.
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-8e71fc46cca2357f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f}}
+'''
+translate = '''
+3. {{2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f}}
+'''
+
+[[block]]
+key = "2f58a0e61763ad7c-8e71fc46cca2357f-3527fa1be58e110f"
+type = "paragraph"
+origin = '''
+断电后接回加热负载。分别测试喷嘴和热床，确认只有对应的温度上升。若未下达加热指令就开始升温，立即断电。
+'''
+translate = '''
+Power off before reconnecting the heaters. Test the nozzle and bed separately. Only the selected heater should warm up. Cut power immediately if heating starts without a command.
 '''

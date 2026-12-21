@@ -2,6 +2,7 @@
 
 [[block]]
 key = "64ebbb4450057ee1"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
@@ -17,6 +18,7 @@ description: Octopus Pro
 
 [[block]]
 key = "7d1c38f887366aa9"
+type = "heading"
 origin = '''
 # Octopus Pro
 '''
@@ -26,6 +28,7 @@ translate = '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -34,20 +37,18 @@ translate = '''
 '''
 
 [[block]]
-key = "15528e6d9ac9f11b"
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
 origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -56,85 +57,103 @@ translate = '''
 '''
 
 [[block]]
-key = "e677dada568a7206"
+key = "04b4c4c03d04891f"
+type = "mdxJsxFlowElement"
+composite = true
 origin = '''
-## Specification
+<div class="div-table">
+
+{{04b4c4c03d04891f-90e5a341bfba0723}}
+
+{{04b4c4c03d04891f-9c3aaedc83e362c7}}
+
+{{04b4c4c03d04891f-076d694bd5e99863}}
+
+</div>
 '''
 translate = '''
-## Specification
+<div class="div-table">
+
+{{04b4c4c03d04891f-90e5a341bfba0723}}
+
+{{04b4c4c03d04891f-9c3aaedc83e362c7}}
+
+{{04b4c4c03d04891f-076d694bd5e99863}}
+
+</div>
 '''
 
 [[block]]
-key = "ce40e2df2f434e66"
+key = "04b4c4c03d04891f-90e5a341bfba0723"
+type = "mdxJsxFlowElement"
 origin = '''
-| Octopus Pro H7 version | Specification                      |
-| ---------------------- | ---------------------------------- |
-| MCU                    | Arm Cortex-M7 STM32H723ZET6 550MHz |
-| 主板供电               | DC 12V - DC 24V                    |
-| 驱动供电               | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电           | DC 12V - DC 24V                    |  |
-| 热床最大电流           | 10A (峰值 12A)                     |
-| 热端加热最大电流       | 5.5A (峰值 6A)                     |
+<ImageView src={require('./img/octopus-pro-title.webp').default} width="42%" class="right-image"/>
 '''
 translate = '''
-| Octopus Pro H7 version | Specification                      |
-| ---------------------- | ---------------------------------- |
-| MCU                    | Arm Cortex-M7 STM32H723ZET6 550MHz |
-| Board Power Supply     | DC 12V - DC 24V                    |
-| Driver Power Supply    | Up to DC 56V (requires driver support) |
-| Heated Bed Interface Power Supply | DC 12V - DC 24V    |
-| Max Heated Bed Current | 10A (peak 12A)                     |
-| Max Hotend Heating Current | 5.5A (peak 6A)                 |
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-title.webp').default} width="42%" class="right-image"/>
 '''
 
 [[block]]
-key = "dc66f24053586ad0"
+key = "04b4c4c03d04891f-9c3aaedc83e362c7"
+type = "heading"
 origin = '''
-| Octopus Pro F446 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F446ZET6 180MHz |
-| 主板供电                 | DC 12V - DC 24V                    |
-| 驱动供电                 | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电             | DC 12V - DC 24V                    |  |
-| 热床最大电流             | 10A (峰值 12A)                     |
-| 热端加热最大电流         | 5.5A (峰值 6A)                     |
+## 产品简介
 '''
 translate = '''
-| Octopus Pro F446 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F446ZET6 180MHz |
-| Board power supply       | DC 12V - DC 24V                    |
-| Driver power supply      | Up to DC 56V (requires driver support) |
-| Heated bed interface power supply | DC 12V - DC 24V             |
-| Max heated bed current   | 10A (peak 12A)                     |
-| Max hotend heating current | 5.5A (peak 6A)                   |
+## Overview
 '''
 
 [[block]]
-key = "ff88f9c539243aa5"
+key = "04b4c4c03d04891f-076d694bd5e99863"
+type = "paragraph"
 origin = '''
-| Octopus Pro F429 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F429ZGT6 180MHz |
-| 主板供电                 | DC 12V - DC 24V                    |
-| 驱动供电                 | 最高 DC56V (需要驱动支持)          |
-| 热床接口供电             | DC 12V - DC 24V                    |  |
-| 热床最大电流             | 10A (峰值 12A)                     |
-| 热端加热最大电流         | 5.5A (峰值 6A)                     |
+Octopus Pro 支持 8 路步进电机驱动。请先核对 PCB 版本和主控芯片，再查看对应的接线图和固件配置。
 '''
 translate = '''
-| Octopus Pro F429 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F429ZGT6 180MHz |
-| Board power supply       | DC 12V - DC 24V                    |
-| Driver power supply      | Up to DC 56V (requires driver support) |
-| Heated bed interface power supply | DC 12V - DC 24V             |
-| Heated bed maximum current | 10A (peak 12A)                   |
-| Hotend heating maximum current | 5.5A (peak 6A)               |
+Octopus Pro supports eight stepper drivers. Check the PCB revision and MCU before selecting the wiring diagram and firmware settings.
+'''
+
+[[block]]
+key = "8f6ef83a2b9b6602"
+type = "heading"
+origin = '''
+## 硬件规格 {/* #specification */}
+'''
+translate = '''
+## Specifications {/* #specification */}
+'''
+
+[[block]]
+key = "42f6547f92da6106"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU (H723) | STM32H723ZET6 (Arm Cortex-M7，最高 550 MHz) |
+| MCU (F446) | STM32F446ZET6 (Arm Cortex-M4，最高 180 MHz) |
+| MCU (F429) | STM32F429ZGT6 (Arm Cortex-M4，最高 180 MHz) |
+| 主板输入电压 | DC 15–24 V |
+| 电机输入电压 | DC 12–56 V |
+| 热床输入电压 | DC 12–24 V |
+| 热床最大电流 | 10 A (峰值 12 A) |
+| 热端加热最大电流 | 5.5 A (峰值 6 A) |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU (H723) | STM32H723ZET6 (Arm Cortex-M7, up to 550 MHz) |
+| MCU (F446) | STM32F446ZET6 (Arm Cortex-M4, up to 180 MHz) |
+| MCU (F429) | STM32F429ZGT6 (Arm Cortex-M4, up to 180 MHz) |
+| Mainboard input voltage | DC 15–24 V |
+| Motor input voltage | DC 12–56 V |
+| Heated bed input voltage | DC 12–24 V |
+| Bed current limit | 10 A (12 A peak) |
+| Hotend current limit | 5.5 A (6 A peak) |
 '''
 
 [[block]]
 key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
 origin = '''
 <DocCardList />
 '''

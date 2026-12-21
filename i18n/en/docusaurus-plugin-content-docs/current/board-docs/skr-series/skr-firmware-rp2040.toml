@@ -1,20 +1,24 @@
 [metadata]
 
 [[block]]
-key = "69f06ea5d1bfac29"
+key = "dc58ed29de442fc0"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
+description: SKR 系列固件 (RP2040)
 ---
 '''
 translate = '''
 ---
 sidebar_position: 10
+description: SKR Series Firmware (RP2040)
 ---
 '''
 
 [[block]]
 key = "ac7c3232e53a9e63"
+type = "heading"
 origin = '''
 # SKR 系列固件 (RP2040)
 '''
@@ -23,16 +27,8 @@ translate = '''
 '''
 
 [[block]]
-key = "df614918477dad08"
-origin = '''
-使用 `RP2040` MCU 的 SKR
-'''
-translate = '''
-SKR using the `RP2040` MCU
-'''
-
-[[block]]
 key = "5a72024383e0747b"
+type = "heading"
 origin = '''
 ## 构建固件
 '''
@@ -41,155 +37,190 @@ translate = '''
 '''
 
 [[block]]
-key = "1b4a9a91ac4d0d89"
+key = "1cf79b92b5e7b835"
+type = "paragraph"
 origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+通过 SSH 登录 Klipper 上位机，执行以下命令。
 '''
 translate = '''
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+Connect to the Klipper host over SSH and run the following commands.
 '''
 
 [[block]]
-key = "a18bfc19c771a8e5"
+key = "99621ed34a99aec7"
+type = "code"
 origin = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 translate = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 
 [[block]]
-key = "d4897e298b85d839"
+key = "ef59e07e7969bd8a"
+type = "paragraph"
 origin = '''
-然后按照以下选项构建使用 `RP2040` 为 `MCU` 的 `SKR` 固件
+SKR Pico V1.0 选择 `RP2040` 和 `No bootloader`。通过 USB 连接时选择 `USBSERIAL`，通过 UART 连接时选择 `UART0 on GPIO0/GPIO1`。
 '''
 translate = '''
-然后按照以下选项构建使用 `RP2040` 为 `MCU` 的 `SKR` 固件
+For SKR Pico V1.0, select `RP2040` and `No bootloader`. Choose `USBSERIAL` for USB or `UART0 on GPIO0/GPIO1` for UART.
 '''
 
 [[block]]
-key = "ad182fc28037d10e"
+key = "20cecce358d6031c"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/skr-rp2040-make-usb.png').default}
-    alt="skr rp2040 usb"
-/>
+<ImageView src={require('./img/skr-rp2040-make-usb.png').default} width="80%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/skr-series/img/skr-rp2040-make-usb.png').default}
-    alt="skr rp2040 usb"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/img/skr-rp2040-make-usb.png').default} width="80%"/>
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "1be6ac5fd15a8e78"
+type = "paragraph"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+按 `Q` 退出，按 `Y` 保存，运行 `make`，确认生成 `out/klipper.uf2`。
 '''
 translate = '''
-When you're done configuring, use `q` to exit. Use `y` to save the compilation options.
-'''
-
-[[block]]
-key = "50157bdc559de387"
-origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
-'''
-translate = '''
-Then use the `make` command to start compiling the Klipper firmware
-'''
-
-[[block]]
-key = "06b3664e30aa8376"
-origin = '''
-``` shell
-make
-```
-'''
-translate = '''
-``` shell
-make
-```
+Press `Q` to exit, press `Y` to save, then run `make`. Check that `out/klipper.uf2` was created.
 '''
 
 [[block]]
 key = "eb6604a4391e6abd"
+type = "heading"
 origin = '''
 ## 写入固件
 '''
 translate = '''
-## Flash Firmware
+## Flashing the Firmware {/* #flash-firmware */}
 '''
 
 [[block]]
-key = "81dbc1f3939710e6"
+key = "b03269967cb50f98"
+type = "list"
+composite = true
 origin = '''
-:::note[USB 供电]
-
-如果你在写入固件的时候使用 USB Type-C 接口进行供电。`VUSB` 跳线需要接上。
-
-:::
+{{b03269967cb50f98-380c748cca98914d}}
+{{b03269967cb50f98-17f100f6b0b35d0d}}
+{{b03269967cb50f98-9d44861f3c861270}}
+{{b03269967cb50f98-9b616deb28c10ac3}}
 '''
 translate = '''
-:::note[USB Power]
-
-If you are using the USB Type-C port for power while flashing the firmware, the `VUSB` jumper must be connected.
-
-:::
+{{b03269967cb50f98-380c748cca98914d}}
+{{b03269967cb50f98-17f100f6b0b35d0d}}
+{{b03269967cb50f98-9d44861f3c861270}}
+{{b03269967cb50f98-9b616deb28c10ac3}}
 '''
 
 [[block]]
-key = "6678b67b107074df"
+key = "b03269967cb50f98-380c748cca98914d"
+type = "listItem"
+composite = true
 origin = '''
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+1. {{b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a}}
 '''
 translate = '''
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
+1. {{b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a}}
 '''
 
 [[block]]
-key = "d4d8d39a00f44d9e"
+key = "b03269967cb50f98-380c748cca98914d-62fbc5901ab68b9a"
+type = "paragraph"
 origin = '''
-然后插入 `SKR` 的 `boot` 跳线。然后按一下 `reset` 按钮进入 `Boot` 模式。
+断开主板电源和 USB，短接 BOOT。仅通过 USB 供电时，接上 VUSB 跳线。
 '''
 translate = '''
-Next, insert the `boot` jumper on the `SKR`. Then press the `reset` button once to enter `Boot` mode.
+Disconnect board power and USB. Fit the BOOT jumper. Fit the VUSB jumper if powering the board from USB alone.
 '''
 
 [[block]]
-key = "c4634cc158ddbd0d"
+key = "b03269967cb50f98-17f100f6b0b35d0d"
+type = "listItem"
+composite = true
 origin = '''
-然后可以使用 `lsusb` 命令来确认 `MCU` 是否在 `Boot` 模式中。
+2. {{b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f}}
 '''
 translate = '''
-You can then use the `lsusb` command to verify whether the `MCU` is in `Boot` mode.
+2. {{b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f}}
 '''
 
 [[block]]
-key = "cca77f7dbf1f5ea7"
+key = "b03269967cb50f98-17f100f6b0b35d0d-8929c4513869438f"
+type = "paragraph"
 origin = '''
-当确认 `MCU` 在 `Boot` 模式中后。可以使用以下命令来写入固件。
+用 USB 数据线连接电脑，按 RESET。电脑应识别到 `RPI-RP2` 移动磁盘。
 '''
 translate = '''
-Once you have confirmed that the `MCU` is in `Boot` mode, you can use the following command to write the firmware.
+Connect the board to the computer with a USB data cable and press RESET. Look for the `RPI-RP2` drive.
 '''
 
 [[block]]
-key = "921ca3a27b9b8bab"
+key = "b03269967cb50f98-9d44861f3c861270"
+type = "listItem"
+composite = true
 origin = '''
-``` shell
-make flash FLASH_DEVICE=2e8a:0003
-```
+3. {{b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123}}
 '''
 translate = '''
-``` shell
-make flash FLASH_DEVICE=2e8a:0003
-```
+3. {{b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123}}
+'''
+
+[[block]]
+key = "b03269967cb50f98-9d44861f3c861270-bd41c17d87c9b123"
+type = "paragraph"
+origin = '''
+将 `out/klipper.uf2` 复制到该磁盘。等待写入完成，磁盘会自动断开。
+'''
+translate = '''
+Copy `out/klipper.uf2` to the drive. Wait for the transfer to finish and the drive to disconnect.
+'''
+
+[[block]]
+key = "b03269967cb50f98-9b616deb28c10ac3"
+type = "listItem"
+composite = true
+origin = '''
+4. {{b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00}}
+'''
+translate = '''
+4. {{b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00}}
+'''
+
+[[block]]
+key = "b03269967cb50f98-9b616deb28c10ac3-a77bcfc39fe3aa00"
+type = "paragraph"
+origin = '''
+断开 USB，移除 BOOT 跳线，按实际供电方式恢复 VUSB 跳线，再连接上位机并上电。
+'''
+translate = '''
+Disconnect USB, remove the BOOT jumper and set VUSB for your power source. Reconnect the host and power on the board.
+'''
+
+[[block]]
+key = "f5c2019ff5e031f0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./skr-pico/img/skr-pico-boot.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-boot.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "2298df896d582c33"
+type = "paragraph"
+origin = '''
+USB 固件可用 `ls /dev/serial/by-id/` 确认串口。UART 固件使用上位机的硬件串口，不会生成 USB 串口。
+'''
+translate = '''
+For USB firmware, check the serial path with `ls /dev/serial/by-id/`. UART firmware uses the host hardware serial port and does not create a USB serial device.
 '''

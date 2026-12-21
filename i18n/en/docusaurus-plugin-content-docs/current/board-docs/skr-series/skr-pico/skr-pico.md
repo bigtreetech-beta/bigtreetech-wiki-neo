@@ -7,37 +7,32 @@ description: SKR Pico
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
 <div class="div-table">
 
-<ImageView 
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-main.png').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-main.png').default} width="42%" class="right-image"/>
 
-## Introduction
+## Overview {/* #introduction */}
 
-The SKR Pico is a board designed specifically for the Voron 0 series. It can be stacked directly on top of the Raspberry Pi series, reducing the required installation space.
+SKR Pico is designed for the Voron 0 series and can be stacked with a Raspberry Pi. Z1 and Z2 share one driver.
+
+</div>
 
 ## Specifications
 
-| Specification                              | SKR Pico                 |
-| ------------------------------------------ | ------------------------ |
-| MCU                                        | ARM Cortex-M0+ RP2040    |
-| Dimensions                                 | 85 x 56 mm               |
-| Board Layers                               | 4 layers                 |
-| Power Input                                | DC 12/24 V               |
-| Logic Voltage                              | 3.3V                     |
-| Motor Drivers                              | $4*$ TMC2209             |
-| Motor Driver Interfaces                    | X / Y / Z1 / Z2 / E      |
-| Temperature Sensor Interfaces              | TH0, THB                 |
-| Communication Interfaces with Raspberry Pi | USB Type-C / Serial Port |
-
-</div>
+| Item | Specification |
+| --- | --- |
+| MCU | RP2040 (Arm Cortex-M0+) |
+| Dimensions | 85 mm $\times$ 56 mm |
+| PCB layers | 4 |
+| Power input | DC 12 V / 24 V |
+| Logic voltage | 3.3 V |
+| Stepper drivers | 4 TMC2209 drivers |
+| Motor ports | X / Y / Z1 / Z2 / E |
+| Temperature sensor ports | TH0 / THB |
+| Raspberry Pi communication | USB-C / UART |
 
 <DocCardList />

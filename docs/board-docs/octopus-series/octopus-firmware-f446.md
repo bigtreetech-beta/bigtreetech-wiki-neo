@@ -1,68 +1,57 @@
 ---
 sidebar_position: 10
+description: Octopus 系列固件 (STM32F446)
 ---
 
 # Octopus 系列固件 (STM32F446)
 
-使用 `STM32F446` MCU 的 Octopus 
-
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
-
 ## 构建固件
 
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+以下步骤保留出厂引导程序。若已安装 Katapult，请使用安装时的偏移量和更新方式。
 
-``` shell
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-<Tabs groupId="octopus-make-connect">
-    <TabItem value="bridge" label="CAN 桥接固件" default>
-        按照以下选项构建使用 `STM32F446` 为 `MCU` 的 `Octopus` CAN 桥接固件
-        <ImageView
-            src={require('./img/octopus-f446-make-bridge.png').default}
-            alt="octopus with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB 串口固件">
-        按照以下选项构建使用 `STM32F446` 为 `MCU` 的 `Octopus` USB 串口固件
-        <ImageView
-            src={require('./img/octopus-f446-make-usb.png').default}
-            alt="octopus with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+启用 `Enable extra low-level configuration options`，根据 MCU 丝印设置下列选项。
 
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32F446 |
+| Bootloader offset | 32KiB bootloader |
+| Clock Reference | 12 MHz crystal |
 
-然后使用 `make` 命令来开始编译 Klipper 固件
+Octopus Pro V1.0 使用 STM32F429 时，选择 `STM32F429` 和 `8 MHz crystal`，出厂偏移量同为 `32KiB bootloader`。
 
-``` shell
-make
-```
+- 使用 USB 串口时，选择 `USB (on PA11/PA12)`。
+- 使用主板桥接 CAN 工具板时，选择 `USB to CAN bus bridge`，USB 使用 `PA11/PA12`，CAN 使用 `PD0/PD1`。新总线速率设为 `1000000`，已有总线请与所有节点保持一致。
+
+按 `Q` 退出，按 `Y` 保存，运行 `make`。
 
 ## 写入固件
 
-:::note[USB 供电]
+1. 将 `out/klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。确认文件名没有重复的扩展名。
+2. 主板断电后插入卡，确认 BOOT 未短接且未按下，重新上电并等待更新完成。
+3. 断电取卡，确认文件已改名为 `FIRMWARE.CUR`。若文件名未变，检查卡格式，文件名和引导程序偏移量。
 
-如果你在写入固件的时候使用 USB Type-C 接口进行供电。`VUSB` 跳线需要接上。
+### 通过 DFU 写入
 
-:::
+已安装出厂引导程序且需要通过 USB 更新时，沿用上表偏移量。断电后断开加热负载，按板上标识设置 USB 供电跳线。使用 BOOT 跳线的主板，短接 BOOT 后连接 USB 数据线并复位。使用 BOOT 按键的主板，连接 USB 后按住 BOOT，按一下 RESET，再松开 BOOT。
 
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+运行 `lsusb`，确认只有目标主板显示为 `0483:df11`，再在同一 Klipper 目录执行以下命令。
 
-然后按住 `Octopus` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
-
-然后可以使用 `lsusb` 命令来确认 `Octopus` 是否在 `DFU` 模式中。
-
-当确认 Octopus 在 DFU 模式中后。可以使用以下命令来写入固件。
-
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
+
+写入后断开 USB，移除已安装的 BOOT 跳线并恢复供电跳线。核对配置后再接回负载。
+
+## 确认连接
+
+- USB 串口固件：执行 `ls /dev/serial/by-id/`，将实际路径填入 `[mcu]` 的 `serial`。
+- CAN 桥接固件：连接 CAN 总线并在两端接入终端电阻，按 [CAN 配置](../ebb-series/ebb-can.mdx#can0) 设置 `can0` 和 `txqueuelen 1024`，查询主板 UUID，填入 `[mcu]` 的 `canbus_uuid`。不要同时填写 `serial`。

@@ -7,39 +7,31 @@ description: Octopus Pro
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-## Specification
+<div class="div-table">
 
-| Octopus Pro H7 version | Specification                      |
-| ---------------------- | ---------------------------------- |
-| MCU                    | Arm Cortex-M7 STM32H723ZET6 550MHz |
-| Board Power Supply     | DC 12V - DC 24V                    |
-| Driver Power Supply    | Up to DC 56V (requires driver support) |
-| Heated Bed Interface Power Supply | DC 12V - DC 24V    |
-| Max Heated Bed Current | 10A (peak 12A)                     |
-| Max Hotend Heating Current | 5.5A (peak 6A)                 |
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-title.webp').default} width="42%" class="right-image"/>
 
-| Octopus Pro F446 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F446ZET6 180MHz |
-| Board power supply       | DC 12V - DC 24V                    |
-| Driver power supply      | Up to DC 56V (requires driver support) |
-| Heated bed interface power supply | DC 12V - DC 24V             |
-| Max heated bed current   | 10A (peak 12A)                     |
-| Max hotend heating current | 5.5A (peak 6A)                   |
+## Overview
 
-| Octopus Pro F429 version | Specification                      |
-| ------------------------ | ---------------------------------- |
-| MCU                      | Arm Cortex-M7 STM32F429ZGT6 180MHz |
-| Board power supply       | DC 12V - DC 24V                    |
-| Driver power supply      | Up to DC 56V (requires driver support) |
-| Heated bed interface power supply | DC 12V - DC 24V             |
-| Heated bed maximum current | 10A (peak 12A)                   |
-| Hotend heating maximum current | 5.5A (peak 6A)               |
+Octopus Pro supports eight stepper drivers. Check the PCB revision and MCU before selecting the wiring diagram and firmware settings.
+
+</div>
+
+## Specifications {/* #specification */}
+
+| Item | Specification |
+| --- | --- |
+| MCU (H723) | STM32H723ZET6 (Arm Cortex-M7, up to 550 MHz) |
+| MCU (F446) | STM32F446ZET6 (Arm Cortex-M4, up to 180 MHz) |
+| MCU (F429) | STM32F429ZGT6 (Arm Cortex-M4, up to 180 MHz) |
+| Mainboard input voltage | DC 15–24 V |
+| Motor input voltage | DC 12–56 V |
+| Heated bed input voltage | DC 12–24 V |
+| Bed current limit | 10 A (12 A peak) |
+| Hotend current limit | 5.5 A (6 A peak) |
 
 <DocCardList />

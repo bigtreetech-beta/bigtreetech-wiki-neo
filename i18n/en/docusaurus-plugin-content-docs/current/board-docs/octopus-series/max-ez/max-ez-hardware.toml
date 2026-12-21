@@ -1,38 +1,34 @@
 [metadata]
 
 [[block]]
-key = "b017d67f50a55c67"
+key = "302efe9648207e62"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
+description: Octopus Max EZ 硬件功能
 ---
 '''
 translate = '''
 ---
 sidebar_position: 2
+description: Octopus Max EZ Hardware
 ---
 '''
 
 [[block]]
 key = "3532ff4b9de0986e"
+type = "heading"
 origin = '''
 # Octopus Max EZ 硬件功能
 '''
 translate = '''
-# Octopus Max EZ Hardware Features
-'''
-
-[[block]]
-key = "6efeb0eaf6de4942"
-origin = '''
-Max EZ 硬件详细
-'''
-translate = '''
-Max EZ Hardware Details
+# Octopus Max EZ Hardware
 '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -42,6 +38,7 @@ translate = '''
 
 [[block]]
 key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
 origin = '''
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -53,6 +50,7 @@ import TabItem from '@theme/TabItem';
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -61,7 +59,37 @@ translate = '''
 '''
 
 [[block]]
+key = "4a792cbf278d212a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[接线前断电]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
+'''
+translate = '''
+:::warning[Disconnect power before wiring]
+
+{{4a792cbf278d212a-ee48abb848d81206}}
+
+:::
+'''
+
+[[block]]
+key = "4a792cbf278d212a-ee48abb848d81206"
+type = "paragraph"
+origin = '''
+断开所有电源和 USB，再插拔电机，驱动或跳线。上电前检查电源极性和各接口的电压。
+'''
+translate = '''
+Disconnect all power sources and USB before changing motors, drivers or jumpers. Check polarity and port voltages before powering on.
+'''
+
+[[block]]
 key = "315c24abe8051454"
+type = "heading"
 origin = '''
 ## 外观尺寸
 '''
@@ -70,22 +98,18 @@ translate = '''
 '''
 
 [[block]]
-key = "a3c1e7ddacfbeebf"
+key = "a52096e130666606"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/max-ez-size-v1.png').default}
-    alt="max ez size" width="800"
-/>
+<ImageView src={require('./img/max-ez-size-v1.png').default} width="80%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-size-v1.png').default}
-    alt="max ez size" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-size-v1.png').default} width="80%"/>
 '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
 ## Pinout
 '''
@@ -94,445 +118,592 @@ translate = '''
 '''
 
 [[block]]
-key = "7d911f5d59710ba6"
+key = "9c7b6df36fb696de"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/max-ez-pinout-v1.png').default}
-    alt="max ez pinout" width="800"
-/>
+<ImageView src={require('./img/max-ez-pinout-v1.png').default} width="100%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-pinout-v1.png').default}
-    alt="max ez pinout" width="800"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-pinout-v1.png').default} width="100%"/>
 '''
 
 [[block]]
 key = "22474d1e13bee64d"
+type = "heading"
 origin = '''
 ## 硬件功能配置
 '''
 translate = '''
-## Hardware Features and Specifications
+## Hardware configuration {/* #hardware-features-and-specifications */}
 '''
 
 [[block]]
 key = "b9bee56e52c644df"
+type = "heading"
 origin = '''
 ### USB 接口供电
 '''
 translate = '''
-### Powered via USB Port
+### USB power {/* #powered-via-usb-port */}
 '''
 
 [[block]]
-key = "9d073af9aa287ba8"
+key = "36584af2404cb38a"
+type = "paragraph"
 origin = '''
-Octopus Max EZ 上电后，MCU 左侧的红灯 `D32` 将亮起，表示电源已打开。仅使用 `USB` 为电路板供电或通过 `USB` 供电时，请将跳线帽插入 `VUSB。`
+上电后，MCU 左侧的红色指示灯 D32 亮起。仅使用 USB 供电时接上 `VUSB` 跳线。
 '''
 translate = '''
-When the Octopus Max EZ is powered on, the red LED `D32` on the left side of the MCU will light up, indicating that the power is on. When powering the board using only `USB` or via `USB`, insert the jumper cap into `VUSB`.
+The red D32 LED to the left of the MCU lights up when power is present. Fit the `VUSB` jumper for USB-only power.
 '''
 
 [[block]]
-key = "f496ffbb54254275"
+key = "d15a86caf2d118a4"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware1.png').default}
-    alt="max ez vusb" width="70%"
-/>
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware1.png').default} width="70%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware1.png').default}
-    alt="max ez vusb" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware1.png').default} width="70%"/>
 '''
 
 [[block]]
 key = "8e86f4a99b8d8a34"
+type = "heading"
 origin = '''
 ### EZ 驱动模式配置
 '''
 translate = '''
-### EZ Drive Mode Configuration
+### EZ drive mode configuration
 '''
 
 [[block]]
-key = "cbb8c678b344fcc5"
+key = "639e9a04d24965a1"
+type = "paragraph"
 origin = '''
-通过固件直接设置，无需手动跳线帽选择。
+通过固件设置驱动通信模式，无需设置通信模式跳线。
 '''
 translate = '''
-Configure directly via firmware; no need to manually select jumper caps.
+Set the driver communication mode in firmware. No mode jumper is needed.
 '''
 
 [[block]]
 key = "a55f1c4edb3ff238"
+type = "heading"
 origin = '''
 ### TMC 驱动 DIAG PIN (Sensorless Homing)
 '''
 translate = '''
-### TMC Driver DIAG PIN (Sensorless Homing)
+### TMC driver DIAG pin (sensorless homing)
 '''
 
 [[block]]
-key = "33f6a3a7fa915406"
+key = "1cd5a399fdb9b493"
+type = "paragraph"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware2.png').default}
-    alt="max ez tmc" width="70%"
-/>
+使用无感归零时，接上对应轴的 DIAG 跳线。使用机械限位开关时移除该跳线。
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware2.png').default}
-    alt="max ez tmc" width="70%"
-/>
+Fit the DIAG jumper for each axis using sensorless homing. Remove it when using a mechanical endstop.
+'''
+
+[[block]]
+key = "e440f5eca18593e2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware2.png').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware2.png').default} width="70%"/>
 '''
 
 [[block]]
 key = "a1d00b1586f50e5e"
+type = "heading"
 origin = '''
 ### 驱动供电
 '''
 translate = '''
-### Driver Power Supply
+### Motor power {/* #driver-power-supply */}
 '''
 
 [[block]]
-key = "22d44623c6ad9df9"
+key = "a5b0193fb0be60af"
+type = "paragraph"
 origin = '''
-<Tabs groupId="maxez-v">
-    <TabItem value="VBB" label="Max EZ VBB" default>
-        当使用 `VBB` 进行供电的时候。来源为主板 `Power` 输入。最高电压为 `24V`。
-        <ImageView
-            src={require('./img/max-ez-driver-vbb.png').default}
-            alt="max ez vbb" width="70%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="Max EZ High Voltage">
-        当使用 `High Voltage` 进行供电的时候。来源为主板 `Motor Power` 输入。最高电压为 `56V`。需要注意驱动最大电压范围。
-        <ImageView
-            src={require('./img/max-ez-driver-hv.png').default}
-            alt="max ez high voltage" width="70%"
-        />
-    </TabItem>
+按驱动额定电压分别设置各插槽跳线。高压输入仅适用于支持该电压的驱动。
+'''
+translate = '''
+Set each jumper for the voltage rating of the installed driver. Use the high-voltage input only with compatible drivers.
+'''
+
+[[block]]
+key = "6575867b64a3338e"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="max-ez-power">
+    {{6575867b64a3338e-aa925323f6928008}}
+    {{6575867b64a3338e-265a98255e112e31}}
 </Tabs>
 '''
 translate = '''
-<Tabs groupId="maxez-v">
-    <TabItem value="VBB" label="Max EZ VBB" default>
-        When using `VBB` for power, the source is the motherboard's `Power` input. The maximum voltage is `24V`.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-vbb.png').default}
-            alt="max ez vbb" width="70%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="Max EZ High Voltage">
-        When using `High Voltage` for power supply, the source is the motherboard's `Motor Power` input. The maximum voltage is `56V`. Be sure to observe the driver’s maximum voltage range.
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-hv.png').default}
-            alt="max ez high voltage" width="70%"
-        />
-    </TabItem>
+<Tabs groupId="max-ez-power">
+    {{6575867b64a3338e-aa925323f6928008}}
+    {{6575867b64a3338e-265a98255e112e31}}
 </Tabs>
+'''
+
+[[block]]
+key = "6575867b64a3338e-aa925323f6928008"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vbb" label="VBB" default>
+
+    {{6575867b64a3338e-aa925323f6928008-7e7c6ae083b0225a}}
+
+    {{6575867b64a3338e-aa925323f6928008-2de86960d43ec86f}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vbb" label="VBB" default>
+
+    {{6575867b64a3338e-aa925323f6928008-7e7c6ae083b0225a}}
+
+    {{6575867b64a3338e-aa925323f6928008-2de86960d43ec86f}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6575867b64a3338e-aa925323f6928008-7e7c6ae083b0225a"
+type = "paragraph"
+origin = '''
+由主板电源输入供电，最高 24 V。
+'''
+translate = '''
+Uses the main power input, up to 24 V.
+'''
+
+[[block]]
+key = "6575867b64a3338e-aa925323f6928008-2de86960d43ec86f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/max-ez-driver-vbb.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-vbb.png').default} width="65%"/>
+'''
+
+[[block]]
+key = "6575867b64a3338e-265a98255e112e31"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="high-voltage" label="Motor Power">
+
+    {{6575867b64a3338e-265a98255e112e31-bbd7463d651301d8}}
+
+    {{6575867b64a3338e-265a98255e112e31-9221d594e22cb785}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="high-voltage" label="Motor Power">
+
+    {{6575867b64a3338e-265a98255e112e31-bbd7463d651301d8}}
+
+    {{6575867b64a3338e-265a98255e112e31-9221d594e22cb785}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6575867b64a3338e-265a98255e112e31-bbd7463d651301d8"
+type = "paragraph"
+origin = '''
+由电机电源输入供电，最高 56 V。
+'''
+translate = '''
+Uses the motor power input, up to 56 V.
+'''
+
+[[block]]
+key = "6575867b64a3338e-265a98255e112e31-9221d594e22cb785"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/max-ez-driver-hv.png').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/max-ez-driver-hv.png').default} width="65%"/>
 '''
 
 [[block]]
 key = "07982d3e80d6740c"
+type = "heading"
 origin = '''
 ### 风扇电压选择
 '''
 translate = '''
-### Fan Voltage Selection
+### Fan voltage {/* #fan-voltage-selection */}
 '''
 
 [[block]]
-key = "cde44eb5a22c23d0"
+key = "976f2e158ad73353"
+type = "paragraph"
 origin = '''
-:::warning
-
-选择电压前需要注意风扇最高电压。过高的电压可能导致风扇损坏。
-
-:::
+根据风扇额定电压选择 5 V，12 V 或 24 V。`MFAN` 与 `FAN6` 共用 `VFAN6`，请使用额定电压相同的风扇。
 '''
 translate = '''
-:::warning
-
-Before selecting a voltage, be sure to check the fan's maximum voltage. Excessively high voltage may damage the fan.111
-
-:::
+Select 5 V, 12 V or 24 V to match the fan rating. `MFAN` and `FAN6` share `VFAN6`, so use fans with the same voltage rating.
 '''
 
 [[block]]
-key = "09e0d65fbb9ab2b2"
+key = "369a9e1162cf0555"
+type = "mdxJsxFlowElement"
 origin = '''
-通过跳帽来设置输出电压为 `5V` `12V` 或是 `24V`。 (其中 `MFAN` 与 `FAN6` 共用电源 `VFAN6`).
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware5.png').default} width="70%"/>
 '''
 translate = '''
-Use jumpers to set the output voltage to `5V`, `12V`, or `24V`. (Note that `MFAN` and `FAN6` share the `VFAN6` power supply.)
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware5.png').default} width="70%"/>
 '''
 
 [[block]]
-key = "b0540b4fa816c2dc"
+key = "bdaa776339922e87"
+type = "heading"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware5.png').default}
-    alt="max ez fan" width="70%"
-/>
+### 热敏电阻跳线 {/* #100k-ntc-或-pt1000-跳线配置 */}
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware5.png').default}
-    alt="max ez fan" width="70%"
-/>
+### Thermistor jumpers {/* #100k-ntc-or-pt1000-jumper-configuration */}
 '''
 
 [[block]]
-key = "0b4457c37af98a0c"
+key = "16cdfb9b7354a9dd"
+type = "list"
+composite = true
 origin = '''
-### 100K NTC 或 PT1000 跳线配置
+{{16cdfb9b7354a9dd-1f8cc5e05e072a96}}
+{{16cdfb9b7354a9dd-2fee8ebaf40fdd9e}}
 '''
 translate = '''
-### 100K NTC or PT1000 Jumper Configuration
+{{16cdfb9b7354a9dd-1f8cc5e05e072a96}}
+{{16cdfb9b7354a9dd-2fee8ebaf40fdd9e}}
 '''
 
 [[block]]
-key = "f9c3d912fb1af37a"
+key = "16cdfb9b7354a9dd-1f8cc5e05e072a96"
+type = "listItem"
+composite = true
 origin = '''
-使用 100K NTC 时，无需连接跳线，`TH0` `TH1` `TH2` 和 `TH3`的上拉电阻为 **4.7K 0.1%**。使用 `PT1000` 时，需要通过跳线连接下图所示引脚，并联 **4.12K 0.1%** 电阻，`TH0` `TH1` `TH2`和 `TH3`的上拉电阻为 **2.2K**。
+- {{16cdfb9b7354a9dd-1f8cc5e05e072a96-66ccddf17655c72f}}
 '''
 translate = '''
-When using a 100K NTC, no jumper is required, and the pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are **4.7K 0.1%**. When using a `PT1000`, you must connect the pins shown in the figure below using jumpers and connect **4.12K 0.1%** resistors in parallel; the pull-up resistors for `TH0`, `TH1`, `TH2`, and `TH3` are **2.2K**.
+- {{16cdfb9b7354a9dd-1f8cc5e05e072a96-66ccddf17655c72f}}
 '''
 
 [[block]]
-key = "9a995d23270178b8"
+key = "16cdfb9b7354a9dd-1f8cc5e05e072a96-66ccddf17655c72f"
+type = "paragraph"
 origin = '''
-:::info
-
-这种连接 PT1000 的方法读取温度的精度远低于 `MAX31865`
-
-:::
+100K NTC：保持对应跳线断开，TH0 至 TH3 默认使用 $4.7\,\mathrm{k\Omega}$ (0.1%) 上拉电阻。
 '''
 translate = '''
-:::info
-
-This method of connecting a PT1000 results in much lower temperature reading accuracy than the `MAX31865`.
-
-:::
+100K NTC: Leave the corresponding jumper open. TH0 through TH3 use a $4.7\,\mathrm{k\Omega}$ (0.1%) pull-up by default.
 '''
 
 [[block]]
-key = "c5359ed5b27a561a"
+key = "16cdfb9b7354a9dd-2fee8ebaf40fdd9e"
+type = "listItem"
+composite = true
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware6.png').default}
-    alt="max ez ntc" width="70%"
-/>
+- {{16cdfb9b7354a9dd-2fee8ebaf40fdd9e-24793b06b21e9981}}
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware6.png').default}
-    alt="max ez ntc" width="70%"
-/>
+- {{16cdfb9b7354a9dd-2fee8ebaf40fdd9e-24793b06b21e9981}}
 '''
 
 [[block]]
-key = "2cab2c88b77b6f10"
+key = "16cdfb9b7354a9dd-2fee8ebaf40fdd9e-24793b06b21e9981"
+type = "paragraph"
 origin = '''
-### BLTouch 接线
+PT1000：接上对应跳线，并联 $4.12\,\mathrm{k\Omega}$ (0.1%) 电阻后，上拉电阻约为 $2.2\,\mathrm{k\Omega}$。此接法的测温精度低于 MAX31865。
 '''
 translate = '''
-### BLTouch Wiring
+PT1000: Fit the corresponding jumper to add a $4.12\,\mathrm{k\Omega}$ (0.1%) resistor in parallel. The effective pull-up is about $2.2\,\mathrm{k\Omega}$. This method is less accurate than a MAX31865.
 '''
 
 [[block]]
-key = "2688980db49ee786"
+key = "32f88a52fea8377e"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware7.png').default}
-    alt="max ez bltouch" width="70%"
-/>
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware6.png').default} width="70%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware7.png').default}
-    alt="max ez bltouch" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware6.png').default} width="70%"/>
 '''
 
 [[block]]
-key = "8ad9d7b4ea3bca7d"
+key = "2c164c53b51a642f"
+type = "heading"
 origin = '''
-### 自动断电模块 (v1.2) 接线
+### BLTouch {/* #bltouch-接线 */}
 '''
 translate = '''
-### Automatic Power-Off Module (v1.2) Wiring
+### BLTouch {/* #bltouch-wiring */}
 '''
 
 [[block]]
-key = "146724d90ab8b4f3"
+key = "95fd3670f964b268"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware8.png').default}
-    alt="max ez auto power" width="70%"
-/>
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware7.png').default} width="70%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware8.png').default}
-    alt="max ez auto power" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware7.png').default} width="70%"/>
 '''
 
 [[block]]
-key = "b68ab1c3d9970d38"
+key = "99105afff86ffa3e"
+type = "heading"
 origin = '''
-### MINI12864 / TFT 屏幕
+### 自动断电模块 (Relay V1.2) {/* #自动断电模块-v12-接线 */}
 '''
 translate = '''
-### MINI12864 / TFT Screen
+### Automatic power-off (Relay V1.2) {/* #automatic-power-off-module-v12-wiring */}
 '''
 
 [[block]]
-key = "38d4da67dde2b493"
+key = "f9e47edc5ffa5d38"
+type = "paragraph"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware9.png').default}
-    alt="max ez screen" width="70%"
-/>
+接线前先断开市电。
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware9.png').default}
-    alt="max ez screen" width="70%"
-/>
+Disconnect mains power before wiring.
 '''
 
 [[block]]
-key = "94803a519ba22631"
+key = "ec7b1abd36294976"
+type = "mdxJsxFlowElement"
 origin = '''
-### Neopixel
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware8.png').default} width="70%"/>
 '''
 translate = '''
-### Neopixel
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware8.png').default} width="70%"/>
 '''
 
 [[block]]
-key = "3dfe01a8a771aefc"
+key = "7335bbab898d5094"
+type = "heading"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware10.png').default}
-    alt="max ez Neopixel" width="70%"
-/>
+### MINI12864 / TFT {/* #mini12864--tft-屏幕 */}
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware10.png').default}
-    alt="max ez Neopixel" width="70%"
-/>
+### MINI12864 / TFT {/* #mini12864--tft-screen */}
+'''
+
+[[block]]
+key = "c0fcd515fba1b6dc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware9.png').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware9.png').default} width="70%"/>
+'''
+
+[[block]]
+key = "faecd5f770b86812"
+type = "heading"
+origin = '''
+### NeoPixel
+'''
+translate = '''
+### NeoPixel
+'''
+
+[[block]]
+key = "96629b6bddc15bbd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware10.png').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware10.png').default} width="70%"/>
 '''
 
 [[block]]
 key = "c318b6f96aeafcfa"
+type = "heading"
 origin = '''
 ### 耗材传感器
 '''
 translate = '''
-### Filament Sensors
+### Filament sensor {/* #filament-sensors */}
 '''
 
 [[block]]
-key = "4c8bd8b5c2d40df2"
+key = "aff3ae4c556fbc34"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware11.png').default}
-    alt="max ez Filament sensor" width="70%"
-/>
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware11.png').default} width="70%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware11.png').default}
-    alt="max ez Filament sensor" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware11.png').default} width="70%"/>
 '''
 
 [[block]]
 key = "227ecfa435f152a2"
+type = "heading"
 origin = '''
 ### 接近开关
 '''
 translate = '''
-### Proximity Switch
+### Proximity switch
 '''
 
 [[block]]
-key = "9f1800e0ce412ac4"
+key = "4625a1c7356b217c"
+type = "paragraph"
+origin = '''
+按传感器输出类型设置跳线。下图以 24 V 供电为例。
+'''
+translate = '''
+Set the jumper for the sensor output type. The diagrams show a 24 V supply.
+'''
+
+[[block]]
+key = "ab1166001a721484"
+type = "tabs"
+composite = true
 origin = '''
 <Tabs groupId="maxez-pro-switch">
-    <TabItem value="VBB" label="常开 NPN 接近开关" default>
-        <ImageView
-            src={require('./img/Octopus_MAX_EZ_Hardware12.png').default}
-            alt="max ez npn" width="70%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="常闭 PNP 接近开关">
-        <ImageView
-            src={require('./img/Octopus_MAX_EZ_Hardware13.png').default}
-            alt="max ez pnp" width="70%"
-        />
-    </TabItem>
+    {{ab1166001a721484-56f5d7b5ea0cbea2}}
+    {{ab1166001a721484-58c3d4857c541dd4}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="maxez-pro-switch">
-    <TabItem value="VBB" label="Normally Open NPN Proximity Switch" default>
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware12.png').default}
-            alt="max ez npn" width="70%"
-        />
-    </TabItem>
-    <TabItem value="high-oltage" label="Normally Closed PNP Proximity Switch">
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware13.png').default}
-            alt="max ez pnp" width="70%"
-        />
-    </TabItem>
+    {{ab1166001a721484-56f5d7b5ea0cbea2}}
+    {{ab1166001a721484-58c3d4857c541dd4}}
 </Tabs>
 '''
 
 [[block]]
-key = "efe498b276ada1ee"
+key = "ab1166001a721484-56f5d7b5ea0cbea2"
+type = "tabItem"
+composite = true
 origin = '''
-### 4 PIN PWM 风扇 或者水冷
+<TabItem value="npn" label="NPN" default>
+
+    {{ab1166001a721484-56f5d7b5ea0cbea2-d89886dd583c2e20}}
+
+    {{ab1166001a721484-56f5d7b5ea0cbea2-f41da0bf162e561c}}
+
+</TabItem>
 '''
 translate = '''
-### 4-Pin PWM Fan or Water Cooling
+<TabItem value="npn" label="NPN" default>
+
+    {{ab1166001a721484-56f5d7b5ea0cbea2-d89886dd583c2e20}}
+
+    {{ab1166001a721484-56f5d7b5ea0cbea2-f41da0bf162e561c}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "af33600fb0c9ffaf"
+key = "ab1166001a721484-56f5d7b5ea0cbea2-d89886dd583c2e20"
+type = "paragraph"
 origin = '''
-下面是使用 12V电压的接线方法
+常开 NPN 接线示例，不接跳线。
 '''
 translate = '''
-Below are the wiring instructions for a 12V system.
+Normally open NPN example. Leave the jumper open.
 '''
 
 [[block]]
-key = "2c5ed645da5f9c15"
+key = "ab1166001a721484-56f5d7b5ea0cbea2-f41da0bf162e561c"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require('./img/Octopus_MAX_EZ_Hardware14.png').default}
-    alt="max ez pnp" width="70%"
-/>
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware12.png').default} width="70%"/>
 '''
 translate = '''
-<ImageView
-    src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware14.png').default}
-    alt="max ez pnp" width="70%"
-/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware12.png').default} width="70%"/>
+'''
+
+[[block]]
+key = "ab1166001a721484-58c3d4857c541dd4"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="pnp" label="PNP">
+
+    {{ab1166001a721484-58c3d4857c541dd4-26925d90501b2771}}
+
+    {{ab1166001a721484-58c3d4857c541dd4-d9f0d1d1a1a6412a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="pnp" label="PNP">
+
+    {{ab1166001a721484-58c3d4857c541dd4-26925d90501b2771}}
+
+    {{ab1166001a721484-58c3d4857c541dd4-d9f0d1d1a1a6412a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "ab1166001a721484-58c3d4857c541dd4-26925d90501b2771"
+type = "paragraph"
+origin = '''
+常闭 PNP 接线示例，接上跳线。
+'''
+translate = '''
+Normally closed PNP example. Fit the jumper.
+'''
+
+[[block]]
+key = "ab1166001a721484-58c3d4857c541dd4-d9f0d1d1a1a6412a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware13.png').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware13.png').default} width="70%"/>
+'''
+
+[[block]]
+key = "ba0d855a5cff12c7"
+type = "heading"
+origin = '''
+### 四线 PWM 风扇与水冷 {/* #4-pin-pwm-风扇-或者水冷 */}
+'''
+translate = '''
+### Four-wire PWM fans and liquid cooling {/* #4-pin-pwm-fan-or-water-cooling */}
+'''
+
+[[block]]
+key = "b2fff7086ab4c4ab"
+type = "paragraph"
+origin = '''
+下图以 12 V 供电为例。
+'''
+translate = '''
+The example uses a 12 V supply.
+'''
+
+[[block]]
+key = "d821f4b784103900"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/Octopus_MAX_EZ_Hardware14.png').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/max-ez/img/Octopus_MAX_EZ_Hardware14.png').default} width="70%"/>
 '''

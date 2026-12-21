@@ -1,20 +1,24 @@
 [metadata]
 
 [[block]]
-key = "69f06ea5d1bfac29"
+key = "ff446a5a7cf56656"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
+description: Octopus 系列固件 (STM32H723)
 ---
 '''
 translate = '''
 ---
 sidebar_position: 10
+description: Octopus Series Firmware (STM32H723)
 ---
 '''
 
 [[block]]
 key = "888a63329d66a07a"
+type = "heading"
 origin = '''
 # Octopus 系列固件 (STM32H723)
 '''
@@ -23,45 +27,37 @@ translate = '''
 '''
 
 [[block]]
-key = "edfaf711329daa87"
+key = "73953680f5fcc18c"
+type = "admonition"
+composite = true
 origin = '''
-使用 `STM32H723` MCU 的 Octopus 
+:::danger[Octopus Pro V1.0 / V1.0.1]
+
+{{73953680f5fcc18c-dfb3fe7f0f205e71}}
+
+:::
 '''
 translate = '''
-Octopus with the `STM32H723` MCU 
+:::danger[Octopus Pro V1.0 / V1.0.1]
+
+{{73953680f5fcc18c-dfb3fe7f0f205e71}}
+
+:::
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
+key = "73953680f5fcc18c-dfb3fe7f0f205e71"
+type = "paragraph"
 origin = '''
-{/* import lib start */}
+使用 STM32H723 的早期板在 DFU 模式下可能持续加热。进入 DFU 前断开主电源和加热负载，仅通过 USB 给 MCU 供电。
 '''
 translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "160e2c82fbaef13c"
-origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
+Early STM32H723 boards may keep a heater on in DFU mode. Disconnect main power and the heaters before entering DFU. Power only the MCU over USB.
 '''
 
 [[block]]
 key = "5a72024383e0747b"
+type = "heading"
 origin = '''
 ## 构建固件
 '''
@@ -70,170 +66,341 @@ translate = '''
 '''
 
 [[block]]
-key = "1b4a9a91ac4d0d89"
+key = "5b02b226a1e82115"
+type = "paragraph"
 origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+以下步骤保留出厂引导程序。若已安装 Katapult，请使用安装时的偏移量和更新方式。
 '''
 translate = '''
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+These steps preserve the factory bootloader. If you installed Katapult, use its configured offset and update method.
 '''
 
 [[block]]
-key = "a18bfc19c771a8e5"
+key = "1cf79b92b5e7b835"
+type = "paragraph"
 origin = '''
-``` shell
+通过 SSH 登录 Klipper 上位机，执行以下命令。
+'''
+translate = '''
+Connect to the Klipper host over SSH and run the following commands.
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 translate = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 
 [[block]]
-key = "434291f522d73302"
+key = "6d6c85751ef0ef15"
+type = "paragraph"
 origin = '''
-<Tabs groupId="octopus-make-connect">
-    <TabItem value="bridge" label="CAN 桥接固件" default>
-        按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `Octopus` CAN 桥接固件
-        <ImageView
-            src={require('./img/octopus-h723-make-bridge.png').default}
-            alt="octopus with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB 串口固件">
-        按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `Octopus` USB 串口固件
-        <ImageView
-            src={require('./img/octopus-h723-make-usb.png').default}
-            alt="octopus with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+启用 `Enable extra low-level configuration options`，根据 MCU 丝印设置下列选项。
 '''
 translate = '''
-<Tabs groupId="octopus-make-connect">
-    <TabItem value="bridge" label="CAN Bridge Firmware" default>
-        Build the `Octopus` CAN bridge firmware using the `STM32H723` as the `MCU` according to the following options
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/img/octopus-h723-make-bridge.png').default}
-            alt="octopus with h723 bridge"
-        />
-    </TabItem>
-    <TabItem value="usb" label="USB Serial Firmware">
-        Build the `Octopus` USB serial firmware using the `STM32H723` as the `MCU` according to the following options
-        <ImageView
-            src={require('@site/docs/board-docs/octopus-series/img/octopus-h723-make-usb.png').default}
-            alt="octopus with h723 usb"
-        />
-    </TabItem>
-</Tabs>
+Enable `Enable extra low-level configuration options` and match the settings to the marking on the MCU.
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "cfa25982973610f3"
+type = "table"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
 '''
 translate = '''
-When you're done configuring, use `q` to exit. Use `y` to save the compilation options.
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
 '''
 
 [[block]]
-key = "50157bdc559de387"
+key = "3d234ca92272c49c"
+type = "list"
+composite = true
 origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
+{{3d234ca92272c49c-54739babe169ba60}}
+{{3d234ca92272c49c-df9f611392e404b9}}
 '''
 translate = '''
-Then use the `make` command to start compiling the Klipper firmware
+{{3d234ca92272c49c-54739babe169ba60}}
+{{3d234ca92272c49c-df9f611392e404b9}}
 '''
 
 [[block]]
-key = "06b3664e30aa8376"
+key = "3d234ca92272c49c-54739babe169ba60"
+type = "listItem"
+composite = true
 origin = '''
-``` shell
-make
-```
+- {{3d234ca92272c49c-54739babe169ba60-771ad1c20176284c}}
 '''
 translate = '''
-``` shell
-make
-```
+- {{3d234ca92272c49c-54739babe169ba60-771ad1c20176284c}}
+'''
+
+[[block]]
+key = "3d234ca92272c49c-54739babe169ba60-771ad1c20176284c"
+type = "paragraph"
+origin = '''
+使用 USB 串口时，选择 `USB (on PA11/PA12)`。
+'''
+translate = '''
+For a USB serial connection, select `USB (on PA11/PA12)`.
+'''
+
+[[block]]
+key = "3d234ca92272c49c-df9f611392e404b9"
+type = "listItem"
+composite = true
+origin = '''
+- {{3d234ca92272c49c-df9f611392e404b9-588f5c0866aa9f5d}}
+'''
+translate = '''
+- {{3d234ca92272c49c-df9f611392e404b9-588f5c0866aa9f5d}}
+'''
+
+[[block]]
+key = "3d234ca92272c49c-df9f611392e404b9-588f5c0866aa9f5d"
+type = "paragraph"
+origin = '''
+使用主板桥接 CAN 工具板时，选择 `USB to CAN bus bridge`，USB 使用 `PA11/PA12`，CAN 使用 `PD0/PD1`。新总线速率设为 `1000000`，已有总线请与所有节点保持一致。
+'''
+translate = '''
+To bridge a CAN toolboard over USB, select `USB to CAN bus bridge` with USB on `PA11/PA12` and CAN on `PD0/PD1`. Set a new bus to `1000000` or match every node on an existing bus.
+'''
+
+[[block]]
+key = "4e24622dba3cfc60"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，运行 `make`。
+'''
+translate = '''
+Press `Q` to exit, press `Y` to save, then run `make`.
 '''
 
 [[block]]
 key = "eb6604a4391e6abd"
+type = "heading"
 origin = '''
 ## 写入固件
 '''
 translate = '''
-## Flash Firmware
+## Flashing the Firmware {/* #flash-firmware */}
 '''
 
 [[block]]
-key = "81dbc1f3939710e6"
+key = "a21bf61d8c3115c3"
+type = "list"
+composite = true
 origin = '''
-:::note[USB 供电]
-
-如果你在写入固件的时候使用 USB Type-C 接口进行供电。`VUSB` 跳线需要接上。
-
-:::
+{{a21bf61d8c3115c3-66e6798fb19aa9f9}}
+{{a21bf61d8c3115c3-a7bc40dd9b9020f6}}
+{{a21bf61d8c3115c3-d8f587f8c2905b4a}}
 '''
 translate = '''
-:::note[USB Power]
-
-If you are using the USB Type-C port for power while flashing the firmware, the `VUSB` jumper must be connected.
-
-:::
+{{a21bf61d8c3115c3-66e6798fb19aa9f9}}
+{{a21bf61d8c3115c3-a7bc40dd9b9020f6}}
+{{a21bf61d8c3115c3-d8f587f8c2905b4a}}
 '''
 
 [[block]]
-key = "6678b67b107074df"
+key = "a21bf61d8c3115c3-66e6798fb19aa9f9"
+type = "listItem"
+composite = true
 origin = '''
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+1. {{a21bf61d8c3115c3-66e6798fb19aa9f9-e4c65115cf6f4307}}
 '''
 translate = '''
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
+1. {{a21bf61d8c3115c3-66e6798fb19aa9f9-e4c65115cf6f4307}}
 '''
 
 [[block]]
-key = "7ecf0bf240dd6808"
+key = "a21bf61d8c3115c3-66e6798fb19aa9f9-e4c65115cf6f4307"
+type = "paragraph"
 origin = '''
-然后按住 `Octopus` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
+将 `out/klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。确认文件名没有重复的扩展名。
 '''
 translate = '''
-Next, hold down the `boot` button on the `Octopus`. Then press the `reset` button once and release the `boot` button to enter `DFU` mode.
+Copy `out/klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
 '''
 
 [[block]]
-key = "0467a052660409bc"
+key = "a21bf61d8c3115c3-a7bc40dd9b9020f6"
+type = "listItem"
+composite = true
 origin = '''
-然后可以使用 `lsusb` 命令来确认 `Octopus` 是否在 `DFU` 模式中。
+2. {{a21bf61d8c3115c3-a7bc40dd9b9020f6-5e3653085b0daeb9}}
 '''
 translate = '''
-You can then use the `lsusb` command to verify whether `Octopus` is in `DFU` mode.
+2. {{a21bf61d8c3115c3-a7bc40dd9b9020f6-5e3653085b0daeb9}}
 '''
 
 [[block]]
-key = "9747db556c59ae02"
+key = "a21bf61d8c3115c3-a7bc40dd9b9020f6-5e3653085b0daeb9"
+type = "paragraph"
 origin = '''
-当确认 Octopus 在 DFU 模式中后。可以使用以下命令来写入固件。
+主板断电后插入卡，确认 BOOT 未短接且未按下，重新上电并等待更新完成。
 '''
 translate = '''
-Once you have confirmed that Octopus is in DFU mode, you can use the following command to flash the firmware.
+Power off the board, insert the card and leave BOOT open or released. Power on and wait for the update to finish.
 '''
 
 [[block]]
-key = "468a92c419bb8844"
+key = "a21bf61d8c3115c3-d8f587f8c2905b4a"
+type = "listItem"
+composite = true
 origin = '''
-``` shell
+3. {{a21bf61d8c3115c3-d8f587f8c2905b4a-b9dd10465e3a82f0}}
+'''
+translate = '''
+3. {{a21bf61d8c3115c3-d8f587f8c2905b4a-b9dd10465e3a82f0}}
+'''
+
+[[block]]
+key = "a21bf61d8c3115c3-d8f587f8c2905b4a-b9dd10465e3a82f0"
+type = "paragraph"
+origin = '''
+断电取卡，确认文件已改名为 `FIRMWARE.CUR`。若文件名未变，检查卡格式，文件名和引导程序偏移量。
+'''
+translate = '''
+Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchanged, check the card format, file name and bootloader offset.
+'''
+
+[[block]]
+key = "2191c4a025dad236"
+type = "heading"
+origin = '''
+### 通过 DFU 写入
+'''
+translate = '''
+### Flashing via DFU
+'''
+
+[[block]]
+key = "800e228472bf7c8d"
+type = "paragraph"
+origin = '''
+已安装出厂引导程序且需要通过 USB 更新时，沿用上表偏移量。断电后断开加热负载，按板上标识设置 USB 供电跳线。使用 BOOT 跳线的主板，短接 BOOT 后连接 USB 数据线并复位。使用 BOOT 按键的主板，连接 USB 后按住 BOOT，按一下 RESET，再松开 BOOT。
+'''
+translate = '''
+For a USB update with the factory bootloader, keep the offset listed above. With power off, disconnect the heaters and set the USB power jumper as marked on the board. If the board has a BOOT jumper, fit it, connect USB and reset the board. For a BOOT button, connect USB, hold BOOT, press RESET and release BOOT.
+'''
+
+[[block]]
+key = "57b0c63cecc9ba8d"
+type = "paragraph"
+origin = '''
+运行 `lsusb`，确认只有目标主板显示为 `0483:df11`，再在同一 Klipper 目录执行以下命令。
+'''
+translate = '''
+Run `lsusb`. Only proceed if the target board is the only device listed as `0483:df11`. In the same Klipper directory, run the following command.
+'''
+
+[[block]]
+key = "8318a90d06f6ca4e"
+type = "code"
+origin = '''
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
 '''
 translate = '''
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
+'''
+
+[[block]]
+key = "f162d41cbe2cbd6e"
+type = "paragraph"
+origin = '''
+写入后断开 USB，移除已安装的 BOOT 跳线并恢复供电跳线。核对配置后再接回负载。
+'''
+translate = '''
+After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the power jumper. Verify the configuration before reconnecting loads.
+'''
+
+[[block]]
+key = "2a48ea9b9be6a451"
+type = "heading"
+origin = '''
+## 确认连接
+'''
+translate = '''
+## Verify the connection
+'''
+
+[[block]]
+key = "406c4c58d281691d"
+type = "list"
+composite = true
+origin = '''
+{{406c4c58d281691d-4296b56ee3be0f08}}
+{{406c4c58d281691d-134ed8e465043027}}
+'''
+translate = '''
+{{406c4c58d281691d-4296b56ee3be0f08}}
+{{406c4c58d281691d-134ed8e465043027}}
+'''
+
+[[block]]
+key = "406c4c58d281691d-4296b56ee3be0f08"
+type = "listItem"
+composite = true
+origin = '''
+- {{406c4c58d281691d-4296b56ee3be0f08-0da49901f2e5234a}}
+'''
+translate = '''
+- {{406c4c58d281691d-4296b56ee3be0f08-0da49901f2e5234a}}
+'''
+
+[[block]]
+key = "406c4c58d281691d-4296b56ee3be0f08-0da49901f2e5234a"
+type = "paragraph"
+origin = '''
+USB 串口固件：执行 `ls /dev/serial/by-id/`，将实际路径填入 `[mcu]` 的 `serial`。
+'''
+translate = '''
+USB serial firmware: Run `ls /dev/serial/by-id/` and set `serial` in `[mcu]` to the actual path.
+'''
+
+[[block]]
+key = "406c4c58d281691d-134ed8e465043027"
+type = "listItem"
+composite = true
+origin = '''
+- {{406c4c58d281691d-134ed8e465043027-acf4bc9ebd502f2f}}
+'''
+translate = '''
+- {{406c4c58d281691d-134ed8e465043027-acf4bc9ebd502f2f}}
+'''
+
+[[block]]
+key = "406c4c58d281691d-134ed8e465043027-acf4bc9ebd502f2f"
+type = "paragraph"
+origin = '''
+CAN 桥接固件：连接 CAN 总线并在两端接入终端电阻，按 [CAN 配置](../ebb-series/ebb-can.mdx#can0) 设置 `can0` 和 `txqueuelen 1024`，查询主板 UUID，填入 `[mcu]` 的 `canbus_uuid`。不要同时填写 `serial`。
+'''
+translate = '''
+CAN bridge firmware: Connect and terminate the CAN bus. Follow [CAN setup](../ebb-series/ebb-can.mdx#can0) to configure `can0` and `txqueuelen 1024`. Find the mainboard UUID and set `canbus_uuid` in `[mcu]`. Omit `serial`.
 '''

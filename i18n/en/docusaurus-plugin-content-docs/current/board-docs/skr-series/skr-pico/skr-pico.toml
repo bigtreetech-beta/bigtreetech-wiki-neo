@@ -2,6 +2,7 @@
 
 [[block]]
 key = "fe88c5c2c5d41c82"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
@@ -17,6 +18,7 @@ description: SKR Pico
 
 [[block]]
 key = "a8c5a3534759f732"
+type = "heading"
 origin = '''
 # SKR Pico
 '''
@@ -26,6 +28,7 @@ translate = '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -34,20 +37,18 @@ translate = '''
 '''
 
 [[block]]
-key = "15528e6d9ac9f11b"
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
 origin = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 translate = '''
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 
 [[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -56,66 +57,105 @@ translate = '''
 '''
 
 [[block]]
-key = "c4a6e7260cd4d4f1"
+key = "04fc3ea214a4dca3"
+type = "mdxJsxFlowElement"
+composite = true
 origin = '''
 <div class="div-table">
 
-<ImageView 
-    src={require('./img/skr-pico-main.png').default} 
-    width="45%" class="right-image"
-/>
+{{04fc3ea214a4dca3-e558bb89b26f6d1e}}
 
-## 简介
+{{04fc3ea214a4dca3-d489616d398e1fb5}}
 
-SKR Pico 是一块专门为 Voron 0 系列设计的板子。可以直接和 Raspberry Pi 系列直接堆叠安装。减少所需要的安装空间。
-
-## Specification
-
-| Specification                  | SKR Pico              |
-| ------------------------------ | --------------------- |
-| MCU                            | ARM Cortex-M0+ RP2040 |
-| 外观尺寸                       | 85 * 56mm             |
-| 板层                           | 4层                   |
-| 电源输入                       | DC 12/24V             |
-| 逻辑电压                       | 3.3V                  |
-| 电机驱动器                     | $4*$ TMC2209          |
-| 电机驱动接口                   | X / Y / Z1 / Z2 / E   |
-| 温度传感器接口                 | TH0、 THB             |
-| 与Raspberry Pi(树莓派)通信接口 | USB TYPE-C / 串口     |
+{{04fc3ea214a4dca3-348de1764e536b93}}
 
 </div>
 '''
 translate = '''
 <div class="div-table">
 
-<ImageView 
-    src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-main.png').default} 
-    width="45%" class="right-image"
-/>
+{{04fc3ea214a4dca3-e558bb89b26f6d1e}}
 
-## Introduction
+{{04fc3ea214a4dca3-d489616d398e1fb5}}
 
-The SKR Pico is a board designed specifically for the Voron 0 series. It can be stacked directly on top of the Raspberry Pi series, reducing the required installation space.
-
-## Specifications
-
-| Specification                              | SKR Pico                 |
-| ------------------------------------------ | ------------------------ |
-| MCU                                        | ARM Cortex-M0+ RP2040    |
-| Dimensions                                 | 85 x 56 mm               |
-| Board Layers                               | 4 layers                 |
-| Power Input                                | DC 12/24 V               |
-| Logic Voltage                              | 3.3V                     |
-| Motor Drivers                              | $4*$ TMC2209             |
-| Motor Driver Interfaces                    | X / Y / Z1 / Z2 / E      |
-| Temperature Sensor Interfaces              | TH0, THB                 |
-| Communication Interfaces with Raspberry Pi | USB Type-C / Serial Port |
+{{04fc3ea214a4dca3-348de1764e536b93}}
 
 </div>
+'''
+
+[[block]]
+key = "04fc3ea214a4dca3-e558bb89b26f6d1e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skr-pico-main.png').default} width="42%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-main.png').default} width="42%" class="right-image"/>
+'''
+
+[[block]]
+key = "04fc3ea214a4dca3-d489616d398e1fb5"
+type = "heading"
+origin = '''
+## 产品简介 {/* #简介 */}
+'''
+translate = '''
+## Overview {/* #introduction */}
+'''
+
+[[block]]
+key = "04fc3ea214a4dca3-348de1764e536b93"
+type = "paragraph"
+origin = '''
+SKR Pico 专为 Voron 0 系列设计，可与 Raspberry Pi 堆叠安装。Z1 和 Z2 接口共用一个驱动。
+'''
+translate = '''
+SKR Pico is designed for the Voron 0 series and can be stacked with a Raspberry Pi. Z1 and Z2 share one driver.
+'''
+
+[[block]]
+key = "8f6ef83a2b9b6602"
+type = "heading"
+origin = '''
+## 硬件规格 {/* #specification */}
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "e934f5e651f71d8c"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU | RP2040 (Arm Cortex-M0+) |
+| 外观尺寸 | 85 mm $\times$ 56 mm |
+| PCB 层数 | 4 层 |
+| 电源输入 | DC 12 V / 24 V |
+| 逻辑电压 | 3.3 V |
+| 电机驱动器 | 4 路 TMC2209 |
+| 电机接口 | X / Y / Z1 / Z2 / E |
+| 温度传感器接口 | TH0 / THB |
+| Raspberry Pi 通信 | USB-C / UART |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | RP2040 (Arm Cortex-M0+) |
+| Dimensions | 85 mm $\times$ 56 mm |
+| PCB layers | 4 |
+| Power input | DC 12 V / 24 V |
+| Logic voltage | 3.3 V |
+| Stepper drivers | 4 TMC2209 drivers |
+| Motor ports | X / Y / Z1 / Z2 / E |
+| Temperature sensor ports | TH0 / THB |
+| Raspberry Pi communication | USB-C / UART |
 '''
 
 [[block]]
 key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
 origin = '''
 <DocCardList />
 '''

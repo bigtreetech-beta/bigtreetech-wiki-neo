@@ -18,41 +18,41 @@ import TabItem from '@theme/TabItem';
 
 :::info[CB2 系统]
 
-CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
+[CB2 系统镜像](https://github.com/bigtreetech/CB2/releases)
 
 :::
 
 ### 写入系统
 
+:::warning[先备份数据]
+
+写入镜像会覆盖目标盘。先备份文件，按容量及设备名称核对目标盘。
+
+:::
+
 <Tabs groupId="cb2-emmc-sd">
-    <TabItem value="cb2-sd" label="使用SD卡" default>
-        1. 下载 [balenaEtcher](https://www.balena.io/etcher/)
+    <TabItem value="cb2-sd" label="使用 microSD 卡" default>
+        1. 下载 [balenaEtcher](https://etcher.balena.io/)。
 
-        2. 将 Micro SD 卡通过读卡器插入到电脑。
+        2. 用读卡器将 microSD 卡连接到电脑。
 
-        3. 选择下载到电脑中的镜像。
+        3. 选择已下载的系统镜像。
 
             <ImageView src={require('./img/CB2_System1.webp').default} width="60%"/>
 
-        4. 选择待烧录的 Micro SD 卡，点击"烧录"
-
-            :::warning
-
-            烧录镜像会将 Micro SD 卡格式化
-
-            :::
+        4. 确认目标为 microSD 卡，点击 `Flash!`。
 
             <ImageView src={require('./img/CB2_System2.webp').default} width="60%"/>
 
-        5. 等待烧录完成
+        5. 等待写入和校验完成，安全弹出卡。
 
             <ImageView src={require('./img/CB2_System3.webp').default} width="60%"/>
     </TabItem>
-    <TabItem value="cb2-emmc" label="使用eMMC">
+    <TabItem value="cb2-emmc" label="使用 eMMC">
 
         :::info
 
-        使用 `电脑 (Windows) 烧录` 或者 `MicroSD卡烧录` 步骤，均可正常的将系统烧录到eMMC中，任选一种适合您的方式即可。
+        通过 Windows 电脑或已启动的 microSD 卡写入 eMMC，任选一种方法。
 
         :::
 
@@ -61,11 +61,11 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                 :::note
 
-                设备中不要插入 Micro SD 卡。
+                设备中不要插入 microSD 卡。
 
                 :::
 
-                1. 首先将设备的拨码开关`nRPIBOOT`，`USB_OTG`拨到 `ON` 使设备进入BOOT模式(如下图以 Pad5 V2 为例)。
+                1. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
 
                     <ImageView src={require('./img/boot.webp').default} width="60%"/>
 
@@ -77,21 +77,15 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                     :::
 
-                3. 若eMMC中已经烧录过V3.0.1及其之后版本的系统，电脑会将eMMC识别为UMS设备（类似U盘一样的设备），否则会识别为LOADER设备。UMS相对于LOADER有以下好处：
+                3. 已安装 V3.0.1 或更新版本的 eMMC 通常会显示为 UMS (USB 存储设备)，可直接修改启动分区，写入镜像或格式化。
 
-                    1. 可以直接修改 /boot/ 分区中的配置信息。
-
-                    2. 可以直接像Micro SD卡那样，直接烧录系统到eMMC。
-
-                    3. 可以通过软件擦除eMMC中的所有内容。
-
-                4. 若设备被识别为UMS设备，则参考下面的`UMS`步骤，若识别为LOADER设备吗，则参考下面的`LOADER`步骤
+                4. 根据电脑实际识别的模式选择下方步骤。
                 <Tabs groupId="device-mode" queryString="device-mode">
                     <TabItem value="ums-mode" label="UMS" default>
-                        参考`写入系统`->`使用SD卡`中的步骤使用balenaEtcher软件烧录系统
+                        在 balenaEtcher 中选择系统镜像，核对目标为 eMMC 后写入。
                     </TabItem>
                     <TabItem value="loader-mode" label="LOADER">
-                        1. 下载 [RKDevTool](https://github.com/bigtreetech/CB2) 到电脑上并解压。
+                        1. 下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。
 
                         2. 安装驱动
 
@@ -123,7 +117,7 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                             2. 打开 RKDevTool 工具
 
-                            3. 软件会识别出一个"LOADER"或者"MASKROOM"的设备
+                            3. 确认软件识别到 `LOADER` 或 `MASKROM` 设备。
 
                             4. 选择要烧录的系统（系统镜像需要提前解压为.img 文件，此工具不支持直接烧录压缩后的.xz 文件）
 
@@ -134,22 +128,24 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
                             7. `Download image OK` 意味着系统已经烧录成功
                     </TabItem>
                 </Tabs>
-            </TabItem>
-            <TabItem value="emmc-micro-sd" label="MicroSD卡烧录">
-                1. 先将系统烧录到MicroSD卡中，然后将MicroSD卡插到主板的卡槽，然后等待系统启动。
 
-                2. 通过网线，WiFi或者USB转UART连接到系统的终端，登录系统
+                5. 保存并安全弹出设备。断电后将 `nRPIBOOT` 和 `USB_OTG` 拨回 `OFF`，再上电启动。
+            </TabItem>
+            <TabItem value="emmc-micro-sd" label="microSD 卡烧录">
+                1. 先将系统烧录到 microSD 卡中，然后将 microSD 卡插到主板的卡槽，然后等待系统启动。
+
+                2. 通过以太网，Wi-Fi 或 USB 转 UART 登录终端。使用 minimal 镜像时，首次启动按提示创建普通用户并用该账号登录。以下默认账号仅适用于 Klipper 镜像。
 
                     ```shell title="biqu 普通用户"
                     Login: biqu
                     Password: biqu
                     ```
 
-                3. 运行 `sudo nand-sata-install `命令，在弹出的界面中，选择 `2 Boot From eMMC - system on eMMC`, 然后选择 `OK`
+                3. 运行 `sudo armbian-install`。旧版镜像如仅提供 `sudo nand-sata-install`，请使用该命令。确认目标为 eMMC 后选择 `Boot from eMMC - system on eMMC`，再选择 `OK`。
 
                     <ImageView src={require('./img/CB2_System36.webp').default} width="60%"/>
 
-                4. 选择 `Yes`，开始擦除并烧录系统到eMMC
+                4. 选择 `Yes`，开始擦除并烧录系统到 eMMC
 
                     <ImageView src={require('./img/CB2_System37.webp').default} width="60%"/>
 
@@ -161,37 +157,45 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                     <ImageView src={require('./img/CB2_System39.webp').default} width="60%"/>
 
-                7. 烧录完成后会弹窗提示是否关机，选择`Power off`关机
+                7. 烧录完成后会弹窗提示是否关机，选择 `Power off` 关机
 
                     <ImageView src={require('./img/CB2_System40.webp').default} width="60%"/>
 
-                8. 关机后断电，然后拔出MicroSD卡，重新再通电即可从eMMC启动
+                8. 关机后断电，然后拔出 microSD 卡，重新再通电即可从 eMMC 启动
             </TabItem>
         </Tabs>
     </TabItem>
-    <TabItem value="cb2-nvme" label="使用NVMe">
+    <TabItem value="cb2-nvme" label="使用 NVMe">
 
         :::info
 
         需要 V3.0.2 及其之后版本的系统才支持 NVMe 启动。
 
-        RK3566 不能直接从 NVMe 启动，所以我们需要先写入 u-boot(bootloader) 到 eMMC, u-boot(bootloader) 从 eMMC 运行后，检测到 NVMe 后，可以跳转到 NVMe 启动系统。
+        RK3566 先从 eMMC 加载 U-Boot，再从 NVMe 加载系统。安装或移除 NVMe 前先断电。
 
         :::
 
-        1. 先从SD卡启动系统。
+        1. 先从 microSD 卡启动系统。
 
-        2. 清除整个eMMC以防止系统从eMMC启动，因为eMMC的启动优先级高于NVMe。
+        2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
+
+            ```bash
+            findmnt -n -o SOURCE /
+            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+            cat /sys/block/mmcblk1/device/type
+            ```
+
+            最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
 
             ```shell
             sudo mkfs /dev/mmcblk1
             ```
 
-            然后输入`y`确认。
+            如出现确认提示，重新核对设备名后再确认。
 
             <ImageView src={require('./img/CB2_System42.webp').default} width="60%"/>
 
-        3. 写入 u-boot(bootloader) 到 eMMC
+        3. 将 U-Boot 安装到 eMMC。
 
             ```shell
             sudo armbian-install
@@ -205,38 +209,32 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
             sudo poweroff
             ```
 
-        5. 参照 `写入系统`->`使用eMMC`->`电脑 (Windows) 烧录` 中的步骤，将设备连接到电脑，eMMC中的 u-boot(bootloader) 会把 NVMe 当作 UMS (USB大容量存储)挂在到电脑上。
+        5. 按 Windows 写入 eMMC 的步骤连接电脑。此时 U-Boot 应将 NVMe 映射为 USB 存储设备。
 
-        6. 参考`写入系统`->`使用SD卡`中的步骤使用balenaEtcher软件烧录系统
+        6. 核对目标盘为 NVMe 后，用 balenaEtcher 写入系统镜像。写入完成后安全弹出，断电并将两个拨码开关拨回 `OFF`。
     </TabItem>
 </Tabs>
 
-### 擦除eMMC
+### 擦除 eMMC {/* #擦除emmc */}
 
-:::info
+:::warning[数据丢失风险]
 
-如果您的硬件是eMMC版本，并且之前写入过系统到eMMC中，现在不想从eMMC中启动而是希望从MicroSD卡启动。我们需要将之前写入到eMMC的系统数据擦除，以免设备错误的从eMMC启动。
+仅在需要移除原有 eMMC 系统时执行。先备份数据。若使用 NVMe 启动，请保留 eMMC 中的 U-Boot。格式化不等同于安全擦除。
 
 :::
 
 <Tabs groupId="emmc-write" queryString="emmc-method">
     <TabItem value="emmc-windows" label="使用电脑擦除 (Windows)" default>
-        1. 参照 `写入系统`->`使用eMMC`->`电脑 (Windows) 烧录` 中的步骤，将主板连接到电脑。
+        1. 断电并移除 microSD 卡，将 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`，通过 USB OTG 连接电脑。
 
-        2. 若设备被识别为UMS设备，则参考下面的`UMS`步骤，若识别为LOADER设备吗，则参考下面的`LOADER`步骤
+        2. 根据电脑实际识别的模式选择下方步骤。
         <Tabs groupId="device-mode" queryString="device-mode">
             <TabItem value="ums-mode" label="UMS (Windows)" default>
-                安装 [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) 软件，格式化eMMC的UMS设备。
-
-                :::info
-
-                请不要直接使用windows系统提供的格式化功能，因为它无法完全擦除eMMC中的数据
-
-                :::
+                在 [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) 中核对 UMS 设备的容量，确认目标为 eMMC 后再格式化。
 
             </TabItem>
             <TabItem value="loader-mode" label="LOADER">
-                1. 参照 `电脑 (Windows) 烧录`->`LOADER` 中的步骤，下载软件，安装驱动，识别设备为LOADER设备。
+                1. 按写入 eMMC 的说明安装 RKDevTool 和驱动。
 
                 2. 使用 `RKDevTool` 软件擦除数据
 
@@ -246,26 +244,36 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
                     2. 打开 RKDevTool 工具
 
-                    3. 软件会识别出一个`LOADER`的设备，如果是`MASKROOM`则说明eMMC中没有数据，不需要擦除
+                    3. 确认显示 `LOADER`。若显示 `MASKROM`，请停止并检查启动模式，不能据此判断 eMMC 为空。
 
-                    4. 点击`Advanced Function`
+                    4. 点击 `Advanced Function`
 
-                    5. 点击`EraseAll`开始擦除eMMC中的数据
+                    5. 点击 `EraseAll` 开始擦除 eMMC 中的数据
 
-                    6. `Erasing sectors success`擦除完成
+                    6. `Erasing sectors success` 擦除完成
             </TabItem>
         </Tabs>
-    </TabItem>
-    <TabItem value="emmc-micro-sd" label="从MicroSD卡启动系统后擦除">
-        1. 参照`写入系统`->`使用eMMC`->`MicroSD卡烧录`中的步骤，登录到系统终端
 
-        2. 执行以下命令擦除数据
+        3. 完成后断电，将两个拨码开关拨回 `OFF`。
+    </TabItem>
+    <TabItem value="emmc-micro-sd" label="从 microSD 卡启动系统后擦除">
+        1. 从 microSD 卡启动系统并登录终端。
+
+        2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
+
+            ```bash
+            findmnt -n -o SOURCE /
+            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+            cat /sys/block/mmcblk1/device/type
+            ```
+
+            最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
 
             ```shell
             sudo mkfs /dev/mmcblk1
             ```
 
-            然后输入`y`确认。
+            如出现确认提示，重新核对设备名后再确认。
 
             <ImageView src={require('./img/CB2_System42.webp').default} width="60%"/>
     </TabItem>
@@ -279,49 +287,51 @@ CB2 系统镜像 [CB2/releases](https://github.com/bigtreetech/CB2/releases)
 
 ### 设置 WiFi
 
-系统镜像烧录完成后，MicroSD 卡会有一个被电脑识别的 FAT32 分区，此分区下有个名为"system.cfg" 的配置文件，打开后将 Your SSID 替换为实际的 WIFI 名称，Your Password 替换为实际的密码
+打开 BOOT 分区的 `system.cfg`，找到 `WIFI_SSID` 和 `WIFI_PASSWD`。如果行首有 `#`，请将其删除。将引号内的内容分别替换为 Wi-Fi 名称和密码，保留引号并保存。
+
+```shell title="system.cfg"
+WIFI_SSID='Your SSID'
+WIFI_PASSWD='Your Password'
+```
+
+下图为旧版镜像的 Wi-Fi 设置。
 
 <ImageView src={require('./img/CB2_System17.webp').default} width="60%"/>
 
 ### 配置 overlays
 
-打开 BOOT 分区下的 armbianEnv.txt 文件,设置 overlays 的值。配置文件中同一时间仅支持打开一行 overlays，如果打开了多行 overlays 的配置，只会生效最后一行的配置。如果有打开多个 overlays 配置的需求，可以将多个配置的内容放在同一行overlays 后面，并且多个配置中间用一个空格隔开。例如我们需要同时使用 DSI 屏幕. mcp2515 SPI 转 CAN 模块，和 I2C1：
+在 BOOT 分区的 `armbianEnv.txt` 中只保留一行 `overlays`。多个选项用空格分隔。下图以旧版镜像为例，同时启用 HDMI，MCP2515 和 I2C1。
 
 ```systemd title="armbianEnv.txt"
-overlays=dsi mcp2515 i2c1
+overlays=hdmi mcp2515 i2c1
 ```
 
 <ImageView src={require('./img/CB2_System18.webp').default} width="60%"/>
 
 ### 配置显示屏
 
-1. 打开 BOOT 分区下的 armbianEnv.txt 文件
+在 V3.1.0 的 `armbianEnv.txt` 中，将 `overlays` 行的默认值 `hdmi` 替换为对应的显示选项。只选一种显示屏，保留同一行的其他功能选项。
 
-    <ImageView src={require('./img/CB2_System19.webp').default} width="60%"/>
+| 显示屏 | 显示选项 |
+| --- | --- |
+| HDMI | `hdmi` |
+| 通用 DSI 接口 | `dsi` |
+| Pad5 V2 的 DSI 接口 | `dsi_i2c1` |
+| TFT35 SPI | `tft35_spi` |
+| TFT43 SPI | `tft43_spi` |
 
-2. overlays 默认设置为 hdmi，代表系统默认使用 hdmi 屏幕。可以将其修改为实际使用的屏幕，可设置的选项如下：
+如需旋转 TFT35 SPI 或 TFT43 SPI 屏幕，取消 `param_fbtft_spi_rotate` 行的注释，设为 `0`，`90`，`180` 或 `270`。以下示例将 TFT35 SPI 屏幕旋转 90 度。保存后重启系统。
 
-    :::info[overlays 配置]
+```systemd title="armbianEnv.txt"
+overlays=tft35_spi
+param_fbtft_spi_rotate=90
+```
 
-    hdmi: [HDMI 接口的屏幕](https://biqu.equipment/collections/lcd/products/bigtreetech-hdmi5-v1-0-hdmi7-v1-0)
+下图为旧版镜像。若 `armbianEnv.txt` 中列出的是 `tft_35`，请使用该选项。旧版镜像如需同步 KlipperScreen，请在 `system.cfg` 中设置屏幕类型 `ks_src` 和旋转角度 `ks_angle`。
 
-    dsi: [DSI接口的屏幕](https://biqu.equipment/collections/lcd/products/bigtreetech-pi-tft43-v2-0-screen-board)
+<ImageView src={require('./img/CB2_System19.webp').default} width="60%"/>
 
-    tft_35: [SPI 接口 3.5 寸屏幕](https://biqu.equipment/collections/lcd/products/bigtreetech-tft35-spi-v2-1-touchscreen-io2can-module)
-
-    :::
-
-    其中"tft_35"还有一个参数"tft35_spi_rotate"在系统级旋转显示界面，默认的"0"代表不旋转，可使用的参数还有"90"，"180"，"270"。
-
-    :::info
-
-    屏幕只能选择使用其中的一个，无法同时使用多个屏幕
-
-    :::
-
-3. 设置 KlipperScreen，打开 BOOT 分区下的 system.cfg 文件，设置屏幕的类`ks_src`，和旋转角度`ks_angle`
-
-    <ImageView src={require('./img/CB2_System20.webp').default} width="60%"/>
+<ImageView src={require('./img/CB2_System20.webp').default} width="60%"/>
 
 ### SPI 转 CAN 的使用
 
@@ -331,19 +341,21 @@ overlays=dsi mcp2515 i2c1
 
 ### CSI 相机使用及 crowsnest 配置
 
-无论是 rpi v1.3 的 ov5647 还是 rpi v2 的 imx219 均不需要在 armbianEnv.txt 文件中配置 overlays，即插即用。
+在 V3.1.0 的 `armbianEnv.txt` 中，根据相机型号在现有的 `overlays` 行末添加 `ov5647` 或 `imx219`，用空格分隔。例如，使用 HDMI 屏幕和 IMX219 相机时，设置 `overlays=hdmi imx219`。保存后重启系统。
+
+配置 crowsnest 前，先核对相机的设备节点和支持的格式。以下示例使用 `/dev/video0` 和 UYVY 格式。
 
 ```systemd title="crowsnest.conf"
-device: /dev/video0 # CSI 相机的节点固定为 `video0`
+device: /dev/video0
 
-custom_flags: --format=UYVY # 当前系统 CSI 相机不支持默认的 `YUYV`，需要设置为支持的 `UYVY` 格式
+custom_flags: --format=UYVY
 ```
 
 <ImageView src={require('./img/CB2_System22.webp').default} width="60%"/>
 
 ### 蓝牙的使用
 
-1. 扫描蓝牙设备，输入如下命令，出现如下列表的蓝牙设备，如下图
+1. 运行以下命令，扫描附近的蓝牙设备。
 
     ```shell
     bluetoothctl --timeout 15 scan on
@@ -351,11 +363,11 @@ custom_flags: --format=UYVY # 当前系统 CSI 相机不支持默认的 `YUYV`�
 
     <ImageView src={require('./img/CB2_System23.webp').default} width="60%"/>
 
-2. 找到自己的蓝牙设备，比如我的蓝牙设备名字是 HONOR xSport PRO，在设备列表中找到对应的蓝牙 MAC ID 如下图
+2. 在列表中找到目标设备并记下 MAC 地址。下图以 HONOR xSport PRO 为例。
 
     <ImageView src={require('./img/CB2_System24.webp').default} width="60%"/>
 
-3. 连接蓝牙设备，输入如下命令，连接成功如下图
+3. 将示例 MAC 地址替换为实际地址，再连接设备。
 
     ```shell
     bluetoothctl connect E0:9D:FA:50:CD:4F
@@ -363,11 +375,11 @@ custom_flags: --format=UYVY # 当前系统 CSI 相机不支持默认的 `YUYV`�
 
     <ImageView src={require('./img/CB2_System25.webp').default} width="60%"/>
 
-    1. 若出现如下图输出，请重新打开蓝牙设备，然后重新按 1 和 2 的步骤连接蓝牙设备
+    1. 若提示 `Device ... not available`，请关闭蓝牙设备再重新开启，然后重复第 1 至 3 步。
 
         <ImageView src={require('./img/CB2_System26.webp').default} width="60%"/>
 
-    2. 若如下图输出，请输入如下命令，然后重新进行 1 和 2 步骤
+    2. 若出现下图错误，确认系统使用 PulseAudio 后再执行以下命令，然后重新扫描并连接。
 
         ```shell
         bluetoothctl remove E0:9D:FA:50:CD:4F # bluetooth device mac address
@@ -380,14 +392,12 @@ custom_flags: --format=UYVY # 当前系统 CSI 相机不支持默认的 `YUYV`�
 
         pulseaudio -k
 
-        pulseaudio –start
+        pulseaudio --start
         ```
 
         <ImageView src={require('./img/CB2_System27.webp').default} width="60%"/>
 
-4. 蓝牙使用中途退出语音播放功能，如果不能再次使用蓝牙，需要手动删除对应的播放进程，用 ps 命令查看播放的进程号，然后用 kill -9 进程号 删除对应的播放进程。如下图所示
-
-    <ImageView src={require('./img/CB2_System28.webp').default} width="60%"/>
+4. 如果播放中断后无法重新连接，关闭占用音频设备的播放程序，再尝试连接。
 
 ### 音频输出设置
 
@@ -395,12 +405,12 @@ custom_flags: --format=UYVY # 当前系统 CSI 相机不支持默认的 `YUYV`�
 aplay -l
 ```
 
-查看对应的声卡，如下图所示：(由图所示耳机口的声卡对应的是 card 0).
+确认耳机接口的声卡编号。下图为 `card 0`，请按实际编号替换后续命令中的声卡编号。
 
 <ImageView src={require('./img/CB2_System29.webp').default} width="60%"/>
 
-```shll
-amixer -c 0 contents # 0 表示的上述的 aplay -l 所找到的 card 0
+```shell
+amixer -c 0 contents
 ```
 
 查看播放通道和录音通道设置，如下图所示：
@@ -443,7 +453,7 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
 ## SSH 连接设备
 
-1. 安装 [Mobaxterm](https://mobaxterm.mobatek.net/download-home-edition.html)
+1. 安装 [MobaXterm](https://mobaxterm.mobatek.net/download-home-edition.html)
 
 2. 通电后等待系统启动，大概 1~2 分钟
 
@@ -453,11 +463,11 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
     <ImageView src={require('./img/CB2_System33.webp').default} width="60%"/>
 
-5. 打开已经安装的 Mobaxterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在 Remote host 一栏中输入设备的 IP 地址，点击"OK"（注意：电脑和设备必须要在同一个局域网下）
+5. 打开已经安装的 MobaXterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在 Remote host 一栏中输入设备的 IP 地址，点击"OK"（注意：电脑和设备必须要在同一个局域网下）
 
     <ImageView src={require('./img/CB2_System34.webp').default} width="60%"/>
 
-6. 输入登录名和登录密码进入 SSH 终端界面
+6. 以下为 Klipper 镜像的初始账号。minimal 镜像首次启动时按提示创建普通用户。首次登录后请修改默认密码。
 
     ```shell title="root 管理员"
     Login: root
@@ -478,4 +488,4 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 ### 接口使用
 
 - PCIe M.2 接口不支持热插拔，需要预先插上固态硬盘才能识别到设备。
-- 使用 eMMC 启动时，不要插 MicroSD 卡。使用 MicroSD 卡启动时，需要将 eMMC 中的数据擦除。
+- 从 eMMC 启动时先移除 microSD 卡。若计划改用 microSD 卡，请先确认启动顺序并备份 eMMC 数据。

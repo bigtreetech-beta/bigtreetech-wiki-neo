@@ -11,210 +11,210 @@ description: CB2 Hardware
 
 ## Pinout
 
-### Pin info
+### Pin assignments {/* #pin-info */}
 
-| <font  color="red">PIN</font> | <font  color="red">Connector</font> |        <font  color="red">Signal</font>        |      <font  color="red">Description</font>      |
+| PIN | Connector | Signal | Description |
 | :---------------------------: | :---------------------------------: | :--------------------------------------------: | :---------------------------------------------: |
-|               1               |           A connector_01            |        <font  color="purple">GND</font>        |                                                 |
-|               2               |           A connector_02            |        <font  color="purple">GND</font>        |                                                 |
-|               3               |           A connector_03            |    <font  color="green">GBIT_MDI3_P</font>     |                                                 |
-|               4               |           A connector_04            |    <font  color="green">GBIT_MDI1_P</font>     |                                                 |
-|               5               |           A connector_05            |    <font  color="green">GBIT_MDI3_N</font>     |                                                 |
-|               6               |           A connector_06            |    <font  color="green">GBIT_MDI1_N</font>     |                                                 |
-|               7               |           A connector_07            |        <font  color="purple">GND</font>        |                                                 |
-|               8               |           A connector_08            |        <font  color="purple">GND</font>        |                                                 |
-|               9               |           A connector_09            |    <font  color="green">GBIT_MDI2_N</font>     |                                                 |
-|              10               |           A connector_10            |    <font  color="green">GBIT_MDI0_N</font>     |                                                 |
-|              11               |           A connector_11            |    <font  color="green">GBIT_MDI2_P</font>     |                                                 |
-|              12               |           A connector_12            |    <font  color="green">GBIT_MDI0_P</font>     |                                                 |
-|              13               |           A connector_13            |        <font  color="purple">GND</font>        |                                                 |
-|              14               |           A connector_14            |        <font  color="purple">GND</font>        |                                                 |
-|              15               |           A connector_15            |     <font  color="green">1000M_LED</font>      |                                                 |
-|              16               |           A connector_16            |   <font  color="green">CAMERAB_PDN_L</font>    |                                                 |
-|              17               |           A connector_17            |      <font  color="green">100M_LED</font>      |                                                 |
-|              18               |           A connector_18            |    <font  color="green">SPDIF_TX_M2</font>     |                                                 |
-|              19               |           A connector_19            |      <font  color="green">PWM3_IR</font>       |                                                 |
-|              20               |           A connector_20            |          <font  color="red">NC</font>          |                                                 |
-|              21               |           A connector_21            |  <font  color="green">WORKING_LEDEN_H</font>   |                                                 |
-|              22               |           A connector_22            |        <font  color="purple">GND</font>        |                                                 |
-|              23               |           A connector_23            |        <font  color="purple">GND</font>        |                                                 |
-|              24               |           A connector_24            |      <font  color="green">GPIO0_C3</font>      |                                                 |
-|              25               |           A connector_25            |      <font  color="green">GPIO4_C2</font>      |                                                 |
-|              26               |           A connector_26            |      <font  color="green">GPIO4_C5</font>      |                                                 |
-|              27               |           A connector_27            |      <font  color="green">GPIO4_C3</font>      |                                                 |
-|              28               |           A connector_28            |      <font  color="green">GPIO0_C0</font>      |                                                 |
-|              29               |           A connector_29            |      <font  color="green">GPIO0_A0</font>      |                                                 |
-|              30               |           A connector_30            |      <font  color="green">GPIO3_D7</font>      |                                                 |
-|              31               |           A connector_31            |      <font  color="green">GPIO0_C1</font>      |                                                 |
-|              32               |           A connector_32            |        <font  color="purple">GND</font>        |                                                 |
-|              33               |           A connector_33            |        <font  color="purple">GND</font>        |                                                 |
-|              34               |           A connector_34            |          <font  color="red">NC</font>          |                                                 |
-|              35               |           A connector_35            |      <font  color="green">GPIO0_B3</font>      |                                                 |
-|              36               |           A connector_36            |      <font  color="green">GPIO0_B4</font>      |                                                 |
-|              37               |           A connector_37            |      <font  color="green">GPIO0_A6</font>      |                                                 |
-|              38               |           A connector_38            |      <font  color="green">GPIO3_C3</font>      |                                                 |
-|              39               |           A connector_39            |      <font  color="green">GPIO4_A2</font>      |                                                 |
-|              40               |           A connector_40            |      <font  color="green">GPIO3_C2</font>      |                                                 |
-|              41               |           A connector_41            |      <font  color="green">GPIO3_C4</font>      |                                                 |
-|              42               |           A connector_42            |        <font  color="purple">GND</font>        |                                                 |
-|              43               |           A connector_43            |        <font  color="purple">GND</font>        |                                                 |
-|              44               |           A connector_44            |      <font  color="green">GPIO3_C1</font>      |                                                 |
-|              45               |           A connector_45            |      <font  color="green">GPIO4_A3</font>      |                                                 |
-|              46               |           A connector_46            |      <font  color="green">GPIO1_A1</font>      |                                                 |
-|              47               |           A connector_47            |      <font  color="green">GPIO4_C6</font>      |                                                 |
-|              48               |           A connector_48            |      <font  color="green">GPIO1_A0</font>      |                                                 |
-|              49               |           A connector_49            |      <font  color="green">GPIO0_C0</font>      |                                                 |
-|              50               |           A connector_50            |      <font  color="green">GPIO0_C7</font>      |                                                 |
-|              51               |           A connector_51            |      <font  color="green">GPIO0_D0</font>      |     <font  color="green">DEBUG UART</font>      |
-|              52               |           A connector_52            |        <font  color="purple">GND</font>        |                                                 |
-|              53               |           A connector_53            |        <font  color="purple">GND</font>        |                                                 |
-|              54               |           A connector_54            |      <font  color="green">GPIO3_A1</font>      |                                                 |
-|              55               |           A connector_55            |      <font  color="green">GPIO0_D1</font>      |     <font  color="green">DEBUG UART</font>      |
-|              56               |           A connector_56            |      <font  color="green">GPIO4_B3</font>      |                                                 |
-|              57               |           A connector_57            |      <font  color="green">SDC0-CLK</font>      | <font  color="green">SDCARD Clock signal</font> |
-|              58               |           A connector_58            |      <font  color="green">GPIO4_B2</font>      |                                                 |
-|              59               |           A connector_59            |        <font  color="purple">GND</font>        |                                                 |
-|              60               |           A connector_60            |        <font  color="purple">GND</font>        |                                                 |
-|              61               |           A connector_61            |      <font  color="green">SDC0-D3</font>       | <font  color="green">SDCARD Data3 signal</font> |
-|              62               |           A connector_62            |      <font  color="green">SDC0-CMD</font>      |  <font  color="green">SDCARD CMD signal</font>  |
-|              63               |           A connector_63            |      <font  color="green">SDC0-D0</font>       | <font  color="green">SDCARD Data0 signal</font> |
-|              64               |           A connector_64            |         <font  color="green">NC</font>         |                                                 |
-|              65               |           A connector_65            |        <font  color="purple">GND</font>        |                                                 |
-|              66               |           A connector_66            |        <font  color="purple">GND</font>        |                                                 |
-|              67               |           A connector_67            |      <font  color="green">SDC0-D1</font>       | <font  color="green">SDCARD Data1 signal</font> |
-|              68               |           A connector_68            |         <font  color="green">NC</font>         |                                                 |
-|              69               |           A connector_69            |      <font  color="green">SDC0-D2</font>       | <font  color="green">SDCARD Data2 signal</font> |
-|              70               |           A connector_70            |         <font  color="green">NC</font>         |                                                 |
-|              71               |           A connector_71            |        <font  color="purple">GND</font>        |                                                 |
-|              72               |           A connector_72            |         <font  color="green">NC</font>         |                                                 |
-|              73               |           A connector_73            |      <font  color="green">GPIO0_B5</font>      |                                                 |
-|              74               |           A connector_74            |        <font  color="purple">GND</font>        |                                                 |
-|              75               |           A connector_75            |      <font  color="green">GPIO3_D2</font>      |                                                 |
-|              76               |           A connector_76            |      <font  color="green">GPIO3_D3</font>      |    <font  color="green">SDCARD detect</font>    |
-|              77               |           A connector_77            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              78               |           A connector_78            |          <font  color="red">NC</font>          |                                                 |
-|              79               |           A connector_79            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              80               |           A connector_80            |      <font  color="green">GPIO4_B5</font>      |                                                 |
-|              81               |           A connector_81            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              82               |           A connector_82            |      <font  color="green">GPIO4_B4</font>      |                                                 |
-|              83               |           A connector_83            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              84               |           A connector_84            |         <font  color="red">3V3</font>          |                 3.3v out /200mA                 |
-|              85               |           A connector_85            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              86               |           A connector_86            |         <font  color="red">3V3</font>          |                 3.3v out /200mA                 |
-|              87               |           A connector_87            |        <font  color="red">VCC_5V</font>        |                    5V IN /2A                    |
-|              88               |           A connector_88            |         <font  color="red">1V8</font>          |                 1.8v out /100mA                 |
-|              89               |           A connector_89            |      <font  color="green">GPIO3_B4</font>      |                                                 |
-|              90               |           A connector_90            |         <font  color="red">1V8</font>          |                 1.8v out /100mA                 |
-|              91               |           A connector_91            |          <font  color="red">NC</font>          |                                                 |
-|              92               |           A connector_92            |       <font  color="green">PWRON</font>        |                                                 |
-|              93               |           A connector_93            |      <font  color="green">RECOVERY</font>      |                                                 |
-|              94               |           A connector_94            |          <font  color="red">NC</font>          |                                                 |
-|              95               |           A connector_95            |      <font  color="green">GPIO4_A1</font>      |                                                 |
-|              96               |           A connector_96            |          <font  color="red">NC</font>          |                                                 |
-|              97               |           A connector_97            |      <font  color="green">GPIO4_A5</font>      |                                                 |
-|              98               |           A connector_98            |        <font  color="purple">GND</font>        |                                                 |
-|              99               |           A connector_99            |     <font  color="green">PMIC_PWRON</font>     |                                                 |
-|              100              |           A connector_100           |      <font  color="green">AP-RESET</font>      |                                                 |
-|              101              |            B connector_1            |    <font  color="green">USB_OTG0_ID</font>     |                                                 |
-|              102              |            B connector_2            | <font  color="green">PCIE20_CLKREQn_M 2</font> |                                                 |
-|              103              |            B connector_3            |    <font  color="green">USB_OTG0_DM</font>     |                                                 |
-|              104              |            B connector_4            |      <font  color="green">LINEOUTL</font>      |                                                 |
-|              105              |            B connector_5            |    <font  color="green">USB_OTG0_DP</font>     |                                                 |
-|              106              |            B connector_6            |      <font  color="green">LINEOUTR</font>      |                                                 |
-|              107              |            B connector_7            |        <font  color="purple">GND</font>        |                                                 |
-|              108              |            B connector_8            |        <font  color="purple">GND</font>        |                                                 |
-|              109              |            B connector_9            |  <font  color="green">PCIE20_PERSTn_M2</font>  |                                                 |
-|              110              |           B connector_10            |   <font  color="green">PCIE20_REFCLKP</font>   |                                                 |
-|              111              |           B connector_11            |      <font  color="green">GPIO4_B0</font>      |                                                 |
-|              112              |           B connector_12            |   <font  color="green">PCIE20_REFCLKN</font>   |                                                 |
-|              113              |           B connector_13            |        <font  color="purple">GND</font>        |                                                 |
-|              114              |           B connector_14            |        <font  color="purple">GND</font>        |                                                 |
-|              115              |           B connector_15            |  <font  color="green">MIPI_CSI_RX_D0N</font>   |                                                 |
-|              116              |           B connector_16            |     <font  color="green">PCIE20_RXP</font>     |                                                 |
-|              117              |           B connector_17            |  <font  color="green">MIPI_CSI_RX_D0P</font>   |                                                 |
-|              118              |           B connector_18            |     <font  color="green">PCIE20_RXN</font>     |                                                 |
-|              119              |           B connector_19            |        <font  color="purple">GND</font>        |                                                 |
-|              120              |           B connector_20            |        <font  color="purple">GND</font>        |                                                 |
-|              121              |           B connector_21            |  <font  color="green">MIPI_CSI_RX_D1N</font>   |                                                 |
-|              122              |           B connector_22            |     <font  color="green">PCIE20_TXP</font>     |                                                 |
-|              123              |           B connector_23            |  <font  color="green">MIPI_CSI_RX_D1P</font>   |                                                 |
-|              124              |           B connector_24            |     <font  color="green">PCIE20_TXN</font>     |                                                 |
-|              125              |           B connector_25            |        <font  color="purple">GND</font>        |                                                 |
-|              126              |           B connector_26            |        <font  color="purple">GND</font>        |                                                 |
-|              127              |           B connector_27            | <font  color="green">MIPI_CSI_RX_CLK0N</font>  |                                                 |
-|              128              |           B connector_28            |      <font  color="green">USB3-DM</font>       |                                                 |
-|              129              |           B connector_29            | <font  color="green">MIPI_CSI_RX_CLK0P</font>  |                                                 |
-|              130              |           B connector_30            |      <font  color="green">USB3-DP</font>       |                                                 |
-|              131              |           B connector_31            |        <font  color="purple">GND</font>        |                                                 |
-|              132              |           B connector_32            |        <font  color="purple">GND</font>        |                                                 |
-|              133              |           B connector_33            |  <font  color="green">MIPI_CSI_RX_D2N</font>   |                                                 |
-|              134              |           B connector_34            |      <font  color="green">MIC1_IN</font>       |                                                 |
-|              135              |           B connector_35            |  <font  color="green">MIPI_CSI_RX_D2P</font>   |                                                 |
-|              136              |           B connector_36            |      <font  color="green">MIC2_IN</font>       |                                                 |
-|              137              |           B connector_37            |        <font  color="purple">GND</font>        |                                                 |
-|              138              |           B connector_38            |        <font  color="purple">GND</font>        |                                                 |
-|              139              |           B connector_39            |  <font  color="green">MIPI_CSI_RX_D3N</font>   |                                                 |
-|              140              |           B connector_40            | <font  color="green">MIPI_CSI_RX_CLK1N</font>  |                                                 |
-|              141              |           B connector_41            |  <font  color="green">MIPI_CSI_RX_D3P</font>   |                                                 |
-|              142              |           B connector_42            | <font  color="green">MIPI_CSI_RX_CLK1P</font>  |                                                 |
-|              143              |           B connector_43            |      <font  color="green">GPIO4_A7</font>      |                                                 |
-|              144              |           B connector_44            |        <font  color="purple">GND</font>        |                                                 |
-|              145              |           B connector_45            |       <font  color="green">HP_SNS</font>       |                                                 |
-|              146              |           B connector_46            |   <font  color="green">USB2_HOST2_DP </font>   |                                                 |
-|              147              |           B connector_47            |      <font  color="green">HP_DET_L</font>      |                                                 |
-|              148              |           B connector_48            |   <font  color="green">USB2_HOST2_DM</font>    |                                                 |
-|              149              |           B connector_49            |    <font  color="green">SARADC_VIN2</font>     |                                                 |
-|              150              |           B connector_50            |        <font  color="purple">GND</font>        |                                                 |
-|              151              |           B connector_51            |        <font  color="green">HCEC</font>        |      <font  color="green">HDMI CEC</font>       |
-|              152              |           B connector_52            |   <font  color="green">USB3_HOST1_DP</font>    |                                                 |
-|              153              |           B connector_53            |        <font  color="green">HHPD</font>        |    <font  color="green">HDMI Hotplug</font>     |
-|              154              |           B connector_54            |   <font  color="green">USB3_HOST1_DM</font>    |                                                 |
-|              155              |           B connector_55            |        <font  color="purple">GND</font>        |                                                 |
-|              156              |           B connector_56            |        <font  color="purple">GND</font>        |                                                 |
-|              157              |           B connector_57            |  <font  color="green">MIPI_DSI_TX0_D0N</font>  |                                                 |
-|              158              |           B connector_58            |  <font  color="green">USB3_HOST1_SSTXP</font>  |                                                 |
-|              159              |           B connector_59            |  <font  color="green">MIPI_DSI_TX0_D0P</font>  |                                                 |
-|              160              |           B connector_60            |  <font  color="green">USB3_HOST1_SSTXN</font>  |                                                 |
-|              161              |           B connector_61            |        <font  color="purple">GND</font>        |                                                 |
-|              162              |           B connector_62            |        <font  color="purple">GND</font>        |                                                 |
-|              163              |           B connector_63            |  <font  color="green">MIPI_DSI_TX0_D1N</font>  |                                                 |
-|              164              |           B connector_64            |  <font  color="green">USB3_HOST1_SSRXP</font>  |                                                 |
-|              165              |           B connector_65            |  <font  color="green">MIPI_DSI_TX0_D1P</font>  |                                                 |
-|              166              |           B connector_66            |  <font  color="green">USB3_HOST1_SSRXN</font>  |                                                 |
-|              167              |           B connector_67            |        <font  color="purple">GND</font>        |                                                 |
-|              168              |           B connector_68            |        <font  color="purple">GND</font>        |                                                 |
-|              169              |           B connector_69            | <font  color="green">MIPI_DSI_TX0_CLKN</font>  |                                                 |
-|              170              |           B connector_70            |       <font  color="green">HTX2P</font>        | <font  color="green">HDMI TX2 Positive.</font>  |
-|              171              |           B connector_71            | <font  color="green">MIPI_DSI_TX0_CLKP</font>  |                                                 |
-|              172              |           B connector_72            |       <font  color="green">HTX2N</font>        | <font  color="green">HDMI TX2 Negative.</font>  |
-|              173              |           B connector_73            |        <font  color="purple">GND</font>        |                                                 |
-|              174              |           B connector_74            |        <font  color="purple">GND</font>        |                                                 |
-|              175              |           B connector_75            |  <font  color="green">MIPI_DSI_TX1_D0N</font>  |                                                 |
-|              176              |           B connector_76            |       <font  color="green">HTX1P</font>        | <font  color="green">HDMI TX1 Positive.</font>  |
-|              177              |           B connector_77            |  <font  color="green">MIPI_DSI_TX1_D0P</font>  |                                                 |
-|              178              |           B connector_78            |       <font  color="green">HTX1N</font>        | <font  color="green">HDMI TX1 Negative.</font>  |
-|              179              |           B connector_79            |        <font  color="purple">GND</font>        |                                                 |
-|              180              |           B connector_80            |        <font  color="purple">GND</font>        |                                                 |
-|              181              |           B connector_81            |  <font  color="green">MIPI_DSI_TX1_D1N</font>  |                                                 |
-|              182              |           B connector_82            |       <font  color="green">HTX0P</font>        | <font  color="green">HDMI TX0 Positive.</font>  |
-|              183              |           B connector_83            |  <font  color="green">MIPI_DSI_TX1_D1P</font>  |                                                 |
-|              184              |           B connector_84            |       <font  color="green">HTX0N</font>        | <font  color="green">HDMI TX0 Negative.</font>  |
-|              185              |           B connector_85            |        <font  color="purple">GND</font>        |                                                 |
-|              186              |           B connector_86            |        <font  color="purple">GND</font>        |                                                 |
-|              187              |           B connector_87            | <font  color="green">MIPI_DSI_TX1_CLKN</font>  |                                                 |
-|              188              |           B connector_88            |       <font  color="green">HTXCP</font>        | <font  color="green">HDMI CLK Positive.</font>  |
-|              189              |           B connector_89            | <font  color="green">MIPI_DSI_TX1_CLKP</font>  |                                                 |
-|              190              |           B connector_90            |       <font  color="green">HTXCN</font>        | <font  color="green">HDMI CLK Negative.</font>  |
-|              191              |           B connector_91            |        <font  color="purple">GND</font>        |                                                 |
-|              192              |           B connector_92            |        <font  color="purple">GND</font>        |                                                 |
-|              193              |           B connector_93            |  <font  color="green">MIPI_DSI_TX1_D2N</font>  |                                                 |
-|              194              |           B connector_94            |  <font  color="green">MIPI_DSI_TX1_D3N</font>  |                                                 |
-|              195              |           B connector_95            |  <font  color="green">MIPI_DSI_TX1_D2P</font>  |                                                 |
-|              196              |           B connector_96            |  <font  color="green">MIPI_DSI_TX1_D3P</font>  |                                                 |
-|              197              |           B connector_97            |        <font  color="purple">GND</font>        |                                                 |
-|              198              |           B connector_97            |        <font  color="purple">GND</font>        |                                                 |
-|              199              |           B connector_99            |        <font  color="green">HSDA</font>        |      <font  color="green">HDMI I2C</font>       |
-|              200              |           B connector_100           |        <font  color="green">HSCL</font>        |      <font  color="green">HDMI I2C</font>       |
+| 1 | A connector_01 | GND |  |
+| 2 | A connector_02 | GND |  |
+| 3 | A connector_03 | GBIT_MDI3_P |  |
+| 4 | A connector_04 | GBIT_MDI1_P |  |
+| 5 | A connector_05 | GBIT_MDI3_N |  |
+| 6 | A connector_06 | GBIT_MDI1_N |  |
+| 7 | A connector_07 | GND |  |
+| 8 | A connector_08 | GND |  |
+| 9 | A connector_09 | GBIT_MDI2_N |  |
+| 10 | A connector_10 | GBIT_MDI0_N |  |
+| 11 | A connector_11 | GBIT_MDI2_P |  |
+| 12 | A connector_12 | GBIT_MDI0_P |  |
+| 13 | A connector_13 | GND |  |
+| 14 | A connector_14 | GND |  |
+| 15 | A connector_15 | 1000M_LED |  |
+| 16 | A connector_16 | CAMERAB_PDN_L |  |
+| 17 | A connector_17 | 100M_LED |  |
+| 18 | A connector_18 | SPDIF_TX_M2 |  |
+| 19 | A connector_19 | PWM3_IR |  |
+| 20 | A connector_20 | NC |  |
+| 21 | A connector_21 | WORKING_LEDEN_H |  |
+| 22 | A connector_22 | GND |  |
+| 23 | A connector_23 | GND |  |
+| 24 | A connector_24 | GPIO0_C3 |  |
+| 25 | A connector_25 | GPIO4_C2 |  |
+| 26 | A connector_26 | GPIO4_C5 |  |
+| 27 | A connector_27 | GPIO4_C3 |  |
+| 28 | A connector_28 | GPIO0_C0 |  |
+| 29 | A connector_29 | GPIO0_A0 |  |
+| 30 | A connector_30 | GPIO3_D7 |  |
+| 31 | A connector_31 | GPIO0_C1 |  |
+| 32 | A connector_32 | GND |  |
+| 33 | A connector_33 | GND |  |
+| 34 | A connector_34 | GPIO3_D6 |  |
+| 35 | A connector_35 | GPIO0_B3 |  |
+| 36 | A connector_36 | GPIO0_B4 |  |
+| 37 | A connector_37 | GPIO0_A6 |  |
+| 38 | A connector_38 | GPIO3_C3 |  |
+| 39 | A connector_39 | GPIO4_A2 |  |
+| 40 | A connector_40 | GPIO3_C2 |  |
+| 41 | A connector_41 | GPIO0_C4 |  |
+| 42 | A connector_42 | GND |  |
+| 43 | A connector_43 | GND |  |
+| 44 | A connector_44 | GPIO3_C1 |  |
+| 45 | A connector_45 | GPIO4_A3 |  |
+| 46 | A connector_46 | GPIO1_A1 |  |
+| 47 | A connector_47 | GPIO4_C6 |  |
+| 48 | A connector_48 | GPIO1_A0 |  |
+| 49 | A connector_49 | GPIO0_B0 |  |
+| 50 | A connector_50 | GPIO0_C7 |  |
+| 51 | A connector_51 | GPIO0_D0 | DEBUG UART |
+| 52 | A connector_52 | GND |  |
+| 53 | A connector_53 | GND |  |
+| 54 | A connector_54 | GPIO3_A1 |  |
+| 55 | A connector_55 | GPIO0_D1 | DEBUG UART |
+| 56 | A connector_56 | GPIO4_B3 |  |
+| 57 | A connector_57 | SDC0-CLK | SDCARD Clock signal |
+| 58 | A connector_58 | GPIO4_B2 |  |
+| 59 | A connector_59 | GND |  |
+| 60 | A connector_60 | GND |  |
+| 61 | A connector_61 | SDC0-D3 | SDCARD Data3 signal |
+| 62 | A connector_62 | SDC0-CMD | SDCARD CMD signal |
+| 63 | A connector_63 | SDC0-D0 | SDCARD Data0 signal |
+| 64 | A connector_64 | NC |  |
+| 65 | A connector_65 | GND |  |
+| 66 | A connector_66 | GND |  |
+| 67 | A connector_67 | SDC0-D1 | SDCARD Data1 signal |
+| 68 | A connector_68 | NC |  |
+| 69 | A connector_69 | SDC0-D2 | SDCARD Data2 signal |
+| 70 | A connector_70 | NC |  |
+| 71 | A connector_71 | GND |  |
+| 72 | A connector_72 | NC |  |
+| 73 | A connector_73 | GPIO0_B5 |  |
+| 74 | A connector_74 | GND |  |
+| 75 | A connector_75 | GPIO3_D2 |  |
+| 76 | A connector_76 | GPIO3_D3 | SDCARD detect |
+| 77 | A connector_77 | VCC_5V | 5V IN /2A |
+| 78 | A connector_78 | NC |  |
+| 79 | A connector_79 | VCC_5V | 5V IN /2A |
+| 80 | A connector_80 | GPIO4_B5 |  |
+| 81 | A connector_81 | VCC_5V | 5V IN /2A |
+| 82 | A connector_82 | GPIO4_B4 |  |
+| 83 | A connector_83 | VCC_5V | 5V IN /2A |
+| 84 | A connector_84 | 3V3 | 3.3 V output / 100 mA |
+| 85 | A connector_85 | VCC_5V | 5V IN /2A |
+| 86 | A connector_86 | 3V3 | 3.3 V output / 100 mA |
+| 87 | A connector_87 | VCC_5V | 5V IN /2A |
+| 88 | A connector_88 | 1V8 | 1.8v out /100mA |
+| 89 | A connector_89 | GPIO3_B4 |  |
+| 90 | A connector_90 | 1V8 | 1.8v out /100mA |
+| 91 | A connector_91 | NC |  |
+| 92 | A connector_92 | PWRON |  |
+| 93 | A connector_93 | RECOVERY |  |
+| 94 | A connector_94 | NC |  |
+| 95 | A connector_95 | GPIO4_A1 |  |
+| 96 | A connector_96 | NC |  |
+| 97 | A connector_97 | GPIO4_A5 |  |
+| 98 | A connector_98 | GND |  |
+| 99 | A connector_99 | PMIC_PWRON |  |
+| 100 | A connector_100 | AP-RESET |  |
+| 101 | B connector_1 | USB_OTG0_ID |  |
+| 102 | B connector_2 | PCIE20_CLKREQn_M2 |  |
+| 103 | B connector_3 | USB_OTG0_DM |  |
+| 104 | B connector_4 | LINEOUTL |  |
+| 105 | B connector_5 | USB_OTG0_DP |  |
+| 106 | B connector_6 | LINEOUTR |  |
+| 107 | B connector_7 | GND |  |
+| 108 | B connector_8 | GND |  |
+| 109 | B connector_9 | PCIE20_PERSTn_M2 |  |
+| 110 | B connector_10 | PCIE20_REFCLKP |  |
+| 111 | B connector_11 | GPIO4_B0 |  |
+| 112 | B connector_12 | PCIE20_REFCLKN |  |
+| 113 | B connector_13 | GND |  |
+| 114 | B connector_14 | GND |  |
+| 115 | B connector_15 | MIPI_CSI_RX_D0N |  |
+| 116 | B connector_16 | PCIE20_RXP |  |
+| 117 | B connector_17 | MIPI_CSI_RX_D0P |  |
+| 118 | B connector_18 | PCIE20_RXN |  |
+| 119 | B connector_19 | GND |  |
+| 120 | B connector_20 | GND |  |
+| 121 | B connector_21 | MIPI_CSI_RX_D1N |  |
+| 122 | B connector_22 | PCIE20_TXP |  |
+| 123 | B connector_23 | MIPI_CSI_RX_D1P |  |
+| 124 | B connector_24 | PCIE20_TXN |  |
+| 125 | B connector_25 | GND |  |
+| 126 | B connector_26 | GND |  |
+| 127 | B connector_27 | MIPI_CSI_RX_CLK0N |  |
+| 128 | B connector_28 | USB3-DM |  |
+| 129 | B connector_29 | MIPI_CSI_RX_CLK0P |  |
+| 130 | B connector_30 | USB3-DP |  |
+| 131 | B connector_31 | GND |  |
+| 132 | B connector_32 | GND |  |
+| 133 | B connector_33 | MIPI_CSI_RX_D2N |  |
+| 134 | B connector_34 | MIC1_IN |  |
+| 135 | B connector_35 | MIPI_CSI_RX_D2P |  |
+| 136 | B connector_36 | MIC2_IN |  |
+| 137 | B connector_37 | GND |  |
+| 138 | B connector_38 | GND |  |
+| 139 | B connector_39 | MIPI_CSI_RX_D3N |  |
+| 140 | B connector_40 | MIPI_CSI_RX_CLK1N |  |
+| 141 | B connector_41 | MIPI_CSI_RX_D3P |  |
+| 142 | B connector_42 | MIPI_CSI_RX_CLK1P |  |
+| 143 | B connector_43 | GPIO4_A7 |  |
+| 144 | B connector_44 | GND |  |
+| 145 | B connector_45 | HP_SNS |  |
+| 146 | B connector_46 | USB2_HOST2_DP |  |
+| 147 | B connector_47 | HP_DET_L |  |
+| 148 | B connector_48 | USB2_HOST2_DM |  |
+| 149 | B connector_49 | SARADC_VIN2 |  |
+| 150 | B connector_50 | GND |  |
+| 151 | B connector_51 | HCEC | HDMI CEC |
+| 152 | B connector_52 | USB3_HOST1_DP |  |
+| 153 | B connector_53 | HHPD | HDMI Hotplug |
+| 154 | B connector_54 | USB3_HOST1_DM |  |
+| 155 | B connector_55 | GND |  |
+| 156 | B connector_56 | GND |  |
+| 157 | B connector_57 | MIPI_DSI_TX0_D0N |  |
+| 158 | B connector_58 | USB3_HOST1_SSTXP |  |
+| 159 | B connector_59 | MIPI_DSI_TX0_D0P |  |
+| 160 | B connector_60 | USB3_HOST1_SSTXN |  |
+| 161 | B connector_61 | GND |  |
+| 162 | B connector_62 | GND |  |
+| 163 | B connector_63 | MIPI_DSI_TX0_D1N |  |
+| 164 | B connector_64 | USB3_HOST1_SSRXP |  |
+| 165 | B connector_65 | MIPI_DSI_TX0_D1P |  |
+| 166 | B connector_66 | USB3_HOST1_SSRXN |  |
+| 167 | B connector_67 | GND |  |
+| 168 | B connector_68 | GND |  |
+| 169 | B connector_69 | MIPI_DSI_TX0_CLKN |  |
+| 170 | B connector_70 | HTX2P | HDMI TX2 Positive. |
+| 171 | B connector_71 | MIPI_DSI_TX0_CLKP |  |
+| 172 | B connector_72 | HTX2N | HDMI TX2 Negative. |
+| 173 | B connector_73 | GND |  |
+| 174 | B connector_74 | GND |  |
+| 175 | B connector_75 | MIPI_DSI_TX1_D0N |  |
+| 176 | B connector_76 | HTX1P | HDMI TX1 Positive. |
+| 177 | B connector_77 | MIPI_DSI_TX1_D0P |  |
+| 178 | B connector_78 | HTX1N | HDMI TX1 Negative. |
+| 179 | B connector_79 | GND |  |
+| 180 | B connector_80 | GND |  |
+| 181 | B connector_81 | MIPI_DSI_TX1_D1N |  |
+| 182 | B connector_82 | HTX0P | HDMI TX0 Positive. |
+| 183 | B connector_83 | MIPI_DSI_TX1_D1P |  |
+| 184 | B connector_84 | HTX0N | HDMI TX0 Negative. |
+| 185 | B connector_85 | GND |  |
+| 186 | B connector_86 | GND |  |
+| 187 | B connector_87 | MIPI_DSI_TX1_CLKN |  |
+| 188 | B connector_88 | HTXCP | HDMI CLK Positive. |
+| 189 | B connector_89 | MIPI_DSI_TX1_CLKP |  |
+| 190 | B connector_90 | HTXCN | HDMI CLK Negative. |
+| 191 | B connector_91 | GND |  |
+| 192 | B connector_92 | GND |  |
+| 193 | B connector_93 | MIPI_DSI_TX1_D2N |  |
+| 194 | B connector_94 | MIPI_DSI_TX1_D3N |  |
+| 195 | B connector_95 | MIPI_DSI_TX1_D2P |  |
+| 196 | B connector_96 | MIPI_DSI_TX1_D3P |  |
+| 197 | B connector_97 | GND |  |
+| 198 | B connector_98 | GND |  |
+| 199 | B connector_99 | HSDA | HDMI I2C |
+| 200 | B connector_100 | HSCL | HDMI I2C |
 
 ## Interface Overview
 
@@ -226,12 +226,12 @@ Pressing and holding SW1 shorts the eMMC signal line to GND, preventing communic
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface2.webp').default} width="80%"/>
 
-### 40 pin GPIO
+### GPIO (40-pin) {/* #40-pin-gpio */}
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/pi2-gpio.webp').default} width="80%"/>
 
 The GPIO pins are calculated as follows:
 
-GPIO4_B2 = (‘B’ - ‘A’) * 8 + 2 = 1 * 8 + 2 = gpiochip4/gpio10
+`GPIO4_B2 = ('B' - 'A') * 8 + 2 = 1 * 8 + 2 = gpiochip4/gpio10`
 
-GPIO3_D7 = (‘D’ - ‘A’) * 8 + 7 = 3 * 8 + 7 = gpiochip3/gpio31
+`GPIO3_D7 = ('D' - 'A') * 8 + 7 = 3 * 8 + 7 = gpiochip3/gpio31`
