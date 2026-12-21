@@ -2,6 +2,11 @@
 
 name: wiki-build-workflow
 
+# Let an upload finish before another build updates the same buckets.
+concurrency:
+  group: wiki-production
+  cancel-in-progress: false
+
 on:
   push:
     branches: [ "main" ]
@@ -58,9 +63,16 @@ jobs:
           endpoint=https://oss-cn-shenzhen.aliyuncs.com \
           region=cn-shenzhen \
 
-    - name: Copy build to Aliyun OSS
+    # Cached HTML can still reference earlier hashed assets after a release.
+    # Upload assets first and exclude them from the page sync on both origins.
+    - name: Publish build to Aliyun OSS
       run: |
+        rclone copy build aliyun:btt-wiki \
+          --include "/*/assets/**" \
+          --fast-list --checkers=32 --transfers=16
         rclone sync build aliyun:btt-wiki \
+          --exclude "/*/assets/**" \
+          --header-upload "Cache-Control: no-cache" \
           --exclude "/robots.txt" \
           --exclude "/favicon.ico" \
           --exclude "/404.html" \
@@ -78,9 +90,17 @@ jobs:
           secret_access_key=${{ secrets.R2_SECRET_ACCESS_KEY }} \
           endpoint=https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
 
-    - name: Copy build to Cloudflare R2
+    - name: Publish build to Cloudflare R2
+      env:
+        R2_BUCKET: ${{ secrets.R2_BUCKET }}
       run: |
-        rclone sync build r2:${{ secrets.R2_BUCKET }} \
+        : "${R2_BUCKET:?Missing R2_BUCKET}"
+        rclone copy build "r2:$R2_BUCKET" \
+          --include "/*/assets/**" \
+          --fast-list --checkers=32 --transfers=16 --s3-no-head
+        rclone sync build "r2:$R2_BUCKET" \
+          --exclude "/*/assets/**" \
+          --header-upload "Cache-Control: no-cache" \
           --exclude "/robots.txt" \
           --exclude "/favicon.ico" \
           --fast-list \
