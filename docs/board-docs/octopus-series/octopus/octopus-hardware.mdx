@@ -1,0 +1,137 @@
+---
+sidebar_position: 2
+description: Octopus 硬件功能
+---
+
+# Octopus 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/octopus-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+部分早期主板背面的风扇极性及 SPI3 和树莓派 UART 引脚丝印有误。请按下方引脚图接线。
+
+<ImageView src={require('./img/octopus-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('./img/octopus-pinout.webp').default} width="100%"/>
+
+## 供电接线
+
+分别接入主板电源，电机电源和热床电源。使用多个电源时必须共地。切勿将热床电源输入与热床加热输出接反。
+
+<ImageView src={require('./img/octopus-power.webp').default} width="80%"/>
+
+### USB 供电
+
+仅通过 USB-C 给 MCU 供电时，按图接上跳帽。移除跳帽后，USB 通信需要主板供电。
+
+<ImageView src={require('./img/octopus-usb-power.webp').default} width="80%"/>
+
+## 步进驱动配置
+
+细分引脚与 SPI 共用。混用独立驱动和 SPI 驱动前，确认细分跳线不会占用 SPI 信号线。
+
+<Tabs groupId="octopus-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+
+        <ImageView src={require('./img/octopus-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+
+        <ImageView src={require('./img/octopus-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。使用 A4988 或 DRV8825 时，还需用跳帽短接 `RST` 和 `SLP`，否则驱动无法正常工作。
+
+        <ImageView src={require('./img/octopus-step-dir.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/octopus-microsteps.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 无感归零
+
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+
+<ImageView src={require('./img/octopus-diag.webp').default} width="80%"/>
+
+## 风扇与接近开关
+
+每个接口可单独选择供电电压。按图核对正负极，每组仅接一个跳帽，禁止跨接不同电压。
+
+<ImageView src={require('./img/octopus-fans.webp').default} width="80%"/>
+
+<Tabs groupId="octopus-fan-voltage">
+    <TabItem value="vin" label="VIN (24 V)" default>
+
+        <ImageView src={require('./img/octopus-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12 V">
+
+        <ImageView src={require('./img/octopus-12v.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="5v" label="5 V">
+
+        <ImageView src={require('./img/octopus-5v.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 接近开关信号
+
+PROBE 接口带光耦。NPN 开集电极传感器若无内置上拉，可按传感器规格在电源正极和信号间接入 4.7 $\mathrm{k}\Omega$ 上拉电阻。归零前先测试触发状态。
+
+<ImageView src={require('./img/octopus-probe.webp').default} width="80%"/>
+
+## 外设接线
+
+### 自动关机模块 Relay V1.2
+
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+
+<ImageView src={require('./img/octopus-relay.webp').default} width="80%"/>
+
+### BLTouch
+
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+
+<ImageView src={require('./img/octopus-bltouch.webp').default} width="80%"/>
+
+### 断电检测
+
+<ImageView src={require('./img/octopus-power-loss.webp').default} width="80%"/>
+
+### NeoPixel 灯带
+
+<ImageView src={require('./img/octopus-neopixel.webp').default} width="80%"/>
+
+### 树莓派
+
+使用 UART 时，TX 接对端 RX，RX 接对端 TX，并共地。
+
+<ImageView src={require('./img/octopus-raspberry-pi.webp').default} width="80%"/>

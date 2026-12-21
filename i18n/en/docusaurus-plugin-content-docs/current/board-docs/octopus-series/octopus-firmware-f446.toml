@@ -1,29 +1,61 @@
 [metadata]
 
 [[block]]
-key = "8bb0c421e00f91bc"
+key = "25099fa6727864f3"
 type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
-description: Octopus 系列固件 (STM32F446)
+description: Octopus 系列固件 (STM32F446 / STM32F429)
 ---
 '''
 translate = '''
 ---
 sidebar_position: 10
-description: Octopus Series Firmware (STM32F446)
+description: Octopus Series Firmware (STM32F446 / STM32F429)
 ---
 '''
 
 [[block]]
-key = "650ebdc8c7ab5c4c"
+key = "f77075e3dec875ba"
 type = "heading"
 origin = '''
-# Octopus 系列固件 (STM32F446)
+# Octopus 系列固件 (STM32F446 / STM32F429)
 '''
 translate = '''
-# Octopus Series Firmware (STM32F446)
+# Octopus Series Firmware (STM32F446 / STM32F429)
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
 '''
 
 [[block]]
@@ -85,33 +117,33 @@ Enable `Enable extra low-level configuration options` and match the settings to 
 '''
 
 [[block]]
-key = "06b78d0508ec47a1"
-type = "table"
+key = "725135954ed10274"
+type = "paragraph"
 origin = '''
-| 选项 | 设置 |
-| --- | --- |
-| Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32F446 |
-| Bootloader offset | 32KiB bootloader |
-| Clock Reference | 12 MHz crystal |
+以下参数仅适用于搭载 STM32F446 或 STM32F429 的 Octopus 标准版和 Octopus Pro V1.0 / V1.0.1。
 '''
 translate = '''
-| Option | Setting |
-| --- | --- |
-| Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32F446 |
-| Bootloader offset | 32KiB bootloader |
-| Clock Reference | 12 MHz crystal |
+These settings apply only to standard Octopus and Octopus Pro V1.0 / V1.0.1 boards with an STM32F446 or STM32F429.
 '''
 
 [[block]]
-key = "bf62ccf926e3dc2d"
-type = "paragraph"
+key = "ec151e0e7da9da52"
+type = "table"
 origin = '''
-Octopus Pro V1.0 使用 STM32F429 时，选择 `STM32F429` 和 `8 MHz crystal`，出厂偏移量同为 `32KiB bootloader`。
+| 选项 | STM32F446 | STM32F429 |
+| --- | --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 | STMicroelectronics STM32 |
+| Processor model | STM32F446 | STM32F429 |
+| Bootloader offset | 32KiB bootloader | 32KiB bootloader |
+| Clock Reference | 12 MHz crystal | 8 MHz crystal |
 '''
 translate = '''
-For an Octopus Pro V1.0 with an STM32F429, select `STM32F429` and `8 MHz crystal`. Keep `32KiB bootloader` for the factory bootloader.
+| Option | STM32F446 | STM32F429 |
+| --- | --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 | STMicroelectronics STM32 |
+| Processor model | STM32F446 | STM32F429 |
+| Bootloader offset | 32KiB bootloader | 32KiB bootloader |
+| Clock Reference | 12 MHz crystal | 8 MHz crystal |
 '''
 
 [[block]]
@@ -190,7 +222,47 @@ translate = '''
 '''
 
 [[block]]
-key = "b9cc461ba9a85751"
+key = "1a9c4d2a553927d4"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="octopus-f446-flash-method">
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a}}
+    {{1a9c4d2a553927d4-6687c26f39abc453}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="octopus-f446-flash-method">
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a}}
+    {{1a9c4d2a553927d4-6687c26f39abc453}}
+</Tabs>
+'''
+
+[[block]]
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="microsd" label="microSD 卡" default>
+
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a-b9cc461ba9a85751}}
+
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="microsd" label="microSD card" default>
+
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a-b9cc461ba9a85751}}
+
+    {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-b9cc461ba9a85751"
 type = "paragraph"
 origin = '''
 若读卡器连接的是另一台电脑，请先通过 SFTP 将上位机上的 `~/klipper/out/klipper.bin` 下载到该电脑。
@@ -200,33 +272,33 @@ If the card reader is connected to a different computer, use SFTP to download `~
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7"
 type = "list"
 composite = true
 origin = '''
-{{e27bd49c3f42b8b7-1afe72d68e09b021}}
-{{e27bd49c3f42b8b7-a7bc40dd9b9020f6}}
-{{e27bd49c3f42b8b7-d8f587f8c2905b4a}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a}}
 '''
 translate = '''
-{{e27bd49c3f42b8b7-1afe72d68e09b021}}
-{{e27bd49c3f42b8b7-a7bc40dd9b9020f6}}
-{{e27bd49c3f42b8b7-d8f587f8c2905b4a}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6}}
+{{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a}}
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-1afe72d68e09b021"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021"
 type = "listItem"
 composite = true
 origin = '''
-1. {{e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d}}
+1. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d}}
 '''
 translate = '''
-1. {{e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d}}
+1. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d}}
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-1afe72d68e09b021-b630b069e131e68d"
 type = "paragraph"
 origin = '''
 将 `klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。确认文件名没有重复的扩展名。
@@ -236,18 +308,18 @@ Copy `klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.b
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-a7bc40dd9b9020f6"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6"
 type = "listItem"
 composite = true
 origin = '''
-2. {{e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9}}
+2. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9}}
 '''
 translate = '''
-2. {{e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9}}
+2. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9}}
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-a7bc40dd9b9020f6-5e3653085b0daeb9"
 type = "paragraph"
 origin = '''
 主板断电后插入卡，确认 BOOT 未短接且未按下，重新上电并等待更新完成。
@@ -257,18 +329,18 @@ Power off the board, insert the card and leave BOOT open or released. Power on a
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-d8f587f8c2905b4a"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a"
 type = "listItem"
 composite = true
 origin = '''
-3. {{e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0}}
+3. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0}}
 '''
 translate = '''
-3. {{e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0}}
+3. {{1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0}}
 '''
 
 [[block]]
-key = "e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0"
+key = "1a9c4d2a553927d4-66f910f7a2a95c3a-e27bd49c3f42b8b7-d8f587f8c2905b4a-b9dd10465e3a82f0"
 type = "paragraph"
 origin = '''
 断电取卡，确认文件已改名为 `FIRMWARE.CUR`。若文件名未变，检查卡格式，文件名和引导程序偏移量。
@@ -278,17 +350,38 @@ Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchange
 '''
 
 [[block]]
-key = "2191c4a025dad236"
-type = "heading"
+key = "1a9c4d2a553927d4-6687c26f39abc453"
+type = "tabItem"
+composite = true
 origin = '''
-### 通过 DFU 写入
+<TabItem value="usb-dfu" label="USB DFU">
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-800e228472bf7c8d}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-57b0c63cecc9ba8d}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-8318a90d06f6ca4e}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-f162d41cbe2cbd6e}}
+
+</TabItem>
 '''
 translate = '''
-### Flashing via DFU
+<TabItem value="usb-dfu" label="USB DFU">
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-800e228472bf7c8d}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-57b0c63cecc9ba8d}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-8318a90d06f6ca4e}}
+
+    {{1a9c4d2a553927d4-6687c26f39abc453-f162d41cbe2cbd6e}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "800e228472bf7c8d"
+key = "1a9c4d2a553927d4-6687c26f39abc453-800e228472bf7c8d"
 type = "paragraph"
 origin = '''
 已安装出厂引导程序且需要通过 USB 更新时，沿用上表偏移量。断电后断开加热负载，按板上标识设置 USB 供电跳线。使用 BOOT 跳线的主板，短接 BOOT 后连接 USB 数据线并复位。使用 BOOT 按键的主板，连接 USB 后按住 BOOT，按一下 RESET，再松开 BOOT。
@@ -298,7 +391,7 @@ For a USB update with the factory bootloader, keep the offset listed above. With
 '''
 
 [[block]]
-key = "57b0c63cecc9ba8d"
+key = "1a9c4d2a553927d4-6687c26f39abc453-57b0c63cecc9ba8d"
 type = "paragraph"
 origin = '''
 运行 `lsusb`，确认只有目标主板显示为 `0483:df11`，再在同一 Klipper 目录执行以下命令。
@@ -308,7 +401,7 @@ Run `lsusb`. Only proceed if the target board is the only device listed as `0483
 '''
 
 [[block]]
-key = "8318a90d06f6ca4e"
+key = "1a9c4d2a553927d4-6687c26f39abc453-8318a90d06f6ca4e"
 type = "code"
 origin = '''
 ```bash
@@ -322,7 +415,7 @@ make flash FLASH_DEVICE=0483:df11
 '''
 
 [[block]]
-key = "f162d41cbe2cbd6e"
+key = "1a9c4d2a553927d4-6687c26f39abc453-f162d41cbe2cbd6e"
 type = "paragraph"
 origin = '''
 写入后断开 USB，移除已安装的 BOOT 跳线并恢复供电跳线。核对配置后再接回负载。

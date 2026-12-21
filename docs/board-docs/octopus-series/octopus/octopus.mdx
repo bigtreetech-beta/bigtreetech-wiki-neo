@@ -1,0 +1,38 @@
+---
+sidebar_position: 1
+description: Octopus
+---
+
+# Octopus
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/octopus-title.webp').default} width="42%" class="right-image"/>
+
+## 产品简介
+
+Octopus 标准版有 8 路电机驱动和 4 路热端加热输出。先核对主板丝印。标有 Pro 的主板请使用 [Octopus Pro](../octopus-pro/octopus-pro.md) 文档。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32F446 / STM32F429 |
+| 外形尺寸 | 160 mm $\times$ 100 mm |
+| 安装孔距 | 150 mm $\times$ 90 mm |
+| 电源输入 | DC 24 V |
+| 电机驱动 | 8 个插槽，MOTOR2 的两个接口共用驱动 |
+| 热床 | 建议低于 300 W，更大负载使用外置功率模块 |
+| 温度输入 | TB 和 T0 至 T3 |
+| 风扇 | 6 路 PWM，2 路常开 |
+| 扩展接口 | USB-C / CAN / SPI / UART / I2C / EXP1 / EXP2 |
+
+<DocCardList />

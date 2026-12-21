@@ -1,0 +1,38 @@
+---
+sidebar_position: 1
+description: Octopus
+---
+
+# Octopus
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-title.webp').default} width="42%" class="right-image"/>
+
+## Overview
+
+The standard Octopus has eight stepper drivers and four hotend heater outputs. Check the board label first. If it says Pro, use the [Octopus Pro guide](../octopus-pro/octopus-pro.md).
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | STM32F446 / STM32F429 |
+| Dimensions | 160 mm $\times$ 100 mm |
+| Mounting hole spacing | 150 mm $\times$ 90 mm |
+| Power input | DC 24 V |
+| Stepper drivers | 8 sockets, with one driver shared by both MOTOR2 connectors |
+| Heated bed | Below 300 W recommended. Use an external power module for larger loads. |
+| Temperature inputs | TB and T0 through T3 |
+| Fans | 6 PWM, 2 always on |
+| Expansion | USB-C / CAN / SPI / UART / I2C / EXP1 / EXP2 |
+
+<DocCardList />

@@ -1,0 +1,1034 @@
+[metadata]
+
+[[block]]
+key = "b12ed38c3744dd7f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: SKRat 硬件功能
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: SKRat Hardware
+---
+'''
+
+[[block]]
+key = "3a1881602a26d67c"
+type = "heading"
+origin = '''
+# SKRat 硬件功能
+'''
+translate = '''
+# SKRat Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "648c463500c4025a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{648c463500c4025a-01e5c45a16054fb7}}
+
+:::
+'''
+
+[[block]]
+key = "648c463500c4025a-01e5c45a16054fb7"
+type = "paragraph"
+origin = '''
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+'''
+translate = '''
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "41e17c0461e7d8a5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "e4d299414ab886b2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-interfaces.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('./img/skrat-interfaces.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "16103d88151eaa38"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "6006317f125599e7"
+type = "heading"
+origin = '''
+## 供电与指示灯
+'''
+translate = '''
+## Power and LEDs
+'''
+
+[[block]]
+key = "410dbaa98b9bf3e2"
+type = "paragraph"
+origin = '''
+仅通过 USB 供电时短接 USB_5V。Power 红灯常亮表示主板已供电。D10 指示热床输出，D3 和 D6 分别指示 HE0 和 HE1 输出。
+'''
+translate = '''
+Fit USB_5V for USB power alone. The red Power LED stays on when the board has power. D10 indicates bed output. D3 and D6 indicate HE0 and HE1 respectively.
+'''
+
+[[block]]
+key = "3352e5df22487c0b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-usb-power.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-usb-power.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "70dc04c89f4bfa7f"
+type = "heading"
+origin = '''
+### 进入 DFU 模式
+'''
+translate = '''
+### Entering DFU mode
+'''
+
+[[block]]
+key = "e56d81a172b09abe"
+type = "paragraph"
+origin = '''
+常规更新使用 microSD 卡。需要进入 DFU 时，断开加热负载，按住 BOOT 再上电，随后松开按键并通过 USB-C 连接电脑。
+'''
+translate = '''
+Use a microSD card for normal updates. To enter DFU, disconnect heaters, hold BOOT while powering on, then release it and connect the board to a computer via USB-C.
+'''
+
+[[block]]
+key = "3bac4e6ddc82e903"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-dfu.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-dfu.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "01132fe98daf8ec4"
+type = "heading"
+origin = '''
+## 步进驱动配置
+'''
+translate = '''
+## Stepper driver setup
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skrat-driver-mode">
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a}}
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0}}
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skrat-driver-mode">
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a}}
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0}}
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7}}
+</Tabs>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="uart" label="UART" default>
+
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-614bc603ae9fe3e8}}
+
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-99eeeb5c1d748c86}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="uart" label="UART" default>
+
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-614bc603ae9fe3e8}}
+
+    {{9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-99eeeb5c1d748c86}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-614bc603ae9fe3e8"
+type = "paragraph"
+origin = '''
+TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+'''
+translate = '''
+Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-6d6a8ef0f92b1d9a-99eeeb5c1d748c86"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-uart.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-uart.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-a50d0cdff6f98ea0"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="spi" label="SPI">
+
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-aaad6cad5e3b8a9a}}
+
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-e2e39a698b97d9ba}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="spi" label="SPI">
+
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-aaad6cad5e3b8a9a}}
+
+    {{9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-e2e39a698b97d9ba}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-aaad6cad5e3b8a9a"
+type = "paragraph"
+origin = '''
+TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+'''
+translate = '''
+For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-a50d0cdff6f98ea0-e2e39a698b97d9ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-spi.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-spi.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-0aa21dd28f14c5f7"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-3258d9c79334aefa}}
+
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-2a9eeb4d6b79e31c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="step-dir" label="STEP/DIR">
+
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-3258d9c79334aefa}}
+
+    {{9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-2a9eeb4d6b79e31c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-3258d9c79334aefa"
+type = "paragraph"
+origin = '''
+按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。
+'''
+translate = '''
+Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers.
+'''
+
+[[block]]
+key = "9a6b0a3c41d6d0cd-0aa21dd28f14c5f7-2a9eeb4d6b79e31c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-step-dir.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-step-dir.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "00cb30c4121be4fa"
+type = "heading"
+origin = '''
+### 无感归零
+'''
+translate = '''
+### Sensorless homing
+'''
+
+[[block]]
+key = "5547d14cd12519f4"
+type = "paragraph"
+origin = '''
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+'''
+translate = '''
+For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
+'''
+
+[[block]]
+key = "21806c61163a3391"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-diag.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-diag.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "aa78311a55bc0378"
+type = "heading"
+origin = '''
+## 风扇电压与接线
+'''
+translate = '''
+## Fan voltage and wiring
+'''
+
+[[block]]
+key = "ba8b86a36d726e4d"
+type = "paragraph"
+origin = '''
+每个接口可独立选择电压。只按图横向短接同一组引脚。禁止纵向短接下图红框中的引脚，否则会损坏主板。
+'''
+translate = '''
+Select the voltage independently for each connector. Bridge only the horizontal pair shown for the desired voltage. Never bridge the pins in the red boxes below vertically. Doing so can damage the board.
+'''
+
+[[block]]
+key = "5134d1dbc657e035"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-warning.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-warning.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skrat-fan-voltage">
+    {{49627f8dcdc56c17-928da3585b54a006}}
+    {{49627f8dcdc56c17-3c948a1a41781e3c}}
+    {{49627f8dcdc56c17-343177c8de7cbf66}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skrat-fan-voltage">
+    {{49627f8dcdc56c17-928da3585b54a006}}
+    {{49627f8dcdc56c17-3c948a1a41781e3c}}
+    {{49627f8dcdc56c17-343177c8de7cbf66}}
+</Tabs>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-928da3585b54a006"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vin" label="VIN" default>
+
+    {{49627f8dcdc56c17-928da3585b54a006-134a37ff1f91d015}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vin" label="VIN" default>
+
+    {{49627f8dcdc56c17-928da3585b54a006-134a37ff1f91d015}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-928da3585b54a006-134a37ff1f91d015"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-vin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-vin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-3c948a1a41781e3c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="12v" label="12 V">
+
+    {{49627f8dcdc56c17-3c948a1a41781e3c-c2b901df9b252f14}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="12v" label="12 V">
+
+    {{49627f8dcdc56c17-3c948a1a41781e3c-c2b901df9b252f14}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-3c948a1a41781e3c-c2b901df9b252f14"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-12v.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-12v.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-343177c8de7cbf66"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="5v" label="5 V">
+
+    {{49627f8dcdc56c17-343177c8de7cbf66-2bb570fa3321c286}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="5v" label="5 V">
+
+    {{49627f8dcdc56c17-343177c8de7cbf66-2bb570fa3321c286}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49627f8dcdc56c17-343177c8de7cbf66-2bb570fa3321c286"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-5v.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-5v.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b011320a800173dc"
+type = "heading"
+origin = '''
+### 风扇接线
+'''
+translate = '''
+### Fan wiring
+'''
+
+[[block]]
+key = "c58db5b7f3c35500"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skrat-fan-wiring">
+    {{c58db5b7f3c35500-ae43a58fb3574f34}}
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skrat-fan-wiring">
+    {{c58db5b7f3c35500-ae43a58fb3574f34}}
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2}}
+</Tabs>
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-ae43a58fb3574f34"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="two-wire" label="两线风扇" default>
+
+    {{c58db5b7f3c35500-ae43a58fb3574f34-0ad4c9a85e36116d}}
+
+    {{c58db5b7f3c35500-ae43a58fb3574f34-66fc266e6b13824b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="two-wire" label="Two-wire fans" default>
+
+    {{c58db5b7f3c35500-ae43a58fb3574f34-0ad4c9a85e36116d}}
+
+    {{c58db5b7f3c35500-ae43a58fb3574f34-66fc266e6b13824b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-ae43a58fb3574f34-0ad4c9a85e36116d"
+type = "paragraph"
+origin = '''
+FAN0 至 FAN3 可控，MFAN 常开。
+'''
+translate = '''
+FAN0 through FAN3 are switched outputs. MFAN is always on.
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-ae43a58fb3574f34-66fc266e6b13824b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-2pin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-2pin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-2eb2ce5cfbef4bd2"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="four-wire" label="四线风扇">
+
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2-70d64810cbc24f81}}
+
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2-bb739b243d3d0901}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="four-wire" label="Four-wire fans">
+
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2-70d64810cbc24f81}}
+
+    {{c58db5b7f3c35500-2eb2ce5cfbef4bd2-bb739b243d3d0901}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-2eb2ce5cfbef4bd2-70d64810cbc24f81"
+type = "paragraph"
+origin = '''
+连接 Four-Wire FAN0 或 FAN1，按引脚图核对电源，转速反馈和 PWM 信号。
+'''
+translate = '''
+Use Four-Wire FAN0 or FAN1. Check the supply, tachometer and PWM pins against the pinout.
+'''
+
+[[block]]
+key = "c58db5b7f3c35500-2eb2ce5cfbef4bd2-bb739b243d3d0901"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-fan-4pin.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-fan-4pin.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "09a4b02ff6c3ffb7"
+type = "heading"
+origin = '''
+## 接近开关
+'''
+translate = '''
+## Proximity sensor
+'''
+
+[[block]]
+key = "3572209e7b922b13"
+type = "paragraph"
+origin = '''
+按传感器额定电压选择 VIN，12 V 或 5 V。下图三个红框分别对应三种电压，只能在其中一组竖向插入一个跳帽。
+'''
+translate = '''
+Select VIN, 12 V or 5 V to match the sensor rating. Each red box marks one voltage option. Fit a single jumper vertically across only the selected pair.
+'''
+
+[[block]]
+key = "752c0f5cf089adf2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-probe-voltage.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-voltage.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "047e1409bf514292"
+type = "heading"
+origin = '''
+### 传感器类型
+'''
+translate = '''
+### Sensor type
+'''
+
+[[block]]
+key = "03376154d333f2ba"
+type = "paragraph"
+origin = '''
+PNP 型拔掉类型跳帽，NPN 型装上跳帽。下图标出了类型跳帽的位置。
+'''
+translate = '''
+Remove the type jumper for PNP or fit it for NPN. The image shows the type jumper location.
+'''
+
+[[block]]
+key = "ac538b6422bc18d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-probe-type.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-type.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8d0e6dab3b92cc1d"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{8d0e6dab3b92cc1d-2bcedc2bac01ac54}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{8d0e6dab3b92cc1d-2bcedc2bac01ac54}}
+
+:::
+'''
+
+[[block]]
+key = "8d0e6dab3b92cc1d-2bcedc2bac01ac54"
+type = "paragraph"
+origin = '''
+下图是错误示例。横向短接任意两个电压选择引脚会损坏主板。
+'''
+translate = '''
+The image below shows an incorrect connection. Bridging any two voltage selection pins horizontally will damage the board.
+'''
+
+[[block]]
+key = "9c4eea01155ffbf9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-probe-warning.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-probe-warning.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "9104b9a7a2459ae3"
+type = "heading"
+origin = '''
+### 接近开关接线
+'''
+translate = '''
+### Proximity switch wiring
+'''
+
+[[block]]
+key = "c0f2bef6da2f6351"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-proximity.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-proximity.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "cf1f7136654c383e"
+type = "heading"
+origin = '''
+## 温度传感器
+'''
+translate = '''
+## Temperature sensors
+'''
+
+[[block]]
+key = "252061d551b5a188"
+type = "paragraph"
+origin = '''
+100 $\mathrm{k}\Omega$ NTC 接 THB 或 TH0 至 TH3。TH0 至 TH3 使用 4.7 $\mathrm{k}\Omega$ 上拉电阻。
+'''
+translate = '''
+Connect a 100 $\mathrm{k}\Omega$ NTC to THB or TH0 through TH3. TH0 through TH3 use 4.7 $\mathrm{k}\Omega$ pull-ups.
+'''
+
+[[block]]
+key = "a61540afa3d3ebbe"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-ntc.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-ntc.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "164fd9144df51264"
+type = "heading"
+origin = '''
+### PT100 / PT1000
+'''
+translate = '''
+### PT100 / PT1000
+'''
+
+[[block]]
+key = "b8d17fed34ce2dbb"
+type = "paragraph"
+origin = '''
+断电后，将传感器接到图中红框内的 MAX31865 接口。按下表设置拨码开关 1 至 4，确保固件中的传感器类型和线数与接线一致。
+'''
+translate = '''
+Power off the board and connect the sensor to the MAX31865 port outlined in red. Set DIP switches 1 through 4 as shown in the table. Match the sensor type and wire count in firmware to the actual wiring.
+'''
+
+[[block]]
+key = "89ce526eb74ca45f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-max31865.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-max31865.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "8e7c21b5a2e61ad1"
+type = "table"
+origin = '''
+| 传感器 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| 2 线 PT100 | ON | ON | ON | OFF |
+| 2 线 PT1000 | ON | ON | OFF | ON |
+| 4 线 PT100 | OFF | OFF | ON | OFF |
+| 4 线 PT1000 | OFF | OFF | OFF | ON |
+'''
+translate = '''
+| Sensor | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| 2-wire PT100 | ON | ON | ON | OFF |
+| 2-wire PT1000 | ON | ON | OFF | ON |
+| 4-wire PT100 | OFF | OFF | ON | OFF |
+| 4-wire PT1000 | OFF | OFF | OFF | ON |
+'''
+
+[[block]]
+key = "d2ab8016438f056d"
+type = "heading"
+origin = '''
+## CAN 总线
+'''
+translate = '''
+## CAN bus
+'''
+
+[[block]]
+key = "df79d86b6e0a7367"
+type = "paragraph"
+origin = '''
+CAN 接口的供电电压等于主板输入电压。确认外设支持该电压后再连接。CANH 接 CANH，CANL 接 CANL，总线两端各接一个 120 $\Omega$ 终端电阻。
+'''
+translate = '''
+The CAN connector supplies the board input voltage. Check the peripheral rating before connecting it. Match CANH and CANL at both ends and fit one 120 $\Omega$ terminator at each end of the bus.
+'''
+
+[[block]]
+key = "a838d62e58c8bb52"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-can.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-can.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "cd7555df28fe4a26"
+type = "heading"
+origin = '''
+## 外设接线
+'''
+translate = '''
+## Peripheral wiring
+'''
+
+[[block]]
+key = "6a6eb5c4088aa8bf"
+type = "heading"
+origin = '''
+### 自动关机模块 Relay V1.2
+'''
+translate = '''
+### Relay V1.2 power-off module
+'''
+
+[[block]]
+key = "ae8e67f12fc8ca4a"
+type = "paragraph"
+origin = '''
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+'''
+translate = '''
+Disconnect mains power before wiring the relay. Its input can remain live after the board shuts down.
+'''
+
+[[block]]
+key = "2e87c7bde461b927"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-relay.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-relay.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b9dc8260e2e5252c"
+type = "heading"
+origin = '''
+### 断电续打模块 UPS 24V V1.0
+'''
+translate = '''
+### UPS 24V V1.0 power loss recovery module
+'''
+
+[[block]]
+key = "80d75440884cc6af"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-ups.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-ups.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "daf49e1762f8f157"
+type = "heading"
+origin = '''
+### NeoPixel 灯带
+'''
+translate = '''
+### NeoPixel strip
+'''
+
+[[block]]
+key = "3cdfc6f6b1b317e6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-neopixel.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-neopixel.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "71790fc35f3e9f03"
+type = "heading"
+origin = '''
+### BLTouch
+'''
+translate = '''
+### BLTouch
+'''
+
+[[block]]
+key = "96b4c73d709a66d9"
+type = "paragraph"
+origin = '''
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+'''
+translate = '''
+Check all five wires by signal name. If you use the dedicated probe port, select its input pin in firmware.
+'''
+
+[[block]]
+key = "b8879982bb0c629b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-bltouch.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-bltouch.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "43349304617d5f61"
+type = "heading"
+origin = '''
+### 断料检测
+'''
+translate = '''
+### Filament sensor
+'''
+
+[[block]]
+key = "4654cd2f5591642a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-filament.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-filament.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "36b6c352de81de11"
+type = "heading"
+origin = '''
+### LCD 显示屏
+'''
+translate = '''
+### LCD display
+'''
+
+[[block]]
+key = "36b455c39244df90"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-lcd.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-lcd.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "afb6887b2c2d3a0a"
+type = "heading"
+origin = '''
+### SPI / I2C / UART 扩展
+'''
+translate = '''
+### SPI / I2C / UART expansion
+'''
+
+[[block]]
+key = "2de9e10b52cd9ea8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-expansion.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-expansion.webp').default} width="80%"/>
+'''

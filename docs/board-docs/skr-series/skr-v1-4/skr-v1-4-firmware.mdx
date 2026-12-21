@@ -1,0 +1,48 @@
+---
+sidebar_position: 3
+description: SKR V1.4 固件配置
+---
+
+# SKR V1.4 固件配置
+
+核对主板版本和主控丝印，选择 Klipper 或 Marlin。使用下方参数，按 [SKR 系列固件编译与写入](../skr-firmware-setup.mdx) 完成更新和首次检查。
+
+## Klipper 编译参数
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | LPC176x |
+| Processor model (V1.4) | lpc1768 (100 MHz) |
+| Processor model (V1.4 Turbo) | lpc1769 (120 MHz) |
+| Bootloader offset | 16KiB bootloader |
+| Communication interface | USB |
+
+## Klipper 引脚
+
+以下为 Klipper 配置示例。`!` 表示反相，`^` 表示启用上拉。只复制所需的配置段，按实际接线和机型核对电机方向，驱动电流，限位逻辑，行程，传感器类型和 PID 参数。
+
+| 接口 | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | P2.2 | P2.6 | !P2.1 | P1.10 |
+| Y | P0.19 | P0.20 | !P2.8 | P1.9 |
+| Z | P0.22 | !P2.11 | !P0.21 | P1.8 |
+| E0 | P2.13 | !P0.11 | !P2.12 | P1.4 |
+| E1 | P1.15 | P1.14 | !P1.16 | P1.1 |
+
+| 功能 | 引脚 |
+| --- | --- |
+| X / Y / Z 限位 | `!P1.29 / !P1.28 / !P1.27` |
+| 热端加热输出 | P2.7 / P2.4 |
+| 热端温度输入 | P0.24 / P0.23 |
+| 热床加热 / 温度输入 | P2.5 / P0.25 |
+| FAN0 | P2.3 |
+| BLTouch (control / sensor) | P2.0 / P0.10 |
+
+[查看 Klipper 配置示例](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-v1.4.cfg)
+
+## Marlin 编译参数
+
+| 版本或主控 | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.4 | `BOARD_BTT_SKR_V1_4` | `LPC1768` |
+| V1.4 Turbo | `BOARD_BTT_SKR_V1_4_TURBO` | `LPC1769` |

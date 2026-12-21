@@ -1,0 +1,872 @@
+[metadata]
+
+[[block]]
+key = "db81500cb37a831e"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 11
+description: SKR 系列固件编译与写入
+---
+'''
+translate = '''
+---
+sidebar_position: 11
+description: SKR Series Firmware Build and Flashing
+---
+'''
+
+[[block]]
+key = "17364bb13e97430a"
+type = "heading"
+origin = '''
+# SKR 系列固件编译与写入
+'''
+translate = '''
+# SKR Series Firmware Build and Flashing
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "b04f41c21567cb9b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{b04f41c21567cb9b-b0097ec93dfcab17}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{b04f41c21567cb9b-b0097ec93dfcab17}}
+
+:::
+'''
+
+[[block]]
+key = "b04f41c21567cb9b-b0097ec93dfcab17"
+type = "paragraph"
+origin = '''
+以下步骤适用于保留出厂引导程序的主板。已安装 Katapult 或其他引导程序时，请沿用安装时的偏移量和更新方式。更新前备份打印机配置，断电并断开加热负载。
+'''
+translate = '''
+These steps assume the factory bootloader. If you installed Katapult or another bootloader, keep its offset and update method. Back up the printer configuration, switch off power and disconnect heaters before updating.
+'''
+
+[[block]]
+key = "e513ee2d754234ae"
+type = "heading"
+origin = '''
+## 编译固件
+'''
+translate = '''
+## Build the firmware
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skr-firmware" queryString="firmware">
+    {{d205ad55c11f1ea2-5a930349ae956f34}}
+    {{d205ad55c11f1ea2-cccc8c5971b82736}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skr-firmware" queryString="firmware">
+    {{d205ad55c11f1ea2-5a930349ae956f34}}
+    {{d205ad55c11f1ea2-cccc8c5971b82736}}
+</Tabs>
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-044c8ed9b489cd27}}
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-99621ed34a99aec7}}
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-044c8ed9b489cd27}}
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-99621ed34a99aec7}}
+
+    {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-044c8ed9b489cd27"
+type = "paragraph"
+origin = '''
+通过 SSH 登录已安装 Klipper 的上位机，执行以下命令。
+'''
+translate = '''
+Connect to the Klipper host over SSH and run these commands.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e"
+type = "list"
+composite = true
+origin = '''
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c}}
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b}}
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921}}
+'''
+translate = '''
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c}}
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b}}
+{{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c-ac45b5f4680f662d}}
+'''
+translate = '''
+1. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c-ac45b5f4680f662d}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-33948b4d05a5619c-ac45b5f4680f662d"
+type = "paragraph"
+origin = '''
+按产品固件页选择芯片架构和处理器。启用 `Enable extra low-level configuration options` 后，核对引导程序偏移量，时钟和通信接口。
+'''
+translate = '''
+Select the architecture and processor listed on the board firmware page. Enable `Enable extra low-level configuration options` and check the bootloader offset, clock and communication interface.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b-6499e0114780241f}}
+'''
+translate = '''
+2. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b-6499e0114780241f}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-8eb2b8547c8ae47b-6499e0114780241f"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存。运行 `make`，确认生成 `~/klipper/out/klipper.bin`。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save. Run `make` and check that `~/klipper/out/klipper.bin` was created.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921-f92a5d4949608113}}
+'''
+translate = '''
+3. {{d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921-f92a5d4949608113}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-5a930349ae956f34-932808c49713429e-3945a0a5aadff921-f92a5d4949608113"
+type = "paragraph"
+origin = '''
+若读卡器连接的是另一台电脑，通过 SFTP 将该文件下载到该电脑。
+'''
+translate = '''
+If the card reader is on another computer, download the file to that computer over SFTP.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-0cf773a545c0128b}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-f4dcf081c68e99dd}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-f14fb65a2846c657}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-d8f6ada07038496a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-0cf773a545c0128b}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-f4dcf081c68e99dd}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-f14fb65a2846c657}}
+
+    {{d205ad55c11f1ea2-cccc8c5971b82736-d8f6ada07038496a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-0cf773a545c0128b"
+type = "paragraph"
+origin = '''
+各主板固件页的 Marlin 参数以 2.1.3 为准。使用其他版本时，请先核对主板支持情况和编译环境名称。
+'''
+translate = '''
+The Marlin settings on the board firmware pages are for Marlin 2.1.3. If you use a different version, check board support and the build environment name first.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-f4dcf081c68e99dd"
+type = "paragraph"
+origin = '''
+安装 VS Code 和 PlatformIO IDE 扩展。下载 [Marlin](https://marlinfw.org/meta/download/) 并打开包含 `platformio.ini` 的项目根目录。使用与源码版本一致的打印机配置。
+'''
+translate = '''
+Install VS Code and the PlatformIO IDE extension. Download [Marlin](https://marlinfw.org/meta/download/) and open the project root containing `platformio.ini`. Use printer configuration files that match the source version.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7"
+type = "list"
+composite = true
+origin = '''
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04}}
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5}}
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097}}
+'''
+translate = '''
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04}}
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5}}
+{{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04-1d599a211b20272e}}
+'''
+translate = '''
+1. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04-1d599a211b20272e}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-80d82ff289211e04-1d599a211b20272e"
+type = "paragraph"
+origin = '''
+在 `Marlin/Configuration.h` 中设置 `MOTHERBOARD`。在 `platformio.ini` 中设置 `default_envs`。两项都要与产品固件页的板号和主控对应。
+'''
+translate = '''
+Set `MOTHERBOARD` in `Marlin/Configuration.h` and `default_envs` in `platformio.ini`. Match both to your board revision and MCU on the product firmware page.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5-dfa4d6cd46e2905a}}
+'''
+translate = '''
+2. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5-dfa4d6cd46e2905a}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-8f2714cd3273d1b5-dfa4d6cd46e2905a"
+type = "paragraph"
+origin = '''
+核对 `X_DRIVER_TYPE` 等驱动型号，限位逻辑，运动范围和轴方向。按实际传感器和上拉电阻配置 `TEMP_SENSOR_0` 和 `TEMP_SENSOR_BED`，保留热失控保护。
+'''
+translate = '''
+Check driver types such as `X_DRIVER_TYPE`, endstop logic, travel and axis directions. Set `TEMP_SENSOR_0` and `TEMP_SENSOR_BED` for the installed sensors and pull-ups. Keep thermal protection enabled.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097-96cd4c903438971f}}
+'''
+translate = '''
+3. {{d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097-96cd4c903438971f}}
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d6876641e96117b7-740950fb450b8097-96cd4c903438971f"
+type = "paragraph"
+origin = '''
+在 PlatformIO 中选择对应环境并运行 `Build`。编译成功后，在 `.pio/build/` 下对应的环境目录中找到 `firmware.bin`。
+'''
+translate = '''
+Run `Build` for the selected PlatformIO environment. Find `firmware.bin` in its environment directory under `.pio/build/`.
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-f14fb65a2846c657"
+type = "paragraph"
+origin = '''
+**按需启用的功能**
+'''
+translate = '''
+**Optional features**
+'''
+
+[[block]]
+key = "d205ad55c11f1ea2-cccc8c5971b82736-d8f6ada07038496a"
+type = "table"
+origin = '''
+| 功能 | 设置 |
+| --- | --- |
+| 无感归零 | 核对 DIAG 接线，在 `Configuration_adv.h` 中启用 `SENSORLESS_HOMING` 并逐轴调节灵敏度。 |
+| BLTouch 探针 | 启用 `BLTOUCH`，设置探针偏移和安全归零位置。 |
+| 断料检测 | 启用 `FILAMENT_RUNOUT_SENSOR`。按传感器输出设置 `FIL_RUNOUT_STATE`。使用运动传感器时再启用 `FILAMENT_MOTION_SENSOR`。 |
+| 电源控制 | 继电器使用 `PSU_CONTROL`。断电续打使用 `POWER_LOSS_RECOVERY`。先核对接口和有效电平。 |
+| 灯带 | 启用 `NEOPIXEL_LED`，设置 `NEOPIXEL_TYPE` 和 `NEOPIXEL_PIXELS`。 |
+'''
+translate = '''
+| Feature | Settings |
+| --- | --- |
+| Sensorless homing | Check DIAG wiring, enable `SENSORLESS_HOMING` in `Configuration_adv.h` and tune sensitivity per axis. |
+| BLTouch probe | Enable `BLTOUCH` and set probe offsets and a safe homing position. |
+| Filament detection | Enable `FILAMENT_RUNOUT_SENSOR`. Match `FIL_RUNOUT_STATE` to the sensor output. Enable `FILAMENT_MOTION_SENSOR` for a motion sensor. |
+| Power control | Use `PSU_CONTROL` for the relay and `POWER_LOSS_RECOVERY` for print recovery. Verify the connector and active level first. |
+| LED strip | Enable `NEOPIXEL_LED` and set `NEOPIXEL_TYPE` and `NEOPIXEL_PIXELS`. |
+'''
+
+[[block]]
+key = "69853eed6c168d23"
+type = "heading"
+origin = '''
+## 通过 microSD 卡写入
+'''
+translate = '''
+## Flash from a microSD card
+'''
+
+[[block]]
+key = "ac92b76d1b50141d"
+type = "list"
+composite = true
+origin = '''
+{{ac92b76d1b50141d-19d15834c29159bc}}
+{{ac92b76d1b50141d-30f001656a677d40}}
+{{ac92b76d1b50141d-1eb019c56f5dbc55}}
+'''
+translate = '''
+{{ac92b76d1b50141d-19d15834c29159bc}}
+{{ac92b76d1b50141d-30f001656a677d40}}
+{{ac92b76d1b50141d-1eb019c56f5dbc55}}
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-19d15834c29159bc"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ac92b76d1b50141d-19d15834c29159bc-b4ab47fed17e6922}}
+'''
+translate = '''
+1. {{ac92b76d1b50141d-19d15834c29159bc-b4ab47fed17e6922}}
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-19d15834c29159bc-b4ab47fed17e6922"
+type = "paragraph"
+origin = '''
+备份卡内数据，使用 FAT32 格式的 microSD 卡。将选定的固件复制到卡的根目录，文件名为 `firmware.bin`。检查是否多了一层 `.bin` 扩展名。
+'''
+translate = '''
+Back up the card and use a FAT32 microSD card. Copy the selected firmware to the root as `firmware.bin`. Check that the extension appears only once.
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-30f001656a677d40"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ac92b76d1b50141d-30f001656a677d40-31e810d4e908ad6c}}
+'''
+translate = '''
+2. {{ac92b76d1b50141d-30f001656a677d40-31e810d4e908ad6c}}
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-30f001656a677d40-31e810d4e908ad6c"
+type = "paragraph"
+origin = '''
+断开主板电源和 USB，插入卡，重新上电。更新期间不要断电或取卡。
+'''
+translate = '''
+Disconnect board power and USB, insert the card and power up. Leave power and the card connected during the update.
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-1eb019c56f5dbc55"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ac92b76d1b50141d-1eb019c56f5dbc55-62d6e820c47bc590}}
+'''
+translate = '''
+3. {{ac92b76d1b50141d-1eb019c56f5dbc55-62d6e820c47bc590}}
+'''
+
+[[block]]
+key = "ac92b76d1b50141d-1eb019c56f5dbc55-62d6e820c47bc590"
+type = "paragraph"
+origin = '''
+更新完成后断电取卡。检查 `firmware.bin` 是否变为 `FIRMWARE.CUR`。若未改名，检查卡格式，文件名和引导程序偏移量。
+'''
+translate = '''
+Once the update finishes, power off and remove the card. Check that `firmware.bin` was renamed to `FIRMWARE.CUR`. If unchanged, check the format, filename and bootloader offset.
+'''
+
+[[block]]
+key = "9b426c15bb0ed85c"
+type = "heading"
+origin = '''
+## 首次通电检查
+'''
+translate = '''
+## First power-up checks
+'''
+
+[[block]]
+key = "7f708c0e25d86acc"
+type = "paragraph"
+origin = '''
+保持加热负载断开，确认各轴有足够的移动空间。按所用固件完成以下检查。
+'''
+translate = '''
+Leave the heaters disconnected and check that each axis has room to move. Follow the checks for your firmware.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="skr-firmware" queryString="firmware">
+    {{960b7102b0b5ec2f-62932b72f837358f}}
+    {{960b7102b0b5ec2f-b7c8fc0869e99bf0}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="skr-firmware" queryString="firmware">
+    {{960b7102b0b5ec2f-62932b72f837358f}}
+    {{960b7102b0b5ec2f-b7c8fc0869e99bf0}}
+</Tabs>
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{960b7102b0b5ec2f-62932b72f837358f-40a2238e25060155}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-4402f9afa0bb290f}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-a2adcdb610c3f932}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-39743af841dd389a}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-9a6246317146b9df}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{960b7102b0b5ec2f-62932b72f837358f-40a2238e25060155}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-4402f9afa0bb290f}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-a2adcdb610c3f932}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-39743af841dd389a}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-9a6246317146b9df}}
+
+    {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-40a2238e25060155"
+type = "paragraph"
+origin = '''
+**确认 Klipper 连接**
+'''
+translate = '''
+**Verify the Klipper connection**
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-4402f9afa0bb290f"
+type = "paragraph"
+origin = '''
+使用 USB 固件时，用数据线连接上位机并执行以下命令。
+'''
+translate = '''
+For USB firmware, connect the board to the host with a data cable and run the following command.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a2adcdb610c3f932"
+type = "code"
+origin = '''
+```bash
+ls -1 /dev/serial/by-id/*
+```
+'''
+translate = '''
+```bash
+ls -1 /dev/serial/by-id/*
+```
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-39743af841dd389a"
+type = "paragraph"
+origin = '''
+将目标主板的完整路径填入 `printer.cfg` 中 `[mcu]` 的 `serial`。若有多个设备，断开再接入目标主板的 USB，比较两次输出。若找不到设备，检查数据线，供电和编译时选择的通信接口。
+'''
+translate = '''
+Set `serial` in the `[mcu]` section of `printer.cfg` to the full path for your board. If several devices appear, compare the output with and without the target board connected. If none appear, check the cable, power and communication interface selected at build time.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-9a6246317146b9df"
+type = "paragraph"
+origin = '''
+保存 `printer.cfg` 后，在 Klipper 控制台执行 `RESTART`。待 Klipper 重启后，执行 `STATUS`，确认状态为 `Ready` 后再进行以下检查。
+'''
+translate = '''
+Save `printer.cfg` and run `RESTART` in the Klipper console. Once Klipper restarts, run `STATUS`. Continue only when the state is `Ready`.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733"
+type = "list"
+composite = true
+origin = '''
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424}}
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81}}
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80}}
+'''
+translate = '''
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424}}
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81}}
+{{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424"
+type = "listItem"
+composite = true
+origin = '''
+1. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424-fbc45a1642f586f4}}
+'''
+translate = '''
+1. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424-fbc45a1642f586f4}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-5f29e5d630b4c424-fbc45a1642f586f4"
+type = "paragraph"
+origin = '''
+确认喷嘴和热床温度接近室温。若读数异常，先检查传感器类型和引脚。
+'''
+translate = '''
+Check that the nozzle and bed readings are near room temperature. If either reading is incorrect, check the sensor type and pin.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81"
+type = "listItem"
+composite = true
+origin = '''
+2. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81-4c9988600f89004b}}
+'''
+translate = '''
+2. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81-4c9988600f89004b}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-c71cf18ae0e4fa81-4c9988600f89004b"
+type = "paragraph"
+origin = '''
+执行 `QUERY_ENDSTOPS`，逐个触发限位开关并再次查询，确认只有对应限位的状态改变。
+'''
+translate = '''
+Run `QUERY_ENDSTOPS`. Trigger one switch at a time and repeat the query. Only the corresponding endstop should change state.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80"
+type = "listItem"
+composite = true
+origin = '''
+3. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80-e5b595c84abf719d}}
+'''
+translate = '''
+3. {{960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80-e5b595c84abf719d}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-62932b72f837358f-a121e008aadf3733-b294dfeb97d4af80-e5b595c84abf719d"
+type = "paragraph"
+origin = '''
+执行 `STEPPER_BUZZ STEPPER=stepper_x` 测试 X 轴。将轴名依次改为 `stepper_y` 和 `stepper_z`，确认各轴能短距离移动并返回原位。
+'''
+translate = '''
+Run `STEPPER_BUZZ STEPPER=stepper_x` to test X. Repeat with `stepper_y` and `stepper_z`. Each axis should move a short distance and return to its starting position.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36"
+type = "list"
+composite = true
+origin = '''
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126}}
+'''
+translate = '''
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2}}
+{{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4-9d97850b9c5f867f}}
+'''
+translate = '''
+1. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4-9d97850b9c5f867f}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-408b4ba04f879ac4-9d97850b9c5f867f"
+type = "paragraph"
+origin = '''
+发送 `M105`，确认喷嘴和热床温度接近室温。若读数异常，先检查传感器类型和引脚。
+'''
+translate = '''
+Send `M105` and check that the nozzle and bed readings are near room temperature. If either reading is incorrect, check the sensor type and pin.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733"
+type = "listItem"
+composite = true
+origin = '''
+2. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733-a00303de3fb3feee}}
+'''
+translate = '''
+2. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733-a00303de3fb3feee}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-bfbeeea65bdf0733-a00303de3fb3feee"
+type = "paragraph"
+origin = '''
+发送 `M119`。逐个按住机械限位开关并再次查询，确认对应状态从 `open` 变为 `TRIGGERED`，松开后恢复。
+'''
+translate = '''
+Send `M119`. Hold down one mechanical endstop at a time and repeat the query. The corresponding state should change from `open` to `TRIGGERED` and return to `open` when you release the switch.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264"
+type = "listItem"
+composite = true
+origin = '''
+3. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264-74ee6cfffd748930}}
+'''
+translate = '''
+3. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264-74ee6cfffd748930}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-81722580cbccb264-74ee6cfffd748930"
+type = "paragraph"
+origin = '''
+若固件要求先归零，确认限位和归零方向后再归零，不要关闭归零保护。
+'''
+translate = '''
+If the firmware requires homing, check the endstops and homing directions before homing. Keep the homing protection enabled.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2"
+type = "listItem"
+composite = true
+origin = '''
+4. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2-ab2d1239ffb6363a}}
+'''
+translate = '''
+4. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2-ab2d1239ffb6363a}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-a3c8f5dc71508ce2-ab2d1239ffb6363a"
+type = "paragraph"
+origin = '''
+确认各轴正方向至少有 1 mm 的移动空间。发送 `G91` 切换到相对定位，再发送 `G1 X1 F60`。确认 X 轴以 1 mm/s 向正方向移动 1 mm。
+'''
+translate = '''
+Check that each axis has at least 1 mm of travel in the positive direction. Send `G91` for relative positioning, then `G1 X1 F60`. Check that X moves 1 mm in the positive direction at 1 mm/s.
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126"
+type = "listItem"
+composite = true
+origin = '''
+5. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126-4ffc033ef81db714}}
+'''
+translate = '''
+5. {{960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126-4ffc033ef81db714}}
+'''
+
+[[block]]
+key = "960b7102b0b5ec2f-b7c8fc0869e99bf0-b13686eaf5484f36-84a1967e43723126-4ffc033ef81db714"
+type = "paragraph"
+origin = '''
+分别发送 `G1 Y1 F60` 和 `G1 Z1 F60`，逐轴确认方向和距离。发送 `G90` 恢复绝对定位。
+'''
+translate = '''
+Send `G1 Y1 F60` and `G1 Z1 F60` one at a time. Check the direction and distance after each move. Send `G90` to restore absolute positioning.
+'''
+
+[[block]]
+key = "795803278a282b30"
+type = "heading"
+origin = '''
+## 加热测试
+'''
+translate = '''
+## Heater test
+'''
+
+[[block]]
+key = "f4550ce0580a0b68"
+type = "paragraph"
+origin = '''
+确认温度读数和运动正常后，断电接回加热负载。重新上电，分别测试热端和热床，确认只有对应温度上升。若未发送加热指令就升温，或升温位置不符，立即断电。
+'''
+translate = '''
+Once temperatures and motion are correct, power off and reconnect the heaters. Power up and test the hotend and bed separately. Only the intended temperature should rise. Cut power immediately if heating starts without a command or the wrong heater turns on.
+'''

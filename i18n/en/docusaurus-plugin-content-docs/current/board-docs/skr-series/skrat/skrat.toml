@@ -1,0 +1,168 @@
+[metadata]
+
+[[block]]
+key = "87523daccbb8b8ae"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: SKRat
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: SKRat
+---
+'''
+
+[[block]]
+key = "cdeab0c6293bf5a2"
+type = "heading"
+origin = '''
+# SKRat
+'''
+translate = '''
+# SKRat
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "06498455098ae1fb"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{06498455098ae1fb-5e41f49b3f03bfba}}
+
+{{06498455098ae1fb-9c3aaedc83e362c7}}
+
+{{06498455098ae1fb-2890822cac23f341}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{06498455098ae1fb-5e41f49b3f03bfba}}
+
+{{06498455098ae1fb-9c3aaedc83e362c7}}
+
+{{06498455098ae1fb-2890822cac23f341}}
+
+</div>
+'''
+
+[[block]]
+key = "06498455098ae1fb-5e41f49b3f03bfba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/skrat-title.webp').default} width="42%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skrat/img/skrat-title.webp').default} width="42%" class="right-image"/>
+'''
+
+[[block]]
+key = "06498455098ae1fb-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "06498455098ae1fb-2890822cac23f341"
+type = "paragraph"
+origin = '''
+SKRat V1.0 是 BIGTREETECH 与 Rat Rig 合作开发的主板。它支持 CAN 通信，板载 MAX31865 可连接 PT100 或 PT1000。
+'''
+translate = '''
+BIGTREETECH and Rat Rig developed SKRat V1.0 together. The board supports CAN and has an onboard MAX31865 for a PT100 or PT1000 sensor.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "f73bd4975f50da38"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32G0B1VET6 |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.35 mm $\times$ 76.10 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | 5 路驱动，两个 Z 电机接口共用一路驱动 |
+| 温度输入 | 5 路 NTC，1 路 PT100 / PT1000 |
+| 风扇 | 4 路两线可控，1 路常开，2 路四线 PWM |
+| 热床输出 | 最大 10 A，峰值 15 A |
+| 加热棒输出 | 最大 8 A，峰值 10 A |
+| 风扇输出 | 最大 1 A，峰值 1.5 A |
+| 加热棒 + 驱动 + 风扇 | 总电流小于 15 A |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | STM32G0B1VET6 |
+| Dimensions | 109.67 mm $\times$ 84.30 mm |
+| Mounting hole spacing | 101.35 mm $\times$ 76.10 mm |
+| Power input | DC 12–24 V |
+| Stepper drivers | 5 drivers, with one driver shared by the two Z motor connectors |
+| Temperature inputs | 5 NTC inputs and 1 PT100 / PT1000 input |
+| Fans | 4 switched two-wire, 1 always on, 2 four-wire PWM |
+| Bed output | 10 A max, 15 A peak |
+| Heater output | 8 A max, 10 A peak |
+| Fan output | 1 A max, 1.5 A peak |
+| Heaters + drivers + fans | Combined current below 15 A |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

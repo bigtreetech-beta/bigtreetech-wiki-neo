@@ -1,9 +1,16 @@
 ---
 sidebar_position: 10
-description: Octopus Series Firmware (STM32F446)
+description: Octopus Series Firmware (STM32F446 / STM32F429)
 ---
 
-# Octopus Series Firmware (STM32F446)
+# Octopus Series Firmware (STM32F446 / STM32F429)
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
 
 ## Building the Firmware
 
@@ -19,14 +26,14 @@ make menuconfig
 
 Enable `Enable extra low-level configuration options` and match the settings to the marking on the MCU.
 
-| Option | Setting |
-| --- | --- |
-| Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32F446 |
-| Bootloader offset | 32KiB bootloader |
-| Clock Reference | 12 MHz crystal |
+These settings apply only to standard Octopus and Octopus Pro V1.0 / V1.0.1 boards with an STM32F446 or STM32F429.
 
-For an Octopus Pro V1.0 with an STM32F429, select `STM32F429` and `8 MHz crystal`. Keep `32KiB bootloader` for the factory bootloader.
+| Option | STM32F446 | STM32F429 |
+| --- | --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 | STMicroelectronics STM32 |
+| Processor model | STM32F446 | STM32F429 |
+| Bootloader offset | 32KiB bootloader | 32KiB bootloader |
+| Clock Reference | 12 MHz crystal | 8 MHz crystal |
 
 - For a USB serial connection, select `USB (on PA11/PA12)`.
 - To bridge a CAN toolboard over USB, select `USB to CAN bus bridge` with USB on `PA11/PA12` and CAN on `PD0/PD1`. Set a new bus to `1000000` or match every node on an existing bus.
@@ -35,23 +42,30 @@ Press `Q` to exit, press `Y` to save, then run `make`.
 
 ## Flashing the Firmware {/* #flash-firmware */}
 
-If the card reader is connected to a different computer, use SFTP to download `~/klipper/out/klipper.bin` from the Klipper host to that computer first.
+<Tabs groupId="octopus-f446-flash-method">
+    <TabItem value="microsd" label="microSD card" default>
 
-1. Copy `klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
-2. Power off the board, insert the card and leave BOOT open or released. Power on and wait for the update to finish.
-3. Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchanged, check the card format, file name and bootloader offset.
+        If the card reader is connected to a different computer, use SFTP to download `~/klipper/out/klipper.bin` from the Klipper host to that computer first.
 
-### Flashing via DFU
+        1. Copy `klipper.bin` to the root of a FAT32 microSD card. Rename it to `firmware.bin` and check that the extension appears only once.
+        2. Power off the board, insert the card and leave BOOT open or released. Power on and wait for the update to finish.
+        3. Power off and remove the card. Check for `FIRMWARE.CUR`. If the name is unchanged, check the card format, file name and bootloader offset.
 
-For a USB update with the factory bootloader, keep the offset listed above. With power off, disconnect the heaters and set the USB power jumper as marked on the board. If the board has a BOOT jumper, fit it, connect USB and reset the board. For a BOOT button, connect USB, hold BOOT, press RESET and release BOOT.
+    </TabItem>
+    <TabItem value="usb-dfu" label="USB DFU">
 
-Run `lsusb`. Only proceed if the target board is the only device listed as `0483:df11`. In the same Klipper directory, run the following command.
+        For a USB update with the factory bootloader, keep the offset listed above. With power off, disconnect the heaters and set the USB power jumper as marked on the board. If the board has a BOOT jumper, fit it, connect USB and reset the board. For a BOOT button, connect USB, hold BOOT, press RESET and release BOOT.
 
-```bash
-make flash FLASH_DEVICE=0483:df11
-```
+        Run `lsusb`. Only proceed if the target board is the only device listed as `0483:df11`. In the same Klipper directory, run the following command.
 
-After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the power jumper. Verify the configuration before reconnecting loads.
+        ```bash
+        make flash FLASH_DEVICE=0483:df11
+        ```
+
+        After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the power jumper. Verify the configuration before reconnecting loads.
+
+    </TabItem>
+</Tabs>
 
 ## Verify the connection
 

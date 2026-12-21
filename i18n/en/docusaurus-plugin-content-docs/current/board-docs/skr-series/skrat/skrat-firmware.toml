@@ -1,0 +1,257 @@
+[metadata]
+
+[[block]]
+key = "ce83f725fc30d1ce"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: SKRat 固件配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: SKRat Firmware
+---
+'''
+
+[[block]]
+key = "660f2170ab57d3fc"
+type = "heading"
+origin = '''
+# SKRat 固件配置
+'''
+translate = '''
+# SKRat Firmware
+'''
+
+[[block]]
+key = "71339b07a360e0fb"
+type = "paragraph"
+origin = '''
+核对主板版本和主控丝印，选择 Klipper 或 Marlin。使用下方参数，按 [SKR 系列固件编译与写入](../skr-firmware-setup.mdx) 完成更新和首次检查。
+'''
+translate = '''
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+'''
+
+[[block]]
+key = "7159ac1d54d153c7"
+type = "heading"
+origin = '''
+## Klipper 编译参数
+'''
+translate = '''
+## Klipper build settings
+'''
+
+[[block]]
+key = "65d0ebc00ffc8b94"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+| GPIO pins to set at micro-controller startup | PA4 |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32G0B1 |
+| Bootloader offset | 8KiB bootloader |
+| Clock Reference | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+| GPIO pins to set at micro-controller startup | PA4 |
+'''
+
+[[block]]
+key = "ea5f17a238c2f70a"
+type = "heading"
+origin = '''
+### 通过 CAN 连接
+'''
+translate = '''
+### Connect over CAN
+'''
+
+[[block]]
+key = "bb24fd177be06422"
+type = "paragraph"
+origin = '''
+已有 CAN 适配器时，将通信接口改为 `CAN bus (on PD0/PD1)`。新建总线时，固件和上位机速率均设为 `1000000`，上位机设 `txqueuelen 1024`。接入已有总线时，所有节点保持相同速率。
+'''
+translate = '''
+With a separate CAN adapter, select `CAN bus (on PD0/PD1)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+'''
+
+[[block]]
+key = "3e5c8f25be2b30bd"
+type = "paragraph"
+origin = '''
+在上位机上 [配置 can0](../../ebb-series/ebb-can.mdx#can0) 后，运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询未分配的节点。在 `[mcu]` 中用 `canbus_uuid` 替换 `serial`，填入主板的 UUID。
+'''
+translate = '''
+After [setting up can0](../../ebb-series/ebb-can.mdx#can0), run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` to find unassigned nodes. In `[mcu]`, replace `serial` with `canbus_uuid` and enter the board UUID.
+'''
+
+[[block]]
+key = "e687456f8be1999a"
+type = "heading"
+origin = '''
+## Klipper 引脚
+'''
+translate = '''
+## Klipper pins
+'''
+
+[[block]]
+key = "84f2dfca709755d7"
+type = "paragraph"
+origin = '''
+以下为 Klipper 配置示例。`!` 表示反相，`^` 表示启用上拉。只复制所需的配置段，按实际接线和机型核对电机方向，驱动电流，限位逻辑，行程，传感器类型和 PID 参数。
+'''
+translate = '''
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+'''
+
+[[block]]
+key = "96d918b2e22c9a26"
+type = "table"
+origin = '''
+| 接口 | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PF9 | !PD7 | !PD6 | PF10 |
+| Y | PD3 | !PD2 | !PD5 | PD4 |
+| Z | PA15 | PF8 | !PC9 | PC8 |
+| E0 | PC7 | !PC6 | !PD9 | PD8 |
+| E1 | PB10 | PE15 | !PA8 | PB11 |
+'''
+translate = '''
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | PF9 | !PD7 | !PD6 | PF10 |
+| Y | PD3 | !PD2 | !PD5 | PD4 |
+| Z | PA15 | PF8 | !PC9 | PC8 |
+| E0 | PC7 | !PC6 | !PD9 | PD8 |
+| E1 | PB10 | PE15 | !PA8 | PB11 |
+'''
+
+[[block]]
+key = "96c1d0eadb85f32e"
+type = "table"
+origin = '''
+| 功能 | 引脚 |
+| --- | --- |
+| X / Y / Z 限位 | `^PB5 / ^PC1 / ^PC0` |
+| 热端加热输出 | PE11 / PE13 |
+| 热端温度输入 | PA3 / PA2 |
+| 热床加热 / 温度输入 | PB3 / PB2 |
+| FAN0 – FAN3 | PD15 / PD14 / PD13 / PD12 |
+| BLTouch (control / sensor) | PE6 / PE5 |
+| Four-Wire FAN0 / FAN1 (PWM) | PE9 / PE14 |
+'''
+translate = '''
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `^PB5 / ^PC1 / ^PC0` |
+| Hotend heaters | PE11 / PE13 |
+| Hotend sensors | PA3 / PA2 |
+| Bed heater / sensor | PB3 / PB2 |
+| FAN0 – FAN3 | PD15 / PD14 / PD13 / PD12 |
+| BLTouch (control / sensor) | PE6 / PE5 |
+| Four-Wire FAN0 / FAN1 (PWM) | PE9 / PE14 |
+'''
+
+[[block]]
+key = "63c0c3c9eb6c9582"
+type = "heading"
+origin = '''
+### 使用板载 MAX31865
+'''
+translate = '''
+### Onboard MAX31865
+'''
+
+[[block]]
+key = "45703d53592b0cb6"
+type = "paragraph"
+origin = '''
+将热端传感器接入 MAX31865，并按硬件页设置拨码开关。在 `[extruder]` 中替换原有温度传感器设置。以下示例适用于 2 线 PT100。
+'''
+translate = '''
+Connect the hotend sensor to the MAX31865 and set the DIP switches as shown on the hardware page. Replace the temperature sensor settings in `[extruder]`. This example uses a 2-wire PT100.
+'''
+
+[[block]]
+key = "571d80107588a5cc"
+type = "code"
+origin = '''
+```ini
+sensor_type: MAX31865
+sensor_pin: PA4
+spi_bus: spi1_PA6_PA7_PA5
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+translate = '''
+```ini
+sensor_type: MAX31865
+sensor_pin: PA4
+spi_bus: spi1_PA6_PA7_PA5
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+
+[[block]]
+key = "b8126b43e6da8483"
+type = "paragraph"
+origin = '''
+使用 PT1000 时，将 `rtd_nominal_r` 改为 `1000`，将 `rtd_reference_r` 改为 `4300`。使用 4 线传感器时，将 `rtd_num_of_wires` 改为 `4`。
+'''
+translate = '''
+For a PT1000, change `rtd_nominal_r` to `1000` and `rtd_reference_r` to `4300`. For a 4-wire sensor, set `rtd_num_of_wires` to `4`.
+'''
+
+[[block]]
+key = "05e04428d2044819"
+type = "paragraph"
+origin = '''
+[查看 Klipper 配置示例](https://github.com/bigtreetech/SKRat/blob/master/Firmware/Klipper/generic-bigtreetech-skrat-v1.0.cfg)
+'''
+translate = '''
+[View the Klipper configuration example](https://github.com/bigtreetech/SKRat/blob/master/Firmware/Klipper/generic-bigtreetech-skrat-v1.0.cfg)
+'''
+
+[[block]]
+key = "79ff963a42e15a5f"
+type = "heading"
+origin = '''
+## Marlin 编译参数
+'''
+translate = '''
+## Marlin build settings
+'''
+
+[[block]]
+key = "5867f015a2a71296"
+type = "table"
+origin = '''
+| 版本或主控 | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.0 | `BOARD_BTT_SKRAT_V1_0` | `STM32G0B1VE_btt` |
+'''
+translate = '''
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.0 | `BOARD_BTT_SKRAT_V1_0` | `STM32G0B1VE_btt` |
+'''

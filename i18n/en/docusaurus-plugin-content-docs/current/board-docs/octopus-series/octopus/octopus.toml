@@ -1,0 +1,164 @@
+[metadata]
+
+[[block]]
+key = "0b783dfa9cc2b73f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: Octopus
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Octopus
+---
+'''
+
+[[block]]
+key = "98705458810c8110"
+type = "heading"
+origin = '''
+# Octopus
+'''
+translate = '''
+# Octopus
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "4844abd99aafade4"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{4844abd99aafade4-3d3e889bf96f722c}}
+
+{{4844abd99aafade4-9c3aaedc83e362c7}}
+
+{{4844abd99aafade4-d244a4c412bdcf42}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{4844abd99aafade4-3d3e889bf96f722c}}
+
+{{4844abd99aafade4-9c3aaedc83e362c7}}
+
+{{4844abd99aafade4-d244a4c412bdcf42}}
+
+</div>
+'''
+
+[[block]]
+key = "4844abd99aafade4-3d3e889bf96f722c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/octopus-title.webp').default} width="42%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus/img/octopus-title.webp').default} width="42%" class="right-image"/>
+'''
+
+[[block]]
+key = "4844abd99aafade4-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "4844abd99aafade4-d244a4c412bdcf42"
+type = "paragraph"
+origin = '''
+Octopus 标准版有 8 路电机驱动和 4 路热端加热输出。先核对主板丝印。标有 Pro 的主板请使用 [Octopus Pro](../octopus-pro/octopus-pro.md) 文档。
+'''
+translate = '''
+The standard Octopus has eight stepper drivers and four hotend heater outputs. Check the board label first. If it says Pro, use the [Octopus Pro guide](../octopus-pro/octopus-pro.md).
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "5f27bc469f25c792"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32F446 / STM32F429 |
+| 外形尺寸 | 160 mm $\times$ 100 mm |
+| 安装孔距 | 150 mm $\times$ 90 mm |
+| 电源输入 | DC 24 V |
+| 电机驱动 | 8 个插槽，MOTOR2 的两个接口共用驱动 |
+| 热床 | 建议低于 300 W，更大负载使用外置功率模块 |
+| 温度输入 | TB 和 T0 至 T3 |
+| 风扇 | 6 路 PWM，2 路常开 |
+| 扩展接口 | USB-C / CAN / SPI / UART / I2C / EXP1 / EXP2 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | STM32F446 / STM32F429 |
+| Dimensions | 160 mm $\times$ 100 mm |
+| Mounting hole spacing | 150 mm $\times$ 90 mm |
+| Power input | DC 24 V |
+| Stepper drivers | 8 sockets, with one driver shared by both MOTOR2 connectors |
+| Heated bed | Below 300 W recommended. Use an external power module for larger loads. |
+| Temperature inputs | TB and T0 through T3 |
+| Fans | 6 PWM, 2 always on |
+| Expansion | USB-C / CAN / SPI / UART / I2C / EXP1 / EXP2 |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

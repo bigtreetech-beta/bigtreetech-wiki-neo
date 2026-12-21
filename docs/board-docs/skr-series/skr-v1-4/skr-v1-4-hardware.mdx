@@ -1,0 +1,99 @@
+---
+sidebar_position: 2
+description: SKR V1.4 硬件功能
+---
+
+# SKR V1.4 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/skr-v1-4-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+<ImageView src={require('./img/skr-v1-4-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('./img/skr-v1-4-pinout.webp').default} width="100%"/>
+
+## 电源选择
+
+通过 USB 调试时，按第一张图将 5V SEL 切到 USB。打印前断电，按第二张图短接 VDD 和 +5V，再接入主电源。
+
+<ImageView src={require('./img/skr-v1-4-usb.webp').default} width="80%"/>
+
+<ImageView src={require('./img/skr-v1-4-main-power.webp').default} width="80%"/>
+
+热床功率超过 144 W 时，使用外置热床功率模块。
+
+## 步进驱动配置
+
+<Tabs groupId="skr-v1-4-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+
+        <ImageView src={require('./img/skr-v1-4-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+
+        <ImageView src={require('./img/skr-v1-4-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。使用 A4988 或 DRV8825 时，还需用跳帽短接 `RST` 和 `SLP`，否则驱动无法正常工作。
+
+        <ImageView src={require('./img/skr-v1-4-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 机械限位与 DIAG
+
+TMC2209 的 DIAG 输出可能干扰机械限位。使用机械开关时，先确认驱动模块的 DIAG 引脚位置，再将该引脚与限位信号隔离。使用无感归零时保留 DIAG 连接。
+
+<ImageView src={require('./img/skr-v1-4-diag.webp').default} width="80%"/>
+
+## 外设接线
+
+### BLTouch
+
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+
+<ImageView src={require('./img/skr-v1-4-bltouch.webp').default} width="80%"/>
+
+### 自动关机模块 Relay V1.2
+
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+
+<ImageView src={require('./img/skr-v1-4-relay.webp').default} width="80%"/>
+
+### 断电续打模块 UPS 24V V1.0
+
+<ImageView src={require('./img/skr-v1-4-ups.webp').default} width="80%"/>
+
+### 树莓派
+
+使用 UART 时，TX 接对端 RX，RX 接对端 TX，并共地。
+
+<ImageView src={require('./img/skr-v1-4-raspberry-pi.webp').default} width="80%"/>
+
+### 闭环驱动器
+
+<ImageView src={require('./img/skr-v1-4-closed-loop.webp').default} width="80%"/>

@@ -1,0 +1,105 @@
+---
+sidebar_position: 11
+description: SKR Series Firmware Build and Flashing
+---
+
+# SKR Series Firmware Build and Flashing
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+These steps assume the factory bootloader. If you installed Katapult or another bootloader, keep its offset and update method. Back up the printer configuration, switch off power and disconnect heaters before updating.
+
+:::
+
+## Build the firmware
+
+<Tabs groupId="skr-firmware" queryString="firmware">
+    <TabItem value="klipper" label="Klipper" default>
+
+        Connect to the Klipper host over SSH and run these commands.
+
+        ```bash
+        cd ~/klipper
+        make clean
+        make menuconfig
+        ```
+
+        1. Select the architecture and processor listed on the board firmware page. Enable `Enable extra low-level configuration options` and check the bootloader offset, clock and communication interface.
+        2. Press `Q` to exit and `Y` to save. Run `make` and check that `~/klipper/out/klipper.bin` was created.
+        3. If the card reader is on another computer, download the file to that computer over SFTP.
+
+    </TabItem>
+    <TabItem value="marlin" label="Marlin">
+
+        The Marlin settings on the board firmware pages are for Marlin 2.1.3. If you use a different version, check board support and the build environment name first.
+
+        Install VS Code and the PlatformIO IDE extension. Download [Marlin](https://marlinfw.org/meta/download/) and open the project root containing `platformio.ini`. Use printer configuration files that match the source version.
+
+        1. Set `MOTHERBOARD` in `Marlin/Configuration.h` and `default_envs` in `platformio.ini`. Match both to your board revision and MCU on the product firmware page.
+        2. Check driver types such as `X_DRIVER_TYPE`, endstop logic, travel and axis directions. Set `TEMP_SENSOR_0` and `TEMP_SENSOR_BED` for the installed sensors and pull-ups. Keep thermal protection enabled.
+        3. Run `Build` for the selected PlatformIO environment. Find `firmware.bin` in its environment directory under `.pio/build/`.
+
+        **Optional features**
+
+        | Feature | Settings |
+        | --- | --- |
+        | Sensorless homing | Check DIAG wiring, enable `SENSORLESS_HOMING` in `Configuration_adv.h` and tune sensitivity per axis. |
+        | BLTouch probe | Enable `BLTOUCH` and set probe offsets and a safe homing position. |
+        | Filament detection | Enable `FILAMENT_RUNOUT_SENSOR`. Match `FIL_RUNOUT_STATE` to the sensor output. Enable `FILAMENT_MOTION_SENSOR` for a motion sensor. |
+        | Power control | Use `PSU_CONTROL` for the relay and `POWER_LOSS_RECOVERY` for print recovery. Verify the connector and active level first. |
+        | LED strip | Enable `NEOPIXEL_LED` and set `NEOPIXEL_TYPE` and `NEOPIXEL_PIXELS`. |
+
+    </TabItem>
+</Tabs>
+
+## Flash from a microSD card
+
+1. Back up the card and use a FAT32 microSD card. Copy the selected firmware to the root as `firmware.bin`. Check that the extension appears only once.
+2. Disconnect board power and USB, insert the card and power up. Leave power and the card connected during the update.
+3. Once the update finishes, power off and remove the card. Check that `firmware.bin` was renamed to `FIRMWARE.CUR`. If unchanged, check the format, filename and bootloader offset.
+
+## First power-up checks
+
+Leave the heaters disconnected and check that each axis has room to move. Follow the checks for your firmware.
+
+<Tabs groupId="skr-firmware" queryString="firmware">
+    <TabItem value="klipper" label="Klipper" default>
+
+        **Verify the Klipper connection**
+
+        For USB firmware, connect the board to the host with a data cable and run the following command.
+
+        ```bash
+        ls -1 /dev/serial/by-id/*
+        ```
+
+        Set `serial` in the `[mcu]` section of `printer.cfg` to the full path for your board. If several devices appear, compare the output with and without the target board connected. If none appear, check the cable, power and communication interface selected at build time.
+
+        Save `printer.cfg` and run `RESTART` in the Klipper console. Once Klipper restarts, run `STATUS`. Continue only when the state is `Ready`.
+
+        1. Check that the nozzle and bed readings are near room temperature. If either reading is incorrect, check the sensor type and pin.
+        2. Run `QUERY_ENDSTOPS`. Trigger one switch at a time and repeat the query. Only the corresponding endstop should change state.
+        3. Run `STEPPER_BUZZ STEPPER=stepper_x` to test X. Repeat with `stepper_y` and `stepper_z`. Each axis should move a short distance and return to its starting position.
+
+    </TabItem>
+    <TabItem value="marlin" label="Marlin">
+
+        1. Send `M105` and check that the nozzle and bed readings are near room temperature. If either reading is incorrect, check the sensor type and pin.
+        2. Send `M119`. Hold down one mechanical endstop at a time and repeat the query. The corresponding state should change from `open` to `TRIGGERED` and return to `open` when you release the switch.
+        3. If the firmware requires homing, check the endstops and homing directions before homing. Keep the homing protection enabled.
+        4. Check that each axis has at least 1 mm of travel in the positive direction. Send `G91` for relative positioning, then `G1 X1 F60`. Check that X moves 1 mm in the positive direction at 1 mm/s.
+        5. Send `G1 Y1 F60` and `G1 Z1 F60` one at a time. Check the direction and distance after each move. Send `G90` to restore absolute positioning.
+
+    </TabItem>
+</Tabs>
+
+## Heater test
+
+Once temperatures and motion are correct, power off and reconnect the heaters. Power up and test the hotend and bed separately. Only the intended temperature should rise. Cut power immediately if heating starts without a command or the wrong heater turns on.

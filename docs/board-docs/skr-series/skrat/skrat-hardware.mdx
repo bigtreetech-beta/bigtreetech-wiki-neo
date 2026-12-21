@@ -1,0 +1,199 @@
+---
+sidebar_position: 2
+description: SKRat 硬件功能
+---
+
+# SKRat 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线或更换跳线前，断开主电源和 USB。上电前核对极性，驱动方向和外设额定电压。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/skrat-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+<ImageView src={require('./img/skrat-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('./img/skrat-pinout.webp').default} width="100%"/>
+
+## 供电与指示灯
+
+仅通过 USB 供电时短接 USB_5V。Power 红灯常亮表示主板已供电。D10 指示热床输出，D3 和 D6 分别指示 HE0 和 HE1 输出。
+
+<ImageView src={require('./img/skrat-usb-power.webp').default} width="80%"/>
+
+### 进入 DFU 模式
+
+常规更新使用 microSD 卡。需要进入 DFU 时，断开加热负载，按住 BOOT 再上电，随后松开按键并通过 USB-C 连接电脑。
+
+<ImageView src={require('./img/skrat-dfu.webp').default} width="80%"/>
+
+## 步进驱动配置
+
+<Tabs groupId="skrat-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        TMC2209 等 UART 驱动按图设置跳线，在固件中设置电流和细分。
+
+        <ImageView src={require('./img/skrat-uart.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        TMC2130 或 TMC5160 使用 SPI 时，按图设置对应插槽的跳线。
+
+        <ImageView src={require('./img/skrat-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        按驱动器的细分表设置跳线。固件中的细分数必须与跳线一致。
+
+        <ImageView src={require('./img/skrat-step-dir.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 无感归零
+
+使用支持 StallGuard 的驱动时，接上对应轴的 DIAG 跳帽并断开该轴的机械限位开关。使用机械限位时移除跳帽。
+
+<ImageView src={require('./img/skrat-diag.webp').default} width="80%"/>
+
+## 风扇电压与接线
+
+每个接口可独立选择电压。只按图横向短接同一组引脚。禁止纵向短接下图红框中的引脚，否则会损坏主板。
+
+<ImageView src={require('./img/skrat-fan-warning.webp').default} width="80%"/>
+
+<Tabs groupId="skrat-fan-voltage">
+    <TabItem value="vin" label="VIN" default>
+
+        <ImageView src={require('./img/skrat-fan-vin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="12v" label="12 V">
+
+        <ImageView src={require('./img/skrat-fan-12v.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="5v" label="5 V">
+
+        <ImageView src={require('./img/skrat-fan-5v.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### 风扇接线
+
+<Tabs groupId="skrat-fan-wiring">
+    <TabItem value="two-wire" label="两线风扇" default>
+
+        FAN0 至 FAN3 可控，MFAN 常开。
+
+        <ImageView src={require('./img/skrat-fan-2pin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="four-wire" label="四线风扇">
+
+        连接 Four-Wire FAN0 或 FAN1，按引脚图核对电源，转速反馈和 PWM 信号。
+
+        <ImageView src={require('./img/skrat-fan-4pin.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+## 接近开关
+
+按传感器额定电压选择 VIN，12 V 或 5 V。下图三个红框分别对应三种电压，只能在其中一组竖向插入一个跳帽。
+
+<ImageView src={require('./img/skrat-probe-voltage.webp').default} width="80%"/>
+
+### 传感器类型
+
+PNP 型拔掉类型跳帽，NPN 型装上跳帽。下图标出了类型跳帽的位置。
+
+<ImageView src={require('./img/skrat-probe-type.webp').default} width="80%"/>
+
+:::danger
+
+下图是错误示例。横向短接任意两个电压选择引脚会损坏主板。
+
+:::
+
+<ImageView src={require('./img/skrat-probe-warning.webp').default} width="80%"/>
+
+### 接近开关接线
+
+<ImageView src={require('./img/skrat-proximity.webp').default} width="80%"/>
+
+## 温度传感器
+
+100 $\mathrm{k}\Omega$ NTC 接 THB 或 TH0 至 TH3。TH0 至 TH3 使用 4.7 $\mathrm{k}\Omega$ 上拉电阻。
+
+<ImageView src={require('./img/skrat-ntc.webp').default} width="80%"/>
+
+### PT100 / PT1000
+
+断电后，将传感器接到图中红框内的 MAX31865 接口。按下表设置拨码开关 1 至 4，确保固件中的传感器类型和线数与接线一致。
+
+<ImageView src={require('./img/skrat-max31865.webp').default} width="50%"/>
+
+| 传感器 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| 2 线 PT100 | ON | ON | ON | OFF |
+| 2 线 PT1000 | ON | ON | OFF | ON |
+| 4 线 PT100 | OFF | OFF | ON | OFF |
+| 4 线 PT1000 | OFF | OFF | OFF | ON |
+
+## CAN 总线
+
+CAN 接口的供电电压等于主板输入电压。确认外设支持该电压后再连接。CANH 接 CANH，CANL 接 CANL，总线两端各接一个 120 $\Omega$ 终端电阻。
+
+<ImageView src={require('./img/skrat-can.webp').default} width="80%"/>
+
+## 外设接线
+
+### 自动关机模块 Relay V1.2
+
+连接继电器前断开市电。主板关机后，继电器输入端仍可能带电。
+
+<ImageView src={require('./img/skrat-relay.webp').default} width="80%"/>
+
+### 断电续打模块 UPS 24V V1.0
+
+<ImageView src={require('./img/skrat-ups.webp').default} width="80%"/>
+
+### NeoPixel 灯带
+
+<ImageView src={require('./img/skrat-neopixel.webp').default} width="80%"/>
+
+### BLTouch
+
+按信号名称核对 5 根线的顺序。使用独立探针接口时，固件中的探针输入必须对应该接口。
+
+<ImageView src={require('./img/skrat-bltouch.webp').default} width="80%"/>
+
+### 断料检测
+
+<ImageView src={require('./img/skrat-filament.webp').default} width="80%"/>
+
+### LCD 显示屏
+
+<ImageView src={require('./img/skrat-lcd.webp').default} width="80%"/>
+
+### SPI / I2C / UART 扩展
+
+<ImageView src={require('./img/skrat-expansion.webp').default} width="80%"/>

@@ -1,0 +1,40 @@
+---
+sidebar_position: 1
+description: SKRat
+---
+
+# SKRat
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/skrat-title.webp').default} width="42%" class="right-image"/>
+
+## 产品简介
+
+SKRat V1.0 是 BIGTREETECH 与 Rat Rig 合作开发的主板。它支持 CAN 通信，板载 MAX31865 可连接 PT100 或 PT1000。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| MCU | STM32G0B1VET6 |
+| 外形尺寸 | 109.67 mm $\times$ 84.30 mm |
+| 安装孔距 | 101.35 mm $\times$ 76.10 mm |
+| 电源输入 | DC 12–24 V |
+| 电机驱动 | 5 路驱动，两个 Z 电机接口共用一路驱动 |
+| 温度输入 | 5 路 NTC，1 路 PT100 / PT1000 |
+| 风扇 | 4 路两线可控，1 路常开，2 路四线 PWM |
+| 热床输出 | 最大 10 A，峰值 15 A |
+| 加热棒输出 | 最大 8 A，峰值 10 A |
+| 风扇输出 | 最大 1 A，峰值 1.5 A |
+| 加热棒 + 驱动 + 风扇 | 总电流小于 15 A |
+
+<DocCardList />

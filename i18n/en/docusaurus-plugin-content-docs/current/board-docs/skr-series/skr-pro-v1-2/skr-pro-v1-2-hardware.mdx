@@ -1,0 +1,111 @@
+---
+sidebar_position: 2
+description: SKR Pro V1.2 Hardware
+---
+
+# SKR Pro V1.2 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+<ImageView src={require('./img/skr-pro-v1-2-interfaces.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-pinout.webp').default} width="100%"/>
+
+## Power and wiring
+
+Bridge IN and VCC for printing. To power the logic from USB alone, bridge USB and VCC instead.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-power.webp').default} width="80%"/>
+
+### Board and bed
+
+Wire the board, motor and bed supplies to the labeled inputs. Connect the heater to the bed output. Use an external power module for beds above 180 W.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-wiring.webp').default} width="80%"/>
+
+### Dual Z motors
+
+The Z connectors are wired in series. Follow the left diagram for one motor, including its jumpers, or the right diagram for two motors.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-dual-z.webp').default} width="80%"/>
+
+## Stepper driver setup
+
+<Tabs groupId="skr-pro-v1-2-driver-mode">
+    <TabItem value="uart" label="UART" default>
+
+        Set the jumpers as shown for UART drivers such as TMC2209. Set current and microsteps in firmware.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-uart.webp').default} width="80%"/>
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-uart-pin.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="spi" label="SPI">
+
+        For a TMC2130 or TMC5160 in SPI mode, set the jumpers on the corresponding socket as shown.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-spi.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="step-dir" label="STEP/DIR">
+
+        Set the jumpers using the microstep table for your driver. Match the firmware microsteps to the jumpers.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-step-dir.webp').default} width="80%"/>
+
+        For A4988 or DRV8825, also bridge the pins in the purple box. Remove this jumper for other drivers.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-enable.webp').default} width="80%"/>
+
+    </TabItem>
+</Tabs>
+
+### Mechanical endstops and DIAG
+
+The DIAG output on a TMC2209 can interfere with a mechanical endstop. Identify the DIAG pin on your driver and isolate it from the endstop signal when using a switch. Keep DIAG connected for sensorless homing.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-diag.webp').default} width="80%"/>
+
+### Endstop LEDs
+
+The LED stays on with no switch connected. Triggering a normally closed switch turns it on. Triggering a normally open switch turns it off. Verify endstop states in firmware before homing.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-endstops.webp').default} width="80%"/>
+
+## USB and expansion
+
+### USB communication
+
+The left photo shows USB communication mode for a PC or Klipper host. The right photo shows USB flash drive mode, which requires firmware support.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-usb.webp').default} width="80%"/>
+
+### SPI expansion
+
+The expansion port shares signal lines with SPI drivers. Leave it unused if you use SPI drivers.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-spi-port.webp').default} width="80%"/>
+
+### Wi-Fi module
+
+Check the orientation shown below. Point the antenna end away from the board.
+
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pro-v1-2/img/skr-pro-v1-2-wifi.webp').default} width="80%"/>

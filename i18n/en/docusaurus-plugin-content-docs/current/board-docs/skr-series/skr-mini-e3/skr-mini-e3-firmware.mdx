@@ -1,0 +1,122 @@
+---
+sidebar_position: 3
+description: SKR Mini E3 Firmware
+---
+
+# SKR Mini E3 Firmware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+
+:::warning
+
+V3.0 and V3.0.1 use different MCUs, bootloader offsets and heater pins. Never interchange their firmware or configuration files.
+
+:::
+
+## Firmware settings by version
+
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+
+<Tabs groupId="skr-mini-e3-board" queryString="board">
+    <TabItem value="v3-0" label="V3.0" default>
+
+        **Klipper**
+
+        | Option | Setting |
+        | --- | --- |
+        | Micro-controller Architecture | STMicroelectronics STM32 |
+        | Processor model | STM32G0B1 |
+        | Bootloader offset | 8KiB bootloader |
+        | Clock Reference | 8 MHz crystal |
+        | Communication interface | USB (on PA11/PA12) |
+
+        | Port | `step_pin` | `dir_pin` | `enable_pin` | `uart_address` |
+        | --- | --- | --- | --- | --- |
+        | X | PB13 | !PB12 | !PB14 | 0 |
+        | Y | PB10 | !PB2 | !PB11 | 2 |
+        | Z | PB0 | PC5 | !PB1 | 1 |
+        | E0 | PB3 | !PB4 | !PD1 | 3 |
+
+        All four TMC2209 drivers share `uart_pin: PC11` and `tx_pin: PC10`. Assign the addresses shown above.
+
+        | Function | Pin |
+        | --- | --- |
+        | X / Y / Z endstops | `^PC0 / ^PC1 / ^PC2` |
+        | Hotend heaters | PC8 |
+        | Hotend sensors | PA0 |
+        | Bed heater / sensor | PC9 / PC4 |
+        | FAN0 – FAN2 | PC6 / PC7 / PB15 |
+        | BLTouch (control / sensor) | PA1 / PC14 |
+
+        [View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-mini-e3-v3.0.cfg)
+
+        **Marlin**
+
+        | Version or MCU | `MOTHERBOARD` | `default_envs` |
+        | --- | --- | --- |
+        | V3.0 | `BOARD_BTT_SKR_MINI_E3_V3_0` | `STM32G0B1RE_btt` |
+
+    </TabItem>
+    <TabItem value="v3-0-1" label="V3.0.1">
+
+        **Klipper**
+
+        | Option | Setting |
+        | --- | --- |
+        | Micro-controller Architecture | STMicroelectronics STM32 |
+        | Processor model | STM32F401 |
+        | Bootloader offset | 16KiB bootloader |
+        | Clock Reference | 8 MHz crystal |
+        | Communication interface | USB (on PA11/PA12) |
+
+        The build notes at the top of the sample configuration apply to V3.0. For V3.0.1, use the settings above.
+
+        | Port | `step_pin` | `dir_pin` | `enable_pin` | `uart_address` |
+        | --- | --- | --- | --- | --- |
+        | X | PC11 | !PC12 | !PC10 | 0 |
+        | Y | PB12 | !PB10 | !PB13 | 2 |
+        | Z | PB1 | PB0 | !PB2 | 1 |
+        | E0 | PC2 | !PC1 | !PC3 | 3 |
+
+        All four TMC2209 drivers share `uart_pin: PC7` and `tx_pin: PC6`. Assign the addresses shown above.
+
+        | Function | Pin |
+        | --- | --- |
+        | X / Y / Z endstops | `^PB5 / ^PB6 / ^PB7` |
+        | Hotend heaters | PA15 |
+        | Hotend sensors | PC5 |
+        | Bed heater / sensor | PB3 / PC4 |
+        | FAN0 – FAN2 | PC9 / PA8 / PC8 |
+        | BLTouch (control / sensor) | PA0 / PA1 |
+
+        [View the Klipper configuration example](https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3/blob/master/firmware/V3.0.1/Klipper/SKR-mini-E3-V3.0.1-klipper.cfg)
+
+        **Connect the host via the TFT port (optional)**
+
+        Skip these steps for USB. For UART, select `Serial (on USART2 PA3/PA2)` before building the firmware.
+
+        1. Power off both devices. Connect TX (PA2) on the TFT port to host RX, RX (PA3) to host TX, and GND to GND. Use a 3.3 V UART. Leave the 5 V pin disconnected when powering the devices separately.
+        2. Enable the hardware UART on the host and disable its serial login console. On a Raspberry Pi 3 or 4 running Raspberry Pi OS, run `sudo raspi-config` and select `Serial Port` under `Interface Options`. Select `No` for the login console and `Yes` for the serial hardware, then reboot.
+        3. Run `ls -l /dev/serial0` to check the UART mapping. If `/dev/serial0` is the port you wired, update the existing `[mcu]` section in `printer.cfg` as shown. Save and restart Klipper. On other hosts, use the actual UART device path.
+
+        ```ini
+        [mcu]
+        serial: /dev/serial0
+        restart_method: command
+        ```
+
+        **Marlin**
+
+        | Version or MCU | `MOTHERBOARD` | `default_envs` |
+        | --- | --- | --- |
+        | V3.0.1 | `BOARD_BTT_SKR_MINI_E3_V3_0_1` | `STM32F401RC_btt` |
+
+    </TabItem>
+</Tabs>

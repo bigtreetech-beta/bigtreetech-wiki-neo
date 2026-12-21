@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+description: SKR Mini E3 Hardware
+---
+
+# SKR Mini E3 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the power supply and USB before wiring or changing jumpers. Check polarity, driver orientation and peripheral voltage ratings before powering on.
+
+:::
+
+## Wiring by board revision
+
+Select the PCB revision below. The motor connectors face up in the drawings. Leave the DIAG jumper open on each axis that uses a mechanical endstop. The fan voltage rating must match the board input voltage.
+
+<Tabs groupId="skr-mini-e3-board" queryString="board">
+    <TabItem value="v3-0" label="V3.0" default>
+
+        **V3.0 (STM32G0B1)**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-dimensions.webp').default} width="90%"/>
+
+        <ImageView src={require('./img/skr-mini-e3-v3-0-interfaces.webp').default} width="100%"/>
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-pinout.webp').default} width="100%"/>
+
+        For sensorless homing, disconnect the mechanical switch on that axis and fit its DIAG jumper as shown.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-diag.webp').default} width="80%"/>
+
+        Select the 5 V supply for BLTouch, TFT and RGB. For onboard power, bridge the center and right pins of Neo-PWR1.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-onboard.webp').default} width="80%"/>
+
+        For an external DCDC5V V1.0 module, bridge the center and left pins.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-dcdc.webp').default} width="80%"/>
+
+        **Fans**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-fans.webp').default} width="80%"/>
+
+        **Relay V1.2 power-off module**
+
+        Disconnect mains power before wiring the relay.
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-relay.webp').default} width="80%"/>
+
+        **UPS 24V V1.0 power loss recovery module**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-ups.webp').default} width="80%"/>
+
+        **NeoPixel strip**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-neopixel.webp').default} width="80%"/>
+
+        **BLTouch**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-bltouch.webp').default} width="80%"/>
+
+    </TabItem>
+    <TabItem value="v3-0-1" label="V3.0.1">
+
+        **V3.0.1 (STM32F401)**
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-1-dimensions.webp').default} width="90%"/>
+
+        <ImageView src={require('@site/docs/board-docs/skr-series/skr-mini-e3/img/skr-mini-e3-v3-0-1-layout.webp').default} width="100%"/>
+
+        Fit USB_5V for USB power alone. Bridge the center and right pins of RGB-PWR1 for onboard 5 V or the center and left pins for a DCDC5V V1.0 module.
+
+        For sensorless homing, disconnect the mechanical switch on the selected axis and fit its DIAG jumper. The X-STOP signal is `PB5`.
+
+        | Port | Signal pins |
+        | --- | --- |
+        | X-STOP / Y-STOP / Z-STOP | PB5 / PB6 / PB7 |
+        | TH0 / THB | PC5 / PC4 |
+        | E0 / HB | PA15 / PB3 |
+        | FAN0 / FAN1 / FAN2 | PC9 / PA8 / PC8 |
+        | Z-PROBE (Servo / Probe) | PA0 / PA1 |
+        | RGB / E0-STOP | PA14 / PC15 |
+        | PS-ON / PWR-DET | PC14 / PC13 |
+        | TFT (TX / RX) | PA2 / PA3 |
+
+        Limit the directly connected bed to 10 A, the hotend heater to 8 A and each fan to 1 A. Keep the combined heater, driver and fan current below 15 A.
+
+    </TabItem>
+</Tabs>
+
+## Status LEDs
+
+The power LED stays on when the board has power. The status LED flashes during a firmware update and returns to firmware control afterward.
+
+| LED | Meaning when lit |
+| --- | --- |
+| D8 / D6 | Bed / hotend heater active |
+| D10 / D7 / D3 | FAN0 / FAN1 / FAN2 output active |
+| D9 | microSD card inserted |

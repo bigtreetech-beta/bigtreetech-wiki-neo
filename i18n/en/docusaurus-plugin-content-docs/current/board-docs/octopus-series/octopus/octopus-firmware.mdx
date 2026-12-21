@@ -1,0 +1,61 @@
+---
+sidebar_position: 3
+description: Octopus Firmware
+---
+
+# Octopus Firmware
+
+:::danger
+
+For the standard Octopus only. Using these pins on an Octopus Pro V1.1 can activate a heater unexpectedly.
+
+:::
+
+Check the MCU marking and select the matching settings below. Follow the [Octopus firmware guide](../octopus-firmware-f446.md) to build and flash Klipper.
+
+## Klipper build settings
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32F446 / STM32F429 |
+| Bootloader offset | 32KiB bootloader |
+| Clock Reference (STM32F446) | 12 MHz crystal |
+| Clock Reference (STM32F429) | 8 MHz crystal |
+| Communication interface | USB (on PA11/PA12) |
+
+## Klipper pins
+
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| MOTOR0 | PF13 | PF12 | !PF14 | PC4 |
+| MOTOR1 | PG0 | PG1 | !PF15 | PD11 |
+| MOTOR2 | PF11 | PG3 | !PG5 | PC6 |
+| MOTOR3 | PG4 | PC1 | !PA0 | PC7 |
+| MOTOR4 | PF9 | PF10 | !PG2 | PF2 |
+| MOTOR5 | PC13 | PF0 | !PF1 | PE4 |
+| MOTOR6 | PE2 | PE3 | !PD4 | PE1 |
+| MOTOR7 | PE6 | PA14 | !PE0 | PD3 |
+
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `PG6 / PG9 / PG10` |
+| Hotend heaters | PA2 / PA3 / PB10 / PB11 |
+| Hotend sensors | PF4 / PF5 / PF6 / PF7 |
+| Bed heater / sensor | PA1 / PF3 |
+| FAN0 – FAN5 | PA8 / PE5 / PD12 / PD13 / PD14 / PD15 |
+| BLTouch (control / sensor) | PB6 / PB7 |
+
+[View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-octopus-v1.1.cfg)
+
+## Marlin build settings
+
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.0 / STM32F446 | `BOARD_BTT_OCTOPUS_V1_0` | `STM32F446ZE_btt` |
+| V1.1 / STM32F446 | `BOARD_BTT_OCTOPUS_V1_1` | `STM32F446ZE_btt` |
+| V1.1 / STM32F429 | `BOARD_BTT_OCTOPUS_V1_1` | `STM32F429ZG_btt` |
+
+Set `MOTHERBOARD` in `Marlin/Configuration.h` and `default_envs` in `platformio.ini`. Check drivers, endstops and temperature sensors before building with PlatformIO. Copy `firmware.bin` to the root of a FAT32 microSD card. Power off, insert the card and power up. Once flashing finishes, power off, remove the card and check for `FIRMWARE.CUR`.

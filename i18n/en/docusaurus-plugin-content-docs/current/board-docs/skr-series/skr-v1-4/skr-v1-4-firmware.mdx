@@ -1,0 +1,48 @@
+---
+sidebar_position: 3
+description: SKR V1.4 Firmware
+---
+
+# SKR V1.4 Firmware
+
+Check the board revision and MCU marking. Choose Klipper or Marlin and use the settings below with the [SKR build and flashing guide](../skr-firmware-setup.mdx), including the first power-up checks.
+
+## Klipper build settings
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | LPC176x |
+| Processor model (V1.4) | lpc1768 (100 MHz) |
+| Processor model (V1.4 Turbo) | lpc1769 (120 MHz) |
+| Bootloader offset | 16KiB bootloader |
+| Communication interface | USB |
+
+## Klipper pins
+
+In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. Copy only the sections you need. Check motor direction, driver current, endstop logic, travel, sensor types and PID settings against your printer and wiring.
+
+| Port | `step_pin` | `dir_pin` | `enable_pin` | UART / CS |
+| --- | --- | --- | --- | --- |
+| X | P2.2 | P2.6 | !P2.1 | P1.10 |
+| Y | P0.19 | P0.20 | !P2.8 | P1.9 |
+| Z | P0.22 | !P2.11 | !P0.21 | P1.8 |
+| E0 | P2.13 | !P0.11 | !P2.12 | P1.4 |
+| E1 | P1.15 | P1.14 | !P1.16 | P1.1 |
+
+| Function | Pin |
+| --- | --- |
+| X / Y / Z endstops | `!P1.29 / !P1.28 / !P1.27` |
+| Hotend heaters | P2.7 / P2.4 |
+| Hotend sensors | P0.24 / P0.23 |
+| Bed heater / sensor | P2.5 / P0.25 |
+| FAN0 | P2.3 |
+| BLTouch (control / sensor) | P2.0 / P0.10 |
+
+[View the Klipper configuration example](https://github.com/Klipper3d/klipper/blob/master/config/generic-bigtreetech-skr-v1.4.cfg)
+
+## Marlin build settings
+
+| Version or MCU | `MOTHERBOARD` | `default_envs` |
+| --- | --- | --- |
+| V1.4 | `BOARD_BTT_SKR_V1_4` | `LPC1768` |
+| V1.4 Turbo | `BOARD_BTT_SKR_V1_4_TURBO` | `LPC1769` |
