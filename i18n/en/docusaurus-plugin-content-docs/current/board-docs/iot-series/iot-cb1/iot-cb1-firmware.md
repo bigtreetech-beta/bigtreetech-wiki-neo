@@ -38,15 +38,15 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
         3. Select the downloaded image.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_1.webp').default} width="70%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-select-image.webp').default} width="70%"/>
 
         4. Verify that the microSD card is selected and click `Flash!`.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_2.webp').default} width="70%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-flash.webp').default} width="70%"/>
 
         5. Wait for flashing and verification to finish, then safely eject the card.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Etcher_3.webp').default} width="70%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-etcher-complete.webp').default} width="70%"/>
     </TabItem>
     <TabItem value="cb1-emmc" label="Using eMMC">
 
@@ -62,7 +62,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                 2. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/boot.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-boot-switches.webp').default} width="60%"/>
 
                 3. Connect the USB OTG of the device to the computer
 
@@ -78,11 +78,11 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                     2. Enable `Options->List All Devices`
 
-                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/zadig1.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-zadig-list-devices.webp').default} width="60%"/>
 
                     3. Select CB1 USB device, mostly displayed as `unknown device`, the USB ID is `1F3A:EFE8`. After ensuring it's the correct USB device, click `Install Driver`
 
-                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/zadig2.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-zadig-install-driver.webp').default} width="60%"/>
 
                 5. Open Windows PowerShell or a Linux terminal in the sunxi-fel directory.
 
@@ -112,7 +112,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                     As shown in the figure below, the result of the first command is that CB1 is not inserted, and the result of the second command is that CB1 is recognized normally.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-fel-device-check.webp').default} width="60%"/>
 
                 7. Load U-Boot with the following command.
 
@@ -144,7 +144,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
                     ```
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/emmc.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-device-tree.webp').default} width="60%"/>
 
                 9. Save the changes and safely eject the device. Power off, set `nRPIBOOT` and `USB_OTG` back to `OFF`, then power on.
             </TabItem>
@@ -166,7 +166,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
                     fdtfile=sun50i-h616-bigtreetech-cb1-emmc.dtb
                     ```
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/emmc.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-device-tree.webp').default} width="60%"/>
 
                 4. After configuration is complete, save and execute the command to write the system to eMMC.
 
@@ -178,23 +178,23 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                 5. Run `sudo armbian-install`. If an older image provides only `sudo nand-sata-install`, use that command instead. Verify that the target is the eMMC, select `Boot from eMMC - system on eMMC` and choose `OK`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/ok.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-install-target.webp').default} width="60%"/>
 
                 6. Select `Yes`, Start erasing and writing the system to eMMC
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/yes.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-erase-confirmation.webp').default} width="60%"/>
 
                 7. Select `1 ext4`, and then select `OK`
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/ext4.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-ext4.webp').default} width="60%"/>
 
                 8. Wait for the write process to complete
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/wait.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-install-progress.webp').default} width="60%"/>
 
                 9. After writing is completed, it will prompt whether to power off. Please select `Power off`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/off.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-emmc-power-off.webp').default} width="60%"/>
 
                 10. After power off, unplug the microSD card and turn it back on to start from eMMC.
             </TabItem>
@@ -217,21 +217,21 @@ WIFI_SSID='Your SSID'
 WIFI_PASSWD='Your Password'
 ```
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/system.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-system-config.webp').default} width="60%"/>
 
 The screenshot below shows the Wi-Fi settings on an older image.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/wifi.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-wifi-settings.webp').default} width="60%"/>
 
 ### Config overlays
 
 Open `armbianEnv.txt` on the BOOT partition (`BoardEnv.txt` on older images).
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/BoardEnv.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-boot-config.webp').default} width="60%"/>
 
 Configure the settings as needed, as shown in the figure below.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/overlays.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-overlays.webp').default} width="60%"/>
 
 On images with these settings, `console=display` uses UART0 for debugging. To use `/dev/ttyS0` with Klipper, set `console=serial` and reboot.
 
@@ -275,11 +275,11 @@ Both CB1 versions share the SPI1 clock and data pins but differ in chip select a
 
 4. Go to the router's management interface and locate the device's IP address (which should be `BIGTREETECH-CB1`/`BTT-CB1`).
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/Router.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-router-ip.webp').default} width="60%"/>
 
     Alternatively, use [angryip](https://angryip.org) to scan all IP addresses on your network and locate the one named `BIGTREETECH-CB1`/`BTT-CB1`.
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/AngryIP.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-angry-ip-scanner.webp').default} width="60%"/>
 
 5. Open the MobaXterm software you have already installed, click "Session", click 'SSH' in the pop-up window, enter the device's IP address in the "Remote host" field, and click "OK."
 
@@ -289,7 +289,7 @@ Both CB1 versions share the SPI1 clock and data pins but differ in chip select a
 
     :::
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/MobaXterm_Login.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb1/img/cb1-mobaxterm-ssh.webp').default} width="60%"/>
 
 6. The initial accounts below are for the Klipper image. On the minimal image, follow the first-boot prompts to create a regular user. Change the default passwords after signing in.
 

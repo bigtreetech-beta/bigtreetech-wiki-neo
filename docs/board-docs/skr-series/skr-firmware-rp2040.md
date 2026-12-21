@@ -17,7 +17,7 @@ make menuconfig
 
 SKR Pico V1.0 选择 `RP2040` 和 `No bootloader`。通过 USB 连接时选择 `USBSERIAL`，通过 UART 连接时选择 `UART0 on GPIO0/GPIO1`。
 
-<ImageView src={require('./img/skr-rp2040-make-usb.png').default} width="80%"/>
+<ImageView src={require('./img/skr-rp2040-make-usb.webp').default} width="80%"/>
 
 按 `Q` 退出，按 `Y` 保存，运行 `make`，确认生成 `out/klipper.uf2`。
 

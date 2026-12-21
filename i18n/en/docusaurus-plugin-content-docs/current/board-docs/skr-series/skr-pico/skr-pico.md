@@ -13,7 +13,7 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-main.png').default} width="42%" class="right-image"/>
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-pico/img/skr-pico-title.webp').default} width="42%" class="right-image"/>
 
 ## Overview {/* #introduction */}
 

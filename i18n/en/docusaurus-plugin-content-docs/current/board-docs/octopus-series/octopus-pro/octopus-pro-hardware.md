@@ -29,12 +29,12 @@ Select the pinout by PCB revision. V1.0 / V1.0.1 use an RJ11 CAN connector. V1.1
 <Tabs groupId="octopus-pro-board" queryString="board">
     <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-pinout-light.png').default} width="100%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-v1-0-pinout.webp').default} width="100%"/>
 
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-v1-1-pinout.webp').default} width="100%"/>
 
     </TabItem>
 </Tabs>
@@ -64,7 +64,7 @@ Do not connect 12 V to `POWER`. Use a common ground for multiple supplies. Conne
 
 Fit the USB power jumper to power the MCU from USB-C alone. With the jumper removed, the board needs main power even for USB communication.
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-usb-power.png').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-usb-power.webp').default} width="80%"/>
 
 ### Automatic power-off {/* #automatic-power-off-wiring */}
 
@@ -74,7 +74,7 @@ The relay input can remain live after it switches off the board. Disconnect main
 
 :::
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-relay.png').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-relay.webp').default} width="80%"/>
 
 ### Power loss detection
 
@@ -84,7 +84,7 @@ Connect the power loss detection signal to `POWER_DET`. Check the supply and gro
 
 ### BLTouch {/* #bl-touch */}
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-bltouch.png').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-bltouch.webp').default} width="80%"/>
 
 ### Proximity switch
 
@@ -94,7 +94,7 @@ Connect the sensor to `PROBE` (signal `PC5`). Match the supply voltage to the se
 
 ### NeoPixel
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-neopix.png').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-neopixel.webp').default} width="80%"/>
 
 ### Raspberry Pi
 
@@ -107,21 +107,21 @@ Use a USB-C data cable or wire UART2 as shown. For UART, cross TX and RX and con
 <Tabs groupId="octopus-stepper-driver">
     <TabItem value="tmc-uart" label="UART" default>
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-uart.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="tmc-spi" label="SPI">
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-spi.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR">
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.webp').default} width="80%"/>
 
         Set the microstep jumpers for the installed driver.
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.webp').default} width="80%"/>
 
     </TabItem>
 </Tabs>
@@ -135,14 +135,14 @@ Set each jumper for the voltage rating of the installed driver. Use the high-vol
 
         Uses `POWER` (DC 15–24 V).
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.png').default} width="65%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-vbb.webp').default} width="65%"/>
 
     </TabItem>
     <TabItem value="high-voltage" label="Motor Power">
 
         Uses `MOTOR_POWER` (DC 12–56 V).
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.png').default} width="65%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-hv.webp').default} width="65%"/>
 
     </TabItem>
 </Tabs>
@@ -154,17 +154,17 @@ Set the supply voltage separately for the six PWM fans, two always-on fans and p
 <Tabs groupId="octopus-fan-v">
     <TabItem value="24v-fan" label="24 V" default>
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-24.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="12v-fan" label="12 V">
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-12.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="5v-fan" label="5 V">
 
-        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.png').default} width="80%"/>
+        <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-fan-5.webp').default} width="80%"/>
 
     </TabItem>
 </Tabs>
@@ -173,13 +173,13 @@ Set the supply voltage separately for the six PWM fans, two always-on fans and p
 
 For sensorless homing, fit the corresponding DIAG jumper to route the driver signal to the endstop input. Remove it when using a mechanical switch.
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-tmc-diag.png').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-tmc-diag.webp').default} width="80%"/>
 
 ### MAX31865 {/* #max-31865 */}
 
 Set the DIP switches for the sensor type and wire count.
 
-<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max-31865.png').default} width="55%"/>
+<ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-max31865.webp').default} width="55%"/>
 
 | Sensor | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |

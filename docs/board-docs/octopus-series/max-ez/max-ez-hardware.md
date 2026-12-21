@@ -20,11 +20,11 @@ import TabItem from '@theme/TabItem';
 
 ## 外观尺寸
 
-<ImageView src={require('./img/max-ez-size-v1.png').default} width="80%"/>
+<ImageView src={require('./img/max-ez-v1-0-dimensions.webp').default} width="80%"/>
 
 ## Pinout
 
-<ImageView src={require('./img/max-ez-pinout-v1.png').default} width="100%"/>
+<ImageView src={require('./img/max-ez-v1-0-pinout.webp').default} width="100%"/>
 
 ## 硬件功能配置
 
@@ -32,7 +32,7 @@ import TabItem from '@theme/TabItem';
 
 上电后，MCU 左侧的红色指示灯 D32 亮起。仅使用 USB 供电时接上 `VUSB` 跳线。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware1.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-usb-power.webp').default} width="70%"/>
 
 ### EZ 驱动模式配置
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 使用无感归零时，接上对应轴的 DIAG 跳线。使用机械限位开关时移除该跳线。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware2.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-tmc-diag.webp').default} width="70%"/>
 
 ### 驱动供电
 
@@ -53,14 +53,14 @@ import TabItem from '@theme/TabItem';
 
         由主板电源输入供电，最高 24 V。
 
-        <ImageView src={require('./img/max-ez-driver-vbb.png').default} width="65%"/>
+        <ImageView src={require('./img/max-ez-driver-vbb.webp').default} width="65%"/>
 
     </TabItem>
     <TabItem value="high-voltage" label="Motor Power">
 
         由电机电源输入供电，最高 56 V。
 
-        <ImageView src={require('./img/max-ez-driver-hv.png').default} width="65%"/>
+        <ImageView src={require('./img/max-ez-driver-hv.webp').default} width="65%"/>
 
     </TabItem>
 </Tabs>
@@ -69,36 +69,36 @@ import TabItem from '@theme/TabItem';
 
 根据风扇额定电压选择 5 V，12 V 或 24 V。`MFAN` 与 `FAN6` 共用 `VFAN6`，请使用额定电压相同的风扇。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware5.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-fan-voltage.webp').default} width="70%"/>
 
 ### 热敏电阻跳线 {/* #100k-ntc-或-pt1000-跳线配置 */}
 
 - 100K NTC：保持对应跳线断开，TH0 至 TH3 默认使用 $4.7\,\mathrm{k\Omega}$ (0.1%) 上拉电阻。
 - PT1000：接上对应跳线，并联 $4.12\,\mathrm{k\Omega}$ (0.1%) 电阻后，上拉电阻约为 $2.2\,\mathrm{k\Omega}$。此接法的测温精度低于 MAX31865。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware6.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-thermistor-jumpers.webp').default} width="70%"/>
 
 ### BLTouch {/* #bltouch-接线 */}
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware7.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-bltouch.webp').default} width="70%"/>
 
 ### 自动断电模块 (Relay V1.2) {/* #自动断电模块-v12-接线 */}
 
 接线前先断开市电。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware8.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-relay.webp').default} width="70%"/>
 
 ### MINI12864 / TFT {/* #mini12864--tft-屏幕 */}
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware9.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-mini12864-tft.webp').default} width="70%"/>
 
 ### NeoPixel
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware10.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-neopixel.webp').default} width="70%"/>
 
 ### 耗材传感器
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware11.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-filament-sensor.webp').default} width="70%"/>
 
 ### 接近开关
 
@@ -109,14 +109,14 @@ import TabItem from '@theme/TabItem';
 
         常开 NPN 接线示例，不接跳线。
 
-        <ImageView src={require('./img/Octopus_MAX_EZ_Hardware12.png').default} width="70%"/>
+        <ImageView src={require('./img/max-ez-npn-probe.webp').default} width="70%"/>
 
     </TabItem>
     <TabItem value="pnp" label="PNP">
 
         常闭 PNP 接线示例，接上跳线。
 
-        <ImageView src={require('./img/Octopus_MAX_EZ_Hardware13.png').default} width="70%"/>
+        <ImageView src={require('./img/max-ez-pnp-probe.webp').default} width="70%"/>
 
     </TabItem>
 </Tabs>
@@ -125,4 +125,4 @@ import TabItem from '@theme/TabItem';
 
 下图以 12 V 供电为例。
 
-<ImageView src={require('./img/Octopus_MAX_EZ_Hardware14.png').default} width="70%"/>
+<ImageView src={require('./img/max-ez-pwm-fan.webp').default} width="70%"/>

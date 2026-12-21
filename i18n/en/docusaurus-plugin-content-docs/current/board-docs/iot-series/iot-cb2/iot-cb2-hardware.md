@@ -222,13 +222,13 @@ description: CB2 Hardware
 
 Pressing and holding SW1 shorts the eMMC signal line to GND, preventing communication between the controller and the eMMC.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface1.webp').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-1.webp').default} width="80%"/>
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface2.webp').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-2.webp').default} width="80%"/>
 
 ### GPIO (40-pin) {/* #40-pin-gpio */}
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/pi2-gpio.webp').default} width="80%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-pi2-gpio.webp').default} width="80%"/>
 
 The GPIO pins are calculated as follows:
 

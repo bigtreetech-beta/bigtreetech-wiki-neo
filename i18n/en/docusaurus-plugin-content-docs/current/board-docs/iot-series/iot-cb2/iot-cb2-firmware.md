@@ -38,15 +38,15 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
         3. Select the downloaded image.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System1.webp').default} width="60%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-select-image.webp').default} width="60%"/>
 
         4. Verify that the microSD card is selected and click `Flash!`.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System2.webp').default} width="60%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-flash.webp').default} width="60%"/>
 
         5. Wait for flashing and verification to finish, then safely eject the card.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System3.webp').default} width="60%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-complete.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="cb2-emmc" label="Using eMMC">
 
@@ -67,7 +67,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                 1. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/boot.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-boot-switches.webp').default} width="60%"/>
 
                 2. Connect the USB OTG of the device to the computer
 
@@ -91,19 +91,19 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                             1. If you see "Unknown Device" in "Device Manager," it means your computer is missing the driver
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System5.webp').default} width="60%"/>
+                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-unknown-usb-device.webp').default} width="60%"/>
 
                             2. Open the Driver Assistant tool in the downloaded RKDevTool, click "Uninstall Drivers" first, then click "Install Drivers." This ensures that the drivers installed are the latest versions.
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System6.webp').default} width="60%"/>
+                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-driver-install.webp').default} width="60%"/>
 
                             3. Once the installation is complete, hold down the "Recovery" button and unplug and reinsert the Type-C cable. "Device Manager" will recognize "Rockusb Device," indicating that the driver has been successfully installed.
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System7.webp').default} width="60%"/>
+                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-device.webp').default} width="60%"/>
 
                         3. Open RKDevTool
 
-                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System8.webp').default} width="60%"/>
+                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool.webp').default} width="60%"/>
 
                             :::info
 
@@ -111,7 +111,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                             :::
 
-                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System9.webp').default} width="60%"/>
+                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-flash.webp').default} width="60%"/>
 
                             1. Find the path where the downloaded RKDevTool is located.
 
@@ -143,23 +143,23 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                 3. Run `sudo armbian-install`. If an older image provides only `sudo nand-sata-install`, use that command instead. Verify that the target is the eMMC, select `Boot from eMMC - system on eMMC` and choose `OK`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System36.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-target.webp').default} width="60%"/>
 
                 4. Select `Yes`, Start erasing and writing the system to eMMC
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System37.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
 
                 5. Select `1 ext4`, and then select `OK`
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System38.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-ext4.webp').default} width="60%"/>
 
                 6. Wait for the write process to complete
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System39.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-progress.webp').default} width="60%"/>
 
                 7. After writing is completed, it will prompt whether to power off. Please select `Power off`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System40.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-power-off.webp').default} width="60%"/>
 
                 8. After power off, unplug the microSD card and turn it back on to start from eMMC.
             </TabItem>
@@ -193,7 +193,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
             If prompted, check the device name again before confirming.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System42.webp').default} width="60%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
 
         3. Install U-Boot on the eMMC.
 
@@ -238,7 +238,7 @@ Proceed only if you need to remove the existing eMMC system. Back up your files 
 
                 2. Use RKDevTool software to erase data.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System41.webp').default} width="60%"/>
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-erase.webp').default} width="60%"/>
 
                     1. Find the path where the downloaded RKDevTool is located.
 
@@ -275,7 +275,7 @@ Proceed only if you need to remove the existing eMMC system. Back up your files 
 
             If prompted, check the device name again before confirming.
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System42.webp').default} width="60%"/>
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
     </TabItem>
 </Tabs>
 
@@ -296,7 +296,7 @@ WIFI_PASSWD='Your Password'
 
 The screenshot below shows the Wi-Fi settings on an older image.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System17.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-wifi-settings.webp').default} width="60%"/>
 
 ### Config overlays
 
@@ -306,7 +306,7 @@ Keep a single `overlays` line in `armbianEnv.txt` on the BOOT partition. Separat
 overlays=hdmi mcp2515 i2c1
 ```
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System18.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-overlays.webp').default} width="60%"/>
 
 ### Configuring the Display
 
@@ -329,15 +329,15 @@ param_fbtft_spi_rotate=90
 
 The screenshots below show an older image. If `armbianEnv.txt` lists `tft_35`, use that option for the TFT35 SPI display. If your older image requires matching KlipperScreen settings, set the display type (`ks_src`) and rotation (`ks_angle`) in `system.cfg`.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System19.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-display-overlays.webp').default} width="60%"/>
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System20.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-klipperscreen-rotation.webp').default} width="60%"/>
 
 ### Using SPI to CAN
 
 Open the armbianEnv.txt file in the BOOT partition and add "mcp2515" to the overlays configuration.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System21.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-mcp2515-overlay.webp').default} width="60%"/>
 
 ### Using CSI Cameras and Configuring Crowsnest
 
@@ -351,7 +351,7 @@ device: /dev/video0
 custom_flags: --format=UYVY
 ```
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System22.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-crowsnest-camera.webp').default} width="60%"/>
 
 ### Bluetooth
 
@@ -361,11 +361,11 @@ custom_flags: --format=UYVY
     bluetoothctl --timeout 15 scan on
     ```
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System23.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-bluetooth-scan.webp').default} width="60%"/>
 
 2. Find your device in the list and note its MAC address. The example below uses HONOR xSport PRO.
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System24.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-bluetooth-mac-address.webp').default} width="60%"/>
 
 3. Replace the sample MAC address with the actual address and connect.
 
@@ -373,11 +373,11 @@ custom_flags: --format=UYVY
     bluetoothctl connect E0:9D:FA:50:CD:4F
     ```
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System25.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-bluetooth-connect.webp').default} width="60%"/>
 
     1. If you see `Device ... not available`, turn the Bluetooth device off and back on, then repeat steps 1–3.
 
-        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System26.webp').default} width="60%"/>
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-bluetooth-unavailable.webp').default} width="60%"/>
 
     2. If the error below occurs, confirm that the system uses PulseAudio before running these commands. Then scan and connect again.
 
@@ -395,7 +395,7 @@ custom_flags: --format=UYVY
         pulseaudio --start
         ```
 
-        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System27.webp').default} width="60%"/>
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-bluetooth-connection-error.webp').default} width="60%"/>
 
 4. If reconnecting fails after interrupted playback, close the application using the audio device and try again.
 
@@ -407,7 +407,7 @@ aplay -l
 
 Identify the headphone sound card. The example shows `card 0`. Use the actual card number in the commands below.
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System29.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-audio-devices.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 contents
@@ -415,7 +415,7 @@ amixer -c 0 contents
 
 View the playback and recording channel settings, as shown in the figure below:
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System30.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-audio-controls.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 cset numid=1 3
@@ -423,7 +423,7 @@ amixer -c 0 cset numid=1 3
 
 Configure the playback channel as shown in the figure below:
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System31.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-audio-playback-channel.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 cset numid=2 1
@@ -431,7 +431,7 @@ amixer -c 0 cset numid=2 1
 
 Set the recording channel as shown in the figure below
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System32.webp').default} width="60%"/>
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-audio-recording-channel.webp').default} width="60%"/>
 
 Enter the following command to play the audio file: Replace "xxx" with the directory containing the audio file and "xxxxx.wav" with the actual filename.
 
@@ -461,11 +461,11 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
 4. Go to the router's management interface and locate the device's IP address (which should be `BIGTREETECH-CB2`/`BTT-CB2`).
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System33.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-router-ip.webp').default} width="60%"/>
 
 5. Open the MobaXterm software you have installed, click "Session" then click 'SSH' in the pop-up window. Enter the device's IP address in the "Remote host" field, and click "OK" (Note: Your computer and the device must be on the same local area network).
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System34.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-mobaxterm-ssh.webp').default} width="60%"/>
 
 6. The initial accounts below are for the Klipper image. On the minimal image, follow the first-boot prompts to create a regular user. Change the default passwords after signing in.
 
@@ -479,7 +479,7 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
     Password: biqu
     ```
 
-    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/CB2_System35.webp').default} width="60%"/>
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-ssh-login.webp').default} width="60%"/>
 
 ## Notes
 

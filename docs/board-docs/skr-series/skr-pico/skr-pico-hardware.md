@@ -13,11 +13,11 @@ description: SKR Pico 硬件功能
 
 ## 外观尺寸
 
-<ImageView src={require('./img/skr-pico-size.png').default} width="80%"/>
+<ImageView src={require('./img/skr-pico-size.webp').default} width="80%"/>
 
 ## Pinout
 
-<ImageView src={require('./img/skr-pico-pin.png').default} width="100%"/>
+<ImageView src={require('./img/skr-pico-pinout.webp').default} width="100%"/>
 
 ## 主板指示灯
 
@@ -36,28 +36,28 @@ description: SKR Pico 硬件功能
 
 驱动电流达到 0.8 A 或更高时，建议用风扇主动散热。重新安装散热片时，确保导热垫贴合且不会引起短路。
 
-<ImageView src={require('./img/SKR_Pico_Sensorless.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-sensorless-homing.webp').default} width="65%"/>
 
 ### NeoPixel
 
-<ImageView src={require('./img/SKR_Pico_RGB.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-neopixel.webp').default} width="65%"/>
 
 ### BLTouch
 
-<ImageView src={require('./img/SKR_Pico_BLtouch.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-bltouch.webp').default} width="65%"/>
 
 ### 接近开关
 
 根据接近开关的输出类型设置 NPN 或 PNP 跳线。
 
-<ImageView src={require('./img/SKR_Pico_Proximity.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-proximity-sensor.webp').default} width="65%"/>
 
 ### USB 连接
 
-<ImageView src={require('./img/SKR_Pico_Rasp.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-raspberry-pi-usb.webp').default} width="65%"/>
 
 ### UART 连接
 
 确认 TX 与对端 RX 交叉连接并共地。
 
-<ImageView src={require('./img/SKR_Pico_Rasp3.png').default} width="65%"/>
+<ImageView src={require('./img/skr-pico-raspberry-pi-uart.webp').default} width="65%"/>

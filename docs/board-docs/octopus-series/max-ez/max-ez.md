@@ -13,7 +13,7 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView src={require('./img/maxez-main.png').default} width="42%" class="right-image"/>
+<ImageView src={require('./img/max-ez-title.webp').default} width="42%" class="right-image"/>
 
 ## 产品简介
 

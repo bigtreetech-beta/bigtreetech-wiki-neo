@@ -38,15 +38,15 @@ import TabItem from '@theme/TabItem';
 
         3. 选择已下载的系统镜像。
 
-            <ImageView src={require('./img/CB2_System1.webp').default} width="60%"/>
+            <ImageView src={require('./img/cb2-etcher-select-image.webp').default} width="60%"/>
 
         4. 确认目标为 microSD 卡，点击 `Flash!`。
 
-            <ImageView src={require('./img/CB2_System2.webp').default} width="60%"/>
+            <ImageView src={require('./img/cb2-etcher-flash.webp').default} width="60%"/>
 
         5. 等待写入和校验完成，安全弹出卡。
 
-            <ImageView src={require('./img/CB2_System3.webp').default} width="60%"/>
+            <ImageView src={require('./img/cb2-etcher-complete.webp').default} width="60%"/>
     </TabItem>
     <TabItem value="cb2-emmc" label="使用 eMMC">
 
@@ -67,7 +67,7 @@ import TabItem from '@theme/TabItem';
 
                 1. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
 
-                    <ImageView src={require('./img/boot.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-boot-switches.webp').default} width="60%"/>
 
                 2. 将设备的 USB OTG 连接到电脑上
 
@@ -91,19 +91,19 @@ import TabItem from '@theme/TabItem';
 
                             1. 在 "设备管理器" 中，如果发现"未知设备"意味着电脑缺少驱动
 
-                                <ImageView src={require('./img/CB2_System5.webp').default} width="60%"/>
+                                <ImageView src={require('./img/cb2-unknown-usb-device.webp').default} width="60%"/>
 
                             2. 打开下载的 RKDevTool 中的 DriverAssitant 工具，先点击 "驱动卸载"，再点击 "驱动安装"，这样可以保证安装的驱动为最新版本的。
 
-                                <ImageView src={require('./img/CB2_System6.webp').default} width="60%"/>
+                                <ImageView src={require('./img/cb2-rockusb-driver-install.webp').default} width="60%"/>
 
                             3. 等待安装完成后，重新拔插一下 Type-C 线，"设备管理器" 会识别出 "Rockusb Device"，意味着驱动已经安装成功
 
-                                <ImageView src={require('./img/CB2_System7.webp').default} width="60%"/>
+                                <ImageView src={require('./img/cb2-rockusb-device.webp').default} width="60%"/>
 
                         3. 打开 RKDevTool
 
-                            <ImageView src={require('./img/CB2_System8.webp').default} width="60%"/>
+                            <ImageView src={require('./img/cb2-rkdevtool.webp').default} width="60%"/>
 
                             :::info
 
@@ -111,7 +111,7 @@ import TabItem from '@theme/TabItem';
 
                             :::
 
-                            <ImageView src={require('./img/CB2_System9.webp').default} width="60%"/>
+                            <ImageView src={require('./img/cb2-rkdevtool-flash.webp').default} width="60%"/>
 
                             1. 找到下载的工具所在的路径
 
@@ -143,23 +143,23 @@ import TabItem from '@theme/TabItem';
 
                 3. 运行 `sudo armbian-install`。旧版镜像如仅提供 `sudo nand-sata-install`，请使用该命令。确认目标为 eMMC 后选择 `Boot from eMMC - system on eMMC`，再选择 `OK`。
 
-                    <ImageView src={require('./img/CB2_System36.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-install-target.webp').default} width="60%"/>
 
                 4. 选择 `Yes`，开始擦除并烧录系统到 eMMC
 
-                    <ImageView src={require('./img/CB2_System37.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
 
                 5. 选择文件系统为 `1 ext4`，然后选择 `OK`
 
-                    <ImageView src={require('./img/CB2_System38.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-ext4.webp').default} width="60%"/>
 
                 6. 等待烧录完成
 
-                    <ImageView src={require('./img/CB2_System39.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-install-progress.webp').default} width="60%"/>
 
                 7. 烧录完成后会弹窗提示是否关机，选择 `Power off` 关机
 
-                    <ImageView src={require('./img/CB2_System40.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-emmc-power-off.webp').default} width="60%"/>
 
                 8. 关机后断电，然后拔出 microSD 卡，重新再通电即可从 eMMC 启动
             </TabItem>
@@ -193,7 +193,7 @@ import TabItem from '@theme/TabItem';
 
             如出现确认提示，重新核对设备名后再确认。
 
-            <ImageView src={require('./img/CB2_System42.webp').default} width="60%"/>
+            <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
 
         3. 将 U-Boot 安装到 eMMC。
 
@@ -238,7 +238,7 @@ import TabItem from '@theme/TabItem';
 
                 2. 使用 `RKDevTool` 软件擦除数据
 
-                    <ImageView src={require('./img/CB2_System41.webp').default} width="60%"/>
+                    <ImageView src={require('./img/cb2-rkdevtool-erase.webp').default} width="60%"/>
 
                     1. 找到下载的工具所在的路径
 
@@ -275,7 +275,7 @@ import TabItem from '@theme/TabItem';
 
             如出现确认提示，重新核对设备名后再确认。
 
-            <ImageView src={require('./img/CB2_System42.webp').default} width="60%"/>
+            <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
     </TabItem>
 </Tabs>
 
@@ -296,7 +296,7 @@ WIFI_PASSWD='Your Password'
 
 下图为旧版镜像的 Wi-Fi 设置。
 
-<ImageView src={require('./img/CB2_System17.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-wifi-settings.webp').default} width="60%"/>
 
 ### 配置 overlays
 
@@ -306,7 +306,7 @@ WIFI_PASSWD='Your Password'
 overlays=hdmi mcp2515 i2c1
 ```
 
-<ImageView src={require('./img/CB2_System18.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-overlays.webp').default} width="60%"/>
 
 ### 配置显示屏
 
@@ -329,15 +329,15 @@ param_fbtft_spi_rotate=90
 
 下图为旧版镜像。若 `armbianEnv.txt` 中列出的是 `tft_35`，请使用该选项。旧版镜像如需同步 KlipperScreen，请在 `system.cfg` 中设置屏幕类型 `ks_src` 和旋转角度 `ks_angle`。
 
-<ImageView src={require('./img/CB2_System19.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-display-overlays.webp').default} width="60%"/>
 
-<ImageView src={require('./img/CB2_System20.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-klipperscreen-rotation.webp').default} width="60%"/>
 
 ### SPI 转 CAN 的使用
 
 打开 BOOT 分区下的 armbianEnv.txt 文件，将"mcp2515"添加到 overlays 的配置中
 
-<ImageView src={require('./img/CB2_System21.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-mcp2515-overlay.webp').default} width="60%"/>
 
 ### CSI 相机使用及 crowsnest 配置
 
@@ -351,7 +351,7 @@ device: /dev/video0
 custom_flags: --format=UYVY
 ```
 
-<ImageView src={require('./img/CB2_System22.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-crowsnest-camera.webp').default} width="60%"/>
 
 ### 蓝牙的使用
 
@@ -361,11 +361,11 @@ custom_flags: --format=UYVY
     bluetoothctl --timeout 15 scan on
     ```
 
-    <ImageView src={require('./img/CB2_System23.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-bluetooth-scan.webp').default} width="60%"/>
 
 2. 在列表中找到目标设备并记下 MAC 地址。下图以 HONOR xSport PRO 为例。
 
-    <ImageView src={require('./img/CB2_System24.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-bluetooth-mac-address.webp').default} width="60%"/>
 
 3. 将示例 MAC 地址替换为实际地址，再连接设备。
 
@@ -373,11 +373,11 @@ custom_flags: --format=UYVY
     bluetoothctl connect E0:9D:FA:50:CD:4F
     ```
 
-    <ImageView src={require('./img/CB2_System25.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-bluetooth-connect.webp').default} width="60%"/>
 
     1. 若提示 `Device ... not available`，请关闭蓝牙设备再重新开启，然后重复第 1 至 3 步。
 
-        <ImageView src={require('./img/CB2_System26.webp').default} width="60%"/>
+        <ImageView src={require('./img/cb2-bluetooth-unavailable.webp').default} width="60%"/>
 
     2. 若出现下图错误，确认系统使用 PulseAudio 后再执行以下命令，然后重新扫描并连接。
 
@@ -395,7 +395,7 @@ custom_flags: --format=UYVY
         pulseaudio --start
         ```
 
-        <ImageView src={require('./img/CB2_System27.webp').default} width="60%"/>
+        <ImageView src={require('./img/cb2-bluetooth-connection-error.webp').default} width="60%"/>
 
 4. 如果播放中断后无法重新连接，关闭占用音频设备的播放程序，再尝试连接。
 
@@ -407,7 +407,7 @@ aplay -l
 
 确认耳机接口的声卡编号。下图为 `card 0`，请按实际编号替换后续命令中的声卡编号。
 
-<ImageView src={require('./img/CB2_System29.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-audio-devices.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 contents
@@ -415,7 +415,7 @@ amixer -c 0 contents
 
 查看播放通道和录音通道设置，如下图所示：
 
-<ImageView src={require('./img/CB2_System30.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-audio-controls.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 cset numid=1 3
@@ -423,7 +423,7 @@ amixer -c 0 cset numid=1 3
 
 设置播放通道，如下图所示：
 
-<ImageView src={require('./img/CB2_System31.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-audio-playback-channel.webp').default} width="60%"/>
 
 ```shell
 amixer -c 0 cset numid=2 1
@@ -431,7 +431,7 @@ amixer -c 0 cset numid=2 1
 
 设置录音通道，如下图所示
 
-<ImageView src={require('./img/CB2_System32.webp').default} width="60%"/>
+<ImageView src={require('./img/cb2-audio-recording-channel.webp').default} width="60%"/>
 
 输入如下命令播放音频，音频文件目录 xxx 加音频文件名 xxxxx.wav
 
@@ -461,11 +461,11 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 
 4. 进入路由器管理界面找到设备的 IP（这里应为 `BIGTREETECH-CB2`/`BTT-CB2`）
 
-    <ImageView src={require('./img/CB2_System33.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-router-ip.webp').default} width="60%"/>
 
 5. 打开已经安装的 MobaXterm 软件，点击"Session"，在弹出的窗口中点击"SSH"，在 Remote host 一栏中输入设备的 IP 地址，点击"OK"（注意：电脑和设备必须要在同一个局域网下）
 
-    <ImageView src={require('./img/CB2_System34.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-mobaxterm-ssh.webp').default} width="60%"/>
 
 6. 以下为 Klipper 镜像的初始账号。minimal 镜像首次启动时按提示创建普通用户。首次登录后请修改默认密码。
 
@@ -479,7 +479,7 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
     Password: biqu
     ```
 
-    <ImageView src={require('./img/CB2_System35.webp').default} width="60%"/>
+    <ImageView src={require('./img/cb2-ssh-login.webp').default} width="60%"/>
 
 ## 注意事项
 

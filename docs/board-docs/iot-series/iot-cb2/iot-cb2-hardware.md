@@ -222,13 +222,13 @@ description: CB2 硬件
 
 SW1 按住会将 eMMC 信号线与 GND 短路，禁止主控与 eMMC 通信。
 
-<ImageView src={require('./img/cb2-interface1.webp').default} width="80%"/>
+<ImageView src={require('./img/cb2-interface-1.webp').default} width="80%"/>
 
-<ImageView src={require('./img/cb2-interface2.webp').default} width="80%"/>
+<ImageView src={require('./img/cb2-interface-2.webp').default} width="80%"/>
 
 ### GPIO (40 针) {/* #40-pin-gpio */}
 
-<ImageView src={require('./img/pi2-gpio.webp').default} width="80%"/>
+<ImageView src={require('./img/cb2-pi2-gpio.webp').default} width="80%"/>
 
 GPIO 引脚的计算方式如下：
 

@@ -29,12 +29,12 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="octopus-pro-board" queryString="board">
     <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-        <ImageView src={require('./img/octopus-pro-pinout-light.png').default} width="100%"/>
+        <ImageView src={require('./img/octopus-pro-v1-0-pinout.webp').default} width="100%"/>
 
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        <ImageView src={require('./img/octopus-pro-v1-1-pinout.jpg').default} width="100%"/>
+        <ImageView src={require('./img/octopus-pro-v1-1-pinout.webp').default} width="100%"/>
 
     </TabItem>
 </Tabs>
@@ -64,7 +64,7 @@ import TabItem from '@theme/TabItem';
 
 仅通过 USB-C 给 MCU 供电时接上 USB 供电跳线。移除跳线后，使用 USB 通信时也需要主板电源。
 
-<ImageView src={require('./img/octopus-pro-usb-power.png').default} width="80%"/>
+<ImageView src={require('./img/octopus-pro-usb-power.webp').default} width="80%"/>
 
 ### 自动断电接线
 
@@ -74,7 +74,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-<ImageView src={require('./img/octopus-pro-relay.png').default} width="80%"/>
+<ImageView src={require('./img/octopus-pro-relay.webp').default} width="80%"/>
 
 ### 断电检测
 
@@ -84,7 +84,7 @@ import TabItem from '@theme/TabItem';
 
 ### BLTouch {/* #bl-touch */}
 
-<ImageView src={require('./img/octopus-pro-bltouch.png').default} width="80%"/>
+<ImageView src={require('./img/octopus-pro-bltouch.webp').default} width="80%"/>
 
 ### 接近开关
 
@@ -94,7 +94,7 @@ import TabItem from '@theme/TabItem';
 
 ### NeoPixel
 
-<ImageView src={require('./img/octopus-pro-neopix.png').default} width="80%"/>
+<ImageView src={require('./img/octopus-pro-neopixel.webp').default} width="80%"/>
 
 ### Raspberry Pi
 
@@ -107,21 +107,21 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="octopus-stepper-driver">
     <TabItem value="tmc-uart" label="UART" default>
 
-        <ImageView src={require('./img/octopus-pro-driver-uart.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-driver-uart.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="tmc-spi" label="SPI">
 
-        <ImageView src={require('./img/octopus-pro-driver-spi.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-driver-spi.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR">
 
-        <ImageView src={require('./img/octopus-pro-driver-step-dir.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-driver-step-dir.webp').default} width="80%"/>
 
         按驱动型号设置细分跳线。
 
-        <ImageView src={require('./img/octopus-pro-driver-step-dir-config.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-driver-step-dir-config.webp').default} width="80%"/>
 
     </TabItem>
 </Tabs>
@@ -135,14 +135,14 @@ import TabItem from '@theme/TabItem';
 
         由 `POWER` 供电，输入电压为 DC 15–24 V。
 
-        <ImageView src={require('./img/octopus-pro-driver-vbb.png').default} width="65%"/>
+        <ImageView src={require('./img/octopus-pro-driver-vbb.webp').default} width="65%"/>
 
     </TabItem>
     <TabItem value="high-voltage" label="Motor Power">
 
         由 `MOTOR_POWER` 供电，输入电压为 DC 12–56 V。
 
-        <ImageView src={require('./img/octopus-pro-driver-hv.png').default} width="65%"/>
+        <ImageView src={require('./img/octopus-pro-driver-hv.webp').default} width="65%"/>
 
     </TabItem>
 </Tabs>
@@ -154,17 +154,17 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="octopus-fan-v">
     <TabItem value="24v-fan" label="24 V" default>
 
-        <ImageView src={require('./img/octopus-pro-fan-24.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-fan-24.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="12v-fan" label="12 V">
 
-        <ImageView src={require('./img/octopus-pro-fan-12.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-fan-12.webp').default} width="80%"/>
 
     </TabItem>
     <TabItem value="5v-fan" label="5 V">
 
-        <ImageView src={require('./img/octopus-pro-fan-5.png').default} width="80%"/>
+        <ImageView src={require('./img/octopus-pro-fan-5.webp').default} width="80%"/>
 
     </TabItem>
 </Tabs>
@@ -173,13 +173,13 @@ import TabItem from '@theme/TabItem';
 
 无感归零时，接上对应驱动的 DIAG 跳线，将诊断信号接到限位输入。使用机械限位开关时移除该跳线。
 
-<ImageView src={require('./img/octopus-pro-tmc-diag.png').default} width="80%"/>
+<ImageView src={require('./img/octopus-pro-tmc-diag.webp').default} width="80%"/>
 
 ### MAX31865 {/* #max-31865 */}
 
 按传感器类型和线数设置拨码开关。
 
-<ImageView src={require('./img/octopus-pro-max-31865.png').default} width="55%"/>
+<ImageView src={require('./img/octopus-pro-max31865.webp').default} width="55%"/>
 
 | 传感器 | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
