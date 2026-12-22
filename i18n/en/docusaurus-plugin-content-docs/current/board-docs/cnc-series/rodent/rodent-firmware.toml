@@ -1,0 +1,322 @@
+[metadata]
+
+[[block]]
+key = "0945f36763332e05"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 连接 Wi-Fi，配置和更新 FluidNC
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Wi-Fi setup, machine configuration and FluidNC updates
+---
+'''
+
+[[block]]
+key = "ce222a8ed8613657"
+type = "heading"
+origin = '''
+# Rodent 固件配置
+'''
+translate = '''
+# Rodent Firmware
+'''
+
+[[block]]
+key = "23c1563680cbc66b"
+type = "heading"
+origin = '''
+## 首次连接 FluidNC
+'''
+translate = '''
+## Connect to FluidNC
+'''
+
+[[block]]
+key = "ac5252d6fd1cfc02"
+type = "paragraph"
+origin = '''
+首次配置时切断主轴动力电源，保持运动区域无人。已能打开控制页面时，可直接配置网络和机器参数。
+'''
+translate = '''
+Disconnect spindle power and keep the motion area clear during setup. If the control panel opens, proceed to network and machine setup.
+'''
+
+[[block]]
+key = "8968d501876a6be5"
+type = "list"
+composite = true
+origin = '''
+{{8968d501876a6be5-b07f74b0c5fcc2da}}
+{{8968d501876a6be5-72dfe905ac002abc}}
+{{8968d501876a6be5-84a55fddc3bbeb94}}
+'''
+translate = '''
+{{8968d501876a6be5-b07f74b0c5fcc2da}}
+{{8968d501876a6be5-72dfe905ac002abc}}
+{{8968d501876a6be5-84a55fddc3bbeb94}}
+'''
+
+[[block]]
+key = "8968d501876a6be5-b07f74b0c5fcc2da"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8968d501876a6be5-b07f74b0c5fcc2da-e2384b7353e27743}}
+'''
+translate = '''
+1. {{8968d501876a6be5-b07f74b0c5fcc2da-e2384b7353e27743}}
+'''
+
+[[block]]
+key = "8968d501876a6be5-b07f74b0c5fcc2da-e2384b7353e27743"
+type = "paragraph"
+origin = '''
+接好天线并给主板上电。用电脑或手机连接主板的 FluidNC 热点。若未自动弹出页面，打开设备显示的网关地址。
+'''
+translate = '''
+Connect the antenna and power on the board. Join the FluidNC hotspot from a computer or phone. If the page does not open automatically, open the gateway address shown by your device.
+'''
+
+[[block]]
+key = "8968d501876a6be5-72dfe905ac002abc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8968d501876a6be5-72dfe905ac002abc-3b3cab0007afaa25}}
+'''
+translate = '''
+2. {{8968d501876a6be5-72dfe905ac002abc-3b3cab0007afaa25}}
+'''
+
+[[block]]
+key = "8968d501876a6be5-72dfe905ac002abc-3b3cab0007afaa25"
+type = "paragraph"
+origin = '''
+在控制页面打开 `FluidNC` 设置，填写 `Sta/SSID` 和 `Sta/Password`，选择 `Set` 保存。使用 2.4 GHz 网络。
+'''
+translate = '''
+Open the `FluidNC` settings, enter `Sta/SSID` and `Sta/Password` for a 2.4 GHz network and select `Set` to save.
+'''
+
+[[block]]
+key = "8968d501876a6be5-84a55fddc3bbeb94"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8968d501876a6be5-84a55fddc3bbeb94-8346015d493d413c}}
+'''
+translate = '''
+3. {{8968d501876a6be5-84a55fddc3bbeb94-8346015d493d413c}}
+'''
+
+[[block]]
+key = "8968d501876a6be5-84a55fddc3bbeb94-8346015d493d413c"
+type = "paragraph"
+origin = '''
+点击 `Restart`。电脑或手机切回同一局域网，从路由器的客户端列表找到主板 IP，再用浏览器打开。
+'''
+translate = '''
+Select `Restart`. Reconnect your computer or phone to the same LAN, find the board IP address in the router client list and open it in a browser.
+'''
+
+[[block]]
+key = "1152d3c640efd1b0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rodent-network.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-network.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "16638cafdc719c13"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rodent-settings.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-settings.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "99bc68b404bc6bb6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rodent-restart.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-restart.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "3e1fc90dd060b299"
+type = "heading"
+origin = '''
+## 配置机器
+'''
+translate = '''
+## Configure the machine
+'''
+
+[[block]]
+key = "c37ae1c273ffd8ff"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{c37ae1c273ffd8ff-7583c5226e366b95}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{c37ae1c273ffd8ff-7583c5226e366b95}}
+
+:::
+'''
+
+[[block]]
+key = "c37ae1c273ffd8ff-7583c5226e366b95"
+type = "paragraph"
+origin = '''
+[bigtreetech/Rodent](https://github.com/bigtreetech/Rodent) 的 `rodent.yaml` 标注为 V1.0。示例关闭了所有轴的硬限位和 X，Y，Z 轴的软限位。Huanyang 主轴配置为 `off_on_alarm: false`，报警时不能依赖该设置停转主轴。
+'''
+translate = '''
+The `rodent.yaml` example in [bigtreetech/Rodent](https://github.com/bigtreetech/Rodent) is labeled V1.0. It disables hard limits on all axes and soft limits on X, Y and Z. The Huanyang spindle section sets `off_on_alarm: false`. Do not rely on an alarm to stop the spindle.
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6"
+type = "list"
+composite = true
+origin = '''
+{{5eda2294f9caa1c6-10f3d18709dd1602}}
+{{5eda2294f9caa1c6-12769971a2fef2c9}}
+{{5eda2294f9caa1c6-0cefc3432fcec753}}
+'''
+translate = '''
+{{5eda2294f9caa1c6-10f3d18709dd1602}}
+{{5eda2294f9caa1c6-12769971a2fef2c9}}
+{{5eda2294f9caa1c6-0cefc3432fcec753}}
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-10f3d18709dd1602"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5eda2294f9caa1c6-10f3d18709dd1602-1296287c2cc8339b}}
+'''
+translate = '''
+1. {{5eda2294f9caa1c6-10f3d18709dd1602-1296287c2cc8339b}}
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-10f3d18709dd1602-1296287c2cc8339b"
+type = "paragraph"
+origin = '''
+在 `FluidNC Local Filesystem` 下载并备份原配置。缺少原文件时，先按板号核对引脚，V1.1 不要直接套用 V1.0 示例。
+'''
+translate = '''
+Download and back up your configuration from `FluidNC Local Filesystem`. If it is missing, check the pinout for your board revision. Do not load the V1.0 example unchanged on V1.1.
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-12769971a2fef2c9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5eda2294f9caa1c6-12769971a2fef2c9-6d90cb092c2a8b99}}
+'''
+translate = '''
+2. {{5eda2294f9caa1c6-12769971a2fef2c9-6d90cb092c2a8b99}}
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-12769971a2fef2c9-6d90cb092c2a8b99"
+type = "paragraph"
+origin = '''
+核对各轴步数，方向，行程和限位极性。根据实际接线和归零方式设置 `hard_limits` 和 `soft_limits`，核对主轴控制方式及报警停机设置。保留 YAML 缩进。
+'''
+translate = '''
+Check steps per unit, direction, travel and switch polarity for each axis. Set `hard_limits` and `soft_limits` to match your wiring and homing method. Verify spindle control and shutdown on alarm. Preserve YAML indentation.
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-0cefc3432fcec753"
+type = "listItem"
+composite = true
+origin = '''
+3. {{5eda2294f9caa1c6-0cefc3432fcec753-524720d429c495d2}}
+'''
+translate = '''
+3. {{5eda2294f9caa1c6-0cefc3432fcec753-524720d429c495d2}}
+'''
+
+[[block]]
+key = "5eda2294f9caa1c6-0cefc3432fcec753-524720d429c495d2"
+type = "paragraph"
+origin = '''
+用 `Upload files` 上传修改后的文件。若界面要求先删除同名文件，确认备份可用后再删除。确认启动配置文件名与上传文件名一致，然后重启。
+'''
+translate = '''
+Upload the edited file with `Upload files`. If you must delete a file with the same name first, verify the backup before deleting it. Make sure the startup configuration filename matches the uploaded file, then restart.
+'''
+
+[[block]]
+key = "3e293a7d1042e944"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rodent-filesystem.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-filesystem.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "ce7b948b4e2fd85d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/rodent-upload.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-upload.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "ebcb25cbc3d35a4c"
+type = "paragraph"
+origin = '''
+保持主轴动力电源断开。确认没有配置报错，逐个手动触发限位开关并检查输入状态，再低速点动各轴核对方向，最后测试归零。恢复主轴供电前，确认急停回路有效。
+'''
+translate = '''
+Keep spindle power disconnected. Check for configuration errors and manually trigger each limit switch to verify its input state. Jog each axis slowly to check direction, then test homing. Verify the emergency stop circuit before restoring spindle power.
+'''
+
+[[block]]
+key = "c7373143d946389e"
+type = "heading"
+origin = '''
+## 固件更新
+'''
+translate = '''
+## Firmware update
+'''
+
+[[block]]
+key = "58c4357df45915dd"
+type = "paragraph"
+origin = '''
+通过支持数据传输的 USB-C 线连接板载 CH340 串口。先备份配置，再从 [FluidNC 安装工具](https://installer.fluidnc.com/) 选择对应串口，核对 ESP32 固件版本后写入。更新后检查机器配置是否仍然生效。
+'''
+translate = '''
+Connect the onboard CH340 serial port with a USB-C data cable. Back up the configuration, select the correct serial port in the [FluidNC installer](https://installer.fluidnc.com/), check the ESP32 firmware version and flash it. Verify that the machine configuration is still active after the update.
+'''

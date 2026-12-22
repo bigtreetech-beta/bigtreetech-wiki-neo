@@ -1,0 +1,749 @@
+[metadata]
+
+[[block]]
+key = "57326618e57ff84d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 写入 microSD 卡或 eMMC 并配置外设
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Install the OS on microSD or eMMC and set up peripherals
+---
+'''
+
+[[block]]
+key = "e224f3d7d8e142af"
+type = "heading"
+origin = '''
+# BIGTREETECH Pi 2 系统配置
+'''
+translate = '''
+# BIGTREETECH Pi 2 System Setup
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "f6ee30564ec272e3"
+type = "heading"
+origin = '''
+## 选择系统镜像
+'''
+translate = '''
+## Choose an OS image
+'''
+
+[[block]]
+key = "614cf38996db2352"
+type = "paragraph"
+origin = '''
+Pi 2 和 CB2 共用 [系统镜像](https://github.com/bigtreetech/CB2/releases)。用作打印机上位机时下载文件名含 `Klipper` 的镜像。`minimal` 版需自行安装打印服务。
+'''
+translate = '''
+Pi 2 and CB2 share the same [OS images](https://github.com/bigtreetech/CB2/releases). For a printer host, download an image with `Klipper` in the filename. The `minimal` edition requires you to install the printing services.
+'''
+
+[[block]]
+key = "1063daadebcb003a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1063daadebcb003a-ae0b71192bb3fcec}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1063daadebcb003a-ae0b71192bb3fcec}}
+
+:::
+'''
+
+[[block]]
+key = "1063daadebcb003a-ae0b71192bb3fcec"
+type = "paragraph"
+origin = '''
+写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。无需为临时从卡启动而擦除 eMMC。
+'''
+translate = '''
+Writing an image overwrites the target drive. Back up your configuration and data, then check the drive name and capacity. You do not need to erase eMMC to boot temporarily from a card.
+'''
+
+[[block]]
+key = "8c10c84c0918f61f"
+type = "heading"
+origin = '''
+## 写入系统
+'''
+translate = '''
+## Write the image
+'''
+
+[[block]]
+key = "b640583a5832e5db"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-install">
+
+    {{b640583a5832e5db-0174c9637c4eed5a}}
+
+    {{b640583a5832e5db-4f797587845d6736}}
+
+    {{b640583a5832e5db-9ac2431a67247063}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-install">
+
+    {{b640583a5832e5db-0174c9637c4eed5a}}
+
+    {{b640583a5832e5db-4f797587845d6736}}
+
+    {{b640583a5832e5db-9ac2431a67247063}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="sd" label="microSD" default>
+
+    {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="sd" label="microSD" default>
+
+    {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e"
+type = "list"
+composite = true
+origin = '''
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6}}
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea}}
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145}}
+'''
+translate = '''
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6}}
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea}}
+{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1}}
+'''
+translate = '''
+1. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1"
+type = "paragraph"
+origin = '''
+用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
+'''
+translate = '''
+Connect the card to a computer with a reader. In [balenaEtcher](https://etcher.balena.io/), select the downloaded image and target card.
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664}}
+'''
+translate = '''
+2. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664"
+type = "paragraph"
+origin = '''
+点击 `Flash!`。校验完成后安全弹出卡，在 Pi 2 断电时插卡。
+'''
+translate = '''
+Select `Flash!`. After verification, safely eject the card and insert it into the unpowered Pi 2.
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3}}
+'''
+translate = '''
+3. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3"
+type = "paragraph"
+origin = '''
+将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON，再上电。
+'''
+translate = '''
+Set OTG KEY to OFF. If eMMC already contains an OS and you want to boot only from the card, set EMMC-EN to ON before powering up.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="windows" label="Windows 写入 eMMC">
+
+    {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e}}
+
+    {{b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f}}
+
+    {{b640583a5832e5db-4f797587845d6736-b33973221e731e82}}
+
+    {{b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2}}
+
+    {{b640583a5832e5db-4f797587845d6736-36ed914722a920e7}}
+
+    {{b640583a5832e5db-4f797587845d6736-48da15777e874151}}
+
+    {{b640583a5832e5db-4f797587845d6736-726c8fce6749a18b}}
+
+    {{b640583a5832e5db-4f797587845d6736-40ea0795c20ad403}}
+
+    {{b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409}}
+
+    {{b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="windows" label="Write eMMC from Windows">
+
+    {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e}}
+
+    {{b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f}}
+
+    {{b640583a5832e5db-4f797587845d6736-b33973221e731e82}}
+
+    {{b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2}}
+
+    {{b640583a5832e5db-4f797587845d6736-36ed914722a920e7}}
+
+    {{b640583a5832e5db-4f797587845d6736-48da15777e874151}}
+
+    {{b640583a5832e5db-4f797587845d6736-726c8fce6749a18b}}
+
+    {{b640583a5832e5db-4f797587845d6736-40ea0795c20ad403}}
+
+    {{b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409}}
+
+    {{b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e"
+type = "list"
+composite = true
+origin = '''
+{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
+{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
+'''
+translate = '''
+{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
+{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
+'''
+translate = '''
+1. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c"
+type = "paragraph"
+origin = '''
+关机断电，取出 microSD 卡。将 OTG KEY 拨到 ON，EMMC-EN 拨到 OFF。
+'''
+translate = '''
+Shut down, disconnect power and remove the microSD card. Set OTG KEY to ON and EMMC-EN to OFF.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
+'''
+translate = '''
+2. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417"
+type = "paragraph"
+origin = '''
+按住 Recovery，用 USB-C 数据线连接电脑，识别设备后松开按键。
+'''
+translate = '''
+Hold Recovery and connect a USB-C data cable to the computer. Release the button once the device is detected.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-flash-switches.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-flash-switches.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-b33973221e731e82"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-recovery.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-recovery.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2"
+type = "paragraph"
+origin = '''
+若电脑识别出 UMS 存储设备，可直接用 balenaEtcher 写入 eMMC。确认目标容量，忽略系统要求格式化其他分区的提示。
+'''
+translate = '''
+If the computer detects a UMS storage device, use balenaEtcher to write the eMMC directly. Check its capacity and dismiss prompts to format other partitions.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-36ed914722a920e7"
+type = "paragraph"
+origin = '''
+若识别为 Rockusb 设备，下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。未识别时先用包内的驱动工具安装驱动，再按住 Recovery 重新连接。
+'''
+translate = '''
+For a Rockusb device, download and extract [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip). If the device is not detected, install the included driver, then hold Recovery and reconnect.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-48da15777e874151"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-driver.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-driver.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-726c8fce6749a18b"
+type = "paragraph"
+origin = '''
+打开 RKDevTool，确认显示 `LOADER` 或 `MASKROM`。将镜像解压为 `.img`，保留工具包的 Loader 和地址设置，在 System 行选择镜像，勾选 `Write by Address`，点击 `Run`。等待 `Download image OK`。
+'''
+translate = '''
+Open RKDevTool and check for `LOADER` or `MASKROM`. Extract the image to `.img`. Keep the supplied Loader and address settings, select the image in the System row, enable `Write by Address` and click `Run`. Wait for `Download image OK`.
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-40ea0795c20ad403"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-loader.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-loader.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e"
+type = "paragraph"
+origin = '''
+完成后安全断开 USB，将 OTG KEY 拨回 OFF，保持 EMMC-EN 为 OFF，再上电。
+'''
+translate = '''
+When writing finishes, safely disconnect USB. Set OTG KEY back to OFF, leave EMMC-EN at OFF and power up.
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="transfer" label="从 microSD 转到 eMMC">
+
+    {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="transfer" label="Transfer from microSD to eMMC">
+
+    {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a"
+type = "list"
+composite = true
+origin = '''
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
+'''
+translate = '''
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
+{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
+'''
+translate = '''
+1. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b"
+type = "paragraph"
+origin = '''
+先写好 microSD 卡。断电后插卡，将 EMMC-EN 和 OTG KEY 均拨到 OFF。
+'''
+translate = '''
+Prepare a bootable microSD card. Insert it with power off and set EMMC-EN and OTG KEY to OFF.
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
+'''
+translate = '''
+2. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55"
+type = "paragraph"
+origin = '''
+登录后用 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` 检查根文件系统确实位于卡上，且 eMMC 可见。无法区分时停止操作。
+'''
+translate = '''
+After login, run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`. Confirm that the root filesystem is on the card and that eMMC is visible. Stop if you cannot distinguish the two.
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
+'''
+translate = '''
+3. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa"
+type = "paragraph"
+origin = '''
+运行 `sudo armbian-install`。旧系统若只提供 `sudo nand-sata-install`，使用该命令。选择 `Boot from eMMC - system on eMMC`，核对目标后确认写入。
+'''
+translate = '''
+Run `sudo armbian-install`. On older images that only provide `sudo nand-sata-install`, use that command. Select `Boot from eMMC - system on eMMC`, check the target and confirm.
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5"
+type = "listItem"
+composite = true
+origin = '''
+4. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
+'''
+translate = '''
+4. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e"
+type = "paragraph"
+origin = '''
+若提示选择文件系统，选择 `ext4`。等待写入完成，按提示关机。
+'''
+translate = '''
+If prompted for a filesystem, select `ext4`. Wait for the write to finish and shut down when prompted.
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a"
+type = "listItem"
+composite = true
+origin = '''
+5. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
+'''
+translate = '''
+5. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
+'''
+
+[[block]]
+key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01"
+type = "paragraph"
+origin = '''
+断电后取出 microSD 卡，再上电。运行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`，确认根文件系统 `/` 位于 eMMC 上。
+'''
+translate = '''
+Disconnect power, remove the microSD card and power up again. Run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` and confirm that the root filesystem `/` is on eMMC.
+'''
+
+[[block]]
+key = "bc7c87a9869730ec"
+type = "heading"
+origin = '''
+### 擦除 eMMC
+'''
+translate = '''
+### Erase eMMC
+'''
+
+[[block]]
+key = "4b31ccdf78659a8f"
+type = "paragraph"
+origin = '''
+仅在需要清空板载存储时操作。先备份，拔掉其他可移动存储设备。按 Windows 接线步骤连接，确认 RKDevTool 显示目标板为 `LOADER` 后，才可选择 `EraseAll`。此操作会删除 eMMC 全部数据。`MASKROM` 本身不能证明 eMMC 为空。
+'''
+translate = '''
+Use this only to clear onboard storage. Back up your data and disconnect other removable drives. Follow the Windows connection steps. Select `EraseAll` only after RKDevTool shows the target board in `LOADER` mode. This deletes all eMMC data. `MASKROM` alone does not mean the eMMC is empty.
+'''
+
+[[block]]
+key = "ca51f166027c83cf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-erase.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-erase.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "490d145c3119220f"
+type = "heading"
+origin = '''
+## 联网与首次登录
+'''
+translate = '''
+## Network and first login
+'''
+
+[[block]]
+key = "a13d9e3acc076408"
+type = "paragraph"
+origin = '''
+接网线后在路由器客户端列表中查找 IP。用 microSD 卡预设 Wi-Fi 时，打开 BOOT 分区的 `system.cfg`，取消 `WIFI_SSID` 和 `WIFI_PASSWD` 两行的注释，替换引号内的值。
+'''
+translate = '''
+Connect Ethernet and find the IP address in the router client list. To preset Wi-Fi on microSD, edit `system.cfg` on the BOOT partition. Uncomment `WIFI_SSID` and `WIFI_PASSWD` and replace the quoted values.
+'''
+
+[[block]]
+key = "aa28c394dab2e376"
+type = "paragraph"
+origin = '''
+使用官方 Klipper 镜像时，通过 `ssh biqu@HOST_IP` 登录，将 `HOST_IP` 替换为实际 IP，初始密码为 `biqu`。首次登录后运行 `passwd` 更改密码。使用 minimal 镜像时，先按本地终端提示完成初始化。
+'''
+translate = '''
+For the official Klipper image, replace the host address in `ssh biqu@HOST_IP` and sign in with the initial password `biqu`. Run `passwd` to change it after login. For the minimal image, complete initial setup at the local console first.
+'''
+
+[[block]]
+key = "09c0e260a5198f67"
+type = "heading"
+origin = '''
+## 配置显示和扩展接口
+'''
+translate = '''
+## Configure the display and expansion interfaces
+'''
+
+[[block]]
+key = "961182cc63b0a002"
+type = "paragraph"
+origin = '''
+以下以 V3.1.0 为例。在 BOOT 分区的 `armbianEnv.txt` 中只保留一行 `overlays`，选项用空格隔开。保存后重启。
+'''
+translate = '''
+These examples use V3.1.0. Keep one `overlays` line in `armbianEnv.txt` on the BOOT partition. Separate options with spaces, save and reboot.
+'''
+
+[[block]]
+key = "74ab4924ca70ee1b"
+type = "table"
+origin = '''
+| 功能 | 选项 |
+| --- | --- |
+| 显示屏 | `hdmi`，`dsi`，`tft35_spi` 或 `tft43_spi`，仅选一项 |
+| MCP2515 转 CAN | `mcp2515` |
+| CSI 相机 | 按型号选 `ov5647` 或 `imx219` |
+'''
+translate = '''
+| Function | Option |
+| --- | --- |
+| Display | Select one of `hdmi`, `dsi`, `tft35_spi` or `tft43_spi` |
+| MCP2515 CAN adapter | `mcp2515` |
+| CSI camera | Select `ov5647` or `imx219` for the installed sensor |
+'''
+
+[[block]]
+key = "b3529b0fc422f644"
+type = "paragraph"
+origin = '''
+例如同时使用 HDMI 和 IMX219 时，设置 `overlays=hdmi imx219`。旋转 SPI 屏幕时，将 `param_fbtft_spi_rotate` 设为 `0`，`90`，`180` 或 `270`。旧版镜像若列出 `tft_35`，按该镜像的选项设置。
+'''
+translate = '''
+For HDMI and an IMX219, set `overlays=hdmi imx219`. To rotate an SPI display, set `param_fbtft_spi_rotate` to `0`, `90`, `180` or `270`. If an older image lists `tft_35`, use the option provided by that image.
+'''
+
+[[block]]
+key = "f51364d5735de6eb"
+type = "paragraph"
+origin = '''
+使用 CAN 时按 [can0 设置](../../ebb-series/ebb-can.mdx#can0) 核对总线速率和发送队列。配置 Crowsnest 前用 `v4l2-ctl --list-devices` 确认相机节点。若相机为 `/dev/video0` 且支持 UYVY，可在相机配置段使用以下设置。
+'''
+translate = '''
+For CAN, check the bitrate and transmit queue against the [can0 settings](../../ebb-series/ebb-can.mdx#can0). Before configuring Crowsnest, identify the camera with `v4l2-ctl --list-devices`. If it is `/dev/video0` and supports UYVY, use these settings in the camera section.
+'''
+
+[[block]]
+key = "0785d537a28727ef"
+type = "code"
+origin = '''
+```ini title="crowsnest.conf"
+device: /dev/video0
+custom_flags: --format=UYVY
+```
+'''
+translate = '''
+```ini title="crowsnest.conf"
+device: /dev/video0
+custom_flags: --format=UYVY
+```
+'''
+
+[[block]]
+key = "50ad390ea2b6d433"
+type = "heading"
+origin = '''
+## 蓝牙和音频
+'''
+translate = '''
+## Bluetooth and audio
+'''
+
+[[block]]
+key = "22914eaab5bad9c1"
+type = "paragraph"
+origin = '''
+运行 `bluetoothctl`，依次输入 `power on` 和 `scan on`。找到自己的设备后输入 `scan off`，再依次执行 `pair MAC` 和 `connect MAC`，将 `MAC` 替换为该设备地址。
+'''
+translate = '''
+Run `bluetoothctl`, then enter `power on` and `scan on`. Once your device appears, enter `scan off`, then `pair MAC` and `connect MAC`. Replace `MAC` with the device address.
+'''
+
+[[block]]
+key = "eff67b4bbc17bf85"
+type = "paragraph"
+origin = '''
+使用 3.5 mm 音频接口时，运行 `aplay -l` 查看播放设备，`arecord -l` 查看录音设备。若播放设备为声卡 0，设备 0，可用 `aplay -D plughw:0,0 test.wav` 测试本地 WAV 文件。
+'''
+translate = '''
+For the 3.5 mm audio jack, use `aplay -l` to list playback devices and `arecord -l` for recording devices. For card 0, device 0, test a local WAV file with `aplay -D plughw:0,0 test.wav`.
+'''

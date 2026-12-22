@@ -1,0 +1,94 @@
+---
+sidebar_position: 2
+description: Power, boot switches and expansion ports
+---
+
+# BIGTREETECH Pi 2 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dimensions.webp').default} width="85%"/>
+
+## Connector layout
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-top.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-bottom.webp').default} width="100%"/>
+
+## Power
+
+:::warning
+
+Choose one power source. Use 5 V / 2 A for USB-C or 12–24 V DC for the screw terminal. Check terminal polarity before powering on. Never apply 12 V or 24 V to USB-C.
+
+:::
+
+The M.2 slot does not support hot swapping. Shut down and disconnect power before installing or removing an SSD.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-supply.webp').default} width="100%"/>
+
+## Boot and USB modes
+
+Power off before changing switches. For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+
+| Switch | OFF | ON |
+| --- | --- | --- |
+| EMMC-EN | Allow eMMC access | Disable eMMC boot |
+| OTG KEY | Normal USB host operation | USB-C connects to a computer. Black USB 2.0 ports are unavailable. |
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-otg.webp').default} width="70%"/>
+
+## GPIO and expansion
+
+The number in a GPIO name identifies the bank. Multiply the letter index by 8 and add the pin number, starting with A at 0. For example, `GPIO4_B2` maps to offset 10 on `gpiochip4` and `GPIO3_D7` to offset 31 on `gpiochip3`. Verify controller numbering on your system with `gpioinfo`.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-pi2-gpio.webp').default} width="100%"/>
+
+UPS POWER uses a horizontal five-pin PH 2.0 mm connector. Check the cable pinout before connecting SKSM. The optional W25Q256JWEIQ SPI flash is not fitted on the standard board.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-ups.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-spi-flash.webp').default} width="55%"/>
+
+## Display, camera and audio
+
+With power off, release the ribbon latch and check contact orientation. Connect the display to DSI and the camera to CSI. Fully insert the ribbon and close the latch.
+
+<Tabs groupId="pi2-connector">
+
+    <TabItem value="dsi" label="DSI" default>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dsi.webp').default} width="45%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dsi-pins.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="csi" label="CSI">
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-csi.webp').default} width="45%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-csi-pins.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="audio" label="Audio">
+
+        The 3.5 mm jack supports microphone input. The diagrams show SPDIF OUT and MIC IN.
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-spdif.webp').default} width="80%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-microphone.webp').default} width="80%"/>
+
+    </TabItem>
+
+</Tabs>

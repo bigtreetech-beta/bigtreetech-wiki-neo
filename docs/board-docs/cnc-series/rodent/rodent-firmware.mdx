@@ -1,0 +1,42 @@
+---
+sidebar_position: 3
+description: 连接 Wi-Fi，配置和更新 FluidNC
+---
+
+# Rodent 固件配置
+
+## 首次连接 FluidNC
+
+首次配置时切断主轴动力电源，保持运动区域无人。已能打开控制页面时，可直接配置网络和机器参数。
+
+1. 接好天线并给主板上电。用电脑或手机连接主板的 FluidNC 热点。若未自动弹出页面，打开设备显示的网关地址。
+2. 在控制页面打开 `FluidNC` 设置，填写 `Sta/SSID` 和 `Sta/Password`，选择 `Set` 保存。使用 2.4 GHz 网络。
+3. 点击 `Restart`。电脑或手机切回同一局域网，从路由器的客户端列表找到主板 IP，再用浏览器打开。
+
+<ImageView src={require('./img/rodent-network.webp').default} width="80%"/>
+
+<ImageView src={require('./img/rodent-settings.webp').default} width="80%"/>
+
+<ImageView src={require('./img/rodent-restart.webp').default} width="65%"/>
+
+## 配置机器
+
+:::warning
+
+[bigtreetech/Rodent](https://github.com/bigtreetech/Rodent) 的 `rodent.yaml` 标注为 V1.0。示例关闭了所有轴的硬限位和 X，Y，Z 轴的软限位。Huanyang 主轴配置为 `off_on_alarm: false`，报警时不能依赖该设置停转主轴。
+
+:::
+
+1. 在 `FluidNC Local Filesystem` 下载并备份原配置。缺少原文件时，先按板号核对引脚，V1.1 不要直接套用 V1.0 示例。
+2. 核对各轴步数，方向，行程和限位极性。根据实际接线和归零方式设置 `hard_limits` 和 `soft_limits`，核对主轴控制方式及报警停机设置。保留 YAML 缩进。
+3. 用 `Upload files` 上传修改后的文件。若界面要求先删除同名文件，确认备份可用后再删除。确认启动配置文件名与上传文件名一致，然后重启。
+
+<ImageView src={require('./img/rodent-filesystem.webp').default} width="70%"/>
+
+<ImageView src={require('./img/rodent-upload.webp').default} width="70%"/>
+
+保持主轴动力电源断开。确认没有配置报错，逐个手动触发限位开关并检查输入状态，再低速点动各轴核对方向，最后测试归零。恢复主轴供电前，确认急停回路有效。
+
+## 固件更新
+
+通过支持数据传输的 USB-C 线连接板载 CH340 串口。先备份配置，再从 [FluidNC 安装工具](https://installer.fluidnc.com/) 选择对应串口，核对 ESP32 固件版本后写入。更新后检查机器配置是否仍然生效。

@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+description: CM4 installation and boot switches
+---
+
+# PI4B Adapter Hardware
+
+:::danger
+
+Use only a 5 V supply on USB-C. Applying 12 V or 24 V can damage the carrier and module. Power off before fitting the CM4, connecting ribbon cables or changing switches.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-dimensions.webp').default} width="100%"/>
+
+## Connectors and pinout
+
+Use USB-C for power and for writing the CM4 eMMC. Connect a monitor to Micro HDMI and a 5 V fan to the onboard fan header.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-connectors.webp').default} width="100%"/>
+
+## Install the CM4
+
+1. Orient the CM4 as shown. Align both board-to-board connectors and the mounting holes.
+2. Press evenly above both connectors until fully seated. If you feel resistance, remove the module and realign it.
+3. Secure the module and install cooling. Set the switches according to the table before applying power.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-module.webp').default} width="100%"/>
+
+## Boot switches
+
+| Mode | Switch 1 (USB OTG) | Switch 2 (RPI BOOT) |
+| --- | --- | --- |
+| Normal boot | OFF | OFF |
+| Write CM4 eMMC from a computer | ON | ON |
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-boot.webp').default} width="100%"/>
+
+## LEDs
+
+Check the red PWR LED after power-up. The green ACT LED flashes during storage activity. If the system fails to boot, check power, switch positions and boot media.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-indicators.webp').default} width="100%"/>

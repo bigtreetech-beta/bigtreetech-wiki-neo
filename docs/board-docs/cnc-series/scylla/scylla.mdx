@@ -1,0 +1,37 @@
+---
+sidebar_position: 2
+description: 支持 RepRapFirmware 的四轴 CNC 控制板
+---
+
+# Scylla
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/scylla-title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+Scylla V1.0 是一款四轴 CNC 控制板，支持主轴调速，对刀，探测和冷却控制。板载 4 路 TMC2160，也可通过 STEP/DIR/EN 接口连接外部驱动器。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | STM32H723VGT6，550 MHz |
+| 外形尺寸 | 164.34 mm $\times$ 104.65 mm |
+| 电源输入 | V-Motor，V-MCU 和 V-MOS 均为 DC 24–56 V |
+| 输入电流规格 | V-Motor 10 A，V-MCU 3 A，V-MOS 10 A |
+| 步进驱动 | X，Y，Z，A，每路最大 4.7 A RMS |
+| 限位输入 | 8 路光耦隔离输入 |
+| 通信 | USB-C，CAN，RS485，ESP32 Wi-Fi |
+| 固件 | RepRapFirmware (RRF) |
+
+<DocCardList />

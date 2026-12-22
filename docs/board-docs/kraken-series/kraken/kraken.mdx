@@ -1,0 +1,62 @@
+---
+sidebar_position: 1
+description: 板载 8 路 TMC2160 的 3D 打印机主板
+---
+
+# Kraken
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/kraken-title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+Kraken 是面向大型 3D 打印机的主板，板载 8 路 TMC2160 驱动和 2 路 MAX31865。先查看 PCB 版本，V1.0 和 V1.1 的 S1 至 S4 驱动参数不同。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | STM32H723ZGT6，550 MHz |
+| 外形尺寸 | 200 mm $\times$ 113 mm |
+| 主板 DCIN 和热床 BED IN | 分别接 DC 12 V 或 24 V |
+| 驱动电源 HV | DC 24–60 V |
+| 热床输出 | 最大 10 A，峰值 11 A |
+| 加热棒 HE0 至 HE3 | 每路最大 6 A，峰值 6.5 A |
+| 风扇 | 6 路两线可控，2 路四线可控，5 路常开 |
+| 风扇输出 | 每路最大 1 A，峰值 1.5 A |
+| 加热棒和风扇 | 总电流小于 14 A |
+| 板载 5 V 和 12 V 输出 | 各最大 5 A，峰值 6 A |
+| 温度输入 | 5 路 100 $\mathrm{k}\Omega$ NTC，2 路 MAX31865 (PT100 / PT1000) |
+
+## 按版本选择驱动参数
+
+<Tabs groupId="kraken-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        S1 至 S4 最大 8 A，采样电阻 0.022 $\Omega$。超过 7 A 时加装散热风扇。
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        S1 至 S4 最大 4.7 A，采样电阻 0.050 $\Omega$。
+
+    </TabItem>
+
+</Tabs>
+
+两个版本的 S5 至 S8 均为最大 3 A，采样电阻 0.075 $\Omega$。按电机额定电流及散热条件设置工作电流，不要直接使用驱动上限。
+
+<DocCardList />

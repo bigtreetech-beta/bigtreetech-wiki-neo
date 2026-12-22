@@ -1,0 +1,42 @@
+---
+sidebar_position: 3
+description: Wi-Fi setup, machine configuration and FluidNC updates
+---
+
+# Rodent Firmware
+
+## Connect to FluidNC
+
+Disconnect spindle power and keep the motion area clear during setup. If the control panel opens, proceed to network and machine setup.
+
+1. Connect the antenna and power on the board. Join the FluidNC hotspot from a computer or phone. If the page does not open automatically, open the gateway address shown by your device.
+2. Open the `FluidNC` settings, enter `Sta/SSID` and `Sta/Password` for a 2.4 GHz network and select `Set` to save.
+3. Select `Restart`. Reconnect your computer or phone to the same LAN, find the board IP address in the router client list and open it in a browser.
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-network.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-settings.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-restart.webp').default} width="65%"/>
+
+## Configure the machine
+
+:::warning
+
+The `rodent.yaml` example in [bigtreetech/Rodent](https://github.com/bigtreetech/Rodent) is labeled V1.0. It disables hard limits on all axes and soft limits on X, Y and Z. The Huanyang spindle section sets `off_on_alarm: false`. Do not rely on an alarm to stop the spindle.
+
+:::
+
+1. Download and back up your configuration from `FluidNC Local Filesystem`. If it is missing, check the pinout for your board revision. Do not load the V1.0 example unchanged on V1.1.
+2. Check steps per unit, direction, travel and switch polarity for each axis. Set `hard_limits` and `soft_limits` to match your wiring and homing method. Verify spindle control and shutdown on alarm. Preserve YAML indentation.
+3. Upload the edited file with `Upload files`. If you must delete a file with the same name first, verify the backup before deleting it. Make sure the startup configuration filename matches the uploaded file, then restart.
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-filesystem.webp').default} width="70%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-upload.webp').default} width="70%"/>
+
+Keep spindle power disconnected. Check for configuration errors and manually trigger each limit switch to verify its input state. Jog each axis slowly to check direction, then test homing. Verify the emergency stop circuit before restoring spindle power.
+
+## Firmware update
+
+Connect the onboard CH340 serial port with a USB-C data cable. Back up the configuration, select the correct serial port in the [FluidNC installer](https://installer.fluidnc.com/), check the ESP32 firmware version and flash it. Verify that the machine configuration is still active after the update.

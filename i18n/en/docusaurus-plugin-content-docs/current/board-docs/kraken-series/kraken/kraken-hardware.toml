@@ -1,0 +1,775 @@
+[metadata]
+
+[[block]]
+key = "9015671131e6597b"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 供电，跳帽和外设接线
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Power, jumpers and peripheral wiring
+---
+'''
+
+[[block]]
+key = "f7ed87208e18f559"
+type = "heading"
+origin = '''
+# Kraken 硬件功能
+'''
+translate = '''
+# Kraken Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "8614b8c0d7d48c76"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{8614b8c0d7d48c76-c6c9225bc3787af7}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{8614b8c0d7d48c76-c6c9225bc3787af7}}
+
+:::
+'''
+
+[[block]]
+key = "8614b8c0d7d48c76-c6c9225bc3787af7"
+type = "paragraph"
+origin = '''
+HV 仅供电机驱动使用。DCIN 和 BED IN 只接 12 V 或 24 V。调整跳帽，电机接线或驱动电压前，关机并断开所有电源和 USB，等待电源指示灯熄灭。
+'''
+translate = '''
+HV supplies the motor drivers only. Use only 12 V or 24 V on DCIN and BED IN. Before changing jumpers, motor wiring or driver voltage, shut down, disconnect all supplies and USB, and wait for the power LED to turn off.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "d1997147c1b67ddd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-dimensions.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-dimensions.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "094bb2b8635ef342"
+type = "paragraph"
+origin = '''
+接口图中 S1 至 S4 的 8 A 标注仅适用于 V1.0。V1.1 的上限为 4.7 A。
+'''
+translate = '''
+The 8 A rating shown for S1 to S4 in the connector diagram applies only to V1.0. The limit on V1.1 is 4.7 A.
+'''
+
+[[block]]
+key = "5a7b5daf8f69f56a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-connectors.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-connectors.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "e2d51b99a6ab7954"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "bb2aee855fb862ea"
+type = "heading"
+origin = '''
+## 供电与驱动
+'''
+translate = '''
+## Power and motor drivers
+'''
+
+[[block]]
+key = "5033be4d4f4dac6b"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="kraken-board" queryString="board">
+
+    {{5033be4d4f4dac6b-6f22e374815a38c5}}
+
+    {{5033be4d4f4dac6b-dcd3b6ce99cef12b}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="kraken-board" queryString="board">
+
+    {{5033be4d4f4dac6b-6f22e374815a38c5}}
+
+    {{5033be4d4f4dac6b-dcd3b6ce99cef12b}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "5033be4d4f4dac6b-6f22e374815a38c5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0" default>
+
+    {{5033be4d4f4dac6b-6f22e374815a38c5-6edd822d7d4df7a2}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0" default>
+
+    {{5033be4d4f4dac6b-6f22e374815a38c5-6edd822d7d4df7a2}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "5033be4d4f4dac6b-6f22e374815a38c5-6edd822d7d4df7a2"
+type = "paragraph"
+origin = '''
+S1 至 S4 最大 8 A。确认固件中对应通道的采样电阻为 0.022 $\Omega$。
+'''
+translate = '''
+S1 through S4 support up to 8 A. Verify that the corresponding sense resistors are set to 0.022 $\Omega$ in the firmware.
+'''
+
+[[block]]
+key = "5033be4d4f4dac6b-dcd3b6ce99cef12b"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{5033be4d4f4dac6b-dcd3b6ce99cef12b-c8e0a083b322c538}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{5033be4d4f4dac6b-dcd3b6ce99cef12b-c8e0a083b322c538}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "5033be4d4f4dac6b-dcd3b6ce99cef12b-c8e0a083b322c538"
+type = "paragraph"
+origin = '''
+S1 至 S4 最大 4.7 A。确认固件中对应通道的采样电阻为 0.050 $\Omega$。
+'''
+translate = '''
+S1 through S4 support up to 4.7 A. Verify that the corresponding sense resistors are set to 0.050 $\Omega$ in the firmware.
+'''
+
+[[block]]
+key = "1e0f51c12aa2dbd3"
+type = "paragraph"
+origin = '''
+正常运行时取下 VUSB 跳帽。仅用 USB 给主控供电时，断开外部电源后再短接 VUSB。
+'''
+translate = '''
+Remove the VUSB jumper for normal operation. For USB-only logic power, disconnect the external supplies before fitting VUSB.
+'''
+
+[[block]]
+key = "7d8e9e3ce7a15909"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-vusb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-vusb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "69612f2e7fe3e24c"
+type = "paragraph"
+origin = '''
+8 路驱动均使用 SPI，无需选择通信模式。使用无感归零时装上对应轴的 DIAG 跳帽，断开该轴的机械限位开关。使用机械限位时取下对应跳帽。
+'''
+translate = '''
+All eight drivers use SPI without a mode jumper. For sensorless homing, fit the DIAG jumper for the axis and disconnect its mechanical switch. Remove the corresponding jumper when using a mechanical switch.
+'''
+
+[[block]]
+key = "51b2781259d59353"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-diag.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-diag.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f69c8eade4f5ce54"
+type = "heading"
+origin = '''
+## 风扇与水冷
+'''
+translate = '''
+## Fans and liquid cooling
+'''
+
+[[block]]
+key = "7dafbefee6c23d91"
+type = "paragraph"
+origin = '''
+先核对风扇或水泵铭牌，再选择 5 V，12 V 或 24 V。每路持续电流不得超过 1 A。
+'''
+translate = '''
+Check the fan or pump label before selecting 5 V, 12 V or 24 V. Keep continuous current at or below 1 A per output.
+'''
+
+[[block]]
+key = "eedaf24ef1f951ef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-voltage.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-voltage.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "e7abd1d86625f27b"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="kraken-fans">
+
+    {{e7abd1d86625f27b-8bcca508dba6be10}}
+
+    {{e7abd1d86625f27b-307412ac73ab7403}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="kraken-fans">
+
+    {{e7abd1d86625f27b-8bcca508dba6be10}}
+
+    {{e7abd1d86625f27b-307412ac73ab7403}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "e7abd1d86625f27b-8bcca508dba6be10"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="two-wire" label="两线风扇" default>
+
+    {{e7abd1d86625f27b-8bcca508dba6be10-3665c0237f324997}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="two-wire" label="Two-wire fans" default>
+
+    {{e7abd1d86625f27b-8bcca508dba6be10-3665c0237f324997}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e7abd1d86625f27b-8bcca508dba6be10-3665c0237f324997"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-fans.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-fans.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "e7abd1d86625f27b-307412ac73ab7403"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="four-wire" label="四线风扇和水冷">
+
+    {{e7abd1d86625f27b-307412ac73ab7403-e7646287d0c83a48}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="four-wire" label="Four-wire fans and pumps">
+
+    {{e7abd1d86625f27b-307412ac73ab7403-e7646287d0c83a48}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e7abd1d86625f27b-307412ac73ab7403-e7646287d0c83a48"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-pwm-fan.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pwm-fan.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "09a4b02ff6c3ffb7"
+type = "heading"
+origin = '''
+## 接近开关
+'''
+translate = '''
+## Proximity sensor
+'''
+
+[[block]]
+key = "4decd46fbb827f56"
+type = "paragraph"
+origin = '''
+先核对传感器供电电压和输出类型。下图以 24 V 为例。常开或常闭决定触发逻辑，不能用来判断 NPN 或 PNP。
+'''
+translate = '''
+Check the supply voltage and output type of the sensor first. The diagrams use 24 V. Normally open or normally closed describes the trigger logic and does not identify NPN or PNP.
+'''
+
+[[block]]
+key = "1d096ed7e3be645e"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="kraken-proximity">
+
+    {{1d096ed7e3be645e-92e21208081eed30}}
+
+    {{1d096ed7e3be645e-3d99e12142d328b7}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="kraken-proximity">
+
+    {{1d096ed7e3be645e-92e21208081eed30}}
+
+    {{1d096ed7e3be645e-3d99e12142d328b7}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-92e21208081eed30"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="npn" label="NPN" default>
+
+    {{1d096ed7e3be645e-92e21208081eed30-9ff7b3ccdc12bfd9}}
+
+    {{1d096ed7e3be645e-92e21208081eed30-4a2a3ca8ae1ba609}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="npn" label="NPN" default>
+
+    {{1d096ed7e3be645e-92e21208081eed30-9ff7b3ccdc12bfd9}}
+
+    {{1d096ed7e3be645e-92e21208081eed30-4a2a3ca8ae1ba609}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-92e21208081eed30-9ff7b3ccdc12bfd9"
+type = "paragraph"
+origin = '''
+取下图示信号选择跳帽。
+'''
+translate = '''
+Remove the signal selection jumper shown.
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-92e21208081eed30-4a2a3ca8ae1ba609"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-npn.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-npn.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-3d99e12142d328b7"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="pnp" label="PNP">
+
+    {{1d096ed7e3be645e-3d99e12142d328b7-a7fdd38d282d1a65}}
+
+    {{1d096ed7e3be645e-3d99e12142d328b7-c8dceff3957fc4df}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="pnp" label="PNP">
+
+    {{1d096ed7e3be645e-3d99e12142d328b7-a7fdd38d282d1a65}}
+
+    {{1d096ed7e3be645e-3d99e12142d328b7-c8dceff3957fc4df}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-3d99e12142d328b7-a7fdd38d282d1a65"
+type = "paragraph"
+origin = '''
+装上图示信号选择跳帽。
+'''
+translate = '''
+Fit the signal selection jumper shown.
+'''
+
+[[block]]
+key = "1d096ed7e3be645e-3d99e12142d328b7-c8dceff3957fc4df"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-pnp.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pnp.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "cd7555df28fe4a26"
+type = "heading"
+origin = '''
+## 外设接线
+'''
+translate = '''
+## Peripheral wiring
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="kraken-peripheral">
+
+    {{1426e90f8eb85ecd-df309ec8bf0e0d57}}
+
+    {{1426e90f8eb85ecd-f2092ee267864cd1}}
+
+    {{1426e90f8eb85ecd-f2c82e94a7235e01}}
+
+    {{1426e90f8eb85ecd-eaf796112c9fc570}}
+
+    {{1426e90f8eb85ecd-0de6692ca7e0b3c8}}
+
+    {{1426e90f8eb85ecd-57d42f8b6447f42e}}
+
+    {{1426e90f8eb85ecd-3edb177ac71bd0d1}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="kraken-peripheral">
+
+    {{1426e90f8eb85ecd-df309ec8bf0e0d57}}
+
+    {{1426e90f8eb85ecd-f2092ee267864cd1}}
+
+    {{1426e90f8eb85ecd-f2c82e94a7235e01}}
+
+    {{1426e90f8eb85ecd-eaf796112c9fc570}}
+
+    {{1426e90f8eb85ecd-0de6692ca7e0b3c8}}
+
+    {{1426e90f8eb85ecd-57d42f8b6447f42e}}
+
+    {{1426e90f8eb85ecd-3edb177ac71bd0d1}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-df309ec8bf0e0d57"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="microprobe" label="MicroProbe V2.0" default>
+
+    {{1426e90f8eb85ecd-df309ec8bf0e0d57-c83aa828741c8c77}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="microprobe" label="MicroProbe V2.0" default>
+
+    {{1426e90f8eb85ecd-df309ec8bf0e0d57-c83aa828741c8c77}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-df309ec8bf0e0d57-c83aa828741c8c77"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-microprobe.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-microprobe.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-f2092ee267864cd1"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="relay" label="Relay V1.2">
+
+    {{1426e90f8eb85ecd-f2092ee267864cd1-40906eea4eb5e8d5}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="relay" label="Relay V1.2">
+
+    {{1426e90f8eb85ecd-f2092ee267864cd1-40906eea4eb5e8d5}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-f2092ee267864cd1-40906eea4eb5e8d5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-relay.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-relay.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-f2c82e94a7235e01"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lcd" label="LCD">
+
+    {{1426e90f8eb85ecd-f2c82e94a7235e01-ad5dc5eeddd501dd}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lcd" label="LCD">
+
+    {{1426e90f8eb85ecd-f2c82e94a7235e01-ad5dc5eeddd501dd}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-f2c82e94a7235e01-ad5dc5eeddd501dd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-lcd.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-lcd.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-eaf796112c9fc570"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="rgb" label="RGB">
+
+    {{1426e90f8eb85ecd-eaf796112c9fc570-3baadaf32d6a0b38}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="rgb" label="RGB">
+
+    {{1426e90f8eb85ecd-eaf796112c9fc570-3baadaf32d6a0b38}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-eaf796112c9fc570-3baadaf32d6a0b38"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-rgb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-rgb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-0de6692ca7e0b3c8"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="servo" label="舵机">
+
+    {{1426e90f8eb85ecd-0de6692ca7e0b3c8-ce36de71fe0232a5}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="servo" label="Servo">
+
+    {{1426e90f8eb85ecd-0de6692ca7e0b3c8-ce36de71fe0232a5}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-0de6692ca7e0b3c8-ce36de71fe0232a5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-servo.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-servo.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-57d42f8b6447f42e"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="i2c" label="I2C">
+
+    {{1426e90f8eb85ecd-57d42f8b6447f42e-b9109b4626add62b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="i2c" label="I2C">
+
+    {{1426e90f8eb85ecd-57d42f8b6447f42e-b9109b4626add62b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-57d42f8b6447f42e-b9109b4626add62b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-i2c.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-i2c.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-3edb177ac71bd0d1"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="pi" label="树莓派">
+
+    {{1426e90f8eb85ecd-3edb177ac71bd0d1-ec99bf579b4b728c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="pi" label="Raspberry Pi">
+
+    {{1426e90f8eb85ecd-3edb177ac71bd0d1-ec99bf579b4b728c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1426e90f8eb85ecd-3edb177ac71bd0d1-ec99bf579b4b728c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/kraken-raspberry-pi.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-raspberry-pi.webp').default} width="100%"/>
+'''

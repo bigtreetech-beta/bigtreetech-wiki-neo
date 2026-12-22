@@ -1,0 +1,58 @@
+---
+sidebar_position: 3
+description: RepRapFirmware installation and Wi-Fi setup
+---
+
+# Scylla Firmware
+
+## Prepare the RRF files
+
+These steps use the factory Scylla V1.0 bootloader, an ESP32 Wi-Fi module and RRF 3.6.3. Back up the microSD card and disconnect the motors and spindle loads.
+
+1. Download `mainboard/btt/firmware_scylla1_0_h723.bin` and `wifi/WiFiModule_esp32.bin` from [RRFBuild 3.6.3](https://github.com/gloomyandy/RRFBuild/tree/v3.6-dev/releases/3.6.3).
+2. Download a compatible `DuetWebControl-SD.zip` from [Duet Web Control](https://github.com/Duet3D/DuetWebControl/releases) and extract its contents into `www` on the card.
+3. Select Scylla V1 in the [TeamGloomy configuration tool](https://teamgloomy.github.io/configtool/) and generate the machine configuration. Check the [pin aliases](https://github.com/gloomyandy/RRFBuild/blob/v3.6-dev/boards/btt/scylla1_0_h723/rrfpins.txt) and keep the generated `sys` files.
+
+Rename the board firmware to `firmware.bin`. Check the file locations on the card.
+
+```text
+/firmware.bin
+/firmware/WiFiModule_esp32.bin
+/sys/config.g
+/www/
+```
+
+Check the onboard driver sense resistors against the [TeamGloomy Scylla guide](https://teamgloomy.github.io/btt_scylla_v1_h723_general.html). Make sure these lines appear once before the motor current settings in `config.g`.
+
+```gcode
+M569.9 P0.0 R0.05 S10
+M569.9 P0.1 R0.05 S10
+M569.9 P0.2 R0.05 S10
+M569.9 P0.3 R0.05 S10
+```
+
+## Flash the board and Wi-Fi firmware
+
+With power off, install the ESP32 module and microSD card. Choose one power method on the hardware page. Power on and wait for the update to finish. Connect a USB-C data cable to the computer, open the serial port and enable DTR if available. Send `M115` to check the firmware version.
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-wifi.webp').default} width="100%"/>
+
+Send the commands one at a time. Wait for the module update to finish before continuing.
+
+```gcode
+M552 S0
+M997 S1
+```
+
+## Connect to Wi-Fi
+
+Replace the quoted network name and password and send each line over the serial connection.
+
+```gcode
+M552 S0
+M587 S"your SSID" P"your password"
+M552 S1
+M552
+```
+
+Open the IP address reported by `M552` in a browser on the same network. Add `M552 S1` to `sys/config.g` to connect at startup. Use `M119` to check the limit switches and verify each input before testing motion.

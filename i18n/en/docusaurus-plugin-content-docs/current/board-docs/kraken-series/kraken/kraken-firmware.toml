@@ -1,0 +1,685 @@
+[metadata]
+
+[[block]]
+key = "9584e91f88037d6d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 采样电阻，Klipper 引脚和 Marlin 设置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Sense resistors, Klipper pins and Marlin settings
+---
+'''
+
+[[block]]
+key = "6001812e47b8fe77"
+type = "heading"
+origin = '''
+# Kraken 固件配置
+'''
+translate = '''
+# Kraken Firmware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "7714524a54af3a71"
+type = "heading"
+origin = '''
+## 先核对采样电阻
+'''
+translate = '''
+## Check the sense resistors first
+'''
+
+[[block]]
+key = "100954af8785c1c7"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{100954af8785c1c7-02ce294b188b49ec}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{100954af8785c1c7-02ce294b188b49ec}}
+
+:::
+'''
+
+[[block]]
+key = "100954af8785c1c7-02ce294b188b49ec"
+type = "paragraph"
+origin = '''
+[Kraken 配置示例](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/Firmware/generic-bigtreetech-kraken.cfg) 中的驱动段默认被注释，S1 至 S4 示例值适用于 V1.0。选错采样电阻会导致实际电流与设定值不符。
+'''
+translate = '''
+The driver sections in the [Kraken sample configuration](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/Firmware/generic-bigtreetech-kraken.cfg) are commented out. The sample values for S1 through S4 apply to V1.0. An incorrect sense resistor value makes the actual current differ from the setting.
+'''
+
+[[block]]
+key = "b767b4c3ce2ca194"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="kraken-board" queryString="board">
+
+    {{b767b4c3ce2ca194-be67f1e3c013e4f9}}
+
+    {{b767b4c3ce2ca194-62fd6c264bc0b92f}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="kraken-board" queryString="board">
+
+    {{b767b4c3ce2ca194-be67f1e3c013e4f9}}
+
+    {{b767b4c3ce2ca194-62fd6c264bc0b92f}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "b767b4c3ce2ca194-be67f1e3c013e4f9"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="V1.0" default>
+
+    {{b767b4c3ce2ca194-be67f1e3c013e4f9-8ba56c87de64c154}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="V1.0" default>
+
+    {{b767b4c3ce2ca194-be67f1e3c013e4f9-8ba56c87de64c154}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b767b4c3ce2ca194-be67f1e3c013e4f9-8ba56c87de64c154"
+type = "paragraph"
+origin = '''
+S1 至 S4 设置 `sense_resistor: 0.022`，S5 至 S8 设置 `sense_resistor: 0.075`。
+'''
+translate = '''
+Set `sense_resistor: 0.022` for S1 through S4 and `sense_resistor: 0.075` for S5 through S8.
+'''
+
+[[block]]
+key = "b767b4c3ce2ca194-62fd6c264bc0b92f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{b767b4c3ce2ca194-62fd6c264bc0b92f-02a2040727022191}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1" label="V1.1">
+
+    {{b767b4c3ce2ca194-62fd6c264bc0b92f-02a2040727022191}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b767b4c3ce2ca194-62fd6c264bc0b92f-02a2040727022191"
+type = "paragraph"
+origin = '''
+S1 至 S4 设置 `sense_resistor: 0.050`，S5 至 S8 设置 `sense_resistor: 0.075`。不要沿用 V1.0 的 S1 至 S4 设置。
+'''
+translate = '''
+Set `sense_resistor: 0.050` for S1 through S4 and `sense_resistor: 0.075` for S5 through S8. Do not reuse the V1.0 settings for S1 through S4.
+'''
+
+[[block]]
+key = "99e4d39687add8cf"
+type = "heading"
+origin = '''
+## Klipper 编译与写入
+'''
+translate = '''
+## Build and flash Klipper
+'''
+
+[[block]]
+key = "db2a76b9af5a9fc9"
+type = "paragraph"
+origin = '''
+在上位机运行以下命令。
+'''
+translate = '''
+Run these commands on the host.
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "8251473c2d7722df"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`，按下表配置。
+'''
+translate = '''
+Enable `Enable extra low-level configuration options` and use these settings.
+'''
+
+[[block]]
+key = "717c9d79ae2b455f"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| USB | USB (on PA11/PA12) |
+| CAN | CAN bus (on PD0/PD1) |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| USB | USB (on PA11/PA12) |
+| CAN | CAN bus (on PD0/PD1) |
+'''
+
+[[block]]
+key = "d88233c39c2d4883"
+type = "paragraph"
+origin = '''
+通信方式二选一。使用 CAN 时，将速率设为 `1000000`，并在上位机 [配置 can0](../../ebb-series/ebb-can.mdx#can0)。按 `Q` 退出，按 `Y` 保存，运行 `make`。
+'''
+translate = '''
+Choose one interface. For CAN, set the bitrate to `1000000` and [configure can0](../../ebb-series/ebb-can.mdx#can0) on the host. Press `Q` to exit, `Y` to save, then run `make`.
+'''
+
+[[block]]
+key = "4477be7ec8a03f88"
+type = "list"
+composite = true
+origin = '''
+{{4477be7ec8a03f88-0b41690157c0ef89}}
+{{4477be7ec8a03f88-2366c40bbf88bc36}}
+{{4477be7ec8a03f88-4d22fb9a27af9dee}}
+'''
+translate = '''
+{{4477be7ec8a03f88-0b41690157c0ef89}}
+{{4477be7ec8a03f88-2366c40bbf88bc36}}
+{{4477be7ec8a03f88-4d22fb9a27af9dee}}
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-0b41690157c0ef89"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4477be7ec8a03f88-0b41690157c0ef89-678beb369b41e632}}
+'''
+translate = '''
+1. {{4477be7ec8a03f88-0b41690157c0ef89-678beb369b41e632}}
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-0b41690157c0ef89-678beb369b41e632"
+type = "paragraph"
+origin = '''
+保留原厂引导程序时，将 `out/klipper.bin` 复制到 FAT32 格式的 microSD 卡根目录，重命名为 `firmware.bin`。
+'''
+translate = '''
+With the factory bootloader, copy `out/klipper.bin` to the root of a FAT32 microSD card and rename it `firmware.bin`.
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-2366c40bbf88bc36"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4477be7ec8a03f88-2366c40bbf88bc36-2c4a795a84321afa}}
+'''
+translate = '''
+2. {{4477be7ec8a03f88-2366c40bbf88bc36-2c4a795a84321afa}}
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-2366c40bbf88bc36-2c4a795a84321afa"
+type = "paragraph"
+origin = '''
+断电后插卡，上电等待更新完成。断电取卡，检查文件是否已重命名为 `FIRMWARE.CUR`。
+'''
+translate = '''
+Insert the card with power off. Power on and wait for the update. Power off, remove the card and check whether the file was renamed to `FIRMWARE.CUR`.
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-4d22fb9a27af9dee"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4477be7ec8a03f88-4d22fb9a27af9dee-c1c40d0549bf046f}}
+'''
+translate = '''
+3. {{4477be7ec8a03f88-4d22fb9a27af9dee-c1c40d0549bf046f}}
+'''
+
+[[block]]
+key = "4477be7ec8a03f88-4d22fb9a27af9dee-c1c40d0549bf046f"
+type = "paragraph"
+origin = '''
+USB 连接时运行 `ls /dev/serial/by-id/`，将实际路径填入 `[mcu]` 的 `serial`。CAN 连接时运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，将未分配节点的 UUID 填入 `canbus_uuid`。
+'''
+translate = '''
+For USB, run `ls /dev/serial/by-id/` and set `serial` in `[mcu]` to the actual path. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` and set `canbus_uuid` to the UUID of the unassigned node.
+'''
+
+[[block]]
+key = "4862af38aca9b177"
+type = "paragraph"
+origin = '''
+使用示例配置时，先备份 `printer.cfg`。在配置目录中保存 `generic-bigtreetech-kraken.cfg`，按实际接线和机器参数修改后，在 `printer.cfg` 加入 `[include generic-bigtreetech-kraken.cfg]`。已有同名配置段时只合并需要的设置。CAN 连接需删除 `[mcu]` 中的 `serial`。
+'''
+translate = '''
+Back up `printer.cfg` before using the sample. Save `generic-bigtreetech-kraken.cfg` in the configuration directory, adapt it to your wiring and machine, then add `[include generic-bigtreetech-kraken.cfg]` to `printer.cfg`. If sections already exist, merge only the settings you need. For CAN, remove `serial` from `[mcu]`.
+'''
+
+[[block]]
+key = "5c3820747f30dce5"
+type = "heading"
+origin = '''
+### 启用并检查驱动
+'''
+translate = '''
+### Enable and test the drivers
+'''
+
+[[block]]
+key = "767495e3d132854e"
+type = "list"
+composite = true
+origin = '''
+{{767495e3d132854e-d4efd39fa2be74b2}}
+{{767495e3d132854e-c9a1b927e77453e2}}
+{{767495e3d132854e-23ba6fc420228b82}}
+'''
+translate = '''
+{{767495e3d132854e-d4efd39fa2be74b2}}
+{{767495e3d132854e-c9a1b927e77453e2}}
+{{767495e3d132854e-23ba6fc420228b82}}
+'''
+
+[[block]]
+key = "767495e3d132854e-d4efd39fa2be74b2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{767495e3d132854e-d4efd39fa2be74b2-2135ea9f716b933e}}
+'''
+translate = '''
+1. {{767495e3d132854e-d4efd39fa2be74b2-2135ea9f716b933e}}
+'''
+
+[[block]]
+key = "767495e3d132854e-d4efd39fa2be74b2-2135ea9f716b933e"
+type = "paragraph"
+origin = '''
+只启用已接电机对应的驱动段。以 S1 接 X 轴为例，取消 `[tmc5160 stepper_x]` 段标题和段内以下设置的注释，包括 `cs_pin`，三行以 `spi_software_` 开头的引脚设置，`run_current` 和 `sense_resistor`。S1 的 `cs_pin` 为 `PD6`。
+'''
+translate = '''
+Enable only the drivers for connected motors. For an X motor on S1, uncomment `[tmc5160 stepper_x]`, `cs_pin`, the three `spi_software_` pin settings, `run_current` and `sense_resistor` in that section. Set `cs_pin` to `PD6` for S1.
+'''
+
+[[block]]
+key = "767495e3d132854e-c9a1b927e77453e2"
+type = "listItem"
+composite = true
+origin = '''
+2. {{767495e3d132854e-c9a1b927e77453e2-9fec357306a14160}}
+'''
+translate = '''
+2. {{767495e3d132854e-c9a1b927e77453e2-9fec357306a14160}}
+'''
+
+[[block]]
+key = "767495e3d132854e-c9a1b927e77453e2-9fec357306a14160"
+type = "paragraph"
+origin = '''
+按板号设置 `sense_resistor`，按电机额定电流和散热条件设置 `run_current` (A RMS)。使用机械限位时保持 `diag1_pin` 注释。
+'''
+translate = '''
+Set `sense_resistor` for your board revision and `run_current` (A RMS) for the motor rating and cooling. Leave `diag1_pin` commented out when using mechanical endstops.
+'''
+
+[[block]]
+key = "767495e3d132854e-23ba6fc420228b82"
+type = "listItem"
+composite = true
+origin = '''
+3. {{767495e3d132854e-23ba6fc420228b82-5b1a61a1b8dbaddf}}
+'''
+translate = '''
+3. {{767495e3d132854e-23ba6fc420228b82-5b1a61a1b8dbaddf}}
+'''
+
+[[block]]
+key = "767495e3d132854e-23ba6fc420228b82-5b1a61a1b8dbaddf"
+type = "paragraph"
+origin = '''
+保存后在 Klipper 控制台执行 `RESTART`。待打印机就绪，运行 `DUMP_TMC STEPPER=stepper_x`。逐轴替换电机名称，确认能读取驱动寄存器。若提示 SPI 通信失败，先核对驱动供电，片选和 SPI 引脚，再测试运动。
+'''
+translate = '''
+Save and run `RESTART` in the Klipper console. When the printer is ready, run `DUMP_TMC STEPPER=stepper_x`. Substitute each motor name and check for a register dump. If SPI communication fails, check driver power, chip select and SPI pins before testing motion.
+'''
+
+[[block]]
+key = "df0b178b36849de8"
+type = "heading"
+origin = '''
+### 通过 USB 更新 Klipper (DFU)
+'''
+translate = '''
+### Update Klipper over USB (DFU)
+'''
+
+[[block]]
+key = "6ca17f15a793c474"
+type = "paragraph"
+origin = '''
+仅适用于已通过 USB 运行 Klipper 的主板。确认打印已结束，加热器已关闭，按上表编译 USB 版本。用 `ls /dev/serial/by-id/` 查找 Kraken，将下方 `DEVICE_ID` 替换为对应的完整设备名。
+'''
+translate = '''
+Use this method only if the board already runs Klipper over USB. Finish printing, turn off the heaters and build the USB firmware as described above. Run `ls /dev/serial/by-id/` and replace `DEVICE_ID` below with the full device name of your Kraken.
+'''
+
+[[block]]
+key = "2288e4d28669c875"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+sudo systemctl stop klipper
+make flash FLASH_DEVICE=/dev/serial/by-id/DEVICE_ID
+sudo systemctl start klipper
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+sudo systemctl stop klipper
+make flash FLASH_DEVICE=/dev/serial/by-id/DEVICE_ID
+sudo systemctl start klipper
+```
+'''
+
+[[block]]
+key = "3ab517e406406073"
+type = "paragraph"
+origin = '''
+确认 USB 设备重新出现，检查 `klippy.log` 中的 MCU 版本。若写入报错且主板无法重新连接，断电后改用 microSD 卡更新。
+'''
+translate = '''
+Check that the USB device reappears and verify the MCU version in `klippy.log`. If flashing fails and the board does not reconnect, power it off and use the microSD method.
+'''
+
+[[block]]
+key = "e687456f8be1999a"
+type = "heading"
+origin = '''
+## Klipper 引脚
+'''
+translate = '''
+## Klipper pins
+'''
+
+[[block]]
+key = "e611d9afd35448f9"
+type = "paragraph"
+origin = '''
+按实际接线选择驱动通道。每个板载 TMC2160 在 Klipper 中使用对应轴的 `[tmc5160 ...]` 配置段。软件 SPI 共用 SCLK `PC6`，MOSI `PC8` 和 MISO `PC7`。
+'''
+translate = '''
+Select the driver channels that match your wiring. In Klipper, use a `[tmc5160 ...]` section for each axis with an onboard TMC2160. Software SPI shares SCLK `PC6`, MOSI `PC8` and MISO `PC7`.
+'''
+
+[[block]]
+key = "f4543bfcd0f9971a"
+type = "table"
+origin = '''
+| 通道 | STEP | DIR | ENABLE | CS |
+| --- | --- | --- | --- | --- |
+| S1 | PC14 | PC13 | `!PE6` | PD6 |
+| S2 | PE5 | PE4 | `!PE3` | PD5 |
+| S3 | PE2 | PE1 | `!PE0` | PD4 |
+| S4 | PB9 | PB8 | `!PB7` | PD3 |
+| S5 | PG9 | PG10 | `!PG13` | PD2 |
+| S6 | PG11 | PD7 | `!PG12` | PA15 |
+| S7 | PB4 | PB3 | `!PB5` | PA9 |
+| S8 | PG15 | PB6 | `!PG14` | PA10 |
+'''
+translate = '''
+| Channel | STEP | DIR | ENABLE | CS |
+| --- | --- | --- | --- | --- |
+| S1 | PC14 | PC13 | `!PE6` | PD6 |
+| S2 | PE5 | PE4 | `!PE3` | PD5 |
+| S3 | PE2 | PE1 | `!PE0` | PD4 |
+| S4 | PB9 | PB8 | `!PB7` | PD3 |
+| S5 | PG9 | PG10 | `!PG13` | PD2 |
+| S6 | PG11 | PD7 | `!PG12` | PA15 |
+| S7 | PB4 | PB3 | `!PB5` | PA9 |
+| S8 | PG15 | PB6 | `!PG14` | PA10 |
+'''
+
+[[block]]
+key = "eb2da3ace8dca2ae"
+type = "heading"
+origin = '''
+### 加热与测温
+'''
+translate = '''
+### Heaters and temperature sensors
+'''
+
+[[block]]
+key = "fab4dc7d611f08fc"
+type = "table"
+origin = '''
+| 接口 | 加热输出 | 温度输入 |
+| --- | --- | --- |
+| 热床 | PF5 | PB0 |
+| HE0 / T0 | PF6 | PB1 |
+| HE1 / T1 | PF7 | PC5 |
+| HE2 / T2 | PF9 | PC4 |
+| HE3 / T3 | PF8 | PA7 |
+'''
+translate = '''
+| Connector | Heater output | Temperature input |
+| --- | --- | --- |
+| Bed | PF5 | PB0 |
+| HE0 / T0 | PF6 | PB1 |
+| HE1 / T1 | PF7 | PC5 |
+| HE2 / T2 | PF9 | PC4 |
+| HE3 / T3 | PF8 | PA7 |
+'''
+
+[[block]]
+key = "10672970051745de"
+type = "paragraph"
+origin = '''
+板载 MAX31865 共用 SCLK `PC10`，MISO `PC11` 和 MOSI `PC12`，两个片选引脚分别为 `PC9` 和 `PA8`。按引脚图设置两线或四线接法。PT100 选择 430 $\Omega$ 参考电阻，PT1000 选择 4300 $\Omega$，固件设置须与拨码一致。
+'''
+translate = '''
+The onboard MAX31865 chips share SCLK `PC10`, MISO `PC11` and MOSI `PC12`. Their chip select pins are `PC9` and `PA8` respectively. Set the switches for two or four wires as shown in the pinout. Select a 430 $\Omega$ reference resistor for PT100 or 4300 $\Omega$ for PT1000. Match the firmware settings to the switches.
+'''
+
+[[block]]
+key = "37f014e9c5fcaaa0"
+type = "paragraph"
+origin = '''
+首次加热前，确认各路温度接近室温，逐个检查传感器与加热器的对应关系。
+'''
+translate = '''
+Before heating, check that each channel reads near room temperature and verify each sensor and heater pair.
+'''
+
+[[block]]
+key = "79ff963a42e15a5f"
+type = "heading"
+origin = '''
+## Marlin 编译参数
+'''
+translate = '''
+## Marlin build settings
+'''
+
+[[block]]
+key = "b1760dd9dc4a53a3"
+type = "paragraph"
+origin = '''
+[Marlin 2.1.3 的 Kraken 定义](https://github.com/MarlinFirmware/Marlin/blob/2.1.3/Marlin/src/pins/stm32h7/pins_BTT_KRAKEN_V1_0.h) 对 V1.0 的采样电阻有编译检查。V1.1 请使用明确支持 0.050 $\Omega$ 的板级定义，或按上文配置 Klipper。不要绕过编译检查或套用 V1.0 的阻值。
+'''
+translate = '''
+The [Kraken definition in Marlin 2.1.3](https://github.com/MarlinFirmware/Marlin/blob/2.1.3/Marlin/src/pins/stm32h7/pins_BTT_KRAKEN_V1_0.h) checks V1.0 sense resistors at compile time. For V1.1, use a board definition that explicitly supports 0.050 $\Omega$ or configure Klipper as above. Do not bypass the checks or use V1.0 resistor values.
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18"
+type = "list"
+composite = true
+origin = '''
+{{cc5c462cc59a9f18-2a0f9bbc6cf676a9}}
+{{cc5c462cc59a9f18-eb57852f3894320f}}
+{{cc5c462cc59a9f18-fd0f2afb7af09f7b}}
+'''
+translate = '''
+{{cc5c462cc59a9f18-2a0f9bbc6cf676a9}}
+{{cc5c462cc59a9f18-eb57852f3894320f}}
+{{cc5c462cc59a9f18-fd0f2afb7af09f7b}}
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-2a0f9bbc6cf676a9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{cc5c462cc59a9f18-2a0f9bbc6cf676a9-9771b1f327a4bd68}}
+'''
+translate = '''
+1. {{cc5c462cc59a9f18-2a0f9bbc6cf676a9-9771b1f327a4bd68}}
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-2a0f9bbc6cf676a9-9771b1f327a4bd68"
+type = "paragraph"
+origin = '''
+对于 V1.0，在 `platformio.ini` 设置 `default_envs = STM32H723ZG_btt`。
+'''
+translate = '''
+For V1.0, set `default_envs = STM32H723ZG_btt` in `platformio.ini`.
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-eb57852f3894320f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{cc5c462cc59a9f18-eb57852f3894320f-775a50b69b1990ff}}
+'''
+translate = '''
+2. {{cc5c462cc59a9f18-eb57852f3894320f-775a50b69b1990ff}}
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-eb57852f3894320f-775a50b69b1990ff"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 设置 `MOTHERBOARD` 为 `BOARD_BTT_KRAKEN_V1_0`，启用的驱动均选 `TMC2160`。按实际通道在 `Configuration_adv.h` 核对各轴的 `RSENSE` 和工作电流。
+'''
+translate = '''
+In `Configuration.h`, set `MOTHERBOARD` to `BOARD_BTT_KRAKEN_V1_0` and select `TMC2160` for each active driver. Verify each axis's `RSENSE` and current in `Configuration_adv.h` against its physical channel.
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-fd0f2afb7af09f7b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{cc5c462cc59a9f18-fd0f2afb7af09f7b-36fffedc4d51987f}}
+'''
+translate = '''
+3. {{cc5c462cc59a9f18-fd0f2afb7af09f7b-36fffedc4d51987f}}
+'''
+
+[[block]]
+key = "cc5c462cc59a9f18-fd0f2afb7af09f7b-36fffedc4d51987f"
+type = "paragraph"
+origin = '''
+用 PlatformIO 编译，按上面的 microSD 卡步骤写入生成的 `firmware.bin`。首次归零前，用 `M119` 检查限位状态。
+'''
+translate = '''
+Build with PlatformIO and flash the resulting `firmware.bin` using the microSD procedure above. Check the endstop states with `M119` before homing.
+'''

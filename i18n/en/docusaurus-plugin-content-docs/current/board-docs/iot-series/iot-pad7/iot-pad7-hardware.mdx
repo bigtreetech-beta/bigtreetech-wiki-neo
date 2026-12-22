@@ -1,0 +1,99 @@
+---
+sidebar_position: 2
+description: Peripheral connections and module replacement
+---
+
+# Pad 7 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-dimensions.webp').default} width="100%"/>
+
+## Connections and power
+
+Use a 12 V DC / 2 A adapter. The front has a light sensor and status LED. The power switch, volume buttons and headphone jack are on the side. Ethernet, USB, CAN and SPI are on the back. Use USB-C OTG to connect a computer.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-front.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-rear.webp').default} width="100%"/>
+
+## CAN and ADXL345
+
+:::warning
+
+The onboard MCP2515 and external ADXL345 share the SPI bus. Do not use the Pad 7 CAN port and an SPI-connected ADXL345 at the same time. Shut down and disconnect power before switching.
+
+:::
+
+Check CANH and CANL or connect the ADXL345 according to the pin order. The diagram shows both alternatives. Use one at a time.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-adxl345.webp').default} width="100%"/>
+
+## Check the module switches
+
+Match USB-Choose and CS-Choose to the installed module. The white blocks show the switch positions.
+
+<Tabs groupId="pad7-module" queryString="board">
+
+    <TabItem value="cb1" label="CB1" default>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cb1-mode.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="cm4" label="CM4">
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-switches.webp').default} width="100%"/>
+
+        For normal boot on Pad 7 V1.0, set SOC-BOOT (3) and USB-OTG (4) on the Mode switch to OFF. Set both to ON only when writing CM4 eMMC from a computer. Disconnect power and USB before changing the switches.
+
+    </TabItem>
+
+</Tabs>
+
+## Replace the CB1 with a CM4
+
+:::warning
+
+Shut down, unplug the power supply and all cables, then remove the microSD card. Never insert or remove a module or system card while powered.
+
+:::
+
+### Remove the cover and heatsink
+
+Place the screen face down on a soft surface. Remove the two cover screws with a 1.5 mm hex key, then remove the four heatsink screws with a 2 mm hex key.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cover.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-heatsink.webp').default} width="75%"/>
+
+### Swap the module
+
+Gently lift the antenna plug at the connector without pulling the cable. Remove the CB1. Align both CM4 connectors and press evenly. Reconnect the antenna if needed on a wireless module.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cb1.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cm4.webp').default} width="75%"/>
+
+### Refit the heatsink and cover
+
+Refit the heatsink, set both selectors as shown in the CM4 diagram above and secure the cover. Use an OS image for CM4.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-screws.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-reassemble.webp').default} width="75%"/>
+
+## Remove the stand
+
+Use two 3 mm hex keys to hold and loosen the screws from opposite sides. Remove the screws and slide the stand down.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-stand.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-lower.webp').default} width="55%"/>

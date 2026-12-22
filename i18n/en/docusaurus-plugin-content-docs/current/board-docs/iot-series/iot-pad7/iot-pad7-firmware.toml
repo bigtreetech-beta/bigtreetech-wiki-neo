@@ -1,0 +1,941 @@
+[metadata]
+
+[[block]]
+key = "6eff25e87a8463dc"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 配置 CB1 或 CM4，选择 CAN 或 ADXL345
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: CB1 or CM4 setup and CAN or ADXL345 configuration
+---
+'''
+
+[[block]]
+key = "b63ade76aaa90a44"
+type = "heading"
+origin = '''
+# Pad 7 系统配置
+'''
+translate = '''
+# Pad 7 System Setup
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "e2ac8803c9fb2da5"
+type = "heading"
+origin = '''
+## 首次连接
+'''
+translate = '''
+## First connection
+'''
+
+[[block]]
+key = "1fc6d3dce43360ab"
+type = "paragraph"
+origin = '''
+用网线将 Pad 7 接入路由器，通过 USB 数据线连接打印机主板。接通 12 V 电源，启动后从路由器查看 Pad 7 的 IP 地址。在同一局域网的浏览器中打开该地址。
+'''
+translate = '''
+Connect Pad 7 to the router over Ethernet and to the printer controller with a USB data cable. Apply 12 V power, find the Pad 7 IP address in the router client list and open that address in a browser on the same LAN.
+'''
+
+[[block]]
+key = "218d8c9ac41a7168"
+type = "paragraph"
+origin = '''
+使用官方 CB1 Klipper 镜像时，通过 `ssh biqu@HOST_IP` 登录，替换 `HOST_IP` 为实际地址。初始密码为 `biqu`，首次登录后运行 `passwd` 更改密码。
+'''
+translate = '''
+On the official CB1 Klipper image, replace `HOST_IP` in `ssh biqu@HOST_IP` with the actual address. The initial password is `biqu`. Change it with `passwd` after the first login.
+'''
+
+[[block]]
+key = "c11db4549cca81d3"
+type = "paragraph"
+origin = '''
+运行 `ls /dev/serial/by-id/`，把打印机主板对应的完整路径填入 `printer.cfg` 的 `[mcu]` 段的 `serial`。保存并重启 Klipper。
+'''
+translate = '''
+Run `ls /dev/serial/by-id/` and set `serial` in the `[mcu]` section of `printer.cfg` to the full path for the printer board. Save and restart Klipper.
+'''
+
+[[block]]
+key = "efcabecbbfb23265"
+type = "heading"
+origin = '''
+## 写入或恢复系统
+'''
+translate = '''
+## Install or restore the system
+'''
+
+[[block]]
+key = "4f0774c438109403"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{4f0774c438109403-61fc1769f48d427c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{4f0774c438109403-61fc1769f48d427c}}
+
+:::
+'''
+
+[[block]]
+key = "4f0774c438109403-61fc1769f48d427c"
+type = "paragraph"
+origin = '''
+写入会覆盖目标盘。先备份打印机配置，宏和打印文件，按设备容量核对目标盘。
+'''
+translate = '''
+Writing the image overwrites the selected drive. Back up printer configuration, macros and print files, then verify the target capacity.
+'''
+
+[[block]]
+key = "20905adce547d5a3"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{20905adce547d5a3-d745dee2d81614c0}}
+
+    {{20905adce547d5a3-fe95f66f73813a53}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{20905adce547d5a3-d745dee2d81614c0}}
+
+    {{20905adce547d5a3-fe95f66f73813a53}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba"
+type = "list"
+composite = true
+origin = '''
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e}}
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447}}
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c}}
+'''
+translate = '''
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e}}
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447}}
+{{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e-395b3abe1b9740ad}}
+'''
+translate = '''
+1. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e-395b3abe1b9740ad}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-3726dd88a64adb6e-395b3abe1b9740ad"
+type = "paragraph"
+origin = '''
+从 [CB1 镜像发布页](https://github.com/bigtreetech/CB1/releases) 下载含 `Klipper` 的镜像。用 [balenaEtcher](https://etcher.balena.io/) 选择镜像和 microSD 卡，写入并等待校验完成。
+'''
+translate = '''
+Download a `Klipper` image from the [CB1 releases](https://github.com/bigtreetech/CB1/releases). Use [balenaEtcher](https://etcher.balena.io/) to select the image and microSD card, write and verify it.
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447"
+type = "listItem"
+composite = true
+origin = '''
+2. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447-7c6068bad9abd075}}
+'''
+translate = '''
+2. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447-7c6068bad9abd075}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-85ba833b972fa447-7c6068bad9abd075"
+type = "paragraph"
+origin = '''
+如需 Wi-Fi，编辑 BOOT 分区的 `system.cfg`，取消 `WIFI_SSID` 和 `WIFI_PASSWD` 的注释，替换引号内的网络名称和密码。
+'''
+translate = '''
+For Wi-Fi, edit `system.cfg` on the BOOT partition. Uncomment `WIFI_SSID` and `WIFI_PASSWD` and replace the quoted network name and password.
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c-00842af9a66649b8}}
+'''
+translate = '''
+3. {{20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c-00842af9a66649b8}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-d745dee2d81614c0-ade71893a15df7ba-7a5a5bf1400be26c-00842af9a66649b8"
+type = "paragraph"
+origin = '''
+按下方 CB1 屏幕和触控说明配置系统。安全弹出卡，断电插卡后开机。
+'''
+translate = '''
+Apply the CB1 settings under Display and touch below. Safely eject the card, insert it with power off, then start the device.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cm4" label="CM4">
+
+    {{20905adce547d5a3-fe95f66f73813a53-2eb48f6549d7e6c5}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-8ea1c2161b3f9fa5}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-6b1cb98cf0fdb84a}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cm4" label="CM4">
+
+    {{20905adce547d5a3-fe95f66f73813a53-2eb48f6549d7e6c5}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-8ea1c2161b3f9fa5}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-6b1cb98cf0fdb84a}}
+
+    {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-2eb48f6549d7e6c5"
+type = "paragraph"
+origin = '''
+断电后确认 USB-Choose 和 CS-Choose 均选 CM4。用 [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases) 选择适用于 Raspberry Pi 的 [MainsailOS](https://github.com/mainsail-crew/MainsailOS/releases) 镜像。写入时设置用户并启用 SSH。
+'''
+translate = '''
+With power disconnected, set both USB-Choose and CS-Choose to CM4. Select the Raspberry Pi build of [MainsailOS](https://github.com/mainsail-crew/MainsailOS/releases) in [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases). Set up a user and enable SSH when writing the image.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-8ea1c2161b3f9fa5"
+type = "paragraph"
+origin = '''
+CM4 Lite 使用读卡器写入 microSD 卡。校验后安全弹出，断电插卡并正常启动。
+'''
+translate = '''
+For CM4 Lite, write the microSD card using a card reader. Verify and eject the card, insert it with power off and boot normally.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-6b1cb98cf0fdb84a"
+type = "paragraph"
+origin = '''
+带 eMMC 的 CM4 使用以下步骤。拨码位置适用于 Pad 7 V1.0。
+'''
+translate = '''
+For CM4 with eMMC, follow these steps. The switch positions apply to Pad 7 V1.0.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603"
+type = "list"
+composite = true
+origin = '''
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1}}
+'''
+translate = '''
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95}}
+{{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068"
+type = "listItem"
+composite = true
+origin = '''
+1. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068-d28ad995038d00d7}}
+'''
+translate = '''
+1. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068-d28ad995038d00d7}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-f70667cc756ca068-d28ad995038d00d7"
+type = "paragraph"
+origin = '''
+在电脑安装 [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) 提供的 `rpiboot` 及驱动。断开 Pad 7 的电源和 USB，取出 microSD 卡。
+'''
+translate = '''
+Install `rpiboot` and the drivers from [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) on your computer. Disconnect power and USB from Pad 7 and remove the microSD card.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91"
+type = "listItem"
+composite = true
+origin = '''
+2. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91-204a91afb42841c9}}
+'''
+translate = '''
+2. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91-204a91afb42841c9}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-045b576a1775fc91-204a91afb42841c9"
+type = "paragraph"
+origin = '''
+将 Mode 开关的 SOC-BOOT (3) 和 USB-OTG (4) 拨到 ON，EEPROM-WP (1) 和 SOC-RST (2) 保持 OFF。
+'''
+translate = '''
+On the Mode switch, set SOC-BOOT (3) and USB-OTG (4) to ON. Leave EEPROM-WP (1) and SOC-RST (2) OFF.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf"
+type = "listItem"
+composite = true
+origin = '''
+3. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf-0f53d483c8abeaef}}
+'''
+translate = '''
+3. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf-0f53d483c8abeaef}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-143a28c1f8f645bf-0f53d483c8abeaef"
+type = "paragraph"
+origin = '''
+用 USB-C 数据线连接 Pad 7 的 OTG 口和电脑，接通 Pad 7 的 12 V 电源。运行 `rpiboot`，等待电脑识别出 eMMC。
+'''
+translate = '''
+Connect the Pad 7 OTG port to your computer with a USB-C data cable and turn on the Pad 7's 12 V supply. Run `rpiboot` and wait for eMMC to appear as a drive.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95"
+type = "listItem"
+composite = true
+origin = '''
+4. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95-b244a33b905f5094}}
+'''
+translate = '''
+4. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95-b244a33b905f5094}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-55219a80f6759f95-b244a33b905f5094"
+type = "paragraph"
+origin = '''
+在 Imager 中按容量核对 eMMC，写入并校验。安全弹出后断开电源和 USB。
+'''
+translate = '''
+In Imager, identify the eMMC by capacity, write the image and verify it. Eject the drive, then disconnect power and USB.
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1"
+type = "listItem"
+composite = true
+origin = '''
+5. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1-5d55083ddae843aa}}
+'''
+translate = '''
+5. {{20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1-5d55083ddae843aa}}
+'''
+
+[[block]]
+key = "20905adce547d5a3-fe95f66f73813a53-bee9f86e9f032603-199f89c45b9942b1-5d55083ddae843aa"
+type = "paragraph"
+origin = '''
+将 SOC-BOOT 和 USB-OTG 拨回 OFF。接入网线，再接通 12 V 电源。用写入时设置的账号通过 SSH 登录。
+'''
+translate = '''
+Return SOC-BOOT and USB-OTG to OFF. Connect Ethernet and restore 12 V power. Sign in over SSH with the account you configured in Imager.
+'''
+
+[[block]]
+key = "6cbf095cca8611ff"
+type = "heading"
+origin = '''
+## 屏幕和触控
+'''
+translate = '''
+## Display and touch
+'''
+
+[[block]]
+key = "9de8fddd636cb556"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{9de8fddd636cb556-9e0476d5436df8ef}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{9de8fddd636cb556-9e0476d5436df8ef}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "9de8fddd636cb556-9e0476d5436df8ef"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-f980bafeee82bf76}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-19021f204b1b6092}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-015672cabc0d6ef0}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-85309f593a24be36}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-f980bafeee82bf76}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-19021f204b1b6092}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-015672cabc0d6ef0}}
+
+    {{9de8fddd636cb556-9e0476d5436df8ef-85309f593a24be36}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9de8fddd636cb556-9e0476d5436df8ef-f980bafeee82bf76"
+type = "paragraph"
+origin = '''
+以下为 CB1 V3.1.0 镜像示例。在 `armbianEnv.txt` 中只保留一行 `overlays`。旧版镜像使用 `BoardEnv.txt` 时，按文件内列出的选项配置。
+'''
+translate = '''
+The example below uses the CB1 V3.1.0 image. Keep a single `overlays` line in `armbianEnv.txt`. For older images using `BoardEnv.txt`, follow the options listed in that file.
+'''
+
+[[block]]
+key = "9de8fddd636cb556-9e0476d5436df8ef-19021f204b1b6092"
+type = "code"
+origin = '''
+```ini title="armbianEnv.txt"
+overlays=hdmi light ws2812 pad7_vibration
+```
+'''
+translate = '''
+```ini title="armbianEnv.txt"
+overlays=hdmi light ws2812 pad7_vibration
+```
+'''
+
+[[block]]
+key = "9de8fddd636cb556-9e0476d5436df8ef-015672cabc0d6ef0"
+type = "paragraph"
+origin = '''
+在 `system.cfg` 中启用 Pad 7。按需将触摸振动，提示音或自动亮度改为 `OFF`。触摸反馈还需要兼容的 KlipperScreen 版本。
+'''
+translate = '''
+Enable Pad 7 in `system.cfg`. Set vibration, touch sound or automatic brightness to `OFF` as needed. Touch feedback also requires a compatible KlipperScreen version.
+'''
+
+[[block]]
+key = "9de8fddd636cb556-9e0476d5436df8ef-85309f593a24be36"
+type = "code"
+origin = '''
+```shell title="system.cfg"
+BTT_PAD7='ON'
+TOUCH_VIBRATION='ON'
+TOUCH_SOUND='ON'
+AUTO_BRIGHTNESS='ON'
+```
+'''
+translate = '''
+```shell title="system.cfg"
+BTT_PAD7='ON'
+TOUCH_VIBRATION='ON'
+TOUCH_SOUND='ON'
+AUTO_BRIGHTNESS='ON'
+```
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cm4" label="CM4">
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-e8f342e61b4cc74a}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-9dcede80b8296935}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-a3168d1f5a269f74}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-d1ab6437647b90f9}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-77d6224397b46fef}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-6a591adcb4bdd86b}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-6f07c855a3b15e7a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cm4" label="CM4">
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-e8f342e61b4cc74a}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-9dcede80b8296935}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-a3168d1f5a269f74}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-d1ab6437647b90f9}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-77d6224397b46fef}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-6a591adcb4bdd86b}}
+
+    {{9de8fddd636cb556-cd96bdcdf1d94334-6f07c855a3b15e7a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-e8f342e61b4cc74a"
+type = "paragraph"
+origin = '''
+以下以 MainsailOS 3.0.2 为例。触控使用 USB HID。确认 USB-OTG 已拨回 OFF，在 `/boot/firmware/config.txt` 的 `[all]` 下检查 USB 主机模式。旧系统使用 `/boot/config.txt`。已有相同设置时无需重复添加。
+'''
+translate = '''
+The following applies to MainsailOS 3.0.2. Touch uses USB HID. Check that USB-OTG is OFF and verify USB host mode under `[all]` in `/boot/firmware/config.txt`. Older systems use `/boot/config.txt`. Do not duplicate an existing setting.
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-9dcede80b8296935"
+type = "code"
+origin = '''
+```ini
+dtoverlay=dwc2,dr_mode=host
+```
+'''
+translate = '''
+```ini
+dtoverlay=dwc2,dr_mode=host
+```
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-a3168d1f5a269f74"
+type = "paragraph"
+origin = '''
+背光控制使用 GPIO14。若串口控制台占用该引脚，先确认不依赖串口登录，再移除 `cmdline.txt` 中的 `console=serial0,115200` 并停用 `config.txt` 中的 `enable_uart=1`。保留 `cmdline.txt` 的单行格式。
+'''
+translate = '''
+The backlight uses GPIO14. If the serial console occupies this pin, first make sure you do not rely on serial login. Remove `console=serial0,115200` from `cmdline.txt` and disable `enable_uart=1` in `config.txt`. Keep `cmdline.txt` on one line.
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-d1ab6437647b90f9"
+type = "code"
+origin = '''
+```ini title="config.txt"
+dtoverlay=gpio-led
+dtparam=gpio=14,label=Pad7-lcd,active_low=1
+```
+'''
+translate = '''
+```ini title="config.txt"
+dtoverlay=gpio-led
+dtparam=gpio=14,label=Pad7-lcd,active_low=1
+```
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-77d6224397b46fef"
+type = "paragraph"
+origin = '''
+保存并重启。MainsailOS 3.0.2 默认未安装 KlipperScreen。若 `systemctl status KlipperScreen` 提示找不到服务且尚未安装，使用普通用户通过 SSH 运行以下命令，按提示安装系统服务。
+'''
+translate = '''
+Save and reboot. MainsailOS 3.0.2 does not include KlipperScreen by default. If `systemctl status KlipperScreen` reports that the service is missing and KlipperScreen is not installed, run these commands over SSH as a regular user. Choose to install the system service when prompted.
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-6a591adcb4bdd86b"
+type = "code"
+origin = '''
+```bash
+cd ~
+git clone https://github.com/KlipperScreen/KlipperScreen.git
+./KlipperScreen/scripts/KlipperScreen-install.sh
+```
+'''
+translate = '''
+```bash
+cd ~
+git clone https://github.com/KlipperScreen/KlipperScreen.git
+./KlipperScreen/scripts/KlipperScreen-install.sh
+```
+'''
+
+[[block]]
+key = "9de8fddd636cb556-cd96bdcdf1d94334-6f07c855a3b15e7a"
+type = "paragraph"
+origin = '''
+运行 `sudo systemctl enable --now KlipperScreen`，再用 `systemctl is-active KlipperScreen` 确认返回 `active`。在屏幕上打开菜单，检查触控响应。若服务未启动，运行 `journalctl -u KlipperScreen -b -n 50` 查看日志。
+'''
+translate = '''
+Run `sudo systemctl enable --now KlipperScreen` and confirm that `systemctl is-active KlipperScreen` returns `active`. Open a menu on the touchscreen to test touch input. If the service fails to start, check `journalctl -u KlipperScreen -b -n 50`.
+'''
+
+[[block]]
+key = "fad2cfb452a68ddb"
+type = "heading"
+origin = '''
+## 选择 CAN 或 ADXL345
+'''
+translate = '''
+## Choose CAN or ADXL345
+'''
+
+[[block]]
+key = "bcb9e350c96f3e1f"
+type = "paragraph"
+origin = '''
+切换用途时移除另一种用途的配置，保存后重启。不要同时启用两者。
+'''
+translate = '''
+Remove the previous configuration when switching functions, then save and reboot. Do not enable both at once.
+'''
+
+[[block]]
+key = "96bb484615d570df"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pad7-spi-function">
+
+    {{96bb484615d570df-819ae45367f19c21}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pad7-spi-function">
+
+    {{96bb484615d570df-819ae45367f19c21}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="CAN" default>
+
+    {{96bb484615d570df-819ae45367f19c21-11049a777e496fb3}}
+
+    {{96bb484615d570df-819ae45367f19c21-da65ee95e511732e}}
+
+    {{96bb484615d570df-819ae45367f19c21-bcc5e3800da3f7b2}}
+
+    {{96bb484615d570df-819ae45367f19c21-11df22b4630e076b}}
+
+    {{96bb484615d570df-819ae45367f19c21-499843a83c6875eb}}
+
+    {{96bb484615d570df-819ae45367f19c21-3555017c09e2a76b}}
+
+    {{96bb484615d570df-819ae45367f19c21-8eb70316c25a47c4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="CAN" default>
+
+    {{96bb484615d570df-819ae45367f19c21-11049a777e496fb3}}
+
+    {{96bb484615d570df-819ae45367f19c21-da65ee95e511732e}}
+
+    {{96bb484615d570df-819ae45367f19c21-bcc5e3800da3f7b2}}
+
+    {{96bb484615d570df-819ae45367f19c21-11df22b4630e076b}}
+
+    {{96bb484615d570df-819ae45367f19c21-499843a83c6875eb}}
+
+    {{96bb484615d570df-819ae45367f19c21-3555017c09e2a76b}}
+
+    {{96bb484615d570df-819ae45367f19c21-8eb70316c25a47c4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-11049a777e496fb3"
+type = "paragraph"
+origin = '''
+CB1 在现有 `overlays` 行末追加 `mcp2515`。CM4 在 `config.txt` 中核对以下两行，只补缺少的设置。保存后重启。
+'''
+translate = '''
+On CB1, append `mcp2515` to the existing `overlays` line. On CM4, check these two lines in `config.txt` and add only missing settings. Save and reboot.
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-da65ee95e511732e"
+type = "code"
+origin = '''
+```ini
+dtparam=spi=on
+dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
+```
+'''
+translate = '''
+```ini
+dtparam=spi=on
+dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
+```
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-bcc5e3800da3f7b2"
+type = "paragraph"
+origin = '''
+运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 1024`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
+'''
+translate = '''
+Run `ip -details -statistics link show can0`. This example uses `bitrate 1000000` and `qlen 1024`. Match the bitrate across all nodes. On CB1, check the network settings against the [can0 setup](../../ebb-series/ebb-can.mdx#can0).
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-11df22b4630e076b"
+type = "paragraph"
+origin = '''
+CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置。若要将 `can0` 的队列长度调整为本例的 `1024`，停止打印后执行 `sudo ip link set dev can0 txqueuelen 1024`。
+'''
+translate = '''
+On CM4 with MainsailOS 3.0.2, systemd-networkd already sets 1 Mbit/s and udev sets `qlen 128` by default. Skip the ifupdown configuration. To set the `can0` queue length to `1024` for this example, stop printing and run `sudo ip link set dev can0 txqueuelen 1024`.
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-499843a83c6875eb"
+type = "paragraph"
+origin = '''
+如需重启后保留此设置，在 `/etc/udev/rules.d/99-pad7-can0.rules` 中加入以下规则。重启后再次检查 `can0`，确认显示 `qlen 1024`。
+'''
+translate = '''
+To keep the setting across reboots, add this rule to `/etc/udev/rules.d/99-pad7-can0.rules`. Reboot and check `can0` again for `qlen 1024`.
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-3555017c09e2a76b"
+type = "code"
+origin = '''
+```text
+SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
+```
+'''
+translate = '''
+```text
+SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
+```
+'''
+
+[[block]]
+key = "96bb484615d570df-819ae45367f19c21-8eb70316c25a47c4"
+type = "paragraph"
+origin = '''
+若没有 can0，核对 CS-Choose 和 MCP2515 设置。若有接口但无法通信，检查 CANH，CANL 和总线两端的终端电阻。
+'''
+translate = '''
+If can0 is missing, check CS-Choose and the MCP2515 settings. If the interface exists but communication fails, check CANH, CANL and termination at both ends.
+'''
+
+[[block]]
+key = "96bb484615d570df-b501fac3dd8edd3c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="adxl345" label="ADXL345">
+
+    {{96bb484615d570df-b501fac3dd8edd3c-6fc6ef8befa29936}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-c761a3cdac23e030}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-4274e3cc98bd0bd1}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-81ea73cb951e6860}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="adxl345" label="ADXL345">
+
+    {{96bb484615d570df-b501fac3dd8edd3c-6fc6ef8befa29936}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-c761a3cdac23e030}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-4274e3cc98bd0bd1}}
+
+    {{96bb484615d570df-b501fac3dd8edd3c-81ea73cb951e6860}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "96bb484615d570df-b501fac3dd8edd3c-6fc6ef8befa29936"
+type = "paragraph"
+origin = '''
+CB1 在 `overlays` 行末追加 `spidev1_1`。CM4 在 `config.txt` 中添加 `dtparam=spi=on`。重启后运行 `ls /dev/spidev*`。CB1 应有 `/dev/spidev1.1`，CM4 应有 `/dev/spidev0.1`。
+'''
+translate = '''
+On CB1, append `spidev1_1` to `overlays`. On CM4, add `dtparam=spi=on` to `config.txt`. Reboot and run `ls /dev/spidev*`. Look for `/dev/spidev1.1` on CB1 or `/dev/spidev0.1` on CM4.
+'''
+
+[[block]]
+key = "96bb484615d570df-b501fac3dd8edd3c-c761a3cdac23e030"
+type = "paragraph"
+origin = '''
+先确认 [Klipper 上位机 MCU](https://www.klipper3d.org/RPi_microcontroller.html) 已运行。以下为 CB1 的 `printer.cfg` 示例。CM4 将 `spi_bus` 改为 `spidev0.1`。若已有上位机 MCU 段，沿用其名称并同步修改 `cs_pin` 前缀。
+'''
+translate = '''
+Check that the [Klipper host MCU](https://www.klipper3d.org/RPi_microcontroller.html) is running. The following `printer.cfg` example is for CB1. On CM4, change `spi_bus` to `spidev0.1`. If a host MCU section already exists, reuse its name and update the `cs_pin` prefix accordingly.
+'''
+
+[[block]]
+key = "96bb484615d570df-b501fac3dd8edd3c-4274e3cc98bd0bd1"
+type = "code"
+origin = '''
+```ini title="printer.cfg"
+[mcu host]
+serial: /tmp/klipper_host_mcu
+[adxl345]
+cs_pin: host:None
+spi_bus: spidev1.1
+```
+'''
+translate = '''
+```ini title="printer.cfg"
+[mcu host]
+serial: /tmp/klipper_host_mcu
+[adxl345]
+cs_pin: host:None
+spi_bus: spidev1.1
+```
+'''
+
+[[block]]
+key = "96bb484615d570df-b501fac3dd8edd3c-81ea73cb951e6860"
+type = "paragraph"
+origin = '''
+按安装方向设置 `axes_map`。重启 Klipper 后运行 `ACCELEROMETER_QUERY` 检查读数。无响应时先核对 CS-Choose 和 SPI 线序。
+'''
+translate = '''
+Set `axes_map` for the mounting orientation. Restart Klipper and run `ACCELEROMETER_QUERY` to check readings. If there is no response, check CS-Choose and the SPI wiring.
+'''

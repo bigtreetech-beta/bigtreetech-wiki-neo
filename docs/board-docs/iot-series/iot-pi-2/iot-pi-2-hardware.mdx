@@ -1,0 +1,94 @@
+---
+sidebar_position: 2
+description: 供电，启动开关和扩展接口
+---
+
+# BIGTREETECH Pi 2 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 外形尺寸
+
+<ImageView src={require('./img/iot-pi-2-dimensions.webp').default} width="85%"/>
+
+## 接口位置
+
+<ImageView src={require('./img/iot-pi-2-top.webp').default} width="100%"/>
+
+<ImageView src={require('./img/iot-pi-2-bottom.webp').default} width="100%"/>
+
+## 供电
+
+:::warning
+
+选择一种供电方式。USB-C 使用 5 V / 2 A，螺钉端子使用 DC 12–24 V。通电前检查端子极性，切勿将 12 V 或 24 V 接到 USB-C。
+
+:::
+
+M.2 接口不支持热插拔。安装或拆卸固态硬盘前，先关机并断开电源。
+
+<ImageView src={require('./img/iot-pi-2-supply.webp').default} width="100%"/>
+
+## 启动与 USB 模式
+
+断电后切换开关。正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+
+| 开关 | OFF | ON |
+| --- | --- | --- |
+| EMMC-EN | 允许访问 eMMC | 禁用 eMMC 启动 |
+| OTG KEY | 正常使用 USB 外设 | USB-C 连接电脑，黑色 USB 2.0 接口不可用 |
+
+<ImageView src={require('./img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+
+<ImageView src={require('./img/iot-pi-2-otg.webp').default} width="70%"/>
+
+## GPIO 与扩展
+
+GPIO 名称中的数字表示组号。组内偏移量为字母序号乘 8 再加引脚编号，A 从 0 开始。例如 `GPIO4_B2` 对应 `gpiochip4` 的偏移量 10，`GPIO3_D7` 对应 `gpiochip3` 的偏移量 31。用 `gpioinfo` 核对当前系统的控制器编号。
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-pi2-gpio.webp').default} width="100%"/>
+
+UPS POWER 使用 PH 2.0 mm 五针卧式接口。连接 SKSM 前，按图核对自制线束。SPI Flash 为选配，标准版未安装 W25Q256JWEIQ。
+
+<ImageView src={require('./img/iot-pi-2-ups.webp').default} width="65%"/>
+
+<ImageView src={require('./img/iot-pi-2-spi-flash.webp').default} width="55%"/>
+
+## 显示，相机和音频
+
+断电后打开排线座锁扣，按图核对触点方向。屏幕接 DSI，相机接 CSI。插到底后压下锁扣。
+
+<Tabs groupId="pi2-connector">
+
+    <TabItem value="dsi" label="DSI" default>
+
+        <ImageView src={require('./img/iot-pi-2-dsi.webp').default} width="45%"/>
+
+        <ImageView src={require('./img/iot-pi-2-dsi-pins.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="csi" label="CSI">
+
+        <ImageView src={require('./img/iot-pi-2-csi.webp').default} width="45%"/>
+
+        <ImageView src={require('./img/iot-pi-2-csi-pins.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="audio" label="音频">
+
+        3.5 mm 接口支持麦克风输入。下图为 SPDIF OUT 和 MIC IN 的接法。
+
+        <ImageView src={require('./img/iot-pi-2-spdif.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/iot-pi-2-microphone.webp').default} width="80%"/>
+
+    </TabItem>
+
+</Tabs>

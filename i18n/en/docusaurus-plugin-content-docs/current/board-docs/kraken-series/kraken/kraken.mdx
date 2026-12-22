@@ -1,0 +1,62 @@
+---
+sidebar_position: 1
+description: 3D printer board with eight TMC2160 drivers
+---
+
+# Kraken
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+Kraken is a controller for large 3D printers with eight integrated TMC2160 drivers and two MAX31865 interfaces. Check the PCB revision first. S1 through S4 use different settings on V1.0 and V1.1.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | STM32H723ZGT6, 550 MHz |
+| Dimensions | 200 mm $\times$ 113 mm |
+| DCIN and BED IN | 12 or 24 V DC on each input |
+| HV motor supply | 24–60 V DC |
+| Bed output | 10 A maximum, 11 A peak |
+| HE0 through HE3 | 6 A maximum per output, 6.5 A peak |
+| Fans | Six controlled two-wire, two controlled four-wire and five always-on outputs |
+| Fan output | 1 A maximum per output, 1.5 A peak |
+| Heaters HE0–HE3 and fans | Combined current below 14 A |
+| Onboard 5 V and 12 V rails | 5 A maximum each, 6 A peak |
+| Temperature inputs | Five 100 $\mathrm{k}\Omega$ NTC inputs and two MAX31865 channels (PT100 / PT1000) |
+
+## Driver settings by revision
+
+<Tabs groupId="kraken-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        S1 through S4 support up to 8 A with 0.022 $\Omega$ sense resistors. Add active cooling above 7 A.
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        S1 through S4 support up to 4.7 A with 0.050 $\Omega$ sense resistors.
+
+    </TabItem>
+
+</Tabs>
+
+On both revisions, S5 through S8 support up to 3 A with 0.075 $\Omega$ sense resistors. Set the operating current for the motor rating and available cooling. Do not use the driver limit as the current setting.
+
+<DocCardList />

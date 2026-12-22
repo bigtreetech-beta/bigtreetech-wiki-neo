@@ -1,0 +1,135 @@
+---
+sidebar_position: 2
+description: 限位开关，对刀和主轴接线
+---
+
+# Rodent 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+接线前断开主电源，V-MOS 和 USB，确保主轴不会意外启动。主电源高于 24 V 时，限位和 VProbe 均禁止选用 VCC 档。V-MOS 输入不得超过 36 V。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/rodent-dimensions.webp').default} width="85%"/>
+
+## 按版本查看引脚
+
+按 PCB 丝印选择版本，核对接口位置和信号方向。
+
+<Tabs groupId="rodent-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        <ImageView src={require('./img/rodent-v1-0-pinout.webp').default} width="85%"/>
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        <ImageView src={require('./img/rodent-v1-1-pinout.webp').default} width="85%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 限位和对刀
+
+每组电压选择针脚只装一个跳帽。按传感器额定电压选择 5 V 或 12 V。仅当 VCC 不超过 24 V 且传感器允许该电压时，才可选择 VCC。
+
+<Tabs groupId="rodent-input">
+
+    <TabItem value="limit" label="限位开关" default>
+
+        用 SW-VCC 选择限位开关的供电电压。
+
+        <ImageView src={require('./img/rodent-limit-jumper.webp').default} width="65%"/>
+
+        <ImageView src={require('./img/rodent-endstop.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="probe" label="VProbe">
+
+        按探针对刀信号的输出类型接线，单独设置 VProbe 跳帽。
+
+        <ImageView src={require('./img/rodent-probe-jumper.webp').default} width="65%"/>
+
+        <ImageView src={require('./img/rodent-probe.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="diag" label="DIAG">
+
+        使用无感归零时，移除对应限位开关接口的跳帽，在固件中调整 DIAG 灵敏度。首次归零前先检查触发状态。
+
+        <ImageView src={require('./img/rodent-diag.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 主轴和辅助输出
+
+### 主轴控制
+
+按主轴控制器要求连接控制信号。SP-PWM 的 10 $\mathrm{k}\Omega$ 电位器调到最大时输出可达 10 V。接入调速端前，先测量输出是否符合控制器要求。
+
+<ImageView src={require('./img/rodent-spindle-connector.webp').default} width="80%"/>
+
+<ImageView src={require('./img/rodent-spindle.webp').default} width="100%"/>
+
+<ImageView src={require('./img/rodent-trimmer.webp').default} width="75%"/>
+
+### V-MOS
+
+输出电压跟随 V-MOS 输入。先核对负载额定电压，再连接到受控输出端子。
+
+<ImageView src={require('./img/rodent-mos-connector.webp').default} width="75%"/>
+
+<ImageView src={require('./img/rodent-output.webp').default} width="100%"/>
+
+## 通信和指示灯
+
+<Tabs groupId="rodent-comms">
+
+    <TabItem value="rs485" label="RS485" default>
+
+        RS485 板载终端电阻为 130 $\Omega$ (V1.0) 或 150 $\Omega$ (V1.1)。
+
+        <ImageView src={require('./img/rodent-rs485.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="oled" label="OLED">
+
+        OLED 接 I2C 接口，按丝印核对电源和信号顺序。
+
+        <ImageView src={require('./img/rodent-oled.webp').default} width="35%"/>
+
+    </TabItem>
+
+    <TabItem value="wifi" label="Wi-Fi">
+
+        通电前接好 Wi-Fi 天线。
+
+        <ImageView src={require('./img/rodent-antenna.webp').default} width="75%"/>
+
+    </TabItem>
+
+    <TabItem value="leds" label="指示灯">
+
+        <ImageView src={require('./img/rodent-leds.webp').default} width="75%"/>
+
+    </TabItem>
+
+</Tabs>

@@ -1,0 +1,122 @@
+---
+sidebar_position: 3
+description: Sense resistors, Klipper pins and Marlin settings
+---
+
+# Kraken Firmware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Check the sense resistors first
+
+:::warning
+
+The driver sections in the [Kraken sample configuration](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/Firmware/generic-bigtreetech-kraken.cfg) are commented out. The sample values for S1 through S4 apply to V1.0. An incorrect sense resistor value makes the actual current differ from the setting.
+
+:::
+
+<Tabs groupId="kraken-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        Set `sense_resistor: 0.022` for S1 through S4 and `sense_resistor: 0.075` for S5 through S8.
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        Set `sense_resistor: 0.050` for S1 through S4 and `sense_resistor: 0.075` for S5 through S8. Do not reuse the V1.0 settings for S1 through S4.
+
+    </TabItem>
+
+</Tabs>
+
+## Build and flash Klipper
+
+Run these commands on the host.
+
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+
+Enable `Enable extra low-level configuration options` and use these settings.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | 128KiB bootloader |
+| Clock Reference | 25 MHz crystal |
+| USB | USB (on PA11/PA12) |
+| CAN | CAN bus (on PD0/PD1) |
+
+Choose one interface. For CAN, set the bitrate to `1000000` and [configure can0](../../ebb-series/ebb-can.mdx#can0) on the host. Press `Q` to exit, `Y` to save, then run `make`.
+
+1. With the factory bootloader, copy `out/klipper.bin` to the root of a FAT32 microSD card and rename it `firmware.bin`.
+2. Insert the card with power off. Power on and wait for the update. Power off, remove the card and check whether the file was renamed to `FIRMWARE.CUR`.
+3. For USB, run `ls /dev/serial/by-id/` and set `serial` in `[mcu]` to the actual path. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` and set `canbus_uuid` to the UUID of the unassigned node.
+
+Back up `printer.cfg` before using the sample. Save `generic-bigtreetech-kraken.cfg` in the configuration directory, adapt it to your wiring and machine, then add `[include generic-bigtreetech-kraken.cfg]` to `printer.cfg`. If sections already exist, merge only the settings you need. For CAN, remove `serial` from `[mcu]`.
+
+### Enable and test the drivers
+
+1. Enable only the drivers for connected motors. For an X motor on S1, uncomment `[tmc5160 stepper_x]`, `cs_pin`, the three `spi_software_` pin settings, `run_current` and `sense_resistor` in that section. Set `cs_pin` to `PD6` for S1.
+2. Set `sense_resistor` for your board revision and `run_current` (A RMS) for the motor rating and cooling. Leave `diag1_pin` commented out when using mechanical endstops.
+3. Save and run `RESTART` in the Klipper console. When the printer is ready, run `DUMP_TMC STEPPER=stepper_x`. Substitute each motor name and check for a register dump. If SPI communication fails, check driver power, chip select and SPI pins before testing motion.
+
+### Update Klipper over USB (DFU)
+
+Use this method only if the board already runs Klipper over USB. Finish printing, turn off the heaters and build the USB firmware as described above. Run `ls /dev/serial/by-id/` and replace `DEVICE_ID` below with the full device name of your Kraken.
+
+```bash
+cd ~/klipper
+sudo systemctl stop klipper
+make flash FLASH_DEVICE=/dev/serial/by-id/DEVICE_ID
+sudo systemctl start klipper
+```
+
+Check that the USB device reappears and verify the MCU version in `klippy.log`. If flashing fails and the board does not reconnect, power it off and use the microSD method.
+
+## Klipper pins
+
+Select the driver channels that match your wiring. In Klipper, use a `[tmc5160 ...]` section for each axis with an onboard TMC2160. Software SPI shares SCLK `PC6`, MOSI `PC8` and MISO `PC7`.
+
+| Channel | STEP | DIR | ENABLE | CS |
+| --- | --- | --- | --- | --- |
+| S1 | PC14 | PC13 | `!PE6` | PD6 |
+| S2 | PE5 | PE4 | `!PE3` | PD5 |
+| S3 | PE2 | PE1 | `!PE0` | PD4 |
+| S4 | PB9 | PB8 | `!PB7` | PD3 |
+| S5 | PG9 | PG10 | `!PG13` | PD2 |
+| S6 | PG11 | PD7 | `!PG12` | PA15 |
+| S7 | PB4 | PB3 | `!PB5` | PA9 |
+| S8 | PG15 | PB6 | `!PG14` | PA10 |
+
+### Heaters and temperature sensors
+
+| Connector | Heater output | Temperature input |
+| --- | --- | --- |
+| Bed | PF5 | PB0 |
+| HE0 / T0 | PF6 | PB1 |
+| HE1 / T1 | PF7 | PC5 |
+| HE2 / T2 | PF9 | PC4 |
+| HE3 / T3 | PF8 | PA7 |
+
+The onboard MAX31865 chips share SCLK `PC10`, MISO `PC11` and MOSI `PC12`. Their chip select pins are `PC9` and `PA8` respectively. Set the switches for two or four wires as shown in the pinout. Select a 430 $\Omega$ reference resistor for PT100 or 4300 $\Omega$ for PT1000. Match the firmware settings to the switches.
+
+Before heating, check that each channel reads near room temperature and verify each sensor and heater pair.
+
+## Marlin build settings
+
+The [Kraken definition in Marlin 2.1.3](https://github.com/MarlinFirmware/Marlin/blob/2.1.3/Marlin/src/pins/stm32h7/pins_BTT_KRAKEN_V1_0.h) checks V1.0 sense resistors at compile time. For V1.1, use a board definition that explicitly supports 0.050 $\Omega$ or configure Klipper as above. Do not bypass the checks or use V1.0 resistor values.
+
+1. For V1.0, set `default_envs = STM32H723ZG_btt` in `platformio.ini`.
+2. In `Configuration.h`, set `MOTHERBOARD` to `BOARD_BTT_KRAKEN_V1_0` and select `TMC2160` for each active driver. Verify each axis's `RSENSE` and current in `Configuration_adv.h` against its physical channel.
+3. Build with PlatformIO and flash the resulting `firmware.bin` using the microSD procedure above. Check the endstop states with `M119` before homing.

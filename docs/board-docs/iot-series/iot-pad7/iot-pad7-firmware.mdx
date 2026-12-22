@@ -1,0 +1,158 @@
+---
+sidebar_position: 3
+description: 配置 CB1 或 CM4，选择 CAN 或 ADXL345
+---
+
+# Pad 7 系统配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 首次连接
+
+用网线将 Pad 7 接入路由器，通过 USB 数据线连接打印机主板。接通 12 V 电源，启动后从路由器查看 Pad 7 的 IP 地址。在同一局域网的浏览器中打开该地址。
+
+使用官方 CB1 Klipper 镜像时，通过 `ssh biqu@HOST_IP` 登录，替换 `HOST_IP` 为实际地址。初始密码为 `biqu`，首次登录后运行 `passwd` 更改密码。
+
+运行 `ls /dev/serial/by-id/`，把打印机主板对应的完整路径填入 `printer.cfg` 的 `[mcu]` 段的 `serial`。保存并重启 Klipper。
+
+## 写入或恢复系统
+
+:::warning
+
+写入会覆盖目标盘。先备份打印机配置，宏和打印文件，按设备容量核对目标盘。
+
+:::
+
+<Tabs groupId="pad7-module" queryString="board">
+
+    <TabItem value="cb1" label="CB1" default>
+
+        1. 从 [CB1 镜像发布页](https://github.com/bigtreetech/CB1/releases) 下载含 `Klipper` 的镜像。用 [balenaEtcher](https://etcher.balena.io/) 选择镜像和 microSD 卡，写入并等待校验完成。
+        2. 如需 Wi-Fi，编辑 BOOT 分区的 `system.cfg`，取消 `WIFI_SSID` 和 `WIFI_PASSWD` 的注释，替换引号内的网络名称和密码。
+        3. 按下方 CB1 屏幕和触控说明配置系统。安全弹出卡，断电插卡后开机。
+
+    </TabItem>
+
+    <TabItem value="cm4" label="CM4">
+
+        断电后确认 USB-Choose 和 CS-Choose 均选 CM4。用 [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases) 选择适用于 Raspberry Pi 的 [MainsailOS](https://github.com/mainsail-crew/MainsailOS/releases) 镜像。写入时设置用户并启用 SSH。
+
+        CM4 Lite 使用读卡器写入 microSD 卡。校验后安全弹出，断电插卡并正常启动。
+
+        带 eMMC 的 CM4 使用以下步骤。拨码位置适用于 Pad 7 V1.0。
+
+        1. 在电脑安装 [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) 提供的 `rpiboot` 及驱动。断开 Pad 7 的电源和 USB，取出 microSD 卡。
+        2. 将 Mode 开关的 SOC-BOOT (3) 和 USB-OTG (4) 拨到 ON，EEPROM-WP (1) 和 SOC-RST (2) 保持 OFF。
+        3. 用 USB-C 数据线连接 Pad 7 的 OTG 口和电脑，接通 Pad 7 的 12 V 电源。运行 `rpiboot`，等待电脑识别出 eMMC。
+        4. 在 Imager 中按容量核对 eMMC，写入并校验。安全弹出后断开电源和 USB。
+        5. 将 SOC-BOOT 和 USB-OTG 拨回 OFF。接入网线，再接通 12 V 电源。用写入时设置的账号通过 SSH 登录。
+
+    </TabItem>
+
+</Tabs>
+
+## 屏幕和触控
+
+<Tabs groupId="pad7-module" queryString="board">
+
+    <TabItem value="cb1" label="CB1" default>
+
+        以下为 CB1 V3.1.0 镜像示例。在 `armbianEnv.txt` 中只保留一行 `overlays`。旧版镜像使用 `BoardEnv.txt` 时，按文件内列出的选项配置。
+
+        ```ini title="armbianEnv.txt"
+        overlays=hdmi light ws2812 pad7_vibration
+        ```
+
+        在 `system.cfg` 中启用 Pad 7。按需将触摸振动，提示音或自动亮度改为 `OFF`。触摸反馈还需要兼容的 KlipperScreen 版本。
+
+        ```shell title="system.cfg"
+        BTT_PAD7='ON'
+        TOUCH_VIBRATION='ON'
+        TOUCH_SOUND='ON'
+        AUTO_BRIGHTNESS='ON'
+        ```
+
+    </TabItem>
+
+    <TabItem value="cm4" label="CM4">
+
+        以下以 MainsailOS 3.0.2 为例。触控使用 USB HID。确认 USB-OTG 已拨回 OFF，在 `/boot/firmware/config.txt` 的 `[all]` 下检查 USB 主机模式。旧系统使用 `/boot/config.txt`。已有相同设置时无需重复添加。
+
+        ```ini
+        dtoverlay=dwc2,dr_mode=host
+        ```
+
+        背光控制使用 GPIO14。若串口控制台占用该引脚，先确认不依赖串口登录，再移除 `cmdline.txt` 中的 `console=serial0,115200` 并停用 `config.txt` 中的 `enable_uart=1`。保留 `cmdline.txt` 的单行格式。
+
+        ```ini title="config.txt"
+        dtoverlay=gpio-led
+        dtparam=gpio=14,label=Pad7-lcd,active_low=1
+        ```
+
+        保存并重启。MainsailOS 3.0.2 默认未安装 KlipperScreen。若 `systemctl status KlipperScreen` 提示找不到服务且尚未安装，使用普通用户通过 SSH 运行以下命令，按提示安装系统服务。
+
+        ```bash
+        cd ~
+        git clone https://github.com/KlipperScreen/KlipperScreen.git
+        ./KlipperScreen/scripts/KlipperScreen-install.sh
+        ```
+
+        运行 `sudo systemctl enable --now KlipperScreen`，再用 `systemctl is-active KlipperScreen` 确认返回 `active`。在屏幕上打开菜单，检查触控响应。若服务未启动，运行 `journalctl -u KlipperScreen -b -n 50` 查看日志。
+
+    </TabItem>
+
+</Tabs>
+
+## 选择 CAN 或 ADXL345
+
+切换用途时移除另一种用途的配置，保存后重启。不要同时启用两者。
+
+<Tabs groupId="pad7-spi-function">
+
+    <TabItem value="can" label="CAN" default>
+
+        CB1 在现有 `overlays` 行末追加 `mcp2515`。CM4 在 `config.txt` 中核对以下两行，只补缺少的设置。保存后重启。
+
+        ```ini
+        dtparam=spi=on
+        dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
+        ```
+
+        运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 1024`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
+
+        CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置。若要将 `can0` 的队列长度调整为本例的 `1024`，停止打印后执行 `sudo ip link set dev can0 txqueuelen 1024`。
+
+        如需重启后保留此设置，在 `/etc/udev/rules.d/99-pad7-can0.rules` 中加入以下规则。重启后再次检查 `can0`，确认显示 `qlen 1024`。
+
+        ```text
+        SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
+        ```
+
+        若没有 can0，核对 CS-Choose 和 MCP2515 设置。若有接口但无法通信，检查 CANH，CANL 和总线两端的终端电阻。
+
+    </TabItem>
+
+    <TabItem value="adxl345" label="ADXL345">
+
+        CB1 在 `overlays` 行末追加 `spidev1_1`。CM4 在 `config.txt` 中添加 `dtparam=spi=on`。重启后运行 `ls /dev/spidev*`。CB1 应有 `/dev/spidev1.1`，CM4 应有 `/dev/spidev0.1`。
+
+        先确认 [Klipper 上位机 MCU](https://www.klipper3d.org/RPi_microcontroller.html) 已运行。以下为 CB1 的 `printer.cfg` 示例。CM4 将 `spi_bus` 改为 `spidev0.1`。若已有上位机 MCU 段，沿用其名称并同步修改 `cs_pin` 前缀。
+
+        ```ini title="printer.cfg"
+        [mcu host]
+        serial: /tmp/klipper_host_mcu
+        [adxl345]
+        cs_pin: host:None
+        spi_bus: spidev1.1
+        ```
+
+        按安装方向设置 `axes_map`。重启 Klipper 后运行 `ACCELEROMETER_QUERY` 检查读数。无响应时先核对 CS-Choose 和 SPI 线序。
+
+    </TabItem>
+
+</Tabs>

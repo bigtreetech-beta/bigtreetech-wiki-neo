@@ -1,0 +1,37 @@
+---
+sidebar_position: 2
+description: Four-axis CNC controller for RepRapFirmware
+---
+
+# Scylla
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+Scylla V1.0 is a four-axis CNC controller with spindle speed control, tool setting, probing and coolant outputs. It has four onboard TMC2160 drivers and STEP/DIR/EN signals for external drivers.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | STM32H723VGT6, 550 MHz |
+| Dimensions | 164.34 mm $\times$ 104.65 mm |
+| Supply inputs | 24–56 V DC on V-Motor, V-MCU and V-MOS |
+| Input current ratings | V-Motor 10 A, V-MCU 3 A, V-MOS 10 A |
+| Stepper drivers | X, Y, Z, A, up to 4.7 A RMS per channel |
+| Limit inputs | Eight optically isolated inputs |
+| Communication | USB-C, CAN, RS485, ESP32 Wi-Fi |
+| Firmware | RepRapFirmware (RRF) |
+
+<DocCardList />

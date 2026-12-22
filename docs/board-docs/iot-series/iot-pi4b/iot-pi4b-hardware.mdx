@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+description: 安装 CM4 并设置启动开关
+---
+
+# PI4B Adapter 硬件功能
+
+:::danger
+
+USB-C 仅可接 5 V 电源。接入 12 V 或 24 V 会损坏载板和核心板。安装 CM4，插拔排线或切换拨码前先断电。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/iot-pi4b-dimensions.webp').default} width="100%"/>
+
+## 接口与引脚
+
+USB-C 用于供电和写入 CM4 的 eMMC。显示器接 Micro HDMI，风扇使用板载 5 V 风扇接口。
+
+<ImageView src={require('./img/iot-pi4b-connectors.webp').default} width="100%"/>
+
+## 安装 CM4
+
+1. 按图确认 CM4 的方向，对齐两排板对板连接器和安装孔。
+2. 在连接器上方均匀按压，确认两侧完全扣合。若有明显阻力，取下后重新对齐。
+3. 固定核心板并安装散热装置。按下表设置开关后再接电。
+
+<ImageView src={require('./img/iot-pi4b-module.webp').default} width="100%"/>
+
+## 启动开关
+
+| 用途 | 开关 1 (USB OTG) | 开关 2 (RPI BOOT) |
+| --- | --- | --- |
+| 正常启动 | OFF | OFF |
+| 电脑写入 CM4 eMMC | ON | ON |
+
+<ImageView src={require('./img/iot-pi4b-boot.webp').default} width="100%"/>
+
+## 指示灯
+
+上电后检查红色 PWR 灯。绿色 ACT 灯闪烁表示存储活动。若无法启动，先核对供电，拨码和启动介质。
+
+<ImageView src={require('./img/iot-pi4b-indicators.webp').default} width="100%"/>

@@ -1,0 +1,35 @@
+---
+sidebar_position: 1
+description: 四轴 FluidNC 控制板
+---
+
+# Rodent
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/rodent-title.webp').default} width="40%" class="right-image"/>
+
+## 产品简介
+
+Rodent 是一款运行 FluidNC 的四轴 CNC 控制板，板载 4 路 TMC2160 驱动。通过 USB 配置控制板，或连接 2.4 GHz Wi-Fi 后从浏览器管理机器。
+
+</div>
+
+## 硬件规格
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控或模组 | V1.0 使用 ESP32-D0WD-V3，V1.1 使用 ESP32-WROOM-32UE-N4 |
+| 主电源 | DC 24–56 V，10 A |
+| V-MOS | DC 12–36 V，3 路受控输出，最大 5 A |
+| 输入 | 5 路光耦隔离限位，VProbe，4 路 DIAG |
+| 主轴控制 | Spindle，SP-PWM 可调范围 3–10 V |
+| 通信和存储 | USB-C (CH340)，Wi-Fi，RS485，I2C，microSD |
+
+<DocCardList />

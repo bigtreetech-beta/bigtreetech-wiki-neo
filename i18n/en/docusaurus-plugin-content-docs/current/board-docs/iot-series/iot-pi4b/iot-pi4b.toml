@@ -1,0 +1,160 @@
+[metadata]
+
+[[block]]
+key = "e8ca10c995905757"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 适用于 Raspberry Pi CM4 的载板
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Carrier board for Raspberry Pi CM4
+---
+'''
+
+[[block]]
+key = "7638e06ba75857bc"
+type = "heading"
+origin = '''
+# PI4B Adapter
+'''
+translate = '''
+# PI4B Adapter
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "c5bc574eccd922a0"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{c5bc574eccd922a0-4150fbfc06ff636a}}
+
+{{c5bc574eccd922a0-9c3aaedc83e362c7}}
+
+{{c5bc574eccd922a0-840341a4a0b69884}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{c5bc574eccd922a0-4150fbfc06ff636a}}
+
+{{c5bc574eccd922a0-9c3aaedc83e362c7}}
+
+{{c5bc574eccd922a0-840341a4a0b69884}}
+
+</div>
+'''
+
+[[block]]
+key = "c5bc574eccd922a0-4150fbfc06ff636a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-title.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-title.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "c5bc574eccd922a0-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "c5bc574eccd922a0-840341a4a0b69884"
+type = "paragraph"
+origin = '''
+PI4B Adapter V1.0 是 Raspberry Pi Compute Module 4 (CM4) 的载板。安装核心板后可通过 USB，以太网和 Micro HDMI 连接外设。写入系统前，先确认 CM4 是否带 eMMC。
+'''
+translate = '''
+PI4B Adapter V1.0 is a carrier board for Raspberry Pi Compute Module 4 (CM4). After installing the module, connect peripherals over USB, Ethernet and Micro HDMI. Check whether the CM4 has eMMC before writing an image.
+'''
+
+[[block]]
+key = "5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "6b0d939ae5308bb6"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 外形尺寸 | 85 mm $\times$ 54.29 mm |
+| 安装孔距 | 58 mm $\times$ 49 mm |
+| USB-C 输入 | DC 5 V，允许偏差 $\pm 0.25$ V |
+| 核心板 | CM4 Lite 或带 eMMC 的 CM4 |
+| 显示与网络 | 2 个 Micro HDMI，千兆以太网 |
+| 外设接口 | 4 个 USB 2.0，40 针排针，摄像头和显示屏排线接口 |
+| 存储 | microSD 卡槽供 CM4 Lite 使用 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Dimensions | 85 mm $\times$ 54.29 mm |
+| Mounting hole spacing | 58 mm $\times$ 49 mm |
+| USB-C input | 5 V DC, $\pm 0.25$ V tolerance |
+| Module | CM4 Lite or CM4 with eMMC |
+| Display and network | Two Micro HDMI ports, Gigabit Ethernet |
+| Peripherals | Four USB 2.0 ports, 40-pin header, camera and display ribbon connectors |
+| Storage | microSD slot for CM4 Lite |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

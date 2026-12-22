@@ -1,0 +1,160 @@
+---
+sidebar_position: 2
+description: 供电，电机接线和主轴控制
+---
+
+# Scylla 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::danger
+
+外部电源和 VUSB 供电不能同时使用。接线或调整跳帽前，断开全部电源和 USB，确保主轴和电机不会启动。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/scylla-dimensions.webp').default} width="100%"/>
+
+## 接口与引脚
+
+<ImageView src={require('./img/scylla-connectors.webp').default} width="100%"/>
+
+<ImageView src={require('./img/scylla-pinout.webp').default} width="100%"/>
+
+## 选择供电方式
+
+<Tabs groupId="scylla-supply">
+
+    <TabItem value="external" label="正常运行" default>
+
+        取下 VUSB 跳帽。按图核对正负极，分别将控制电源接到 V-MCU，电机电源接到 V-Motor，辅助输出电源接到 V-MOS。各输入均使用 DC 24–56 V。
+
+        <ImageView src={require('./img/scylla-supply.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="usb" label="仅 USB 编程">
+
+        断开所有外部电源，装上 VUSB 跳帽，再连接 USB。确认 5 V 和 3.3 V 指示灯亮起。编程完成后先拔掉 USB，再取下 VUSB 跳帽。正常运行时仍可使用 USB 传输数据。
+
+        <ImageView src={require('./img/scylla-vusb.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 步进电机
+
+按 X，Y，Z，A 轴标记接线。外接驱动器时核对 STEP/DIR/EN 的 5 V 信号兼容性。按电机额定电流和散热条件设置工作电流。
+
+<ImageView src={require('./img/scylla-drivers.webp').default} width="85%"/>
+
+## 限位与探测
+
+8 路限位输入共用一个 V-Lim 电压选择跳帽和一个 3 A 自恢复保险丝。机械开关接 IN 和 GND。使用 V-Lim 给传感器供电时，确认所有传感器都支持所选电压，合计电流须小于 3 A。
+
+<ImageView src={require('./img/scylla-limit.webp').default} width="100%"/>
+
+:::warning
+
+V-MOS 大于 24 V 时，Tool 和 Probe 供电均不得选用 VMOS 档。按传感器额定电压分别选择供电。NPN 型装上图中绿色标出的跳帽，PNP 型取下该跳帽。
+
+:::
+
+<Tabs groupId="scylla-sensor">
+
+    <TabItem value="tool" label="Tool" default>
+
+        <ImageView src={require('./img/scylla-tool.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="probe" label="Probe">
+
+        <ImageView src={require('./img/scylla-probe.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 主轴与变频器
+
+先切断主轴动力电源。按变频器的输入类型设置 `Speed-OUT`，模拟调速选 `AO` (0–10 V)，数字 PWM 选 `DO`。
+
+| 信号 | 接线说明 |
+| --- | --- |
+| SPD | 变频器速度输入 |
+| AVR / SP-GND | 变频器提供的调速电源和参考地 |
+| SP-DIR / SP-EN | 方向和使能，按变频器输入要求设置 V-DIR 和 V-EN |
+| SP-COM | 变频器数字信号公共端 |
+
+仅在变频器要求共地时短接 SP-GND 跳帽。
+
+<ImageView src={require('./img/scylla-spindle.webp').default} width="100%"/>
+
+## 辅助输出
+
+AUX0 至 AUX2 每路最大 3 A，MIST 和 COOL 每路最大 1 A。核对 V-MOS 供电电压与负载额定值。
+
+<ImageView src={require('./img/scylla-pwm.webp').default} width="100%"/>
+
+### 继电器
+
+:::danger
+
+接线前断开主板和负载电源。继电器接入交流电或高压电路时，须将板底焊点与金属支架和机壳可靠绝缘，防止触电或短路。
+
+:::
+
+继电器未吸合时 COM 与 NC 导通，吸合时 COM 与 NO 导通。
+
+<ImageView src={require('./img/scylla-relay.webp').default} width="100%"/>
+
+## 通信与扩展
+
+<Tabs groupId="scylla-bus">
+
+    <TabItem value="can" label="CAN" default>
+
+        仅在 CAN 总线两端接入 120 $\Omega$ 终端电阻。Scylla 位于总线末端时装上 120R 跳帽。
+
+        <ImageView src={require('./img/scylla-can.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="rs485" label="RS485">
+
+        选择由板载 MCU 或外部主机控制 RS485。选择 SoC-UART 时，连接 Pi CON 的 Pi TX 和 Pi RX。信号电压不能超过 3.3 V。
+
+        <ImageView src={require('./img/scylla-rs485.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="logic" label="I2C / UART / IO-IN">
+
+        I2C 和 UART 信号不得超过 3.3 V。IO-IN 最高 5 V，输入漏电流须小于 350 nA。
+
+        <ImageView src={require('./img/scylla-i2c.webp').default} width="100%"/>
+
+        <ImageView src={require('./img/scylla-uart.webp').default} width="100%"/>
+
+        <ImageView src={require('./img/scylla-ioin.webp').default} width="60%"/>
+
+    </TabItem>
+
+    <TabItem value="rgb" label="RGB">
+
+        按图核对 WS2812B 灯带的数据输入方向和电源极性。
+
+        <ImageView src={require('./img/scylla-rgb.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>

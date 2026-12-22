@@ -1,0 +1,492 @@
+[metadata]
+
+[[block]]
+key = "db84e50622ec3c45"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 连接外设和更换核心板
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Peripheral connections and module replacement
+---
+'''
+
+[[block]]
+key = "f6777bde9b5189f2"
+type = "heading"
+origin = '''
+# Pad 7 硬件功能
+'''
+translate = '''
+# Pad 7 Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "574a74ad691bc85c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-dimensions.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-dimensions.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "28dde0b356bbe45f"
+type = "heading"
+origin = '''
+## 接口与供电
+'''
+translate = '''
+## Connections and power
+'''
+
+[[block]]
+key = "41162d6a63b173f6"
+type = "paragraph"
+origin = '''
+使用 DC 12 V / 2 A 适配器供电。正面有光线传感器和状态灯，侧面有电源开关，音量键和耳机接口。背面提供以太网，USB，CAN 和 SPI 接口。USB-C OTG 用于连接电脑。
+'''
+translate = '''
+Use a 12 V DC / 2 A adapter. The front has a light sensor and status LED. The power switch, volume buttons and headphone jack are on the side. Ethernet, USB, CAN and SPI are on the back. Use USB-C OTG to connect a computer.
+'''
+
+[[block]]
+key = "88395b7276d4aa48"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-front.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-front.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "def30ff3f844fc05"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-rear.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-rear.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f4ab47b5f56ca170"
+type = "heading"
+origin = '''
+## CAN 和 ADXL345
+'''
+translate = '''
+## CAN and ADXL345
+'''
+
+[[block]]
+key = "a9c41b48b6bfd07a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{a9c41b48b6bfd07a-0dae4779e4f1fd35}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{a9c41b48b6bfd07a-0dae4779e4f1fd35}}
+
+:::
+'''
+
+[[block]]
+key = "a9c41b48b6bfd07a-0dae4779e4f1fd35"
+type = "paragraph"
+origin = '''
+板载 MCP2515 和外接 ADXL345 共用 SPI 总线。使用 Pad 7 的 CAN 接口时，不要同时在 SPI 接口使用 ADXL345。切换前先关机断电。
+'''
+translate = '''
+The onboard MCP2515 and external ADXL345 share the SPI bus. Do not use the Pad 7 CAN port and an SPI-connected ADXL345 at the same time. Shut down and disconnect power before switching.
+'''
+
+[[block]]
+key = "adda6e9ab210eb8d"
+type = "paragraph"
+origin = '''
+按图核对 CANH 和 CANL，或按线序连接 ADXL345。图中展示两种接法，使用时选择一种。
+'''
+translate = '''
+Check CANH and CANL or connect the ADXL345 according to the pin order. The diagram shows both alternatives. Use one at a time.
+'''
+
+[[block]]
+key = "07a10d76696bd921"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-adxl345.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-adxl345.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "68f3341c2c76967b"
+type = "heading"
+origin = '''
+## 核对核心板开关
+'''
+translate = '''
+## Check the module switches
+'''
+
+[[block]]
+key = "5b7d927c4dc1550b"
+type = "paragraph"
+origin = '''
+USB-Choose 和 CS-Choose 必须与实际核心板一致。图中白色部分表示开关位置。
+'''
+translate = '''
+Match USB-Choose and CS-Choose to the installed module. The white blocks show the switch positions.
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{e9476bc0042e5c1d-8e3568f3ee5061a3}}
+
+    {{e9476bc0042e5c1d-8325205f84aed36c}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pad7-module" queryString="board">
+
+    {{e9476bc0042e5c1d-8e3568f3ee5061a3}}
+
+    {{e9476bc0042e5c1d-8325205f84aed36c}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d-8e3568f3ee5061a3"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{e9476bc0042e5c1d-8e3568f3ee5061a3-0d233eff256cd81d}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cb1" label="CB1" default>
+
+    {{e9476bc0042e5c1d-8e3568f3ee5061a3-0d233eff256cd81d}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d-8e3568f3ee5061a3-0d233eff256cd81d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-cb1-mode.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cb1-mode.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d-8325205f84aed36c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="cm4" label="CM4">
+
+    {{e9476bc0042e5c1d-8325205f84aed36c-31de5ab50490276b}}
+
+    {{e9476bc0042e5c1d-8325205f84aed36c-52fcb6ff3a6fc350}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="cm4" label="CM4">
+
+    {{e9476bc0042e5c1d-8325205f84aed36c-31de5ab50490276b}}
+
+    {{e9476bc0042e5c1d-8325205f84aed36c-52fcb6ff3a6fc350}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d-8325205f84aed36c-31de5ab50490276b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-switches.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-switches.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "e9476bc0042e5c1d-8325205f84aed36c-52fcb6ff3a6fc350"
+type = "paragraph"
+origin = '''
+Pad 7 V1.0 正常启动时，Mode 的 SOC-BOOT (3) 和 USB-OTG (4) 均为 OFF。仅在电脑写入 CM4 eMMC 时将这两位拨到 ON。切换前断开电源和 USB。
+'''
+translate = '''
+For normal boot on Pad 7 V1.0, set SOC-BOOT (3) and USB-OTG (4) on the Mode switch to OFF. Set both to ON only when writing CM4 eMMC from a computer. Disconnect power and USB before changing the switches.
+'''
+
+[[block]]
+key = "5b0cca8bbf18a1ff"
+type = "heading"
+origin = '''
+## 将 CB1 更换为 CM4
+'''
+translate = '''
+## Replace the CB1 with a CM4
+'''
+
+[[block]]
+key = "cd2b76f2498de079"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{cd2b76f2498de079-577156bf1ceab9ee}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{cd2b76f2498de079-577156bf1ceab9ee}}
+
+:::
+'''
+
+[[block]]
+key = "cd2b76f2498de079-577156bf1ceab9ee"
+type = "paragraph"
+origin = '''
+先正常关机，拔掉电源和所有外接线，再取出 microSD 卡。禁止带电插拔核心板或系统卡。
+'''
+translate = '''
+Shut down, unplug the power supply and all cables, then remove the microSD card. Never insert or remove a module or system card while powered.
+'''
+
+[[block]]
+key = "d5d4fd341c8359c3"
+type = "heading"
+origin = '''
+### 拆下盖板和散热片
+'''
+translate = '''
+### Remove the cover and heatsink
+'''
+
+[[block]]
+key = "13817e7bf6746254"
+type = "paragraph"
+origin = '''
+将屏幕正面朝下放在软垫上。用 1.5 mm 内六角扳手拆下两颗盖板螺丝，再用 2 mm 内六角扳手拆下四颗散热片螺丝。
+'''
+translate = '''
+Place the screen face down on a soft surface. Remove the two cover screws with a 1.5 mm hex key, then remove the four heatsink screws with a 2 mm hex key.
+'''
+
+[[block]]
+key = "6cbd135d64c5615d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-cover.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cover.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "2ce2385a995c187f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-heatsink.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-heatsink.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "6151fa27ba996270"
+type = "heading"
+origin = '''
+### 更换核心板
+'''
+translate = '''
+### Swap the module
+'''
+
+[[block]]
+key = "3ec7780a713894a1"
+type = "paragraph"
+origin = '''
+从接头处轻轻抬起天线插头，不要拉扯线缆。取下 CB1，对齐 CM4 的两排连接器后均匀按压。无线版按需接回天线。
+'''
+translate = '''
+Gently lift the antenna plug at the connector without pulling the cable. Remove the CB1. Align both CM4 connectors and press evenly. Reconnect the antenna if needed on a wireless module.
+'''
+
+[[block]]
+key = "8847760ec23297e3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-cb1.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cb1.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "685dc60865825962"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-cm4.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-cm4.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "736b1aef7b5a45e8"
+type = "heading"
+origin = '''
+### 装回散热片和盖板
+'''
+translate = '''
+### Refit the heatsink and cover
+'''
+
+[[block]]
+key = "5d433f65a0da7cb8"
+type = "paragraph"
+origin = '''
+装回散热片，按上方 CM4 图设置两个选择开关，再固定盖板。使用与 CM4 匹配的系统镜像。
+'''
+translate = '''
+Refit the heatsink, set both selectors as shown in the CM4 diagram above and secure the cover. Use an OS image for CM4.
+'''
+
+[[block]]
+key = "c3d90e651117d873"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-screws.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-screws.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "c9eb413366a9dc48"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-reassemble.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-reassemble.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "48c8c5bc39776f97"
+type = "heading"
+origin = '''
+## 拆卸支架
+'''
+translate = '''
+## Remove the stand
+'''
+
+[[block]]
+key = "b97e76980f72deac"
+type = "paragraph"
+origin = '''
+用两把 3 mm 内六角扳手从两侧固定并松开螺丝，取出螺丝后向下移出支架。
+'''
+translate = '''
+Use two 3 mm hex keys to hold and loosen the screws from opposite sides. Remove the screws and slide the stand down.
+'''
+
+[[block]]
+key = "60300735d044da43"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-stand.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-stand.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "acbd77e5318b6260"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pad7-lower.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad7/img/iot-pad7-lower.webp').default} width="55%"/>
+'''

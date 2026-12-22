@@ -1,0 +1,474 @@
+[metadata]
+
+[[block]]
+key = "0007d06ebcdb24c4"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 供电，启动开关和扩展接口
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Power, boot switches and expansion ports
+---
+'''
+
+[[block]]
+key = "4b597d7bc8fe7683"
+type = "heading"
+origin = '''
+# BIGTREETECH Pi 2 硬件功能
+'''
+translate = '''
+# BIGTREETECH Pi 2 Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "dd5e9f75d095f918"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-dimensions.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dimensions.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "a7be477a13983993"
+type = "heading"
+origin = '''
+## 接口位置
+'''
+translate = '''
+## Connector layout
+'''
+
+[[block]]
+key = "2a2431b1b4d463d3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-top.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-top.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "8abf305d4ddbcdf0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-bottom.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-bottom.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "7bfe72a755bd0edc"
+type = "heading"
+origin = '''
+## 供电
+'''
+translate = '''
+## Power
+'''
+
+[[block]]
+key = "ff3460265cceafaa"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ff3460265cceafaa-07ffcd16dfa1545b}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ff3460265cceafaa-07ffcd16dfa1545b}}
+
+:::
+'''
+
+[[block]]
+key = "ff3460265cceafaa-07ffcd16dfa1545b"
+type = "paragraph"
+origin = '''
+选择一种供电方式。USB-C 使用 5 V / 2 A，螺钉端子使用 DC 12–24 V。通电前检查端子极性，切勿将 12 V 或 24 V 接到 USB-C。
+'''
+translate = '''
+Choose one power source. Use 5 V / 2 A for USB-C or 12–24 V DC for the screw terminal. Check terminal polarity before powering on. Never apply 12 V or 24 V to USB-C.
+'''
+
+[[block]]
+key = "8c4995387b3e9217"
+type = "paragraph"
+origin = '''
+M.2 接口不支持热插拔。安装或拆卸固态硬盘前，先关机并断开电源。
+'''
+translate = '''
+The M.2 slot does not support hot swapping. Shut down and disconnect power before installing or removing an SSD.
+'''
+
+[[block]]
+key = "9f8c61272a52d9a6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-supply.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-supply.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "5096fd1df2b01c78"
+type = "heading"
+origin = '''
+## 启动与 USB 模式
+'''
+translate = '''
+## Boot and USB modes
+'''
+
+[[block]]
+key = "38d960ca22391f35"
+type = "paragraph"
+origin = '''
+断电后切换开关。正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+'''
+translate = '''
+Power off before changing switches. For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+'''
+
+[[block]]
+key = "8d6f256492dd9ac4"
+type = "table"
+origin = '''
+| 开关 | OFF | ON |
+| --- | --- | --- |
+| EMMC-EN | 允许访问 eMMC | 禁用 eMMC 启动 |
+| OTG KEY | 正常使用 USB 外设 | USB-C 连接电脑，黑色 USB 2.0 接口不可用 |
+'''
+translate = '''
+| Switch | OFF | ON |
+| --- | --- | --- |
+| EMMC-EN | Allow eMMC access | Disable eMMC boot |
+| OTG KEY | Normal USB host operation | USB-C connects to a computer. Black USB 2.0 ports are unavailable. |
+'''
+
+[[block]]
+key = "424e8c8d5f37adfb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "a7b6a233443658c4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-otg.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-otg.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "8f83f42299910c13"
+type = "heading"
+origin = '''
+## GPIO 与扩展
+'''
+translate = '''
+## GPIO and expansion
+'''
+
+[[block]]
+key = "dcfc6f2c6f30c4bb"
+type = "paragraph"
+origin = '''
+GPIO 名称中的数字表示组号。组内偏移量为字母序号乘 8 再加引脚编号，A 从 0 开始。例如 `GPIO4_B2` 对应 `gpiochip4` 的偏移量 10，`GPIO3_D7` 对应 `gpiochip3` 的偏移量 31。用 `gpioinfo` 核对当前系统的控制器编号。
+'''
+translate = '''
+The number in a GPIO name identifies the bank. Multiply the letter index by 8 and add the pin number, starting with A at 0. For example, `GPIO4_B2` maps to offset 10 on `gpiochip4` and `GPIO3_D7` to offset 31 on `gpiochip3`. Verify controller numbering on your system with `gpioinfo`.
+'''
+
+[[block]]
+key = "71e3d69d76a2e8fc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-pi2-gpio.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-pi2-gpio.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "5ac0b3bd31a76875"
+type = "paragraph"
+origin = '''
+UPS POWER 使用 PH 2.0 mm 五针卧式接口。连接 SKSM 前，按图核对自制线束。SPI Flash 为选配，标准版未安装 W25Q256JWEIQ。
+'''
+translate = '''
+UPS POWER uses a horizontal five-pin PH 2.0 mm connector. Check the cable pinout before connecting SKSM. The optional W25Q256JWEIQ SPI flash is not fitted on the standard board.
+'''
+
+[[block]]
+key = "c407c6a8bcd65b46"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-ups.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-ups.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "778cc941b8d9e4ce"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-spi-flash.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-spi-flash.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "88f0b9dc40b6daf1"
+type = "heading"
+origin = '''
+## 显示，相机和音频
+'''
+translate = '''
+## Display, camera and audio
+'''
+
+[[block]]
+key = "d449bcf2ff07f273"
+type = "paragraph"
+origin = '''
+断电后打开排线座锁扣，按图核对触点方向。屏幕接 DSI，相机接 CSI。插到底后压下锁扣。
+'''
+translate = '''
+With power off, release the ribbon latch and check contact orientation. Connect the display to DSI and the camera to CSI. Fully insert the ribbon and close the latch.
+'''
+
+[[block]]
+key = "c0a08730daed345b"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-connector">
+
+    {{c0a08730daed345b-39ecff614413223f}}
+
+    {{c0a08730daed345b-6b30058835ac2f64}}
+
+    {{c0a08730daed345b-20f6c3fb18821071}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-connector">
+
+    {{c0a08730daed345b-39ecff614413223f}}
+
+    {{c0a08730daed345b-6b30058835ac2f64}}
+
+    {{c0a08730daed345b-20f6c3fb18821071}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "c0a08730daed345b-39ecff614413223f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="dsi" label="DSI" default>
+
+    {{c0a08730daed345b-39ecff614413223f-45b5a57840c925f3}}
+
+    {{c0a08730daed345b-39ecff614413223f-d1c62c568d99fa55}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="dsi" label="DSI" default>
+
+    {{c0a08730daed345b-39ecff614413223f-45b5a57840c925f3}}
+
+    {{c0a08730daed345b-39ecff614413223f-d1c62c568d99fa55}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c0a08730daed345b-39ecff614413223f-45b5a57840c925f3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-dsi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dsi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "c0a08730daed345b-39ecff614413223f-d1c62c568d99fa55"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-dsi-pins.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dsi-pins.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "c0a08730daed345b-6b30058835ac2f64"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="csi" label="CSI">
+
+    {{c0a08730daed345b-6b30058835ac2f64-68df965af30a2a03}}
+
+    {{c0a08730daed345b-6b30058835ac2f64-6a28c0ad0ca0e7fb}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="csi" label="CSI">
+
+    {{c0a08730daed345b-6b30058835ac2f64-68df965af30a2a03}}
+
+    {{c0a08730daed345b-6b30058835ac2f64-6a28c0ad0ca0e7fb}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c0a08730daed345b-6b30058835ac2f64-68df965af30a2a03"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-csi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-csi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "c0a08730daed345b-6b30058835ac2f64-6a28c0ad0ca0e7fb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-csi-pins.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-csi-pins.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "c0a08730daed345b-20f6c3fb18821071"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="audio" label="音频">
+
+    {{c0a08730daed345b-20f6c3fb18821071-1afb992de6a24b0d}}
+
+    {{c0a08730daed345b-20f6c3fb18821071-7d863f2e64ef80e3}}
+
+    {{c0a08730daed345b-20f6c3fb18821071-cbf5ad9aac7d4158}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="audio" label="Audio">
+
+    {{c0a08730daed345b-20f6c3fb18821071-1afb992de6a24b0d}}
+
+    {{c0a08730daed345b-20f6c3fb18821071-7d863f2e64ef80e3}}
+
+    {{c0a08730daed345b-20f6c3fb18821071-cbf5ad9aac7d4158}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "c0a08730daed345b-20f6c3fb18821071-1afb992de6a24b0d"
+type = "paragraph"
+origin = '''
+3.5 mm 接口支持麦克风输入。下图为 SPDIF OUT 和 MIC IN 的接法。
+'''
+translate = '''
+The 3.5 mm jack supports microphone input. The diagrams show SPDIF OUT and MIC IN.
+'''
+
+[[block]]
+key = "c0a08730daed345b-20f6c3fb18821071-7d863f2e64ef80e3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-spdif.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-spdif.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "c0a08730daed345b-20f6c3fb18821071-cbf5ad9aac7d4158"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi-2-microphone.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-microphone.webp').default} width="80%"/>
+'''
