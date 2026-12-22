@@ -1,0 +1,230 @@
+---
+sidebar_position: 3
+description: Connect to Klipper printers, control prints, tune the printer and update K-Touch firmware and resources
+---
+
+# K-Touch Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## First-Time Setup
+
+### Connect to Wi-Fi
+
+1. Select a language on first startup or after a factory reset.
+2. Select the printer's 2.4 GHz Wi-Fi network, enter the password and confirm. The list shows up to 20 networks with the strongest signals. Tap Refresh if yours is missing. Scanning is unavailable while connecting.
+3. When a check mark appears beside the signal icon, tap Next. On first use, you must connect to a printer to reach the home screen.
+
+<ImageView src={require('./img/iot-k-touch-wifi.webp').default} width="75%"/>
+
+V1.0.0 does not support hidden networks. The password field accepts 8–64 characters. Use the on-screen keyboard to show or hide the password and switch between uppercase letters, lowercase letters, symbols and numbers.
+
+### Add a Printer
+
+Tap + to add a printer. The screenshot shows an earlier interface. Use the port configured on your printer. The default scan port changed from `80` in V1.0.0 to `7125` in V1.0.1.
+
+<Tabs groupId="k-touch-add-printer">
+
+    <TabItem value="scan" label="Scan" default>
+
+        Verify the port and tap the refresh button on the right. Scanning takes about 60 seconds, depending on your network. Check the printer names, IP addresses and ports in the results.
+
+        <ImageView src={require('./img/iot-k-touch-scan-port.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/iot-k-touch-scan-results.webp').default} width="80%"/>
+
+    </TabItem>
+
+    <TabItem value="manual" label="Add manually">
+
+        Tap the option to add a printer manually. Enter the printer's IP address and port, then confirm to return to the selection screen.
+
+        <ImageView src={require('./img/iot-k-touch-manual-ip.webp').default} width="80%"/>
+
+    </TabItem>
+
+</Tabs>
+
+1. Select the printers to add and tap OK. K-Touch removes duplicates from the connection list automatically. Press and hold a printer button to rename it. Names must be 2–20 characters long.
+2. Tap the desired printer in the connection list and confirm. When the button changes to the theme color, verify the name, IP address and port.
+3. Tap Next to open the home screen. To switch devices, tap the printer selector on the home screen. Check the current printer at the top of the screen before issuing commands.
+
+<ImageView src={require('./img/iot-k-touch-connected.webp').default} width="75%"/>
+
+## Home Screen and Printing
+
+<ImageView src={require('./img/iot-k-touch-home.webp').default} width="80%"/>
+
+The three buttons on the left are Back, Home and Emergency Stop. The first two are disabled on the home screen. Emergency Stop sends a stop command to the current printer.
+
+### Select a File
+
+1. Open the print file list and wait for it to load. Starting with V1.0.1, you can refresh the list manually and check storage space.
+2. Select the file, check the current printer and filename, then confirm to start printing. A default image appears if no thumbnail is available.
+3. Monitor progress on the home screen and pause or resume as needed. V1.1.0 also lets you adjust print speed and flow.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-file-list.webp').default} width="75%"/>
+
+<ImageView src={require('./img/iot-k-touch-confirm-print.webp').default} width="75%"/>
+
+<ImageView src={require('./img/iot-k-touch-printing.webp').default} width="75%"/>
+
+| Firmware | File loading and previews |
+| --- | --- |
+| V1.0.0 | Previews only the first 50 G-Code files. Too many files can exhaust the available memory. |
+| V1.0.1 | Reads up to 300 files in the background and displays up to 100 thumbnails. Adds printing from a USB drive. Use a FAT32 drive for 3MF files. |
+
+## Motion and Temperature
+
+<ImageView src={require('./img/iot-k-touch-motion.webp').default} width="80%"/>
+
+### Temperatures and Fans
+
+Tap the hotend or bed, enter the target temperature and confirm. The table lists the on-screen presets. Check the temperature limits for your filament and printer before printing. Tap the fan button, then tap or drag to set the speed from 0–100%.
+
+| Preset | Hotend | Bed |
+| --- | --- | --- |
+| ABS | $230\,^\circ\mathrm{C}$ | $90\,^\circ\mathrm{C}$ |
+| PLA | $200\,^\circ\mathrm{C}$ | $60\,^\circ\mathrm{C}$ |
+| PETG | $240\,^\circ\mathrm{C}$ | $70\,^\circ\mathrm{C}$ |
+| TPU | $220\,^\circ\mathrm{C}$ | $50\,^\circ\mathrm{C}$ |
+
+<ImageView src={require('./img/iot-k-touch-temperature.webp').default} width="75%"/>
+
+### Move and Level
+
+- Clear the motion path first. Tap Home to home the X, Y and Z axes. Select a step size and move the desired axis. The default step is 10 mm.
+- Start bed mesh calibration. When probing finishes, a prompt asks whether to save the data. The prompt may appear even if you have switched screens.
+- Tap the motor unlock button and confirm to release the motors. Cancel to keep them engaged. Check the homing status before moving again.
+- Tap the XYZ position readout to open Z-offset calibration.
+
+<ImageView src={require('./img/iot-k-touch-mesh-complete.webp').default} width="70%"/>
+
+### Extrusion and Retraction
+
+Tap the extrusion length or speed to change it. The defaults are 15 mm and 5 mm/s respectively. If the hotend is below $200\,^\circ\mathrm{C}$ when you tap Extrude or Retract, K-Touch asks whether to heat it. Check the correct temperature for your filament before proceeding.
+
+<ImageView src={require('./img/iot-k-touch-extrude.webp').default} width="75%"/>
+
+## Printer Tuning
+
+<ImageView src={require('./img/iot-k-touch-debug.webp').default} width="75%"/>
+
+### Check Endstops
+
+Open the endstop status screen. With the printer stationary, manually trigger the X, Y and Z endstops one at a time. The screen refreshes every 2 seconds.
+
+### PID Autotuning
+
+1. Select the hotend or bed, enter the target temperature and confirm.
+2. Tap Auto PID, confirm and wait for tuning to finish.
+3. Select Save and confirm. Canceling discards the result. If you cancel, restart K-Touch before running PID tuning or bed mesh calibration again.
+
+<ImageView src={require('./img/iot-k-touch-pid-save.webp').default} width="75%"/>
+
+### Z-Offset Calibration
+
+Select a step size. The default is 0.05 mm. Use the plus and minus buttons to adjust the offset gradually while watching the nozzle-to-bed gap. Tap Save to record the result or Clear to reset the calibration to zero. Tap the offset readout to return to the motion screen.
+
+<ImageView src={require('./img/iot-k-touch-z-offset.webp').default} width="75%"/>
+
+## System Settings
+
+- Wi-Fi shows the K-Touch IP address once connected. After a disconnection, K-Touch retries every 60 seconds in the background. You can also refresh manually.
+- Display defaults are brightness 50, a 10-minute screen timeout, English and a coral red theme.
+- System Information shows the device ID, language, firmware version, OTA instructions and feedback option. A factory reset erases all data.
+
+<ImageView src={require('./img/iot-k-touch-system-info.webp').default} width="75%"/>
+
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Connection timed out | Check printer power, Wi-Fi signal, IP address and port. Select the printer again if necessary. |
+| Sensor name or temperature missing | Check the full name in the Klipper configuration. For compatibility with earlier displays, keep it within 30 characters, for example `temperature_sensor BQ_MCU`. |
+| Cannot move or change temperature | Check whether the printer is homed and whether the target temperature exceeds the printer's limit. |
+| Cannot select another file during a print | Check the current job first to avoid starting a second print. |
+
+After a printer fault or emergency stop, record the error and fix the problem first. Select `RESTART` or `FIRMWARE_RESTART` as prompted. You can also check the network in System Settings or switch devices on the printer selection screen.
+
+<ImageView src={require('./img/iot-k-touch-klipper-error.webp').default} width="75%"/>
+
+## Firmware Versions
+
+| Version | Key changes |
+| --- | --- |
+| [V1.1.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.1.0) | Adds Panda PWR pairing and control, a Klipper console, speed and flow adjustments, home screen widgets, a clock and temperature graphs |
+| [V1.0.1.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1.1) | Fixes a pop-up issue with the Extrude and Retract buttons |
+| [V1.0.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1) | Adds USB drive printing, chamber temperature control and one-tap cooling. Raises emergency stop priority and improves the file list, scanning, PID saving and brightness retention. |
+| [V1.0.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.0) | Initial factory firmware |
+
+:::warning
+
+After upgrading to V1.1.0, perform a factory reset to enable new features such as Panda PWR pairing. Record the Wi-Fi details, printer IP address and port beforehand. A factory reset erases existing data.
+
+:::
+
+## Update K-Touch
+
+<Tabs groupId="k-touch-update">
+
+    <TabItem value="ota" label="Web update" default>
+
+        1. From the version table above, download the firmware ending in `_firmware.bin` and the matching `.img` file.
+        2. Find the K-Touch IP address under System Settings → Wi-Fi Settings. Open that address in a browser on the same local network.
+        3. Click `Update FW` and select the `_firmware.bin` file. Leave power connected and wait for K-Touch to restart automatically.
+
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-ota.webp').default} width="85%"/>
+
+        4. If prompted to update resources, reopen the device web page, click `Update File` and select the matching `.img` file. Wait for the automatic restart.
+
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-update-file.webp').default} width="85%"/>
+
+        5. Verify the version in System Information. After upgrading to V1.1.0, perform a factory reset in System Information, reconnect to Wi-Fi and add your printers again.
+
+    </TabItem>
+
+    <TabItem value="windows" label="USB flashing on Windows">
+
+        Erasing clears all device data. Back up your settings and prepare all four files from the same release before erasing.
+
+        1. Download and extract the [K-Touch flashing tool](https://github.com/bigtreetech/K-Touch/blob/master/flash_download_tool_3.9.3_0-K-Touch.zip). Connect K-Touch to your computer with a USB-C data cable and check the COM port in Device Manager. If the device is not recognized, install the [CH340 driver](https://www.wch-ic.com/download/CH341SER_EXE.html).
+        2. Run `flash_download_tool_3.9.3.exe`, select `ESP32-S3` and the correct COM port, then click `ERASE`. Leave the tool open when it finishes.
+        3. Select the files and enter the addresses below. The screenshot shows an earlier release. The V1.1.0 resource filename ends in `_product.img`.
+
+        | Filename suffix | Flash address |
+        | --- | --- |
+        | `_bootloader.bin` | `0x0000` |
+        | `_partition.bin` | `0x8000` |
+        | `_firmware.bin` | `0x10000` |
+        | `_profat.img` or `_product.img` | `0x910000` |
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-flash-addresses.webp').default} width="75%"/>
+
+        Click `START`. When flashing finishes, power-cycle K-Touch and check that the initial setup screen appears.
+
+    </TabItem>
+
+</Tabs>
+
+## Switch to Panda Touch Firmware
+
+:::warning
+
+Switching firmware erases existing device data. Record your Wi-Fi details, printer IP address, serial number and access code first. Verify that the target firmware supports your hardware and prepare the firmware and resource files from the same release.
+
+:::
+
+1. Follow the download instructions in the [Panda Touch firmware update guide](/docs/panda-series/panda-touch/panda-touch-release/#ota). Expand `Assets` on the release page and download the `.bin` firmware and the `.img` file for your language from the same release.
+2. Open the K-Touch IP address on the same local network. Upload the Panda Touch firmware BIN file through the web page and wait for the automatic restart.
+3. On the resource update screen, connect to Wi-Fi and note the new IP address. Open it in your browser, click `Update File` and select the matching IMG file.
+4. Wait for the device to restart again. When the Panda Touch setup screen appears, follow the [first-time setup guide](/docs/panda-series/panda-touch/panda-touch-firmware/).
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-panda-image-prompt.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-panda-start.webp').default} width="75%"/>

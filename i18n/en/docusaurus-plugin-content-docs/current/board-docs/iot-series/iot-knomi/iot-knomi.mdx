@@ -1,0 +1,40 @@
+---
+sidebar_position: 1
+description: Monitor temperatures and print progress on a Klipper printer over Wi-Fi
+---
+
+# KNOMI
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-title.webp').default} width="38%" class="right-image"/>
+
+## Overview
+
+KNOMI is a round status display for Klipper printers. It connects over Wi-Fi to show nozzle and bed temperatures, homing and leveling status, and print progress. Mount it on a Voron StealthBurner or design your own bracket.
+
+</div>
+
+## Connections and Power
+
+| Item | Details |
+| --- | --- |
+| Power connector | MX1.25, 5–24 V DC |
+| USB-C | 5 V DC power and USB serial flashing |
+| Button | BOOT for Wi-Fi setup and download mode |
+| Display | During heating, the current temperature appears above the target temperature. Once print progress exceeds 1%, the display shows a percentage and progress ring. |
+
+This page covers first-generation KNOMI. The touchscreen [KNOMI 2](../iot-knomi-2/iot-knomi-2.mdx) uses a 5 V DC supply.
+
+## Downloads
+
+- [bigtreetech/KNOMI](https://github.com/bigtreetech/KNOMI)
+- [KNOMI 1 User Manual (PDF)](<https://github.com/bigtreetech/KNOMI/blob/master/KNOMI1/KNOMI%201%20User%20Manual%2020241214.pdf>)
+
+<DocCardList />

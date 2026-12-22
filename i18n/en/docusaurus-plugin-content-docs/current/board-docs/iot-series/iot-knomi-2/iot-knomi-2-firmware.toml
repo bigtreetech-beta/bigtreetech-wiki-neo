@@ -1,0 +1,958 @@
+[metadata]
+
+[[block]]
+key = "2790678008760f95"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 配置 Wi-Fi 和 Klipper 状态宏，使用触控功能并更新固件
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Set up Wi-Fi and Klipper status macros, use the touchscreen and update the firmware
+---
+'''
+
+[[block]]
+key = "334ecc88b5b82e65"
+type = "heading"
+origin = '''
+# KNOMI 2 固件配置
+'''
+translate = '''
+# KNOMI 2 Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "6a35481d8d270228"
+type = "heading"
+origin = '''
+## 连接 Wi-Fi
+'''
+translate = '''
+## Connect to Wi-Fi
+'''
+
+[[block]]
+key = "ab3132a1663f6f2d"
+type = "paragraph"
+origin = '''
+首次通电前接好外置天线。首次启动，恢复出厂设置后，或启动后 15 秒内无法连接已保存的 Wi-Fi 时，屏幕会显示 `HELLO`。
+'''
+translate = '''
+Connect the external antenna before powering on KNOMI 2 for the first time. The display shows `HELLO` on first startup, after a factory reset or if it cannot join the saved network within 15 seconds of startup.
+'''
+
+[[block]]
+key = "1b18a7259dc46535"
+type = "list"
+composite = true
+origin = '''
+{{1b18a7259dc46535-e11dec28ce06a7ac}}
+{{1b18a7259dc46535-3590ddc6556f3880}}
+{{1b18a7259dc46535-90c813ee19e3136d}}
+{{1b18a7259dc46535-18d9095cbb952c94}}
+'''
+translate = '''
+{{1b18a7259dc46535-e11dec28ce06a7ac}}
+{{1b18a7259dc46535-3590ddc6556f3880}}
+{{1b18a7259dc46535-90c813ee19e3136d}}
+{{1b18a7259dc46535-18d9095cbb952c94}}
+'''
+
+[[block]]
+key = "1b18a7259dc46535-e11dec28ce06a7ac"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1b18a7259dc46535-e11dec28ce06a7ac-5ccca43885f5a5a7}}
+'''
+translate = '''
+1. {{1b18a7259dc46535-e11dec28ce06a7ac-5ccca43885f5a5a7}}
+'''
+
+[[block]]
+key = "1b18a7259dc46535-e11dec28ce06a7ac-5ccca43885f5a5a7"
+type = "paragraph"
+origin = '''
+手机或电脑连接 `BTT-KNOMI` 热点。若配网页面未自动打开，访问 `http://knomi.local`。若无法解析主机名，可访问新版固件的默认热点地址 `http://192.168.20.1`。
+'''
+translate = '''
+Connect your phone or computer to the `BTT-KNOMI` hotspot. If the setup page does not open automatically, go to `http://knomi.local`. If the hostname does not resolve, try `http://192.168.20.1`, the default hotspot address on newer firmware.
+'''
+
+[[block]]
+key = "1b18a7259dc46535-3590ddc6556f3880"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1b18a7259dc46535-3590ddc6556f3880-e0b8c56c149616da}}
+'''
+translate = '''
+2. {{1b18a7259dc46535-3590ddc6556f3880-e0b8c56c149616da}}
+'''
+
+[[block]]
+key = "1b18a7259dc46535-3590ddc6556f3880-e0b8c56c149616da"
+type = "paragraph"
+origin = '''
+输入打印机 IP，将 `Klipper Port` 设为访问 Moonraker 的实际端口（默认填入 `80`），点击 `Submit`。
+'''
+translate = '''
+Enter the printer's IP address, set `Klipper Port` to the port you use to access Moonraker (the field defaults to `80`) and click `Submit`.
+'''
+
+[[block]]
+key = "1b18a7259dc46535-90c813ee19e3136d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1b18a7259dc46535-90c813ee19e3136d-bc5c1769d182c642}}
+'''
+translate = '''
+3. {{1b18a7259dc46535-90c813ee19e3136d-bc5c1769d182c642}}
+'''
+
+[[block]]
+key = "1b18a7259dc46535-90c813ee19e3136d-bc5c1769d182c642"
+type = "paragraph"
+origin = '''
+从 `SSID` 列表选择打印机所在网络，输入密码并点击 `Connect`。
+'''
+translate = '''
+Select the printer's network from the `SSID` list, enter the password and click `Connect`.
+'''
+
+[[block]]
+key = "1b18a7259dc46535-18d9095cbb952c94"
+type = "listItem"
+composite = true
+origin = '''
+4. {{1b18a7259dc46535-18d9095cbb952c94-9d16e283abae7bea}}
+'''
+translate = '''
+4. {{1b18a7259dc46535-18d9095cbb952c94-9d16e283abae7bea}}
+'''
+
+[[block]]
+key = "1b18a7259dc46535-18d9095cbb952c94-9d16e283abae7bea"
+type = "paragraph"
+origin = '''
+确认 `STATUS` 显示 `connected`。约 10 秒后屏幕进入主界面。
+'''
+translate = '''
+Check that `STATUS` reads `connected`. The main screen appears after about 10 seconds.
+'''
+
+[[block]]
+key = "d401e8aa24589ce2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-hello.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-hello.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "6edf50540400c587"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-printer-ip.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-printer-ip.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "74e5f4d94e95643f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-network.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-network.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "749c5e5e3b4cadc1"
+type = "heading"
+origin = '''
+## Klipper 宏 {/* #klipper-macros */}
+'''
+translate = '''
+## Klipper Macros {/* #klipper-macros */}
+'''
+
+[[block]]
+key = "186a625ee02969b1"
+type = "paragraph"
+origin = '''
+屏幕通过 `_KNOMI_STATUS` 获取归零和调平状态，以及喷嘴和热床的加热状态。先备份打印机配置，在空闲时修改。
+'''
+translate = '''
+KNOMI 2 reads `_KNOMI_STATUS` to track homing, leveling, and nozzle and bed heating. Back up the printer configuration first and make changes while the printer is idle.
+'''
+
+[[block]]
+key = "d61202d544d2a533"
+type = "list"
+composite = true
+origin = '''
+{{d61202d544d2a533-bf867437bd9d03d0}}
+{{d61202d544d2a533-fbfd9bef0a23b1c9}}
+{{d61202d544d2a533-3457794946e38d48}}
+'''
+translate = '''
+{{d61202d544d2a533-bf867437bd9d03d0}}
+{{d61202d544d2a533-fbfd9bef0a23b1c9}}
+{{d61202d544d2a533-3457794946e38d48}}
+'''
+
+[[block]]
+key = "d61202d544d2a533-bf867437bd9d03d0"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d61202d544d2a533-bf867437bd9d03d0-6693c22bc23c7a62}}
+'''
+translate = '''
+1. {{d61202d544d2a533-bf867437bd9d03d0-6693c22bc23c7a62}}
+'''
+
+[[block]]
+key = "d61202d544d2a533-bf867437bd9d03d0-6693c22bc23c7a62"
+type = "paragraph"
+origin = '''
+下载 [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) 的原始文件，上传至 `printer.cfg` 所在目录。
+'''
+translate = '''
+Download the raw [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) file and upload it to the directory containing `printer.cfg`.
+'''
+
+[[block]]
+key = "d61202d544d2a533-fbfd9bef0a23b1c9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d61202d544d2a533-fbfd9bef0a23b1c9-a4d0c69e947bd352}}
+'''
+translate = '''
+2. {{d61202d544d2a533-fbfd9bef0a23b1c9-a4d0c69e947bd352}}
+'''
+
+[[block]]
+key = "d61202d544d2a533-fbfd9bef0a23b1c9-a4d0c69e947bd352"
+type = "paragraph"
+origin = '''
+核对 `M109`，`M190`，`G28` 和 `BED_MESH_CALIBRATE`。若已有同名宏或自定义归零逻辑，先合并状态更新逻辑，避免重复定义。只对已存在的指令使用 `rename_existing`。若未配置 `[bed_mesh]`，请在 `KNOMI.cfg` 中注释或删除整个 `[gcode_macro BED_MESH_CALIBRATE]` 段。
+'''
+translate = '''
+Check `M109`, `M190`, `G28` and `BED_MESH_CALIBRATE`. If you already have macros with these names or a custom homing sequence, merge the status updates into the existing logic to avoid duplicate definitions. Use `rename_existing` only for commands available on your printer. If `[bed_mesh]` is not configured, comment out or remove the entire `[gcode_macro BED_MESH_CALIBRATE]` section in `KNOMI.cfg`.
+'''
+
+[[block]]
+key = "d61202d544d2a533-3457794946e38d48"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d61202d544d2a533-3457794946e38d48-316fd7792fff9f1b}}
+'''
+translate = '''
+3. {{d61202d544d2a533-3457794946e38d48-316fd7792fff9f1b}}
+'''
+
+[[block]]
+key = "d61202d544d2a533-3457794946e38d48-316fd7792fff9f1b"
+type = "paragraph"
+origin = '''
+按打印机实际配置处理 `KNOMI.cfg` 末尾的调平宏。只能保留一套生效配置。
+'''
+translate = '''
+Adjust the leveling macros at the end of `KNOMI.cfg` to match your printer. Enable only one configuration.
+'''
+
+[[block]]
+key = "1d52d001d0e43a01"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="knomi-2-leveling">
+
+    {{1d52d001d0e43a01-b2acd4206a881067}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5}}
+
+    {{1d52d001d0e43a01-7823a86c3039f4ad}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="knomi-2-leveling">
+
+    {{1d52d001d0e43a01-b2acd4206a881067}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5}}
+
+    {{1d52d001d0e43a01-7823a86c3039f4ad}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-b2acd4206a881067"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="qgl" label="支持 QGL" default>
+
+    {{1d52d001d0e43a01-b2acd4206a881067-5041ad1e62455661}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="qgl" label="QGL" default>
+
+    {{1d52d001d0e43a01-b2acd4206a881067-5041ad1e62455661}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-b2acd4206a881067-5041ad1e62455661"
+type = "paragraph"
+origin = '''
+已配置 `[quad_gantry_level]` 时，保留文件中默认启用的 `QUAD_GANTRY_LEVEL` 段，保持 Z_TILT 替代段注释。
+'''
+translate = '''
+If `[quad_gantry_level]` is configured, keep the default `QUAD_GANTRY_LEVEL` section enabled and leave the Z_TILT alternative commented out.
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-cb7e2ce3e183e2a5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="z-tilt" label="仅支持 Z_TILT">
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-f3b84a8989996921}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-7f44831f2a256590}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-85a23d2be993c0b3}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="z-tilt" label="Z_TILT only">
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-f3b84a8989996921}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-7f44831f2a256590}}
+
+    {{1d52d001d0e43a01-cb7e2ce3e183e2a5-85a23d2be993c0b3}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-cb7e2ce3e183e2a5-f3b84a8989996921"
+type = "paragraph"
+origin = '''
+注释或删除默认的整个 `QUAD_GANTRY_LEVEL` 段，启用文件末尾的 Z_TILT 替代段。修改后该段应如下，勿重复添加。
+'''
+translate = '''
+Comment out or remove the entire default `QUAD_GANTRY_LEVEL` section. Enable the Z_TILT alternative at the end of the file. The result should look like this. Do not add a second copy.
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-cb7e2ce3e183e2a5-7f44831f2a256590"
+type = "code"
+origin = '''
+```klipper_cfg title="KNOMI.cfg"
+[gcode_macro QUAD_GANTRY_LEVEL]
+gcode:
+  SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=True
+  Z_TILT_ADJUST {rawparams}
+  SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=False
+```
+'''
+translate = '''
+```klipper_cfg title="KNOMI.cfg"
+[gcode_macro QUAD_GANTRY_LEVEL]
+gcode:
+  SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=True
+  Z_TILT_ADJUST {rawparams}
+  SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=False
+```
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-cb7e2ce3e183e2a5-85a23d2be993c0b3"
+type = "paragraph"
+origin = '''
+此时屏幕上的 QGL 操作实际调用 `Z_TILT_ADJUST`。
+'''
+translate = '''
+The QGL control on the display now runs `Z_TILT_ADJUST`.
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-7823a86c3039f4ad"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="none" label="均不支持">
+
+    {{1d52d001d0e43a01-7823a86c3039f4ad-6ebf68951024390e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="none" label="Neither">
+
+    {{1d52d001d0e43a01-7823a86c3039f4ad-6ebf68951024390e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "1d52d001d0e43a01-7823a86c3039f4ad-6ebf68951024390e"
+type = "paragraph"
+origin = '''
+注释或删除默认的整个 `QUAD_GANTRY_LEVEL` 段，保持 Z_TILT 替代段注释。不要在屏幕上启动 QGL。
+'''
+translate = '''
+Comment out or remove the entire default `QUAD_GANTRY_LEVEL` section and leave the Z_TILT alternative commented out. Do not start QGL from the display.
+'''
+
+[[block]]
+key = "47ea4e43e2cb3dae"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中加入以下引用，保存并重启 Klipper。
+'''
+translate = '''
+Add the following line to `printer.cfg`, save the file and restart Klipper.
+'''
+
+[[block]]
+key = "298e96a46af131fd"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include KNOMI.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include KNOMI.cfg]
+```
+'''
+
+[[block]]
+key = "fb05fa10b03e3736"
+type = "paragraph"
+origin = '''
+确认打印机就绪，下一次正常预热时核对加热状态。若报错，恢复备份并检查重复宏或不存在的原指令。
+'''
+translate = '''
+Make sure the printer is ready. Check the heating indicators the next time you preheat. If an error occurs, restore the backup and check for duplicate macros or missing commands.
+'''
+
+[[block]]
+key = "a2d66bdb28b2c932"
+type = "heading"
+origin = '''
+## 触控操作
+'''
+translate = '''
+## Touch Controls
+'''
+
+[[block]]
+key = "9dd2407c43c69c75"
+type = "paragraph"
+origin = '''
+从待机画面左右滑动切换功能，轻触选择，按住并滑动调整数值。
+'''
+translate = '''
+Swipe left or right from the standby screen to switch functions. Tap to select or touch and drag to adjust a value.
+'''
+
+[[block]]
+key = "2c349331f7278248"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-gestures.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-gestures.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "a5da669be1df78c3"
+type = "heading"
+origin = '''
+### 挤出和回抽
+'''
+translate = '''
+### Extrude and Retract
+'''
+
+[[block]]
+key = "f82ae0ce7f321398"
+type = "list"
+composite = true
+origin = '''
+{{f82ae0ce7f321398-726e60bf9730dc41}}
+{{f82ae0ce7f321398-a6ad94c29183129a}}
+{{f82ae0ce7f321398-50de2f8f9cf4c274}}
+'''
+translate = '''
+{{f82ae0ce7f321398-726e60bf9730dc41}}
+{{f82ae0ce7f321398-a6ad94c29183129a}}
+{{f82ae0ce7f321398-50de2f8f9cf4c274}}
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-726e60bf9730dc41"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f82ae0ce7f321398-726e60bf9730dc41-f71ab36ff4e5c3e8}}
+'''
+translate = '''
+1. {{f82ae0ce7f321398-726e60bf9730dc41-f71ab36ff4e5c3e8}}
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-726e60bf9730dc41-f71ab36ff4e5c3e8"
+type = "paragraph"
+origin = '''
+从待机页右滑进入挤出和回抽页面。点击目标温度，旋转齿轮设定喷嘴温度并确认。
+'''
+translate = '''
+Swipe right from standby to open the extrusion and retraction screen. Tap the target temperature, rotate the gear to set the nozzle temperature and confirm.
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-a6ad94c29183129a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f82ae0ce7f321398-a6ad94c29183129a-7a7cba660484238b}}
+'''
+translate = '''
+2. {{f82ae0ce7f321398-a6ad94c29183129a-7a7cba660484238b}}
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-a6ad94c29183129a-7a7cba660484238b"
+type = "paragraph"
+origin = '''
+点击参数设置，上下滚动长度和速度栏，确认后返回。
+'''
+translate = '''
+Open the parameter settings. Scroll the length and speed columns up or down, confirm and go back.
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-50de2f8f9cf4c274"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f82ae0ce7f321398-50de2f8f9cf4c274-6d5ac92a19e56954}}
+'''
+translate = '''
+3. {{f82ae0ce7f321398-50de2f8f9cf4c274-6d5ac92a19e56954}}
+'''
+
+[[block]]
+key = "f82ae0ce7f321398-50de2f8f9cf4c274-6d5ac92a19e56954"
+type = "paragraph"
+origin = '''
+等喷嘴达到适合该耗材的挤出温度，再点击挤出或回抽。
+'''
+translate = '''
+Wait until the nozzle reaches the extrusion temperature for your filament before tapping extrude or retract.
+'''
+
+[[block]]
+key = "b4254113b6620a9f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-extrude-controls.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-extrude-controls.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "f49fd6b9f523d015"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-extrude-settings.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-extrude-settings.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "69d125d653ed2110"
+type = "heading"
+origin = '''
+### 调平与归零
+'''
+translate = '''
+### Leveling and Homing
+'''
+
+[[block]]
+key = "edc4bb0bf80584df"
+type = "paragraph"
+origin = '''
+左滑到 `ABL/QGL/Homing`，选择自动调平，龙门调平或归零。确认运动范围内没有障碍，且打印机已满足相应操作的归零要求后，再确认执行。
+'''
+translate = '''
+Swipe left to `ABL/QGL/Homing` and select automatic bed leveling, gantry leveling or homing. Before confirming, clear the motion path and check that the printer meets the homing requirements for the operation.
+'''
+
+[[block]]
+key = "98cb4a3ca707cef9"
+type = "heading"
+origin = '''
+### 喷嘴与热床
+'''
+translate = '''
+### Nozzle and Bed
+'''
+
+[[block]]
+key = "4611104b62082a94"
+type = "paragraph"
+origin = '''
+滑动至温度页面，选择喷嘴或热床，旋转齿轮设置目标温度并确认。也可点击 `Preheat`，上下滑动选择耗材预设并确认，同时设置喷嘴与热床。选择 `CoolDown` 可停止加热。
+'''
+translate = '''
+Swipe to the temperature screen, select the nozzle or bed, rotate the gear to set the target temperature and confirm. To set both temperatures, tap `Preheat`, scroll to a filament preset and confirm. Select `CoolDown` to stop heating.
+'''
+
+[[block]]
+key = "f0d2ea1b1ea0d95e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-temperature.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-temperature.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "a9d67a3dedfe5018"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-presets.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-presets.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "5bd567808dbdf8b4"
+type = "heading"
+origin = '''
+### 设置与主题
+'''
+translate = '''
+### Settings and Themes
+'''
+
+[[block]]
+key = "26c837c50be08065"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-settings.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-settings.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b"
+type = "list"
+composite = true
+origin = '''
+{{ee9ac55f67aede8b-9b44dc541d8b21be}}
+{{ee9ac55f67aede8b-541e08d442d1883b}}
+{{ee9ac55f67aede8b-260e9c7502759398}}
+'''
+translate = '''
+{{ee9ac55f67aede8b-9b44dc541d8b21be}}
+{{ee9ac55f67aede8b-541e08d442d1883b}}
+{{ee9ac55f67aede8b-260e9c7502759398}}
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-9b44dc541d8b21be"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9ac55f67aede8b-9b44dc541d8b21be-e95284b55dbaff98}}
+'''
+translate = '''
+- {{ee9ac55f67aede8b-9b44dc541d8b21be-e95284b55dbaff98}}
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-9b44dc541d8b21be-e95284b55dbaff98"
+type = "paragraph"
+origin = '''
+在设置页选择 `UI Theme Color`，上下滑动选择预设色。选择 `Custom` 打开色环，长按色环外的黑色区域可切换饱和度和明度，确认后生效。
+'''
+translate = '''
+In settings, select `UI Theme Color` and scroll to a preset color. Select `Custom` to open the color wheel. Press and hold the black area outside the wheel to switch between saturation and brightness. Confirm to apply.
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-541e08d442d1883b"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9ac55f67aede8b-541e08d442d1883b-af6d48e3e4f59126}}
+'''
+translate = '''
+- {{ee9ac55f67aede8b-541e08d442d1883b-af6d48e3e4f59126}}
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-541e08d442d1883b-af6d48e3e4f59126"
+type = "paragraph"
+origin = '''
+在亮度页按住图标上下滑动，左滑返回。
+'''
+translate = '''
+On the brightness screen, touch and drag the icon up or down. Swipe left to go back.
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-260e9c7502759398"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9ac55f67aede8b-260e9c7502759398-4b68ac7c8a60a450}}
+'''
+translate = '''
+- {{ee9ac55f67aede8b-260e9c7502759398-4b68ac7c8a60a450}}
+'''
+
+[[block]]
+key = "ee9ac55f67aede8b-260e9c7502759398-4b68ac7c8a60a450"
+type = "paragraph"
+origin = '''
+在 `KNOMI Info` 查看 `STA` 地址和主机名。`STA` 是路由器分配的 IP，`AP` 是设备热点地址。重启服务或关闭主机前确认没有打印任务。
+'''
+translate = '''
+Open `KNOMI Info` to find the `STA` address and hostname. `STA` is the IP address assigned by the router. `AP` is the address of the device's hotspot. Make sure no print is running before restarting a service or shutting down the host.
+'''
+
+[[block]]
+key = "388abab35ff7a93d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-theme.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-theme.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "2ae45cdd05373539"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-brightness.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-brightness.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "ff67e95d7d6ecd3d"
+type = "heading"
+origin = '''
+## 更新固件
+'''
+translate = '''
+## Update the Firmware
+'''
+
+[[block]]
+key = "2499d286710c6a37"
+type = "list"
+composite = true
+origin = '''
+{{2499d286710c6a37-71f9024676fc0b78}}
+{{2499d286710c6a37-3d0b34bdd56f6157}}
+{{2499d286710c6a37-2c573a89b794dc8a}}
+'''
+translate = '''
+{{2499d286710c6a37-71f9024676fc0b78}}
+{{2499d286710c6a37-3d0b34bdd56f6157}}
+{{2499d286710c6a37-2c573a89b794dc8a}}
+'''
+
+[[block]]
+key = "2499d286710c6a37-71f9024676fc0b78"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2499d286710c6a37-71f9024676fc0b78-82e0f4febe7e1d08}}
+'''
+translate = '''
+1. {{2499d286710c6a37-71f9024676fc0b78-82e0f4febe7e1d08}}
+'''
+
+[[block]]
+key = "2499d286710c6a37-71f9024676fc0b78-82e0f4febe7e1d08"
+type = "paragraph"
+origin = '''
+下载 [KNOMI 2 固件](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/Firmware) 中的 `knomi2_firmware.bin`。
+'''
+translate = '''
+Download `knomi2_firmware.bin` from [KNOMI 2 firmware](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/Firmware).
+'''
+
+[[block]]
+key = "2499d286710c6a37-3d0b34bdd56f6157"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2499d286710c6a37-3d0b34bdd56f6157-225f59982ab6b10c}}
+'''
+translate = '''
+2. {{2499d286710c6a37-3d0b34bdd56f6157-225f59982ab6b10c}}
+'''
+
+[[block]]
+key = "2499d286710c6a37-3d0b34bdd56f6157-225f59982ab6b10c"
+type = "paragraph"
+origin = '''
+在同一局域网访问 `http://knomi.local` 或 `STA` 地址。改过主机名时使用新名称。
+'''
+translate = '''
+On the same network, open `http://knomi.local` or the `STA` address. If you changed the hostname, use the new name.
+'''
+
+[[block]]
+key = "2499d286710c6a37-2c573a89b794dc8a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2499d286710c6a37-2c573a89b794dc8a-af92fc05bca57c18}}
+'''
+translate = '''
+3. {{2499d286710c6a37-2c573a89b794dc8a-af92fc05bca57c18}}
+'''
+
+[[block]]
+key = "2499d286710c6a37-2c573a89b794dc8a-af92fc05bca57c18"
+type = "paragraph"
+origin = '''
+点击 `Update FW` 和 `Choose File`，选择下载的固件。保持供电，等待网页提示成功并自动重启。
+'''
+translate = '''
+Click `Update FW`, then `Choose File` and select the downloaded firmware. Keep power connected until the page reports success and KNOMI 2 restarts automatically.
+'''
+
+[[block]]
+key = "048dfdafd858ce64"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-update-fw.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-update-fw.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "9f3fe0ca2b69a185"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-choose-file.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-choose-file.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "3c40e3e33718a6aa"
+type = "heading"
+origin = '''
+## 连接问题
+'''
+translate = '''
+## Connection Issues
+'''
+
+[[block]]
+key = "2ffa4ad73f86c61e"
+type = "table"
+origin = '''
+| 屏幕提示 | 处理方法 |
+| --- | --- |
+| Wi-Fi 断开 | 检查天线和信号。更换密码后长按 BOOT 返回 `HELLO`，重新配网。路由器避免仅使用 WPA-PSK。 |
+| `Moonraker Connect failed` | 检查打印机 IP 和 Moonraker 服务，确认设备在同一局域网。 |
+| `Printer is Unoperational` | 已收到 Moonraker 数据。打开 Mainsail 查看打印机错误，恢复就绪后屏幕会自动返回主界面。 |
+'''
+translate = '''
+| Message | What to do |
+| --- | --- |
+| Wi-Fi disconnected | Check the antenna and signal strength. If the password changed, hold BOOT until `HELLO` appears and set up Wi-Fi again. Avoid WPA-PSK-only mode on the router. |
+| `Moonraker Connect failed` | Check the printer's IP address and Moonraker service. Make sure both devices are on the same local network. |
+| `Printer is Unoperational` | KNOMI 2 is receiving Moonraker data. Open Mainsail to check the printer error. The main screen returns automatically when the printer is ready. |
+'''
+
+[[block]]
+key = "c6277d505b971c01"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-connection-errors.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-connection-errors.webp').default} width="85%"/>
+'''

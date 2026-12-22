@@ -1,0 +1,93 @@
+---
+sidebar_position: 3
+description: Connect Creator PWR to Wi-Fi and a printer, set countdowns and power limits, use Klipper macros and update firmware
+---
+
+# Creator PWR Firmware Configuration
+
+## First-Time Setup
+
+1. After [wiring](./creator-pwr-hardware.mdx), power on Creator PWR. Connect your phone or computer to the `Creator_PWR_xxxxxxxxxxxx` hotspot. The default password is `987654321`.
+2. Wait 10–20 seconds. If the configuration page does not open automatically, go to `http://192.168.254.1` in your browser.
+3. Select a language and tap Next. Choose the printer's 2.4 GHz Wi-Fi network and enter the password. Tap Scan if your network is missing.
+4. Note the Creator PWR address in the pop-up and tap OK. Use this address to manage power from the same local network.
+5. Enter the printer name, printer IP address and port `4408`. Tap Connect, then tap OK when the connection succeeds.
+
+<ImageView src={require('./img/creator-pwr-network.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-pwr-printer.webp').default} width="45%"/>
+
+## Power Control
+
+:::warning
+
+Turning off the AC output cuts power to the connected equipment. Check the load and current print job before setting a countdown or power limits to avoid an unintended shutdown.
+
+:::
+
+On the power control page, switch the AC and USB1 outputs independently and monitor voltage, current and power in real time.
+
+- Enable shutdown after printing to turn off power when the print finishes. The switch turns itself off after use. Enable it again for the next job that needs it.
+- To set a countdown, tap Edit, enter the target time and save. Check the displayed time before starting the countdown.
+- To check energy consumption and total print time, tap the settings button in the upper right and open the energy usage records. Record any data you need before clearing the counters.
+
+<ImageView src={require('./img/creator-pwr-control.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-pwr-timer.webp').default} width="45%"/>
+
+### Power Limits
+
+Open Settings → Power safe. Enter the maximum or minimum power, enable the corresponding switch and save.
+
+Factory firmware `01.00.00.00` cuts AC output when power exceeds the enabled upper limit or falls below the enabled lower limit. Version `01.00.00.01` changes this logic. The official release notes do not specify the new trigger conditions. Check the settings instructions for your installed version after updating.
+
+<ImageView src={require('./img/creator-pwr-power-limits.webp').default} width="50%"/>
+
+## Control with Klipper Macros
+
+1. Make sure Creator PWR is connected to the printer. Download the raw [creator_pwr.cfg](https://github.com/bigtreetech/CreatorPWR/blob/master/creator_pwr.cfg) file and upload it to the printer's `/config` directory.
+2. Back up `printer.cfg`. Check for duplicate macro names and include statements before adding the following line.
+
+    ```klipper_cfg title="printer.cfg"
+    [include creator_pwr.cfg]
+    ```
+
+3. Save and restart Klipper while the printer is idle. Verify that the macros have loaded. You can test USB1 control first with a light strip.
+
+| Macro | Function |
+| --- | --- |
+| `PWR_USB_ON` / `PWR_USB_OFF` | Turn USB1 on or off |
+| `PWR_ON` / `PWR_OFF` | Turn AC output on or off |
+
+If Creator PWR powers the printer, switching off AC output also stops the printer from sending commands. Use the Bind button or the power control page to turn AC output back on.
+
+## Network and Language
+
+- In Settings, open the Wi-Fi page, scan for networks, select a network and enter the password to connect.
+- Open the AP page to change the hotspot name and password. If you forget the password, use the Bind button to reset the device.
+- Select Chinese or English and tap Confirm to apply the language.
+- Open About PWR to find the device IP address and serial number.
+
+## Firmware Update
+
+| Version | Changes |
+| --- | --- |
+| [01.00.00.01](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.01) | Fixes AP configuration failures and text errors, and changes the power limit logic |
+| [01.00.00.00](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.00) | Initial factory firmware |
+
+1. Select a version from the table above and download its `.bin` file.
+2. Open Settings → Firmware Update, tap Choose File and select the downloaded firmware.
+3. Tap Upload Firmware and leave power connected until the update finishes.
+
+<ImageView src={require('./img/creator-pwr-firmware.webp').default} width="50%"/>
+
+If the device fails to start and a web update is unavailable, download the [official recovery tool](https://github.com/bigtreetech/CreatorPWR/tree/master/Recovery_tool).
+
+## Factory Reset
+
+- In the web interface, open Settings → Factory Reset. Choose whether to clear energy usage records and tap Confirm.
+- To reset with the button, hold Bind for about 8 seconds until the indicator flashes red.
+
+A reset restores the default hotspot name and password. Repeat the first-time setup steps.
+
+<ImageView src={require('./img/creator-pwr-reset.webp').default} width="50%"/>

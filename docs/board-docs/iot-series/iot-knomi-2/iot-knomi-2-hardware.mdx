@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+description: 选择固定卡环，安装 KNOMI 2 电源线和外置天线
+---
+
+# KNOMI 2 硬件功能
+
+## 接口与供电
+
+:::warning
+
+KNOMI 2 仅使用 DC 5 V 电源。USB-C 和 ZH1.25 电源座均不能接 24 V。首次通电前先接外置天线。插拔天线或接线前先断电。
+
+:::
+
+<ImageView src={require('./img/iot-knomi-2-ports.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-packing-list.webp').default} width="75%"/>
+
+## 选择前盖和固定卡环
+
+在 [KNOMI 2 打印件目录](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/STL) 下载前盖和固定卡环。V1.1 前盖增加了与 Orbiter V2.0 之间的间隙。卡环反复拆装可能磨损，建议打印备用件。
+
+[固定卡环 V2.0](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2) 要求拆下风扇前盖后风扇厚度小于 15 mm。不满足该条件时使用原版卡环。
+
+## 安装到 StealthBurner
+
+1. 接好天线，先完成[配网](./iot-knomi-2-firmware.mdx)。断电后可暂时拆下天线以便穿线。
+2. 将电源线和天线穿过前盖孔位，把 ZH1.25 端子与天线插头分别接到屏幕背面。
+
+    <ImageView src={require('./img/iot-knomi-2-cable-route.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-connectors.webp').default} width="85%"/>
+
+3. 将屏幕底部斜着放入前盖，压至表面齐平，装入固定卡环。
+4. 装好涡轮风扇。撕下天线背胶保护纸，按照图示方向将天线贴在风扇背面。
+
+    <ImageView src={require('./img/iot-knomi-2-mounting-plate.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-antenna.webp').default} width="85%"/>
+
+5. 使用 EBB SB0000 CAN 等工具板时，先安装工具板。沿孔位引出电源线，按图接到 5 V 和 GND。未使用工具板时，接到主板或外部 5 V 电源。
+
+    <ImageView src={require('./img/iot-knomi-2-toolboard.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-power-route.webp').default} width="85%"/>
+
+6. 装回 LED 和轴流风扇等部件。检查天线已接好，确认无短路或反接后再通电。
+
+## 散热对比
+
+定制前盖保留原风扇位置并增加环形通风口。原厂测试中，两种前盖的风速和声能级接近。
+
+<ImageView src={require('./img/iot-knomi-2-airflow-test.webp').default} width="85%"/>

@@ -1,0 +1,325 @@
+[metadata]
+
+[[block]]
+key = "69ec585eeb0052a1"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 识别 Creator PWR 的交流接口，USB 接口，Bind 按键和指示灯
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Identify the Creator PWR AC and USB ports, Bind button and indicator lights
+---
+'''
+
+[[block]]
+key = "4e0a204b4615112c"
+type = "heading"
+origin = '''
+# Creator PWR 硬件功能
+'''
+translate = '''
+# Creator PWR Hardware
+'''
+
+[[block]]
+key = "5f8026697fb97b77"
+type = "heading"
+origin = '''
+## 接线与接口
+'''
+translate = '''
+## Wiring and Connectors
+'''
+
+[[block]]
+key = "ea90fc3ac9e99abc"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{ea90fc3ac9e99abc-53b89e8c14aaca8d}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{ea90fc3ac9e99abc-53b89e8c14aaca8d}}
+
+:::
+'''
+
+[[block]]
+key = "ea90fc3ac9e99abc-53b89e8c14aaca8d"
+type = "paragraph"
+origin = '''
+保持设备干燥，避免在潮湿环境使用。连接交流电源时，先把输入线接到 Creator PWR，再将插头接入电源插座。USB-C 仅作输入，USB-A 仅作输出。
+'''
+translate = '''
+Keep the device dry and avoid damp locations. Connect the AC input cable to Creator PWR before plugging it into the wall outlet. USB-C is input only. USB-A is output only.
+'''
+
+[[block]]
+key = "0833dfd797a9937c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-ports.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-ports.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "dc0e6fae31318602"
+type = "table"
+origin = '''
+| 接口 | 用途 |
+| --- | --- |
+| IEC C14 | AC 100–240 V 输入 |
+| IEC C13 | AC 100–240 V 输出，额定带载电流 9 A |
+| USB1 | 5 V / 1.5 A 可控输出，可连接需要开关控制的 USB 灯条等负载 |
+| USB2 | 5 V / 1.5 A 常开输出 |
+| USB-C | 5 V 输入，可连接电脑通信，用于固件更新和恢复出厂设置 |
+'''
+translate = '''
+| Connector | Function |
+| --- | --- |
+| IEC C14 | 100–240 V AC input |
+| IEC C13 | 100–240 V AC output, rated load current 9 A |
+| USB1 | Switchable 5 V / 1.5 A output for loads such as a USB light strip |
+| USB2 | Always-on 5 V / 1.5 A output |
+| USB-C | 5 V input and computer connection for firmware updates and factory resets |
+'''
+
+[[block]]
+key = "3acd2d5b5e829115"
+type = "heading"
+origin = '''
+## Bind 按键
+'''
+translate = '''
+## Bind Button
+'''
+
+[[block]]
+key = "11ab4c627eb21996"
+type = "paragraph"
+origin = '''
+确认当前没有打印任务再切断打印机电源。长按时留意时长，避免误触发恢复出厂设置。
+'''
+translate = '''
+Make sure no print is running before cutting power to the printer. Watch how long you hold the button to avoid an accidental factory reset.
+'''
+
+[[block]]
+key = "f0d465023e05fddd"
+type = "table"
+origin = '''
+| 操作 | 功能 |
+| --- | --- |
+| 长按约 1 秒 | 开启或关闭倒计时 |
+| 双击 | 开启或关闭交流输出 |
+| 长按约 8 秒至红灯闪烁 | 恢复出厂设置 |
+'''
+translate = '''
+| Action | Function |
+| --- | --- |
+| Hold for about 1 second | Start or stop the countdown |
+| Press twice | Turn AC output on or off |
+| Hold for about 8 seconds until the indicator flashes red | Restore factory settings |
+'''
+
+[[block]]
+key = "867112648c62b4c6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-bind.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-pwr/img/creator-pwr-bind.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "b72f3b4e2690bc99"
+type = "heading"
+origin = '''
+## 指示灯
+'''
+translate = '''
+## Indicator Lights
+'''
+
+[[block]]
+key = "55d93d47c52c135b"
+type = "table"
+origin = '''
+| 灯效 | 状态 |
+| --- | --- |
+| 绿色常亮 | 已上电 |
+| 蓝色呼吸 | 正在倒计时 |
+| 红色呼吸 | 正在恢复出厂设置 |
+'''
+translate = '''
+| Light pattern | Status |
+| --- | --- |
+| Solid green | Powered on |
+| Pulsing blue | Countdown running |
+| Pulsing red | Restoring factory settings |
+'''
+
+[[block]]
+key = "bf0e7e88b300206e"
+type = "heading"
+origin = '''
+## FCC 注意事项
+'''
+translate = '''
+## FCC Notice
+'''
+
+[[block]]
+key = "5c4e69a597ccfa81"
+type = "paragraph"
+origin = '''
+本设备符合 FCC 规则第 15 部分。设备不得造成有害干扰，并须承受收到的任何干扰，包括可能导致非预期操作的干扰。未经合规责任方明确批准的更改或修改可能使用户失去操作设备的权限。
+'''
+translate = '''
+This device complies with Part 15 of the FCC Rules. This device may not cause harmful interference and must accept any interference received, including interference that may cause undesired operation. Changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate the equipment.
+'''
+
+[[block]]
+key = "a54e700ad94487d1"
+type = "paragraph"
+origin = '''
+本设备经测试符合 FCC 规则第 15 部分对 B 类数字设备的限制。这些限制旨在为住宅安装提供合理的有害干扰防护。设备会产生，使用并可能辐射射频能量，未按说明安装和使用可能干扰无线电通信。无法保证在所有安装环境中均无干扰。
+'''
+translate = '''
+This equipment has been tested and found to comply with the limits for a Class B digital device under Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation. This equipment generates, uses and can radiate radio frequency energy. If not installed and used in accordance with the instructions, it may cause harmful interference to radio communications. There is no guarantee that interference will not occur in a particular installation.
+'''
+
+[[block]]
+key = "de36be915e89ff7a"
+type = "paragraph"
+origin = '''
+若干扰无线电或电视接收，可尝试以下措施。
+'''
+translate = '''
+If the equipment interferes with radio or television reception, try the following measures.
+'''
+
+[[block]]
+key = "a183f39c85a1335e"
+type = "list"
+composite = true
+origin = '''
+{{a183f39c85a1335e-85645ec1b0b5362d}}
+{{a183f39c85a1335e-b8e519bc61948e81}}
+{{a183f39c85a1335e-7876592ccae88838}}
+{{a183f39c85a1335e-dab51751df87bd92}}
+'''
+translate = '''
+{{a183f39c85a1335e-85645ec1b0b5362d}}
+{{a183f39c85a1335e-b8e519bc61948e81}}
+{{a183f39c85a1335e-7876592ccae88838}}
+{{a183f39c85a1335e-dab51751df87bd92}}
+'''
+
+[[block]]
+key = "a183f39c85a1335e-85645ec1b0b5362d"
+type = "listItem"
+composite = true
+origin = '''
+- {{a183f39c85a1335e-85645ec1b0b5362d-3f5f749904e9e424}}
+'''
+translate = '''
+- {{a183f39c85a1335e-85645ec1b0b5362d-3f5f749904e9e424}}
+'''
+
+[[block]]
+key = "a183f39c85a1335e-85645ec1b0b5362d-3f5f749904e9e424"
+type = "paragraph"
+origin = '''
+调整接收天线方向或位置。
+'''
+translate = '''
+Reorient or relocate the receiving antenna.
+'''
+
+[[block]]
+key = "a183f39c85a1335e-b8e519bc61948e81"
+type = "listItem"
+composite = true
+origin = '''
+- {{a183f39c85a1335e-b8e519bc61948e81-bfeafa7b432f97de}}
+'''
+translate = '''
+- {{a183f39c85a1335e-b8e519bc61948e81-bfeafa7b432f97de}}
+'''
+
+[[block]]
+key = "a183f39c85a1335e-b8e519bc61948e81-bfeafa7b432f97de"
+type = "paragraph"
+origin = '''
+增大设备与接收器的距离。
+'''
+translate = '''
+Increase the separation between the equipment and receiver.
+'''
+
+[[block]]
+key = "a183f39c85a1335e-7876592ccae88838"
+type = "listItem"
+composite = true
+origin = '''
+- {{a183f39c85a1335e-7876592ccae88838-7f6ff72686a48681}}
+'''
+translate = '''
+- {{a183f39c85a1335e-7876592ccae88838-7f6ff72686a48681}}
+'''
+
+[[block]]
+key = "a183f39c85a1335e-7876592ccae88838-7f6ff72686a48681"
+type = "paragraph"
+origin = '''
+将设备接入与接收器不同电路的插座。
+'''
+translate = '''
+Connect the equipment to an outlet on a different circuit from the receiver.
+'''
+
+[[block]]
+key = "a183f39c85a1335e-dab51751df87bd92"
+type = "listItem"
+composite = true
+origin = '''
+- {{a183f39c85a1335e-dab51751df87bd92-90982c8467310c95}}
+'''
+translate = '''
+- {{a183f39c85a1335e-dab51751df87bd92-90982c8467310c95}}
+'''
+
+[[block]]
+key = "a183f39c85a1335e-dab51751df87bd92-90982c8467310c95"
+type = "paragraph"
+origin = '''
+咨询经销商或有经验的无线电或电视技术人员。
+'''
+translate = '''
+Consult the dealer or an experienced radio or television technician.
+'''
+
+[[block]]
+key = "a0622529c6f0973a"
+type = "paragraph"
+origin = '''
+为符合 FCC 射频暴露要求，安装和使用时发射器与人体至少保持 20 cm 的距离，仅使用配套天线。
+'''
+translate = '''
+To meet FCC RF exposure requirements, maintain a distance of at least 20 cm between the transmitter and your body during installation and use. Use only the supplied antenna.
+'''

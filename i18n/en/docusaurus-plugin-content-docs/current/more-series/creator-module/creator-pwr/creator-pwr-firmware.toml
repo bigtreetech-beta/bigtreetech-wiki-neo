@@ -1,0 +1,822 @@
+[metadata]
+
+[[block]]
+key = "04acbe07b29eb9a2"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 配置网络和打印机，设置倒计时与安全功率，使用 Klipper 宏和更新固件
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Connect Creator PWR to Wi-Fi and a printer, set countdowns and power limits, use Klipper macros and update firmware
+---
+'''
+
+[[block]]
+key = "9ca98018ad4a31bb"
+type = "heading"
+origin = '''
+# Creator PWR 固件配置
+'''
+translate = '''
+# Creator PWR Firmware Configuration
+'''
+
+[[block]]
+key = "e2ac8803c9fb2da5"
+type = "heading"
+origin = '''
+## 首次连接
+'''
+translate = '''
+## First-Time Setup
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6"
+type = "list"
+composite = true
+origin = '''
+{{40e4e8eb9f91cee6-f0c447caa2b52ea5}}
+{{40e4e8eb9f91cee6-80ed2011e79650c7}}
+{{40e4e8eb9f91cee6-9a51ad3c3f4cc76f}}
+{{40e4e8eb9f91cee6-79df08f770e73253}}
+{{40e4e8eb9f91cee6-dd26dc9d4fd2046f}}
+'''
+translate = '''
+{{40e4e8eb9f91cee6-f0c447caa2b52ea5}}
+{{40e4e8eb9f91cee6-80ed2011e79650c7}}
+{{40e4e8eb9f91cee6-9a51ad3c3f4cc76f}}
+{{40e4e8eb9f91cee6-79df08f770e73253}}
+{{40e4e8eb9f91cee6-dd26dc9d4fd2046f}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-f0c447caa2b52ea5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{40e4e8eb9f91cee6-f0c447caa2b52ea5-750fd89b4938613b}}
+'''
+translate = '''
+1. {{40e4e8eb9f91cee6-f0c447caa2b52ea5-750fd89b4938613b}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-f0c447caa2b52ea5-750fd89b4938613b"
+type = "paragraph"
+origin = '''
+完成[接线](./creator-pwr-hardware.mdx)后通电。手机或电脑连接 `Creator_PWR_xxxxxxxxxxxx` 热点，默认密码为 `987654321`。
+'''
+translate = '''
+After [wiring](./creator-pwr-hardware.mdx), power on Creator PWR. Connect your phone or computer to the `Creator_PWR_xxxxxxxxxxxx` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-80ed2011e79650c7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{40e4e8eb9f91cee6-80ed2011e79650c7-27311d4cd6b61151}}
+'''
+translate = '''
+2. {{40e4e8eb9f91cee6-80ed2011e79650c7-27311d4cd6b61151}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-80ed2011e79650c7-27311d4cd6b61151"
+type = "paragraph"
+origin = '''
+等待 10–20 秒。若未自动打开配置页，在浏览器访问 `http://192.168.254.1`。
+'''
+translate = '''
+Wait 10–20 seconds. If the configuration page does not open automatically, go to `http://192.168.254.1` in your browser.
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-9a51ad3c3f4cc76f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{40e4e8eb9f91cee6-9a51ad3c3f4cc76f-dab5242331572a9d}}
+'''
+translate = '''
+3. {{40e4e8eb9f91cee6-9a51ad3c3f4cc76f-dab5242331572a9d}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-9a51ad3c3f4cc76f-dab5242331572a9d"
+type = "paragraph"
+origin = '''
+选择语言，点击「下一步」。选择打印机所在的 2.4 GHz Wi-Fi 并输入密码。找不到网络时点击「扫描」。
+'''
+translate = '''
+Select a language and tap Next. Choose the printer's 2.4 GHz Wi-Fi network and enter the password. Tap Scan if your network is missing.
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-79df08f770e73253"
+type = "listItem"
+composite = true
+origin = '''
+4. {{40e4e8eb9f91cee6-79df08f770e73253-6705651d36cc3f93}}
+'''
+translate = '''
+4. {{40e4e8eb9f91cee6-79df08f770e73253-6705651d36cc3f93}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-79df08f770e73253-6705651d36cc3f93"
+type = "paragraph"
+origin = '''
+记下弹窗显示的 Creator PWR 地址，点击「确定」。以后在同一局域网通过此地址管理电源。
+'''
+translate = '''
+Note the Creator PWR address in the pop-up and tap OK. Use this address to manage power from the same local network.
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-dd26dc9d4fd2046f"
+type = "listItem"
+composite = true
+origin = '''
+5. {{40e4e8eb9f91cee6-dd26dc9d4fd2046f-98ec586828f1c028}}
+'''
+translate = '''
+5. {{40e4e8eb9f91cee6-dd26dc9d4fd2046f-98ec586828f1c028}}
+'''
+
+[[block]]
+key = "40e4e8eb9f91cee6-dd26dc9d4fd2046f-98ec586828f1c028"
+type = "paragraph"
+origin = '''
+输入打印机名称和打印机 IP，端口填 `4408`。点击「连接」，出现「连接成功」后点击「确定」。
+'''
+translate = '''
+Enter the printer name, printer IP address and port `4408`. Tap Connect, then tap OK when the connection succeeds.
+'''
+
+[[block]]
+key = "6d84b8baf5bac494"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-network.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-network.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "8eeb96a40a492562"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-printer.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-printer.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "304955834486db56"
+type = "heading"
+origin = '''
+## 控制电源
+'''
+translate = '''
+## Power Control
+'''
+
+[[block]]
+key = "4bc67d51fcac691d"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{4bc67d51fcac691d-b4f733cb89f59dcf}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{4bc67d51fcac691d-b4f733cb89f59dcf}}
+
+:::
+'''
+
+[[block]]
+key = "4bc67d51fcac691d-b4f733cb89f59dcf"
+type = "paragraph"
+origin = '''
+关闭交流输出会切断所接设备的电源。设置倒计时或功率保护前先核对负载和打印任务，避免误断电。
+'''
+translate = '''
+Turning off the AC output cuts power to the connected equipment. Check the load and current print job before setting a countdown or power limits to avoid an unintended shutdown.
+'''
+
+[[block]]
+key = "e520ccc857877cc0"
+type = "paragraph"
+origin = '''
+在电源控制页可分别控制交流输出和 USB1 输出，查看实时电压，电流和功率。
+'''
+translate = '''
+On the power control page, switch the AC and USB1 outputs independently and monitor voltage, current and power in real time.
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8"
+type = "list"
+composite = true
+origin = '''
+{{f91d2ef11eb028f8-741397e9423ce912}}
+{{f91d2ef11eb028f8-962d250ff1566feb}}
+{{f91d2ef11eb028f8-fc53481d8cf26f35}}
+'''
+translate = '''
+{{f91d2ef11eb028f8-741397e9423ce912}}
+{{f91d2ef11eb028f8-962d250ff1566feb}}
+{{f91d2ef11eb028f8-fc53481d8cf26f35}}
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-741397e9423ce912"
+type = "listItem"
+composite = true
+origin = '''
+- {{f91d2ef11eb028f8-741397e9423ce912-83633d70c04fd9b8}}
+'''
+translate = '''
+- {{f91d2ef11eb028f8-741397e9423ce912-83633d70c04fd9b8}}
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-741397e9423ce912-83633d70c04fd9b8"
+type = "paragraph"
+origin = '''
+打完关机：开启后打印完成时自动关机。执行后开关自动关闭，下次需要时重新开启。
+'''
+translate = '''
+Enable shutdown after printing to turn off power when the print finishes. The switch turns itself off after use. Enable it again for the next job that needs it.
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-962d250ff1566feb"
+type = "listItem"
+composite = true
+origin = '''
+- {{f91d2ef11eb028f8-962d250ff1566feb-493133a0495012c2}}
+'''
+translate = '''
+- {{f91d2ef11eb028f8-962d250ff1566feb-493133a0495012c2}}
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-962d250ff1566feb-493133a0495012c2"
+type = "paragraph"
+origin = '''
+倒计时：点击「修改」，输入目标时间并保存，核对显示时间后再开启倒计时。
+'''
+translate = '''
+To set a countdown, tap Edit, enter the target time and save. Check the displayed time before starting the countdown.
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-fc53481d8cf26f35"
+type = "listItem"
+composite = true
+origin = '''
+- {{f91d2ef11eb028f8-fc53481d8cf26f35-164191c811d74d9a}}
+'''
+translate = '''
+- {{f91d2ef11eb028f8-fc53481d8cf26f35-164191c811d74d9a}}
+'''
+
+[[block]]
+key = "f91d2ef11eb028f8-fc53481d8cf26f35-164191c811d74d9a"
+type = "paragraph"
+origin = '''
+用电记录：点击右上角设置按钮，进入「用电记录」查看用电量和打印总时长。清零前先记录所需数据。
+'''
+translate = '''
+To check energy consumption and total print time, tap the settings button in the upper right and open the energy usage records. Record any data you need before clearing the counters.
+'''
+
+[[block]]
+key = "0d8db9a2eab2144b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-control.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-control.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "faff453299079dd6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-timer.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-timer.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "9b1ea644207ae0f6"
+type = "heading"
+origin = '''
+### 安全功率
+'''
+translate = '''
+### Power Limits
+'''
+
+[[block]]
+key = "37c54e8a217e1ac7"
+type = "paragraph"
+origin = '''
+在「设置」→「安全功率」中输入最大功率或最小功率，打开对应开关并保存。
+'''
+translate = '''
+Open Settings → Power safe. Enter the maximum or minimum power, enable the corresponding switch and save.
+'''
+
+[[block]]
+key = "cc6caae0f906e104"
+type = "paragraph"
+origin = '''
+出厂版本 `01.00.00.00` 在功率高于启用的上限或低于启用的下限时切断交流输出。`01.00.00.01` 调整了安全功率逻辑，官方更新记录未列明新的触发条件。升级后请核对当前版本的设置说明。
+'''
+translate = '''
+Factory firmware `01.00.00.00` cuts AC output when power exceeds the enabled upper limit or falls below the enabled lower limit. Version `01.00.00.01` changes this logic. The official release notes do not specify the new trigger conditions. Check the settings instructions for your installed version after updating.
+'''
+
+[[block]]
+key = "af749684977e0bed"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-power-limits.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-power-limits.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "a07f6f5a058aba41"
+type = "heading"
+origin = '''
+## 通过 Klipper 宏控制
+'''
+translate = '''
+## Control with Klipper Macros
+'''
+
+[[block]]
+key = "52b54e7886d3d91d"
+type = "list"
+composite = true
+origin = '''
+{{52b54e7886d3d91d-792914049e578d97}}
+{{52b54e7886d3d91d-af658da1bc0f38ec}}
+
+{{52b54e7886d3d91d-7be69ef2b983bf58}}
+'''
+translate = '''
+{{52b54e7886d3d91d-792914049e578d97}}
+{{52b54e7886d3d91d-af658da1bc0f38ec}}
+
+{{52b54e7886d3d91d-7be69ef2b983bf58}}
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-792914049e578d97"
+type = "listItem"
+composite = true
+origin = '''
+1. {{52b54e7886d3d91d-792914049e578d97-a0db257420e05476}}
+'''
+translate = '''
+1. {{52b54e7886d3d91d-792914049e578d97-a0db257420e05476}}
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-792914049e578d97-a0db257420e05476"
+type = "paragraph"
+origin = '''
+确认 Creator PWR 已连接打印机。下载 [creator_pwr.cfg](https://github.com/bigtreetech/CreatorPWR/blob/master/creator_pwr.cfg) 原始文件，上传至打印机的 `/config` 目录。
+'''
+translate = '''
+Make sure Creator PWR is connected to the printer. Download the raw [creator_pwr.cfg](https://github.com/bigtreetech/CreatorPWR/blob/master/creator_pwr.cfg) file and upload it to the printer's `/config` directory.
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-af658da1bc0f38ec"
+type = "listItem"
+composite = true
+origin = '''
+2. {{52b54e7886d3d91d-af658da1bc0f38ec-7b7c178f6d9eadb9}}
+
+    {{52b54e7886d3d91d-af658da1bc0f38ec-82762fdd61b2a3b2}}
+'''
+translate = '''
+2. {{52b54e7886d3d91d-af658da1bc0f38ec-7b7c178f6d9eadb9}}
+
+    {{52b54e7886d3d91d-af658da1bc0f38ec-82762fdd61b2a3b2}}
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-af658da1bc0f38ec-7b7c178f6d9eadb9"
+type = "paragraph"
+origin = '''
+备份 `printer.cfg`，确认没有同名宏或重复引用，再加入以下内容。
+'''
+translate = '''
+Back up `printer.cfg`. Check for duplicate macro names and include statements before adding the following line.
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-af658da1bc0f38ec-82762fdd61b2a3b2"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include creator_pwr.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include creator_pwr.cfg]
+```
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-7be69ef2b983bf58"
+type = "listItem"
+composite = true
+origin = '''
+3. {{52b54e7886d3d91d-7be69ef2b983bf58-f860f43ab58e3054}}
+'''
+translate = '''
+3. {{52b54e7886d3d91d-7be69ef2b983bf58-f860f43ab58e3054}}
+'''
+
+[[block]]
+key = "52b54e7886d3d91d-7be69ef2b983bf58-f860f43ab58e3054"
+type = "paragraph"
+origin = '''
+在打印机空闲时保存并重启 Klipper。确认宏已加载。可先用 USB1 上的灯条核对控制效果。
+'''
+translate = '''
+Save and restart Klipper while the printer is idle. Verify that the macros have loaded. You can test USB1 control first with a light strip.
+'''
+
+[[block]]
+key = "e0b2c213b04bb6e5"
+type = "table"
+origin = '''
+| 宏 | 功能 |
+| --- | --- |
+| `PWR_USB_ON` / `PWR_USB_OFF` | 打开或关闭 USB1 |
+| `PWR_ON` / `PWR_OFF` | 打开或关闭交流输出 |
+'''
+translate = '''
+| Macro | Function |
+| --- | --- |
+| `PWR_USB_ON` / `PWR_USB_OFF` | Turn USB1 on or off |
+| `PWR_ON` / `PWR_OFF` | Turn AC output on or off |
+'''
+
+[[block]]
+key = "d616c1c84eda25f9"
+type = "paragraph"
+origin = '''
+如果打印机由 Creator PWR 供电，关闭交流输出后打印机将无法继续发送指令。可通过 Bind 按键或电源控制页面重新开启。
+'''
+translate = '''
+If Creator PWR powers the printer, switching off AC output also stops the printer from sending commands. Use the Bind button or the power control page to turn AC output back on.
+'''
+
+[[block]]
+key = "86b13973daa7471d"
+type = "heading"
+origin = '''
+## 网络和语言
+'''
+translate = '''
+## Network and Language
+'''
+
+[[block]]
+key = "6e46900a679f06bb"
+type = "list"
+composite = true
+origin = '''
+{{6e46900a679f06bb-263bf9299813c9dc}}
+{{6e46900a679f06bb-0e69b3633cbe753a}}
+{{6e46900a679f06bb-35ebbc97e6a06d0e}}
+{{6e46900a679f06bb-189b5efee9f8bd80}}
+'''
+translate = '''
+{{6e46900a679f06bb-263bf9299813c9dc}}
+{{6e46900a679f06bb-0e69b3633cbe753a}}
+{{6e46900a679f06bb-35ebbc97e6a06d0e}}
+{{6e46900a679f06bb-189b5efee9f8bd80}}
+'''
+
+[[block]]
+key = "6e46900a679f06bb-263bf9299813c9dc"
+type = "listItem"
+composite = true
+origin = '''
+- {{6e46900a679f06bb-263bf9299813c9dc-85a5a5b3a2852b11}}
+'''
+translate = '''
+- {{6e46900a679f06bb-263bf9299813c9dc-85a5a5b3a2852b11}}
+'''
+
+[[block]]
+key = "6e46900a679f06bb-263bf9299813c9dc-85a5a5b3a2852b11"
+type = "paragraph"
+origin = '''
+在「设置」中进入 Wi-Fi 页面，扫描并选择网络，输入密码后连接。
+'''
+translate = '''
+In Settings, open the Wi-Fi page, scan for networks, select a network and enter the password to connect.
+'''
+
+[[block]]
+key = "6e46900a679f06bb-0e69b3633cbe753a"
+type = "listItem"
+composite = true
+origin = '''
+- {{6e46900a679f06bb-0e69b3633cbe753a-5d1e058144be3622}}
+'''
+translate = '''
+- {{6e46900a679f06bb-0e69b3633cbe753a-5d1e058144be3622}}
+'''
+
+[[block]]
+key = "6e46900a679f06bb-0e69b3633cbe753a-5d1e058144be3622"
+type = "paragraph"
+origin = '''
+进入 AP 页面可修改热点名称和密码。忘记密码时可使用 Bind 按键重置。
+'''
+translate = '''
+Open the AP page to change the hotspot name and password. If you forget the password, use the Bind button to reset the device.
+'''
+
+[[block]]
+key = "6e46900a679f06bb-35ebbc97e6a06d0e"
+type = "listItem"
+composite = true
+origin = '''
+- {{6e46900a679f06bb-35ebbc97e6a06d0e-c2a757a5a076565a}}
+'''
+translate = '''
+- {{6e46900a679f06bb-35ebbc97e6a06d0e-c2a757a5a076565a}}
+'''
+
+[[block]]
+key = "6e46900a679f06bb-35ebbc97e6a06d0e-c2a757a5a076565a"
+type = "paragraph"
+origin = '''
+选择中文或英文后点击「确认」使语言设置生效。
+'''
+translate = '''
+Select Chinese or English and tap Confirm to apply the language.
+'''
+
+[[block]]
+key = "6e46900a679f06bb-189b5efee9f8bd80"
+type = "listItem"
+composite = true
+origin = '''
+- {{6e46900a679f06bb-189b5efee9f8bd80-5893e8a4a83b5bd9}}
+'''
+translate = '''
+- {{6e46900a679f06bb-189b5efee9f8bd80-5893e8a4a83b5bd9}}
+'''
+
+[[block]]
+key = "6e46900a679f06bb-189b5efee9f8bd80-5893e8a4a83b5bd9"
+type = "paragraph"
+origin = '''
+在「关于 PWR」查看设备 IP 和序列号。
+'''
+translate = '''
+Open About PWR to find the device IP address and serial number.
+'''
+
+[[block]]
+key = "c7373143d946389e"
+type = "heading"
+origin = '''
+## 固件更新
+'''
+translate = '''
+## Firmware Update
+'''
+
+[[block]]
+key = "bb79c28e83d30ad4"
+type = "table"
+origin = '''
+| 版本 | 变更 |
+| --- | --- |
+| [01.00.00.01](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.01) | 修复 AP 配置失败和部分文字错误，调整安全功率逻辑 |
+| [01.00.00.00](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.00) | 首次发布的出厂固件 |
+'''
+translate = '''
+| Version | Changes |
+| --- | --- |
+| [01.00.00.01](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.01) | Fixes AP configuration failures and text errors, and changes the power limit logic |
+| [01.00.00.00](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.00) | Initial factory firmware |
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd"
+type = "list"
+composite = true
+origin = '''
+{{9369f92d8b9eabdd-84a0bca6cc7d5635}}
+{{9369f92d8b9eabdd-92ce6d4df90a2a92}}
+{{9369f92d8b9eabdd-497033a9404a251a}}
+'''
+translate = '''
+{{9369f92d8b9eabdd-84a0bca6cc7d5635}}
+{{9369f92d8b9eabdd-92ce6d4df90a2a92}}
+{{9369f92d8b9eabdd-497033a9404a251a}}
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-84a0bca6cc7d5635"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9369f92d8b9eabdd-84a0bca6cc7d5635-0a2ef76c7118dd5b}}
+'''
+translate = '''
+1. {{9369f92d8b9eabdd-84a0bca6cc7d5635-0a2ef76c7118dd5b}}
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-84a0bca6cc7d5635-0a2ef76c7118dd5b"
+type = "paragraph"
+origin = '''
+从上表选择版本并下载对应的 `.bin` 文件。
+'''
+translate = '''
+Select a version from the table above and download its `.bin` file.
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-92ce6d4df90a2a92"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9369f92d8b9eabdd-92ce6d4df90a2a92-5a874593fed53460}}
+'''
+translate = '''
+2. {{9369f92d8b9eabdd-92ce6d4df90a2a92-5a874593fed53460}}
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-92ce6d4df90a2a92-5a874593fed53460"
+type = "paragraph"
+origin = '''
+在「设置」→「更新固件」点击「选择文件」，选中下载的固件。
+'''
+translate = '''
+Open Settings → Firmware Update, tap Choose File and select the downloaded firmware.
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-497033a9404a251a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9369f92d8b9eabdd-497033a9404a251a-146ca4decf3e83d7}}
+'''
+translate = '''
+3. {{9369f92d8b9eabdd-497033a9404a251a-146ca4decf3e83d7}}
+'''
+
+[[block]]
+key = "9369f92d8b9eabdd-497033a9404a251a-146ca4decf3e83d7"
+type = "paragraph"
+origin = '''
+点击「固件上传」，保持供电直至更新完成。
+'''
+translate = '''
+Tap Upload Firmware and leave power connected until the update finishes.
+'''
+
+[[block]]
+key = "c7cccc2ad4904617"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-firmware.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-firmware.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "f163d7ca6db3172b"
+type = "paragraph"
+origin = '''
+若设备无法启动且不能通过网页更新，可下载[官方恢复工具](https://github.com/bigtreetech/CreatorPWR/tree/master/Recovery_tool)。
+'''
+translate = '''
+If the device fails to start and a web update is unavailable, download the [official recovery tool](https://github.com/bigtreetech/CreatorPWR/tree/master/Recovery_tool).
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory Reset
+'''
+
+[[block]]
+key = "68b0e3dcb4a9d993"
+type = "list"
+composite = true
+origin = '''
+{{68b0e3dcb4a9d993-144a3c0c7f377e78}}
+{{68b0e3dcb4a9d993-e939fec8380f830b}}
+'''
+translate = '''
+{{68b0e3dcb4a9d993-144a3c0c7f377e78}}
+{{68b0e3dcb4a9d993-e939fec8380f830b}}
+'''
+
+[[block]]
+key = "68b0e3dcb4a9d993-144a3c0c7f377e78"
+type = "listItem"
+composite = true
+origin = '''
+- {{68b0e3dcb4a9d993-144a3c0c7f377e78-ac410951babac11a}}
+'''
+translate = '''
+- {{68b0e3dcb4a9d993-144a3c0c7f377e78-ac410951babac11a}}
+'''
+
+[[block]]
+key = "68b0e3dcb4a9d993-144a3c0c7f377e78-ac410951babac11a"
+type = "paragraph"
+origin = '''
+网页：进入「设置」→「恢复出厂设置」，选择是否清除用电记录，再点击「确认」。
+'''
+translate = '''
+In the web interface, open Settings → Factory Reset. Choose whether to clear energy usage records and tap Confirm.
+'''
+
+[[block]]
+key = "68b0e3dcb4a9d993-e939fec8380f830b"
+type = "listItem"
+composite = true
+origin = '''
+- {{68b0e3dcb4a9d993-e939fec8380f830b-22ba691331c7efdc}}
+'''
+translate = '''
+- {{68b0e3dcb4a9d993-e939fec8380f830b-22ba691331c7efdc}}
+'''
+
+[[block]]
+key = "68b0e3dcb4a9d993-e939fec8380f830b-22ba691331c7efdc"
+type = "paragraph"
+origin = '''
+按键：长按 Bind 约 8 秒，直至指示灯闪红。
+'''
+translate = '''
+To reset with the button, hold Bind for about 8 seconds until the indicator flashes red.
+'''
+
+[[block]]
+key = "8ecd44e806da2bca"
+type = "paragraph"
+origin = '''
+重置后热点名称和密码恢复为出厂值，请按首次连接步骤重新配置。
+'''
+translate = '''
+A reset restores the default hotspot name and password. Repeat the first-time setup steps.
+'''
+
+[[block]]
+key = "fb482ca3710520bd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-pwr-reset.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-pwr-reset.webp').default} width="50%"/>
+'''

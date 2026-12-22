@@ -1,0 +1,930 @@
+[metadata]
+
+[[block]]
+key = "48209a18664e190f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 连接打印机，按固件版本配置宏，更新固件和自定义 GIF
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Connect KNOMI to a printer, configure macros for your firmware, update the firmware and customize GIFs
+---
+'''
+
+[[block]]
+key = "8d57ee42cd19c6cf"
+type = "heading"
+origin = '''
+# KNOMI 固件配置
+'''
+translate = '''
+# KNOMI Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "6b864f3e229e69e7"
+type = "heading"
+origin = '''
+## 连接打印机
+'''
+translate = '''
+## Connect to the Printer
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2"
+type = "list"
+composite = true
+origin = '''
+{{24ae15f9ad9e7ce2-d9aa589ca4e08d56}}
+{{24ae15f9ad9e7ce2-bd44085966c9a329}}
+{{24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e}}
+{{24ae15f9ad9e7ce2-770dbfbb277d5af9}}
+'''
+translate = '''
+{{24ae15f9ad9e7ce2-d9aa589ca4e08d56}}
+{{24ae15f9ad9e7ce2-bd44085966c9a329}}
+{{24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e}}
+{{24ae15f9ad9e7ce2-770dbfbb277d5af9}}
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-d9aa589ca4e08d56"
+type = "listItem"
+composite = true
+origin = '''
+1. {{24ae15f9ad9e7ce2-d9aa589ca4e08d56-d17946307f0b02b5}}
+'''
+translate = '''
+1. {{24ae15f9ad9e7ce2-d9aa589ca4e08d56-d17946307f0b02b5}}
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-d9aa589ca4e08d56-d17946307f0b02b5"
+type = "paragraph"
+origin = '''
+确认打印机已运行 Klipper 和 Moonraker，记下打印机的局域网 IP 地址。
+'''
+translate = '''
+Make sure the printer runs Klipper and Moonraker. Note its IP address on your local network.
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-bd44085966c9a329"
+type = "listItem"
+composite = true
+origin = '''
+2. {{24ae15f9ad9e7ce2-bd44085966c9a329-df2fca15b9537d1f}}
+'''
+translate = '''
+2. {{24ae15f9ad9e7ce2-bd44085966c9a329-df2fca15b9537d1f}}
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-bd44085966c9a329-df2fca15b9537d1f"
+type = "paragraph"
+origin = '''
+给 KNOMI 通电，按住 BOOT 约 5 秒，出现 `HELLO` 后松开。已装入前盖时，可用六角扳手等细长工具按下侧面的 BOOT。
+'''
+translate = '''
+Power on KNOMI. Hold BOOT for about 5 seconds and release it when `HELLO` appears. If the front cover is already installed, use a thin tool such as a hex key to press BOOT on the side.
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e-63bef59544beb23a}}
+'''
+translate = '''
+3. {{24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e-63bef59544beb23a}}
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-7a0ed6e96d9fbe5e-63bef59544beb23a"
+type = "paragraph"
+origin = '''
+用手机或电脑连接 `BTT-KNOMI` 热点。进入自动弹出的配置页面，填写打印机 IP，输入与打印机同一局域网的 Wi-Fi 名称和密码，提交设置。
+'''
+translate = '''
+Connect your phone or computer to the `BTT-KNOMI` hotspot. On the setup page that opens automatically, enter the printer's IP address and the Wi-Fi name and password for the printer's network. Submit the settings.
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-770dbfbb277d5af9"
+type = "listItem"
+composite = true
+origin = '''
+4. {{24ae15f9ad9e7ce2-770dbfbb277d5af9-d5b3d54f38cedf66}}
+'''
+translate = '''
+4. {{24ae15f9ad9e7ce2-770dbfbb277d5af9-d5b3d54f38cedf66}}
+'''
+
+[[block]]
+key = "24ae15f9ad9e7ce2-770dbfbb277d5af9-d5b3d54f38cedf66"
+type = "paragraph"
+origin = '''
+提交成功后关闭浏览器。连接成功约 10 秒后，屏幕进入工作界面。
+'''
+translate = '''
+Close the browser once the settings are saved. The status screen appears about 10 seconds after KNOMI connects.
+'''
+
+[[block]]
+key = "d4dfbb3066fe62ae"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-boot.webp').default} width="35%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-boot.webp').default} width="35%"/>
+'''
+
+[[block]]
+key = "3ea96e06ba9f27d9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-wifi-setup.webp').default} width="65%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-wifi-setup.webp').default} width="65%"/>
+'''
+
+[[block]]
+key = "af1dc73985fd0b20"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-hotspot.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-hotspot.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "e478e1de94f61172"
+type = "paragraph"
+origin = '''
+已升级到 KNOMI 2 界面时，连接 `BTT-KNOMI` 热点后可通过 `http://192.168.20.1` 打开配网页面。输入打印机 IP，将 `Klipper Port` 设为访问 Moonraker 的实际端口（默认填入 `80`），点击 `Submit`。再从 `SSID` 列表选择网络，输入密码并点击 `Connect`。
+'''
+translate = '''
+If you upgraded to the KNOMI 2 interface, connect to the `BTT-KNOMI` hotspot and open `http://192.168.20.1` to access the setup page. Enter the printer's IP address, set `Klipper Port` to the port you use to access Moonraker (the field defaults to `80`) and click `Submit`. Then select your network from the `SSID` list, enter the password and click `Connect`.
+'''
+
+[[block]]
+key = "60cfd67b686d0fcd"
+type = "paragraph"
+origin = '''
+连接失败时检查 Wi-Fi 名称和密码，确认路由器未使用仅 WPA-PSK 的加密模式。更换网络后，重新长按 BOOT 配网。若已联网但无法显示打印状态，检查打印机 IP 和 Moonraker 是否可访问。
+'''
+translate = '''
+If the connection fails, check the Wi-Fi name and password. Make sure the router is not set to WPA-PSK only. After changing networks, hold BOOT to set up Wi-Fi again. If KNOMI connects but shows no print status, verify the printer's IP address and check that Moonraker is reachable.
+'''
+
+[[block]]
+key = "3bbe9f4478c4ad05"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-disconnected.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-disconnected.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "4bd393272787e786"
+type = "heading"
+origin = '''
+## 配置归零和调平状态
+'''
+translate = '''
+## Display Homing and Leveling Status
+'''
+
+[[block]]
+key = "a0c39483badbe9e4"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{a0c39483badbe9e4-c990a4c1b32110a4}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{a0c39483badbe9e4-c990a4c1b32110a4}}
+
+:::
+'''
+
+[[block]]
+key = "a0c39483badbe9e4-c990a4c1b32110a4"
+type = "paragraph"
+origin = '''
+在打印机空闲时备份 `printer.cfg` 及其引用的宏文件。按固件选择一套配置。先搜索同名宏和 `rename_existing`，已有重定义时需合并逻辑，避免重复注册或覆盖原有归零流程。
+'''
+translate = '''
+While the printer is idle, back up `printer.cfg` and any macro files it includes. Choose the configuration for your firmware. Search for macros with the same names and for `rename_existing`. If a command is already redefined, merge the logic to avoid duplicate definitions or overwriting your homing sequence.
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="knomi-firmware" queryString="ui">
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a}}
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="knomi-firmware" queryString="ui">
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a}}
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f48ed288fcb33d6a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="current" label="新版界面" default>
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-9bec92a6fd9b3648}}
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-20e282932602a39e}}
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-298e96a46af131fd}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="current" label="New interface" default>
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-9bec92a6fd9b3648}}
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-20e282932602a39e}}
+
+    {{2e2ba4f1dc0e7709-f48ed288fcb33d6a-298e96a46af131fd}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f48ed288fcb33d6a-9bec92a6fd9b3648"
+type = "paragraph"
+origin = '''
+当前官方固件读取 `_KNOMI_STATUS`。下载 [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) 的原始文件，上传到 `printer.cfg` 所在目录。
+'''
+translate = '''
+The current official firmware reads `_KNOMI_STATUS`. Download the raw [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) file and upload it to the directory containing `printer.cfg`.
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f48ed288fcb33d6a-20e282932602a39e"
+type = "paragraph"
+origin = '''
+文件末尾默认启用 `QUAD_GANTRY_LEVEL` 包装宏。仅支持 Z_TILT 或不支持这两种功能时，先按 [KNOMI 2 的宏配置说明](../iot-knomi-2/iot-knomi-2-firmware.mdx#klipper-macros) 调整该段。未配置热床网格时也要移除对应的 `BED_MESH_CALIBRATE` 包装宏。
+'''
+translate = '''
+The `QUAD_GANTRY_LEVEL` wrapper at the end of the file is enabled by default. If your printer supports only Z_TILT or neither leveling method, adjust that section as described in [KNOMI 2 macro setup](../iot-knomi-2/iot-knomi-2-firmware.mdx#klipper-macros). If bed mesh is not configured, also remove the `BED_MESH_CALIBRATE` wrapper.
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f48ed288fcb33d6a-298e96a46af131fd"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include KNOMI.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include KNOMI.cfg]
+```
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f56305aee04ba49a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="legacy" label="初代界面">
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a-824f218d099ff283}}
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a-d78b90a8eefc144c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="legacy" label="Original interface">
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a-824f218d099ff283}}
+
+    {{2e2ba4f1dc0e7709-f56305aee04ba49a-d78b90a8eefc144c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f56305aee04ba49a-824f218d099ff283"
+type = "paragraph"
+origin = '''
+初代固件从 `G28` 的 `homing` 和 `BED_MESH_CALIBRATE` 的 `probing` 变量读取状态。以下示例适用于已有热床网格且未重定义这两条指令的打印机。`{rawparams}` 将原指令参数传给底层命令。
+'''
+translate = '''
+The original firmware reads the `homing` variable in `G28` and the `probing` variable in `BED_MESH_CALIBRATE`. This example assumes bed mesh is configured and neither command has been redefined. `{rawparams}` passes the original parameters to the underlying command.
+'''
+
+[[block]]
+key = "2e2ba4f1dc0e7709-f56305aee04ba49a-d78b90a8eefc144c"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[gcode_macro BED_MESH_CALIBRATE]
+rename_existing: BED_MESH_CALIBRATE_BASE
+variable_probing: False
+gcode:
+  SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=True
+  BED_MESH_CALIBRATE_BASE {rawparams}
+  SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=False
+
+[gcode_macro G28]
+rename_existing: G0028
+variable_homing: False
+gcode:
+  SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=True
+  G0028 {rawparams}
+  SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=False
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[gcode_macro BED_MESH_CALIBRATE]
+rename_existing: BED_MESH_CALIBRATE_BASE
+variable_probing: False
+gcode:
+  SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=True
+  BED_MESH_CALIBRATE_BASE {rawparams}
+  SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=False
+
+[gcode_macro G28]
+rename_existing: G0028
+variable_homing: False
+gcode:
+  SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=True
+  G0028 {rawparams}
+  SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=False
+```
+'''
+
+[[block]]
+key = "d2f5faa7ca001790"
+type = "paragraph"
+origin = '''
+保存并重启 Klipper。确认打印机恢复就绪，在下次正常归零或调平时观察屏幕。若重启报错，恢复备份并检查同名宏和被重命名的指令是否存在。
+'''
+translate = '''
+Save and restart Klipper. Make sure the printer is ready, then check the display the next time you home or level the printer. If Klipper reports an error on restart, restore the backup, check for duplicate macros and verify that the commands you are renaming exist.
+'''
+
+[[block]]
+key = "ff67e95d7d6ecd3d"
+type = "heading"
+origin = '''
+## 更新固件
+'''
+translate = '''
+## Update the Firmware
+'''
+
+[[block]]
+key = "c3f768b92f429157"
+type = "paragraph"
+origin = '''
+第一代硬件使用 [KNOMI1 固件](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Firmware)。升级后可以使用新版界面，网页配网，OTA 和 QGL 状态显示。升级不会增加触控功能。
+'''
+translate = '''
+Use [KNOMI1 firmware](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Firmware) for first-generation hardware. The update adds the new interface, web-based Wi-Fi setup, OTA updates and QGL status display. First-generation hardware does not support touch input.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="knomi-update">
+
+    {{39f4131d1d3c2703-12b55189449b55eb}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="knomi-update">
+
+    {{39f4131d1d3c2703-12b55189449b55eb}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="ota" label="可打开 Update FW" default>
+
+    {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="ota" label="Update FW available" default>
+
+    {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80"
+type = "list"
+composite = true
+origin = '''
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc}}
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9}}
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36}}
+'''
+translate = '''
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc}}
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9}}
+{{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc"
+type = "listItem"
+composite = true
+origin = '''
+1. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc-7ac8fc0f9ff8f893}}
+'''
+translate = '''
+1. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc-7ac8fc0f9ff8f893}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-26a0957499fcb4dc-7ac8fc0f9ff8f893"
+type = "paragraph"
+origin = '''
+下载 `knomi1_firmware.bin`。
+'''
+translate = '''
+Download `knomi1_firmware.bin`.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9-3f06f8cc79d5de30}}
+'''
+translate = '''
+2. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9-3f06f8cc79d5de30}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-7947cd0d65249cf9-3f06f8cc79d5de30"
+type = "paragraph"
+origin = '''
+在同一局域网内访问 KNOMI 的 IP 或 `http://knomi.local`，点击 `Update FW`。
+'''
+translate = '''
+On the same network, open KNOMI's IP address or `http://knomi.local` and click `Update FW`.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36"
+type = "listItem"
+composite = true
+origin = '''
+3. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36-a29b704a08c8b239}}
+'''
+translate = '''
+3. {{39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36-a29b704a08c8b239}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-12b55189449b55eb-cd09621044099f80-52743581c0144e36-a29b704a08c8b239"
+type = "paragraph"
+origin = '''
+选择该文件，保持供电并等待自动重启。确认状态页正常，再检查宏配置。
+'''
+translate = '''
+Select the file. Keep KNOMI powered on until it restarts automatically. Verify that the status screen works, then check the macro configuration.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="没有 OTA 或无法启动">
+
+    {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-d11c101e1aea2de7}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-90b0dcb49a1e4888}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-d042e59b7281d592}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="No OTA or unable to start">
+
+    {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-d11c101e1aea2de7}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-90b0dcb49a1e4888}}
+
+    {{39f4131d1d3c2703-b559fff4593ed805-d042e59b7281d592}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f"
+type = "list"
+composite = true
+origin = '''
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb}}
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875}}
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7}}
+'''
+translate = '''
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb}}
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875}}
+{{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb"
+type = "listItem"
+composite = true
+origin = '''
+1. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb-cd2bf9d11f3d2088}}
+'''
+translate = '''
+1. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb-cd2bf9d11f3d2088}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-89aa637c42425cbb-cd2bf9d11f3d2088"
+type = "paragraph"
+origin = '''
+下载 [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools) 和 KNOMI1 目录中的三个 BIN 文件。
+'''
+translate = '''
+Download [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools) and the three BIN files from the KNOMI1 directory.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875"
+type = "listItem"
+composite = true
+origin = '''
+2. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875-401c2ca8737ffda9}}
+'''
+translate = '''
+2. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875-401c2ca8737ffda9}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-a04aebc27ae0d875-401c2ca8737ffda9"
+type = "paragraph"
+origin = '''
+断开外部供电，按住 BOOT，用 USB-C 数据线连接电脑，打开工具并选择 `ESP32`。
+'''
+translate = '''
+Disconnect external power. Hold BOOT while connecting KNOMI to your computer with a USB-C data cable. Open the tool and select `ESP32`.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7-33f6ba36e5161f74}}
+'''
+translate = '''
+3. {{39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7-33f6ba36e5161f74}}
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90c4fbc2e3c83c4f-51b42abd08d6c7b7-33f6ba36e5161f74"
+type = "paragraph"
+origin = '''
+勾选下表中的文件，核对地址。选择 KNOMI 对应的 COM 端口，点击 `START`。
+'''
+translate = '''
+Select the files listed below and verify the addresses. Select KNOMI's COM port and click `START`.
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-d11c101e1aea2de7"
+type = "table"
+origin = '''
+| 文件 | 写入地址 |
+| --- | --- |
+| `knomi1_bootloader.bin` | `0x1000` |
+| `knomi1_partitions.bin` | `0x8000` |
+| `knomi1_firmware.bin` | `0x10000` |
+'''
+translate = '''
+| File | Flash address |
+| --- | --- |
+| `knomi1_bootloader.bin` | `0x1000` |
+| `knomi1_partitions.bin` | `0x8000` |
+| `knomi1_firmware.bin` | `0x10000` |
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-90b0dcb49a1e4888"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-flash-addresses.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-flash-addresses.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "39f4131d1d3c2703-b559fff4593ed805-d042e59b7281d592"
+type = "paragraph"
+origin = '''
+写入完成后重新插拔 USB，确认屏幕启动。截图中的旧文件名按表中对应的新文件名替换。
+'''
+translate = '''
+When flashing finishes, unplug and reconnect the USB cable. Check that the display starts up. Use the filenames in the table in place of the older names shown in the screenshot.
+'''
+
+[[block]]
+key = "9e8c3e0d92a9acc4"
+type = "heading"
+origin = '''
+## 自定义 GIF
+'''
+translate = '''
+## Customize GIFs
+'''
+
+[[block]]
+key = "ff812dc6a6975448"
+type = "list"
+composite = true
+origin = '''
+{{ff812dc6a6975448-b6ebd232841b8162}}
+{{ff812dc6a6975448-2746fe5d38fee41a}}
+{{ff812dc6a6975448-753cfc76a6c18eb7}}
+{{ff812dc6a6975448-226f150a4db81790}}
+
+{{ff812dc6a6975448-608af389f10e8d70}}
+{{ff812dc6a6975448-ec9c12013ed8650d}}
+'''
+translate = '''
+{{ff812dc6a6975448-b6ebd232841b8162}}
+{{ff812dc6a6975448-2746fe5d38fee41a}}
+{{ff812dc6a6975448-753cfc76a6c18eb7}}
+{{ff812dc6a6975448-226f150a4db81790}}
+
+{{ff812dc6a6975448-608af389f10e8d70}}
+{{ff812dc6a6975448-ec9c12013ed8650d}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-b6ebd232841b8162"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ff812dc6a6975448-b6ebd232841b8162-9e10957dcf6c1fb0}}
+'''
+translate = '''
+1. {{ff812dc6a6975448-b6ebd232841b8162-9e10957dcf6c1fb0}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-b6ebd232841b8162-9e10957dcf6c1fb0"
+type = "paragraph"
+origin = '''
+下载 [固件源码](https://github.com/bigtreetech/KNOMI/tree/firmware)，用安装了 PlatformIO 的 VS Code 打开项目。
+'''
+translate = '''
+Download the [firmware source code](https://github.com/bigtreetech/KNOMI/tree/firmware) and open the project in VS Code with PlatformIO installed.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-2746fe5d38fee41a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ff812dc6a6975448-2746fe5d38fee41a-b049cc96b3bf753c}}
+'''
+translate = '''
+2. {{ff812dc6a6975448-2746fe5d38fee41a-b049cc96b3bf753c}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-2746fe5d38fee41a-b049cc96b3bf753c"
+type = "paragraph"
+origin = '''
+在 `src/gif` 找到要替换的 C 文件，核对图像符号名，尺寸和 `header.cf`。例如 `gif_standby.c` 的待机图为 174 $\times$ 51 像素，格式为 `LV_IMG_CF_RAW_CHROMA_KEYED`。
+'''
+translate = '''
+In `src/gif`, locate the C file you want to replace and check the image symbol, dimensions and `header.cf`. For example, the standby image in `gif_standby.c` is 174 $\times$ 51 pixels and uses `LV_IMG_CF_RAW_CHROMA_KEYED`.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-753cfc76a6c18eb7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ff812dc6a6975448-753cfc76a6c18eb7-ad58e6663479abc7}}
+'''
+translate = '''
+3. {{ff812dc6a6975448-753cfc76a6c18eb7-ad58e6663479abc7}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-753cfc76a6c18eb7-ad58e6663479abc7"
+type = "paragraph"
+origin = '''
+将 GIF 调整到相同尺寸，使用与项目 LVGL 版本兼容的[图像转换工具](https://lvgl.io/tools/imageconverter)生成 C 数组。保留原符号名和格式，备份后替换对应文件。
+'''
+translate = '''
+Resize your GIF to the same dimensions. Use an [image converter](https://lvgl.io/tools/imageconverter) compatible with the project's LVGL version to generate a C array. Keep the original symbol name and format. Back up the file before replacing it.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-226f150a4db81790"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ff812dc6a6975448-226f150a4db81790-517a8d6a49f82d5d}}
+
+    {{ff812dc6a6975448-226f150a4db81790-0b9b62a8504bf43d}}
+'''
+translate = '''
+4. {{ff812dc6a6975448-226f150a4db81790-517a8d6a49f82d5d}}
+
+    {{ff812dc6a6975448-226f150a4db81790-0b9b62a8504bf43d}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-226f150a4db81790-517a8d6a49f82d5d"
+type = "paragraph"
+origin = '''
+在项目根目录为第一代 KNOMI 安装依赖。项目默认使用二代环境，安装和编译时都要指定 `knomiv1`。
+'''
+translate = '''
+Install the dependencies for first-generation KNOMI from the project root. The project defaults to second-generation hardware, so specify `knomiv1` for both installation and compilation.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-226f150a4db81790-0b9b62a8504bf43d"
+type = "code"
+origin = '''
+```bash
+pio pkg install -e knomiv1
+```
+'''
+translate = '''
+```bash
+pio pkg install -e knomiv1
+```
+'''
+
+[[block]]
+key = "ff812dc6a6975448-608af389f10e8d70"
+type = "listItem"
+composite = true
+origin = '''
+5. {{ff812dc6a6975448-608af389f10e8d70-33fdc05026b6f3e8}}
+'''
+translate = '''
+5. {{ff812dc6a6975448-608af389f10e8d70-33fdc05026b6f3e8}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-608af389f10e8d70-33fdc05026b6f3e8"
+type = "paragraph"
+origin = '''
+当前项目使用 LVGL `8.3.7`。将 `.pio/libdeps/knomiv1/lvgl/src/core/lv_disp.c` 备份到项目目录外，再用项目根目录中的 `lv_disp_(bugfix_backup).c` 替换该文件，保留文件名 `lv_disp.c`。重新安装依赖后，请检查此修正是否仍在。
+'''
+translate = '''
+This project uses LVGL `8.3.7`. Back up `.pio/libdeps/knomiv1/lvgl/src/core/lv_disp.c` outside the project directory. Replace the original with a copy of `lv_disp_(bugfix_backup).c` from the project root, keeping the filename `lv_disp.c`. If you reinstall dependencies, check that the fix is still in place.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-ec9c12013ed8650d"
+type = "listItem"
+composite = true
+origin = '''
+6. {{ff812dc6a6975448-ec9c12013ed8650d-a61f567c39ef47db}}
+
+    {{ff812dc6a6975448-ec9c12013ed8650d-3599978c7a9e7ee6}}
+'''
+translate = '''
+6. {{ff812dc6a6975448-ec9c12013ed8650d-a61f567c39ef47db}}
+
+    {{ff812dc6a6975448-ec9c12013ed8650d-3599978c7a9e7ee6}}
+'''
+
+[[block]]
+key = "ff812dc6a6975448-ec9c12013ed8650d-a61f567c39ef47db"
+type = "paragraph"
+origin = '''
+编译第一代 KNOMI 固件。
+'''
+translate = '''
+Build the firmware for first-generation KNOMI.
+'''
+
+[[block]]
+key = "ff812dc6a6975448-ec9c12013ed8650d-3599978c7a9e7ee6"
+type = "code"
+origin = '''
+```bash
+pio run -e knomiv1
+```
+'''
+translate = '''
+```bash
+pio run -e knomiv1
+```
+'''
+
+[[block]]
+key = "5f4cc3d8ec6c7ae7"
+type = "paragraph"
+origin = '''
+编译成功后，使用上面的 OTA 方法上传 `.pio/build/knomiv1/firmware.bin`，重启后检查目标画面。
+'''
+translate = '''
+After a successful build, use the OTA procedure above to upload `.pio/build/knomiv1/firmware.bin`. Check the new animation after KNOMI restarts.
+'''

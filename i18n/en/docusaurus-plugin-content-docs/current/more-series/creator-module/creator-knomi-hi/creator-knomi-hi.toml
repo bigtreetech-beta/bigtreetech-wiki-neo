@@ -1,0 +1,188 @@
+[metadata]
+
+[[block]]
+key = "681f016dc38e1ff0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 安装在 Creality Hi 工具头上的圆形状态屏，支持自定义 GIF 和打印进度显示
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Round status display for the Creality Hi toolhead with custom GIFs and print progress
+---
+'''
+
+[[block]]
+key = "14426967c4f8566d"
+type = "heading"
+origin = '''
+# Creator Knomi Hi
+'''
+translate = '''
+# Creator Knomi Hi
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "5a6ea6a9fa733d32"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{5a6ea6a9fa733d32-da748a0673815fc1}}
+
+{{5a6ea6a9fa733d32-9c3aaedc83e362c7}}
+
+{{5a6ea6a9fa733d32-dc5c02bb045ee950}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{5a6ea6a9fa733d32-da748a0673815fc1}}
+
+{{5a6ea6a9fa733d32-9c3aaedc83e362c7}}
+
+{{5a6ea6a9fa733d32-dc5c02bb045ee950}}
+
+</div>
+'''
+
+[[block]]
+key = "5a6ea6a9fa733d32-da748a0673815fc1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-title.webp').default} width="38%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-title.webp').default} width="38%" class="right-image"/>
+'''
+
+[[block]]
+key = "5a6ea6a9fa733d32-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "5a6ea6a9fa733d32-dc5c02bb045ee950"
+type = "paragraph"
+origin = '''
+Creator Knomi Hi 通过 2.4 GHz Wi-Fi 连接 Creality Hi，在工具头上显示打印进度和打印机状态。通过浏览器可绑定打印机，更换各状态的 GIF，导入或导出主题。
+'''
+translate = '''
+Creator Knomi Hi connects to the Creality Hi over 2.4 GHz Wi-Fi and shows print progress and printer status on the toolhead. Use a browser to pair the printer, change the GIF for each status, and import or export themes.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "69caf70a3ae4e437"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | ESP32，Xtensa 双核 32 位 LX6，最高 240 MHz |
+| 存储 | 8 MB PSRAM（4 MB RAM 和 4 MB Himem），16 MB Flash |
+| 电源输入 | DC 5–24 V，额定功率 0.65 W |
+| 逻辑电压 | 3.3 V |
+| 显示屏 | 1.28 英寸全视角，240 $\times$ 240 像素，GC9A01 驱动 |
+| 屏幕外形尺寸 | 34.6 mm $\times$ 37.9 mm $\times$ 3.5 mm |
+| 显示区域 | 32.4 mm $\times$ 32.4 mm |
+| 背光 | 400 cd/m²，寿命超过 20,000 小时 |
+| 网络 | 2.4 GHz Wi-Fi，IEEE 802.11 b/g/n |
+| 工作温度 | 显示屏 $-20\,^\circ\mathrm{C}$ 至 $70\,^\circ\mathrm{C}$，塑料外壳 $-30\,^\circ\mathrm{C}$ 至 $130\,^\circ\mathrm{C}$ |
+| 储存温度 | $-30\,^\circ\mathrm{C}$ 至 $80\,^\circ\mathrm{C}$ |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | ESP32, Xtensa dual-core 32-bit LX6, up to 240 MHz |
+| Memory | 8 MB PSRAM (4 MB RAM and 4 MB Himem), 16 MB flash |
+| Power input | 5–24 V DC, rated power 0.65 W |
+| Logic voltage | 3.3 V |
+| Display | 1.28-inch wide-viewing-angle screen, 240 $\times$ 240 pixels, GC9A01 driver |
+| Display dimensions | 34.6 mm $\times$ 37.9 mm $\times$ 3.5 mm |
+| Active area | 32.4 mm $\times$ 32.4 mm |
+| Backlight | 400 cd/m², service life over 20,000 hours |
+| Network | 2.4 GHz Wi-Fi, IEEE 802.11 b/g/n |
+| Operating temperature | Display $-20\,^\circ\mathrm{C}$ to $70\,^\circ\mathrm{C}$, plastic housing $-30\,^\circ\mathrm{C}$ to $130\,^\circ\mathrm{C}$ |
+| Storage temperature | $-30\,^\circ\mathrm{C}$ to $80\,^\circ\mathrm{C}$ |
+'''
+
+[[block]]
+key = "637f6bf6f8a72f4e"
+type = "heading"
+origin = '''
+## 资料下载
+'''
+translate = '''
+## Resources
+'''
+
+[[block]]
+key = "b3738f795392426a"
+type = "paragraph"
+origin = '''
+[bigtreetech/Creator_Knomi_Hi](https://github.com/bigtreetech/Creator_Knomi_Hi) 提供打印机配置，固件和出厂主题。
+'''
+translate = '''
+[bigtreetech/Creator_Knomi_Hi](https://github.com/bigtreetech/Creator_Knomi_Hi) provides the printer configuration, firmware and factory theme.
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

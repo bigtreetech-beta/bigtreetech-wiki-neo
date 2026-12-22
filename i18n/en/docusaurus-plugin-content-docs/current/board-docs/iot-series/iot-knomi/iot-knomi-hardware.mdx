@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+description: Identify the power connectors and install first-generation KNOMI on a StealthBurner
+---
+
+# KNOMI Hardware
+
+## Connectors and Wiring
+
+:::warning
+
+Disconnect power before wiring. The MX1.25 connector accepts 5–24 V DC. The USB-C input accepts 5 V DC. Follow the polarity markings on the board and check for reversed polarity and short circuits before applying power.
+
+:::
+
+Newer boards have a vertical power connector. Follow the markings on your board.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-ports.webp').default} width="85%"/>
+
+## Prepare the Printed Parts
+
+Download and print the front cover and mounting plate from the [KNOMI 1 printed parts directory](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Customized%20Printed%20Parts). The snap-fit plate can wear out with repeated removal, so consider printing a few spares.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-packing-list.webp').default} width="80%"/>
+
+## Install on a StealthBurner
+
+We recommend [setting up Wi-Fi](./iot-knomi-firmware.mdx) first. Disconnect power before installation.
+
+1. Thread the power cable through the slot in the front cover. The other parts will restrict access once installed.
+2. Connect the power cable with the correct polarity. Tilt the Wi-Fi antenna side into the opening first, then press the display into place until it sits flush.
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-cable-route.webp').default} width="85%"/>
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-power-plug.webp').default} width="85%"/>
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-mounting-plate.webp').default} width="85%"/>
+
+3. Snap the mounting plate into place to secure the display. Reinstall the blower, then fit the toolhead board if you use one such as the EBB SB0000 CAN.
+4. Route the power cable along the channel to the back of the fan. Connect it to a supply within the input voltage range and to GND. If you have no toolhead board, route the cable out to the mainboard or an external supply.
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-blower.webp').default} width="85%"/>
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-power-route.webp').default} width="85%"/>
+
+5. Reinstall the LEDs, axial fan and remaining parts. Check for pinched wires and verify polarity before applying power.
+
+    <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-assembly.webp').default} width="85%"/>
+
+## Cooling Performance
+
+The custom cover keeps the fan in its original position and adds a ring vent at the top. The manufacturer's tests showed similar air speeds and sound energy levels for the original StealthBurner and the version fitted with KNOMI.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-airflow-test.webp').default} width="85%"/>

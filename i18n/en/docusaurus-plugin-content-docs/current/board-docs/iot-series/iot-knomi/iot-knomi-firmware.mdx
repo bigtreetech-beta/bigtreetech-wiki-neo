@@ -1,0 +1,136 @@
+---
+sidebar_position: 3
+description: Connect KNOMI to a printer, configure macros for your firmware, update the firmware and customize GIFs
+---
+
+# KNOMI Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Connect to the Printer
+
+1. Make sure the printer runs Klipper and Moonraker. Note its IP address on your local network.
+2. Power on KNOMI. Hold BOOT for about 5 seconds and release it when `HELLO` appears. If the front cover is already installed, use a thin tool such as a hex key to press BOOT on the side.
+3. Connect your phone or computer to the `BTT-KNOMI` hotspot. On the setup page that opens automatically, enter the printer's IP address and the Wi-Fi name and password for the printer's network. Submit the settings.
+4. Close the browser once the settings are saved. The status screen appears about 10 seconds after KNOMI connects.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-boot.webp').default} width="35%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-wifi-setup.webp').default} width="65%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-hotspot.webp').default} width="45%"/>
+
+If you upgraded to the KNOMI 2 interface, connect to the `BTT-KNOMI` hotspot and open `http://192.168.20.1` to access the setup page. Enter the printer's IP address, set `Klipper Port` to the port you use to access Moonraker (the field defaults to `80`) and click `Submit`. Then select your network from the `SSID` list, enter the password and click `Connect`.
+
+If the connection fails, check the Wi-Fi name and password. Make sure the router is not set to WPA-PSK only. After changing networks, hold BOOT to set up Wi-Fi again. If KNOMI connects but shows no print status, verify the printer's IP address and check that Moonraker is reachable.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-disconnected.webp').default} width="50%"/>
+
+## Display Homing and Leveling Status
+
+:::warning
+
+While the printer is idle, back up `printer.cfg` and any macro files it includes. Choose the configuration for your firmware. Search for macros with the same names and for `rename_existing`. If a command is already redefined, merge the logic to avoid duplicate definitions or overwriting your homing sequence.
+
+:::
+
+<Tabs groupId="knomi-firmware" queryString="ui">
+
+    <TabItem value="current" label="New interface" default>
+
+        The current official firmware reads `_KNOMI_STATUS`. Download the raw [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) file and upload it to the directory containing `printer.cfg`.
+
+        The `QUAD_GANTRY_LEVEL` wrapper at the end of the file is enabled by default. If your printer supports only Z_TILT or neither leveling method, adjust that section as described in [KNOMI 2 macro setup](../iot-knomi-2/iot-knomi-2-firmware.mdx#klipper-macros). If bed mesh is not configured, also remove the `BED_MESH_CALIBRATE` wrapper.
+
+        ```klipper_cfg title="printer.cfg"
+        [include KNOMI.cfg]
+        ```
+
+    </TabItem>
+
+    <TabItem value="legacy" label="Original interface">
+
+        The original firmware reads the `homing` variable in `G28` and the `probing` variable in `BED_MESH_CALIBRATE`. This example assumes bed mesh is configured and neither command has been redefined. `{rawparams}` passes the original parameters to the underlying command.
+
+        ```klipper_cfg title="printer.cfg"
+        [gcode_macro BED_MESH_CALIBRATE]
+        rename_existing: BED_MESH_CALIBRATE_BASE
+        variable_probing: False
+        gcode:
+          SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=True
+          BED_MESH_CALIBRATE_BASE {rawparams}
+          SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=False
+
+        [gcode_macro G28]
+        rename_existing: G0028
+        variable_homing: False
+        gcode:
+          SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=True
+          G0028 {rawparams}
+          SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=False
+        ```
+
+    </TabItem>
+
+</Tabs>
+
+Save and restart Klipper. Make sure the printer is ready, then check the display the next time you home or level the printer. If Klipper reports an error on restart, restore the backup, check for duplicate macros and verify that the commands you are renaming exist.
+
+## Update the Firmware
+
+Use [KNOMI1 firmware](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Firmware) for first-generation hardware. The update adds the new interface, web-based Wi-Fi setup, OTA updates and QGL status display. First-generation hardware does not support touch input.
+
+<Tabs groupId="knomi-update">
+
+    <TabItem value="ota" label="Update FW available" default>
+
+        1. Download `knomi1_firmware.bin`.
+        2. On the same network, open KNOMI's IP address or `http://knomi.local` and click `Update FW`.
+        3. Select the file. Keep KNOMI powered on until it restarts automatically. Verify that the status screen works, then check the macro configuration.
+
+    </TabItem>
+
+    <TabItem value="usb" label="No OTA or unable to start">
+
+        1. Download [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools) and the three BIN files from the KNOMI1 directory.
+        2. Disconnect external power. Hold BOOT while connecting KNOMI to your computer with a USB-C data cable. Open the tool and select `ESP32`.
+        3. Select the files listed below and verify the addresses. Select KNOMI's COM port and click `START`.
+
+        | File | Flash address |
+        | --- | --- |
+        | `knomi1_bootloader.bin` | `0x1000` |
+        | `knomi1_partitions.bin` | `0x8000` |
+        | `knomi1_firmware.bin` | `0x10000` |
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-flash-addresses.webp').default} width="100%"/>
+
+        When flashing finishes, unplug and reconnect the USB cable. Check that the display starts up. Use the filenames in the table in place of the older names shown in the screenshot.
+
+    </TabItem>
+
+</Tabs>
+
+## Customize GIFs
+
+1. Download the [firmware source code](https://github.com/bigtreetech/KNOMI/tree/firmware) and open the project in VS Code with PlatformIO installed.
+2. In `src/gif`, locate the C file you want to replace and check the image symbol, dimensions and `header.cf`. For example, the standby image in `gif_standby.c` is 174 $\times$ 51 pixels and uses `LV_IMG_CF_RAW_CHROMA_KEYED`.
+3. Resize your GIF to the same dimensions. Use an [image converter](https://lvgl.io/tools/imageconverter) compatible with the project's LVGL version to generate a C array. Keep the original symbol name and format. Back up the file before replacing it.
+4. Install the dependencies for first-generation KNOMI from the project root. The project defaults to second-generation hardware, so specify `knomiv1` for both installation and compilation.
+
+    ```bash
+    pio pkg install -e knomiv1
+    ```
+
+5. This project uses LVGL `8.3.7`. Back up `.pio/libdeps/knomiv1/lvgl/src/core/lv_disp.c` outside the project directory. Replace the original with a copy of `lv_disp_(bugfix_backup).c` from the project root, keeping the filename `lv_disp.c`. If you reinstall dependencies, check that the fix is still in place.
+6. Build the firmware for first-generation KNOMI.
+
+    ```bash
+    pio run -e knomiv1
+    ```
+
+After a successful build, use the OTA procedure above to upload `.pio/build/knomiv1/firmware.bin`. Check the new animation after KNOMI restarts.

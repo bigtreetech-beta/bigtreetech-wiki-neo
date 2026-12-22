@@ -1,0 +1,42 @@
+---
+sidebar_position: 1
+description: Use a 5-inch touchscreen to connect to Klipper printers and switch between them
+---
+
+# K-Touch
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-title.webp').default} width="38%" class="right-image"/>
+
+## Overview
+
+K-Touch connects to Klipper printers over 2.4 GHz Wi-Fi. Add up to 50 printers and switch between them to select print files, adjust temperatures, move axes and monitor print status.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | ESP32-S3R8, Xtensa dual-core 32-bit LX7, up to 240 MHz |
+| Memory | 8 MB PSRAM, 16 MB flash |
+| Display | 5-inch wide-viewing-angle IPS screen, 800 $\times$ 480 pixels, 16.7 million colors |
+| Wireless | 2.4 GHz Wi-Fi, IEEE 802.11 b/g/n |
+| Operating temperature | $0\,^\circ\mathrm{C}$ to $60\,^\circ\mathrm{C}$ |
+| Logic voltage | 3.3 V |
+| Battery life | About 20–30 minutes, depending on brightness |
+| Charging time | About 1.2 hours |
+| Expansion | Reserved I2C connector and USB port for FAT32 flash drives |
+
+## Resources
+
+[bigtreetech/K-Touch](https://github.com/bigtreetech/K-Touch) provides firmware, flashing tools and printable parts.
+
+<DocCardList />

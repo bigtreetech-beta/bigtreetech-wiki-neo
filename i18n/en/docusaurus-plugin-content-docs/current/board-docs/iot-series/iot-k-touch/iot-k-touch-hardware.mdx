@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+description: Check the K-Touch package contents and select battery or magnetic dock power
+---
+
+# K-Touch Hardware
+
+## Package Contents
+
+| Item | Quantity |
+| --- | --- |
+| K-Touch | 1 |
+| Mounting bracket | 1 |
+| Magnetic charging dock | 1 |
+| USB-C charging cable | 1 |
+| M3 $\times$ 6 screws | 4 |
+| Hex key | 1 |
+| BTT duck | 1 |
+
+Find the backplate and wrench models in the [K-Touch printed parts directory](https://github.com/bigtreetech/K-Touch/tree/master/Print%20Part).
+
+## Power Switch
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-power-switch.webp').default} width="80%"/>
+
+| Switch position | Function |
+| --- | --- |
+| `Lithium Battery Power` | Uses the built-in lithium battery so you can keep using K-Touch off the dock |
+| `DC 5V` | Draws power directly from the magnetic dock to reduce battery cycles when the printer is frequently switched on and off |
+| `OFF` | Turns off K-Touch |
+
+## Magnetic Charging Dock
+
+The dock's power input has hot-plug protection. Connect the dock with the USB-C charging cable and align the contacts on the back of the display with the dock.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-charging-dock.webp').default} width="75%"/>
+
+A low battery can cause the display to flicker. Recharge or turn off K-Touch promptly if this happens.
+
+## Operating Current
+
+| Battery status | Screen on | Screen off |
+| --- | --- | --- |
+| Fully charged | 0.6 A | 0.2 A |
+| Charging | 1.25 A, or 0.95 A for versions after May 2024 | 0.85 A |

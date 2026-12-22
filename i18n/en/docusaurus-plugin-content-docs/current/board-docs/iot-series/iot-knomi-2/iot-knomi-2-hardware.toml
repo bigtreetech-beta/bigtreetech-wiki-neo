@@ -1,0 +1,393 @@
+[metadata]
+
+[[block]]
+key = "f66da10763a30e6b"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 选择固定卡环，安装 KNOMI 2 电源线和外置天线
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Choose a retaining ring and install the KNOMI 2 power cable and external antenna
+---
+'''
+
+[[block]]
+key = "84faff4736cd9adf"
+type = "heading"
+origin = '''
+# KNOMI 2 硬件功能
+'''
+translate = '''
+# KNOMI 2 Hardware
+'''
+
+[[block]]
+key = "28dde0b356bbe45f"
+type = "heading"
+origin = '''
+## 接口与供电
+'''
+translate = '''
+## Connections and Power
+'''
+
+[[block]]
+key = "8ee020aaf37d9650"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{8ee020aaf37d9650-7b14005d6c124dfb}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{8ee020aaf37d9650-7b14005d6c124dfb}}
+
+:::
+'''
+
+[[block]]
+key = "8ee020aaf37d9650-7b14005d6c124dfb"
+type = "paragraph"
+origin = '''
+KNOMI 2 仅使用 DC 5 V 电源。USB-C 和 ZH1.25 电源座均不能接 24 V。首次通电前先接外置天线。插拔天线或接线前先断电。
+'''
+translate = '''
+Use only 5 V DC for KNOMI 2. Never connect 24 V to USB-C or the ZH1.25 power connector. Connect the external antenna before first power-up. Turn off power before wiring or handling the antenna connector.
+'''
+
+[[block]]
+key = "3f9b5ca2fd101217"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-ports.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-ports.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "88221379da1a3023"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-packing-list.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-packing-list.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "624a2a3944e77f90"
+type = "heading"
+origin = '''
+## 选择前盖和固定卡环
+'''
+translate = '''
+## Choose the Front Cover and Retaining Ring
+'''
+
+[[block]]
+key = "736c6f6950132f48"
+type = "paragraph"
+origin = '''
+在 [KNOMI 2 打印件目录](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/STL) 下载前盖和固定卡环。V1.1 前盖增加了与 Orbiter V2.0 之间的间隙。卡环反复拆装可能磨损，建议打印备用件。
+'''
+translate = '''
+Download the front cover and retaining ring from the [KNOMI 2 printed parts directory](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/STL). The V1.1 cover provides extra clearance for the Orbiter V2.0. Consider printing spare rings as repeated removal can wear them out.
+'''
+
+[[block]]
+key = "33c702797a30800f"
+type = "paragraph"
+origin = '''
+[固定卡环 V2.0](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2) 要求拆下风扇前盖后风扇厚度小于 15 mm。不满足该条件时使用原版卡环。
+'''
+translate = '''
+Use the [V2.0 retaining ring](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2) only if the fan is less than 15 mm thick with its front cover removed. Otherwise use the original ring.
+'''
+
+[[block]]
+key = "5d331f7515cf213c"
+type = "heading"
+origin = '''
+## 安装到 StealthBurner
+'''
+translate = '''
+## Install on a StealthBurner
+'''
+
+[[block]]
+key = "44464ad058b0abcc"
+type = "list"
+composite = true
+origin = '''
+{{44464ad058b0abcc-039ea5646124428d}}
+{{44464ad058b0abcc-c49449b1ad502de4}}
+
+{{44464ad058b0abcc-c6668c42c21bf4b7}}
+{{44464ad058b0abcc-a58c183888791592}}
+
+{{44464ad058b0abcc-9b9eb838a242580b}}
+
+{{44464ad058b0abcc-e3ac420458e47601}}
+'''
+translate = '''
+{{44464ad058b0abcc-039ea5646124428d}}
+{{44464ad058b0abcc-c49449b1ad502de4}}
+
+{{44464ad058b0abcc-c6668c42c21bf4b7}}
+{{44464ad058b0abcc-a58c183888791592}}
+
+{{44464ad058b0abcc-9b9eb838a242580b}}
+
+{{44464ad058b0abcc-e3ac420458e47601}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-039ea5646124428d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{44464ad058b0abcc-039ea5646124428d-94d798a2f6e78f7a}}
+'''
+translate = '''
+1. {{44464ad058b0abcc-039ea5646124428d-94d798a2f6e78f7a}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-039ea5646124428d-94d798a2f6e78f7a"
+type = "paragraph"
+origin = '''
+接好天线，先完成[配网](./iot-knomi-2-firmware.mdx)。断电后可暂时拆下天线以便穿线。
+'''
+translate = '''
+Connect the antenna and [set up Wi-Fi](./iot-knomi-2-firmware.mdx). After disconnecting power, you can temporarily remove the antenna to route the cables.
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c49449b1ad502de4"
+type = "listItem"
+composite = true
+origin = '''
+2. {{44464ad058b0abcc-c49449b1ad502de4-6fb9fe624897be40}}
+
+    {{44464ad058b0abcc-c49449b1ad502de4-a0ec432a7b96a08b}}
+
+    {{44464ad058b0abcc-c49449b1ad502de4-318bc473d7ccc339}}
+'''
+translate = '''
+2. {{44464ad058b0abcc-c49449b1ad502de4-6fb9fe624897be40}}
+
+    {{44464ad058b0abcc-c49449b1ad502de4-a0ec432a7b96a08b}}
+
+    {{44464ad058b0abcc-c49449b1ad502de4-318bc473d7ccc339}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c49449b1ad502de4-6fb9fe624897be40"
+type = "paragraph"
+origin = '''
+将电源线和天线穿过前盖孔位，把 ZH1.25 端子与天线插头分别接到屏幕背面。
+'''
+translate = '''
+Thread the power and antenna cables through the front cover. Connect the ZH1.25 plug and antenna plug to the back of the display.
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c49449b1ad502de4-a0ec432a7b96a08b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-cable-route.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-cable-route.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c49449b1ad502de4-318bc473d7ccc339"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-connectors.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-connectors.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c6668c42c21bf4b7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{44464ad058b0abcc-c6668c42c21bf4b7-bb5e3bef001c4293}}
+'''
+translate = '''
+3. {{44464ad058b0abcc-c6668c42c21bf4b7-bb5e3bef001c4293}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-c6668c42c21bf4b7-bb5e3bef001c4293"
+type = "paragraph"
+origin = '''
+将屏幕底部斜着放入前盖，压至表面齐平，装入固定卡环。
+'''
+translate = '''
+Tilt the bottom edge of the display into the front cover, press it flush and fit the retaining ring.
+'''
+
+[[block]]
+key = "44464ad058b0abcc-a58c183888791592"
+type = "listItem"
+composite = true
+origin = '''
+4. {{44464ad058b0abcc-a58c183888791592-ea9de7a13ed85cba}}
+
+    {{44464ad058b0abcc-a58c183888791592-3b9174c0cc582bd0}}
+
+    {{44464ad058b0abcc-a58c183888791592-63d2bbf2ef3113c7}}
+'''
+translate = '''
+4. {{44464ad058b0abcc-a58c183888791592-ea9de7a13ed85cba}}
+
+    {{44464ad058b0abcc-a58c183888791592-3b9174c0cc582bd0}}
+
+    {{44464ad058b0abcc-a58c183888791592-63d2bbf2ef3113c7}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-a58c183888791592-ea9de7a13ed85cba"
+type = "paragraph"
+origin = '''
+装好涡轮风扇。撕下天线背胶保护纸，按照图示方向将天线贴在风扇背面。
+'''
+translate = '''
+Install the blower. Peel off the antenna's adhesive backing and attach the antenna to the back of the fan in the orientation shown.
+'''
+
+[[block]]
+key = "44464ad058b0abcc-a58c183888791592-3b9174c0cc582bd0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-mounting-plate.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-mounting-plate.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-a58c183888791592-63d2bbf2ef3113c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-antenna.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-antenna.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-9b9eb838a242580b"
+type = "listItem"
+composite = true
+origin = '''
+5. {{44464ad058b0abcc-9b9eb838a242580b-0bedeef2a6f572d5}}
+
+    {{44464ad058b0abcc-9b9eb838a242580b-a74d70f76bb70507}}
+
+    {{44464ad058b0abcc-9b9eb838a242580b-a29ac9bd8872f5fe}}
+'''
+translate = '''
+5. {{44464ad058b0abcc-9b9eb838a242580b-0bedeef2a6f572d5}}
+
+    {{44464ad058b0abcc-9b9eb838a242580b-a74d70f76bb70507}}
+
+    {{44464ad058b0abcc-9b9eb838a242580b-a29ac9bd8872f5fe}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-9b9eb838a242580b-0bedeef2a6f572d5"
+type = "paragraph"
+origin = '''
+使用 EBB SB0000 CAN 等工具板时，先安装工具板。沿孔位引出电源线，按图接到 5 V 和 GND。未使用工具板时，接到主板或外部 5 V 电源。
+'''
+translate = '''
+If you use a toolhead board such as the EBB SB0000 CAN, install it first. Route the power cable through the opening and connect it to 5 V and GND as shown. Without a toolhead board, connect it to the mainboard or an external 5 V supply.
+'''
+
+[[block]]
+key = "44464ad058b0abcc-9b9eb838a242580b-a74d70f76bb70507"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-toolboard.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-toolboard.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-9b9eb838a242580b-a29ac9bd8872f5fe"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-power-route.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-knomi-2-power-route.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "44464ad058b0abcc-e3ac420458e47601"
+type = "listItem"
+composite = true
+origin = '''
+6. {{44464ad058b0abcc-e3ac420458e47601-7cb36fd7344bb45a}}
+'''
+translate = '''
+6. {{44464ad058b0abcc-e3ac420458e47601-7cb36fd7344bb45a}}
+'''
+
+[[block]]
+key = "44464ad058b0abcc-e3ac420458e47601-7cb36fd7344bb45a"
+type = "paragraph"
+origin = '''
+装回 LED 和轴流风扇等部件。检查天线已接好，确认无短路或反接后再通电。
+'''
+translate = '''
+Reinstall the LEDs, axial fan and remaining parts. Verify the antenna connection and check for short circuits or reversed polarity before applying power.
+'''
+
+[[block]]
+key = "7cbe6ebbee0646a4"
+type = "heading"
+origin = '''
+## 散热对比
+'''
+translate = '''
+## Cooling Performance
+'''
+
+[[block]]
+key = "9679185b325d5cfd"
+type = "paragraph"
+origin = '''
+定制前盖保留原风扇位置并增加环形通风口。原厂测试中，两种前盖的风速和声能级接近。
+'''
+translate = '''
+The custom cover keeps the fan in its original position and adds a ring vent. The manufacturer's tests showed similar air speeds and sound energy levels with both covers.
+'''
+
+[[block]]
+key = "06b35434cda9705e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-2-airflow-test.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-airflow-test.webp').default} width="85%"/>
+'''

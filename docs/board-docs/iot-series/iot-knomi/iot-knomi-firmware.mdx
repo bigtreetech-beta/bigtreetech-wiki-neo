@@ -1,0 +1,136 @@
+---
+sidebar_position: 3
+description: 连接打印机，按固件版本配置宏，更新固件和自定义 GIF
+---
+
+# KNOMI 固件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 连接打印机
+
+1. 确认打印机已运行 Klipper 和 Moonraker，记下打印机的局域网 IP 地址。
+2. 给 KNOMI 通电，按住 BOOT 约 5 秒，出现 `HELLO` 后松开。已装入前盖时，可用六角扳手等细长工具按下侧面的 BOOT。
+3. 用手机或电脑连接 `BTT-KNOMI` 热点。进入自动弹出的配置页面，填写打印机 IP，输入与打印机同一局域网的 Wi-Fi 名称和密码，提交设置。
+4. 提交成功后关闭浏览器。连接成功约 10 秒后，屏幕进入工作界面。
+
+<ImageView src={require('./img/iot-knomi-boot.webp').default} width="35%"/>
+
+<ImageView src={require('./img/iot-knomi-wifi-setup.webp').default} width="65%"/>
+
+<ImageView src={require('./img/iot-knomi-hotspot.webp').default} width="45%"/>
+
+已升级到 KNOMI 2 界面时，连接 `BTT-KNOMI` 热点后可通过 `http://192.168.20.1` 打开配网页面。输入打印机 IP，将 `Klipper Port` 设为访问 Moonraker 的实际端口（默认填入 `80`），点击 `Submit`。再从 `SSID` 列表选择网络，输入密码并点击 `Connect`。
+
+连接失败时检查 Wi-Fi 名称和密码，确认路由器未使用仅 WPA-PSK 的加密模式。更换网络后，重新长按 BOOT 配网。若已联网但无法显示打印状态，检查打印机 IP 和 Moonraker 是否可访问。
+
+<ImageView src={require('./img/iot-knomi-disconnected.webp').default} width="50%"/>
+
+## 配置归零和调平状态
+
+:::warning
+
+在打印机空闲时备份 `printer.cfg` 及其引用的宏文件。按固件选择一套配置。先搜索同名宏和 `rename_existing`，已有重定义时需合并逻辑，避免重复注册或覆盖原有归零流程。
+
+:::
+
+<Tabs groupId="knomi-firmware" queryString="ui">
+
+    <TabItem value="current" label="新版界面" default>
+
+        当前官方固件读取 `_KNOMI_STATUS`。下载 [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) 的原始文件，上传到 `printer.cfg` 所在目录。
+
+        文件末尾默认启用 `QUAD_GANTRY_LEVEL` 包装宏。仅支持 Z_TILT 或不支持这两种功能时，先按 [KNOMI 2 的宏配置说明](../iot-knomi-2/iot-knomi-2-firmware.mdx#klipper-macros) 调整该段。未配置热床网格时也要移除对应的 `BED_MESH_CALIBRATE` 包装宏。
+
+        ```klipper_cfg title="printer.cfg"
+        [include KNOMI.cfg]
+        ```
+
+    </TabItem>
+
+    <TabItem value="legacy" label="初代界面">
+
+        初代固件从 `G28` 的 `homing` 和 `BED_MESH_CALIBRATE` 的 `probing` 变量读取状态。以下示例适用于已有热床网格且未重定义这两条指令的打印机。`{rawparams}` 将原指令参数传给底层命令。
+
+        ```klipper_cfg title="printer.cfg"
+        [gcode_macro BED_MESH_CALIBRATE]
+        rename_existing: BED_MESH_CALIBRATE_BASE
+        variable_probing: False
+        gcode:
+          SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=True
+          BED_MESH_CALIBRATE_BASE {rawparams}
+          SET_GCODE_VARIABLE MACRO=BED_MESH_CALIBRATE VARIABLE=probing VALUE=False
+
+        [gcode_macro G28]
+        rename_existing: G0028
+        variable_homing: False
+        gcode:
+          SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=True
+          G0028 {rawparams}
+          SET_GCODE_VARIABLE MACRO=G28 VARIABLE=homing VALUE=False
+        ```
+
+    </TabItem>
+
+</Tabs>
+
+保存并重启 Klipper。确认打印机恢复就绪，在下次正常归零或调平时观察屏幕。若重启报错，恢复备份并检查同名宏和被重命名的指令是否存在。
+
+## 更新固件
+
+第一代硬件使用 [KNOMI1 固件](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Firmware)。升级后可以使用新版界面，网页配网，OTA 和 QGL 状态显示。升级不会增加触控功能。
+
+<Tabs groupId="knomi-update">
+
+    <TabItem value="ota" label="可打开 Update FW" default>
+
+        1. 下载 `knomi1_firmware.bin`。
+        2. 在同一局域网内访问 KNOMI 的 IP 或 `http://knomi.local`，点击 `Update FW`。
+        3. 选择该文件，保持供电并等待自动重启。确认状态页正常，再检查宏配置。
+
+    </TabItem>
+
+    <TabItem value="usb" label="没有 OTA 或无法启动">
+
+        1. 下载 [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools) 和 KNOMI1 目录中的三个 BIN 文件。
+        2. 断开外部供电，按住 BOOT，用 USB-C 数据线连接电脑，打开工具并选择 `ESP32`。
+        3. 勾选下表中的文件，核对地址。选择 KNOMI 对应的 COM 端口，点击 `START`。
+
+        | 文件 | 写入地址 |
+        | --- | --- |
+        | `knomi1_bootloader.bin` | `0x1000` |
+        | `knomi1_partitions.bin` | `0x8000` |
+        | `knomi1_firmware.bin` | `0x10000` |
+
+        <ImageView src={require('./img/iot-knomi-flash-addresses.webp').default} width="100%"/>
+
+        写入完成后重新插拔 USB，确认屏幕启动。截图中的旧文件名按表中对应的新文件名替换。
+
+    </TabItem>
+
+</Tabs>
+
+## 自定义 GIF
+
+1. 下载 [固件源码](https://github.com/bigtreetech/KNOMI/tree/firmware)，用安装了 PlatformIO 的 VS Code 打开项目。
+2. 在 `src/gif` 找到要替换的 C 文件，核对图像符号名，尺寸和 `header.cf`。例如 `gif_standby.c` 的待机图为 174 $\times$ 51 像素，格式为 `LV_IMG_CF_RAW_CHROMA_KEYED`。
+3. 将 GIF 调整到相同尺寸，使用与项目 LVGL 版本兼容的[图像转换工具](https://lvgl.io/tools/imageconverter)生成 C 数组。保留原符号名和格式，备份后替换对应文件。
+4. 在项目根目录为第一代 KNOMI 安装依赖。项目默认使用二代环境，安装和编译时都要指定 `knomiv1`。
+
+    ```bash
+    pio pkg install -e knomiv1
+    ```
+
+5. 当前项目使用 LVGL `8.3.7`。将 `.pio/libdeps/knomiv1/lvgl/src/core/lv_disp.c` 备份到项目目录外，再用项目根目录中的 `lv_disp_(bugfix_backup).c` 替换该文件，保留文件名 `lv_disp.c`。重新安装依赖后，请检查此修正是否仍在。
+6. 编译第一代 KNOMI 固件。
+
+    ```bash
+    pio run -e knomiv1
+    ```
+
+编译成功后，使用上面的 OTA 方法上传 `.pio/build/knomiv1/firmware.bin`，重启后检查目标画面。
