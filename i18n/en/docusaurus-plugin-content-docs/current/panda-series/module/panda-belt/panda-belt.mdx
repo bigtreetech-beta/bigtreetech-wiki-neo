@@ -1,0 +1,135 @@
+---
+sidebar_position: 1
+description: Replace the XY or Z timing belt on a Bambu Lab P1 or X1 series printer, install the belt blocks, and adjust the tensioner.
+---
+
+# Panda Belt
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Belt is a replacement timing belt kit for the X, Y, and Z axes of Bambu Lab P1 and X1 series printers. The neoprene and fiberglass belts resist fatigue from repeated bending, aging, and breakage.
+
+</div>
+
+## Kit Contents and Tools
+
+- The kit includes timing belts, a pry tool, glue, belt blocks, and heat shrink tubing.
+- You will need H1.5 and H2.0 hex tools. For the XY belt, you will also need pliers.
+
+## Replace the Timing Belt
+
+:::warning
+
+Before replacing either belt, use the printer's control panel to lower the heated bed all the way down. Then turn off the printer and unplug the power cord.
+
+:::
+
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-lower-bed.webp').default} width="65%" />
+
+<Tabs groupId="panda-belt-axis">
+
+    <TabItem value="xy" label="XY axes" default>
+
+        **XY belt replacement video**
+
+        <iframe
+          title="How to replace the XY timing belt with Panda Belt"
+          src="https://www.youtube.com/embed/zRYVLbr3-2w?si=Rdy7K_30QJz3YXVh"
+          width="560"
+          height="315"
+          style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+
+        [Watch on YouTube](https://www.youtube.com/watch?v=zRYVLbr3-2w)
+
+        **Remove the old belt**
+
+        1. Use an H1.5 hex key to remove the 4 screws shown. Remove the front and rear toolhead covers.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-toolhead-covers.webp').default} width="90%" />
+
+        2. Use an H2.0 hex driver to remove the printer's rear panel.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-rear-panel.webp').default} width="75%" />
+
+        3. Use an H2.0 hex driver to remove the XY belt tensioner.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-xy-tensioner.webp').default} width="75%" />
+
+        4. Remove the belt retaining screws. If the old belt is intact, move it toward the belt block to make the block easier to release. Pry the block loose with the pry tool or a flathead screwdriver, then grip it with pliers and pull it down out of the slot. Repeat on the other side. Leave the old belt threaded through the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-release-block.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-remove-block.webp').default} width="75%" />
+
+        **Route and secure the new belt**
+
+        1. Take the end of the new belt that has no block and line it up with one end of the old belt. Make sure the teeth on both belts face the same way. Slide the heat shrink tubing over the joint and heat it until it fits tightly.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-join-belts.webp').default} width="75%" />
+
+        2. Pull the other end of the old belt to guide the new belt along the original path. Once the new belt is in place, remove the heat shrink tubing and the old belt.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-thread-belt.webp').default} width="75%" />
+
+        3. Fit the block already attached to the new belt into its slot on the toolhead. Press it fully into place with the pry tool and reinstall the retaining screw.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-seat-block.webp').default} width="75%" />
+
+        4. Use the supplied glue to attach the second block to the free end of the new belt. Pull the belt taut by hand and fit the block into the opposite slot. Press it fully into place with the pry tool and reinstall the retaining screw.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-secure-blocks.webp').default} width="75%" />
+
+        5. Refit both toolhead covers. Reinstall and adjust the tensioner, tighten the screws, then refit the rear panel.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-tension-belt.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-lock-tensioner.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-refit-panel.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="z" label="Z axis">
+
+        1. Lay the printer on its side. Use an H1.5 hex key to remove the 3 screws from the tensioner cover.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-cover-screws.webp').default} width="75%" />
+
+        2. Use an H2.0 hex key to remove the tensioner screw. Remove the cover, the Z tensioner spring, and the tensioner assembly.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-tensioner-screw.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-spring.webp').default} width="75%" />
+
+        3. Remove the old belt. With the teeth facing inward, route the new belt around the lead screw pulleys along the original path.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-belt-route.webp').default} width="75%" />
+
+        4. Reinstall the spring, tensioner, and cover. Refit the screws. Adjust the tensioner until the belt is taut, then tighten the tensioner screw.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-tensioner.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Revision History
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| V1.00 | 2025-12-04 | Initial release |

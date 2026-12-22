@@ -1,0 +1,991 @@
+[metadata]
+
+[[block]]
+key = "5950d76a6e5aea4e"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 为 Bambu Lab P1 和 X1 系列打印机更换 XY 或 Z 轴同步带，安装限位块并调节张紧器。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Replace the XY or Z timing belt on a Bambu Lab P1 or X1 series printer, install the belt blocks, and adjust the tensioner.
+---
+'''
+
+[[block]]
+key = "d2e16f6fafa9ea30"
+type = "heading"
+origin = '''
+# Panda Belt
+'''
+translate = '''
+# Panda Belt
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "80e09e26b79cf7a5"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{80e09e26b79cf7a5-a30b673b68ff5575}}
+
+{{80e09e26b79cf7a5-9c3aaedc83e362c7}}
+
+{{80e09e26b79cf7a5-57f9e4c47078215d}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{80e09e26b79cf7a5-a30b673b68ff5575}}
+
+{{80e09e26b79cf7a5-9c3aaedc83e362c7}}
+
+{{80e09e26b79cf7a5-57f9e4c47078215d}}
+
+</div>
+'''
+
+[[block]]
+key = "80e09e26b79cf7a5-a30b673b68ff5575"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "80e09e26b79cf7a5-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "80e09e26b79cf7a5-57f9e4c47078215d"
+type = "paragraph"
+origin = '''
+Panda Belt 是适用于 Bambu Lab P1 和 X1 系列打印机的 XYZ 三轴同步带更换套件。同步带采用氯丁橡胶和玻璃纤维，耐弯折和老化，不易断裂。
+'''
+translate = '''
+Panda Belt is a replacement timing belt kit for the X, Y, and Z axes of Bambu Lab P1 and X1 series printers. The neoprene and fiberglass belts resist fatigue from repeated bending, aging, and breakage.
+'''
+
+[[block]]
+key = "22b45406c362f29b"
+type = "heading"
+origin = '''
+## 套件与工具
+'''
+translate = '''
+## Kit Contents and Tools
+'''
+
+[[block]]
+key = "0f0092128dd337fa"
+type = "list"
+composite = true
+origin = '''
+{{0f0092128dd337fa-3d4e85cd8fc44d21}}
+{{0f0092128dd337fa-9f7cc5d9c3592e78}}
+'''
+translate = '''
+{{0f0092128dd337fa-3d4e85cd8fc44d21}}
+{{0f0092128dd337fa-9f7cc5d9c3592e78}}
+'''
+
+[[block]]
+key = "0f0092128dd337fa-3d4e85cd8fc44d21"
+type = "listItem"
+composite = true
+origin = '''
+- {{0f0092128dd337fa-3d4e85cd8fc44d21-830009a9eba87f57}}
+'''
+translate = '''
+- {{0f0092128dd337fa-3d4e85cd8fc44d21-830009a9eba87f57}}
+'''
+
+[[block]]
+key = "0f0092128dd337fa-3d4e85cd8fc44d21-830009a9eba87f57"
+type = "paragraph"
+origin = '''
+套件包含同步带，撬棍，胶水，限位块和热缩管。
+'''
+translate = '''
+The kit includes timing belts, a pry tool, glue, belt blocks, and heat shrink tubing.
+'''
+
+[[block]]
+key = "0f0092128dd337fa-9f7cc5d9c3592e78"
+type = "listItem"
+composite = true
+origin = '''
+- {{0f0092128dd337fa-9f7cc5d9c3592e78-82db97b56f66b5ee}}
+'''
+translate = '''
+- {{0f0092128dd337fa-9f7cc5d9c3592e78-82db97b56f66b5ee}}
+'''
+
+[[block]]
+key = "0f0092128dd337fa-9f7cc5d9c3592e78-82db97b56f66b5ee"
+type = "paragraph"
+origin = '''
+更换时需要 H1.5 和 H2.0 内六角工具。更换 XY 轴同步带时还需准备钳子。
+'''
+translate = '''
+You will need H1.5 and H2.0 hex tools. For the XY belt, you will also need pliers.
+'''
+
+[[block]]
+key = "e291c6c7da13e60c"
+type = "heading"
+origin = '''
+## 更换同步带
+'''
+translate = '''
+## Replace the Timing Belt
+'''
+
+[[block]]
+key = "5537366c7b98ea3b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{5537366c7b98ea3b-1165b0f6f7f4da7d}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{5537366c7b98ea3b-1165b0f6f7f4da7d}}
+
+:::
+'''
+
+[[block]]
+key = "5537366c7b98ea3b-1165b0f6f7f4da7d"
+type = "paragraph"
+origin = '''
+先用打印机控制面板将热床降到底部，再关闭打印机电源并拔下电源线。更换 XY 或 Z 轴同步带前都需要完成这一步。
+'''
+translate = '''
+Before replacing either belt, use the printer's control panel to lower the heated bed all the way down. Then turn off the printer and unplug the power cord.
+'''
+
+[[block]]
+key = "ab5792f0190324f7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-lower-bed.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-lower-bed.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-belt-axis">
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-belt-axis">
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="xy" label="XY 轴" default>
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-3e89d9926c70c215}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-1fdb47b918025b09}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-56fcb21cebc96ab0}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-54eb797396007aa4}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-08ff710fe21fbef1}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="xy" label="XY axes" default>
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-3e89d9926c70c215}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-1fdb47b918025b09}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-56fcb21cebc96ab0}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-54eb797396007aa4}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-08ff710fe21fbef1}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-3e89d9926c70c215"
+type = "paragraph"
+origin = '''
+**XY 轴安装视频**
+'''
+translate = '''
+**XY belt replacement video**
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-1fdb47b918025b09"
+type = "mdxJsxFlowElement"
+origin = '''
+<iframe
+  title="Panda Belt XY 轴同步带更换教程"
+  src="https://player.bilibili.com/player.html?isOutside=true&aid=115801545773481&bvid=BV1bXvHBFEur&cid=35051733649&p=1&autoplay=0"
+  width="560"
+  height="315"
+  style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+'''
+translate = '''
+<iframe
+  title="How to replace the XY timing belt with Panda Belt"
+  src="https://www.youtube.com/embed/zRYVLbr3-2w?si=Rdy7K_30QJz3YXVh"
+  width="560"
+  height="315"
+  style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-56fcb21cebc96ab0"
+type = "paragraph"
+origin = '''
+[在哔哩哔哩观看](https://www.bilibili.com/video/BV1bXvHBFEur/)
+'''
+translate = '''
+[Watch on YouTube](https://www.youtube.com/watch?v=zRYVLbr3-2w)
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-54eb797396007aa4"
+type = "paragraph"
+origin = '''
+**拆下旧同步带**
+'''
+translate = '''
+**Remove the old belt**
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d"
+type = "list"
+composite = true
+origin = '''
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d}}
+'''
+translate = '''
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-c8c8dd0b1906be5b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-db28e28ff47a41f1}}
+'''
+translate = '''
+1. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-c8c8dd0b1906be5b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-db28e28ff47a41f1}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-c8c8dd0b1906be5b"
+type = "paragraph"
+origin = '''
+用 H1.5 内六角扳手拧下图示的 4 颗螺丝，取下工具头前盖和后盖。
+'''
+translate = '''
+Use an H1.5 hex key to remove the 4 screws shown. Remove the front and rear toolhead covers.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-6ca928d80b73edbb-db28e28ff47a41f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-toolhead-covers.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-toolhead-covers.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-755d20ddac6cb2cd}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-a0b22a2468c49b4c}}
+'''
+translate = '''
+2. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-755d20ddac6cb2cd}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-a0b22a2468c49b4c}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-755d20ddac6cb2cd"
+type = "paragraph"
+origin = '''
+用 H2.0 内六角螺丝刀拆下打印机后背板。
+'''
+translate = '''
+Use an H2.0 hex driver to remove the printer's rear panel.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-27562a46fa60ab31-a0b22a2468c49b4c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-rear-panel.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-rear-panel.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-9b41936f3fcdb915}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-8bfdf0cc4141abe4}}
+'''
+translate = '''
+3. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-9b41936f3fcdb915}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-8bfdf0cc4141abe4}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-9b41936f3fcdb915"
+type = "paragraph"
+origin = '''
+用 H2.0 内六角螺丝刀拆下 XY 轴同步带张紧器。
+'''
+translate = '''
+Use an H2.0 hex driver to remove the XY belt tensioner.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-9a523be1f0ca12b1-8bfdf0cc4141abe4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-xy-tensioner.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-xy-tensioner.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-f19202046f8d8d7b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-481762819fdb69f9}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-6761ed6a5eaf0b62}}
+'''
+translate = '''
+4. {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-f19202046f8d8d7b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-481762819fdb69f9}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-6761ed6a5eaf0b62}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-f19202046f8d8d7b"
+type = "paragraph"
+origin = '''
+拧下同步带固定螺丝。若旧同步带未断，可先将同步带向限位块方向拉动。用撬棍或一字螺丝刀撬松限位块，再用钳子夹住限位块向下拉出。用同样的方法拆下另一侧的限位块，保留旧同步带的走线路径。
+'''
+translate = '''
+Remove the belt retaining screws. If the old belt is intact, move it toward the belt block to make the block easier to release. Pry the block loose with the pry tool or a flathead screwdriver, then grip it with pliers and pull it down out of the slot. Repeat on the other side. Leave the old belt threaded through the printer.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-481762819fdb69f9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-release-block.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-release-block.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-0df3be9082381e1d-816d93fea63d263d-6761ed6a5eaf0b62"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-remove-block.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-remove-block.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-08ff710fe21fbef1"
+type = "paragraph"
+origin = '''
+**穿入并固定新同步带**
+'''
+translate = '''
+**Route and secure the new belt**
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b"
+type = "list"
+composite = true
+origin = '''
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371}}
+'''
+translate = '''
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb}}
+
+{{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-7622db1dcea899c0}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-6e41524fbf2c91bd}}
+'''
+translate = '''
+1. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-7622db1dcea899c0}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-6e41524fbf2c91bd}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-7622db1dcea899c0"
+type = "paragraph"
+origin = '''
+将新同步带没有限位块的一端与旧同步带的一端对齐，确保两条同步带的齿面朝向相同。用热缩管套住连接处，加热使其收紧。
+'''
+translate = '''
+Take the end of the new belt that has no block and line it up with one end of the old belt. Make sure the teeth on both belts face the same way. Slide the heat shrink tubing over the joint and heat it until it fits tightly.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-943d7e0b756ca3ee-6e41524fbf2c91bd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-join-belts.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-join-belts.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-ca10e538eb2f8fb2}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-e6b346077c38fc50}}
+'''
+translate = '''
+2. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-ca10e538eb2f8fb2}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-e6b346077c38fc50}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-ca10e538eb2f8fb2"
+type = "paragraph"
+origin = '''
+拉动旧同步带的另一端，将新同步带沿原路径穿入。穿好后拆除热缩管，取下旧同步带。
+'''
+translate = '''
+Pull the other end of the old belt to guide the new belt along the original path. Once the new belt is in place, remove the heat shrink tubing and the old belt.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-7089ec53bd1a4eb8-e6b346077c38fc50"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-thread-belt.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-thread-belt.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-bdd9c53669b09f1b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-30b92df28d37d732}}
+'''
+translate = '''
+3. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-bdd9c53669b09f1b}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-30b92df28d37d732}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-bdd9c53669b09f1b"
+type = "paragraph"
+origin = '''
+将新同步带上已有的限位块卡入工具头的卡槽，用撬棍压到位并拧回固定螺丝。
+'''
+translate = '''
+Fit the block already attached to the new belt into its slot on the toolhead. Press it fully into place with the pry tool and reinstall the retaining screw.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-e03a4bff8461cb0c-30b92df28d37d732"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-seat-block.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-seat-block.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-f4b4aba57900cea6}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-891de9b96d16608e}}
+'''
+translate = '''
+4. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-f4b4aba57900cea6}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-891de9b96d16608e}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-f4b4aba57900cea6"
+type = "paragraph"
+origin = '''
+用随附的胶水将另一个限位块粘在新同步带的另一端。用手拉紧同步带，将限位块卡入对应的卡槽，用撬棍压到位并拧回固定螺丝。
+'''
+translate = '''
+Use the supplied glue to attach the second block to the free end of the new belt. Pull the belt taut by hand and fit the block into the opposite slot. Press it fully into place with the pry tool and reinstall the retaining screw.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-c28e6b9eb541f4cb-891de9b96d16608e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-secure-blocks.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-secure-blocks.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371"
+type = "listItem"
+composite = true
+origin = '''
+5. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-5b15e3ea3e6d88f6}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-026bf9e43c812b29}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-3bdace4f95a76bc4}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-a1c83580d4856b42}}
+'''
+translate = '''
+5. {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-5b15e3ea3e6d88f6}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-026bf9e43c812b29}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-3bdace4f95a76bc4}}
+
+    {{e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-a1c83580d4856b42}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-5b15e3ea3e6d88f6"
+type = "paragraph"
+origin = '''
+装回工具头前后盖，装回并调紧张紧器，锁紧螺丝后装回后背板。
+'''
+translate = '''
+Refit both toolhead covers. Reinstall and adjust the tensioner, tighten the screws, then refit the rear panel.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-026bf9e43c812b29"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-tension-belt.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-tension-belt.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-3bdace4f95a76bc4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-lock-tensioner.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-lock-tensioner.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4eafe39478c0ca26-9a51a717de4c607b-6b66ee9df0f83371-a1c83580d4856b42"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-refit-panel.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-refit-panel.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="z" label="Z 轴">
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="z" label="Z axis">
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2"
+type = "list"
+composite = true
+origin = '''
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127}}
+'''
+translate = '''
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de}}
+
+{{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-f5e9f65526208bfe}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-7047ea152878b6ec}}
+'''
+translate = '''
+1. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-f5e9f65526208bfe}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-7047ea152878b6ec}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-f5e9f65526208bfe"
+type = "paragraph"
+origin = '''
+将打印机放倒，用 H1.5 内六角扳手拆下张紧轮盖板的 3 颗螺丝。
+'''
+translate = '''
+Lay the printer on its side. Use an H1.5 hex key to remove the 3 screws from the tensioner cover.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-9e9beaecd6c235b9-7047ea152878b6ec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-z-cover-screws.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-cover-screws.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-ed869e8570d1cb0b}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-f8620b05976c2908}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-dafc7859666e78db}}
+'''
+translate = '''
+2. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-ed869e8570d1cb0b}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-f8620b05976c2908}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-dafc7859666e78db}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-ed869e8570d1cb0b"
+type = "paragraph"
+origin = '''
+用 H2.0 内六角扳手拧下张紧轮螺丝，取下盖板，移除 Z 轴张紧弹簧和张紧轮组件。
+'''
+translate = '''
+Use an H2.0 hex key to remove the tensioner screw. Remove the cover, the Z tensioner spring, and the tensioner assembly.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-f8620b05976c2908"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-z-tensioner-screw.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-tensioner-screw.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-681f6c3a6dc43555-dafc7859666e78db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-z-spring.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-spring.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-747414b1ca949e91}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-73308e2381907312}}
+'''
+translate = '''
+3. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-747414b1ca949e91}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-73308e2381907312}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-747414b1ca949e91"
+type = "paragraph"
+origin = '''
+取出旧同步带，将新同步带的齿面朝内，按原来的走向套在各丝杆的同步轮上。
+'''
+translate = '''
+Remove the old belt. With the teeth facing inward, route the new belt around the lead screw pulleys along the original path.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-859dea8e027334de-73308e2381907312"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-z-belt-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-belt-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-8c32de5db58aa024}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-55e02866b033407e}}
+'''
+translate = '''
+4. {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-8c32de5db58aa024}}
+
+    {{e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-55e02866b033407e}}
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-8c32de5db58aa024"
+type = "paragraph"
+origin = '''
+装回张紧弹簧，张紧轮和盖板，拧回螺丝。调节张紧轮位置，使同步带绷紧后锁紧张紧轮螺丝。
+'''
+translate = '''
+Reinstall the spring, tensioner, and cover. Refit the screws. Adjust the tensioner until the belt is taut, then tighten the tensioner screw.
+'''
+
+[[block]]
+key = "e5f60c54ea05e36a-4668f975d5ae91b5-613abac2cd27c0c2-2c45e33ac7641127-55e02866b033407e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-belt-z-tensioner.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-belt/img/panda-belt-z-tensioner.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "1fc32544fb698fb2"
+type = "heading"
+origin = '''
+## 修订历史
+'''
+translate = '''
+## Revision History
+'''
+
+[[block]]
+key = "9f7d6577a023dec5"
+type = "table"
+origin = '''
+| 版本 | 日期 | 更新内容 |
+| --- | --- | --- |
+| V1.00 | 2025-12-04 | 初始版本 |
+'''
+translate = '''
+| Version | Date | Changes |
+| --- | --- | --- |
+| V1.00 | 2025-12-04 | Initial release |
+'''

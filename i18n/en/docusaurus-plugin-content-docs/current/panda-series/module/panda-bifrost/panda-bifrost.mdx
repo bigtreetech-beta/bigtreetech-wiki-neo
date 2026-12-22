@@ -1,0 +1,116 @@
+---
+sidebar_position: 1
+description: Assemble Panda Bifrost V1.0, connect it to Wi-Fi and a Bambu Lab printer, and bind other Panda devices.
+---
+
+# Panda Bifrost
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Bifrost V1.0 is a wireless gateway that connects Panda accessories to a Bambu Lab printer. Bind the printer to Panda Bifrost first, then connect your other Panda devices to the gateway. Each gateway supports up to 20 accessories at once.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Controller module | ESP32-S3-WROOM-1-N16R8 |
+| Power input | USB-A, 5 V / 1 A |
+| Peak current | 0.1 A at 5 V |
+| Logic voltage | 3.3 V |
+
+## Dimensions and Ports
+
+All board and enclosure dimensions are in millimeters.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-board-dimensions.webp').default} width="65%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-case-dimensions.webp').default} width="65%" />
+
+The USB-A plug supplies power. The board also has a programming interface for flashing firmware.
+
+<ImageView src={require('./img/panda-bifrost-ports.webp').default} width="65%" />
+
+## Assemble the Enclosure
+
+:::info[STEP files]
+
+Download the top and bottom halves from the [Panda Bifrost enclosure folder](https://github.com/bigtreetech/PandaBifrost/tree/master/3D). We recommend printing them at a layer height of 0.15 mm without supports.
+
+:::
+
+1. Orient the board as shown and seat it fully in the bottom half of the enclosure.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-align-board.webp').default} width="65%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-seat-board.webp').default} width="65%" />
+
+2. Align the lid with the BQ logo over the bottom half and press down until it clicks into place.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-align-cover.webp').default} width="65%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-assembled.webp').default} width="65%" />
+
+## Connect to Wi-Fi
+
+1. Power on Panda Bifrost. On your phone or computer, connect to the `Panda_Bifrost_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-hotspot.webp').default} width="50%" />
+
+2. Open `http://192.168.254.1/` in a browser and select a language.
+
+    <ImageView src={require('./img/panda-bifrost-language.webp').default} width="50%" />
+
+3. Scan for Wi-Fi networks, select your network, enter the password, and click **Connect**.
+
+    <ImageView src={require('./img/panda-bifrost-wifi.webp').default} width="50%" />
+
+## Bind the Printer and Accessories
+
+1. In the Panda Bifrost web interface, click **Scan** and select your printer. Enter the printer's access code and click **Bind**.
+
+    <ImageView src={require('./img/panda-bifrost-bind-printer.webp').default} width="50%" />
+
+2. Once bound, the gateway appears on the local network as a printer named `PandaBifrost`. Open the web interface of the Panda accessory, click **Scan**, and select `PandaBifrost`.
+3. Enter the printer access code from step 1 and click **Bind**.
+
+    <ImageView src={require('./img/panda-bifrost-bind-accessory.webp').default} width="50%" />
+
+To identify the gateway during a scan, check the `DevName.bambu.com` field in the broadcast. The following example is from the initial firmware release.
+
+```text
+Location: xxx.xxx.xxx.xxx
+USN: B1098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBifrost
+DevVersion.bambu.com: 01.00.00.00
+```
+
+:::note
+
+When connected through Panda Bifrost, Panda Touch cannot use cloud mode, preview files on the printer's SD card, or start prints from a USB drive.
+
+:::
+
+## Firmware Downloads
+
+Click a version number to download the corresponding `.bin` file.
+
+| Firmware version | File |
+| --- | --- |
+| [01.00.00.02](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.02/panda_bifrost_01.00.00.02.bin) | `panda_bifrost_01.00.00.02.bin` |
+| [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin) (initial release) | `panda_bifrost_01.00.00.00.bin` |
+
+Submit feature requests on [Panda Bifrost Issues](https://github.com/bigtreetech/PandaBifrost/issues).
+
+## Revision History
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| V1.00 | 2025-10-28 | Initial release |

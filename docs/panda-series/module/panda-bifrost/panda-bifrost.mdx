@@ -1,0 +1,116 @@
+---
+sidebar_position: 1
+description: 组装 Panda Bifrost V1.0，连接 Wi-Fi 和 Bambu Lab 打印机，再绑定其他 Panda 设备。
+---
+
+# Panda Bifrost
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-bifrost-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Bifrost V1.0 是连接 Bambu Lab 打印机与 Panda 外设的无线网关。先将打印机绑定到 Panda Bifrost，再让其他 Panda 设备连接网关。一个网关最多可同时连接 20 台外设。
+
+</div>
+
+## 技术规格
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控模块 | ESP32-S3-WROOM-1-N16R8 |
+| 电源输入 | USB-A，5 V / 1 A |
+| 峰值电流 | 0.1 A（5 V 供电时） |
+| 逻辑电压 | 3.3 V |
+
+## 尺寸与接口
+
+主板和外壳的尺寸如下，单位为 mm。
+
+<ImageView src={require('./img/panda-bifrost-board-dimensions.webp').default} width="65%" />
+
+<ImageView src={require('./img/panda-bifrost-case-dimensions.webp').default} width="65%" />
+
+通过 USB-A 插头供电。主板上还预留了固件烧录接口。
+
+<ImageView src={require('./img/panda-bifrost-ports.webp').default} width="65%" />
+
+## 组装外壳
+
+:::info[STEP 模型]
+
+从 [Panda Bifrost 外壳模型目录](https://github.com/bigtreetech/PandaBifrost/tree/master/3D) 下载上盖和底壳。建议使用 0.15 mm 层高打印，无需支撑。
+
+:::
+
+1. 按图示方向将主板装入底壳，确认主板完全就位。
+
+    <ImageView src={require('./img/panda-bifrost-align-board.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-bifrost-seat-board.webp').default} width="65%" />
+
+2. 将带有 BQ 图案的上盖对准底壳，按压至听到「咔哒」声。
+
+    <ImageView src={require('./img/panda-bifrost-align-cover.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-bifrost-assembled.webp').default} width="65%" />
+
+## 连接 Wi-Fi
+
+1. 给 Panda Bifrost 通电，用手机或电脑连接 `Panda_Bifrost_XXXXXXXXXXXX` 热点。默认密码为 `987654321`。
+
+    <ImageView src={require('./img/panda-bifrost-hotspot.webp').default} width="50%" />
+
+2. 用浏览器打开 `http://192.168.254.1/`，选择语言。
+
+    <ImageView src={require('./img/panda-bifrost-language.webp').default} width="50%" />
+
+3. 扫描 Wi-Fi 网络，选择目标网络，输入密码并点击「连接」。
+
+    <ImageView src={require('./img/panda-bifrost-wifi.webp').default} width="50%" />
+
+## 绑定打印机和外设
+
+1. 在 Panda Bifrost 的网页中点击「扫描」，选择要绑定的打印机。输入打印机访问码，点击「绑定」。
+
+    <ImageView src={require('./img/panda-bifrost-bind-printer.webp').default} width="50%" />
+
+2. 绑定成功后，网关会模拟打印机，以 `PandaBifrost` 为名称在局域网内广播。打开其他 Panda 设备的网页，点击「扫描」，选择 `PandaBifrost`。
+3. 输入第 1 步使用的打印机访问码，点击「绑定」。
+
+    <ImageView src={require('./img/panda-bifrost-bind-accessory.webp').default} width="50%" />
+
+扫描时可通过广播信息中的 `DevName.bambu.com` 确认网关名称。以下为初版固件的广播示例。
+
+```text
+Location: xxx.xxx.xxx.xxx
+USN: B1098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBifrost
+DevVersion.bambu.com: 01.00.00.00
+```
+
+:::note
+
+通过 Panda Bifrost 连接 Panda Touch 时，不支持云模式，无法预览打印机 SD 卡中的文件，也无法从 U 盘发起打印任务。
+
+:::
+
+## 固件下载
+
+点击版本号下载对应的 `.bin` 文件。
+
+| 固件版本 | 文件 |
+| --- | --- |
+| [01.00.00.02](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.02/panda_bifrost_01.00.00.02.bin) | `panda_bifrost_01.00.00.02.bin` |
+| [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin)（首次发布） | `panda_bifrost_01.00.00.00.bin` |
+
+如需提交功能建议，请前往 [Panda Bifrost Issues](https://github.com/bigtreetech/PandaBifrost/issues)。
+
+## 修订历史
+
+| 版本 | 日期 | 更新内容 |
+| --- | --- | --- |
+| V1.00 | 2025-10-28 | 初始版本 |
