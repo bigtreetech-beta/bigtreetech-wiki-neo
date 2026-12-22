@@ -143,7 +143,7 @@ import TabItem from '@theme/TabItem';
 
         先确认 [Klipper 上位机 MCU](https://www.klipper3d.org/RPi_microcontroller.html) 已运行。以下为 CB1 的 `printer.cfg` 示例。CM4 将 `spi_bus` 改为 `spidev0.1`。若已有上位机 MCU 段，沿用其名称并同步修改 `cs_pin` 前缀。
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         [mcu host]
         serial: /tmp/klipper_host_mcu
         [adxl345]

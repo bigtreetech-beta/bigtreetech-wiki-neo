@@ -209,7 +209,7 @@ description: Panda Bamboo Feeder 固件配置
 
 - 上传并添加到printer.cfg.
 
-    ```systemd title="printer.cfg"
+    ```klipper_cfg title="printer.cfg"
     [include feeder.cfg]
     ```
 

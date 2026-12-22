@@ -143,7 +143,7 @@ Remove the previous configuration when switching functions, then save and reboot
 
         Check that the [Klipper host MCU](https://www.klipper3d.org/RPi_microcontroller.html) is running. The following `printer.cfg` example is for CB1. On CM4, change `spi_bus` to `spidev0.1`. If a host MCU section already exists, reuse its name and update the `cs_pin` prefix accordingly.
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         [mcu host]
         serial: /tmp/klipper_host_mcu
         [adxl345]

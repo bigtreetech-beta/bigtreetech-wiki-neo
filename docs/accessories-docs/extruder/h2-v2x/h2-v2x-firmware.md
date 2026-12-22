@@ -9,7 +9,7 @@ description: 在 Klipper 中设置 H2 V2X 减速比并校准挤出量
 
 在 `printer.cfg` 现有的 `[extruder]` 中更新以下两项，保留原有引脚和温控设置。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 24.1
 gear_ratio: 7:1

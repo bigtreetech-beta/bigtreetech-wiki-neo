@@ -19,7 +19,7 @@ Use these pin assignments as examples. Merge only the sections you need without 
 
 For a PT1000, set the jumper as shown on the hardware page, then set `sensor_type: PT1000` and `pullup_resistor: 2200` for that channel.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
 ; serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00

@@ -33,7 +33,7 @@ V1.1 进入 DFU 模式时会将加热输出 `PA2` 置为高电平。先关闭打
 - CAN：按 [CAN 总线配置](../ebb-can.mdx) 设置 `can0`，查询工具板 UUID。
 - USB：执行 `ls /dev/serial/by-id/`，用 `serial: /dev/serial/by-id/...` 替换下面的 `canbus_uuid:` 行。
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -47,7 +47,7 @@ canbus_uuid: 11aa22bb33cc
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2_PB2_PB11_PB10
@@ -79,7 +79,7 @@ canbus_uuid: 11aa22bb33cc
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2_PB2_PB11_PB10
@@ -111,7 +111,7 @@ canbus_uuid: 11aa22bb33cc
     </TabItem>
     <TabItem value="v1-0" label="V1.0">
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2
@@ -147,7 +147,7 @@ canbus_uuid: 11aa22bb33cc
 
 使用 TH0 时，按实际跳线选择 `pullup_resistor`。例如，接入 PT1000 并选用 $2.2\,\mathrm{k\Omega}$ 上拉电阻时，保留对应板号的 TH0 引脚，在 `[extruder]` 中设置以下参数。
 
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
@@ -157,7 +157,7 @@ pullup_resistor: 2200
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA4
         spi_bus: spi1
@@ -169,7 +169,7 @@ pullup_resistor: 2200
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA4
         spi_bus: spi1
@@ -181,7 +181,7 @@ pullup_resistor: 2200
     </TabItem>
     <TabItem value="v1-0" label="V1.0">
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA15
         spi_bus: spi1a

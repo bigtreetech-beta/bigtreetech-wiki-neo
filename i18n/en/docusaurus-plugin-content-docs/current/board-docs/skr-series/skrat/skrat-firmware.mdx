@@ -50,7 +50,7 @@ In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. C
 
 Connect the hotend sensor to the MAX31865 and set the DIP switches as shown on the hardware page. Replace the temperature sensor settings in `[extruder]`. This example uses a 2-wire PT100.
 
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: PA4
 spi_bus: spi1_PA6_PA7_PA5

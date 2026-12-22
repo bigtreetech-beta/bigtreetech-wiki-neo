@@ -23,7 +23,7 @@ SB2240 和 SB2209 的 STM32 版本均使用 [STM32G0B1 固件](../ebb-firmware-g
 - CAN：按 [CAN 总线配置](../ebb-can.mdx) 设置 `can0`，查询工具板 UUID。
 - USB：执行 `ls /dev/serial/by-id/`，用 `serial: /dev/serial/by-id/...` 替换下面的 `canbus_uuid:` 行。
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -34,7 +34,7 @@ canbus_uuid: 11aa22bb33cc
 
 以下热敏电阻示例仅适用于 EPCOS 100K B57560G104F。使用其他传感器时，先按硬件页和下方说明修改配置，再启动 Klipper。
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:PA2
@@ -70,7 +70,7 @@ heater_temp: 50.0
 <Tabs groupId="ebb-sb-driver">
     <TabItem value="sb2240" label="SB2240" default>
 
-        ```ini
+        ```klipper_cfg
         [tmc2240 extruder]
         cs_pin: EBBCan:PA15
         spi_bus: spi2_PB2_PB11_PB10
@@ -81,7 +81,7 @@ heater_temp: 50.0
     </TabItem>
     <TabItem value="sb2209" label="SB2209">
 
-        ```ini
+        ```klipper_cfg
         [tmc2209 extruder]
         uart_pin: EBBCan:PA15
         run_current: 0.650
@@ -94,14 +94,14 @@ heater_temp: 50.0
 
 使用 TH0 时，按实际跳线选择 `pullup_resistor`。例如，接入 PT1000 并选用 $2.2\,\mathrm{k\Omega}$ 上拉电阻时，保留对应板号的 TH0 引脚，在 `[extruder]` 中设置以下参数。
 
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
 
 改用 MAX31865 时，删除 TH0 的 `sensor_type`，`sensor_pin` 和 `pullup_resistor` 设置，在 `[extruder]` 中换成下列参数。示例为两线 PT100。其他探头须按 [拨码表](./ebb-sb2240-2209-can-hardware.mdx#max31865) 同步修改三个 `rtd_` 参数。
 
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1

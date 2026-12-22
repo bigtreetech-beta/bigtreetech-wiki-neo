@@ -9,7 +9,7 @@ description: Set the H2 V2X gear ratio and calibrate extrusion in Klipper
 
 Update these two settings in the existing `[extruder]` section of `printer.cfg`. Keep the pin and temperature settings for your printer.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 24.1
 gear_ratio: 7:1

@@ -122,12 +122,12 @@ For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` on
 
 Add only the section for your connection type to `printer.cfg` and replace the example device path or UUID.
 
-```ini title="USB"
+```klipper_cfg title="USB"
 [mcu MMB]
 serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
 ```
 
-```ini title="CAN"
+```klipper_cfg title="CAN"
 [mcu MMB]
 canbus_uuid: YOUR_UUID
 ```

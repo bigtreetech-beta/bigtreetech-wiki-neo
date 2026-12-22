@@ -40,7 +40,7 @@ ls /dev/serial/by-id/
 
 将以下配置中的路径替换为工具板实际路径，再写入 `printer.cfg`。若已有 `[mcu EBB]`，直接更新原配置。
 
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
 ```
@@ -67,7 +67,7 @@ sudo systemctl start klipper
 
 下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBB:gpio27

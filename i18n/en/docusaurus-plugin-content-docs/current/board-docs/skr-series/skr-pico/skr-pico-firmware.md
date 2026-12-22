@@ -18,7 +18,7 @@ Use these pin assignments as examples. Merge only the sections you need without 
 - For Z homing with a probe, configure and test the probe first. Replace `^gpio25` with `probe:z_virtual_endstop`, remove `position_endstop` and configure a safe homing position.
 - Both filament sensors use `GPIO16`. Enable only one at a time. The example uses a runout switch by default. To use a smart filament sensor, comment out the entire `[filament_switch_sensor runout_sensor]` section and uncomment the entire `[filament_motion_sensor smart_sensor]` section.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [stepper_x]
 step_pin: gpio11
 dir_pin: !gpio10

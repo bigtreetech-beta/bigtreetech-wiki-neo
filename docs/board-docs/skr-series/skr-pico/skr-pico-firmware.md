@@ -18,7 +18,7 @@ description: SKR Pico 固件配置
 - 使用探针归零 Z 轴时，先配置并测试探针，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。
 - 两种耗材传感器共用 `GPIO16`，只能启用一种。示例默认使用断料开关。使用智能耗材传感器时，注释掉整个 `[filament_switch_sensor runout_sensor]` 配置段，再取消 `[filament_motion_sensor smart_sensor]` 配置段的注释。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [stepper_x]
 step_pin: gpio11
 dir_pin: !gpio10

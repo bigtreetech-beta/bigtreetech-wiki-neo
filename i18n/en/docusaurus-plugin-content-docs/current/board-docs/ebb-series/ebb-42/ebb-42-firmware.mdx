@@ -33,7 +33,7 @@ Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace 
 - CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
 - USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -47,7 +47,7 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2_PB2_PB11_PB10
@@ -79,7 +79,7 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2_PB2_PB11_PB10
@@ -111,7 +111,7 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
     </TabItem>
     <TabItem value="v1-0" label="V1.0">
 
-        ```ini
+        ```klipper_cfg
         [adxl345]
         cs_pin: EBBCan:PB12
         spi_bus: spi2
@@ -147,7 +147,7 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
 
 For TH0, set `pullup_resistor` for the actual jumper position. For example, with a PT1000 and a $2.2\,\mathrm{k\Omega}$ pull-up, keep the TH0 pin for the board revision and set these options in `[extruder]`.
 
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
@@ -157,7 +157,7 @@ For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` s
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
     <TabItem value="v1-2" label="V1.2" default>
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA4
         spi_bus: spi1
@@ -169,7 +169,7 @@ For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` s
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA4
         spi_bus: spi1
@@ -181,7 +181,7 @@ For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` s
     </TabItem>
     <TabItem value="v1-0" label="V1.0">
 
-        ```ini
+        ```klipper_cfg
         sensor_type: MAX31865
         sensor_pin: EBBCan:PA15
         spi_bus: spi1a

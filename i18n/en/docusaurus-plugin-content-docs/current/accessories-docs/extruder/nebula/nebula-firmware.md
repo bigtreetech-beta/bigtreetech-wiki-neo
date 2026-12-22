@@ -11,7 +11,7 @@ description: Set up the Nebula extruder, lighting, filament sensor and load and 
 
 Update the existing `[extruder]` section in `printer.cfg`. Keep your pin and temperature settings. This example specifies the reduction separately. Since $51.75 / 11.25 = 4.6$, using `4.6` for `rotation_distance` with `gear_ratio` would apply the reduction twice.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 51.75
 gear_ratio: 11.25:1
@@ -53,7 +53,7 @@ Disconnect power and follow the [wiring diagram](./nebula-hardware.md). The pins
 
 Add the following section to `printer.cfg` and run `RESTART`. Both LEDs should light up white.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [neopixel nebula_neopixel]
 pin: EBBCan:PD3
 chain_count: 2
@@ -79,7 +79,7 @@ The example checks nozzle temperature before automatic moves. Loading or unloadi
 
 :::
 
-```ini title="nebula.cfg"
+```klipper_cfg title="nebula.cfg"
 [gcode_macro _NEBULA_VARIABLE]
 
 variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament

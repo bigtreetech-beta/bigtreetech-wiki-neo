@@ -16,7 +16,7 @@ description: EBB SB2209 CAN (RP2040) 的 Klipper 引脚配置与首次检查
 - CAN：按 [CAN 总线配置](../ebb-can.mdx) 设置 `can0`，查询工具板 UUID。
 - USB：执行 `ls /dev/serial/by-id/`，用 `serial: /dev/serial/by-id/...` 替换下面的 `canbus_uuid:` 行。
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -27,7 +27,7 @@ canbus_uuid: 11aa22bb33cc
 
 以下热敏电阻示例仅适用于 EPCOS 100K B57560G104F。使用其他传感器时，先按硬件页和下方说明修改配置，再启动 Klipper。
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:gpio28
@@ -68,7 +68,7 @@ run_current: 0.650
 
 改用 MAX31865 时，删除 TH0 的 `sensor_type`，`sensor_pin` 和 `pullup_resistor` 设置，在 `[extruder]` 中换成下列参数。示例为两线 PT100。其他探头须按 [拨码表](./ebb-2209-rp2040-hardware.md#max31865) 同步修改三个 `rtd_` 参数。
 
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:gpio9
 spi_software_sclk_pin: EBBCan:gpio10

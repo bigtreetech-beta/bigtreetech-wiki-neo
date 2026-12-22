@@ -37,7 +37,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 
 Connect the sensor to the SPI port on the M4P as shown in the [wiring diagram](./manta-m4p-hardware.md#adxl345). Add or update the following section in `printer.cfg`.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [adxl345]
 cs_pin: PD9
 spi_bus: spi1

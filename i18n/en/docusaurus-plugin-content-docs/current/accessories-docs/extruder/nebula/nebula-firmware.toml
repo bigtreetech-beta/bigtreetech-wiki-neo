@@ -57,10 +57,10 @@ Update the existing `[extruder]` section in `printer.cfg`. Keep your pin and tem
 '''
 
 [[block]]
-key = "290738b037bdcbd6"
+key = "8d6d771c63575a5a"
 type = "code"
 origin = '''
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 51.75
 gear_ratio: 11.25:1
@@ -68,7 +68,7 @@ max_extrude_only_distance: 200.0
 ```
 '''
 translate = '''
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 51.75
 gear_ratio: 11.25:1
@@ -317,10 +317,10 @@ Add the following section to `printer.cfg` and run `RESTART`. Both LEDs should l
 '''
 
 [[block]]
-key = "9cbd65757915d67f"
+key = "4d6ce74cfbaafcfe"
 type = "code"
 origin = '''
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [neopixel nebula_neopixel]
 pin: EBBCan:PD3
 chain_count: 2
@@ -331,7 +331,7 @@ initial_BLUE: 1.0
 ```
 '''
 translate = '''
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [neopixel nebula_neopixel]
 pin: EBBCan:PD3
 chain_count: 2
@@ -421,10 +421,10 @@ The example checks nozzle temperature before automatic moves. Loading or unloadi
 '''
 
 [[block]]
-key = "78f3c1f0ef7f2449"
+key = "c10b8519a1014514"
 type = "code"
 origin = '''
-```ini title="nebula.cfg"
+```klipper_cfg title="nebula.cfg"
 [gcode_macro _NEBULA_VARIABLE]
 
 variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament
@@ -503,7 +503,7 @@ release_gcode:
 ```
 '''
 translate = '''
-```ini title="nebula.cfg"
+```klipper_cfg title="nebula.cfg"
 [gcode_macro _NEBULA_VARIABLE]
 
 variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament

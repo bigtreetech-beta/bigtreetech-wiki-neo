@@ -58,7 +58,7 @@ ip link show can0
         <details>
             <summary>查看完整的 printer.cfg 示例</summary>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; This file contains common pin mappings for the BIGTREETECH Manta M8P V1.1
         ; To use this config, the firmware should be compiled for the
         ; STM32G0B1 with a "8KiB bootloader" and USB communication.
@@ -389,7 +389,7 @@ ip link show can0
         <details>
             <summary>查看完整的 printer.cfg 示例</summary>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; This file contains common pin mappings for the BIGTREETECH Manta M8P
         ; To use this config, the firmware should be compiled for the
         ; STM32G0B1 with a "8KiB bootloader" and USB communication.
@@ -715,7 +715,7 @@ ip link show can0
 
 以下示例适用于 V1.1。使用 V1.0 时，请将 `cs_pin` 改为 `PB15`。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [adxl345]
 cs_pin: PC4
 spi_bus: spi1
