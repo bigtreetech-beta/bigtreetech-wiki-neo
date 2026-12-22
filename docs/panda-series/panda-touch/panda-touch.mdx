@@ -1,0 +1,90 @@
+---
+sidebar_position: 1
+description: 了解 Panda Touch 的硬件参数，打印机固件兼容性，连接方式和供电选项。
+---
+
+# Panda Touch
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<ImageView
+    src={require('./img/panda-touch-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+
+## 产品简介
+
+Panda Touch 是一款用于拓竹打印机的 5 英寸触摸屏。您可以查看打印进度和温度，管理耗材，也可以在多台打印机之间切换或进行组打印。
+
+您可以将 Panda Touch 放在磁性充电座上使用，也可以取下屏幕，使用内置电池短时供电。
+
+升级 Panda Touch 前，请先阅读[固件升级指南](./panda-touch-release.mdx#ota)。
+
+## 打印机固件兼容性
+
+:::warning[已知固件兼容性问题]
+
+更新打印机固件前，请核对产品页面上的兼容版本。拓竹的固件更新可能会限制 Panda Touch 的功能。由此造成的功能损失不在 Panda Touch 的保修范围内。
+
+拓竹公布的授权和身份验证机制可能会影响启动打印，控制运动，调节温度和风扇，以及设置和校准 AMS。您仍可查看打印进度，喷嘴温度和热床温度。在支持开发者模式的固件上，您可以在局域网模式下手动启用开发者模式，恢复完整的控制功能。
+
+BIGTREETECH 会跟踪拓竹的测试版固件。如果发现影响 Panda Touch 功能的更新，我们会通过电子邮件，速卖通聊天和社交平台发布提醒，方便您决定是否更新。
+
+:::
+
+下表列出各机型已确认兼容的打印机固件版本上限。
+
+| 打印机型号 | 兼容至 |
+| --- | --- |
+| P1P / P1S | `01.07.00.00` |
+| X1C | `01.08.02.00` |
+| X1E | `01.01.02.00` |
+| A1 | `01.04.00.00` |
+| A1 mini | `01.04.00.00` |
+
+Panda Touch 从 V1.0.8.1 开始支持通过局域网连接 A2L。将两台设备接入同一局域网后，可使用[自动扫描](./panda-touch-firmware.mdx#自动扫描)添加打印机。
+
+有关固件授权变更的详细信息，请参阅以下公告。
+
+- [BIGTREETECH 关于拓竹安全固件更新的公告](https://bigtree-tech.com/blogs/news/announcement-on-bambu-lab-security-firmware-update)
+- [拓竹固件授权控制系统介绍](https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/)
+- [Bambu Connect 更新与第三方集成](https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/)
+
+## 使用须知
+
+:::warning[连接模式与打印控制]
+
+使用兼容固件的 P1P 或 P1S 开启 `仅局域网` 模式后，您无需在 Panda Touch 上登录云账号即可使用打印机的全部功能。打印机连接云端时，请在 Panda Touch 上启用[云模式](./panda-touch-firmware.mdx#云模式功能)，以便控制加热和打印。
+
+:::
+
+- **文件与选盘** 使用 Panda Touch V1.0.8.1 时，您可以浏览打印机存储卡或 U 盘中的文件夹，打开已切片的 `.3mf` 文件。打印多盘文件时，列表模式默认打印第 1 盘。要选择其他盘，请切换到缩略图模式，详见[多盘打印](./panda-touch-firmware.mdx#多盘打印)。
+- **U 盘** 请使用容量不超过 8 GB 的 `FAT32` 格式 U 盘。
+- **电池续航** 内置锂电池可供电约 20–30 分钟，具体时间取决于屏幕亮度。电量即将耗尽时，屏幕可能会闪烁。这是正常的低电量提示，请立即充电或关机。
+- **供电方式** 如果经常开关打印机，建议将背面的电源开关拨至 `DC 5V`，由充电座直接供电，减少电池的充放电次数。需要离座使用时，请切换到电池供电模式。
+
+## 基本参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 微处理器 | ESP32S3R8，Xtensa 32 位双核 LX7，最高 240 MHz |
+| 存储器 | 8 MB PSRAM，16 MB Flash |
+| 屏幕尺寸 | 5 英寸 |
+| 分辨率 | $800 \times 480$ 像素 |
+| 可视角度 | IPS 全视角 |
+| 显示颜色 | 约 1670 万色 |
+| 通信方式 | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| 工作温度 | $0$ 至 $60\,^\circ\mathrm{C}$ |
+| 工作电流（充满电） | 亮屏时为 0.6 A，息屏时为 0.2 A |
+| 工作电流（充电中） | 亮屏时为 1.25 A（2024 年 5 月后为 0.95 A），息屏时为 0.85 A |
+| 逻辑电压 | 3.3 V |
+| 内置电池 | 最长可供电 30 分钟 |
+| 充电时间 | 1.2 小时 |
+| 扩展接口 | I2C 接口可连接温湿度传感器，USB 接口可读取 `FAT32` 格式 U 盘中的 `.3mf` 文件 |
+
+<DocCardList />

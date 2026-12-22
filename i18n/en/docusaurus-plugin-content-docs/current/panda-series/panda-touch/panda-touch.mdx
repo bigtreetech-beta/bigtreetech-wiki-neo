@@ -1,0 +1,90 @@
+---
+sidebar_position: 1
+description: Check Panda Touch specifications, printer firmware compatibility, connection modes, and power options.
+---
+
+# Panda Touch
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+
+## Product Overview
+
+Panda Touch is a 5-inch touchscreen for Bambu Lab printers. You can check print progress and temperatures, manage filament, switch between printers, and start group prints.
+
+Use Panda Touch on its magnetic charging dock or lift it off the dock for brief use on battery power.
+
+Before updating Panda Touch, see the [firmware update guide](./panda-touch-release.mdx#ota).
+
+## Printer Firmware Compatibility
+
+:::warning[Known Firmware Compatibility Issues]
+
+Check the compatible versions on the product page before updating your printer firmware. Bambu Lab firmware updates may restrict Panda Touch features. The Panda Touch warranty does not cover loss of functionality caused by these updates.
+
+Bambu Lab's authorization and authentication changes may affect starting prints, controlling motion, adjusting temperatures and fans, and configuring and calibrating the AMS. You can still check print progress and nozzle and bed temperatures. On firmware that supports Developer Mode, you can manually enable it in LAN mode to restore full control.
+
+BIGTREETECH monitors Bambu Lab beta firmware. If an update affects Panda Touch, we will notify you by email, AliExpress chat, and social media so you can decide whether to update.
+
+:::
+
+The table lists the latest printer firmware versions confirmed compatible for each model.
+
+| Printer model | Compatible through |
+| --- | --- |
+| P1P / P1S | `01.07.00.00` |
+| X1C | `01.08.02.00` |
+| X1E | `01.01.02.00` |
+| A1 | `01.04.00.00` |
+| A1 mini | `01.04.00.00` |
+
+Panda Touch V1.0.8.1 adds LAN support for the A2L. Connect both devices to the same local network, then use [Auto Scan](./panda-touch-firmware.mdx#auto-scan) to add the printer.
+
+For details about the firmware changes, see the following announcements.
+
+- [BIGTREETECH announcement on the Bambu Lab security firmware update](https://bigtree-tech.com/blogs/news/announcement-on-bambu-lab-security-firmware-update)
+- [Bambu Lab's authorization control system](https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/)
+- [Bambu Connect updates and third-party integration](https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/)
+
+## Using Panda Touch
+
+:::warning[Connection Modes and Print Controls]
+
+With compatible firmware and LAN Only mode enabled on a P1P or P1S, you can use all printer functions without signing in to a cloud account on Panda Touch. If the printer connects to the cloud, enable [cloud mode](./panda-touch-firmware.mdx#cloud-mode-features) on Panda Touch to control heating and printing.
+
+:::
+
+- **Files and plates** With Panda Touch V1.0.8.1, you can browse folders on the printer's memory card or a USB drive and open sliced `.3mf` files. List view defaults to plate 1. To select another plate, switch to thumbnail view. See [Multi-Plate Printing](./panda-touch-firmware.mdx#multi-plate-printing).
+- **USB drive** Use a `FAT32` USB drive with a capacity of up to 8 GB.
+- **Battery life** The built-in lithium battery lasts about 20–30 minutes, depending on screen brightness. The screen may flicker when the battery is nearly empty. This is a normal low-battery warning. Recharge or turn off Panda Touch immediately.
+- **Power source** If you frequently turn the printer on and off, set the rear switch to `DC 5V`. The dock powers the display directly, reducing battery cycles. Switch to battery power to use Panda Touch away from the dock.
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Processor | ESP32S3R8, dual-core 32-bit Xtensa LX7, up to 240 MHz |
+| Memory | 8 MB PSRAM, 16 MB flash |
+| Screen size | 5 inches |
+| Resolution | $800 \times 480$ pixels |
+| Viewing angle | Wide-angle IPS |
+| Colors | 16.7 million |
+| Connectivity | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | $0$ to $60\,^\circ\mathrm{C}$ |
+| Operating current (fully charged) | 0.6 A with the screen on, 0.2 A with the screen off |
+| Operating current (charging) | 1.25 A with the screen on (0.95 A after May 2024), 0.85 A with the screen off |
+| Logic voltage | 3.3 V |
+| Built-in battery | Up to 30 minutes of portable use |
+| Charging time | 1.2 hours |
+| Expansion ports | I2C for a temperature and humidity sensor, USB for reading `.3mf` files from a `FAT32` USB drive |
+
+<DocCardList />

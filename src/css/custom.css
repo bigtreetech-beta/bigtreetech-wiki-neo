@@ -53,6 +53,12 @@
     margin-right: 20px;
 }
 
+/* Panda Touch hardware drawings use black lines on transparent backgrounds. */
+html[class~="docs-doc-id-panda-series/panda-touch/panda-touch-hardware"]
+    :is(.theme-doc-markdown img, img.PhotoView__Photo) {
+    background-color: #fff;
+}
+
 /* extra color config */
 
 :root {

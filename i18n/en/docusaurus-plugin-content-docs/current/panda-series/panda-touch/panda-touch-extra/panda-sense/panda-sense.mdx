@@ -1,0 +1,135 @@
+---
+sidebar_position: 1
+description: Review Panda Sense specifications and connectors, install the sensor, and view temperature and humidity on Panda Touch.
+---
+
+# Panda Sense
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+
+## Product Overview
+
+Panda Sense measures temperature and humidity inside the printer. Connect the sensor to view readings on Panda Touch with firmware V1.0.6 or later.
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Sensor module | AHT30 |
+| Connector | 4-pin PH2.0 |
+| Operating voltage | 3.3 V |
+| Temperature range | $-40\,^\circ\mathrm{C}$ to $120\,^\circ\mathrm{C}$ |
+| Temperature accuracy | $\pm 0.5\,^\circ\mathrm{C}$ from $10\,^\circ\mathrm{C}$ to $60\,^\circ\mathrm{C}$ |
+| Humidity range | 0–100% RH |
+| Humidity accuracy | $\pm 3\%$ from 20% RH to 80% RH |
+| Dimensions | $27.98 \times 27.95 \times 11$ mm |
+| Cable length | 800 mm |
+| Panda Touch firmware | V1.0.6 or later |
+
+## Product Dimensions
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-dimensions.webp').default}
+    width="80%"
+/>
+
+## Interface
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-interfaces.webp').default}
+    width="80%"
+/>
+
+## Indicator Light Explanation
+
+A green indicator light means the sensor is powered on.
+
+## Installation Guide
+
+### Before You Begin
+
+Gather the parts shown below. Download the mounting bracket from the [Print_Files folder](https://github.com/bigtreetech/PandaSense/tree/master/Print_Files) in [bigtreetech/PandaSense](https://github.com/bigtreetech/PandaSense) and print it before assembly.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-installation-parts.webp').default}
+    width="80%"
+/>
+
+:::tip
+
+Check that Panda Touch is running firmware V1.0.6 or later. Attach Panda Sense magnetically inside the printer, then route the cable.
+
+:::
+
+### Installation Steps
+
+1. Use a soldering iron to seat the heat-set insert in the printed bracket.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-insert-nut.webp').default}
+        width="80%"
+    />
+
+2. Install two more heat-set inserts. Use M3 x 5 round-head screws to fasten the Panda Sense Dock to the bracket.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-mount-dock.webp').default}
+        width="80%"
+    />
+
+3. Secure the assembled bracket to the Panda Touch USB Dock.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-attach-bracket.webp').default}
+        width="80%"
+    />
+
+    Check the orientation of the bracket against the image below.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-assembled-dock.webp').default}
+        width="55%"
+    />
+
+4. Fit the Panda Sense Touch adapter to the I2C port on the back of Panda Touch.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-i2c-adapter.webp').default}
+        width="80%"
+    />
+
+5. Plug the cable into the Panda Sense Dock and place Panda Touch on the magnetic Panda Touch USB Dock. Panda Sense is now ready to use.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-cable-connection.webp').default}
+        width="70%"
+    />
+
+### Viewing Temperature and Humidity
+
+You can check the readings on the Panda Touch home screen and the temperature and axis movement screen. The images below show the home screen while idle, the home screen during printing, and the temperature and axis movement screen.
+
+- Printer idle
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-idle-readings.webp').default}
+        width="70%"
+    />
+
+- Print in progress
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-printing-readings.webp').default}
+        width="70%"
+    />
+
+- Temperature and axis movement screen
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-temperature-readings.webp').default}
+        width="70%"
+    />

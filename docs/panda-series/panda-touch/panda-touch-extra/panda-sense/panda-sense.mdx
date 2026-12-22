@@ -1,0 +1,135 @@
+---
+sidebar_position: 1
+description: 了解 Panda Sense 的规格和接口，安装温湿度传感器并在 Panda Touch 上查看读数。
+---
+
+# Panda Sense
+
+<ImageView
+    src={require('./img/panda-sense-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+
+## 产品简介
+
+Panda Sense 用于测量打印机内部的温度和湿度。连接传感器后，您可以在运行 V1.0.6 或更高版本固件的 Panda Touch 上查看读数。
+
+## 规格参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 传感器模块 | AHT30 |
+| 连接接口 | PH2.0 4 针 |
+| 工作电压 | 3.3 V |
+| 温度检测范围 | $-40\,^\circ\mathrm{C}$ 至 $120\,^\circ\mathrm{C}$ |
+| 温度精度 | 在 $10\,^\circ\mathrm{C}$ 至 $60\,^\circ\mathrm{C}$ 范围内为 $\pm 0.5\,^\circ\mathrm{C}$ |
+| 湿度检测范围 | 0–100% RH |
+| 湿度精度 | 在 20% RH 至 80% RH 范围内为 $\pm 3\%$ |
+| 产品尺寸 | $27.98 \times 27.95 \times 11$ mm |
+| 连接线长度 | 800 mm |
+| Panda Touch 固件版本 | V1.0.6 及以上版本 |
+
+## 产品尺寸
+
+<ImageView
+    src={require('./img/panda-sense-dimensions.webp').default}
+    width="80%"
+/>
+
+## 接口
+
+<ImageView
+    src={require('./img/panda-sense-interfaces.webp').default}
+    width="80%"
+/>
+
+## 指示灯说明
+
+绿色指示灯亮起时，表示设备已正常通电。
+
+## 安装指南
+
+### 安装准备
+
+准备下图所示的部件。请提前从 [bigtreetech/PandaSense](https://github.com/bigtreetech/PandaSense) 仓库的 [Print_Files 目录](https://github.com/bigtreetech/PandaSense/tree/master/Print_Files) 下载并打印安装支架。
+
+<ImageView
+    src={require('./img/panda-sense-installation-parts.webp').default}
+    width="80%"
+/>
+
+:::tip
+
+请确认 Panda Touch 的固件版本为 V1.0.6 或更高版本。先将 Panda Sense 磁吸固定在打印机内部，再布置连接线。
+
+:::
+
+### 安装步骤
+
+1. 使用电烙铁将热熔螺母嵌入打印好的支架。
+
+    <ImageView
+        src={require('./img/panda-sense-insert-nut.webp').default}
+        width="80%"
+    />
+
+2. 再嵌入两颗热熔螺母，用 M3 x 5 圆头螺钉将 Panda Sense Dock 固定到支架上。
+
+    <ImageView
+        src={require('./img/panda-sense-mount-dock.webp').default}
+        width="80%"
+    />
+
+3. 将装有 Panda Sense Dock 的支架固定到 Panda Touch USB Dock 上。
+
+    <ImageView
+        src={require('./img/panda-sense-attach-bracket.webp').default}
+        width="80%"
+    />
+
+    对照下图检查支架的安装方向。
+
+    <ImageView
+        src={require('./img/panda-sense-assembled-dock.webp').default}
+        width="55%"
+    />
+
+4. 将 Panda Sense Touch 安装到 Panda Touch 背面的 I2C 接口上。
+
+    <ImageView
+        src={require('./img/panda-sense-i2c-adapter.webp').default}
+        width="80%"
+    />
+
+5. 将连接线插入 Panda Sense Dock 的接口，再将 Panda Touch 吸附到 Panda Touch USB Dock 上。此时 Panda Sense 即可工作。
+
+    <ImageView
+        src={require('./img/panda-sense-cable-connection.webp').default}
+        width="70%"
+    />
+
+### 查看温度和湿度
+
+您可以在 Panda Touch 主页和温度与轴移动页面查看读数。下图分别展示打印机空闲时和打印中的主页，以及温度与轴移动页面。
+
+- 打印机空闲时
+
+    <ImageView
+        src={require('./img/panda-sense-idle-readings.webp').default}
+        width="70%"
+    />
+
+- 打印过程中
+
+    <ImageView
+        src={require('./img/panda-sense-printing-readings.webp').default}
+        width="70%"
+    />
+
+- 温度与轴移动页面
+
+    <ImageView
+        src={require('./img/panda-sense-temperature-readings.webp').default}
+        width="70%"
+    />

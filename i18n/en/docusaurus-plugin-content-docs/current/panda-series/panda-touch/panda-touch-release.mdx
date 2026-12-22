@@ -1,0 +1,141 @@
+---
+sidebar_position: 4
+description: Download and update Panda Touch firmware and review the features and fixes in each release.
+---
+
+# Panda Touch Firmware Release History
+
+## Firmware Update (OTA) {/* #ota */}
+
+### Download the Update Files
+
+Expand `Assets` on the [V1.0.8.1 release page](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1) and download both files from the same release.
+
+- **Firmware** Download `panda_touch-v1.0.8.1.bin`.
+- **Interface resources** Choose one `.img` file. For example, use `zh-CN.img` for Simplified Chinese or `en-US.img` for US English. Each language image includes the base graphics and fonts, so you do not need to install the default `.img` as well.
+
+The `Source code` archives cannot be installed as firmware. External font packages for the printing screensaver are separate from these update files.
+
+### Install and Verify
+
+:::warning
+
+Wait until printing has finished. Keep Panda Touch connected to a stable power supply and network. Do not disconnect power or restart the device manually while it is writing either file.
+
+:::
+
+1. Connect your computer or phone to the same local network as Panda Touch. On Panda Touch, open `Settings → Network` and find the IP address of the display itself.
+2. Open that IP address in a browser. Select `Update FW`, then `Choose File` and select the downloaded `.bin` file. Wait for Panda Touch to finish the update and restart automatically.
+3. Reopen the Panda Touch web interface. Select `Update File`, then `Choose File` and select the `.img` file from the same release. Wait for the device to restart again.
+4. In `Settings → General`, confirm that the firmware version is V1.0.8.1. Check that text and icons display correctly in the selected language.
+
+If the display shows `OTA is not finished yet`, follow step 3 to upload the matching `.img` file. If the page does not open after a restart, check the current IP address on the display.
+
+## Version History
+
+### [V1.0.8.1](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1)
+
+#### New Features
+
+- **A2L LAN Connection** Added support for A2L printers in LAN mode, fixed connection failures with longer serial numbers, and improved model identification and filament status displays.
+- **Object Skipping in LAN Mode** Added support for selecting and skipping objects from the home screen in LAN mode. The skipped objects and their count update based on printer feedback.
+- **Multi-Plate Printing** Open a sliced multi-plate file from the printer's memory card or a USB drive in Thumbnail View. Select a plate to print, then confirm its filament mapping and print settings. See [Multi-Plate Printing](./panda-touch-firmware.mdx#multi-plate-printing).
+- **Remaining Filament** A percentage appears below the spool when remaining filament estimation is enabled on the printer and the printer reports valid data for RFID-equipped filament. The percentage is hidden when no valid data is available.
+- **USB Drive Caching** Panda Touch can cache thumbnails, plate numbers, and filament data from the printer's memory card on a USB drive to speed up subsequent browsing and plate selection. It can also cache the images and object data needed for object skipping in LAN mode.
+- **Panda PWR V2 Integration** Added support for viewing voltage, current, power, and energy use on Panda Touch and controlling the AC, USB-A, and USB-C outputs. See [Control with Panda Touch](../module/panda-pwr-v2/panda-pwr-v2.mdx#control-with-panda-touch).
+
+#### Bug Fixes
+
+- **AMS Detection and Filament Loading** Fixed incorrect AMS unit and slot identification, incorrect active slot indicators on AMS Lite and H2 series printers, and a loading indicator that remained visible after filament data was reread.
+- **Empty Slots and Unknown Filament** Fixed unknown filament appearing as an empty slot, old filament details remaining in empty slots, and inconsistent large and small spool views. Connected AMS units with no filament now display correctly.
+- **Filament Mapping for Multi-Color and Multi-Plate Files** Fixed mapping errors in multi-color and multi-plate files so each print uses the filaments and AMS slots for the selected plate.
+- **Reprinting** Fixed filament change errors when reprinting from Print History or the home screen. Panda Touch now restores the plate number and the mappings for the AMS or external spool.
+- **Image Loading and Refresh** Fixed images from the wrong plate, stale images, persistent loading indicators, and incorrect colors or transparency on the home screen, in the file browser, and on the object skipping screen.
+- **Memory Card Status** Fixed repeated warnings and directory reads when the printer has no memory card. The file browser refreshes when a card is inserted, removed, or replaced.
+- **USB Drive Uploads** Fixed uploads from a USB drive to the printer stalling near the start or failing during transfer.
+- **Printer Management** Fixed problems with printer scanning and deletion. Tapping a card after reordering, deleting, or adding printers again now selects the correct printer. Improved manual model selection.
+- **Panda PWR Pairing** Fixed pairing confirmation issues and cases where retrying after cancellation, failure, or timeout could affect other paired devices.
+- **Screen and Button Display** Fixed incorrect button states, the home screen briefly showing Idle when printing started, and screen tearing or flashes of the previous page during navigation.
+
+#### Functional Optimizations
+
+- **Interface Fonts** Added missing symbols and Japanese characters so translated messages display correctly.
+- **AMS Humidity** Standard AMS units show humidity levels A–E. AMS 2 Pro and AMS HT show humidity as a percentage. The reading updates when you switch units and is hidden when no valid data is available.
+- **Printing Screensaver Fonts** Added support for external font packages to improve the display of Chinese and other characters in printer and file names. Packages are loaded from a USB drive. You can request font packages for other languages through [GitHub Issues](https://github.com/bigtreetech/PandaTouch/issues/new).
+- **Thumbnails** Improved home screen image recovery in LAN mode, thumbnail loading indicators and refresh behavior, and compatibility with OrcaSlicer files. A default image appears if the thumbnail is missing or fails to load.
+- **File Browsing and Printing** Reduced full-page refreshes while reading file and filament data, removed the fixed delay after USB drive uploads, and added an automatic return to the home screen after a print request is submitted successfully.
+- **Panda PWR Connection** Improved timeouts, status queries, and retries after failures. Connections and status updates after pairing are more reliable, and the IP address appears sooner.
+- **Memory Usage** Reduced memory usage when receiving and processing printer status data.
+- **Interface Display** Improved partial screen refreshes when tapping keys. The QR code and instructions for adding a device through the app are hidden by default under Settings > Network.
+- **Energy Unit** Corrected the unit for energy usage on Panda PWR to `kWh`.
+
+### [V1.0.8.0](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.0)
+
+#### Bug Fixes
+
+- **Sleep / Wake Reboot Issue** Fixed repeated reboot issues caused by sleep / wake crashes.
+- **Wake / Print Start Reboot Issue** Fixed frequent short-cycle reboot issues and reboot loops after wake or print start.
+- **OTA IMG Update Issue** Added validation to the OTA IMG update process and improved update stability.
+- **AMS2 / AMS-HT Detection Issue** Fixed AMS2 / AMS-HT search and detection logic.
+- **External Spool Loading Issue** Fixed external spool holder loading logic to ensure feed / unload operations work correctly.
+- **External Spool Refresh and AMS Slot Mapping Issue** Fixed external spool refresh and AMS slot mapping issues to ensure slot status is displayed correctly.
+- **Wi-Fi Compatibility Issue** Improved WPA2 / WPA3 Wi-Fi compatibility.
+- **Cloud Account Login Reboot Issue** Fixed a device reboot issue that could occur when logging in to a Bambu Lab cloud account.
+
+#### Functional Optimizations
+
+- **Print Wake Behavior** Optimized print wake behavior so the device stays awake while a print task is running.
+- **Firmware Warning Flow** Redesigned the firmware warning flow to make the recovery path clearer.
+- **Firmware Update Warning Prompts** Optimized warning prompts during firmware updates.
+- **AMS Interface** Redesigned the AMS interface with clearer slot layout and status display.
+- **Filament Management Interface** Refactored the filament management interface and related filament management logic.
+- **Printer / Group List View Modes** Added printer and group list view modes.
+- **Feed / Unload Operation Flow** Optimized step prompts in the feed / unload operation flow.
+- **Warning Popups** Optimized warning popups.
+- **Screen Saver Mode** Added a screen saver mode during printing to help prevent accidental operation while a print is running.
+- **File Manager Interface** Refactored the file manager interface and improved file management logic and thumbnail display logic.
+- **Notification Prompts** Updated notification prompts and added new notification message content.
+
+### [V1.0.7.3](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7.3)
+
+- Added a firmware incompatibility warning.
+
+### [V1.0.7.1](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.7.1/panda_touch-v1.0.7.1.bin)
+
+#### Bug Fixes
+
+- **Panda Sense Issue** Panda Sense temperature values occasionally fail to update.
+- **Part Skipping Unavailable** Part skipping functionality is unavailable for certain print jobs.
+- **Reprint Functionality Anomaly** Synchronized with Bambu Cloud's latest print request format (custom filaments not yet supported).
+- **AMS Printing Anomaly** Configurable AMS mapping (currently limited to AMS-1, with no support for custom filaments).
+- **FTPS thumbnails** Fixed an issue that prevented thumbnails from appearing in other directories.
+- **SD card file dates** Fixed an issue that caused the year to be missing from file dates.
+
+#### Functional Optimizations {/* #feature-enhancements */}
+
+- **Increased thumbnail size** When printing from Bambu Studio or Bambu Handy, the home screen thumbnail resolution increased from $128 \times 128$ to $280 \times 306$.
+- **Real-time printer model updates in the background** Printer models are synchronized in real-time from the cloud server.
+- **Adjusted MQTT cache** The MQTT buffer size was adjusted to 40 KB.
+
+### [V1.0.7](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7)
+
+#### Bug Fixes
+
+- **Fixed printer name synchronization issue** Real-time retrieval of printer names from the server, updating them upon change.
+- **Fixed axis direction error** Fixed incorrect Y-axis and Z-axis movement directions on the A1 and A1 mini.
+
+#### New Features
+
+- **Support for Part Skipping** Allows users to select parts to skip during printing.
+- **Support for Material Drying** Enables users to dry materials on the P1S.
+
+### [V1.0.6.3](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.6.3/panda_touch-v1.0.6.3.bin)
+
+#### Bug Fixes
+
+- **Crash during printing** Device crashes and reboots when printing from a USB drive.
+- **Crash on OTA page** Device crashes and reboots when tapping a Wi-Fi name on the OTA page.
+
+#### Feature Changes
+
+- Thumbnail loading stops during printing.

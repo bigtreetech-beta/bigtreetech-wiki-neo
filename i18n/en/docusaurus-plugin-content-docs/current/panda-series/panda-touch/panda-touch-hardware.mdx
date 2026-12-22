@@ -1,0 +1,128 @@
+---
+sidebar_position: 2
+description: Check the Panda Touch package contents, install the magnetic charging dock, connect the cable, and select a power mode.
+---
+
+# Panda Touch Hardware
+
+:::info[Panda Touch CAD Files]
+
+Download the CAD files from the [3D folder](https://github.com/bigtreetech/PandaTouch/tree/master/3D) in the [bigtreetech/PandaTouch](https://github.com/bigtreetech/PandaTouch) GitHub repository.
+
+:::
+
+## Assembly Instructions
+
+### Overview
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-rear-panel.webp').default}
+    width="70%"
+/>
+
+:::tip
+
+For portable use, move the rear switch to the battery position. If you frequently turn the printer on and off, select `DC 5V` to power Panda Touch directly from the magnetic dock. Select `OFF` to turn off Panda Touch.
+
+:::
+
+### Charging Dock
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-charging-dock.webp').default}
+    width="70%"
+/>
+
+:::tip
+
+The dock's power input has hot-swap protection. You can connect or disconnect the cable while the power is on.
+
+:::
+
+### Package Contents {/* #包装清单 */}
+
+| Item | Quantity | Illustration |
+| --- | --- | --- |
+| Panda Touch | 1 | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-display.webp').default} width="45%" /> |
+| Mounting bracket | 1 | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-bracket.webp').default} width="45%" /> |
+| Magnetic charging dock | 1 | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-charging-dock.webp').default} width="45%" /> |
+| USB-C charging cable | 1 | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-usb-c-cable.webp').default} width="45%" /> |
+| M3 x 6 screws and hex key | 4 screws and 1 hex key | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-mounting-hardware.webp').default} width="45%" /> |
+| BTT duck | 1 | <ImageView src={require('@site/docs/panda-series/panda-touch/img/panda-touch-package-duck.webp').default} width="45%" /> |
+
+### Installing Panda Touch
+
+1. Use the hex key and two M3 x 6 flat-head socket screws to secure the charging dock to the mounting bracket.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-mount-bracket.webp').default}
+        width="55%"
+    />
+
+2. Peel the protective film off the bottom of the bracket.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-remove-backing.webp').default}
+        width="55%"
+    />
+
+3. Clean the mounting surface and remove any oil or grease. Center the bracket on the printer's original display and press firmly so the entire adhesive pad makes contact. Allow 12 hours for the adhesive to bond.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-attach-bracket.webp').default}
+        width="55%"
+    />
+
+4. Place Panda Touch on the magnetic charging dock.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-attach-display.webp').default}
+        width="55%"
+    />
+
+### Wiring and Power Connection
+
+1. Remove the foam covering the printer's USB port.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-expose-usb-port.webp').default}
+        width="55%"
+    />
+
+2. Route the charging cable through the opening on the right side of the printer. Plug the USB-C end into the dock's power input.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-route-cable.webp').default}
+        width="55%"
+    />
+
+3. Plug the USB-A end into the printer's USB port and secure the cable in the clips as shown.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-secure-cable.webp').default}
+        width="65%"
+    />
+
+    :::warning
+
+    Make sure the cable is fully seated in the clips so the toolhead cannot snag it while homing.
+
+    :::
+
+4. Set the rear power switch to the position that suits how you use Panda Touch.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-power-switch.webp').default}
+        width="65%"
+    />
+
+    - **Off** In the `OFF` position, Panda Touch stays off. The battery still charges when the dock has power.
+    - **Battery power** Choose this mode if you rarely turn the printer off. USB powers the display and charges the battery while docked. When you lift the display off the dock, the battery powers it for up to 30 minutes. USB power and charging resume when you put it back. Panda Touch has no battery level indicator and is designed for brief use away from the dock.
+    - **DC power** If you frequently turn the printer on and off, select `DC 5V` to reduce battery cycles. USB powers the display directly and charges the battery. Removing the display turns it off without draining the battery. To continue using it, switch to battery power.
+
+5. Check that Panda Touch powers on, then follow the on-screen instructions to complete [initial setup](./panda-touch-firmware.mdx#first-time-connection-guide).
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-power-on.webp').default}
+        width="55%"
+    />
