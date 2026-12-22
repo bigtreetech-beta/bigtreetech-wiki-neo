@@ -191,16 +191,16 @@ USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with 
 '''
 
 [[block]]
-key = "e8cd4015a0948a00"
+key = "437aa91ef57e3f34"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -237,52 +237,52 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3"
+key = "eb8bd0f5d46af46d"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
-    {{ea5e852af17dd2f3-17ded0a37209ad5d}}
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad}}
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
-    {{ea5e852af17dd2f3-17ded0a37209ad5d}}
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad}}
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8}}
 </Tabs>
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-17ded0a37209ad5d"
+key = "eb8bd0f5d46af46d-05c727f1acdb4ce7"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-2" label="V1.2" default>
 
-    {{ea5e852af17dd2f3-17ded0a37209ad5d-3cb590ce932706db}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7-0bf7c58e970b3202}}
 
-    {{ea5e852af17dd2f3-17ded0a37209ad5d-b0f872cc07429612}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7-b0f872cc07429612}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-2" label="V1.2" default>
 
-    {{ea5e852af17dd2f3-17ded0a37209ad5d-3cb590ce932706db}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7-0bf7c58e970b3202}}
 
-    {{ea5e852af17dd2f3-17ded0a37209ad5d-b0f872cc07429612}}
+    {{eb8bd0f5d46af46d-05c727f1acdb4ce7-b0f872cc07429612}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-17ded0a37209ad5d-3cb590ce932706db"
+key = "eb8bd0f5d46af46d-05c727f1acdb4ce7-0bf7c58e970b3202"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2_PB2_PB11_PB10
@@ -310,7 +310,7 @@ run_current: 0.650
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2_PB2_PB11_PB10
@@ -339,7 +339,7 @@ run_current: 0.650
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-17ded0a37209ad5d-b0f872cc07429612"
+key = "eb8bd0f5d46af46d-05c727f1acdb4ce7-b0f872cc07429612"
 type = "paragraph"
 origin = '''
 [sample-bigtreetech-ebb-canbus-v1.2.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20CAN%20V1.1%20and%20V1.2%20%28STM32G0B1%29/sample-bigtreetech-ebb-canbus-v1.2.cfg)
@@ -349,33 +349,33 @@ translate = '''
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-5f317ad75c96c6ad"
+key = "eb8bd0f5d46af46d-2508fdc122deb4fe"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad-0bcb756b80c24eb7}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe-f02f4cf641caf7c7}}
 
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad-6742a408a17a4c6a}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe-6742a408a17a4c6a}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad-0bcb756b80c24eb7}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe-f02f4cf641caf7c7}}
 
-    {{ea5e852af17dd2f3-5f317ad75c96c6ad-6742a408a17a4c6a}}
+    {{eb8bd0f5d46af46d-2508fdc122deb4fe-6742a408a17a4c6a}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-5f317ad75c96c6ad-0bcb756b80c24eb7"
+key = "eb8bd0f5d46af46d-2508fdc122deb4fe-f02f4cf641caf7c7"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2_PB2_PB11_PB10
@@ -403,7 +403,7 @@ run_current: 0.650
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2_PB2_PB11_PB10
@@ -432,7 +432,7 @@ run_current: 0.650
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-5f317ad75c96c6ad-6742a408a17a4c6a"
+key = "eb8bd0f5d46af46d-2508fdc122deb4fe-6742a408a17a4c6a"
 type = "paragraph"
 origin = '''
 [sample-bigtreetech-ebb-canbus-v1.1.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20CAN%20V1.1%20and%20V1.2%20%28STM32G0B1%29/sample-bigtreetech-ebb-canbus-v1.1.cfg)
@@ -442,33 +442,33 @@ translate = '''
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-ea0eb61d53cc3c87"
+key = "eb8bd0f5d46af46d-141e50ca83c342a8"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-0" label="V1.0">
 
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87-09c846931761d3ae}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8-1207df92c46c44b8}}
 
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87-2f5aa0b70ed09313}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8-2f5aa0b70ed09313}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-0" label="V1.0">
 
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87-09c846931761d3ae}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8-1207df92c46c44b8}}
 
-    {{ea5e852af17dd2f3-ea0eb61d53cc3c87-2f5aa0b70ed09313}}
+    {{eb8bd0f5d46af46d-141e50ca83c342a8-2f5aa0b70ed09313}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-ea0eb61d53cc3c87-09c846931761d3ae"
+key = "eb8bd0f5d46af46d-141e50ca83c342a8-1207df92c46c44b8"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2
@@ -496,7 +496,7 @@ run_current: 0.650
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [adxl345]
 cs_pin: EBBCan:PB12
 spi_bus: spi2
@@ -525,7 +525,7 @@ run_current: 0.650
 '''
 
 [[block]]
-key = "ea5e852af17dd2f3-ea0eb61d53cc3c87-2f5aa0b70ed09313"
+key = "eb8bd0f5d46af46d-141e50ca83c342a8-2f5aa0b70ed09313"
 type = "paragraph"
 origin = '''
 [sample-bigtreetech-ebb-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20CAN%20V1.0%20%28STM32F072%29/sample-bigtreetech-ebb-canbus-v1.0.cfg)
@@ -555,16 +555,16 @@ For TH0, set `pullup_resistor` for the actual jumper position. For example, with
 '''
 
 [[block]]
-key = "87ac348aa22397a1"
+key = "52da9c7f12e38e91"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
@@ -581,48 +581,48 @@ For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` s
 '''
 
 [[block]]
-key = "20cec50c9ca0234d"
+key = "a7cbc6f4e823bfbb"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
-    {{20cec50c9ca0234d-b9a88ad4c6a68b97}}
-    {{20cec50c9ca0234d-8f83cc62e63bfbf6}}
-    {{20cec50c9ca0234d-50ae62cdbcfdbf04}}
+    {{a7cbc6f4e823bfbb-449e826b28f4d245}}
+    {{a7cbc6f4e823bfbb-dab4ba4553fa9d1d}}
+    {{a7cbc6f4e823bfbb-c711281bf465b077}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="ebb-42-gen1-pins" queryString="revision">
-    {{20cec50c9ca0234d-b9a88ad4c6a68b97}}
-    {{20cec50c9ca0234d-8f83cc62e63bfbf6}}
-    {{20cec50c9ca0234d-50ae62cdbcfdbf04}}
+    {{a7cbc6f4e823bfbb-449e826b28f4d245}}
+    {{a7cbc6f4e823bfbb-dab4ba4553fa9d1d}}
+    {{a7cbc6f4e823bfbb-c711281bf465b077}}
 </Tabs>
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-b9a88ad4c6a68b97"
+key = "a7cbc6f4e823bfbb-449e826b28f4d245"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-2" label="V1.2" default>
 
-    {{20cec50c9ca0234d-b9a88ad4c6a68b97-b07e2247453b8bec}}
+    {{a7cbc6f4e823bfbb-449e826b28f4d245-53aff205efe3bf63}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-2" label="V1.2" default>
 
-    {{20cec50c9ca0234d-b9a88ad4c6a68b97-b07e2247453b8bec}}
+    {{a7cbc6f4e823bfbb-449e826b28f4d245-53aff205efe3bf63}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-b9a88ad4c6a68b97-b07e2247453b8bec"
+key = "a7cbc6f4e823bfbb-449e826b28f4d245-53aff205efe3bf63"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1
@@ -632,7 +632,7 @@ rtd_num_of_wires: 2
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1
@@ -643,29 +643,29 @@ rtd_num_of_wires: 2
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-8f83cc62e63bfbf6"
+key = "a7cbc6f4e823bfbb-dab4ba4553fa9d1d"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{20cec50c9ca0234d-8f83cc62e63bfbf6-b07e2247453b8bec}}
+    {{a7cbc6f4e823bfbb-dab4ba4553fa9d1d-53aff205efe3bf63}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{20cec50c9ca0234d-8f83cc62e63bfbf6-b07e2247453b8bec}}
+    {{a7cbc6f4e823bfbb-dab4ba4553fa9d1d-53aff205efe3bf63}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-8f83cc62e63bfbf6-b07e2247453b8bec"
+key = "a7cbc6f4e823bfbb-dab4ba4553fa9d1d-53aff205efe3bf63"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1
@@ -675,7 +675,7 @@ rtd_num_of_wires: 2
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1
@@ -686,29 +686,29 @@ rtd_num_of_wires: 2
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-50ae62cdbcfdbf04"
+key = "a7cbc6f4e823bfbb-c711281bf465b077"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-0" label="V1.0">
 
-    {{20cec50c9ca0234d-50ae62cdbcfdbf04-0ee03ba2708c746e}}
+    {{a7cbc6f4e823bfbb-c711281bf465b077-5d6d8c7253ff85e9}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-0" label="V1.0">
 
-    {{20cec50c9ca0234d-50ae62cdbcfdbf04-0ee03ba2708c746e}}
+    {{a7cbc6f4e823bfbb-c711281bf465b077-5d6d8c7253ff85e9}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "20cec50c9ca0234d-50ae62cdbcfdbf04-0ee03ba2708c746e"
+key = "a7cbc6f4e823bfbb-c711281bf465b077-5d6d8c7253ff85e9"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA15
 spi_bus: spi1a
@@ -718,7 +718,7 @@ rtd_num_of_wires: 2
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA15
 spi_bus: spi1a

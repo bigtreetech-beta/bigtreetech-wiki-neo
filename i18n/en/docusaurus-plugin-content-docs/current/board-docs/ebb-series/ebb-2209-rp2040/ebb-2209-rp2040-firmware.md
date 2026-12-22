@@ -16,7 +16,7 @@ Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace 
 - CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
 - USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -27,7 +27,7 @@ The examples below show pin assignments. Merge settings into existing sections w
 
 The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:gpio28
@@ -68,7 +68,7 @@ For TH0, use `gpio27` with the appropriate `sensor_type`. For a PT1000 use `sens
 
 For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-2209-rp2040-hardware.md#max31865).
 
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:gpio9
 spi_software_sclk_pin: EBBCan:gpio10

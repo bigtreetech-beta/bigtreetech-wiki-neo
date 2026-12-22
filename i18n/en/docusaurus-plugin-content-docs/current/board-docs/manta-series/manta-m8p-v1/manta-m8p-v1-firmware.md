@@ -58,7 +58,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         <details>
             <summary>View the full printer.cfg example</summary>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; This file contains common pin mappings for the BIGTREETECH Manta M8P V1.1
         ; To use this config, the firmware should be compiled for the
         ; STM32G0B1 with a "8KiB bootloader" and USB communication.
@@ -389,7 +389,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         <details>
             <summary>View the full printer.cfg example</summary>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; This file contains common pin mappings for the BIGTREETECH Manta M8P
         ; To use this config, the firmware should be compiled for the
         ; STM32G0B1 with a "8KiB bootloader" and USB communication.
@@ -715,7 +715,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 
 The example uses `PC4` for chip select on V1.1. On V1.0, change `cs_pin` to `PB15`.
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [adxl345]
 cs_pin: PC4
 spi_bus: spi1

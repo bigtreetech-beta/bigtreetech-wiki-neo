@@ -213,7 +213,7 @@ python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u 
 
 Eddy 和 Eddy Duo 通过 USB 连接时，用查询到的完整路径替换以下示例中的串口路径。
 
-```ini
+```klipper_cfg
 [mcu eddy]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
 restart_method: command
@@ -237,7 +237,7 @@ horizontal_move_z: 2
 
 Eddy Duo 使用 CAN 时，将 `YOUR_UUID` 替换为探头的 UUID。同一探头只配置一种通信方式。
 
-```ini
+```klipper_cfg
 [mcu eddy]
 canbus_uuid: YOUR_UUID
 
@@ -260,7 +260,7 @@ horizontal_move_z: 2
 
 Eddy Coil 通过工具板通信，无需单独配置探头 MCU 或温度补偿。下例使用 EBB36 V1.2 或 EBB42 V1.2 的 I2C 接口。如果工具板的配置段为 `[mcu EBBCan]`，则 `i2c_mcu` 填写 `EBBCan`。
 
-```ini
+```klipper_cfg
 [probe_eddy_current btt_eddy]
 sensor_type: ldc1612
 i2c_mcu: EBBCan
@@ -282,7 +282,7 @@ descend_z: 0.5
 
 Eddy 和 Eddy Duo 可添加以下配置来显示 RP2040 内部温度。`btt_eddy_mcu` 显示芯片温度，`btt_eddy` 显示用于温度补偿的线圈温度。Eddy Coil 请跳过。
 
-```ini
+```klipper_cfg
 [temperature_sensor btt_eddy_mcu]
 sensor_type: temperature_mcu
 sensor_mcu: eddy

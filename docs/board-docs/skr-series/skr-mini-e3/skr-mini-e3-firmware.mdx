@@ -106,7 +106,7 @@ V3.0 和 V3.0.1 的主控，引导程序偏移量和加热引脚不同。两版�
         2. 在上位机启用对应的硬件串口并关闭该串口的登录控制台。以运行 Raspberry Pi OS 的树莓派 3 或 4 为例，执行 `sudo raspi-config`，选择 `Interface Options` 下的 `Serial Port`。登录控制台选 `No`，串口硬件选 `Yes`，然后重启。
         3. 执行 `ls -l /dev/serial0` 确认串口映射。若 `/dev/serial0` 对应接线使用的串口，在 `printer.cfg` 中更新已有的 `[mcu]`，保存后重启 Klipper。其他上位机请使用实际串口路径。
 
-        ```ini
+        ```klipper_cfg
         [mcu]
         serial: /dev/serial0
         restart_method: command

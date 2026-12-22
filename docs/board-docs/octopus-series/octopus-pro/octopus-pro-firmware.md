@@ -47,7 +47,7 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
 <Tabs groupId="octopus-pro-board" queryString="board">
     <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; Driver0
         [stepper_x]
         step_pin: PF13
@@ -147,7 +147,7 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; Driver0
         [stepper_x]
         step_pin: PF13
@@ -249,7 +249,7 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
 
 #### 耗材传感器
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [filament_switch_sensor material_0]
 switch_pin: PG12
 
@@ -265,7 +265,7 @@ switch_pin: PG15
 
 #### 热床
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [heater_bed]
 heater_pin: PA1
 sensor_pin: PF3 # TB
@@ -277,7 +277,7 @@ max_temp: 130
 
 #### 风扇
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [fan]
 pin: PA8
 
@@ -299,7 +299,7 @@ pin: PA8
 
 #### 驱动配置
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 ;[tmc2209 stepper_x]
 ;uart_pin: PC4
 ;#diag_pin: PG6

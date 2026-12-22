@@ -213,7 +213,7 @@ Choose the tab that matches your wiring. Replace the example `x_offset` and `y_o
 
 For Eddy or Eddy Duo over USB, replace the example serial path below with the full path you recorded.
 
-```ini
+```klipper_cfg
 [mcu eddy]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_EXAMPLE-if00
 restart_method: command
@@ -237,7 +237,7 @@ horizontal_move_z: 2
 
 For Eddy Duo over CAN, replace `YOUR_UUID` with the probe UUID. Configure only one interface per probe.
 
-```ini
+```klipper_cfg
 [mcu eddy]
 canbus_uuid: YOUR_UUID
 
@@ -260,7 +260,7 @@ horizontal_move_z: 2
 
 Eddy Coil uses the toolboard MCU and needs no separate probe MCU or temperature compensation section. This example uses the I2C port on EBB36 V1.2 or EBB42 V1.2. For a toolboard defined as `[mcu EBBCan]`, set `i2c_mcu` to `EBBCan`.
 
-```ini
+```klipper_cfg
 [probe_eddy_current btt_eddy]
 sensor_type: ldc1612
 i2c_mcu: EBBCan
@@ -282,7 +282,7 @@ descend_z: 0.5
 
 On Eddy and Eddy Duo, add the following section to display the internal RP2040 temperature. The `btt_eddy_mcu` reading is the chip temperature, while `btt_eddy` is the coil temperature used for drift compensation. Skip this section for Eddy Coil.
 
-```ini
+```klipper_cfg
 [temperature_sensor btt_eddy_mcu]
 sensor_type: temperature_mcu
 sensor_mcu: eddy

@@ -99,16 +99,16 @@ USB: Run `ls /dev/serial/by-id/` to identify the serial device.
 '''
 
 [[block]]
-key = "c5674f93773b091c"
+key = "e270b7c01268c87a"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
 ```
@@ -147,16 +147,16 @@ CAN: Follow the [CAN bus guide](../ebb-can.mdx#can0) to set up `can0` and find t
 '''
 
 [[block]]
-key = "ca64359e00b87830"
+key = "ca959fdfec33bb8d"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 canbus_uuid: 11aa22bb33cc
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -205,10 +205,10 @@ The excerpts below cover pins and sensor settings only. Merge them into the exis
 '''
 
 [[block]]
-key = "a4db727a41b6b9f3"
+key = "9a1ffd0ed6744895"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB36]
 sensor_type: Generic 3950
 sensor_pin: EBB:PA0
@@ -238,7 +238,7 @@ pin: EBB:PA5
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB36]
 sensor_type: Generic 3950
 sensor_pin: EBB:PA0

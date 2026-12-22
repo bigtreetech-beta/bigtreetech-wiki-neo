@@ -37,7 +37,7 @@ ls /dev/serial/by-id/*
 
 按[接线图](./manta-m4p-hardware.md#adxl345)将传感器接到 M4P 的 SPI 接口。在 `printer.cfg` 中添加或更新以下配置。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [adxl345]
 cs_pin: PD9
 spi_bus: spi1

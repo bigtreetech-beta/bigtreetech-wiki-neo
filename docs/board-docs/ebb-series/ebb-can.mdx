@@ -48,7 +48,7 @@ $HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
 
 找到 `Application: Klipper` 对应的 `canbus_uuid`，将下面的示例值替换为实际值，写入 `printer.cfg`。如果配置文件中已有该 MCU，请修改原配置段，不要重复添加。
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```

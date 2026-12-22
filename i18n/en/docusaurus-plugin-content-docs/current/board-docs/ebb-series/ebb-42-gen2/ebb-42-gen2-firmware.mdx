@@ -15,14 +15,14 @@ Use `[mcu EBB]` in `printer.cfg`. Keep only one of the following options and rep
 
 - USB: Run `ls /dev/serial/by-id/` to identify the serial device.
 
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
 ```
 
 - CAN: Follow the [CAN bus guide](../ebb-can.mdx#can0) to set up `can0` and find the UUID.
 
-```ini
+```klipper_cfg
 [mcu EBB]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -36,7 +36,7 @@ Official example:
 
 The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB42]
 sensor_type: Generic 3950
 sensor_pin: EBB:PA0

@@ -11,7 +11,7 @@ description: 配置 Nebula 挤出机的减速比和灯光，测试耗材检测�
 
 更新 `printer.cfg` 中已有的 `[extruder]`，保留原有引脚和温控设置。以下示例使用独立的减速比，$51.75 / 11.25 = 4.6$。如果同时设置 `gear_ratio`，请勿再将 `rotation_distance` 设为 `4.6`。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [extruder]
 rotation_distance: 51.75
 gear_ratio: 11.25:1
@@ -53,7 +53,7 @@ max_extrude_only_distance: 200.0
 
 将以下配置添加到 `printer.cfg`。执行 `RESTART` 后，两颗灯应亮白光。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [neopixel nebula_neopixel]
 pin: EBBCan:PD3
 chain_count: 2
@@ -79,7 +79,7 @@ initial_BLUE: 1.0
 
 :::
 
-```ini title="nebula.cfg"
+```klipper_cfg title="nebula.cfg"
 [gcode_macro _NEBULA_VARIABLE]
 
 variable_unload_purge_distance: 35   # (mm) purge a distance before unload to clean filament

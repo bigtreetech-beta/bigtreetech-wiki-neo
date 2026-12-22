@@ -106,7 +106,7 @@ In these Klipper examples, `!` inverts the signal and `^` enables the pull-up. C
         2. Enable the hardware UART on the host and disable its serial login console. On a Raspberry Pi 3 or 4 running Raspberry Pi OS, run `sudo raspi-config` and select `Serial Port` under `Interface Options`. Select `No` for the login console and `Yes` for the serial hardware, then reboot.
         3. Run `ls -l /dev/serial0` to check the UART mapping. If `/dev/serial0` is the port you wired, update the existing `[mcu]` section in `printer.cfg` as shown. Save and restart Klipper. On other hosts, use the actual UART device path.
 
-        ```ini
+        ```klipper_cfg
         [mcu]
         serial: /dev/serial0
         restart_method: command

@@ -221,16 +221,16 @@ Replace the path below with the actual toolboard path in `printer.cfg`. Update t
 '''
 
 [[block]]
-key = "5bf44597d37caa38"
+key = "4a1d79740152be2b"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
 ```
@@ -329,10 +329,10 @@ The excerpts below cover pins and sensor settings only. Merge them into the exis
 '''
 
 [[block]]
-key = "957e16d911ac458e"
+key = "a8e41b2aeb73847b"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBB:gpio27
@@ -368,7 +368,7 @@ tachometer_pin: EBB:gpio12
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBB:gpio27

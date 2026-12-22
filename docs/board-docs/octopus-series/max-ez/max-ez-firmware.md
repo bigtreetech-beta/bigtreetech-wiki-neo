@@ -19,7 +19,7 @@ USB 串口连接时，删除 `canbus_uuid` 行，取消 `serial` 行的注释并
 
 使用 PT1000 时，先按硬件页设置对应跳线，再将该通道设为 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
 ; serial: /dev/serial/by-id/usb-Klipper_Klipper_firmware_12345-if00

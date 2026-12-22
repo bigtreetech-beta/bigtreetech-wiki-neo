@@ -23,7 +23,7 @@ Configure `[mcu EBBCan]` in `printer.cfg`. Choose either CAN or USB and replace 
 - CAN: Follow [CAN setup](../ebb-can.mdx) to configure `can0` and find the toolboard UUID.
 - USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with `serial: /dev/serial/by-id/...`.
 
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -34,7 +34,7 @@ The examples below show pin assignments. Merge settings into existing sections w
 
 The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:PA2
@@ -70,7 +70,7 @@ Enable only the section matching the driver on your board. SB2240 and ADXL345 sh
 <Tabs groupId="ebb-sb-driver">
     <TabItem value="sb2240" label="SB2240" default>
 
-        ```ini
+        ```klipper_cfg
         [tmc2240 extruder]
         cs_pin: EBBCan:PA15
         spi_bus: spi2_PB2_PB11_PB10
@@ -81,7 +81,7 @@ Enable only the section matching the driver on your board. SB2240 and ADXL345 sh
     </TabItem>
     <TabItem value="sb2209" label="SB2209">
 
-        ```ini
+        ```klipper_cfg
         [tmc2209 extruder]
         uart_pin: EBBCan:PA15
         run_current: 0.650
@@ -94,14 +94,14 @@ Enable only the section matching the driver on your board. SB2240 and ADXL345 sh
 
 For TH0, set `pullup_resistor` for the actual jumper position. For example, with a PT1000 and a $2.2\,\mathrm{k\Omega}$ pull-up, keep the TH0 pin for the board revision and set these options in `[extruder]`.
 
-```ini
+```klipper_cfg
 sensor_type: PT1000
 pullup_resistor: 2200
 ```
 
 For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-sb2240-2209-can-hardware.mdx#max31865).
 
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:PA4
 spi_bus: spi1

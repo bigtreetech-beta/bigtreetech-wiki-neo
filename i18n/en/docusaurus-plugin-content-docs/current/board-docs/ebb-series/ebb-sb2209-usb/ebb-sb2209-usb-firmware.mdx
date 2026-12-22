@@ -40,7 +40,7 @@ ls /dev/serial/by-id/
 
 Replace the path below with the actual toolboard path in `printer.cfg`. Update the existing `[mcu EBB]` section if present.
 
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_rp2040_4550357128922FC8-if00
 ```
@@ -67,7 +67,7 @@ Official example:
 
 The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBB:gpio27

@@ -122,12 +122,12 @@ CAN 用户可在上位机执行 `~/klippy-env/bin/python ~/klipper/scripts/canbu
 
 在 `printer.cfg` 中只添加与连接方式对应的一段配置，替换示例中的设备路径或 UUID。
 
-```ini title="USB"
+```klipper_cfg title="USB"
 [mcu MMB]
 serial: /dev/serial/by-id/REPLACE_WITH_MMB_ID
 ```
 
-```ini title="CAN"
+```klipper_cfg title="CAN"
 [mcu MMB]
 canbus_uuid: YOUR_UUID
 ```

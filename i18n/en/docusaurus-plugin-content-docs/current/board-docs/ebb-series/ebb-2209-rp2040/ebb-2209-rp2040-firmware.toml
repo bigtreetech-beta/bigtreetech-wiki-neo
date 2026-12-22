@@ -122,16 +122,16 @@ USB: Run `ls /dev/serial/by-id/` and replace the `canbus_uuid:` line below with 
 '''
 
 [[block]]
-key = "e8cd4015a0948a00"
+key = "437aa91ef57e3f34"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [mcu EBBCan]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -168,10 +168,10 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
 '''
 
 [[block]]
-key = "d828ace5ee210619"
+key = "2bdd348900d4cf44"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:gpio28
@@ -205,7 +205,7 @@ run_current: 0.650
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 [temperature_sensor EBB_NTC]
 sensor_type: Generic 3950
 sensor_pin: EBBCan:gpio28
@@ -280,10 +280,10 @@ For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` s
 '''
 
 [[block]]
-key = "4f038b0e8be56427"
+key = "81667403c4ff5d95"
 type = "code"
 origin = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:gpio9
 spi_software_sclk_pin: EBBCan:gpio10
@@ -295,7 +295,7 @@ rtd_num_of_wires: 2
 ```
 '''
 translate = '''
-```ini
+```klipper_cfg
 sensor_type: MAX31865
 sensor_pin: EBBCan:gpio9
 spi_software_sclk_pin: EBBCan:gpio10

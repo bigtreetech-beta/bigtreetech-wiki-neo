@@ -15,14 +15,14 @@ description: EBB42 GEN2 的 Klipper 连接和引脚配置
 
 - USB：执行 `ls /dev/serial/by-id/` 查找串口。
 
-```ini
+```klipper_cfg
 [mcu EBB]
 serial: /dev/serial/by-id/usb-Klipper_stm32g0b1xx_123456789ABC-if00
 ```
 
 - CAN：按 [CAN 总线配置](../ebb-can.mdx#can0) 设置 `can0` 并查询 UUID。
 
-```ini
+```klipper_cfg
 [mcu EBB]
 canbus_uuid: 11aa22bb33cc
 ```
@@ -36,7 +36,7 @@ canbus_uuid: 11aa22bb33cc
 
 下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
 
-```ini
+```klipper_cfg
 [temperature_sensor EBB42]
 sensor_type: Generic 3950
 sensor_pin: EBB:PA0

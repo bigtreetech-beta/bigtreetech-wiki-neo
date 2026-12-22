@@ -1,6 +1,7 @@
 import siteConfig from '@generated/docusaurus.config';
 import type * as PrismNamespace from 'prismjs';
 import type {Optional} from 'utility-types';
+import klipperConfig from './prism-klipper-config';
 
 export default function prismIncludeLanguages(
   PrismObject: typeof PrismNamespace,
@@ -20,20 +21,22 @@ export default function prismIncludeLanguages(
   const PrismBefore = globalThis.Prism;
   globalThis.Prism = PrismObject;
 
-  additionalLanguages.forEach((lang) => {
-    if (lang === 'php') {
-      // eslint-disable-next-line global-require
-      require('prismjs/components/prism-markup-templating.js');
+  try {
+    additionalLanguages.forEach((lang) => {
+      if (lang === 'php') {
+        // eslint-disable-next-line global-require
+        require('prismjs/components/prism-markup-templating.js');
+      }
+      // eslint-disable-next-line global-require, import/no-dynamic-require
+      require(`prismjs/components/prism-${lang}`);
+    });
+
+    PrismObject.languages.klipper_cfg = klipperConfig;
+  } finally {
+    if (typeof PrismBefore === 'undefined') {
+      delete (globalThis as Optional<typeof globalThis, 'Prism'>).Prism;
+    } else {
+      globalThis.Prism = PrismBefore;
     }
-    // eslint-disable-next-line global-require, import/no-dynamic-require
-    require(`prismjs/components/prism-${lang}`);
-  });
-
-  require('./prism-klipper-config.ts');
-
-  // Clean up and eventually restore former globalThis.Prism object (if any)
-  delete (globalThis as Optional<typeof globalThis, 'Prism'>).Prism;
-  if (typeof PrismBefore !== 'undefined') {
-    globalThis.Prism = PrismObject;
   }
 }

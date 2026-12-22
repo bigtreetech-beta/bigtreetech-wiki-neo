@@ -209,7 +209,7 @@ Automatic Loading or Unloading Filament via Custom Macros
 
 - Upload and add it to printer.cfg.
 
-    ```systemd title="printer.cfg"
+    ```klipper_cfg title="printer.cfg"
     [include feeder.cfg]
     ```
 

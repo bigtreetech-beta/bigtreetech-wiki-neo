@@ -47,7 +47,7 @@ Use these pin assignments as examples. Merge only the sections you need without 
 <Tabs groupId="octopus-pro-board" queryString="board">
     <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; Driver0
         [stepper_x]
         step_pin: PF13
@@ -147,7 +147,7 @@ Use these pin assignments as examples. Merge only the sections you need without 
     </TabItem>
     <TabItem value="v1-1" label="V1.1">
 
-        ```ini title="printer.cfg"
+        ```klipper_cfg title="printer.cfg"
         ; Driver0
         [stepper_x]
         step_pin: PF13
@@ -249,7 +249,7 @@ Use these pin assignments as examples. Merge only the sections you need without 
 
 #### Filament sensors {/* #consumables-sensors */}
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [filament_switch_sensor material_0]
 switch_pin: PG12
 
@@ -265,7 +265,7 @@ switch_pin: PG15
 
 #### Heated bed
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [heater_bed]
 heater_pin: PA1
 sensor_pin: PF3 # TB
@@ -277,7 +277,7 @@ max_temp: 130
 
 #### Fans {/* #fan */}
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 [fan]
 pin: PA8
 
@@ -299,7 +299,7 @@ pin: PA8
 
 #### Stepper drivers {/* #drive-configuration */}
 
-```ini title="printer.cfg"
+```klipper_cfg title="printer.cfg"
 ;[tmc2209 stepper_x]
 ;uart_pin: PC4
 ;#diag_pin: PG6
