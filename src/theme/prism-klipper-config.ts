@@ -1,6 +1,21 @@
 // Match a whole setting before tokenizing its value. Identifiers such as
 // i2c_bus and usb-Klipper_rp2040 contain digits that aren't numbers or pins.
 export default {
+  // [board_pins] maps several aliases per line, sometimes across blank
+  // lines and comments. Keep these rules local to the aliases setting.
+  aliases: {
+    pattern: /^[ \t]*aliases(?:_\w+)?[ \t]*[:=].*(?:\r?\n(?:[ \t]+\w+[ \t]*=.*|[ \t]*[;#].*|[ \t]*$))*/im,
+    alias: 'klipper_section_config',
+    inside: {
+      comment: /[;#].*/,
+      variable: /^[ \t]*aliases(?:_\w+)?(?=[ \t]*[:=])|\b\w+(?=[ \t]*=)/i,
+      constant: /<[\w-]+>/,
+      klipper_pin: {
+        pattern: /(=[ \t]*)[\w.]+(?=[\s,]|$)/,
+        lookbehind: true,
+      },
+    },
+  },
   comment: /[;#].*/,
   section: {
     pattern: /^[ \t]*\[[^\]\r\n]+\]/m,

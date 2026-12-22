@@ -34,6 +34,29 @@ test('keeps serial paths, bus names and MCU-qualified pins intact', () => {
   assert.equal(result.klipper_num, undefined);
 });
 
+test('highlights each board pin alias without treating reserved labels as pins', () => {
+  const result = tokens([
+    '[board_pins]',
+    'aliases:',
+    '    ; EXP1 header',
+    '    EXP1_1=PE9, EXP1_2=PE10, # IGNORE=PA0',
+    '    EXP1_9=<GND>, EXP1_10=<5V>,',
+    '',
+    '    EXP2_1 = PB14, EXP2_2 = PB13',
+    'aliases_aux: LED=gpio9, SPARE=<NC>',
+    '[mcu]',
+    'serial: /dev/serial0',
+    'name: OTHER=PA1',
+  ].join('\r\n'));
+  assert.deepEqual(result.variable, [
+    'aliases', 'EXP1_1', 'EXP1_2', 'EXP1_9', 'EXP1_10', 'EXP2_1', 'EXP2_2',
+    'aliases_aux', 'LED', 'SPARE', 'serial', 'name',
+  ]);
+  assert.deepEqual(result.klipper_pin, ['PE9', 'PE10', 'PB14', 'PB13', 'gpio9']);
+  assert.deepEqual(result.constant, ['<GND>', '<5V>', '<NC>']);
+  assert.deepEqual(result.serial, ['/dev/serial0']);
+});
+
 test('recognizes UUIDs, sensor names and scalar values only in context', () => {
   const result = tokens([
     'canbus_uuid: ABCdef123456',

@@ -10,6 +10,7 @@ on:
       - 'i18n/**'
       - 'blog/**'
       - 'src/**'
+      - 'test/**'
       - 'static/**'
       - '.github/workflows/**'
       - 'docusaurus.config.ts'
@@ -44,6 +45,8 @@ jobs:
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
 
-      # build 
-    - name: build wiki 
+    - name: Test Klipper syntax highlighting
+      run: node --test test/prism-klipper-config.test.cjs
+
+    - name: build wiki
       run: pnpm build
