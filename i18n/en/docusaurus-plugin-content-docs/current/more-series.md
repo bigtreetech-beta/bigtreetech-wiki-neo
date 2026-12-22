@@ -1,3 +1,9 @@
+---
+displayed_sidebar: moreSidebar
+---
+
 # More Series
 
-No other series are listed here yet.
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
