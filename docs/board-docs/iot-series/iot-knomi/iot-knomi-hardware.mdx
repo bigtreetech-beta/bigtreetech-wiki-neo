@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+description: 识别电源接口，在 StealthBurner 上安装第一代 KNOMI
+---
+
+# KNOMI 硬件功能
+
+## 接口与接线
+
+:::warning
+
+接线前断电。MX1.25 电源座支持 DC 5–24 V，USB-C 输入为 DC 5 V。按板上的正负极标记接线，通电前检查有无反接或短路。
+
+:::
+
+新版电源座为立式，接线时以实物丝印为准。
+
+<ImageView src={require('./img/iot-knomi-ports.webp').default} width="85%"/>
+
+## 准备打印件
+
+在 [KNOMI 1 打印件目录](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Customized%20Printed%20Parts) 下载并打印前盖和安装底板。底板用卡扣固定，重复拆装会磨损，可多打印几件备用。
+
+<ImageView src={require('./img/iot-knomi-packing-list.webp').default} width="80%"/>
+
+## 安装到 StealthBurner
+
+建议先完成[配网](./iot-knomi-firmware.mdx)，再断电安装。
+
+1. 将电源线穿过前盖上的槽口。装入其他部件后会难以穿线。
+2. 按正负极接好电源线，先将 Wi-Fi 天线一侧斜着放入槽口，再将屏幕压入至表面齐平。
+
+    <ImageView src={require('./img/iot-knomi-cable-route.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-power-plug.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-mounting-plate.webp').default} width="85%"/>
+
+3. 用安装底板卡紧屏幕，装回涡轮风扇。使用 EBB SB0000 CAN 等工具板时，再安装工具板。
+4. 将电源线沿线槽引到风扇背面，接到符合输入要求的电源和 GND。没有工具板时将线引出，接主板或外部电源。
+
+    <ImageView src={require('./img/iot-knomi-blower.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-power-route.webp').default} width="85%"/>
+
+5. 装好 LED 和轴流风扇等部件，检查线缆未被夹住，确认供电极性后通电。
+
+    <ImageView src={require('./img/iot-knomi-assembly.webp').default} width="85%"/>
+
+## 散热对比
+
+定制前盖保留原风扇位置，在顶部增加环形通风口。原厂对比测试中，装有 KNOMI 的 StealthBurner 与原版的风速和声能级接近。
+
+<ImageView src={require('./img/iot-knomi-airflow-test.webp').default} width="85%"/>

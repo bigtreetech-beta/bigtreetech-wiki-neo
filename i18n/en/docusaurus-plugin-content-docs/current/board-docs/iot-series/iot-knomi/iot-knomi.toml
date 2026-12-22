@@ -1,0 +1,229 @@
+[metadata]
+
+[[block]]
+key = "4978dbc42ad5db5e"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 通过 Wi-Fi 查看 Klipper 打印机的温度和打印进度
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Monitor temperatures and print progress on a Klipper printer over Wi-Fi
+---
+'''
+
+[[block]]
+key = "7622bd3e4ff12516"
+type = "heading"
+origin = '''
+# KNOMI
+'''
+translate = '''
+# KNOMI
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "c251a2f7be17d29a"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table">
+
+{{c251a2f7be17d29a-cec57f0be493ccdd}}
+
+{{c251a2f7be17d29a-9c3aaedc83e362c7}}
+
+{{c251a2f7be17d29a-8eb4ccb765752053}}
+
+</div>
+'''
+translate = '''
+<div className="div-table">
+
+{{c251a2f7be17d29a-cec57f0be493ccdd}}
+
+{{c251a2f7be17d29a-9c3aaedc83e362c7}}
+
+{{c251a2f7be17d29a-8eb4ccb765752053}}
+
+</div>
+'''
+
+[[block]]
+key = "c251a2f7be17d29a-cec57f0be493ccdd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-title.webp').default} width="38%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-title.webp').default} width="38%" class="right-image"/>
+'''
+
+[[block]]
+key = "c251a2f7be17d29a-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "c251a2f7be17d29a-8eb4ccb765752053"
+type = "paragraph"
+origin = '''
+KNOMI 是一款用于 Klipper 打印机的圆形状态屏。它通过 Wi-Fi 连接打印机，可显示喷嘴和热床温度，指示归零和调平状态，并显示打印进度。可安装在 Voron StealthBurner 上，也可自行设计支架。
+'''
+translate = '''
+KNOMI is a round status display for Klipper printers. It connects over Wi-Fi to show nozzle and bed temperatures, homing and leveling status, and print progress. Mount it on a Voron StealthBurner or design your own bracket.
+'''
+
+[[block]]
+key = "28dde0b356bbe45f"
+type = "heading"
+origin = '''
+## 接口与供电
+'''
+translate = '''
+## Connections and Power
+'''
+
+[[block]]
+key = "936a0f93c63692c8"
+type = "table"
+origin = '''
+| 项目 | 说明 |
+| --- | --- |
+| 电源座 | MX1.25，DC 5–24 V |
+| USB-C | DC 5 V 供电和 USB 串口烧录 |
+| 按钮 | BOOT，用于配网和进入下载模式 |
+| 显示 | 加热时上方显示当前温度，下方显示目标温度。打印进度超过 1% 后显示百分比和环形进度条 |
+'''
+translate = '''
+| Item | Details |
+| --- | --- |
+| Power connector | MX1.25, 5–24 V DC |
+| USB-C | 5 V DC power and USB serial flashing |
+| Button | BOOT for Wi-Fi setup and download mode |
+| Display | During heating, the current temperature appears above the target temperature. Once print progress exceeds 1%, the display shows a percentage and progress ring. |
+'''
+
+[[block]]
+key = "b7147657bbf9ef9c"
+type = "paragraph"
+origin = '''
+本页适用于第一代 KNOMI。带触控功能的 [KNOMI 2](../iot-knomi-2/iot-knomi-2.mdx) 使用 DC 5 V 电源。
+'''
+translate = '''
+This page covers first-generation KNOMI. The touchscreen [KNOMI 2](../iot-knomi-2/iot-knomi-2.mdx) uses a 5 V DC supply.
+'''
+
+[[block]]
+key = "c4647dbb93b89411"
+type = "heading"
+origin = '''
+## 下载
+'''
+translate = '''
+## Downloads
+'''
+
+[[block]]
+key = "16f914f47837a760"
+type = "list"
+composite = true
+origin = '''
+{{16f914f47837a760-0d7e707598314187}}
+{{16f914f47837a760-c0f6618fcb59caad}}
+'''
+translate = '''
+{{16f914f47837a760-0d7e707598314187}}
+{{16f914f47837a760-c0f6618fcb59caad}}
+'''
+
+[[block]]
+key = "16f914f47837a760-0d7e707598314187"
+type = "listItem"
+composite = true
+origin = '''
+- {{16f914f47837a760-0d7e707598314187-8bb1619c11fbe464}}
+'''
+translate = '''
+- {{16f914f47837a760-0d7e707598314187-8bb1619c11fbe464}}
+'''
+
+[[block]]
+key = "16f914f47837a760-0d7e707598314187-8bb1619c11fbe464"
+type = "paragraph"
+origin = '''
+[bigtreetech/KNOMI](https://github.com/bigtreetech/KNOMI)
+'''
+translate = '''
+[bigtreetech/KNOMI](https://github.com/bigtreetech/KNOMI)
+'''
+
+[[block]]
+key = "16f914f47837a760-c0f6618fcb59caad"
+type = "listItem"
+composite = true
+origin = '''
+- {{16f914f47837a760-c0f6618fcb59caad-311c77a05e16b0a1}}
+'''
+translate = '''
+- {{16f914f47837a760-c0f6618fcb59caad-311c77a05e16b0a1}}
+'''
+
+[[block]]
+key = "16f914f47837a760-c0f6618fcb59caad-311c77a05e16b0a1"
+type = "paragraph"
+origin = '''
+[KNOMI 1 用户手册（PDF）](<https://github.com/bigtreetech/KNOMI/blob/master/KNOMI1/KNOMI%201%20User%20Manual%2020241214.pdf>)
+'''
+translate = '''
+[KNOMI 1 User Manual (PDF)](<https://github.com/bigtreetech/KNOMI/blob/master/KNOMI1/KNOMI%201%20User%20Manual%2020241214.pdf>)
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

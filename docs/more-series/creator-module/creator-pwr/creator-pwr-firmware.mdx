@@ -1,0 +1,93 @@
+---
+sidebar_position: 3
+description: 配置网络和打印机，设置倒计时与安全功率，使用 Klipper 宏和更新固件
+---
+
+# Creator PWR 固件配置
+
+## 首次连接
+
+1. 完成[接线](./creator-pwr-hardware.mdx)后通电。手机或电脑连接 `Creator_PWR_xxxxxxxxxxxx` 热点，默认密码为 `987654321`。
+2. 等待 10–20 秒。若未自动打开配置页，在浏览器访问 `http://192.168.254.1`。
+3. 选择语言，点击「下一步」。选择打印机所在的 2.4 GHz Wi-Fi 并输入密码。找不到网络时点击「扫描」。
+4. 记下弹窗显示的 Creator PWR 地址，点击「确定」。以后在同一局域网通过此地址管理电源。
+5. 输入打印机名称和打印机 IP，端口填 `4408`。点击「连接」，出现「连接成功」后点击「确定」。
+
+<ImageView src={require('./img/creator-pwr-network.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-pwr-printer.webp').default} width="45%"/>
+
+## 控制电源
+
+:::warning
+
+关闭交流输出会切断所接设备的电源。设置倒计时或功率保护前先核对负载和打印任务，避免误断电。
+
+:::
+
+在电源控制页可分别控制交流输出和 USB1 输出，查看实时电压，电流和功率。
+
+- 打完关机：开启后打印完成时自动关机。执行后开关自动关闭，下次需要时重新开启。
+- 倒计时：点击「修改」，输入目标时间并保存，核对显示时间后再开启倒计时。
+- 用电记录：点击右上角设置按钮，进入「用电记录」查看用电量和打印总时长。清零前先记录所需数据。
+
+<ImageView src={require('./img/creator-pwr-control.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-pwr-timer.webp').default} width="45%"/>
+
+### 安全功率
+
+在「设置」→「安全功率」中输入最大功率或最小功率，打开对应开关并保存。
+
+出厂版本 `01.00.00.00` 在功率高于启用的上限或低于启用的下限时切断交流输出。`01.00.00.01` 调整了安全功率逻辑，官方更新记录未列明新的触发条件。升级后请核对当前版本的设置说明。
+
+<ImageView src={require('./img/creator-pwr-power-limits.webp').default} width="50%"/>
+
+## 通过 Klipper 宏控制
+
+1. 确认 Creator PWR 已连接打印机。下载 [creator_pwr.cfg](https://github.com/bigtreetech/CreatorPWR/blob/master/creator_pwr.cfg) 原始文件，上传至打印机的 `/config` 目录。
+2. 备份 `printer.cfg`，确认没有同名宏或重复引用，再加入以下内容。
+
+    ```klipper_cfg title="printer.cfg"
+    [include creator_pwr.cfg]
+    ```
+
+3. 在打印机空闲时保存并重启 Klipper。确认宏已加载。可先用 USB1 上的灯条核对控制效果。
+
+| 宏 | 功能 |
+| --- | --- |
+| `PWR_USB_ON` / `PWR_USB_OFF` | 打开或关闭 USB1 |
+| `PWR_ON` / `PWR_OFF` | 打开或关闭交流输出 |
+
+如果打印机由 Creator PWR 供电，关闭交流输出后打印机将无法继续发送指令。可通过 Bind 按键或电源控制页面重新开启。
+
+## 网络和语言
+
+- 在「设置」中进入 Wi-Fi 页面，扫描并选择网络，输入密码后连接。
+- 进入 AP 页面可修改热点名称和密码。忘记密码时可使用 Bind 按键重置。
+- 选择中文或英文后点击「确认」使语言设置生效。
+- 在「关于 PWR」查看设备 IP 和序列号。
+
+## 固件更新
+
+| 版本 | 变更 |
+| --- | --- |
+| [01.00.00.01](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.01) | 修复 AP 配置失败和部分文字错误，调整安全功率逻辑 |
+| [01.00.00.00](https://github.com/bigtreetech/CreatorPWR/tree/master/Firmware/01.00.00.00) | 首次发布的出厂固件 |
+
+1. 从上表选择版本并下载对应的 `.bin` 文件。
+2. 在「设置」→「更新固件」点击「选择文件」，选中下载的固件。
+3. 点击「固件上传」，保持供电直至更新完成。
+
+<ImageView src={require('./img/creator-pwr-firmware.webp').default} width="50%"/>
+
+若设备无法启动且不能通过网页更新，可下载[官方恢复工具](https://github.com/bigtreetech/CreatorPWR/tree/master/Recovery_tool)。
+
+## 恢复出厂设置
+
+- 网页：进入「设置」→「恢复出厂设置」，选择是否清除用电记录，再点击「确认」。
+- 按键：长按 Bind 约 8 秒，直至指示灯闪红。
+
+重置后热点名称和密码恢复为出厂值，请按首次连接步骤重新配置。
+
+<ImageView src={require('./img/creator-pwr-reset.webp').default} width="50%"/>

@@ -1,0 +1,1699 @@
+[metadata]
+
+[[block]]
+key = "4ea320d187d4fdd4"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 连接 Klipper 打印机，控制打印和调试，更新 K-Touch 固件与资源文件
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Connect to Klipper printers, control prints, tune the printer and update K-Touch firmware and resources
+---
+'''
+
+[[block]]
+key = "86d036950a931b22"
+type = "heading"
+origin = '''
+# K-Touch 固件配置
+'''
+translate = '''
+# K-Touch Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "e2ac8803c9fb2da5"
+type = "heading"
+origin = '''
+## 首次连接
+'''
+translate = '''
+## First-Time Setup
+'''
+
+[[block]]
+key = "06b5eee72e48172c"
+type = "heading"
+origin = '''
+### 连接 Wi-Fi
+'''
+translate = '''
+### Connect to Wi-Fi
+'''
+
+[[block]]
+key = "389b24e0bf1de236"
+type = "list"
+composite = true
+origin = '''
+{{389b24e0bf1de236-2321c7a990a44318}}
+{{389b24e0bf1de236-dddef4d040d3438e}}
+{{389b24e0bf1de236-1735faed9c7dcaaf}}
+'''
+translate = '''
+{{389b24e0bf1de236-2321c7a990a44318}}
+{{389b24e0bf1de236-dddef4d040d3438e}}
+{{389b24e0bf1de236-1735faed9c7dcaaf}}
+'''
+
+[[block]]
+key = "389b24e0bf1de236-2321c7a990a44318"
+type = "listItem"
+composite = true
+origin = '''
+1. {{389b24e0bf1de236-2321c7a990a44318-10be85440bb2629e}}
+'''
+translate = '''
+1. {{389b24e0bf1de236-2321c7a990a44318-10be85440bb2629e}}
+'''
+
+[[block]]
+key = "389b24e0bf1de236-2321c7a990a44318-10be85440bb2629e"
+type = "paragraph"
+origin = '''
+首次开机或恢复出厂设置后选择语言。
+'''
+translate = '''
+Select a language on first startup or after a factory reset.
+'''
+
+[[block]]
+key = "389b24e0bf1de236-dddef4d040d3438e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{389b24e0bf1de236-dddef4d040d3438e-b0792619627c617f}}
+'''
+translate = '''
+2. {{389b24e0bf1de236-dddef4d040d3438e-b0792619627c617f}}
+'''
+
+[[block]]
+key = "389b24e0bf1de236-dddef4d040d3438e-b0792619627c617f"
+type = "paragraph"
+origin = '''
+选择打印机所在的 2.4 GHz Wi-Fi，输入密码并确认。列表最多显示信号最强的 20 个网络，找不到时点击「刷新」。正在连接时无法同时扫描。
+'''
+translate = '''
+Select the printer's 2.4 GHz Wi-Fi network, enter the password and confirm. The list shows up to 20 networks with the strongest signals. Tap Refresh if yours is missing. Scanning is unavailable while connecting.
+'''
+
+[[block]]
+key = "389b24e0bf1de236-1735faed9c7dcaaf"
+type = "listItem"
+composite = true
+origin = '''
+3. {{389b24e0bf1de236-1735faed9c7dcaaf-deaded2e4aa62ca6}}
+'''
+translate = '''
+3. {{389b24e0bf1de236-1735faed9c7dcaaf-deaded2e4aa62ca6}}
+'''
+
+[[block]]
+key = "389b24e0bf1de236-1735faed9c7dcaaf-deaded2e4aa62ca6"
+type = "paragraph"
+origin = '''
+信号图标旁出现对勾后点击「下一步」。首次使用需要先连接一台打印机才能进入主页。
+'''
+translate = '''
+When a check mark appears beside the signal icon, tap Next. On first use, you must connect to a printer to reach the home screen.
+'''
+
+[[block]]
+key = "e2a62873aed1c8a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-wifi.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-wifi.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "73b4cdb5157fc336"
+type = "paragraph"
+origin = '''
+V1.0.0 不支持隐藏网络。密码输入框支持 8–64 个字符。屏幕键盘可显示或隐藏输入内容，切换大小写，符号和数字。
+'''
+translate = '''
+V1.0.0 does not support hidden networks. The password field accepts 8–64 characters. Use the on-screen keyboard to show or hide the password and switch between uppercase letters, lowercase letters, symbols and numbers.
+'''
+
+[[block]]
+key = "f12d992fc7d002ef"
+type = "heading"
+origin = '''
+### 添加打印机
+'''
+translate = '''
+### Add a Printer
+'''
+
+[[block]]
+key = "b5652c41b454c655"
+type = "paragraph"
+origin = '''
+点击「+」进入添加页面。下图为早期版本界面。端口以打印机实际配置为准。早期 V1.0.0 扫描端口默认为 `80`，V1.0.1 改为 `7125`。
+'''
+translate = '''
+Tap + to add a printer. The screenshot shows an earlier interface. Use the port configured on your printer. The default scan port changed from `80` in V1.0.0 to `7125` in V1.0.1.
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="k-touch-add-printer">
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862}}
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="k-touch-add-printer">
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862}}
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-afeffc71b4e7b862"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="scan" label="扫描添加" default>
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-0e35bdca7660f744}}
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-3ad1f7cfacffcf5f}}
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-94fdf459a3c82ce7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="scan" label="Scan" default>
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-0e35bdca7660f744}}
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-3ad1f7cfacffcf5f}}
+
+    {{8550a35c4f87ef9a-afeffc71b4e7b862-94fdf459a3c82ce7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-afeffc71b4e7b862-0e35bdca7660f744"
+type = "paragraph"
+origin = '''
+确认端口后点击右侧刷新按钮。扫描约需 60 秒，具体时间取决于网络。完成后检查列表中的打印机名称，IP 和端口。
+'''
+translate = '''
+Verify the port and tap the refresh button on the right. Scanning takes about 60 seconds, depending on your network. Check the printer names, IP addresses and ports in the results.
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-afeffc71b4e7b862-3ad1f7cfacffcf5f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-scan-port.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-scan-port.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-afeffc71b4e7b862-94fdf459a3c82ce7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-scan-results.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-scan-results.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-80ecdd9b00182d6b"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="manual" label="手动添加">
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b-a2968a52a0fa0f54}}
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b-44e6ef052938741c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="manual" label="Add manually">
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b-a2968a52a0fa0f54}}
+
+    {{8550a35c4f87ef9a-80ecdd9b00182d6b-44e6ef052938741c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-80ecdd9b00182d6b-a2968a52a0fa0f54"
+type = "paragraph"
+origin = '''
+点击「手动添加打印机」，输入打印机 IP 和端口，确认后返回选择页面。
+'''
+translate = '''
+Tap the option to add a printer manually. Enter the printer's IP address and port, then confirm to return to the selection screen.
+'''
+
+[[block]]
+key = "8550a35c4f87ef9a-80ecdd9b00182d6b-44e6ef052938741c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-manual-ip.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-manual-ip.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb"
+type = "list"
+composite = true
+origin = '''
+{{fe227cc05ed29ecb-bb8fb93eb181b257}}
+{{fe227cc05ed29ecb-cb87fb418f8b7c05}}
+{{fe227cc05ed29ecb-188a88a6c3d097a7}}
+'''
+translate = '''
+{{fe227cc05ed29ecb-bb8fb93eb181b257}}
+{{fe227cc05ed29ecb-cb87fb418f8b7c05}}
+{{fe227cc05ed29ecb-188a88a6c3d097a7}}
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-bb8fb93eb181b257"
+type = "listItem"
+composite = true
+origin = '''
+1. {{fe227cc05ed29ecb-bb8fb93eb181b257-b2ebbff3c1d615c2}}
+'''
+translate = '''
+1. {{fe227cc05ed29ecb-bb8fb93eb181b257-b2ebbff3c1d615c2}}
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-bb8fb93eb181b257-b2ebbff3c1d615c2"
+type = "paragraph"
+origin = '''
+勾选需要添加的打印机，点击「确定」加入连接列表。列表会自动去重。长按打印机按钮可修改名称，长度为 2–20 个字符。
+'''
+translate = '''
+Select the printers to add and tap OK. K-Touch removes duplicates from the connection list automatically. Press and hold a printer button to rename it. Names must be 2–20 characters long.
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-cb87fb418f8b7c05"
+type = "listItem"
+composite = true
+origin = '''
+2. {{fe227cc05ed29ecb-cb87fb418f8b7c05-fcc3c0062014ec2d}}
+'''
+translate = '''
+2. {{fe227cc05ed29ecb-cb87fb418f8b7c05-fcc3c0062014ec2d}}
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-cb87fb418f8b7c05-fcc3c0062014ec2d"
+type = "paragraph"
+origin = '''
+在连接列表点击目标打印机并确认。按钮变为主题色后，核对名称，IP 和端口。
+'''
+translate = '''
+Tap the desired printer in the connection list and confirm. When the button changes to the theme color, verify the name, IP address and port.
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-188a88a6c3d097a7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{fe227cc05ed29ecb-188a88a6c3d097a7-58e340ab80c5f9d4}}
+'''
+translate = '''
+3. {{fe227cc05ed29ecb-188a88a6c3d097a7-58e340ab80c5f9d4}}
+'''
+
+[[block]]
+key = "fe227cc05ed29ecb-188a88a6c3d097a7-58e340ab80c5f9d4"
+type = "paragraph"
+origin = '''
+点击「下一步」进入主页。切换设备时点击主页的打印机选择区域。操作前核对页面顶部的当前打印机。
+'''
+translate = '''
+Tap Next to open the home screen. To switch devices, tap the printer selector on the home screen. Check the current printer at the top of the screen before issuing commands.
+'''
+
+[[block]]
+key = "38298b46a6af17fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-connected.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-connected.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "e6a756980aec6bdf"
+type = "heading"
+origin = '''
+## 主页与打印
+'''
+translate = '''
+## Home Screen and Printing
+'''
+
+[[block]]
+key = "9b55de9d0a711915"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-home.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-home.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "de242926ac7ebf7a"
+type = "paragraph"
+origin = '''
+左侧按钮依次用于返回，回到主页和急停。主页上的前两个按钮不可用。急停会向当前打印机发送停止指令。
+'''
+translate = '''
+The three buttons on the left are Back, Home and Emergency Stop. The first two are disabled on the home screen. Emergency Stop sends a stop command to the current printer.
+'''
+
+[[block]]
+key = "00bd1f7a7058c8e8"
+type = "heading"
+origin = '''
+### 选择文件
+'''
+translate = '''
+### Select a File
+'''
+
+[[block]]
+key = "aa84d8a265955af4"
+type = "list"
+composite = true
+origin = '''
+{{aa84d8a265955af4-e85a5bd018a79b21}}
+{{aa84d8a265955af4-f5f0d7092d17bbd4}}
+{{aa84d8a265955af4-79789e6ca5b117e9}}
+'''
+translate = '''
+{{aa84d8a265955af4-e85a5bd018a79b21}}
+{{aa84d8a265955af4-f5f0d7092d17bbd4}}
+{{aa84d8a265955af4-79789e6ca5b117e9}}
+'''
+
+[[block]]
+key = "aa84d8a265955af4-e85a5bd018a79b21"
+type = "listItem"
+composite = true
+origin = '''
+1. {{aa84d8a265955af4-e85a5bd018a79b21-d11b4cba20d13d0e}}
+'''
+translate = '''
+1. {{aa84d8a265955af4-e85a5bd018a79b21-d11b4cba20d13d0e}}
+'''
+
+[[block]]
+key = "aa84d8a265955af4-e85a5bd018a79b21-d11b4cba20d13d0e"
+type = "paragraph"
+origin = '''
+点击「打印文件」并等待列表加载。V1.0.1 起可手动刷新并查看存储空间。
+'''
+translate = '''
+Open the print file list and wait for it to load. Starting with V1.0.1, you can refresh the list manually and check storage space.
+'''
+
+[[block]]
+key = "aa84d8a265955af4-f5f0d7092d17bbd4"
+type = "listItem"
+composite = true
+origin = '''
+2. {{aa84d8a265955af4-f5f0d7092d17bbd4-61736d2267545755}}
+'''
+translate = '''
+2. {{aa84d8a265955af4-f5f0d7092d17bbd4-61736d2267545755}}
+'''
+
+[[block]]
+key = "aa84d8a265955af4-f5f0d7092d17bbd4-61736d2267545755"
+type = "paragraph"
+origin = '''
+选择目标文件，核对当前打印机和文件名后确认打印。无缩略图时显示默认图片。
+'''
+translate = '''
+Select the file, check the current printer and filename, then confirm to start printing. A default image appears if no thumbnail is available.
+'''
+
+[[block]]
+key = "aa84d8a265955af4-79789e6ca5b117e9"
+type = "listItem"
+composite = true
+origin = '''
+3. {{aa84d8a265955af4-79789e6ca5b117e9-85c52599e5f0c6b9}}
+'''
+translate = '''
+3. {{aa84d8a265955af4-79789e6ca5b117e9-85c52599e5f0c6b9}}
+'''
+
+[[block]]
+key = "aa84d8a265955af4-79789e6ca5b117e9-85c52599e5f0c6b9"
+type = "paragraph"
+origin = '''
+在主页查看进度，按需暂停或继续。V1.1.0 还可调节打印速度和流量。
+'''
+translate = '''
+Monitor progress on the home screen and pause or resume as needed. V1.1.0 also lets you adjust print speed and flow.
+'''
+
+[[block]]
+key = "985c40782538daa5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-file-list.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-file-list.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "2d2e890538e0aec1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-confirm-print.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-confirm-print.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "72aed3f5c7a1255f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-printing.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-printing.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "729041ebe6c3e99e"
+type = "table"
+origin = '''
+| 固件 | 文件读取与预览 |
+| --- | --- |
+| V1.0.0 | 仅预览前 50 个 G-Code 文件，文件过多可能耗尽内存 |
+| V1.0.1 | 后台最多读取 300 个文件，最多显示 100 个文件缩略图。新增 U 盘打印，使用 FAT32 格式的 U 盘读取 3MF 文件 |
+'''
+translate = '''
+| Firmware | File loading and previews |
+| --- | --- |
+| V1.0.0 | Previews only the first 50 G-Code files. Too many files can exhaust the available memory. |
+| V1.0.1 | Reads up to 300 files in the background and displays up to 100 thumbnails. Adds printing from a USB drive. Use a FAT32 drive for 3MF files. |
+'''
+
+[[block]]
+key = "292ec7bef15bd03b"
+type = "heading"
+origin = '''
+## 轴移动与温度
+'''
+translate = '''
+## Motion and Temperature
+'''
+
+[[block]]
+key = "d7fd347f52591a46"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-motion.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-motion.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "d1b7dcb64596fb22"
+type = "heading"
+origin = '''
+### 调温和风扇
+'''
+translate = '''
+### Temperatures and Fans
+'''
+
+[[block]]
+key = "526bf7f56e889b09"
+type = "paragraph"
+origin = '''
+点击喷头或热床，输入目标温度并确认。下表是界面快捷值，实际打印请核对耗材及打印机允许温度。点击风扇按钮后，点按或拖动设置 0–100% 的转速。
+'''
+translate = '''
+Tap the hotend or bed, enter the target temperature and confirm. The table lists the on-screen presets. Check the temperature limits for your filament and printer before printing. Tap the fan button, then tap or drag to set the speed from 0–100%.
+'''
+
+[[block]]
+key = "05b69205c98ac1cc"
+type = "table"
+origin = '''
+| 快捷选项 | 喷头 | 热床 |
+| --- | --- | --- |
+| ABS | $230\,^\circ\mathrm{C}$ | $90\,^\circ\mathrm{C}$ |
+| PLA | $200\,^\circ\mathrm{C}$ | $60\,^\circ\mathrm{C}$ |
+| PETG | $240\,^\circ\mathrm{C}$ | $70\,^\circ\mathrm{C}$ |
+| TPU | $220\,^\circ\mathrm{C}$ | $50\,^\circ\mathrm{C}$ |
+'''
+translate = '''
+| Preset | Hotend | Bed |
+| --- | --- | --- |
+| ABS | $230\,^\circ\mathrm{C}$ | $90\,^\circ\mathrm{C}$ |
+| PLA | $200\,^\circ\mathrm{C}$ | $60\,^\circ\mathrm{C}$ |
+| PETG | $240\,^\circ\mathrm{C}$ | $70\,^\circ\mathrm{C}$ |
+| TPU | $220\,^\circ\mathrm{C}$ | $50\,^\circ\mathrm{C}$ |
+'''
+
+[[block]]
+key = "cb91782896053aef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-temperature.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-temperature.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "3dbe8bf888d5f6a0"
+type = "heading"
+origin = '''
+### 移动与调平
+'''
+translate = '''
+### Move and Level
+'''
+
+[[block]]
+key = "6f9e04784fb050b8"
+type = "list"
+composite = true
+origin = '''
+{{6f9e04784fb050b8-1a084460cd31c5eb}}
+{{6f9e04784fb050b8-476260fbbac226f7}}
+{{6f9e04784fb050b8-3d9e85bd7283e096}}
+{{6f9e04784fb050b8-3e974090ec02aaca}}
+'''
+translate = '''
+{{6f9e04784fb050b8-1a084460cd31c5eb}}
+{{6f9e04784fb050b8-476260fbbac226f7}}
+{{6f9e04784fb050b8-3d9e85bd7283e096}}
+{{6f9e04784fb050b8-3e974090ec02aaca}}
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-1a084460cd31c5eb"
+type = "listItem"
+composite = true
+origin = '''
+- {{6f9e04784fb050b8-1a084460cd31c5eb-b7405e3b73a6b67d}}
+'''
+translate = '''
+- {{6f9e04784fb050b8-1a084460cd31c5eb-b7405e3b73a6b67d}}
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-1a084460cd31c5eb-b7405e3b73a6b67d"
+type = "paragraph"
+origin = '''
+先确认运动范围内没有障碍。点击「归零」执行 XYZ 归零。选择步长后移动对应轴，默认步长为 10 mm。
+'''
+translate = '''
+Clear the motion path first. Tap Home to home the X, Y and Z axes. Select a step size and move the desired axis. The default step is 10 mm.
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-476260fbbac226f7"
+type = "listItem"
+composite = true
+origin = '''
+- {{6f9e04784fb050b8-476260fbbac226f7-deba00d10f9f6696}}
+'''
+translate = '''
+- {{6f9e04784fb050b8-476260fbbac226f7-deba00d10f9f6696}}
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-476260fbbac226f7-deba00d10f9f6696"
+type = "paragraph"
+origin = '''
+点击「网床补偿」开始测量。完成后屏幕会弹出提示，确认是否保存数据。即使已切换页面，仍可能看到此提示。
+'''
+translate = '''
+Start bed mesh calibration. When probing finishes, a prompt asks whether to save the data. The prompt may appear even if you have switched screens.
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-3d9e85bd7283e096"
+type = "listItem"
+composite = true
+origin = '''
+- {{6f9e04784fb050b8-3d9e85bd7283e096-c3ebc87b0255fe9e}}
+'''
+translate = '''
+- {{6f9e04784fb050b8-3d9e85bd7283e096-c3ebc87b0255fe9e}}
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-3d9e85bd7283e096-c3ebc87b0255fe9e"
+type = "paragraph"
+origin = '''
+点击「解锁电机」并确认后解除电机锁定。取消则不执行。再次移动前确认归零状态。
+'''
+translate = '''
+Tap the motor unlock button and confirm to release the motors. Cancel to keep them engaged. Check the homing status before moving again.
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-3e974090ec02aaca"
+type = "listItem"
+composite = true
+origin = '''
+- {{6f9e04784fb050b8-3e974090ec02aaca-de70bb7fa0bacf5c}}
+'''
+translate = '''
+- {{6f9e04784fb050b8-3e974090ec02aaca-de70bb7fa0bacf5c}}
+'''
+
+[[block]]
+key = "6f9e04784fb050b8-3e974090ec02aaca-de70bb7fa0bacf5c"
+type = "paragraph"
+origin = '''
+点击 XYZ 位置显示区域可进入 Z 轴零点校准。
+'''
+translate = '''
+Tap the XYZ position readout to open Z-offset calibration.
+'''
+
+[[block]]
+key = "b7df33eece71cc94"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-mesh-complete.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-mesh-complete.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "ae683a896b86dc08"
+type = "heading"
+origin = '''
+### 挤出与回抽
+'''
+translate = '''
+### Extrusion and Retraction
+'''
+
+[[block]]
+key = "3e72c6dd8e37c13c"
+type = "paragraph"
+origin = '''
+点击「挤出长度」和「挤出速度」可修改参数，默认分别为 15 mm 和 5 mm/s。点击「挤出」或「回抽」时，若喷头温度低于 $200\,^\circ\mathrm{C}$，屏幕会提示是否升温。确认耗材适用温度后再操作。
+'''
+translate = '''
+Tap the extrusion length or speed to change it. The defaults are 15 mm and 5 mm/s respectively. If the hotend is below $200\,^\circ\mathrm{C}$ when you tap Extrude or Retract, K-Touch asks whether to heat it. Check the correct temperature for your filament before proceeding.
+'''
+
+[[block]]
+key = "5d7ee75ec704bb90"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-extrude.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-extrude.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "dafcc625367a4d12"
+type = "heading"
+origin = '''
+## 辅助调试
+'''
+translate = '''
+## Printer Tuning
+'''
+
+[[block]]
+key = "2f647faa7f0dccda"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-debug.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-debug.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "ce71f1094d3a31d9"
+type = "heading"
+origin = '''
+### 检查限位开关
+'''
+translate = '''
+### Check Endstops
+'''
+
+[[block]]
+key = "e9a29ffdeca82b10"
+type = "paragraph"
+origin = '''
+打开「限位开关状态」，在设备静止时依次手动触发 X，Y 和 Z 限位开关。屏幕每 2 秒刷新一次状态。
+'''
+translate = '''
+Open the endstop status screen. With the printer stationary, manually trigger the X, Y and Z endstops one at a time. The screen refreshes every 2 seconds.
+'''
+
+[[block]]
+key = "1b164e49015c1473"
+type = "heading"
+origin = '''
+### 自动 PID
+'''
+translate = '''
+### PID Autotuning
+'''
+
+[[block]]
+key = "4bb838af96f16a72"
+type = "list"
+composite = true
+origin = '''
+{{4bb838af96f16a72-5730ee14834b35d9}}
+{{4bb838af96f16a72-8e890791961bb277}}
+{{4bb838af96f16a72-3a05b02cd441c752}}
+'''
+translate = '''
+{{4bb838af96f16a72-5730ee14834b35d9}}
+{{4bb838af96f16a72-8e890791961bb277}}
+{{4bb838af96f16a72-3a05b02cd441c752}}
+'''
+
+[[block]]
+key = "4bb838af96f16a72-5730ee14834b35d9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4bb838af96f16a72-5730ee14834b35d9-21b447115d5058d1}}
+'''
+translate = '''
+1. {{4bb838af96f16a72-5730ee14834b35d9-21b447115d5058d1}}
+'''
+
+[[block]]
+key = "4bb838af96f16a72-5730ee14834b35d9-21b447115d5058d1"
+type = "paragraph"
+origin = '''
+选择喷头或热床，输入目标温度并确认。
+'''
+translate = '''
+Select the hotend or bed, enter the target temperature and confirm.
+'''
+
+[[block]]
+key = "4bb838af96f16a72-8e890791961bb277"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4bb838af96f16a72-8e890791961bb277-edc914ad91fbc27f}}
+'''
+translate = '''
+2. {{4bb838af96f16a72-8e890791961bb277-edc914ad91fbc27f}}
+'''
+
+[[block]]
+key = "4bb838af96f16a72-8e890791961bb277-edc914ad91fbc27f"
+type = "paragraph"
+origin = '''
+点击「自动 PID」，确认后等待调节结束。
+'''
+translate = '''
+Tap Auto PID, confirm and wait for tuning to finish.
+'''
+
+[[block]]
+key = "4bb838af96f16a72-3a05b02cd441c752"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4bb838af96f16a72-3a05b02cd441c752-cd93b72db8e97e6f}}
+'''
+translate = '''
+3. {{4bb838af96f16a72-3a05b02cd441c752-cd93b72db8e97e6f}}
+'''
+
+[[block]]
+key = "4bb838af96f16a72-3a05b02cd441c752-cd93b72db8e97e6f"
+type = "paragraph"
+origin = '''
+选择保存并确认。若取消，结果不会保存。此时如需再次运行 PID 或网床补偿，先重启 K-Touch。
+'''
+translate = '''
+Select Save and confirm. Canceling discards the result. If you cancel, restart K-Touch before running PID tuning or bed mesh calibration again.
+'''
+
+[[block]]
+key = "d9ee6aae13d66324"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-pid-save.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-pid-save.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "3c6fab31dd181fb1"
+type = "heading"
+origin = '''
+### Z 轴零点校准
+'''
+translate = '''
+### Z-Offset Calibration
+'''
+
+[[block]]
+key = "527adc080f4c02c6"
+type = "paragraph"
+origin = '''
+选择步长，默认 0.05 mm。用加减按钮逐步调整并观察喷嘴与热床的距离。点击「保存」记录结果，「清除」会清零校准数据。点击轴偏移显示框返回轴移动页面。
+'''
+translate = '''
+Select a step size. The default is 0.05 mm. Use the plus and minus buttons to adjust the offset gradually while watching the nozzle-to-bed gap. Tap Save to record the result or Clear to reset the calibration to zero. Tap the offset readout to return to the motion screen.
+'''
+
+[[block]]
+key = "fb54cc5395b1f7d4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-z-offset.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-z-offset.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "f616016996ed8374"
+type = "heading"
+origin = '''
+## 系统设置
+'''
+translate = '''
+## System Settings
+'''
+
+[[block]]
+key = "de2bcf409de366e1"
+type = "list"
+composite = true
+origin = '''
+{{de2bcf409de366e1-409443a5e3cf8dab}}
+{{de2bcf409de366e1-9ca3e99ce085df0b}}
+{{de2bcf409de366e1-e46c4668c4e97773}}
+'''
+translate = '''
+{{de2bcf409de366e1-409443a5e3cf8dab}}
+{{de2bcf409de366e1-9ca3e99ce085df0b}}
+{{de2bcf409de366e1-e46c4668c4e97773}}
+'''
+
+[[block]]
+key = "de2bcf409de366e1-409443a5e3cf8dab"
+type = "listItem"
+composite = true
+origin = '''
+- {{de2bcf409de366e1-409443a5e3cf8dab-71f501dc9f2a50b1}}
+'''
+translate = '''
+- {{de2bcf409de366e1-409443a5e3cf8dab-71f501dc9f2a50b1}}
+'''
+
+[[block]]
+key = "de2bcf409de366e1-409443a5e3cf8dab-71f501dc9f2a50b1"
+type = "paragraph"
+origin = '''
+Wi-Fi：连接后可查看 K-Touch 的 IP。断网后后台每 60 秒尝试重连，也可手动刷新。
+'''
+translate = '''
+Wi-Fi shows the K-Touch IP address once connected. After a disconnection, K-Touch retries every 60 seconds in the background. You can also refresh manually.
+'''
+
+[[block]]
+key = "de2bcf409de366e1-9ca3e99ce085df0b"
+type = "listItem"
+composite = true
+origin = '''
+- {{de2bcf409de366e1-9ca3e99ce085df0b-f2e1f4589b64cd06}}
+'''
+translate = '''
+- {{de2bcf409de366e1-9ca3e99ce085df0b-f2e1f4589b64cd06}}
+'''
+
+[[block]]
+key = "de2bcf409de366e1-9ca3e99ce085df0b-f2e1f4589b64cd06"
+type = "paragraph"
+origin = '''
+显示：默认亮度为 50，熄屏时间为 10 分钟，语言为英文，主题色为珊瑚红。
+'''
+translate = '''
+Display defaults are brightness 50, a 10-minute screen timeout, English and a coral red theme.
+'''
+
+[[block]]
+key = "de2bcf409de366e1-e46c4668c4e97773"
+type = "listItem"
+composite = true
+origin = '''
+- {{de2bcf409de366e1-e46c4668c4e97773-bd986175adfdb17e}}
+'''
+translate = '''
+- {{de2bcf409de366e1-e46c4668c4e97773-bd986175adfdb17e}}
+'''
+
+[[block]]
+key = "de2bcf409de366e1-e46c4668c4e97773-bd986175adfdb17e"
+type = "paragraph"
+origin = '''
+系统信息：查看设备 ID，语言，固件版本，OTA 操作流程和反馈入口。恢复出厂设置会清除全部数据。
+'''
+translate = '''
+System Information shows the device ID, language, firmware version, OTA instructions and feedback option. A factory reset erases all data.
+'''
+
+[[block]]
+key = "e86ee0d799f3b5a1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-system-info.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-system-info.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "318d70fb29fd6a2b"
+type = "heading"
+origin = '''
+## 异常处理
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "e403e36bc8aefe61"
+type = "table"
+origin = '''
+| 现象 | 处理方法 |
+| --- | --- |
+| 连接超时 | 检查打印机供电，Wi-Fi 信号，IP 和端口，必要时重新选择打印机 |
+| 传感器名称或温度不显示 | 检查 Klipper 配置中的完整名称。为兼容早期显示限制，建议控制在 30 个字符以内，例如 `temperature_sensor BQ_MCU` |
+| 无法移动或调温 | 检查是否完成归零，目标温度是否超过打印机上限 |
+| 打印中不能选择其他文件 | 先检查当前任务状态，避免重复启动打印 |
+'''
+translate = '''
+| Symptom | What to do |
+| --- | --- |
+| Connection timed out | Check printer power, Wi-Fi signal, IP address and port. Select the printer again if necessary. |
+| Sensor name or temperature missing | Check the full name in the Klipper configuration. For compatibility with earlier displays, keep it within 30 characters, for example `temperature_sensor BQ_MCU`. |
+| Cannot move or change temperature | Check whether the printer is homed and whether the target temperature exceeds the printer's limit. |
+| Cannot select another file during a print | Check the current job first to avoid starting a second print. |
+'''
+
+[[block]]
+key = "6bba682264a57948"
+type = "paragraph"
+origin = '''
+打印机异常或触发急停后，先记录报错并排除故障。根据提示选择 `RESTART` 或 `FIRMWARE_RESTART`。也可以进入系统设置检查网络，或返回打印机选择页面切换设备。
+'''
+translate = '''
+After a printer fault or emergency stop, record the error and fix the problem first. Select `RESTART` or `FIRMWARE_RESTART` as prompted. You can also check the network in System Settings or switch devices on the printer selection screen.
+'''
+
+[[block]]
+key = "32f63f0d1582e347"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-klipper-error.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('./img/iot-k-touch-klipper-error.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "ce415aad56a8082b"
+type = "heading"
+origin = '''
+## 固件版本
+'''
+translate = '''
+## Firmware Versions
+'''
+
+[[block]]
+key = "73d06ea4351da123"
+type = "table"
+origin = '''
+| 版本 | 主要变更 |
+| --- | --- |
+| [V1.1.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.1.0) | 支持 Panda PWR 绑定与控制，新增 Klipper 控制台，速度和流量调节，主页小部件，时钟及温度曲线 |
+| [V1.0.1.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1.1) | 修正挤出与回抽按钮的弹窗问题 |
+| [V1.0.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1) | 新增 U 盘打印，腔温控制和一键冷却，提高急停优先级，改进打印文件列表，扫描，PID 保存和亮度记忆 |
+| [V1.0.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.0) | 首次发布的出厂固件 |
+'''
+translate = '''
+| Version | Key changes |
+| --- | --- |
+| [V1.1.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.1.0) | Adds Panda PWR pairing and control, a Klipper console, speed and flow adjustments, home screen widgets, a clock and temperature graphs |
+| [V1.0.1.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1.1) | Fixes a pop-up issue with the Extrude and Retract buttons |
+| [V1.0.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1) | Adds USB drive printing, chamber temperature control and one-tap cooling. Raises emergency stop priority and improves the file list, scanning, PID saving and brightness retention. |
+| [V1.0.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.0) | Initial factory firmware |
+'''
+
+[[block]]
+key = "73b0d0cd07aa8ccc"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{73b0d0cd07aa8ccc-dc9e9f0d511d3695}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{73b0d0cd07aa8ccc-dc9e9f0d511d3695}}
+
+:::
+'''
+
+[[block]]
+key = "73b0d0cd07aa8ccc-dc9e9f0d511d3695"
+type = "paragraph"
+origin = '''
+升级至 V1.1.0 后需要恢复出厂设置，确保 Panda PWR 绑定等新功能可用。提前记录 Wi-Fi 信息，打印机 IP 和端口。恢复出厂设置会清除原有数据。
+'''
+translate = '''
+After upgrading to V1.1.0, perform a factory reset to enable new features such as Panda PWR pairing. Record the Wi-Fi details, printer IP address and port beforehand. A factory reset erases existing data.
+'''
+
+[[block]]
+key = "2ba5a1defe498974"
+type = "heading"
+origin = '''
+## 更新 K-Touch
+'''
+translate = '''
+## Update K-Touch
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="k-touch-update">
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="k-touch-update">
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="ota" label="网页更新" default>
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="ota" label="Web update" default>
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343"
+type = "list"
+composite = true
+origin = '''
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5}}
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4}}
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051}}
+
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0}}
+
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044}}
+'''
+translate = '''
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5}}
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4}}
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051}}
+
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0}}
+
+{{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5-18fcdbb0f9191254}}
+'''
+translate = '''
+1. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5-18fcdbb0f9191254}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-3cd1b3e9cd3445a5-18fcdbb0f9191254"
+type = "paragraph"
+origin = '''
+从上表对应版本下载以 `_firmware.bin` 结尾的固件和同版本 `.img` 文件。
+'''
+translate = '''
+From the version table above, download the firmware ending in `_firmware.bin` and the matching `.img` file.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4"
+type = "listItem"
+composite = true
+origin = '''
+2. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4-dfedc7f1ffa28fae}}
+'''
+translate = '''
+2. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4-dfedc7f1ffa28fae}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-640be3d89737c3c4-dfedc7f1ffa28fae"
+type = "paragraph"
+origin = '''
+在「系统设置」→「Wi-Fi 设置」查看 K-Touch 的 IP。用同一局域网内的浏览器访问这个 IP。
+'''
+translate = '''
+Find the K-Touch IP address under System Settings → Wi-Fi Settings. Open that address in a browser on the same local network.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051"
+type = "listItem"
+composite = true
+origin = '''
+3. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-1980912597e90fdc}}
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-4892ab9ab540f1cf}}
+'''
+translate = '''
+3. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-1980912597e90fdc}}
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-4892ab9ab540f1cf}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-1980912597e90fdc"
+type = "paragraph"
+origin = '''
+点击 `Update FW`，选择 `_firmware.bin` 文件，保持供电并等待自动重启。
+'''
+translate = '''
+Click `Update FW` and select the `_firmware.bin` file. Leave power connected and wait for K-Touch to restart automatically.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-9dffe86847876051-4892ab9ab540f1cf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-ota.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-ota.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-a5e2b338d424c36f}}
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-746a98c52c2bae0d}}
+'''
+translate = '''
+4. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-a5e2b338d424c36f}}
+
+    {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-746a98c52c2bae0d}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-a5e2b338d424c36f"
+type = "paragraph"
+origin = '''
+若提示更新资源，重新打开设备网页，点击 `Update File`，选择同版本的 `.img` 文件并等待自动重启。
+'''
+translate = '''
+If prompted to update resources, reopen the device web page, click `Update File` and select the matching `.img` file. Wait for the automatic restart.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-ab8e2611fa5c6fd0-746a98c52c2bae0d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-update-file.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-update-file.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044"
+type = "listItem"
+composite = true
+origin = '''
+5. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044-7956f5e2fc2f1e7b}}
+'''
+translate = '''
+5. {{33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044-7956f5e2fc2f1e7b}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-436166e1ba87e5e0-784e361df0ced343-e1f4f18028cdf044-7956f5e2fc2f1e7b"
+type = "paragraph"
+origin = '''
+核对系统信息中的版本。升级至 V1.1.0 后，在「系统信息」中恢复出厂设置，再重新配网和添加打印机。
+'''
+translate = '''
+Verify the version in System Information. After upgrading to V1.1.0, perform a factory reset in System Information, reconnect to Wi-Fi and add your printers again.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="windows" label="Windows USB 线刷">
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-143c5be212387f4b}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-eac6c0b77ab8cc05}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-7ef60cd35e23cc61}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-2c40ee84fe8915ea}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="windows" label="USB flashing on Windows">
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-143c5be212387f4b}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-eac6c0b77ab8cc05}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-7ef60cd35e23cc61}}
+
+    {{33597cc05a5c7e6c-e0385d78edb60f3d-2c40ee84fe8915ea}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-143c5be212387f4b"
+type = "paragraph"
+origin = '''
+擦除会清空设备数据。先备份，准备同版本的四个文件，再执行擦除。
+'''
+translate = '''
+Erasing clears all device data. Back up your settings and prepare all four files from the same release before erasing.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22"
+type = "list"
+composite = true
+origin = '''
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049}}
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e}}
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c}}
+'''
+translate = '''
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049}}
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e}}
+{{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049"
+type = "listItem"
+composite = true
+origin = '''
+1. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049-42a1dce98d6dd10d}}
+'''
+translate = '''
+1. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049-42a1dce98d6dd10d}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-285b77f99fc41049-42a1dce98d6dd10d"
+type = "paragraph"
+origin = '''
+下载并解压 [K-Touch 烧录工具](https://github.com/bigtreetech/K-Touch/blob/master/flash_download_tool_3.9.3_0-K-Touch.zip)。用 USB-C 数据线连接电脑，在设备管理器确认 COM 端口。无法识别时安装 [CH340 驱动](https://www.wch-ic.com/download/CH341SER_EXE.html)。
+'''
+translate = '''
+Download and extract the [K-Touch flashing tool](https://github.com/bigtreetech/K-Touch/blob/master/flash_download_tool_3.9.3_0-K-Touch.zip). Connect K-Touch to your computer with a USB-C data cable and check the COM port in Device Manager. If the device is not recognized, install the [CH340 driver](https://www.wch-ic.com/download/CH341SER_EXE.html).
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e-3f5e446842a0acc1}}
+'''
+translate = '''
+2. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e-3f5e446842a0acc1}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-2719761852ebd82e-3f5e446842a0acc1"
+type = "paragraph"
+origin = '''
+运行 `flash_download_tool_3.9.3.exe`，选择 `ESP32-S3` 和实际 COM 端口，点击 `ERASE`。完成后保持工具打开。
+'''
+translate = '''
+Run `flash_download_tool_3.9.3.exe`, select `ESP32-S3` and the correct COM port, then click `ERASE`. Leave the tool open when it finishes.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c-e24f1698e0b0a03a}}
+'''
+translate = '''
+3. {{33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c-e24f1698e0b0a03a}}
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-a886aac278e3ea22-322b6d0076e0c84c-e24f1698e0b0a03a"
+type = "paragraph"
+origin = '''
+勾选文件并按下表填写地址。截图以早期固件为例，V1.1.0 的资源文件名以 `_product.img` 结尾。
+'''
+translate = '''
+Select the files and enter the addresses below. The screenshot shows an earlier release. The V1.1.0 resource filename ends in `_product.img`.
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-eac6c0b77ab8cc05"
+type = "table"
+origin = '''
+| 文件后缀 | 写入地址 |
+| --- | --- |
+| `_bootloader.bin` | `0x0000` |
+| `_partition.bin` | `0x8000` |
+| `_firmware.bin` | `0x10000` |
+| `_profat.img` 或 `_product.img` | `0x910000` |
+'''
+translate = '''
+| Filename suffix | Flash address |
+| --- | --- |
+| `_bootloader.bin` | `0x0000` |
+| `_partition.bin` | `0x8000` |
+| `_firmware.bin` | `0x10000` |
+| `_profat.img` or `_product.img` | `0x910000` |
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-7ef60cd35e23cc61"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-flash-addresses.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-flash-addresses.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "33597cc05a5c7e6c-e0385d78edb60f3d-2c40ee84fe8915ea"
+type = "paragraph"
+origin = '''
+点击 `START`，完成后重新上电，核对屏幕能否进入初始化页面。
+'''
+translate = '''
+Click `START`. When flashing finishes, power-cycle K-Touch and check that the initial setup screen appears.
+'''
+
+[[block]]
+key = "de808653fbb287b2"
+type = "heading"
+origin = '''
+## 切换到 Panda Touch 固件
+'''
+translate = '''
+## Switch to Panda Touch Firmware
+'''
+
+[[block]]
+key = "1f04ba71d6ebf26d"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1f04ba71d6ebf26d-3788c64f4ce488a8}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1f04ba71d6ebf26d-3788c64f4ce488a8}}
+
+:::
+'''
+
+[[block]]
+key = "1f04ba71d6ebf26d-3788c64f4ce488a8"
+type = "paragraph"
+origin = '''
+切换固件会清除原有设备数据。请先记录 Wi-Fi 信息，打印机 IP，序列号和访问码。开始前确认目标固件适用于手上的设备，并备齐同一版本的程序和资源文件。
+'''
+translate = '''
+Switching firmware erases existing device data. Record your Wi-Fi details, printer IP address, serial number and access code first. Verify that the target firmware supports your hardware and prepare the firmware and resource files from the same release.
+'''
+
+[[block]]
+key = "d9650dce11780a4d"
+type = "list"
+composite = true
+origin = '''
+{{d9650dce11780a4d-28f76b49ebf30feb}}
+{{d9650dce11780a4d-4279c1298953e06b}}
+{{d9650dce11780a4d-c7fa471b19d00e7f}}
+{{d9650dce11780a4d-62c557a62ce7b127}}
+'''
+translate = '''
+{{d9650dce11780a4d-28f76b49ebf30feb}}
+{{d9650dce11780a4d-4279c1298953e06b}}
+{{d9650dce11780a4d-c7fa471b19d00e7f}}
+{{d9650dce11780a4d-62c557a62ce7b127}}
+'''
+
+[[block]]
+key = "d9650dce11780a4d-28f76b49ebf30feb"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d9650dce11780a4d-28f76b49ebf30feb-16af32566119cd52}}
+'''
+translate = '''
+1. {{d9650dce11780a4d-28f76b49ebf30feb-16af32566119cd52}}
+'''
+
+[[block]]
+key = "d9650dce11780a4d-28f76b49ebf30feb-16af32566119cd52"
+type = "paragraph"
+origin = '''
+按照 [Panda Touch 固件升级指南](/docs/panda-series/panda-touch/panda-touch-release/#ota) 中的下载说明，在发布页展开 `Assets`，下载同一版本的 `.bin` 固件和所需语言的 `.img` 资源文件。
+'''
+translate = '''
+Follow the download instructions in the [Panda Touch firmware update guide](/docs/panda-series/panda-touch/panda-touch-release/#ota). Expand `Assets` on the release page and download the `.bin` firmware and the `.img` file for your language from the same release.
+'''
+
+[[block]]
+key = "d9650dce11780a4d-4279c1298953e06b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d9650dce11780a4d-4279c1298953e06b-96a21456f28b7f52}}
+'''
+translate = '''
+2. {{d9650dce11780a4d-4279c1298953e06b-96a21456f28b7f52}}
+'''
+
+[[block]]
+key = "d9650dce11780a4d-4279c1298953e06b-96a21456f28b7f52"
+type = "paragraph"
+origin = '''
+在同一局域网访问 K-Touch 的 IP，通过网页上传 Panda Touch 的固件 BIN 文件，等待自动重启。
+'''
+translate = '''
+Open the K-Touch IP address on the same local network. Upload the Panda Touch firmware BIN file through the web page and wait for the automatic restart.
+'''
+
+[[block]]
+key = "d9650dce11780a4d-c7fa471b19d00e7f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d9650dce11780a4d-c7fa471b19d00e7f-c3df1b7309590863}}
+'''
+translate = '''
+3. {{d9650dce11780a4d-c7fa471b19d00e7f-c3df1b7309590863}}
+'''
+
+[[block]]
+key = "d9650dce11780a4d-c7fa471b19d00e7f-c3df1b7309590863"
+type = "paragraph"
+origin = '''
+在资源更新页面连接 Wi-Fi，记下屏幕显示的新 IP。浏览器访问该地址，点击 `Update File`，选择匹配的 IMG 文件。
+'''
+translate = '''
+On the resource update screen, connect to Wi-Fi and note the new IP address. Open it in your browser, click `Update File` and select the matching IMG file.
+'''
+
+[[block]]
+key = "d9650dce11780a4d-62c557a62ce7b127"
+type = "listItem"
+composite = true
+origin = '''
+4. {{d9650dce11780a4d-62c557a62ce7b127-63fee7bab3f7ef98}}
+'''
+translate = '''
+4. {{d9650dce11780a4d-62c557a62ce7b127-63fee7bab3f7ef98}}
+'''
+
+[[block]]
+key = "d9650dce11780a4d-62c557a62ce7b127-63fee7bab3f7ef98"
+type = "paragraph"
+origin = '''
+等待设备再次重启，看到 Panda Touch 初始化界面后按[首次连接指南](/docs/panda-series/panda-touch/panda-touch-firmware/)完成设置。
+'''
+translate = '''
+Wait for the device to restart again. When the Panda Touch setup screen appears, follow the [first-time setup guide](/docs/panda-series/panda-touch/panda-touch-firmware/).
+'''
+
+[[block]]
+key = "69edddd042d8de64"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-panda-image-prompt.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-panda-image-prompt.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "1a049cb8b5bee091"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-panda-start.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-panda-start.webp').default} width="75%"/>
+'''

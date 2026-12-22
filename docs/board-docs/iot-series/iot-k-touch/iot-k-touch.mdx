@@ -1,0 +1,42 @@
+---
+sidebar_position: 1
+description: 通过 5 英寸触摸屏连接和切换 Klipper 打印机
+---
+
+# K-Touch
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('./img/iot-k-touch-title.webp').default} width="38%" class="right-image"/>
+
+## 产品简介
+
+K-Touch 通过 2.4 GHz Wi-Fi 连接 Klipper 打印机，可添加最多 50 台打印机并切换控制。可在屏幕上选择打印文件，调节温度，移动各轴和查看打印状态。
+
+</div>
+
+## 技术规格
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | ESP32-S3R8，Xtensa 双核 32 位 LX7，最高 240 MHz |
+| 存储 | 8 MB PSRAM，16 MB Flash |
+| 显示屏 | 5 英寸 IPS 全视角，800 $\times$ 480 像素，1,670 万色 |
+| 无线连接 | 2.4 GHz Wi-Fi，IEEE 802.11 b/g/n |
+| 工作温度 | $0\,^\circ\mathrm{C}$ 至 $60\,^\circ\mathrm{C}$ |
+| 逻辑电压 | 3.3 V |
+| 电池续航 | 约 20–30 分钟，取决于屏幕亮度 |
+| 充电时间 | 约 1.2 小时 |
+| 扩展接口 | 预留 I2C 接口，USB 接口支持 FAT32 格式的 U 盘 |
+
+## 资料下载
+
+[bigtreetech/K-Touch](https://github.com/bigtreetech/K-Touch) 提供固件，刷写工具和打印件。
+
+<DocCardList />

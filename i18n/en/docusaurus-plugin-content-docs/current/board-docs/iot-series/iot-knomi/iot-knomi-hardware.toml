@@ -1,0 +1,378 @@
+[metadata]
+
+[[block]]
+key = "999b187a6f9616ca"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 识别电源接口，在 StealthBurner 上安装第一代 KNOMI
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Identify the power connectors and install first-generation KNOMI on a StealthBurner
+---
+'''
+
+[[block]]
+key = "1c3107efa55d942c"
+type = "heading"
+origin = '''
+# KNOMI 硬件功能
+'''
+translate = '''
+# KNOMI Hardware
+'''
+
+[[block]]
+key = "b4352ba6550933c2"
+type = "heading"
+origin = '''
+## 接口与接线
+'''
+translate = '''
+## Connectors and Wiring
+'''
+
+[[block]]
+key = "9298855b004fbc78"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{9298855b004fbc78-68ecdb11c8e09337}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{9298855b004fbc78-68ecdb11c8e09337}}
+
+:::
+'''
+
+[[block]]
+key = "9298855b004fbc78-68ecdb11c8e09337"
+type = "paragraph"
+origin = '''
+接线前断电。MX1.25 电源座支持 DC 5–24 V，USB-C 输入为 DC 5 V。按板上的正负极标记接线，通电前检查有无反接或短路。
+'''
+translate = '''
+Disconnect power before wiring. The MX1.25 connector accepts 5–24 V DC. The USB-C input accepts 5 V DC. Follow the polarity markings on the board and check for reversed polarity and short circuits before applying power.
+'''
+
+[[block]]
+key = "b26c2824d3a4d55f"
+type = "paragraph"
+origin = '''
+新版电源座为立式，接线时以实物丝印为准。
+'''
+translate = '''
+Newer boards have a vertical power connector. Follow the markings on your board.
+'''
+
+[[block]]
+key = "e1cd70d9be4553d5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-ports.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-ports.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "bd2746a1d0973c16"
+type = "heading"
+origin = '''
+## 准备打印件
+'''
+translate = '''
+## Prepare the Printed Parts
+'''
+
+[[block]]
+key = "6173de93bb2555e5"
+type = "paragraph"
+origin = '''
+在 [KNOMI 1 打印件目录](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Customized%20Printed%20Parts) 下载并打印前盖和安装底板。底板用卡扣固定，重复拆装会磨损，可多打印几件备用。
+'''
+translate = '''
+Download and print the front cover and mounting plate from the [KNOMI 1 printed parts directory](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI1/Customized%20Printed%20Parts). The snap-fit plate can wear out with repeated removal, so consider printing a few spares.
+'''
+
+[[block]]
+key = "a0c7267a08b91020"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-packing-list.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-packing-list.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "5d331f7515cf213c"
+type = "heading"
+origin = '''
+## 安装到 StealthBurner
+'''
+translate = '''
+## Install on a StealthBurner
+'''
+
+[[block]]
+key = "75ee35e1b343f8a5"
+type = "paragraph"
+origin = '''
+建议先完成[配网](./iot-knomi-firmware.mdx)，再断电安装。
+'''
+translate = '''
+We recommend [setting up Wi-Fi](./iot-knomi-firmware.mdx) first. Disconnect power before installation.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a"
+type = "list"
+composite = true
+origin = '''
+{{dbcfeff89aab085a-f0ff5140a4b5a218}}
+{{dbcfeff89aab085a-6be9af986e3ee1ac}}
+
+{{dbcfeff89aab085a-50ecb6556c23b964}}
+{{dbcfeff89aab085a-074621ab04b90d4c}}
+
+{{dbcfeff89aab085a-6727c07348657994}}
+'''
+translate = '''
+{{dbcfeff89aab085a-f0ff5140a4b5a218}}
+{{dbcfeff89aab085a-6be9af986e3ee1ac}}
+
+{{dbcfeff89aab085a-50ecb6556c23b964}}
+{{dbcfeff89aab085a-074621ab04b90d4c}}
+
+{{dbcfeff89aab085a-6727c07348657994}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-f0ff5140a4b5a218"
+type = "listItem"
+composite = true
+origin = '''
+1. {{dbcfeff89aab085a-f0ff5140a4b5a218-a8c6eee49b345650}}
+'''
+translate = '''
+1. {{dbcfeff89aab085a-f0ff5140a4b5a218-a8c6eee49b345650}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-f0ff5140a4b5a218-a8c6eee49b345650"
+type = "paragraph"
+origin = '''
+将电源线穿过前盖上的槽口。装入其他部件后会难以穿线。
+'''
+translate = '''
+Thread the power cable through the slot in the front cover. The other parts will restrict access once installed.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6be9af986e3ee1ac"
+type = "listItem"
+composite = true
+origin = '''
+2. {{dbcfeff89aab085a-6be9af986e3ee1ac-05baec2570d7df90}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-f49d20eb03d0c6fe}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-d01b08aa48d7fcab}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-9671c27e1b50677d}}
+'''
+translate = '''
+2. {{dbcfeff89aab085a-6be9af986e3ee1ac-05baec2570d7df90}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-f49d20eb03d0c6fe}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-d01b08aa48d7fcab}}
+
+    {{dbcfeff89aab085a-6be9af986e3ee1ac-9671c27e1b50677d}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6be9af986e3ee1ac-05baec2570d7df90"
+type = "paragraph"
+origin = '''
+按正负极接好电源线，先将 Wi-Fi 天线一侧斜着放入槽口，再将屏幕压入至表面齐平。
+'''
+translate = '''
+Connect the power cable with the correct polarity. Tilt the Wi-Fi antenna side into the opening first, then press the display into place until it sits flush.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6be9af986e3ee1ac-f49d20eb03d0c6fe"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-cable-route.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-cable-route.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6be9af986e3ee1ac-d01b08aa48d7fcab"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-power-plug.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-power-plug.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6be9af986e3ee1ac-9671c27e1b50677d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-mounting-plate.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-mounting-plate.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-50ecb6556c23b964"
+type = "listItem"
+composite = true
+origin = '''
+3. {{dbcfeff89aab085a-50ecb6556c23b964-f437a5b74fc57cc7}}
+'''
+translate = '''
+3. {{dbcfeff89aab085a-50ecb6556c23b964-f437a5b74fc57cc7}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-50ecb6556c23b964-f437a5b74fc57cc7"
+type = "paragraph"
+origin = '''
+用安装底板卡紧屏幕，装回涡轮风扇。使用 EBB SB0000 CAN 等工具板时，再安装工具板。
+'''
+translate = '''
+Snap the mounting plate into place to secure the display. Reinstall the blower, then fit the toolhead board if you use one such as the EBB SB0000 CAN.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-074621ab04b90d4c"
+type = "listItem"
+composite = true
+origin = '''
+4. {{dbcfeff89aab085a-074621ab04b90d4c-9fdf12e6920a8684}}
+
+    {{dbcfeff89aab085a-074621ab04b90d4c-b76991821c245098}}
+
+    {{dbcfeff89aab085a-074621ab04b90d4c-7b0b063931e426e7}}
+'''
+translate = '''
+4. {{dbcfeff89aab085a-074621ab04b90d4c-9fdf12e6920a8684}}
+
+    {{dbcfeff89aab085a-074621ab04b90d4c-b76991821c245098}}
+
+    {{dbcfeff89aab085a-074621ab04b90d4c-7b0b063931e426e7}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-074621ab04b90d4c-9fdf12e6920a8684"
+type = "paragraph"
+origin = '''
+将电源线沿线槽引到风扇背面，接到符合输入要求的电源和 GND。没有工具板时将线引出，接主板或外部电源。
+'''
+translate = '''
+Route the power cable along the channel to the back of the fan. Connect it to a supply within the input voltage range and to GND. If you have no toolhead board, route the cable out to the mainboard or an external supply.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-074621ab04b90d4c-b76991821c245098"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-blower.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-blower.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-074621ab04b90d4c-7b0b063931e426e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-power-route.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-power-route.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6727c07348657994"
+type = "listItem"
+composite = true
+origin = '''
+5. {{dbcfeff89aab085a-6727c07348657994-0339766e5830219c}}
+
+    {{dbcfeff89aab085a-6727c07348657994-f68238a0c25f6c57}}
+'''
+translate = '''
+5. {{dbcfeff89aab085a-6727c07348657994-0339766e5830219c}}
+
+    {{dbcfeff89aab085a-6727c07348657994-f68238a0c25f6c57}}
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6727c07348657994-0339766e5830219c"
+type = "paragraph"
+origin = '''
+装好 LED 和轴流风扇等部件，检查线缆未被夹住，确认供电极性后通电。
+'''
+translate = '''
+Reinstall the LEDs, axial fan and remaining parts. Check for pinched wires and verify polarity before applying power.
+'''
+
+[[block]]
+key = "dbcfeff89aab085a-6727c07348657994-f68238a0c25f6c57"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-assembly.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-assembly.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "7cbe6ebbee0646a4"
+type = "heading"
+origin = '''
+## 散热对比
+'''
+translate = '''
+## Cooling Performance
+'''
+
+[[block]]
+key = "3f0d30c803ffb390"
+type = "paragraph"
+origin = '''
+定制前盖保留原风扇位置，在顶部增加环形通风口。原厂对比测试中，装有 KNOMI 的 StealthBurner 与原版的风速和声能级接近。
+'''
+translate = '''
+The custom cover keeps the fan in its original position and adds a ring vent at the top. The manufacturer's tests showed similar air speeds and sound energy levels for the original StealthBurner and the version fitted with KNOMI.
+'''
+
+[[block]]
+key = "906ca7fff0a96571"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-knomi-airflow-test.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi/img/iot-knomi-airflow-test.webp').default} width="85%"/>
+'''

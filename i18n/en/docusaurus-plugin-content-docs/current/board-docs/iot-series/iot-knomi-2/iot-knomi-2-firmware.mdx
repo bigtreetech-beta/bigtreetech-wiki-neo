@@ -1,0 +1,136 @@
+---
+sidebar_position: 3
+description: Set up Wi-Fi and Klipper status macros, use the touchscreen and update the firmware
+---
+
+# KNOMI 2 Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Connect to Wi-Fi
+
+Connect the external antenna before powering on KNOMI 2 for the first time. The display shows `HELLO` on first startup, after a factory reset or if it cannot join the saved network within 15 seconds of startup.
+
+1. Connect your phone or computer to the `BTT-KNOMI` hotspot. If the setup page does not open automatically, go to `http://knomi.local`. If the hostname does not resolve, try `http://192.168.20.1`, the default hotspot address on newer firmware.
+2. Enter the printer's IP address, set `Klipper Port` to the port you use to access Moonraker (the field defaults to `80`) and click `Submit`.
+3. Select the printer's network from the `SSID` list, enter the password and click `Connect`.
+4. Check that `STATUS` reads `connected`. The main screen appears after about 10 seconds.
+
+<ImageView src={require('./img/iot-knomi-2-hello.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-printer-ip.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-network.webp').default} width="85%"/>
+
+## Klipper Macros {/* #klipper-macros */}
+
+KNOMI 2 reads `_KNOMI_STATUS` to track homing, leveling, and nozzle and bed heating. Back up the printer configuration first and make changes while the printer is idle.
+
+1. Download the raw [KNOMI.cfg](https://github.com/bigtreetech/KNOMI/blob/master/KNOMI.cfg) file and upload it to the directory containing `printer.cfg`.
+2. Check `M109`, `M190`, `G28` and `BED_MESH_CALIBRATE`. If you already have macros with these names or a custom homing sequence, merge the status updates into the existing logic to avoid duplicate definitions. Use `rename_existing` only for commands available on your printer. If `[bed_mesh]` is not configured, comment out or remove the entire `[gcode_macro BED_MESH_CALIBRATE]` section in `KNOMI.cfg`.
+3. Adjust the leveling macros at the end of `KNOMI.cfg` to match your printer. Enable only one configuration.
+
+<Tabs groupId="knomi-2-leveling">
+
+    <TabItem value="qgl" label="QGL" default>
+
+        If `[quad_gantry_level]` is configured, keep the default `QUAD_GANTRY_LEVEL` section enabled and leave the Z_TILT alternative commented out.
+
+    </TabItem>
+
+    <TabItem value="z-tilt" label="Z_TILT only">
+
+        Comment out or remove the entire default `QUAD_GANTRY_LEVEL` section. Enable the Z_TILT alternative at the end of the file. The result should look like this. Do not add a second copy.
+
+        ```klipper_cfg title="KNOMI.cfg"
+        [gcode_macro QUAD_GANTRY_LEVEL]
+        gcode:
+          SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=True
+          Z_TILT_ADJUST {rawparams}
+          SET_GCODE_VARIABLE MACRO=_KNOMI_STATUS VARIABLE=qgling VALUE=False
+        ```
+
+        The QGL control on the display now runs `Z_TILT_ADJUST`.
+
+    </TabItem>
+
+    <TabItem value="none" label="Neither">
+
+        Comment out or remove the entire default `QUAD_GANTRY_LEVEL` section and leave the Z_TILT alternative commented out. Do not start QGL from the display.
+
+    </TabItem>
+
+</Tabs>
+
+Add the following line to `printer.cfg`, save the file and restart Klipper.
+
+```klipper_cfg title="printer.cfg"
+[include KNOMI.cfg]
+```
+
+Make sure the printer is ready. Check the heating indicators the next time you preheat. If an error occurs, restore the backup and check for duplicate macros or missing commands.
+
+## Touch Controls
+
+Swipe left or right from the standby screen to switch functions. Tap to select or touch and drag to adjust a value.
+
+<ImageView src={require('./img/iot-knomi-2-gestures.webp').default} width="85%"/>
+
+### Extrude and Retract
+
+1. Swipe right from standby to open the extrusion and retraction screen. Tap the target temperature, rotate the gear to set the nozzle temperature and confirm.
+2. Open the parameter settings. Scroll the length and speed columns up or down, confirm and go back.
+3. Wait until the nozzle reaches the extrusion temperature for your filament before tapping extrude or retract.
+
+<ImageView src={require('./img/iot-knomi-2-extrude-controls.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-extrude-settings.webp').default} width="85%"/>
+
+### Leveling and Homing
+
+Swipe left to `ABL/QGL/Homing` and select automatic bed leveling, gantry leveling or homing. Before confirming, clear the motion path and check that the printer meets the homing requirements for the operation.
+
+### Nozzle and Bed
+
+Swipe to the temperature screen, select the nozzle or bed, rotate the gear to set the target temperature and confirm. To set both temperatures, tap `Preheat`, scroll to a filament preset and confirm. Select `CoolDown` to stop heating.
+
+<ImageView src={require('./img/iot-knomi-2-temperature.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-presets.webp').default} width="85%"/>
+
+### Settings and Themes
+
+<ImageView src={require('./img/iot-knomi-2-settings.webp').default} width="70%"/>
+
+- In settings, select `UI Theme Color` and scroll to a preset color. Select `Custom` to open the color wheel. Press and hold the black area outside the wheel to switch between saturation and brightness. Confirm to apply.
+- On the brightness screen, touch and drag the icon up or down. Swipe left to go back.
+- Open `KNOMI Info` to find the `STA` address and hostname. `STA` is the IP address assigned by the router. `AP` is the address of the device's hotspot. Make sure no print is running before restarting a service or shutting down the host.
+
+<ImageView src={require('./img/iot-knomi-2-theme.webp').default} width="85%"/>
+
+<ImageView src={require('./img/iot-knomi-2-brightness.webp').default} width="85%"/>
+
+## Update the Firmware
+
+1. Download `knomi2_firmware.bin` from [KNOMI 2 firmware](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/Firmware).
+2. On the same network, open `http://knomi.local` or the `STA` address. If you changed the hostname, use the new name.
+3. Click `Update FW`, then `Choose File` and select the downloaded firmware. Keep power connected until the page reports success and KNOMI 2 restarts automatically.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-update-fw.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-choose-file.webp').default} width="75%"/>
+
+## Connection Issues
+
+| Message | What to do |
+| --- | --- |
+| Wi-Fi disconnected | Check the antenna and signal strength. If the password changed, hold BOOT until `HELLO` appears and set up Wi-Fi again. Avoid WPA-PSK-only mode on the router. |
+| `Moonraker Connect failed` | Check the printer's IP address and Moonraker service. Make sure both devices are on the same local network. |
+| `Printer is Unoperational` | KNOMI 2 is receiving Moonraker data. Open Mainsail to check the printer error. The main screen returns automatically when the printer is ready. |
+
+<ImageView src={require('./img/iot-knomi-2-connection-errors.webp').default} width="85%"/>

@@ -1,0 +1,1366 @@
+[metadata]
+
+[[block]]
+key = "497b78ab08e6a1f9"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 修改 Creality Hi 打印机配置，绑定屏幕，设置主题和更新固件
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Configure a Creality Hi printer, pair the display, customize themes and update firmware
+---
+'''
+
+[[block]]
+key = "2cd740df894c0183"
+type = "heading"
+origin = '''
+# Creator Knomi Hi 固件配置
+'''
+translate = '''
+# Creator Knomi Hi Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "18eff4ad02b48c9b"
+type = "heading"
+origin = '''
+## 打印机配置
+'''
+translate = '''
+## Configure the Printer
+'''
+
+[[block]]
+key = "9da5b687deb70a61"
+type = "paragraph"
+origin = '''
+以下步骤适用于 Creality Hi 和 Creator Knomi Hi 固件 `01.00.00.00`。先让打印机处于空闲状态，备份 `printer.cfg`，`sensorless.cfg` 和 `gcode_macro.cfg`。
+'''
+translate = '''
+These steps apply to the Creality Hi printer with Creator Knomi Hi firmware `01.00.00.00`. Wait until the printer is idle and back up `printer.cfg`, `sensorless.cfg` and `gcode_macro.cfg`.
+'''
+
+[[block]]
+key = "2e2e71689961a3f1"
+type = "table"
+origin = '''
+| 用途 | 地址或端口 |
+| --- | --- |
+| 用浏览器管理打印机文件 | 打印机 IP 和端口 `4408` |
+| 屏幕绑定打印机 | 打印机 IP 和端口 `7125` |
+| 管理屏幕 | 屏幕的局域网 IP，或连接屏幕热点后访问 `192.168.254.1` |
+'''
+translate = '''
+| Task | Address or port |
+| --- | --- |
+| Manage printer files in a browser | Printer IP address and port `4408` |
+| Pair the display with the printer | Printer IP address and port `7125` |
+| Manage the display | Display IP address on the local network, or `192.168.254.1` when connected to the display's hotspot |
+'''
+
+[[block]]
+key = "52a57a6ee6787554"
+type = "heading"
+origin = '''
+### 上传配置文件
+'''
+translate = '''
+### Upload the Configuration File
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09"
+type = "list"
+composite = true
+origin = '''
+{{9c0b7f19f9ed6b09-1353707fd4748cd0}}
+{{9c0b7f19f9ed6b09-b24e5fec22b6838e}}
+
+{{9c0b7f19f9ed6b09-0a97d4ee92faf095}}
+'''
+translate = '''
+{{9c0b7f19f9ed6b09-1353707fd4748cd0}}
+{{9c0b7f19f9ed6b09-b24e5fec22b6838e}}
+
+{{9c0b7f19f9ed6b09-0a97d4ee92faf095}}
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-1353707fd4748cd0"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9c0b7f19f9ed6b09-1353707fd4748cd0-65225f0781205b61}}
+'''
+translate = '''
+1. {{9c0b7f19f9ed6b09-1353707fd4748cd0-65225f0781205b61}}
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-1353707fd4748cd0-65225f0781205b61"
+type = "paragraph"
+origin = '''
+在打印机的「设置」→「网络」中查看 IP。用同一局域网内的电脑访问打印机网页，例如 `http://192.168.3.81:4408`。请替换为实际 IP。
+'''
+translate = '''
+Find the printer's IP address under Settings → Network. On a computer on the same network, open the printer's web interface at an address such as `http://192.168.3.81:4408`. Substitute your printer's IP address.
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-b24e5fec22b6838e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9c0b7f19f9ed6b09-b24e5fec22b6838e-cefa5d09c8b6770b}}
+
+    {{9c0b7f19f9ed6b09-b24e5fec22b6838e-0e55256e40a689f1}}
+'''
+translate = '''
+2. {{9c0b7f19f9ed6b09-b24e5fec22b6838e-cefa5d09c8b6770b}}
+
+    {{9c0b7f19f9ed6b09-b24e5fec22b6838e-0e55256e40a689f1}}
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-b24e5fec22b6838e-cefa5d09c8b6770b"
+type = "paragraph"
+origin = '''
+下载 [Creator_Knomi_Hi_01.00.00.00.cfg](https://github.com/bigtreetech/Creator_Knomi_Hi/blob/master/Creator_Knomi_Hi_01.00.00.00.cfg) 的原始文件，在配置文件页点击 `Upload Files` 上传。
+'''
+translate = '''
+Download the raw [Creator_Knomi_Hi_01.00.00.00.cfg](https://github.com/bigtreetech/Creator_Knomi_Hi/blob/master/Creator_Knomi_Hi_01.00.00.00.cfg) file. Click `Upload Files` on the configuration files page to upload it.
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-b24e5fec22b6838e-0e55256e40a689f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-upload-config.webp').default} width="90%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-upload-config.webp').default} width="90%"/>
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-0a97d4ee92faf095"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9c0b7f19f9ed6b09-0a97d4ee92faf095-3fa60d6412d2bb3c}}
+
+    {{9c0b7f19f9ed6b09-0a97d4ee92faf095-d4200f687d406420}}
+'''
+translate = '''
+3. {{9c0b7f19f9ed6b09-0a97d4ee92faf095-3fa60d6412d2bb3c}}
+
+    {{9c0b7f19f9ed6b09-0a97d4ee92faf095-d4200f687d406420}}
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-0a97d4ee92faf095-3fa60d6412d2bb3c"
+type = "paragraph"
+origin = '''
+编辑 `printer.cfg`，添加以下引用。
+'''
+translate = '''
+Add the following line to `printer.cfg`.
+'''
+
+[[block]]
+key = "9c0b7f19f9ed6b09-0a97d4ee92faf095-d4200f687d406420"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include Creator_Knomi_Hi_01.00.00.00.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include Creator_Knomi_Hi_01.00.00.00.cfg]
+```
+'''
+
+[[block]]
+key = "2b5c7487ffb32b13"
+type = "heading"
+origin = '''
+### 补充归零和退料状态
+'''
+translate = '''
+### Add Homing and Unloading Status Updates
+'''
+
+[[block]]
+key = "ffdd78379bbdc80d"
+type = "paragraph"
+origin = '''
+保留原宏及其缩进。若文件或宏名与下文不同，请先确认打印机固件版本，不要直接覆盖现有宏。
+'''
+translate = '''
+Keep the existing macros and indentation. If your filenames or macro names differ from those below, check the printer firmware version first. Do not overwrite existing macros.
+'''
+
+[[block]]
+key = "952a79681d13e60d"
+type = "list"
+composite = true
+origin = '''
+{{952a79681d13e60d-7abacf8fa503844e}}
+
+{{952a79681d13e60d-ac3c8d053e2fbb2e}}
+
+{{952a79681d13e60d-d11c286ba6118d53}}
+'''
+translate = '''
+{{952a79681d13e60d-7abacf8fa503844e}}
+
+{{952a79681d13e60d-ac3c8d053e2fbb2e}}
+
+{{952a79681d13e60d-d11c286ba6118d53}}
+'''
+
+[[block]]
+key = "952a79681d13e60d-7abacf8fa503844e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{952a79681d13e60d-7abacf8fa503844e-6fbd15d17ba8c993}}
+
+    {{952a79681d13e60d-7abacf8fa503844e-261ceaad4d4edd40}}
+'''
+translate = '''
+1. {{952a79681d13e60d-7abacf8fa503844e-6fbd15d17ba8c993}}
+
+    {{952a79681d13e60d-7abacf8fa503844e-261ceaad4d4edd40}}
+'''
+
+[[block]]
+key = "952a79681d13e60d-7abacf8fa503844e-6fbd15d17ba8c993"
+type = "paragraph"
+origin = '''
+在 `sensorless.cfg` 的 `_HOME_X`，`_HOME_Y` 和 `_HOME_Z` 三个宏中，分别在 `gcode:` 下的原有操作之前加入 `SET_KNOMI_STATUS VALUE=4`，最后加入 `RESET_KNOMI_STATUS`。下图以 X 轴为例，Y 和 Z 轴也需修改。
+'''
+translate = '''
+In `sensorless.cfg`, edit `_HOME_X`, `_HOME_Y` and `_HOME_Z`. In each macro, insert `SET_KNOMI_STATUS VALUE=4` under `gcode:` before the existing commands and add `RESET_KNOMI_STATUS` at the end. The example shows X. Repeat for Y and Z.
+'''
+
+[[block]]
+key = "952a79681d13e60d-7abacf8fa503844e-261ceaad4d4edd40"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-homing-macro.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-homing-macro.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "952a79681d13e60d-ac3c8d053e2fbb2e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{952a79681d13e60d-ac3c8d053e2fbb2e-42c609c241641979}}
+
+    {{952a79681d13e60d-ac3c8d053e2fbb2e-d9ff063b822e617c}}
+'''
+translate = '''
+2. {{952a79681d13e60d-ac3c8d053e2fbb2e-42c609c241641979}}
+
+    {{952a79681d13e60d-ac3c8d053e2fbb2e-d9ff063b822e617c}}
+'''
+
+[[block]]
+key = "952a79681d13e60d-ac3c8d053e2fbb2e-42c609c241641979"
+type = "paragraph"
+origin = '''
+在 `gcode_macro.cfg` 中找到 `QUIT_MATERIAL`。在 `BOX_MOVE_TO_CUT` 后的 `M400` 与 `G91` 之间加入 `SET_KNOMI_STATUS VALUE=9`。在退料后的 `M400` 与 `BOX_MOVE_TO_SAFE_POS` 之间加入 `RESET_KNOMI_STATUS`。
+'''
+translate = '''
+Find `QUIT_MATERIAL` in `gcode_macro.cfg`. Insert `SET_KNOMI_STATUS VALUE=9` between the `M400` following `BOX_MOVE_TO_CUT` and `G91`. Insert `RESET_KNOMI_STATUS` between the `M400` after unloading and `BOX_MOVE_TO_SAFE_POS`.
+'''
+
+[[block]]
+key = "952a79681d13e60d-ac3c8d053e2fbb2e-d9ff063b822e617c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-unload-macro.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-unload-macro.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "952a79681d13e60d-d11c286ba6118d53"
+type = "listItem"
+composite = true
+origin = '''
+3. {{952a79681d13e60d-d11c286ba6118d53-c171778898d08b9f}}
+'''
+translate = '''
+3. {{952a79681d13e60d-d11c286ba6118d53-c171778898d08b9f}}
+'''
+
+[[block]]
+key = "952a79681d13e60d-d11c286ba6118d53-c171778898d08b9f"
+type = "paragraph"
+origin = '''
+保存修改，点击 `SAVE & RESTART`。确认打印机恢复就绪后再绑定。若重启报错，恢复备份并核对宏名和文件名。
+'''
+translate = '''
+Save your changes and click `SAVE & RESTART`. Wait until the printer is ready before pairing. If it reports an error on restart, restore the backup and check the macro names and filenames.
+'''
+
+[[block]]
+key = "21b2fba272280b8e"
+type = "heading"
+origin = '''
+## 首次联网
+'''
+translate = '''
+## First Network Connection
+'''
+
+[[block]]
+key = "100e06e467c6a15b"
+type = "list"
+composite = true
+origin = '''
+{{100e06e467c6a15b-15fa3dcba9b631d6}}
+{{100e06e467c6a15b-1d464dc244ed1998}}
+{{100e06e467c6a15b-835c0ebdb6b18092}}
+{{100e06e467c6a15b-a1ef86ba1461fea7}}
+'''
+translate = '''
+{{100e06e467c6a15b-15fa3dcba9b631d6}}
+{{100e06e467c6a15b-1d464dc244ed1998}}
+{{100e06e467c6a15b-835c0ebdb6b18092}}
+{{100e06e467c6a15b-a1ef86ba1461fea7}}
+'''
+
+[[block]]
+key = "100e06e467c6a15b-15fa3dcba9b631d6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{100e06e467c6a15b-15fa3dcba9b631d6-0e8059fc69f2a393}}
+'''
+translate = '''
+1. {{100e06e467c6a15b-15fa3dcba9b631d6-0e8059fc69f2a393}}
+'''
+
+[[block]]
+key = "100e06e467c6a15b-15fa3dcba9b631d6-0e8059fc69f2a393"
+type = "paragraph"
+origin = '''
+扫描屏幕上的二维码，或手动连接 `Creator_Knomi_Hi_xxxxxxxxxxxx` 热点，默认密码为 `987654321`。
+'''
+translate = '''
+Scan the QR code on the display or connect manually to the `Creator_Knomi_Hi_xxxxxxxxxxxx` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "100e06e467c6a15b-1d464dc244ed1998"
+type = "listItem"
+composite = true
+origin = '''
+2. {{100e06e467c6a15b-1d464dc244ed1998-239e3fff8aa31f72}}
+'''
+translate = '''
+2. {{100e06e467c6a15b-1d464dc244ed1998-239e3fff8aa31f72}}
+'''
+
+[[block]]
+key = "100e06e467c6a15b-1d464dc244ed1998-239e3fff8aa31f72"
+type = "paragraph"
+origin = '''
+等待 10–20 秒。若未自动打开设置页，在浏览器访问 `http://192.168.254.1`。
+'''
+translate = '''
+Wait 10–20 seconds. If the setup page does not open automatically, go to `http://192.168.254.1` in your browser.
+'''
+
+[[block]]
+key = "100e06e467c6a15b-835c0ebdb6b18092"
+type = "listItem"
+composite = true
+origin = '''
+3. {{100e06e467c6a15b-835c0ebdb6b18092-950f98e587810b22}}
+'''
+translate = '''
+3. {{100e06e467c6a15b-835c0ebdb6b18092-950f98e587810b22}}
+'''
+
+[[block]]
+key = "100e06e467c6a15b-835c0ebdb6b18092-950f98e587810b22"
+type = "paragraph"
+origin = '''
+选择语言，点击「下一步」，选择与打印机同一局域网的 2.4 GHz Wi-Fi 并输入密码。找不到网络时点击「扫描」。
+'''
+translate = '''
+Select a language and tap Next. Choose a 2.4 GHz Wi-Fi network on the same LAN as the printer and enter the password. Tap Scan if your network is missing.
+'''
+
+[[block]]
+key = "100e06e467c6a15b-a1ef86ba1461fea7"
+type = "listItem"
+composite = true
+origin = '''
+4. {{100e06e467c6a15b-a1ef86ba1461fea7-77f574c4975d8d8a}}
+'''
+translate = '''
+4. {{100e06e467c6a15b-a1ef86ba1461fea7-77f574c4975d8d8a}}
+'''
+
+[[block]]
+key = "100e06e467c6a15b-a1ef86ba1461fea7-77f574c4975d8d8a"
+type = "paragraph"
+origin = '''
+连接成功后点击「绑定打印机」。
+'''
+translate = '''
+Once connected, tap Bind Printer.
+'''
+
+[[block]]
+key = "daf96b281feaa6f7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-wifi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-wifi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "2e1428b5672eedfc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-bind-entry.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-bind-entry.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "39525b3568d88fd9"
+type = "heading"
+origin = '''
+## 绑定打印机
+'''
+translate = '''
+## Pair the Printer
+'''
+
+[[block]]
+key = "d3890a06199f3d4e"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="creator-knomi-hi-bind">
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f}}
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="creator-knomi-hi-bind">
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f}}
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-7a0e3e87f7f24c4f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="scan" label="自动扫描" default>
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f-8ddb343772414eef}}
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f-505ccb800e64dfde}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="scan" label="Automatic scan" default>
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f-8ddb343772414eef}}
+
+    {{d3890a06199f3d4e-7a0e3e87f7f24c4f-505ccb800e64dfde}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-7a0e3e87f7f24c4f-8ddb343772414eef"
+type = "paragraph"
+origin = '''
+在「打印机」页面将扫描端口设为 `7125`，点击「扫描」。一次扫描约需 50–300 秒。选择目标打印机后，检查自动填入的 IP 和端口，点击「绑定」。
+'''
+translate = '''
+On the Printer page, set the scan port to `7125` and tap Scan. A scan takes about 50–300 seconds. Select your printer, check the automatically filled IP address and port, then tap Bind.
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-7a0e3e87f7f24c4f-505ccb800e64dfde"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-printer-scan.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-printer-scan.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-d816d1bd1772a78e"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="manual" label="手动输入">
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e-fe71e0eb5b1d8493}}
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e-c8f35bb05c157eff}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="manual" label="Manual entry">
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e-fe71e0eb5b1d8493}}
+
+    {{d3890a06199f3d4e-d816d1bd1772a78e-c8f35bb05c157eff}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-d816d1bd1772a78e-fe71e0eb5b1d8493"
+type = "paragraph"
+origin = '''
+在打印机的「设置」→「网络」中查看 IP。在屏幕的 Web 界面输入打印机 IP 和端口 `7125`，点击「绑定」。若无法连接，检查两台设备是否在同一局域网，路由器是否启用了客户端隔离。
+'''
+translate = '''
+Find the printer's IP address under Settings → Network. Enter that address and port `7125` in the display's web interface and tap Bind. If the connection fails, check that both devices are on the same LAN and that the router does not isolate clients.
+'''
+
+[[block]]
+key = "d3890a06199f3d4e-d816d1bd1772a78e-c8f35bb05c157eff"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-printer-ip.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printer-ip.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "7b60c436410cc9ca"
+type = "paragraph"
+origin = '''
+看到「绑定成功」后，检查屏幕是否显示打印机当前状态。
+'''
+translate = '''
+When pairing succeeds, check that the display shows the printer's current status.
+'''
+
+[[block]]
+key = "201d06123cee0118"
+type = "heading"
+origin = '''
+## 网络设置
+'''
+translate = '''
+## Network Settings
+'''
+
+[[block]]
+key = "32deed62cf83c2a3"
+type = "list"
+composite = true
+origin = '''
+{{32deed62cf83c2a3-7d24812a77653ba7}}
+{{32deed62cf83c2a3-c29095d104e5a6f0}}
+{{32deed62cf83c2a3-062d7e1e18f8754f}}
+{{32deed62cf83c2a3-bcd2937a2dbbf804}}
+'''
+translate = '''
+{{32deed62cf83c2a3-7d24812a77653ba7}}
+{{32deed62cf83c2a3-c29095d104e5a6f0}}
+{{32deed62cf83c2a3-062d7e1e18f8754f}}
+{{32deed62cf83c2a3-bcd2937a2dbbf804}}
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-7d24812a77653ba7"
+type = "listItem"
+composite = true
+origin = '''
+- {{32deed62cf83c2a3-7d24812a77653ba7-2b6524ec8df8e94c}}
+'''
+translate = '''
+- {{32deed62cf83c2a3-7d24812a77653ba7-2b6524ec8df8e94c}}
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-7d24812a77653ba7-2b6524ec8df8e94c"
+type = "paragraph"
+origin = '''
+配网后在同一局域网通过屏幕 IP 或 `http://CreatorKnomiHi.local` 访问。主机名无法解析时使用 IP。
+'''
+translate = '''
+After Wi-Fi setup, open the display's IP address or `http://CreatorKnomiHi.local` from the same network. Use the IP address if the hostname does not resolve.
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-c29095d104e5a6f0"
+type = "listItem"
+composite = true
+origin = '''
+- {{32deed62cf83c2a3-c29095d104e5a6f0-834b6099c6336adb}}
+'''
+translate = '''
+- {{32deed62cf83c2a3-c29095d104e5a6f0-834b6099c6336adb}}
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-c29095d104e5a6f0-834b6099c6336adb"
+type = "paragraph"
+origin = '''
+更换路由器时，先连接屏幕热点，再进入「Wi-Fi & IP」→「Wi-Fi 网络配置」。连接后记录新的 IP。
+'''
+translate = '''
+When changing routers, connect to the display's hotspot first. Open Wi-Fi & IP → Wi-Fi Network Configuration. Note the new IP address after connecting.
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-062d7e1e18f8754f"
+type = "listItem"
+composite = true
+origin = '''
+- {{32deed62cf83c2a3-062d7e1e18f8754f-81d0291ae9effdc2}}
+'''
+translate = '''
+- {{32deed62cf83c2a3-062d7e1e18f8754f-81d0291ae9effdc2}}
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-062d7e1e18f8754f-81d0291ae9effdc2"
+type = "paragraph"
+origin = '''
+修改主机名时以字母开头，只使用字母，数字和短横线。原说明给出的长度为 8–32 个字符。为兼容旧固件，建议使用 8–15 个字符。点击「设置主机名」并重启生效。
+'''
+translate = '''
+Start the hostname with a letter and use only letters, digits and hyphens. The original instructions specify 8–32 characters. Use 8–15 for compatibility with older firmware. Tap Set Hostname and restart to apply.
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-bcd2937a2dbbf804"
+type = "listItem"
+composite = true
+origin = '''
+- {{32deed62cf83c2a3-bcd2937a2dbbf804-4e3b224135d7b4da}}
+'''
+translate = '''
+- {{32deed62cf83c2a3-bcd2937a2dbbf804-4e3b224135d7b4da}}
+'''
+
+[[block]]
+key = "32deed62cf83c2a3-bcd2937a2dbbf804-4e3b224135d7b4da"
+type = "paragraph"
+origin = '''
+修改或关闭 AP 前记下屏幕的局域网 IP，改用局域网访问。修改热点名称或密码会断开原热点连接，修改热点 IP 需重启生效。
+'''
+translate = '''
+Before changing or disabling the AP, note the display's LAN IP address and switch to that address. Changing the hotspot name or password disconnects existing clients. Restart to apply a new hotspot IP address.
+'''
+
+[[block]]
+key = "f394d6b4020b18ab"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-network.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-network.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "8a72ce88893a3420"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-access-point.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-access-point.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "a5c3586a02961d1a"
+type = "heading"
+origin = '''
+## 主题和状态
+'''
+translate = '''
+## Themes and Status
+'''
+
+[[block]]
+key = "d97c5202d3eebaa5"
+type = "paragraph"
+origin = '''
+在「主题」中选择仅显示百分比，仅显示 GIF 或两者每 10 秒交替显示。绑定打印机后，以下状态对应的出厂 GIF 均为 240 $\times$ 240 像素。
+'''
+translate = '''
+Under Theme, choose percentage only, GIF only or alternate between the two every 10 seconds. Once the printer is paired, the display uses the following 240 $\times$ 240 pixel factory GIFs.
+'''
+
+[[block]]
+key = "d382ddc4a58b0f1c"
+type = "table"
+origin = '''
+| 文件 | 显示条件 | 大小 | 预览 |
+| --- | --- | --- | --- |
+| 待机状态.gif | 打印机处于空闲状态 | 242.21 KB | <ImageView src={require('./img/creator-knomi-hi-standby.webp').default} width="70%"/> |
+| 喷嘴加热.gif | 喷嘴正在加热 | 146.11 KB | <ImageView src={require('./img/creator-knomi-hi-nozzle-heating.webp').default} width="70%"/> |
+| 热床加热.gif | 热床正在加热 | 72.74 KB | <ImageView src={require('./img/creator-knomi-hi-bed-heating.webp').default} width="70%"/> |
+| 调平.gif | 正在自动调平 | 133.82 KB | <ImageView src={require('./img/creator-knomi-hi-bed-leveling.webp').default} width="70%"/> |
+| 归零.gif | 正在回原点 | 149.86 KB | <ImageView src={require('./img/creator-knomi-hi-homing.webp').default} width="70%"/> |
+| Z 轴对齐.gif | 正在进行 Z 轴对齐 | 172.79 KB | <ImageView src={require('./img/creator-knomi-hi-z-tilting.webp').default} width="70%"/> |
+| 清洁喷嘴.gif | 正在清理喷嘴 | 82.4 KB | <ImageView src={require('./img/creator-knomi-hi-nozzle-cleaning.webp').default} width="70%"/> |
+| XY 轴共振补偿.gif | 正在校准共振补偿 | 59.44 KB | <ImageView src={require('./img/creator-knomi-hi-xy-input-shaper.webp').default} width="70%"/> |
+| 切割耗材.gif | 正在切料 | 12.56 KB | <ImageView src={require('./img/creator-knomi-hi-filament-cut.webp').default} width="70%"/> |
+| 回抽耗材.gif | 正在抽回当前的耗材 | 108.79 KB | <ImageView src={require('./img/creator-knomi-hi-filament-pull-back-cur.webp').default} width="70%"/> |
+| 挤出旧耗材.gif | 正在冲刷旧的耗材 | 17.51 KB | <ImageView src={require('./img/creator-knomi-hi-filament-purge-old.webp').default} width="70%"/> |
+| 打印成功.gif | 打印已完成 | 18.4 KB | <ImageView src={require('./img/creator-knomi-hi-printing-ok.webp').default} width="70%"/> |
+| 正在打印.gif | 正在打印中 | 157.43 KB | <ImageView src={require('./img/creator-knomi-hi-printing.webp').default} width="70%"/> |
+'''
+translate = '''
+| File | When displayed | Size | Preview |
+| --- | --- | --- | --- |
+| standby.gif | Printer idle | 242.21 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-standby.webp').default} width="70%"/> |
+| nozzle_heating.gif | Heating the nozzle | 146.11 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-nozzle-heating.webp').default} width="70%"/> |
+| bed_heating.gif | Heating the bed | 72.74 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-bed-heating.webp').default} width="70%"/> |
+| bed_leveling.gif | Automatic bed leveling | 133.82 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-bed-leveling.webp').default} width="70%"/> |
+| homing.gif | Homing | 149.86 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-homing.webp').default} width="70%"/> |
+| z_tilting.gif | Aligning the Z axis | 172.79 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-z-tilting.webp').default} width="70%"/> |
+| nozzle_cleaning.gif | Cleaning the nozzle | 82.4 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-nozzle-cleaning.webp').default} width="70%"/> |
+| xy_input_shaper.gif | Calibrating input shaping | 59.44 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-xy-input-shaper.webp').default} width="70%"/> |
+| filament_cut.gif | Cutting filament | 12.56 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-cut.webp').default} width="70%"/> |
+| filament_pull_back_cur.gif | Retracting the current filament | 108.79 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-pull-back-cur.webp').default} width="70%"/> |
+| filament_purge_old.gif | Purging the previous filament | 17.51 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-purge-old.webp').default} width="70%"/> |
+| printing_ok.gif | Print complete | 18.4 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printing-ok.webp').default} width="70%"/> |
+| printing.gif | Printing | 157.43 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printing.webp').default} width="70%"/> |
+'''
+
+[[block]]
+key = "1652344510279842"
+type = "paragraph"
+origin = '''
+显示静态画面时，每隔 15 秒播放 2 秒内置屏保，例如欢迎页，网络错误和打印机未就绪页面。屏保不支持自定义。
+'''
+translate = '''
+On static screens such as the welcome, network error and printer not ready screens, the built-in screen saver plays for 2 seconds every 15 seconds. It cannot be customized.
+'''
+
+[[block]]
+key = "325917cc73606727"
+type = "heading"
+origin = '''
+### 修改 GIF
+'''
+translate = '''
+### Customize GIFs
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af"
+type = "list"
+composite = true
+origin = '''
+{{ef3d2003ce9e56af-e91c93cc61517a18}}
+{{ef3d2003ce9e56af-5a89685fce5f5295}}
+{{ef3d2003ce9e56af-d3c9171b8cb47abc}}
+'''
+translate = '''
+{{ef3d2003ce9e56af-e91c93cc61517a18}}
+{{ef3d2003ce9e56af-5a89685fce5f5295}}
+{{ef3d2003ce9e56af-d3c9171b8cb47abc}}
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-e91c93cc61517a18"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ef3d2003ce9e56af-e91c93cc61517a18-4dd4069729474330}}
+'''
+translate = '''
+1. {{ef3d2003ce9e56af-e91c93cc61517a18-4dd4069729474330}}
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-e91c93cc61517a18-4dd4069729474330"
+type = "paragraph"
+origin = '''
+在「主题」中选择状态。通过色盘，HSL 或 RGB 十六进制值调整颜色，清除颜色设置可恢复原色。
+'''
+translate = '''
+Select a status under Theme. Adjust the color with the palette, HSL values or a hexadecimal RGB value. Clear the color setting to restore the original colors.
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-5a89685fce5f5295"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ef3d2003ce9e56af-5a89685fce5f5295-b0593dd7f6f09d82}}
+'''
+translate = '''
+2. {{ef3d2003ce9e56af-5a89685fce5f5295-b0593dd7f6f09d82}}
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-5a89685fce5f5295-b0593dd7f6f09d82"
+type = "paragraph"
+origin = '''
+需要替换动画时，先核对尺寸和剩余容量。等比例缩放 GIF，宽和高均不能超过 240 像素。
+'''
+translate = '''
+Before replacing an animation, check the dimensions and free space. Preserve the aspect ratio when resizing. Neither width nor height may exceed 240 pixels.
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-d3c9171b8cb47abc"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ef3d2003ce9e56af-d3c9171b8cb47abc-a8e716adc9c87ad6}}
+'''
+translate = '''
+3. {{ef3d2003ce9e56af-d3c9171b8cb47abc-a8e716adc9c87ad6}}
+'''
+
+[[block]]
+key = "ef3d2003ce9e56af-d3c9171b8cb47abc-a8e716adc9c87ad6"
+type = "paragraph"
+origin = '''
+开启「预览此 GIF」，点击预览按钮，在屏幕上确认效果。关闭开关或离开主题页面即可退出预览。
+'''
+translate = '''
+Enable Preview This GIF and tap the preview button to check the animation on the display. Turn the switch off or leave the Theme page to exit the preview.
+'''
+
+[[block]]
+key = "c4348c902e6f1239"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-theme.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-theme.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "5d8b2d186c3abc0b"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{5d8b2d186c3abc0b-28007e80f452ee5f}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{5d8b2d186c3abc0b-28007e80f452ee5f}}
+
+:::
+'''
+
+[[block]]
+key = "5d8b2d186c3abc0b-28007e80f452ee5f"
+type = "paragraph"
+origin = '''
+单个 GIF 不超过 1,536 KB，全部 GIF 合计不超过 3,072 KB。替换时，新文件也不能超过原文件大小与剩余空间之和。取两个上限中的较小值。
+'''
+translate = '''
+Each GIF is limited to 1,536 KB and all GIFs together to 3,072 KB. A replacement must also fit within the original file size plus the remaining free space. Use the lower of the two per-file limits.
+'''
+
+[[block]]
+key = "8e8ebee0814ad330"
+type = "heading"
+origin = '''
+### 导入和导出 IMG
+'''
+translate = '''
+### Import and Export IMG Files
+'''
+
+[[block]]
+key = "f40d50b0fea24680"
+type = "paragraph"
+origin = '''
+手机自动弹出的热点登录页可能无法上传文件。请在完整浏览器中打开 Web 界面。
+'''
+translate = '''
+The hotspot login window that opens automatically on a phone may block file uploads. Open the web interface in a full browser.
+'''
+
+[[block]]
+key = "580ca89e3aa9eee0"
+type = "list"
+composite = true
+origin = '''
+{{580ca89e3aa9eee0-352758743f734fe1}}
+{{580ca89e3aa9eee0-ebeafcad865e6e25}}
+'''
+translate = '''
+{{580ca89e3aa9eee0-352758743f734fe1}}
+{{580ca89e3aa9eee0-ebeafcad865e6e25}}
+'''
+
+[[block]]
+key = "580ca89e3aa9eee0-352758743f734fe1"
+type = "listItem"
+composite = true
+origin = '''
+- {{580ca89e3aa9eee0-352758743f734fe1-50f34dd8360b617b}}
+'''
+translate = '''
+- {{580ca89e3aa9eee0-352758743f734fe1-50f34dd8360b617b}}
+'''
+
+[[block]]
+key = "580ca89e3aa9eee0-352758743f734fe1-50f34dd8360b617b"
+type = "paragraph"
+origin = '''
+备份或分享时，进入「主题」→「导出 IMG」，保存主题文件。
+'''
+translate = '''
+To back up or share a theme, open Theme → Download IMG and save the file.
+'''
+
+[[block]]
+key = "580ca89e3aa9eee0-ebeafcad865e6e25"
+type = "listItem"
+composite = true
+origin = '''
+- {{580ca89e3aa9eee0-ebeafcad865e6e25-5cc2096bad2cf683}}
+'''
+translate = '''
+- {{580ca89e3aa9eee0-ebeafcad865e6e25-5cc2096bad2cf683}}
+'''
+
+[[block]]
+key = "580ca89e3aa9eee0-ebeafcad865e6e25-5cc2096bad2cf683"
+type = "paragraph"
+origin = '''
+导入时，进入「设置」→「选择 .img 文件」，选择适用于 Creator Knomi Hi 的主题，等待自动应用。
+'''
+translate = '''
+To import a theme, open Settings → Select .img file, choose a theme for Creator Knomi Hi and wait for it to apply automatically.
+'''
+
+[[block]]
+key = "270bad1b69d85781"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-export-theme.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-export-theme.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "7662c7ad038d1b93"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-import-theme.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-import-theme.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory Reset
+'''
+
+[[block]]
+key = "72b8f2345e9713db"
+type = "paragraph"
+origin = '''
+重置会清除语言，网络，主机名，热点，打印机绑定和打印进度偏好。自定义 GIF 会保留。恢复原始动画需另外导入[出厂 IMG](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/IMG)。
+'''
+translate = '''
+A reset clears the language, network, hostname, hotspot, printer pairing and print progress preferences. Custom GIFs are retained. To restore the original animations, import the [factory IMG file](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/IMG) separately.
+'''
+
+[[block]]
+key = "23c2cf28afaf4c92"
+type = "list"
+composite = true
+origin = '''
+{{23c2cf28afaf4c92-73efabe87ff5023a}}
+{{23c2cf28afaf4c92-27a1b14281b182d6}}
+'''
+translate = '''
+{{23c2cf28afaf4c92-73efabe87ff5023a}}
+{{23c2cf28afaf4c92-27a1b14281b182d6}}
+'''
+
+[[block]]
+key = "23c2cf28afaf4c92-73efabe87ff5023a"
+type = "listItem"
+composite = true
+origin = '''
+- {{23c2cf28afaf4c92-73efabe87ff5023a-42963f0d15883eea}}
+'''
+translate = '''
+- {{23c2cf28afaf4c92-73efabe87ff5023a-42963f0d15883eea}}
+'''
+
+[[block]]
+key = "23c2cf28afaf4c92-73efabe87ff5023a-42963f0d15883eea"
+type = "paragraph"
+origin = '''
+在「设置」中点击「恢复出厂设置」，选择「是」。
+'''
+translate = '''
+In Settings, tap Factory Reset and select Yes.
+'''
+
+[[block]]
+key = "23c2cf28afaf4c92-27a1b14281b182d6"
+type = "listItem"
+composite = true
+origin = '''
+- {{23c2cf28afaf4c92-27a1b14281b182d6-4c7a51fe86bc56cc}}
+'''
+translate = '''
+- {{23c2cf28afaf4c92-27a1b14281b182d6-4c7a51fe86bc56cc}}
+'''
+
+[[block]]
+key = "23c2cf28afaf4c92-27a1b14281b182d6-4c7a51fe86bc56cc"
+type = "paragraph"
+origin = '''
+或长按 BOOT 约 5 秒，等待重启后重新配置。
+'''
+translate = '''
+Alternatively, hold BOOT for about 5 seconds. Wait for the display to restart and set it up again.
+'''
+
+[[block]]
+key = "306f22dab9f56a97"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-boot.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-boot.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "c7373143d946389e"
+type = "heading"
+origin = '''
+## 固件更新
+'''
+translate = '''
+## Firmware Update
+'''
+
+[[block]]
+key = "c74052dcc70fd100"
+type = "paragraph"
+origin = '''
+[01.00.00.00](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/Firmware/01.00.00.00) 为首次发布的固件。更新前先导出自定义主题。
+'''
+translate = '''
+[01.00.00.00](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/Firmware/01.00.00.00) is the initial firmware release. Export your custom theme before updating.
+'''
+
+[[block]]
+key = "b30dac077ecd0042"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="creator-knomi-hi-update">
+
+    {{b30dac077ecd0042-9cec3418eb99872b}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="creator-knomi-hi-update">
+
+    {{b30dac077ecd0042-9cec3418eb99872b}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-9cec3418eb99872b"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="ota" label="网页更新" default>
+
+    {{b30dac077ecd0042-9cec3418eb99872b-5f7795649aaf123a}}
+
+    {{b30dac077ecd0042-9cec3418eb99872b-dc3aac6e885234ba}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="ota" label="Web update" default>
+
+    {{b30dac077ecd0042-9cec3418eb99872b-5f7795649aaf123a}}
+
+    {{b30dac077ecd0042-9cec3418eb99872b-dc3aac6e885234ba}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-9cec3418eb99872b-5f7795649aaf123a"
+type = "paragraph"
+origin = '''
+在同一局域网内访问屏幕 IP，或连接屏幕热点后访问 `http://192.168.254.1`。进入「设置」→「选择 .bin 文件」，选择 `creator_knomi_hi_01.00.00.00.bin`，保持供电并等待自动重启。
+'''
+translate = '''
+Open the display's IP address on the same network, or connect to its hotspot and open `http://192.168.254.1`. Go to Settings → Select .bin file and choose `creator_knomi_hi_01.00.00.00.bin`. Leave power connected until the display restarts automatically.
+'''
+
+[[block]]
+key = "b30dac077ecd0042-9cec3418eb99872b-dc3aac6e885234ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-ota.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('./img/creator-knomi-hi-ota.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="无法 OTA 时使用 USB-C">
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-8a26c6a760e099db}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-8e868c4a7fdff161}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-472429d1f4811dde}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-367218009201aa86}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="USB-C if OTA fails">
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-8a26c6a760e099db}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-8e868c4a7fdff161}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-472429d1f4811dde}}
+
+    {{b30dac077ecd0042-7b71a6d7654812cf-367218009201aa86}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875"
+type = "list"
+composite = true
+origin = '''
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644}}
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f}}
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7}}
+'''
+translate = '''
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644}}
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f}}
+{{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7}}
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644-bc86e5ec51db70fe}}
+'''
+translate = '''
+1. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644-bc86e5ec51db70fe}}
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-85f689dfcdc96644-bc86e5ec51db70fe"
+type = "paragraph"
+origin = '''
+下载 [Espressif Flash Download Tools](https://www.espressif.com/zh-hans/support/download/other-tools) 和同一版本的下列五个文件。缺少串口驱动时安装 [CH340 驱动](https://www.wch.cn/downloads/CH341SER_EXE.html)。
+'''
+translate = '''
+Download [Espressif Flash Download Tools](https://www.espressif.com/zh-hans/support/download/other-tools) and the following five files from the same release. Install the [CH340 driver](https://www.wch.cn/downloads/CH341SER_EXE.html) if the serial driver is missing.
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f-d7380c70a292c8bc}}
+'''
+translate = '''
+2. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f-d7380c70a292c8bc}}
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-7e8820721923cc4f-d7380c70a292c8bc"
+type = "paragraph"
+origin = '''
+断开打印机供电。按住 BOOT 并用 USB-C 数据线连接电脑，查看新增的 COM 端口。
+'''
+translate = '''
+Disconnect printer power. Hold BOOT while connecting the display to your computer with a USB-C data cable. Note the new COM port.
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7-df8dad4057bd07d9}}
+'''
+translate = '''
+3. {{b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7-df8dad4057bd07d9}}
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-6f0305f899211875-61d0302c965dbaf7-df8dad4057bd07d9"
+type = "paragraph"
+origin = '''
+打开烧录工具，按图选择芯片和模式。勾选全部文件并填写地址。
+'''
+translate = '''
+Open the flashing tool and select the chip and mode as shown. Select all the files and enter their addresses.
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-8a26c6a760e099db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-flash-mode.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-flash-mode.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-8e868c4a7fdff161"
+type = "table"
+origin = '''
+| 文件 | 地址 |
+| --- | --- |
+| `creator_knomi_hi_bootloader.bin` | `0x1000` |
+| `creator_knomi_hi_partitions.bin` | `0x8000` |
+| `creator_knomi_hi_ota_data.bin` | `0xe000` |
+| `creator_knomi_hi_01.00.00.00.bin` | `0x10000` |
+| `creator_knomi_hi_01.00.00.00.img` | `0x910000` |
+'''
+translate = '''
+| File | Address |
+| --- | --- |
+| `creator_knomi_hi_bootloader.bin` | `0x1000` |
+| `creator_knomi_hi_partitions.bin` | `0x8000` |
+| `creator_knomi_hi_ota_data.bin` | `0xe000` |
+| `creator_knomi_hi_01.00.00.00.bin` | `0x10000` |
+| `creator_knomi_hi_01.00.00.00.img` | `0x910000` |
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-472429d1f4811dde"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/creator-knomi-hi-flash-addresses.webp').default} width="95%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-flash-addresses.webp').default} width="95%"/>
+'''
+
+[[block]]
+key = "b30dac077ecd0042-7b71a6d7654812cf-367218009201aa86"
+type = "paragraph"
+origin = '''
+选择实际 COM 端口，推荐波特率为 `460800`。点击 `START`。完成后断电重启，确认能进入配置页面。
+'''
+translate = '''
+Select the correct COM port. The recommended baud rate is `460800`. Click `START`. When flashing finishes, power-cycle the display and check that the setup page opens.
+'''

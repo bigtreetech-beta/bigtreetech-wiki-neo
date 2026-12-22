@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+description: Choose a retaining ring and install the KNOMI 2 power cable and external antenna
+---
+
+# KNOMI 2 Hardware
+
+## Connections and Power
+
+:::warning
+
+Use only 5 V DC for KNOMI 2. Never connect 24 V to USB-C or the ZH1.25 power connector. Connect the external antenna before first power-up. Turn off power before wiring or handling the antenna connector.
+
+:::
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-ports.webp').default} width="85%"/>
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-packing-list.webp').default} width="75%"/>
+
+## Choose the Front Cover and Retaining Ring
+
+Download the front cover and retaining ring from the [KNOMI 2 printed parts directory](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2/STL). The V1.1 cover provides extra clearance for the Orbiter V2.0. Consider printing spare rings as repeated removal can wear them out.
+
+Use the [V2.0 retaining ring](https://github.com/bigtreetech/KNOMI/tree/master/KNOMI2) only if the fan is less than 15 mm thick with its front cover removed. Otherwise use the original ring.
+
+## Install on a StealthBurner
+
+1. Connect the antenna and [set up Wi-Fi](./iot-knomi-2-firmware.mdx). After disconnecting power, you can temporarily remove the antenna to route the cables.
+2. Thread the power and antenna cables through the front cover. Connect the ZH1.25 plug and antenna plug to the back of the display.
+
+    <ImageView src={require('./img/iot-knomi-2-cable-route.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-connectors.webp').default} width="85%"/>
+
+3. Tilt the bottom edge of the display into the front cover, press it flush and fit the retaining ring.
+4. Install the blower. Peel off the antenna's adhesive backing and attach the antenna to the back of the fan in the orientation shown.
+
+    <ImageView src={require('./img/iot-knomi-2-mounting-plate.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-antenna.webp').default} width="85%"/>
+
+5. If you use a toolhead board such as the EBB SB0000 CAN, install it first. Route the power cable through the opening and connect it to 5 V and GND as shown. Without a toolhead board, connect it to the mainboard or an external 5 V supply.
+
+    <ImageView src={require('./img/iot-knomi-2-toolboard.webp').default} width="85%"/>
+
+    <ImageView src={require('./img/iot-knomi-2-power-route.webp').default} width="85%"/>
+
+6. Reinstall the LEDs, axial fan and remaining parts. Verify the antenna connection and check for short circuits or reversed polarity before applying power.
+
+## Cooling Performance
+
+The custom cover keeps the fan in its original position and adds a ring vent. The manufacturer's tests showed similar air speeds and sound energy levels with both covers.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-knomi-2/img/iot-knomi-2-airflow-test.webp').default} width="85%"/>

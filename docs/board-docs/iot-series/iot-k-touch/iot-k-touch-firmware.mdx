@@ -1,0 +1,230 @@
+---
+sidebar_position: 3
+description: 连接 Klipper 打印机，控制打印和调试，更新 K-Touch 固件与资源文件
+---
+
+# K-Touch 固件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 首次连接
+
+### 连接 Wi-Fi
+
+1. 首次开机或恢复出厂设置后选择语言。
+2. 选择打印机所在的 2.4 GHz Wi-Fi，输入密码并确认。列表最多显示信号最强的 20 个网络，找不到时点击「刷新」。正在连接时无法同时扫描。
+3. 信号图标旁出现对勾后点击「下一步」。首次使用需要先连接一台打印机才能进入主页。
+
+<ImageView src={require('./img/iot-k-touch-wifi.webp').default} width="75%"/>
+
+V1.0.0 不支持隐藏网络。密码输入框支持 8–64 个字符。屏幕键盘可显示或隐藏输入内容，切换大小写，符号和数字。
+
+### 添加打印机
+
+点击「+」进入添加页面。下图为早期版本界面。端口以打印机实际配置为准。早期 V1.0.0 扫描端口默认为 `80`，V1.0.1 改为 `7125`。
+
+<Tabs groupId="k-touch-add-printer">
+
+    <TabItem value="scan" label="扫描添加" default>
+
+        确认端口后点击右侧刷新按钮。扫描约需 60 秒，具体时间取决于网络。完成后检查列表中的打印机名称，IP 和端口。
+
+        <ImageView src={require('./img/iot-k-touch-scan-port.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/iot-k-touch-scan-results.webp').default} width="80%"/>
+
+    </TabItem>
+
+    <TabItem value="manual" label="手动添加">
+
+        点击「手动添加打印机」，输入打印机 IP 和端口，确认后返回选择页面。
+
+        <ImageView src={require('./img/iot-k-touch-manual-ip.webp').default} width="80%"/>
+
+    </TabItem>
+
+</Tabs>
+
+1. 勾选需要添加的打印机，点击「确定」加入连接列表。列表会自动去重。长按打印机按钮可修改名称，长度为 2–20 个字符。
+2. 在连接列表点击目标打印机并确认。按钮变为主题色后，核对名称，IP 和端口。
+3. 点击「下一步」进入主页。切换设备时点击主页的打印机选择区域。操作前核对页面顶部的当前打印机。
+
+<ImageView src={require('./img/iot-k-touch-connected.webp').default} width="75%"/>
+
+## 主页与打印
+
+<ImageView src={require('./img/iot-k-touch-home.webp').default} width="80%"/>
+
+左侧按钮依次用于返回，回到主页和急停。主页上的前两个按钮不可用。急停会向当前打印机发送停止指令。
+
+### 选择文件
+
+1. 点击「打印文件」并等待列表加载。V1.0.1 起可手动刷新并查看存储空间。
+2. 选择目标文件，核对当前打印机和文件名后确认打印。无缩略图时显示默认图片。
+3. 在主页查看进度，按需暂停或继续。V1.1.0 还可调节打印速度和流量。
+
+<ImageView src={require('./img/iot-k-touch-file-list.webp').default} width="75%"/>
+
+<ImageView src={require('./img/iot-k-touch-confirm-print.webp').default} width="75%"/>
+
+<ImageView src={require('./img/iot-k-touch-printing.webp').default} width="75%"/>
+
+| 固件 | 文件读取与预览 |
+| --- | --- |
+| V1.0.0 | 仅预览前 50 个 G-Code 文件，文件过多可能耗尽内存 |
+| V1.0.1 | 后台最多读取 300 个文件，最多显示 100 个文件缩略图。新增 U 盘打印，使用 FAT32 格式的 U 盘读取 3MF 文件 |
+
+## 轴移动与温度
+
+<ImageView src={require('./img/iot-k-touch-motion.webp').default} width="80%"/>
+
+### 调温和风扇
+
+点击喷头或热床，输入目标温度并确认。下表是界面快捷值，实际打印请核对耗材及打印机允许温度。点击风扇按钮后，点按或拖动设置 0–100% 的转速。
+
+| 快捷选项 | 喷头 | 热床 |
+| --- | --- | --- |
+| ABS | $230\,^\circ\mathrm{C}$ | $90\,^\circ\mathrm{C}$ |
+| PLA | $200\,^\circ\mathrm{C}$ | $60\,^\circ\mathrm{C}$ |
+| PETG | $240\,^\circ\mathrm{C}$ | $70\,^\circ\mathrm{C}$ |
+| TPU | $220\,^\circ\mathrm{C}$ | $50\,^\circ\mathrm{C}$ |
+
+<ImageView src={require('./img/iot-k-touch-temperature.webp').default} width="75%"/>
+
+### 移动与调平
+
+- 先确认运动范围内没有障碍。点击「归零」执行 XYZ 归零。选择步长后移动对应轴，默认步长为 10 mm。
+- 点击「网床补偿」开始测量。完成后屏幕会弹出提示，确认是否保存数据。即使已切换页面，仍可能看到此提示。
+- 点击「解锁电机」并确认后解除电机锁定。取消则不执行。再次移动前确认归零状态。
+- 点击 XYZ 位置显示区域可进入 Z 轴零点校准。
+
+<ImageView src={require('./img/iot-k-touch-mesh-complete.webp').default} width="70%"/>
+
+### 挤出与回抽
+
+点击「挤出长度」和「挤出速度」可修改参数，默认分别为 15 mm 和 5 mm/s。点击「挤出」或「回抽」时，若喷头温度低于 $200\,^\circ\mathrm{C}$，屏幕会提示是否升温。确认耗材适用温度后再操作。
+
+<ImageView src={require('./img/iot-k-touch-extrude.webp').default} width="75%"/>
+
+## 辅助调试
+
+<ImageView src={require('./img/iot-k-touch-debug.webp').default} width="75%"/>
+
+### 检查限位开关
+
+打开「限位开关状态」，在设备静止时依次手动触发 X，Y 和 Z 限位开关。屏幕每 2 秒刷新一次状态。
+
+### 自动 PID
+
+1. 选择喷头或热床，输入目标温度并确认。
+2. 点击「自动 PID」，确认后等待调节结束。
+3. 选择保存并确认。若取消，结果不会保存。此时如需再次运行 PID 或网床补偿，先重启 K-Touch。
+
+<ImageView src={require('./img/iot-k-touch-pid-save.webp').default} width="75%"/>
+
+### Z 轴零点校准
+
+选择步长，默认 0.05 mm。用加减按钮逐步调整并观察喷嘴与热床的距离。点击「保存」记录结果，「清除」会清零校准数据。点击轴偏移显示框返回轴移动页面。
+
+<ImageView src={require('./img/iot-k-touch-z-offset.webp').default} width="75%"/>
+
+## 系统设置
+
+- Wi-Fi：连接后可查看 K-Touch 的 IP。断网后后台每 60 秒尝试重连，也可手动刷新。
+- 显示：默认亮度为 50，熄屏时间为 10 分钟，语言为英文，主题色为珊瑚红。
+- 系统信息：查看设备 ID，语言，固件版本，OTA 操作流程和反馈入口。恢复出厂设置会清除全部数据。
+
+<ImageView src={require('./img/iot-k-touch-system-info.webp').default} width="75%"/>
+
+## 异常处理
+
+| 现象 | 处理方法 |
+| --- | --- |
+| 连接超时 | 检查打印机供电，Wi-Fi 信号，IP 和端口，必要时重新选择打印机 |
+| 传感器名称或温度不显示 | 检查 Klipper 配置中的完整名称。为兼容早期显示限制，建议控制在 30 个字符以内，例如 `temperature_sensor BQ_MCU` |
+| 无法移动或调温 | 检查是否完成归零，目标温度是否超过打印机上限 |
+| 打印中不能选择其他文件 | 先检查当前任务状态，避免重复启动打印 |
+
+打印机异常或触发急停后，先记录报错并排除故障。根据提示选择 `RESTART` 或 `FIRMWARE_RESTART`。也可以进入系统设置检查网络，或返回打印机选择页面切换设备。
+
+<ImageView src={require('./img/iot-k-touch-klipper-error.webp').default} width="75%"/>
+
+## 固件版本
+
+| 版本 | 主要变更 |
+| --- | --- |
+| [V1.1.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.1.0) | 支持 Panda PWR 绑定与控制，新增 Klipper 控制台，速度和流量调节，主页小部件，时钟及温度曲线 |
+| [V1.0.1.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1.1) | 修正挤出与回抽按钮的弹窗问题 |
+| [V1.0.1](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.1) | 新增 U 盘打印，腔温控制和一键冷却，提高急停优先级，改进打印文件列表，扫描，PID 保存和亮度记忆 |
+| [V1.0.0](https://github.com/bigtreetech/K-Touch/tree/master/v1.0.0) | 首次发布的出厂固件 |
+
+:::warning
+
+升级至 V1.1.0 后需要恢复出厂设置，确保 Panda PWR 绑定等新功能可用。提前记录 Wi-Fi 信息，打印机 IP 和端口。恢复出厂设置会清除原有数据。
+
+:::
+
+## 更新 K-Touch
+
+<Tabs groupId="k-touch-update">
+
+    <TabItem value="ota" label="网页更新" default>
+
+        1. 从上表对应版本下载以 `_firmware.bin` 结尾的固件和同版本 `.img` 文件。
+        2. 在「系统设置」→「Wi-Fi 设置」查看 K-Touch 的 IP。用同一局域网内的浏览器访问这个 IP。
+        3. 点击 `Update FW`，选择 `_firmware.bin` 文件，保持供电并等待自动重启。
+
+            <ImageView src={require('./img/iot-k-touch-ota.webp').default} width="85%"/>
+
+        4. 若提示更新资源，重新打开设备网页，点击 `Update File`，选择同版本的 `.img` 文件并等待自动重启。
+
+            <ImageView src={require('./img/iot-k-touch-update-file.webp').default} width="85%"/>
+
+        5. 核对系统信息中的版本。升级至 V1.1.0 后，在「系统信息」中恢复出厂设置，再重新配网和添加打印机。
+
+    </TabItem>
+
+    <TabItem value="windows" label="Windows USB 线刷">
+
+        擦除会清空设备数据。先备份，准备同版本的四个文件，再执行擦除。
+
+        1. 下载并解压 [K-Touch 烧录工具](https://github.com/bigtreetech/K-Touch/blob/master/flash_download_tool_3.9.3_0-K-Touch.zip)。用 USB-C 数据线连接电脑，在设备管理器确认 COM 端口。无法识别时安装 [CH340 驱动](https://www.wch-ic.com/download/CH341SER_EXE.html)。
+        2. 运行 `flash_download_tool_3.9.3.exe`，选择 `ESP32-S3` 和实际 COM 端口，点击 `ERASE`。完成后保持工具打开。
+        3. 勾选文件并按下表填写地址。截图以早期固件为例，V1.1.0 的资源文件名以 `_product.img` 结尾。
+
+        | 文件后缀 | 写入地址 |
+        | --- | --- |
+        | `_bootloader.bin` | `0x0000` |
+        | `_partition.bin` | `0x8000` |
+        | `_firmware.bin` | `0x10000` |
+        | `_profat.img` 或 `_product.img` | `0x910000` |
+
+        <ImageView src={require('./img/iot-k-touch-flash-addresses.webp').default} width="75%"/>
+
+        点击 `START`，完成后重新上电，核对屏幕能否进入初始化页面。
+
+    </TabItem>
+
+</Tabs>
+
+## 切换到 Panda Touch 固件
+
+:::warning
+
+切换固件会清除原有设备数据。请先记录 Wi-Fi 信息，打印机 IP，序列号和访问码。开始前确认目标固件适用于手上的设备，并备齐同一版本的程序和资源文件。
+
+:::
+
+1. 按照 [Panda Touch 固件升级指南](/docs/panda-series/panda-touch/panda-touch-release/#ota) 中的下载说明，在发布页展开 `Assets`，下载同一版本的 `.bin` 固件和所需语言的 `.img` 资源文件。
+2. 在同一局域网访问 K-Touch 的 IP，通过网页上传 Panda Touch 的固件 BIN 文件，等待自动重启。
+3. 在资源更新页面连接 Wi-Fi，记下屏幕显示的新 IP。浏览器访问该地址，点击 `Update File`，选择匹配的 IMG 文件。
+4. 等待设备再次重启，看到 Panda Touch 初始化界面后按[首次连接指南](/docs/panda-series/panda-touch/panda-touch-firmware/)完成设置。
+
+<ImageView src={require('./img/iot-k-touch-panda-image-prompt.webp').default} width="75%"/>
+
+<ImageView src={require('./img/iot-k-touch-panda-start.webp').default} width="75%"/>

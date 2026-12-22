@@ -1,0 +1,190 @@
+---
+sidebar_position: 3
+description: Configure a Creality Hi printer, pair the display, customize themes and update firmware
+---
+
+# Creator Knomi Hi Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Configure the Printer
+
+These steps apply to the Creality Hi printer with Creator Knomi Hi firmware `01.00.00.00`. Wait until the printer is idle and back up `printer.cfg`, `sensorless.cfg` and `gcode_macro.cfg`.
+
+| Task | Address or port |
+| --- | --- |
+| Manage printer files in a browser | Printer IP address and port `4408` |
+| Pair the display with the printer | Printer IP address and port `7125` |
+| Manage the display | Display IP address on the local network, or `192.168.254.1` when connected to the display's hotspot |
+
+### Upload the Configuration File
+
+1. Find the printer's IP address under Settings → Network. On a computer on the same network, open the printer's web interface at an address such as `http://192.168.3.81:4408`. Substitute your printer's IP address.
+2. Download the raw [Creator_Knomi_Hi_01.00.00.00.cfg](https://github.com/bigtreetech/Creator_Knomi_Hi/blob/master/Creator_Knomi_Hi_01.00.00.00.cfg) file. Click `Upload Files` on the configuration files page to upload it.
+
+    <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-upload-config.webp').default} width="90%"/>
+
+3. Add the following line to `printer.cfg`.
+
+    ```klipper_cfg title="printer.cfg"
+    [include Creator_Knomi_Hi_01.00.00.00.cfg]
+    ```
+
+### Add Homing and Unloading Status Updates
+
+Keep the existing macros and indentation. If your filenames or macro names differ from those below, check the printer firmware version first. Do not overwrite existing macros.
+
+1. In `sensorless.cfg`, edit `_HOME_X`, `_HOME_Y` and `_HOME_Z`. In each macro, insert `SET_KNOMI_STATUS VALUE=4` under `gcode:` before the existing commands and add `RESET_KNOMI_STATUS` at the end. The example shows X. Repeat for Y and Z.
+
+    <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-homing-macro.webp').default} width="85%"/>
+
+2. Find `QUIT_MATERIAL` in `gcode_macro.cfg`. Insert `SET_KNOMI_STATUS VALUE=9` between the `M400` following `BOX_MOVE_TO_CUT` and `G91`. Insert `RESET_KNOMI_STATUS` between the `M400` after unloading and `BOX_MOVE_TO_SAFE_POS`.
+
+    <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-unload-macro.webp').default} width="70%"/>
+
+3. Save your changes and click `SAVE & RESTART`. Wait until the printer is ready before pairing. If it reports an error on restart, restore the backup and check the macro names and filenames.
+
+## First Network Connection
+
+1. Scan the QR code on the display or connect manually to the `Creator_Knomi_Hi_xxxxxxxxxxxx` hotspot. The default password is `987654321`.
+2. Wait 10–20 seconds. If the setup page does not open automatically, go to `http://192.168.254.1` in your browser.
+3. Select a language and tap Next. Choose a 2.4 GHz Wi-Fi network on the same LAN as the printer and enter the password. Tap Scan if your network is missing.
+4. Once connected, tap Bind Printer.
+
+<ImageView src={require('./img/creator-knomi-hi-wifi.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-knomi-hi-bind-entry.webp').default} width="45%"/>
+
+## Pair the Printer
+
+<Tabs groupId="creator-knomi-hi-bind">
+
+    <TabItem value="scan" label="Automatic scan" default>
+
+        On the Printer page, set the scan port to `7125` and tap Scan. A scan takes about 50–300 seconds. Select your printer, check the automatically filled IP address and port, then tap Bind.
+
+        <ImageView src={require('./img/creator-knomi-hi-printer-scan.webp').default} width="60%"/>
+
+    </TabItem>
+
+    <TabItem value="manual" label="Manual entry">
+
+        Find the printer's IP address under Settings → Network. Enter that address and port `7125` in the display's web interface and tap Bind. If the connection fails, check that both devices are on the same LAN and that the router does not isolate clients.
+
+        <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printer-ip.webp').default} width="85%"/>
+
+    </TabItem>
+
+</Tabs>
+
+When pairing succeeds, check that the display shows the printer's current status.
+
+## Network Settings
+
+- After Wi-Fi setup, open the display's IP address or `http://CreatorKnomiHi.local` from the same network. Use the IP address if the hostname does not resolve.
+- When changing routers, connect to the display's hotspot first. Open Wi-Fi & IP → Wi-Fi Network Configuration. Note the new IP address after connecting.
+- Start the hostname with a letter and use only letters, digits and hyphens. The original instructions specify 8–32 characters. Use 8–15 for compatibility with older firmware. Tap Set Hostname and restart to apply.
+- Before changing or disabling the AP, note the display's LAN IP address and switch to that address. Changing the hotspot name or password disconnects existing clients. Restart to apply a new hotspot IP address.
+
+<ImageView src={require('./img/creator-knomi-hi-network.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-knomi-hi-access-point.webp').default} width="45%"/>
+
+## Themes and Status
+
+Under Theme, choose percentage only, GIF only or alternate between the two every 10 seconds. Once the printer is paired, the display uses the following 240 $\times$ 240 pixel factory GIFs.
+
+| File | When displayed | Size | Preview |
+| --- | --- | --- | --- |
+| standby.gif | Printer idle | 242.21 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-standby.webp').default} width="70%"/> |
+| nozzle_heating.gif | Heating the nozzle | 146.11 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-nozzle-heating.webp').default} width="70%"/> |
+| bed_heating.gif | Heating the bed | 72.74 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-bed-heating.webp').default} width="70%"/> |
+| bed_leveling.gif | Automatic bed leveling | 133.82 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-bed-leveling.webp').default} width="70%"/> |
+| homing.gif | Homing | 149.86 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-homing.webp').default} width="70%"/> |
+| z_tilting.gif | Aligning the Z axis | 172.79 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-z-tilting.webp').default} width="70%"/> |
+| nozzle_cleaning.gif | Cleaning the nozzle | 82.4 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-nozzle-cleaning.webp').default} width="70%"/> |
+| xy_input_shaper.gif | Calibrating input shaping | 59.44 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-xy-input-shaper.webp').default} width="70%"/> |
+| filament_cut.gif | Cutting filament | 12.56 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-cut.webp').default} width="70%"/> |
+| filament_pull_back_cur.gif | Retracting the current filament | 108.79 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-pull-back-cur.webp').default} width="70%"/> |
+| filament_purge_old.gif | Purging the previous filament | 17.51 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-filament-purge-old.webp').default} width="70%"/> |
+| printing_ok.gif | Print complete | 18.4 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printing-ok.webp').default} width="70%"/> |
+| printing.gif | Printing | 157.43 KB | <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-printing.webp').default} width="70%"/> |
+
+On static screens such as the welcome, network error and printer not ready screens, the built-in screen saver plays for 2 seconds every 15 seconds. It cannot be customized.
+
+### Customize GIFs
+
+1. Select a status under Theme. Adjust the color with the palette, HSL values or a hexadecimal RGB value. Clear the color setting to restore the original colors.
+2. Before replacing an animation, check the dimensions and free space. Preserve the aspect ratio when resizing. Neither width nor height may exceed 240 pixels.
+3. Enable Preview This GIF and tap the preview button to check the animation on the display. Turn the switch off or leave the Theme page to exit the preview.
+
+<ImageView src={require('./img/creator-knomi-hi-theme.webp').default} width="50%"/>
+
+:::note
+
+Each GIF is limited to 1,536 KB and all GIFs together to 3,072 KB. A replacement must also fit within the original file size plus the remaining free space. Use the lower of the two per-file limits.
+
+:::
+
+### Import and Export IMG Files
+
+The hotspot login window that opens automatically on a phone may block file uploads. Open the web interface in a full browser.
+
+- To back up or share a theme, open Theme → Download IMG and save the file.
+- To import a theme, open Settings → Select .img file, choose a theme for Creator Knomi Hi and wait for it to apply automatically.
+
+<ImageView src={require('./img/creator-knomi-hi-export-theme.webp').default} width="45%"/>
+
+<ImageView src={require('./img/creator-knomi-hi-import-theme.webp').default} width="45%"/>
+
+## Factory Reset
+
+A reset clears the language, network, hostname, hotspot, printer pairing and print progress preferences. Custom GIFs are retained. To restore the original animations, import the [factory IMG file](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/IMG) separately.
+
+- In Settings, tap Factory Reset and select Yes.
+- Alternatively, hold BOOT for about 5 seconds. Wait for the display to restart and set it up again.
+
+<ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-boot.webp').default} width="50%"/>
+
+## Firmware Update
+
+[01.00.00.00](https://github.com/bigtreetech/Creator_Knomi_Hi/tree/master/Firmware/01.00.00.00) is the initial firmware release. Export your custom theme before updating.
+
+<Tabs groupId="creator-knomi-hi-update">
+
+    <TabItem value="ota" label="Web update" default>
+
+        Open the display's IP address on the same network, or connect to its hotspot and open `http://192.168.254.1`. Go to Settings → Select .bin file and choose `creator_knomi_hi_01.00.00.00.bin`. Leave power connected until the display restarts automatically.
+
+        <ImageView src={require('./img/creator-knomi-hi-ota.webp').default} width="60%"/>
+
+    </TabItem>
+
+    <TabItem value="usb" label="USB-C if OTA fails">
+
+        1. Download [Espressif Flash Download Tools](https://www.espressif.com/zh-hans/support/download/other-tools) and the following five files from the same release. Install the [CH340 driver](https://www.wch.cn/downloads/CH341SER_EXE.html) if the serial driver is missing.
+        2. Disconnect printer power. Hold BOOT while connecting the display to your computer with a USB-C data cable. Note the new COM port.
+        3. Open the flashing tool and select the chip and mode as shown. Select all the files and enter their addresses.
+
+        <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-flash-mode.webp').default} width="55%"/>
+
+        | File | Address |
+        | --- | --- |
+        | `creator_knomi_hi_bootloader.bin` | `0x1000` |
+        | `creator_knomi_hi_partitions.bin` | `0x8000` |
+        | `creator_knomi_hi_ota_data.bin` | `0xe000` |
+        | `creator_knomi_hi_01.00.00.00.bin` | `0x10000` |
+        | `creator_knomi_hi_01.00.00.00.img` | `0x910000` |
+
+        <ImageView src={require('@site/docs/more-series/creator-module/creator-knomi-hi/img/creator-knomi-hi-flash-addresses.webp').default} width="95%"/>
+
+        Select the correct COM port. The recommended baud rate is `460800`. Click `START`. When flashing finishes, power-cycle the display and check that the setup page opens.
+
+    </TabItem>
+
+</Tabs>

@@ -1,0 +1,177 @@
+[metadata]
+
+[[block]]
+key = "fb942c5ff28f855a"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 核对 K-Touch 包装清单，选择电池或磁性充电座供电
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Check the K-Touch package contents and select battery or magnetic dock power
+---
+'''
+
+[[block]]
+key = "1e729f515395522e"
+type = "heading"
+origin = '''
+# K-Touch 硬件功能
+'''
+translate = '''
+# K-Touch Hardware
+'''
+
+[[block]]
+key = "6f1f9a92e55df19e"
+type = "heading"
+origin = '''
+## 包装清单
+'''
+translate = '''
+## Package Contents
+'''
+
+[[block]]
+key = "ba221020b99c4070"
+type = "table"
+origin = '''
+| 物品 | 数量 |
+| --- | --- |
+| K-Touch | 1 台 |
+| 安装支架 | 1 个 |
+| 磁性充电座 | 1 个 |
+| USB-C 充电线 | 1 根 |
+| M3 $\times$ 6 螺钉 | 4 颗 |
+| 六角扳手 | 1 把 |
+| BTT 鸭 | 1 个 |
+'''
+translate = '''
+| Item | Quantity |
+| --- | --- |
+| K-Touch | 1 |
+| Mounting bracket | 1 |
+| Magnetic charging dock | 1 |
+| USB-C charging cable | 1 |
+| M3 $\times$ 6 screws | 4 |
+| Hex key | 1 |
+| BTT duck | 1 |
+'''
+
+[[block]]
+key = "5057488a8101c3af"
+type = "paragraph"
+origin = '''
+背板和扳手模型见 [K-Touch 打印件目录](https://github.com/bigtreetech/K-Touch/tree/master/Print%20Part)。
+'''
+translate = '''
+Find the backplate and wrench models in the [K-Touch printed parts directory](https://github.com/bigtreetech/K-Touch/tree/master/Print%20Part).
+'''
+
+[[block]]
+key = "61b43f355c078447"
+type = "heading"
+origin = '''
+## 电源开关
+'''
+translate = '''
+## Power Switch
+'''
+
+[[block]]
+key = "58a0bb6800fddac6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-power-switch.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-power-switch.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "646d85a0c3959f8a"
+type = "table"
+origin = '''
+| 开关位置 | 用途 |
+| --- | --- |
+| `Lithium Battery Power` | 使用内置锂电池，方便从充电座取下后继续操作 |
+| `DC 5V` | 由磁性充电座直接供电，适合频繁开关打印机的场景，减少电池充放电次数 |
+| `OFF` | 关闭 K-Touch |
+'''
+translate = '''
+| Switch position | Function |
+| --- | --- |
+| `Lithium Battery Power` | Uses the built-in lithium battery so you can keep using K-Touch off the dock |
+| `DC 5V` | Draws power directly from the magnetic dock to reduce battery cycles when the printer is frequently switched on and off |
+| `OFF` | Turns off K-Touch |
+'''
+
+[[block]]
+key = "d4ba50213832278c"
+type = "heading"
+origin = '''
+## 磁性充电座
+'''
+translate = '''
+## Magnetic Charging Dock
+'''
+
+[[block]]
+key = "94bb7929e0b25017"
+type = "paragraph"
+origin = '''
+充电座电源输入带热插拔保护。使用 USB-C 充电线接通充电座，确认屏幕后部触点与充电座对齐。
+'''
+translate = '''
+The dock's power input has hot-plug protection. Connect the dock with the USB-C charging cable and align the contacts on the back of the display with the dock.
+'''
+
+[[block]]
+key = "1c5f3e1c4186adab"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-k-touch-charging-dock.webp').default} width="75%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-k-touch/img/iot-k-touch-charging-dock.webp').default} width="75%"/>
+'''
+
+[[block]]
+key = "3ee78491dcc81c3e"
+type = "paragraph"
+origin = '''
+使用电池时，低电量可能导致屏幕闪烁。此时请及时充电或关机。
+'''
+translate = '''
+A low battery can cause the display to flicker. Recharge or turn off K-Touch promptly if this happens.
+'''
+
+[[block]]
+key = "e0f4682f1c35dd0c"
+type = "heading"
+origin = '''
+## 工作电流
+'''
+translate = '''
+## Operating Current
+'''
+
+[[block]]
+key = "1f81985bbba1c47b"
+type = "table"
+origin = '''
+| 电池状态 | 亮屏 | 熄屏 |
+| --- | --- | --- |
+| 已充满 | 0.6 A | 0.2 A |
+| 充电中 | 1.25 A，2024 年 5 月后的版本为 0.95 A | 0.85 A |
+'''
+translate = '''
+| Battery status | Screen on | Screen off |
+| --- | --- | --- |
+| Fully charged | 0.6 A | 0.2 A |
+| Charging | 1.25 A, or 0.95 A for versions after May 2024 | 0.85 A |
+'''
