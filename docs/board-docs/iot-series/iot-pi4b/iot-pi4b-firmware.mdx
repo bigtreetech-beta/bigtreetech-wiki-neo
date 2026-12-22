@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+description: 写入系统并启用 USB 集线器
+---
+
+# PI4B Adapter 系统配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 选择启动介质
+
+:::warning
+
+写入镜像会覆盖目标盘。备份数据，按设备名称和容量确认目标盘。带 eMMC 的 CM4 无法通过载板的 microSD 卡槽启动。
+
+:::
+
+安装 [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases)，选择兼容 CM4 的系统。需要无显示器登录时，在写入前设置主机名，用户和 SSH。
+
+<Tabs groupId="pi4b-storage">
+
+    <TabItem value="lite" label="CM4 Lite" default>
+
+        1. 用读卡器将 microSD 卡连接电脑，在 Imager 中选择该卡，写入并等待校验完成。
+        2. 安全弹出卡，将其插入已断电的载板。确认两个拨码开关均为 OFF。
+
+    </TabItem>
+
+    <TabItem value="emmc" label="CM4 eMMC">
+
+        1. 按 [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) 安装 `rpiboot` 和对应驱动。
+        2. 断电，将 USB OTG 和 RPI BOOT 均拨到 ON，用 USB-C 数据线连接电脑。供电不足时使用带独立电源的 USB 集线器。
+        3. 在 Windows 运行 `rpiboot.exe`，在 Linux 或 macOS 运行已安装的 `sudo rpiboot`。等待 eMMC 显示为存储设备。
+        4. 在 Imager 中选中该 eMMC，写入并校验镜像。安全弹出后断开 USB，两个开关均拨回 OFF。
+
+    </TabItem>
+
+</Tabs>
+
+## 首次启动
+
+接好网线和显示器，再接通 5 V 电源。使用写入时配置的账号登录。若找不到 eMMC，检查数据线，拨码和 CM4 是否完全扣合，再断电重试。
+
+## 启用 USB 集线器
+
+若能启动但 USB 外设无法识别，在系统的 `config.txt` 中启用主机模式。较新的 Raspberry Pi OS 使用 `/boot/firmware/config.txt`，旧版通常使用 `/boot/config.txt`。编辑实际存在的文件，避免重复设置。
+
+```ini
+dtoverlay=dwc2,dr_mode=host
+```
+
+保存后重启，运行 `lsusb` 检查集线器和外设。

@@ -1,0 +1,270 @@
+[metadata]
+
+[[block]]
+key = "bfdd2b2bb39f8d17"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 安装 CM4 并设置启动开关
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: CM4 installation and boot switches
+---
+'''
+
+[[block]]
+key = "e48a014827ebd0f2"
+type = "heading"
+origin = '''
+# PI4B Adapter 硬件功能
+'''
+translate = '''
+# PI4B Adapter Hardware
+'''
+
+[[block]]
+key = "4b2e61f1a066bd70"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{4b2e61f1a066bd70-b98aa2b6bcba305c}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{4b2e61f1a066bd70-b98aa2b6bcba305c}}
+
+:::
+'''
+
+[[block]]
+key = "4b2e61f1a066bd70-b98aa2b6bcba305c"
+type = "paragraph"
+origin = '''
+USB-C 仅可接 5 V 电源。接入 12 V 或 24 V 会损坏载板和核心板。安装 CM4，插拔排线或切换拨码前先断电。
+'''
+translate = '''
+Use only a 5 V supply on USB-C. Applying 12 V or 24 V can damage the carrier and module. Power off before fitting the CM4, connecting ribbon cables or changing switches.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "b45698c2ec17b347"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-dimensions.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-dimensions.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "d950dbc1d03fa805"
+type = "paragraph"
+origin = '''
+USB-C 用于供电和写入 CM4 的 eMMC。显示器接 Micro HDMI，风扇使用板载 5 V 风扇接口。
+'''
+translate = '''
+Use USB-C for power and for writing the CM4 eMMC. Connect a monitor to Micro HDMI and a 5 V fan to the onboard fan header.
+'''
+
+[[block]]
+key = "24fcebcd0ce64f41"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-connectors.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-connectors.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "a25dcf41d020a12b"
+type = "heading"
+origin = '''
+## 安装 CM4
+'''
+translate = '''
+## Install the CM4
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00"
+type = "list"
+composite = true
+origin = '''
+{{7a686bb6a3c3ee00-deaa5301e722daa6}}
+{{7a686bb6a3c3ee00-0fedb5517198f630}}
+{{7a686bb6a3c3ee00-7d85f5aaced20dea}}
+'''
+translate = '''
+{{7a686bb6a3c3ee00-deaa5301e722daa6}}
+{{7a686bb6a3c3ee00-0fedb5517198f630}}
+{{7a686bb6a3c3ee00-7d85f5aaced20dea}}
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-deaa5301e722daa6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{7a686bb6a3c3ee00-deaa5301e722daa6-078b5acb76339ff0}}
+'''
+translate = '''
+1. {{7a686bb6a3c3ee00-deaa5301e722daa6-078b5acb76339ff0}}
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-deaa5301e722daa6-078b5acb76339ff0"
+type = "paragraph"
+origin = '''
+按图确认 CM4 的方向，对齐两排板对板连接器和安装孔。
+'''
+translate = '''
+Orient the CM4 as shown. Align both board-to-board connectors and the mounting holes.
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-0fedb5517198f630"
+type = "listItem"
+composite = true
+origin = '''
+2. {{7a686bb6a3c3ee00-0fedb5517198f630-f8e287501b53e127}}
+'''
+translate = '''
+2. {{7a686bb6a3c3ee00-0fedb5517198f630-f8e287501b53e127}}
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-0fedb5517198f630-f8e287501b53e127"
+type = "paragraph"
+origin = '''
+在连接器上方均匀按压，确认两侧完全扣合。若有明显阻力，取下后重新对齐。
+'''
+translate = '''
+Press evenly above both connectors until fully seated. If you feel resistance, remove the module and realign it.
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-7d85f5aaced20dea"
+type = "listItem"
+composite = true
+origin = '''
+3. {{7a686bb6a3c3ee00-7d85f5aaced20dea-adcbace466d82083}}
+'''
+translate = '''
+3. {{7a686bb6a3c3ee00-7d85f5aaced20dea-adcbace466d82083}}
+'''
+
+[[block]]
+key = "7a686bb6a3c3ee00-7d85f5aaced20dea-adcbace466d82083"
+type = "paragraph"
+origin = '''
+固定核心板并安装散热装置。按下表设置开关后再接电。
+'''
+translate = '''
+Secure the module and install cooling. Set the switches according to the table before applying power.
+'''
+
+[[block]]
+key = "770890cdd6f0fa1f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-module.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-module.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "39822386cb811b0b"
+type = "heading"
+origin = '''
+## 启动开关
+'''
+translate = '''
+## Boot switches
+'''
+
+[[block]]
+key = "91a56c6981d973ce"
+type = "table"
+origin = '''
+| 用途 | 开关 1 (USB OTG) | 开关 2 (RPI BOOT) |
+| --- | --- | --- |
+| 正常启动 | OFF | OFF |
+| 电脑写入 CM4 eMMC | ON | ON |
+'''
+translate = '''
+| Mode | Switch 1 (USB OTG) | Switch 2 (RPI BOOT) |
+| --- | --- | --- |
+| Normal boot | OFF | OFF |
+| Write CM4 eMMC from a computer | ON | ON |
+'''
+
+[[block]]
+key = "7f56e7317805e3e2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-boot.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-boot.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "b72f3b4e2690bc99"
+type = "heading"
+origin = '''
+## 指示灯
+'''
+translate = '''
+## LEDs
+'''
+
+[[block]]
+key = "9ee26a6829c00102"
+type = "paragraph"
+origin = '''
+上电后检查红色 PWR 灯。绿色 ACT 灯闪烁表示存储活动。若无法启动，先核对供电，拨码和启动介质。
+'''
+translate = '''
+Check the red PWR LED after power-up. The green ACT LED flashes during storage activity. If the system fails to boot, check power, switch positions and boot media.
+'''
+
+[[block]]
+key = "1e19d4db435f6142"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/iot-pi4b-indicators.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi4b/img/iot-pi4b-indicators.webp').default} width="100%"/>
+'''

@@ -1,0 +1,158 @@
+---
+sidebar_position: 3
+description: CB1 or CM4 setup and CAN or ADXL345 configuration
+---
+
+# Pad 7 System Setup
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## First connection
+
+Connect Pad 7 to the router over Ethernet and to the printer controller with a USB data cable. Apply 12 V power, find the Pad 7 IP address in the router client list and open that address in a browser on the same LAN.
+
+On the official CB1 Klipper image, replace `HOST_IP` in `ssh biqu@HOST_IP` with the actual address. The initial password is `biqu`. Change it with `passwd` after the first login.
+
+Run `ls /dev/serial/by-id/` and set `serial` in the `[mcu]` section of `printer.cfg` to the full path for the printer board. Save and restart Klipper.
+
+## Install or restore the system
+
+:::warning
+
+Writing the image overwrites the selected drive. Back up printer configuration, macros and print files, then verify the target capacity.
+
+:::
+
+<Tabs groupId="pad7-module" queryString="board">
+
+    <TabItem value="cb1" label="CB1" default>
+
+        1. Download a `Klipper` image from the [CB1 releases](https://github.com/bigtreetech/CB1/releases). Use [balenaEtcher](https://etcher.balena.io/) to select the image and microSD card, write and verify it.
+        2. For Wi-Fi, edit `system.cfg` on the BOOT partition. Uncomment `WIFI_SSID` and `WIFI_PASSWD` and replace the quoted network name and password.
+        3. Apply the CB1 settings under Display and touch below. Safely eject the card, insert it with power off, then start the device.
+
+    </TabItem>
+
+    <TabItem value="cm4" label="CM4">
+
+        With power disconnected, set both USB-Choose and CS-Choose to CM4. Select the Raspberry Pi build of [MainsailOS](https://github.com/mainsail-crew/MainsailOS/releases) in [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases). Set up a user and enable SSH when writing the image.
+
+        For CM4 Lite, write the microSD card using a card reader. Verify and eject the card, insert it with power off and boot normally.
+
+        For CM4 with eMMC, follow these steps. The switch positions apply to Pad 7 V1.0.
+
+        1. Install `rpiboot` and the drivers from [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) on your computer. Disconnect power and USB from Pad 7 and remove the microSD card.
+        2. On the Mode switch, set SOC-BOOT (3) and USB-OTG (4) to ON. Leave EEPROM-WP (1) and SOC-RST (2) OFF.
+        3. Connect the Pad 7 OTG port to your computer with a USB-C data cable and turn on the Pad 7's 12 V supply. Run `rpiboot` and wait for eMMC to appear as a drive.
+        4. In Imager, identify the eMMC by capacity, write the image and verify it. Eject the drive, then disconnect power and USB.
+        5. Return SOC-BOOT and USB-OTG to OFF. Connect Ethernet and restore 12 V power. Sign in over SSH with the account you configured in Imager.
+
+    </TabItem>
+
+</Tabs>
+
+## Display and touch
+
+<Tabs groupId="pad7-module" queryString="board">
+
+    <TabItem value="cb1" label="CB1" default>
+
+        The example below uses the CB1 V3.1.0 image. Keep a single `overlays` line in `armbianEnv.txt`. For older images using `BoardEnv.txt`, follow the options listed in that file.
+
+        ```ini title="armbianEnv.txt"
+        overlays=hdmi light ws2812 pad7_vibration
+        ```
+
+        Enable Pad 7 in `system.cfg`. Set vibration, touch sound or automatic brightness to `OFF` as needed. Touch feedback also requires a compatible KlipperScreen version.
+
+        ```shell title="system.cfg"
+        BTT_PAD7='ON'
+        TOUCH_VIBRATION='ON'
+        TOUCH_SOUND='ON'
+        AUTO_BRIGHTNESS='ON'
+        ```
+
+    </TabItem>
+
+    <TabItem value="cm4" label="CM4">
+
+        The following applies to MainsailOS 3.0.2. Touch uses USB HID. Check that USB-OTG is OFF and verify USB host mode under `[all]` in `/boot/firmware/config.txt`. Older systems use `/boot/config.txt`. Do not duplicate an existing setting.
+
+        ```ini
+        dtoverlay=dwc2,dr_mode=host
+        ```
+
+        The backlight uses GPIO14. If the serial console occupies this pin, first make sure you do not rely on serial login. Remove `console=serial0,115200` from `cmdline.txt` and disable `enable_uart=1` in `config.txt`. Keep `cmdline.txt` on one line.
+
+        ```ini title="config.txt"
+        dtoverlay=gpio-led
+        dtparam=gpio=14,label=Pad7-lcd,active_low=1
+        ```
+
+        Save and reboot. MainsailOS 3.0.2 does not include KlipperScreen by default. If `systemctl status KlipperScreen` reports that the service is missing and KlipperScreen is not installed, run these commands over SSH as a regular user. Choose to install the system service when prompted.
+
+        ```bash
+        cd ~
+        git clone https://github.com/KlipperScreen/KlipperScreen.git
+        ./KlipperScreen/scripts/KlipperScreen-install.sh
+        ```
+
+        Run `sudo systemctl enable --now KlipperScreen` and confirm that `systemctl is-active KlipperScreen` returns `active`. Open a menu on the touchscreen to test touch input. If the service fails to start, check `journalctl -u KlipperScreen -b -n 50`.
+
+    </TabItem>
+
+</Tabs>
+
+## Choose CAN or ADXL345
+
+Remove the previous configuration when switching functions, then save and reboot. Do not enable both at once.
+
+<Tabs groupId="pad7-spi-function">
+
+    <TabItem value="can" label="CAN" default>
+
+        On CB1, append `mcp2515` to the existing `overlays` line. On CM4, check these two lines in `config.txt` and add only missing settings. Save and reboot.
+
+        ```ini
+        dtparam=spi=on
+        dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
+        ```
+
+        Run `ip -details -statistics link show can0`. This example uses `bitrate 1000000` and `qlen 1024`. Match the bitrate across all nodes. On CB1, check the network settings against the [can0 setup](../../ebb-series/ebb-can.mdx#can0).
+
+        On CM4 with MainsailOS 3.0.2, systemd-networkd already sets 1 Mbit/s and udev sets `qlen 128` by default. Skip the ifupdown configuration. To set the `can0` queue length to `1024` for this example, stop printing and run `sudo ip link set dev can0 txqueuelen 1024`.
+
+        To keep the setting across reboots, add this rule to `/etc/udev/rules.d/99-pad7-can0.rules`. Reboot and check `can0` again for `qlen 1024`.
+
+        ```text
+        SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
+        ```
+
+        If can0 is missing, check CS-Choose and the MCP2515 settings. If the interface exists but communication fails, check CANH, CANL and termination at both ends.
+
+    </TabItem>
+
+    <TabItem value="adxl345" label="ADXL345">
+
+        On CB1, append `spidev1_1` to `overlays`. On CM4, add `dtparam=spi=on` to `config.txt`. Reboot and run `ls /dev/spidev*`. Look for `/dev/spidev1.1` on CB1 or `/dev/spidev0.1` on CM4.
+
+        Check that the [Klipper host MCU](https://www.klipper3d.org/RPi_microcontroller.html) is running. The following `printer.cfg` example is for CB1. On CM4, change `spi_bus` to `spidev0.1`. If a host MCU section already exists, reuse its name and update the `cs_pin` prefix accordingly.
+
+        ```ini title="printer.cfg"
+        [mcu host]
+        serial: /tmp/klipper_host_mcu
+        [adxl345]
+        cs_pin: host:None
+        spi_bus: spidev1.1
+        ```
+
+        Set `axes_map` for the mounting orientation. Restart Klipper and run `ACCELEROMETER_QUERY` to check readings. If there is no response, check CS-Choose and the SPI wiring.
+
+    </TabItem>
+
+</Tabs>

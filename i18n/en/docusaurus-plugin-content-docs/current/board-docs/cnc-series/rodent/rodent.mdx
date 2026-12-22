@@ -1,0 +1,35 @@
+---
+sidebar_position: 1
+description: Four-axis FluidNC controller
+---
+
+# Rodent
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div className="div-table">
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-title.webp').default} width="40%" class="right-image"/>
+
+## Overview
+
+Rodent is a four-axis CNC controller running FluidNC with four onboard TMC2160 drivers. Use USB to configure the board or connect to 2.4 GHz Wi-Fi to manage the machine from a browser.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Controller or module | ESP32-D0WD-V3 on V1.0, ESP32-WROOM-32UE-N4 on V1.1 |
+| Main supply | 24–56 V DC, 10 A |
+| V-MOS | 12–36 V DC, three switched outputs, 5 A maximum |
+| Inputs | Five optically isolated limit inputs, VProbe, four DIAG signals |
+| Spindle control | Spindle, adjustable SP-PWM range of 3–10 V |
+| Connectivity and storage | USB-C (CH340), Wi-Fi, RS485, I2C, microSD |
+
+<DocCardList />

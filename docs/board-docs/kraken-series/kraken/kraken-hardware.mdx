@@ -1,0 +1,151 @@
+---
+sidebar_position: 2
+description: 供电，跳帽和外设接线
+---
+
+# Kraken 硬件功能
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::danger
+
+HV 仅供电机驱动使用。DCIN 和 BED IN 只接 12 V 或 24 V。调整跳帽，电机接线或驱动电压前，关机并断开所有电源和 USB，等待电源指示灯熄灭。
+
+:::
+
+## 外形尺寸
+
+<ImageView src={require('./img/kraken-dimensions.webp').default} width="90%"/>
+
+## 接口与引脚
+
+接口图中 S1 至 S4 的 8 A 标注仅适用于 V1.0。V1.1 的上限为 4.7 A。
+
+<ImageView src={require('./img/kraken-connectors.webp').default} width="100%"/>
+
+<ImageView src={require('./img/kraken-pinout.webp').default} width="100%"/>
+
+## 供电与驱动
+
+<Tabs groupId="kraken-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        S1 至 S4 最大 8 A。确认固件中对应通道的采样电阻为 0.022 $\Omega$。
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        S1 至 S4 最大 4.7 A。确认固件中对应通道的采样电阻为 0.050 $\Omega$。
+
+    </TabItem>
+
+</Tabs>
+
+正常运行时取下 VUSB 跳帽。仅用 USB 给主控供电时，断开外部电源后再短接 VUSB。
+
+<ImageView src={require('./img/kraken-vusb.webp').default} width="100%"/>
+
+8 路驱动均使用 SPI，无需选择通信模式。使用无感归零时装上对应轴的 DIAG 跳帽，断开该轴的机械限位开关。使用机械限位时取下对应跳帽。
+
+<ImageView src={require('./img/kraken-diag.webp').default} width="100%"/>
+
+## 风扇与水冷
+
+先核对风扇或水泵铭牌，再选择 5 V，12 V 或 24 V。每路持续电流不得超过 1 A。
+
+<ImageView src={require('./img/kraken-voltage.webp').default} width="100%"/>
+
+<Tabs groupId="kraken-fans">
+
+    <TabItem value="two-wire" label="两线风扇" default>
+
+        <ImageView src={require('./img/kraken-fans.webp').default} width="85%"/>
+
+    </TabItem>
+
+    <TabItem value="four-wire" label="四线风扇和水冷">
+
+        <ImageView src={require('./img/kraken-pwm-fan.webp').default} width="85%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 接近开关
+
+先核对传感器供电电压和输出类型。下图以 24 V 为例。常开或常闭决定触发逻辑，不能用来判断 NPN 或 PNP。
+
+<Tabs groupId="kraken-proximity">
+
+    <TabItem value="npn" label="NPN" default>
+
+        取下图示信号选择跳帽。
+
+        <ImageView src={require('./img/kraken-npn.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="pnp" label="PNP">
+
+        装上图示信号选择跳帽。
+
+        <ImageView src={require('./img/kraken-pnp.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## 外设接线
+
+<Tabs groupId="kraken-peripheral">
+
+    <TabItem value="microprobe" label="MicroProbe V2.0" default>
+
+        <ImageView src={require('./img/kraken-microprobe.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="relay" label="Relay V1.2">
+
+        <ImageView src={require('./img/kraken-relay.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="lcd" label="LCD">
+
+        <ImageView src={require('./img/kraken-lcd.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="rgb" label="RGB">
+
+        <ImageView src={require('./img/kraken-rgb.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="servo" label="舵机">
+
+        <ImageView src={require('./img/kraken-servo.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="i2c" label="I2C">
+
+        <ImageView src={require('./img/kraken-i2c.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="pi" label="树莓派">
+
+        <ImageView src={require('./img/kraken-raspberry-pi.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>

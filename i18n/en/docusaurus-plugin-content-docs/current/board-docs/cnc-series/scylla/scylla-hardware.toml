@@ -1,0 +1,817 @@
+[metadata]
+
+[[block]]
+key = "cc85690b203655e0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 供电，电机接线和主轴控制
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Power, motor wiring and spindle control
+---
+'''
+
+[[block]]
+key = "61f8822aeb918e63"
+type = "heading"
+origin = '''
+# Scylla 硬件功能
+'''
+translate = '''
+# Scylla Hardware
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "85565a4685a3cf4e"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{85565a4685a3cf4e-258e5f46b6173059}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{85565a4685a3cf4e-258e5f46b6173059}}
+
+:::
+'''
+
+[[block]]
+key = "85565a4685a3cf4e-258e5f46b6173059"
+type = "paragraph"
+origin = '''
+外部电源和 VUSB 供电不能同时使用。接线或调整跳帽前，断开全部电源和 USB，确保主轴和电机不会启动。
+'''
+translate = '''
+Never power the board from the external inputs and VUSB at the same time. Disconnect all supplies and USB before wiring or moving jumpers. Prevent the spindle and motors from starting.
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "b8c077a3bcf79b39"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-dimensions.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-dimensions.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "f485562dbc574ad1"
+type = "heading"
+origin = '''
+## 接口与引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "c0774012c1168902"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-connectors.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-connectors.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d9e25e1f4aecb93f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-pinout.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-pinout.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "c89ac506e2f50ad7"
+type = "heading"
+origin = '''
+## 选择供电方式
+'''
+translate = '''
+## Choose a power source
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="scylla-supply">
+
+    {{8b2e24cd7365dc47-968aaf74103325c1}}
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="scylla-supply">
+
+    {{8b2e24cd7365dc47-968aaf74103325c1}}
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-968aaf74103325c1"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="external" label="正常运行" default>
+
+    {{8b2e24cd7365dc47-968aaf74103325c1-a555de5f5b117a2d}}
+
+    {{8b2e24cd7365dc47-968aaf74103325c1-e1f24882f84e4f45}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="external" label="Normal operation" default>
+
+    {{8b2e24cd7365dc47-968aaf74103325c1-a555de5f5b117a2d}}
+
+    {{8b2e24cd7365dc47-968aaf74103325c1-e1f24882f84e4f45}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-968aaf74103325c1-a555de5f5b117a2d"
+type = "paragraph"
+origin = '''
+取下 VUSB 跳帽。按图核对正负极，分别将控制电源接到 V-MCU，电机电源接到 V-Motor，辅助输出电源接到 V-MOS。各输入均使用 DC 24–56 V。
+'''
+translate = '''
+Remove the VUSB jumper. Check polarity against the diagram. Connect the logic supply to V-MCU, motor supply to V-Motor and auxiliary supply to V-MOS. Use 24–56 V DC for each input.
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-968aaf74103325c1-e1f24882f84e4f45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-supply.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-supply.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-cc9a8b6f1452a8c5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="仅 USB 编程">
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5-359c217a18f5d4c7}}
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5-5b561b0418607ce0}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="USB programming only">
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5-359c217a18f5d4c7}}
+
+    {{8b2e24cd7365dc47-cc9a8b6f1452a8c5-5b561b0418607ce0}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-cc9a8b6f1452a8c5-359c217a18f5d4c7"
+type = "paragraph"
+origin = '''
+断开所有外部电源，装上 VUSB 跳帽，再连接 USB。确认 5 V 和 3.3 V 指示灯亮起。编程完成后先拔掉 USB，再取下 VUSB 跳帽。正常运行时仍可使用 USB 传输数据。
+'''
+translate = '''
+Disconnect all external supplies, fit the VUSB jumper and connect USB. Check that the 5 V and 3.3 V LEDs light up. After programming, unplug USB before removing the VUSB jumper. USB data remains available during normal operation.
+'''
+
+[[block]]
+key = "8b2e24cd7365dc47-cc9a8b6f1452a8c5-5b561b0418607ce0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-vusb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-vusb.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "7dd8e5353be7be6a"
+type = "heading"
+origin = '''
+## 步进电机
+'''
+translate = '''
+## Stepper motors
+'''
+
+[[block]]
+key = "236589241274423c"
+type = "paragraph"
+origin = '''
+按 X，Y，Z，A 轴标记接线。外接驱动器时核对 STEP/DIR/EN 的 5 V 信号兼容性。按电机额定电流和散热条件设置工作电流。
+'''
+translate = '''
+Wire each motor according to the X, Y, Z and A labels. Check that external drivers accept 5 V STEP/DIR/EN signals. Set the operating current for the motor rating and available cooling.
+'''
+
+[[block]]
+key = "9f5235d1ac25177a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-drivers.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-drivers.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "89019a21ca6e7244"
+type = "heading"
+origin = '''
+## 限位与探测
+'''
+translate = '''
+## Limits and probing
+'''
+
+[[block]]
+key = "de2885ee9f003f90"
+type = "paragraph"
+origin = '''
+8 路限位输入共用一个 V-Lim 电压选择跳帽和一个 3 A 自恢复保险丝。机械开关接 IN 和 GND。使用 V-Lim 给传感器供电时，确认所有传感器都支持所选电压，合计电流须小于 3 A。
+'''
+translate = '''
+All eight limit inputs share one V-Lim voltage jumper and a 3 A resettable fuse. Connect mechanical switches to IN and GND. When powering sensors from V-Lim, check that each sensor supports the selected voltage and keep their combined current below 3 A.
+'''
+
+[[block]]
+key = "aa26b54cdfee2c57"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-limit.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-limit.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "3b9f61128d7d96b8"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{3b9f61128d7d96b8-c36ba1fd72dcb860}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{3b9f61128d7d96b8-c36ba1fd72dcb860}}
+
+:::
+'''
+
+[[block]]
+key = "3b9f61128d7d96b8-c36ba1fd72dcb860"
+type = "paragraph"
+origin = '''
+V-MOS 大于 24 V 时，Tool 和 Probe 供电均不得选用 VMOS 档。按传感器额定电压分别选择供电。NPN 型装上图中绿色标出的跳帽，PNP 型取下该跳帽。
+'''
+translate = '''
+When V-MOS exceeds 24 V, never select VMOS for Tool or Probe. Set each supply to match its sensor. Fit the jumper highlighted in green for NPN sensors and remove it for PNP sensors.
+'''
+
+[[block]]
+key = "927af9ebe4a21c2a"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="scylla-sensor">
+
+    {{927af9ebe4a21c2a-aa1356be69c8caec}}
+
+    {{927af9ebe4a21c2a-ec0880b49434c3b6}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="scylla-sensor">
+
+    {{927af9ebe4a21c2a-aa1356be69c8caec}}
+
+    {{927af9ebe4a21c2a-ec0880b49434c3b6}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "927af9ebe4a21c2a-aa1356be69c8caec"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="tool" label="Tool" default>
+
+    {{927af9ebe4a21c2a-aa1356be69c8caec-92873db61a20fc84}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="tool" label="Tool" default>
+
+    {{927af9ebe4a21c2a-aa1356be69c8caec-92873db61a20fc84}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "927af9ebe4a21c2a-aa1356be69c8caec-92873db61a20fc84"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-tool.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-tool.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "927af9ebe4a21c2a-ec0880b49434c3b6"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="probe" label="Probe">
+
+    {{927af9ebe4a21c2a-ec0880b49434c3b6-ac530f5a9b5862c3}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="probe" label="Probe">
+
+    {{927af9ebe4a21c2a-ec0880b49434c3b6-ac530f5a9b5862c3}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "927af9ebe4a21c2a-ec0880b49434c3b6-ac530f5a9b5862c3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-probe.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-probe.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "a13ee8176334c78b"
+type = "heading"
+origin = '''
+## 主轴与变频器
+'''
+translate = '''
+## Spindle and VFD
+'''
+
+[[block]]
+key = "0719192ab395840b"
+type = "paragraph"
+origin = '''
+先切断主轴动力电源。按变频器的输入类型设置 `Speed-OUT`，模拟调速选 `AO` (0–10 V)，数字 PWM 选 `DO`。
+'''
+translate = '''
+Isolate spindle power first. Set `Speed-OUT` to match the variable frequency drive (VFD) input. Select `AO` for 0–10 V analog speed control or `DO` for digital PWM.
+'''
+
+[[block]]
+key = "4c882313699b3fe1"
+type = "table"
+origin = '''
+| 信号 | 接线说明 |
+| --- | --- |
+| SPD | 变频器速度输入 |
+| AVR / SP-GND | 变频器提供的调速电源和参考地 |
+| SP-DIR / SP-EN | 方向和使能，按变频器输入要求设置 V-DIR 和 V-EN |
+| SP-COM | 变频器数字信号公共端 |
+'''
+translate = '''
+| Signal | Connection |
+| --- | --- |
+| SPD | VFD speed input |
+| AVR / SP-GND | Speed reference supply and ground from the VFD |
+| SP-DIR / SP-EN | Direction and enable. Set V-DIR and V-EN to match the VFD inputs. |
+| SP-COM | VFD digital common |
+'''
+
+[[block]]
+key = "1f5769e84ad87112"
+type = "paragraph"
+origin = '''
+仅在变频器要求共地时短接 SP-GND 跳帽。
+'''
+translate = '''
+Fit the SP-GND jumper only if the VFD requires a common ground.
+'''
+
+[[block]]
+key = "29bd5b8a293aa620"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-spindle.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-spindle.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "c3a9b6aa83af3265"
+type = "heading"
+origin = '''
+## 辅助输出
+'''
+translate = '''
+## Auxiliary outputs
+'''
+
+[[block]]
+key = "3c7c04fc7cdefa0a"
+type = "paragraph"
+origin = '''
+AUX0 至 AUX2 每路最大 3 A，MIST 和 COOL 每路最大 1 A。核对 V-MOS 供电电压与负载额定值。
+'''
+translate = '''
+AUX0 through AUX2 support up to 3 A each. MIST and COOL support up to 1 A each. Match V-MOS to the rated voltage of the load.
+'''
+
+[[block]]
+key = "954bb40ce988c54a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-pwm.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-pwm.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "b79a908270cff70c"
+type = "heading"
+origin = '''
+### 继电器
+'''
+translate = '''
+### Relay
+'''
+
+[[block]]
+key = "cfe63a7bdae330e7"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{cfe63a7bdae330e7-ac0240c378552701}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{cfe63a7bdae330e7-ac0240c378552701}}
+
+:::
+'''
+
+[[block]]
+key = "cfe63a7bdae330e7-ac0240c378552701"
+type = "paragraph"
+origin = '''
+接线前断开主板和负载电源。继电器接入交流电或高压电路时，须将板底焊点与金属支架和机壳可靠绝缘，防止触电或短路。
+'''
+translate = '''
+Disconnect power to both the board and the load before wiring. For AC or high-voltage circuits, insulate the solder joints on the underside of the board from metal mounts and the enclosure to prevent electric shock or short circuits.
+'''
+
+[[block]]
+key = "cdd6cb161b9b0398"
+type = "paragraph"
+origin = '''
+继电器未吸合时 COM 与 NC 导通，吸合时 COM 与 NO 导通。
+'''
+translate = '''
+COM connects to NC when the relay is de-energized and to NO when energized.
+'''
+
+[[block]]
+key = "9e634a08304fc159"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-relay.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-relay.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "58bf5cbaf1ff994e"
+type = "heading"
+origin = '''
+## 通信与扩展
+'''
+translate = '''
+## Communication and expansion
+'''
+
+[[block]]
+key = "d34ae6f1be661341"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="scylla-bus">
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88}}
+
+    {{d34ae6f1be661341-554835dbe4eb9ada}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5}}
+
+    {{d34ae6f1be661341-c456e1840657d66c}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="scylla-bus">
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88}}
+
+    {{d34ae6f1be661341-554835dbe4eb9ada}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5}}
+
+    {{d34ae6f1be661341-c456e1840657d66c}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-9f5815f2ae3eab88"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="CAN" default>
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88-73fb29040d06b443}}
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88-4ce068860fc8d478}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="CAN" default>
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88-73fb29040d06b443}}
+
+    {{d34ae6f1be661341-9f5815f2ae3eab88-4ce068860fc8d478}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-9f5815f2ae3eab88-73fb29040d06b443"
+type = "paragraph"
+origin = '''
+仅在 CAN 总线两端接入 120 $\Omega$ 终端电阻。Scylla 位于总线末端时装上 120R 跳帽。
+'''
+translate = '''
+Terminate the CAN bus with 120 $\Omega$ at each end only. Fit the 120R jumper if Scylla is an endpoint.
+'''
+
+[[block]]
+key = "d34ae6f1be661341-9f5815f2ae3eab88-4ce068860fc8d478"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-can.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-can.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-554835dbe4eb9ada"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="rs485" label="RS485">
+
+    {{d34ae6f1be661341-554835dbe4eb9ada-b4ea1461e39e2da6}}
+
+    {{d34ae6f1be661341-554835dbe4eb9ada-f9eb988625b2435d}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="rs485" label="RS485">
+
+    {{d34ae6f1be661341-554835dbe4eb9ada-b4ea1461e39e2da6}}
+
+    {{d34ae6f1be661341-554835dbe4eb9ada-f9eb988625b2435d}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-554835dbe4eb9ada-b4ea1461e39e2da6"
+type = "paragraph"
+origin = '''
+选择由板载 MCU 或外部主机控制 RS485。选择 SoC-UART 时，连接 Pi CON 的 Pi TX 和 Pi RX。信号电压不能超过 3.3 V。
+'''
+translate = '''
+Select the onboard MCU or an external host to control RS485. For SoC-UART, connect Pi TX and Pi RX on Pi CON. Do not exceed 3.3 V on the signal lines.
+'''
+
+[[block]]
+key = "d34ae6f1be661341-554835dbe4eb9ada-f9eb988625b2435d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-rs485.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-rs485.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-a904d389ecbbc3b5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="logic" label="I2C / UART / IO-IN">
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-26dd5797eaaaf93e}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-cb56899c6ddf14f5}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-ea072965dc0512a5}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-0df540b0abf9eb93}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="logic" label="I2C / UART / IO-IN">
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-26dd5797eaaaf93e}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-cb56899c6ddf14f5}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-ea072965dc0512a5}}
+
+    {{d34ae6f1be661341-a904d389ecbbc3b5-0df540b0abf9eb93}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-a904d389ecbbc3b5-26dd5797eaaaf93e"
+type = "paragraph"
+origin = '''
+I2C 和 UART 信号不得超过 3.3 V。IO-IN 最高 5 V，输入漏电流须小于 350 nA。
+'''
+translate = '''
+Keep I2C and UART signals at or below 3.3 V. IO-IN accepts up to 5 V with input leakage below 350 nA.
+'''
+
+[[block]]
+key = "d34ae6f1be661341-a904d389ecbbc3b5-cb56899c6ddf14f5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-i2c.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-i2c.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-a904d389ecbbc3b5-ea072965dc0512a5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-uart.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-uart.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-a904d389ecbbc3b5-0df540b0abf9eb93"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-ioin.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-ioin.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-c456e1840657d66c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="rgb" label="RGB">
+
+    {{d34ae6f1be661341-c456e1840657d66c-bb526971dabd4590}}
+
+    {{d34ae6f1be661341-c456e1840657d66c-087c9453459b7031}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="rgb" label="RGB">
+
+    {{d34ae6f1be661341-c456e1840657d66c-bb526971dabd4590}}
+
+    {{d34ae6f1be661341-c456e1840657d66c-087c9453459b7031}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d34ae6f1be661341-c456e1840657d66c-bb526971dabd4590"
+type = "paragraph"
+origin = '''
+按图核对 WS2812B 灯带的数据输入方向和电源极性。
+'''
+translate = '''
+Check the WS2812B data input direction and supply polarity against the diagram.
+'''
+
+[[block]]
+key = "d34ae6f1be661341-c456e1840657d66c-087c9453459b7031"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-rgb.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-rgb.webp').default} width="100%"/>
+'''

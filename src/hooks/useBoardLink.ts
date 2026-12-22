@@ -6,6 +6,8 @@ import { useQueryString } from '@docusaurus/theme-common';
 const boardVersions = new Map([
     ['skr-mini-e3', ['v3-0', 'v3-0-1']],
     ['octopus-pro', ['v1-0', 'v1-1']],
+    ['kraken', ['v1-0', 'v1-1']],
+    ['iot-pad7', ['cb1', 'cm4']],
 ]);
 
 export default function useBoardLink({ includeCurrent = false } = {}) {

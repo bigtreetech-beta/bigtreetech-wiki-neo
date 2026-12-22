@@ -1,0 +1,291 @@
+[metadata]
+
+[[block]]
+key = "20fb1587df84a954"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 安装 RepRapFirmware 并连接 Wi-Fi
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: RepRapFirmware installation and Wi-Fi setup
+---
+'''
+
+[[block]]
+key = "8a1ed468c812a9eb"
+type = "heading"
+origin = '''
+# Scylla 固件配置
+'''
+translate = '''
+# Scylla Firmware
+'''
+
+[[block]]
+key = "3cfc033c72afb8c6"
+type = "heading"
+origin = '''
+## 准备 RRF 文件
+'''
+translate = '''
+## Prepare the RRF files
+'''
+
+[[block]]
+key = "452713e8e426912f"
+type = "paragraph"
+origin = '''
+以下以 Scylla V1.0 原厂引导程序，ESP32 Wi-Fi 模块和 RRF 3.6.3 为例。先备份 microSD 卡，断开电机和主轴负载。
+'''
+translate = '''
+These steps use the factory Scylla V1.0 bootloader, an ESP32 Wi-Fi module and RRF 3.6.3. Back up the microSD card and disconnect the motors and spindle loads.
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a"
+type = "list"
+composite = true
+origin = '''
+{{00d6ae0e9de2592a-a72f4529977cf22f}}
+{{00d6ae0e9de2592a-64c25cd7c1a88309}}
+{{00d6ae0e9de2592a-380c020956a5a6d9}}
+'''
+translate = '''
+{{00d6ae0e9de2592a-a72f4529977cf22f}}
+{{00d6ae0e9de2592a-64c25cd7c1a88309}}
+{{00d6ae0e9de2592a-380c020956a5a6d9}}
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-a72f4529977cf22f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{00d6ae0e9de2592a-a72f4529977cf22f-c8c56783857aa398}}
+'''
+translate = '''
+1. {{00d6ae0e9de2592a-a72f4529977cf22f-c8c56783857aa398}}
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-a72f4529977cf22f-c8c56783857aa398"
+type = "paragraph"
+origin = '''
+在 [RRFBuild 3.6.3](https://github.com/gloomyandy/RRFBuild/tree/v3.6-dev/releases/3.6.3) 下载 `mainboard/btt/firmware_scylla1_0_h723.bin` 和 `wifi/WiFiModule_esp32.bin`。
+'''
+translate = '''
+Download `mainboard/btt/firmware_scylla1_0_h723.bin` and `wifi/WiFiModule_esp32.bin` from [RRFBuild 3.6.3](https://github.com/gloomyandy/RRFBuild/tree/v3.6-dev/releases/3.6.3).
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-64c25cd7c1a88309"
+type = "listItem"
+composite = true
+origin = '''
+2. {{00d6ae0e9de2592a-64c25cd7c1a88309-f9b4afedb81157f7}}
+'''
+translate = '''
+2. {{00d6ae0e9de2592a-64c25cd7c1a88309-f9b4afedb81157f7}}
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-64c25cd7c1a88309-f9b4afedb81157f7"
+type = "paragraph"
+origin = '''
+下载兼容的 [Duet Web Control](https://github.com/Duet3D/DuetWebControl/releases) 的 `DuetWebControl-SD.zip`，将压缩包内容解压到卡上的 `www` 目录。
+'''
+translate = '''
+Download a compatible `DuetWebControl-SD.zip` from [Duet Web Control](https://github.com/Duet3D/DuetWebControl/releases) and extract its contents into `www` on the card.
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-380c020956a5a6d9"
+type = "listItem"
+composite = true
+origin = '''
+3. {{00d6ae0e9de2592a-380c020956a5a6d9-b68699a5089dd295}}
+'''
+translate = '''
+3. {{00d6ae0e9de2592a-380c020956a5a6d9-b68699a5089dd295}}
+'''
+
+[[block]]
+key = "00d6ae0e9de2592a-380c020956a5a6d9-b68699a5089dd295"
+type = "paragraph"
+origin = '''
+用 [TeamGloomy 配置工具](https://teamgloomy.github.io/configtool/) 选择 Scylla V1，按机器生成配置。核对 [引脚别名](https://github.com/gloomyandy/RRFBuild/blob/v3.6-dev/boards/btt/scylla1_0_h723/rrfpins.txt)，保留生成的 `sys` 文件。
+'''
+translate = '''
+Select Scylla V1 in the [TeamGloomy configuration tool](https://teamgloomy.github.io/configtool/) and generate the machine configuration. Check the [pin aliases](https://github.com/gloomyandy/RRFBuild/blob/v3.6-dev/boards/btt/scylla1_0_h723/rrfpins.txt) and keep the generated `sys` files.
+'''
+
+[[block]]
+key = "c2310c65d0a35bb3"
+type = "paragraph"
+origin = '''
+将主板固件重命名为 `firmware.bin`。核对卡上的文件位置。
+'''
+translate = '''
+Rename the board firmware to `firmware.bin`. Check the file locations on the card.
+'''
+
+[[block]]
+key = "66dec1892e870446"
+type = "code"
+origin = '''
+```text
+/firmware.bin
+/firmware/WiFiModule_esp32.bin
+/sys/config.g
+/www/
+```
+'''
+translate = '''
+```text
+/firmware.bin
+/firmware/WiFiModule_esp32.bin
+/sys/config.g
+/www/
+```
+'''
+
+[[block]]
+key = "3282c9fbdc9e0790"
+type = "paragraph"
+origin = '''
+按 [TeamGloomy 的 Scylla 配置说明](https://teamgloomy.github.io/btt_scylla_v1_h723_general.html) 核对板载驱动的采样电阻设置。在 `config.g` 设置电机电流前，确认下面各行只出现一次。
+'''
+translate = '''
+Check the onboard driver sense resistors against the [TeamGloomy Scylla guide](https://teamgloomy.github.io/btt_scylla_v1_h723_general.html). Make sure these lines appear once before the motor current settings in `config.g`.
+'''
+
+[[block]]
+key = "09afaba46122e719"
+type = "code"
+origin = '''
+```gcode
+M569.9 P0.0 R0.05 S10
+M569.9 P0.1 R0.05 S10
+M569.9 P0.2 R0.05 S10
+M569.9 P0.3 R0.05 S10
+```
+'''
+translate = '''
+```gcode
+M569.9 P0.0 R0.05 S10
+M569.9 P0.1 R0.05 S10
+M569.9 P0.2 R0.05 S10
+M569.9 P0.3 R0.05 S10
+```
+'''
+
+[[block]]
+key = "a65cb064538faf72"
+type = "heading"
+origin = '''
+## 写入主板和 Wi-Fi 固件
+'''
+translate = '''
+## Flash the board and Wi-Fi firmware
+'''
+
+[[block]]
+key = "78df85ecca66bb42"
+type = "paragraph"
+origin = '''
+断电后装好 ESP32 模块和 microSD 卡，按硬件页选择一种供电方式。上电后等待更新完成。用 USB-C 数据线连接电脑，打开对应串口，若有 DTR 选项则启用。发送 `M115` 确认固件版本。
+'''
+translate = '''
+With power off, install the ESP32 module and microSD card. Choose one power method on the hardware page. Power on and wait for the update to finish. Connect a USB-C data cable to the computer, open the serial port and enable DTR if available. Send `M115` to check the firmware version.
+'''
+
+[[block]]
+key = "b2e245c7ccb3186d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/scylla-wifi.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/cnc-series/scylla/img/scylla-wifi.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "9aa1b7ee3a79a291"
+type = "paragraph"
+origin = '''
+逐行发送以下命令，等待模块更新完成再继续。
+'''
+translate = '''
+Send the commands one at a time. Wait for the module update to finish before continuing.
+'''
+
+[[block]]
+key = "1ab4070b0193b36d"
+type = "code"
+origin = '''
+```gcode
+M552 S0
+M997 S1
+```
+'''
+translate = '''
+```gcode
+M552 S0
+M997 S1
+```
+'''
+
+[[block]]
+key = "6a35481d8d270228"
+type = "heading"
+origin = '''
+## 连接 Wi-Fi
+'''
+translate = '''
+## Connect to Wi-Fi
+'''
+
+[[block]]
+key = "962084a924c5f489"
+type = "paragraph"
+origin = '''
+替换引号中的网络名称和密码，在串口中逐行发送。
+'''
+translate = '''
+Replace the quoted network name and password and send each line over the serial connection.
+'''
+
+[[block]]
+key = "cc5ffb06d0ba5792"
+type = "code"
+origin = '''
+```gcode
+M552 S0
+M587 S"your SSID" P"your password"
+M552 S1
+M552
+```
+'''
+translate = '''
+```gcode
+M552 S0
+M587 S"your SSID" P"your password"
+M552 S1
+M552
+```
+'''
+
+[[block]]
+key = "52c20737b270ed7b"
+type = "paragraph"
+origin = '''
+在同一网络的浏览器中打开 `M552` 返回的 IP 地址。需要开机自动联网时，在 `sys/config.g` 中加入 `M552 S1`。用 `M119` 检查限位状态，确认各输入触发正常后再测试运动。
+'''
+translate = '''
+Open the IP address reported by `M552` in a browser on the same network. Add `M552 S1` to `sys/config.g` to connect at startup. Use `M119` to check the limit switches and verify each input before testing motion.
+'''

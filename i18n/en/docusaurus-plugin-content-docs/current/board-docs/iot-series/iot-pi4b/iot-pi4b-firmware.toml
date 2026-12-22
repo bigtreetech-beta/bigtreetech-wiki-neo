@@ -1,0 +1,389 @@
+[metadata]
+
+[[block]]
+key = "5770bc7c3ae551b8"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 写入系统并启用 USB 集线器
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: OS installation and USB hub setup
+---
+'''
+
+[[block]]
+key = "f634df43a7388c12"
+type = "heading"
+origin = '''
+# PI4B Adapter 系统配置
+'''
+translate = '''
+# PI4B Adapter System Setup
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "f5ff1ffc74fce4f6"
+type = "heading"
+origin = '''
+## 选择启动介质
+'''
+translate = '''
+## Select the boot medium
+'''
+
+[[block]]
+key = "db6d860399a5aa56"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{db6d860399a5aa56-2d0ca634c0b0dab9}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{db6d860399a5aa56-2d0ca634c0b0dab9}}
+
+:::
+'''
+
+[[block]]
+key = "db6d860399a5aa56-2d0ca634c0b0dab9"
+type = "paragraph"
+origin = '''
+写入镜像会覆盖目标盘。备份数据，按设备名称和容量确认目标盘。带 eMMC 的 CM4 无法通过载板的 microSD 卡槽启动。
+'''
+translate = '''
+Writing an image overwrites the target drive. Back up data and confirm the device name and capacity. CM4 modules with eMMC cannot boot from the carrier's microSD slot.
+'''
+
+[[block]]
+key = "51d81557be5a9541"
+type = "paragraph"
+origin = '''
+安装 [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases)，选择兼容 CM4 的系统。需要无显示器登录时，在写入前设置主机名，用户和 SSH。
+'''
+translate = '''
+Install [Raspberry Pi Imager](https://github.com/raspberrypi/rpi-imager/releases) and select an OS compatible with CM4. For headless access, configure the hostname, user and SSH before writing.
+'''
+
+[[block]]
+key = "a2b36ae860663307"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi4b-storage">
+
+    {{a2b36ae860663307-90d9445ea8f7495a}}
+
+    {{a2b36ae860663307-3ec09e41f9d06900}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi4b-storage">
+
+    {{a2b36ae860663307-90d9445ea8f7495a}}
+
+    {{a2b36ae860663307-3ec09e41f9d06900}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lite" label="CM4 Lite" default>
+
+    {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lite" label="CM4 Lite" default>
+
+    {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658"
+type = "list"
+composite = true
+origin = '''
+{{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88}}
+{{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04}}
+'''
+translate = '''
+{{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88}}
+{{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88-9cbc78b3c607aed9}}
+'''
+translate = '''
+1. {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88-9cbc78b3c607aed9}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-64f51e3dcb26bb88-9cbc78b3c607aed9"
+type = "paragraph"
+origin = '''
+用读卡器将 microSD 卡连接电脑，在 Imager 中选择该卡，写入并等待校验完成。
+'''
+translate = '''
+Connect the microSD card to the computer with a card reader. Select it in Imager, write the image and wait for verification.
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04-22cc9410a01dfbac}}
+'''
+translate = '''
+2. {{a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04-22cc9410a01dfbac}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-90d9445ea8f7495a-572d333db98cb658-5e24a964a87ccc04-22cc9410a01dfbac"
+type = "paragraph"
+origin = '''
+安全弹出卡，将其插入已断电的载板。确认两个拨码开关均为 OFF。
+'''
+translate = '''
+Safely eject the card and insert it into the unpowered carrier. Check that both switches are OFF.
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="emmc" label="CM4 eMMC">
+
+    {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="emmc" label="CM4 eMMC">
+
+    {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c"
+type = "list"
+composite = true
+origin = '''
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e}}
+'''
+translate = '''
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887}}
+{{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8-e1b14ae5ef2928f2}}
+'''
+translate = '''
+1. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8-e1b14ae5ef2928f2}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-7e3ce023af6542f8-e1b14ae5ef2928f2"
+type = "paragraph"
+origin = '''
+按 [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot) 安装 `rpiboot` 和对应驱动。
+'''
+translate = '''
+Install `rpiboot` and the drivers from [raspberrypi/usbboot](https://github.com/raspberrypi/usbboot).
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9-7663b8fcfb845937}}
+'''
+translate = '''
+2. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9-7663b8fcfb845937}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-997f66b9b077a0b9-7663b8fcfb845937"
+type = "paragraph"
+origin = '''
+断电，将 USB OTG 和 RPI BOOT 均拨到 ON，用 USB-C 数据线连接电脑。供电不足时使用带独立电源的 USB 集线器。
+'''
+translate = '''
+Disconnect power, set USB OTG and RPI BOOT to ON and connect a USB-C data cable to the computer. Use a powered USB hub if the computer cannot supply enough power.
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887-02d876c1ec8b5fa3}}
+'''
+translate = '''
+3. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887-02d876c1ec8b5fa3}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-288ce091b2f1e887-02d876c1ec8b5fa3"
+type = "paragraph"
+origin = '''
+在 Windows 运行 `rpiboot.exe`，在 Linux 或 macOS 运行已安装的 `sudo rpiboot`。等待 eMMC 显示为存储设备。
+'''
+translate = '''
+Run `rpiboot.exe` on Windows or `sudo rpiboot` after installation on Linux or macOS. Wait for the eMMC to appear as a storage device.
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e-9b4cd9298546cc5b}}
+'''
+translate = '''
+4. {{a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e-9b4cd9298546cc5b}}
+'''
+
+[[block]]
+key = "a2b36ae860663307-3ec09e41f9d06900-811b1b4f8d7c2e7c-658a8a25872fb56e-9b4cd9298546cc5b"
+type = "paragraph"
+origin = '''
+在 Imager 中选中该 eMMC，写入并校验镜像。安全弹出后断开 USB，两个开关均拨回 OFF。
+'''
+translate = '''
+Select the eMMC in Imager, write the image and verify it. Safely eject the drive, disconnect USB and return both switches to OFF.
+'''
+
+[[block]]
+key = "30ffa11a1adb7ef6"
+type = "heading"
+origin = '''
+## 首次启动
+'''
+translate = '''
+## First boot
+'''
+
+[[block]]
+key = "f195b1e3782954c3"
+type = "paragraph"
+origin = '''
+接好网线和显示器，再接通 5 V 电源。使用写入时配置的账号登录。若找不到 eMMC，检查数据线，拨码和 CM4 是否完全扣合，再断电重试。
+'''
+translate = '''
+Connect Ethernet and a monitor, then apply 5 V power. Sign in with the account configured in Imager. If the computer cannot detect eMMC, check the data cable, switches and CM4 seating, then power cycle the board.
+'''
+
+[[block]]
+key = "22ba4c0918a30d91"
+type = "heading"
+origin = '''
+## 启用 USB 集线器
+'''
+translate = '''
+## Enable the USB hub
+'''
+
+[[block]]
+key = "345476dc0d506f52"
+type = "paragraph"
+origin = '''
+若能启动但 USB 外设无法识别，在系统的 `config.txt` 中启用主机模式。较新的 Raspberry Pi OS 使用 `/boot/firmware/config.txt`，旧版通常使用 `/boot/config.txt`。编辑实际存在的文件，避免重复设置。
+'''
+translate = '''
+If the system boots but USB peripherals are missing, enable host mode in `config.txt`. Recent Raspberry Pi OS versions use `/boot/firmware/config.txt`. Older versions usually use `/boot/config.txt`. Edit the active file and avoid duplicate entries.
+'''
+
+[[block]]
+key = "9dcede80b8296935"
+type = "code"
+origin = '''
+```ini
+dtoverlay=dwc2,dr_mode=host
+```
+'''
+translate = '''
+```ini
+dtoverlay=dwc2,dr_mode=host
+```
+'''
+
+[[block]]
+key = "9f5b816cac71ebd0"
+type = "paragraph"
+origin = '''
+保存后重启，运行 `lsusb` 检查集线器和外设。
+'''
+translate = '''
+Save and reboot, then run `lsusb` to check the hub and peripherals.
+'''

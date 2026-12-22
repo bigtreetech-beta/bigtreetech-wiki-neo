@@ -1,0 +1,135 @@
+---
+sidebar_position: 2
+description: Limit switches, tool probe and spindle wiring
+---
+
+# Rodent Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::warning
+
+Disconnect the main supply, V-MOS and USB before wiring. Prevent the spindle from starting unexpectedly. Never select VCC for the limit inputs or VProbe if the main supply exceeds 24 V. Do not exceed 36 V on V-MOS.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-dimensions.webp').default} width="85%"/>
+
+## Pinout by board revision
+
+Select the revision printed on the PCB and check connector locations and signal directions.
+
+<Tabs groupId="rodent-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-v1-0-pinout.webp').default} width="85%"/>
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-v1-1-pinout.webp').default} width="85%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## Limit switches and tool setting
+
+Fit only one jumper per voltage selector. Select 5 V or 12 V to match the sensor. Select VCC only if it is at most 24 V and the sensor accepts that voltage.
+
+<Tabs groupId="rodent-input">
+
+    <TabItem value="limit" label="Limit switches" default>
+
+        Set the limit switch supply voltage with SW-VCC.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-limit-jumper.webp').default} width="65%"/>
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-endstop.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="probe" label="VProbe">
+
+        Wire the tool probe for its output type and set the VProbe jumper separately.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-probe-jumper.webp').default} width="65%"/>
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-probe.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="diag" label="DIAG">
+
+        For sensorless homing, remove the corresponding limit switch jumper and adjust DIAG sensitivity in the firmware. Check the trigger state before homing.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-diag.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## Spindle and auxiliary outputs
+
+### Spindle control
+
+Wire the control signals to match the spindle controller. At the maximum setting, the 10 $\mathrm{k}\Omega$ SP-PWM potentiometer allows up to 10 V. Measure the output before connecting the speed input.
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-spindle-connector.webp').default} width="80%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-spindle.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-trimmer.webp').default} width="75%"/>
+
+### V-MOS
+
+The output voltage follows the V-MOS input. Check the load voltage rating before connecting the switched outputs.
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-mos-connector.webp').default} width="75%"/>
+
+<ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-output.webp').default} width="100%"/>
+
+## Communication and indicators
+
+<Tabs groupId="rodent-comms">
+
+    <TabItem value="rs485" label="RS485" default>
+
+        The onboard RS485 termination resistor is 130 $\Omega$ on V1.0 and 150 $\Omega$ on V1.1.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-rs485.webp').default} width="70%"/>
+
+    </TabItem>
+
+    <TabItem value="oled" label="OLED">
+
+        Connect the OLED to I2C and check the power and signal order against the board labels.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-oled.webp').default} width="35%"/>
+
+    </TabItem>
+
+    <TabItem value="wifi" label="Wi-Fi">
+
+        Connect the Wi-Fi antenna before applying power.
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-antenna.webp').default} width="75%"/>
+
+    </TabItem>
+
+    <TabItem value="leds" label="LEDs">
+
+        <ImageView src={require('@site/docs/board-docs/cnc-series/rodent/img/rodent-leds.webp').default} width="75%"/>
+
+    </TabItem>
+
+</Tabs>

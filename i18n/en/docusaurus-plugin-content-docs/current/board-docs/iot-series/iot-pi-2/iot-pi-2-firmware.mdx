@@ -1,0 +1,109 @@
+---
+sidebar_position: 3
+description: Install the OS on microSD or eMMC and set up peripherals
+---
+
+# BIGTREETECH Pi 2 System Setup
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Choose an OS image
+
+Pi 2 and CB2 share the same [OS images](https://github.com/bigtreetech/CB2/releases). For a printer host, download an image with `Klipper` in the filename. The `minimal` edition requires you to install the printing services.
+
+:::warning
+
+Writing an image overwrites the target drive. Back up your configuration and data, then check the drive name and capacity. You do not need to erase eMMC to boot temporarily from a card.
+
+:::
+
+## Write the image
+
+<Tabs groupId="pi2-install">
+
+    <TabItem value="sd" label="microSD" default>
+
+        1. Connect the card to a computer with a reader. In [balenaEtcher](https://etcher.balena.io/), select the downloaded image and target card.
+        2. Select `Flash!`. After verification, safely eject the card and insert it into the unpowered Pi 2.
+        3. Set OTG KEY to OFF. If eMMC already contains an OS and you want to boot only from the card, set EMMC-EN to ON before powering up.
+
+    </TabItem>
+
+    <TabItem value="windows" label="Write eMMC from Windows">
+
+        1. Shut down, disconnect power and remove the microSD card. Set OTG KEY to ON and EMMC-EN to OFF.
+        2. Hold Recovery and connect a USB-C data cable to the computer. Release the button once the device is detected.
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-flash-switches.webp').default} width="80%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-recovery.webp').default} width="80%"/>
+
+        If the computer detects a UMS storage device, use balenaEtcher to write the eMMC directly. Check its capacity and dismiss prompts to format other partitions.
+
+        For a Rockusb device, download and extract [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip). If the device is not detected, install the included driver, then hold Recovery and reconnect.
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-driver.webp').default} width="75%"/>
+
+        Open RKDevTool and check for `LOADER` or `MASKROM`. Extract the image to `.img`. Keep the supplied Loader and address settings, select the image in the System row, enable `Write by Address` and click `Run`. Wait for `Download image OK`.
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-loader.webp').default} width="85%"/>
+
+        When writing finishes, safely disconnect USB. Set OTG KEY back to OFF, leave EMMC-EN at OFF and power up.
+
+    </TabItem>
+
+    <TabItem value="transfer" label="Transfer from microSD to eMMC">
+
+        1. Prepare a bootable microSD card. Insert it with power off and set EMMC-EN and OTG KEY to OFF.
+        2. After login, run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`. Confirm that the root filesystem is on the card and that eMMC is visible. Stop if you cannot distinguish the two.
+        3. Run `sudo armbian-install`. On older images that only provide `sudo nand-sata-install`, use that command. Select `Boot from eMMC - system on eMMC`, check the target and confirm.
+        4. If prompted for a filesystem, select `ext4`. Wait for the write to finish and shut down when prompted.
+        5. Disconnect power, remove the microSD card and power up again. Run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` and confirm that the root filesystem `/` is on eMMC.
+
+    </TabItem>
+
+</Tabs>
+
+### Erase eMMC
+
+Use this only to clear onboard storage. Back up your data and disconnect other removable drives. Follow the Windows connection steps. Select `EraseAll` only after RKDevTool shows the target board in `LOADER` mode. This deletes all eMMC data. `MASKROM` alone does not mean the eMMC is empty.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-erase.webp').default} width="100%"/>
+
+## Network and first login
+
+Connect Ethernet and find the IP address in the router client list. To preset Wi-Fi on microSD, edit `system.cfg` on the BOOT partition. Uncomment `WIFI_SSID` and `WIFI_PASSWD` and replace the quoted values.
+
+For the official Klipper image, replace the host address in `ssh biqu@HOST_IP` and sign in with the initial password `biqu`. Run `passwd` to change it after login. For the minimal image, complete initial setup at the local console first.
+
+## Configure the display and expansion interfaces
+
+These examples use V3.1.0. Keep one `overlays` line in `armbianEnv.txt` on the BOOT partition. Separate options with spaces, save and reboot.
+
+| Function | Option |
+| --- | --- |
+| Display | Select one of `hdmi`, `dsi`, `tft35_spi` or `tft43_spi` |
+| MCP2515 CAN adapter | `mcp2515` |
+| CSI camera | Select `ov5647` or `imx219` for the installed sensor |
+
+For HDMI and an IMX219, set `overlays=hdmi imx219`. To rotate an SPI display, set `param_fbtft_spi_rotate` to `0`, `90`, `180` or `270`. If an older image lists `tft_35`, use the option provided by that image.
+
+For CAN, check the bitrate and transmit queue against the [can0 settings](../../ebb-series/ebb-can.mdx#can0). Before configuring Crowsnest, identify the camera with `v4l2-ctl --list-devices`. If it is `/dev/video0` and supports UYVY, use these settings in the camera section.
+
+```ini title="crowsnest.conf"
+device: /dev/video0
+custom_flags: --format=UYVY
+```
+
+## Bluetooth and audio
+
+Run `bluetoothctl`, then enter `power on` and `scan on`. Once your device appears, enter `scan off`, then `pair MAC` and `connect MAC`. Replace `MAC` with the device address.
+
+For the 3.5 mm audio jack, use `aplay -l` to list playback devices and `arecord -l` for recording devices. For card 0, device 0, test a local WAV file with `aplay -D plughw:0,0 test.wav`.

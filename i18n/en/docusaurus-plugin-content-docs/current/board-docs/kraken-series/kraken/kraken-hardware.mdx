@@ -1,0 +1,151 @@
+---
+sidebar_position: 2
+description: Power, jumpers and peripheral wiring
+---
+
+# Kraken Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+:::danger
+
+HV supplies the motor drivers only. Use only 12 V or 24 V on DCIN and BED IN. Before changing jumpers, motor wiring or driver voltage, shut down, disconnect all supplies and USB, and wait for the power LED to turn off.
+
+:::
+
+## Dimensions
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-dimensions.webp').default} width="90%"/>
+
+## Connectors and pinout
+
+The 8 A rating shown for S1 to S4 in the connector diagram applies only to V1.0. The limit on V1.1 is 4.7 A.
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-connectors.webp').default} width="100%"/>
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pinout.webp').default} width="100%"/>
+
+## Power and motor drivers
+
+<Tabs groupId="kraken-board" queryString="board">
+
+    <TabItem value="v1-0" label="V1.0" default>
+
+        S1 through S4 support up to 8 A. Verify that the corresponding sense resistors are set to 0.022 $\Omega$ in the firmware.
+
+    </TabItem>
+
+    <TabItem value="v1-1" label="V1.1">
+
+        S1 through S4 support up to 4.7 A. Verify that the corresponding sense resistors are set to 0.050 $\Omega$ in the firmware.
+
+    </TabItem>
+
+</Tabs>
+
+Remove the VUSB jumper for normal operation. For USB-only logic power, disconnect the external supplies before fitting VUSB.
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-vusb.webp').default} width="100%"/>
+
+All eight drivers use SPI without a mode jumper. For sensorless homing, fit the DIAG jumper for the axis and disconnect its mechanical switch. Remove the corresponding jumper when using a mechanical switch.
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-diag.webp').default} width="100%"/>
+
+## Fans and liquid cooling
+
+Check the fan or pump label before selecting 5 V, 12 V or 24 V. Keep continuous current at or below 1 A per output.
+
+<ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-voltage.webp').default} width="100%"/>
+
+<Tabs groupId="kraken-fans">
+
+    <TabItem value="two-wire" label="Two-wire fans" default>
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-fans.webp').default} width="85%"/>
+
+    </TabItem>
+
+    <TabItem value="four-wire" label="Four-wire fans and pumps">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pwm-fan.webp').default} width="85%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## Proximity sensor
+
+Check the supply voltage and output type of the sensor first. The diagrams use 24 V. Normally open or normally closed describes the trigger logic and does not identify NPN or PNP.
+
+<Tabs groupId="kraken-proximity">
+
+    <TabItem value="npn" label="NPN" default>
+
+        Remove the signal selection jumper shown.
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-npn.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="pnp" label="PNP">
+
+        Fit the signal selection jumper shown.
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-pnp.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>
+
+## Peripheral wiring
+
+<Tabs groupId="kraken-peripheral">
+
+    <TabItem value="microprobe" label="MicroProbe V2.0" default>
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-microprobe.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="relay" label="Relay V1.2">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-relay.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="lcd" label="LCD">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-lcd.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="rgb" label="RGB">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-rgb.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="servo" label="Servo">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-servo.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="i2c" label="I2C">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-i2c.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="pi" label="Raspberry Pi">
+
+        <ImageView src={require('@site/docs/board-docs/kraken-series/kraken/img/kraken-raspberry-pi.webp').default} width="100%"/>
+
+    </TabItem>
+
+</Tabs>

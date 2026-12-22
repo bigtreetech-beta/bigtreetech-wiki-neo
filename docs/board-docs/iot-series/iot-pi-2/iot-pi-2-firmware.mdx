@@ -1,0 +1,109 @@
+---
+sidebar_position: 3
+description: 写入 microSD 卡或 eMMC 并配置外设
+---
+
+# BIGTREETECH Pi 2 系统配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 选择系统镜像
+
+Pi 2 和 CB2 共用 [系统镜像](https://github.com/bigtreetech/CB2/releases)。用作打印机上位机时下载文件名含 `Klipper` 的镜像。`minimal` 版需自行安装打印服务。
+
+:::warning
+
+写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。无需为临时从卡启动而擦除 eMMC。
+
+:::
+
+## 写入系统
+
+<Tabs groupId="pi2-install">
+
+    <TabItem value="sd" label="microSD" default>
+
+        1. 用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
+        2. 点击 `Flash!`。校验完成后安全弹出卡，在 Pi 2 断电时插卡。
+        3. 将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON，再上电。
+
+    </TabItem>
+
+    <TabItem value="windows" label="Windows 写入 eMMC">
+
+        1. 关机断电，取出 microSD 卡。将 OTG KEY 拨到 ON，EMMC-EN 拨到 OFF。
+        2. 按住 Recovery，用 USB-C 数据线连接电脑，识别设备后松开按键。
+
+        <ImageView src={require('./img/iot-pi-2-flash-switches.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/iot-pi-2-recovery.webp').default} width="80%"/>
+
+        若电脑识别出 UMS 存储设备，可直接用 balenaEtcher 写入 eMMC。确认目标容量，忽略系统要求格式化其他分区的提示。
+
+        若识别为 Rockusb 设备，下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。未识别时先用包内的驱动工具安装驱动，再按住 Recovery 重新连接。
+
+        <ImageView src={require('./img/iot-pi-2-driver.webp').default} width="75%"/>
+
+        打开 RKDevTool，确认显示 `LOADER` 或 `MASKROM`。将镜像解压为 `.img`，保留工具包的 Loader 和地址设置，在 System 行选择镜像，勾选 `Write by Address`，点击 `Run`。等待 `Download image OK`。
+
+        <ImageView src={require('./img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
+
+        <ImageView src={require('./img/iot-pi-2-loader.webp').default} width="85%"/>
+
+        完成后安全断开 USB，将 OTG KEY 拨回 OFF，保持 EMMC-EN 为 OFF，再上电。
+
+    </TabItem>
+
+    <TabItem value="transfer" label="从 microSD 转到 eMMC">
+
+        1. 先写好 microSD 卡。断电后插卡，将 EMMC-EN 和 OTG KEY 均拨到 OFF。
+        2. 登录后用 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` 检查根文件系统确实位于卡上，且 eMMC 可见。无法区分时停止操作。
+        3. 运行 `sudo armbian-install`。旧系统若只提供 `sudo nand-sata-install`，使用该命令。选择 `Boot from eMMC - system on eMMC`，核对目标后确认写入。
+        4. 若提示选择文件系统，选择 `ext4`。等待写入完成，按提示关机。
+        5. 断电后取出 microSD 卡，再上电。运行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`，确认根文件系统 `/` 位于 eMMC 上。
+
+    </TabItem>
+
+</Tabs>
+
+### 擦除 eMMC
+
+仅在需要清空板载存储时操作。先备份，拔掉其他可移动存储设备。按 Windows 接线步骤连接，确认 RKDevTool 显示目标板为 `LOADER` 后，才可选择 `EraseAll`。此操作会删除 eMMC 全部数据。`MASKROM` 本身不能证明 eMMC 为空。
+
+<ImageView src={require('./img/iot-pi-2-erase.webp').default} width="100%"/>
+
+## 联网与首次登录
+
+接网线后在路由器客户端列表中查找 IP。用 microSD 卡预设 Wi-Fi 时，打开 BOOT 分区的 `system.cfg`，取消 `WIFI_SSID` 和 `WIFI_PASSWD` 两行的注释，替换引号内的值。
+
+使用官方 Klipper 镜像时，通过 `ssh biqu@HOST_IP` 登录，将 `HOST_IP` 替换为实际 IP，初始密码为 `biqu`。首次登录后运行 `passwd` 更改密码。使用 minimal 镜像时，先按本地终端提示完成初始化。
+
+## 配置显示和扩展接口
+
+以下以 V3.1.0 为例。在 BOOT 分区的 `armbianEnv.txt` 中只保留一行 `overlays`，选项用空格隔开。保存后重启。
+
+| 功能 | 选项 |
+| --- | --- |
+| 显示屏 | `hdmi`，`dsi`，`tft35_spi` 或 `tft43_spi`，仅选一项 |
+| MCP2515 转 CAN | `mcp2515` |
+| CSI 相机 | 按型号选 `ov5647` 或 `imx219` |
+
+例如同时使用 HDMI 和 IMX219 时，设置 `overlays=hdmi imx219`。旋转 SPI 屏幕时，将 `param_fbtft_spi_rotate` 设为 `0`，`90`，`180` 或 `270`。旧版镜像若列出 `tft_35`，按该镜像的选项设置。
+
+使用 CAN 时按 [can0 设置](../../ebb-series/ebb-can.mdx#can0) 核对总线速率和发送队列。配置 Crowsnest 前用 `v4l2-ctl --list-devices` 确认相机节点。若相机为 `/dev/video0` 且支持 UYVY，可在相机配置段使用以下设置。
+
+```ini title="crowsnest.conf"
+device: /dev/video0
+custom_flags: --format=UYVY
+```
+
+## 蓝牙和音频
+
+运行 `bluetoothctl`，依次输入 `power on` 和 `scan on`。找到自己的设备后输入 `scan off`，再依次执行 `pair MAC` 和 `connect MAC`，将 `MAC` 替换为该设备地址。
+
+使用 3.5 mm 音频接口时，运行 `aplay -l` 查看播放设备，`arecord -l` 查看录音设备。若播放设备为声卡 0，设备 0，可用 `aplay -D plughw:0,0 test.wav` 测试本地 WAV 文件。
