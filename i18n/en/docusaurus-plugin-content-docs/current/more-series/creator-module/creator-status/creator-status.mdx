@@ -1,0 +1,375 @@
+---
+sidebar_position: 1
+description: Creator Status is a smart light bar for the Creality K2, K2 Pro, and K2 Plus.
+---
+
+# Creator Status
+
+{/* import lib start */}
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+{/* import lib end */}
+
+<div class="div-table">
+
+{/* main image */}
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-title.webp').default}
+    width="35%"
+    class="right-image"
+/>
+
+## Product Overview
+
+Creator Status is a smart light bar for the Creality K2, K2 Pro, and K2 Plus. Its diffused light provides soft, even illumination. Different lighting effects show print progress and printer status.
+
+- Adjust brightness, switch lighting modes, or choose a custom color in the web interface.
+- A built-in high-sensitivity microphone lets the lights respond to ambient sound.
+- The housing is made of anodized aluminum alloy.
+
+## Technical Specifications
+
+| Item | Specification |
+| --- | --- |
+| Microcontroller | ESP32-C3 |
+| LEDs | 35 WS2812B LEDs |
+| LED control pin | GPIO5 |
+| Audio chip | ES8311 (I2S interface) |
+| Wi-Fi | 802.11 b/g/n (2.4 GHz), onboard PCB antenna |
+| Control board power input | 24 V DC via `24V-IN` or 5 V DC via USB Type-C |
+| Maximum power consumption | Approx. 5 W (white at full brightness) |
+| Operating temperature | 0 to 60 degrees Celsius |
+
+</div>
+
+## Package Contents
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-kit.webp').default}
+    width="65%"
+/>
+
+## Hardware Installation
+
+These instructions use the K2 Plus as an example. [Download the control board mount files](https://github.com/bigtreetech/Creator-Status/tree/master/PCB%20Print) and print the mount before installation.
+
+:::warning
+
+Turn off the printer, unplug the power cord, disconnect power to the control board, and let the heated bed cool completely before you start. Keep the printer unplugged during installation and wiring. Reconnect power only after reinstalling the rear panel.
+
+:::
+
+### Install the Light Bar
+
+1. Clean the mounting area on the front of the heated bed with the supplied alcohol wipe and cleaning cloth. Let the surface dry.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-clean-bed.webp').default}
+        width="48%"
+    />
+2. Remove the left end cap, plug the communication cable into the port on the left end of the light bar, and refit the cap.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-remove-end-cap.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-light-bar-port.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-connect-light-bar.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-refit-end-cap.webp').default}
+        width="48%"
+    />
+3. Peel off the adhesive liner, center the light bar on the front of the heated bed, and press firmly to secure it.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-mount-light-bar.webp').default}
+        width="48%"
+    />
+
+### Install the Control Board
+
+1. Make sure the printer is unplugged, then remove the rear panel.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-rear-panel.webp').default}
+        width="48%"
+    />
+2. Secure the control board to the printed mount with the supplied screws.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-printed-mount.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-secure-board.webp').default}
+        width="48%"
+    />
+3. Apply the supplied adhesive pad to the back of the mount and attach it to the rear partition as shown.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-mount-adhesive.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-mount-board.webp').default}
+        width="48%"
+    />
+
+### Connect the Communication and Power Cables
+
+1. Route the communication cable toward the rear and secure it with the supplied tape. Use cable ties to attach it to the heated bed cable chain, then feed it through the rear cable opening.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-route-cable.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-tape-cable.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-cable-chain.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-cable-opening.webp').default}
+        width="48%"
+    />
+2. Plug the light bar communication cable into the communication port on the right in the photo. The `24V-IN` port on the left is for 24 V DC power only.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-board-connectors.webp').default}
+        width="48%"
+    />
+
+Choose one power source and follow the corresponding instructions.
+
+<Tabs groupId="creator-status-power">
+<TabItem value="dc-24v" label="24 V DC">
+
+1. Plug the control board power cable into `24V-IN`. Route the cable along the rear wiring harness to the printer power supply.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-power-cable.webp').default}
+        width="48%"
+    />
+2. Connect the red wire to `+V` and the black wire to `-V` on the 24 V DC output. Do not connect either wire to the AC input terminals or connect the light bar directly to the 24 V output.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-power-terminals.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-power-connection.webp').default}
+        width="48%"
+    />
+
+</TabItem>
+<TabItem value="type-c-5v" label="Type-C 5 V">
+
+Plug the USB cable into the Type-C port on the control board. Leave the other end disconnected from the 5 V power supply for now. No connection to `24V-IN` or the printer's power supply terminals is needed.
+
+</TabItem>
+</Tabs>
+
+### Reinstall the Rear Panel and Test the Light Bar
+
+1. Check the connections and polarity. Secure excess cable with cable ties and make sure the heated bed can move freely.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-tie-cables.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-rear-wiring.webp').default}
+        width="48%"
+    />
+2. Reinstall the rear panel and tighten the screws.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-rear-panel.webp').default}
+        width="48%"
+    />
+3. Plug in the printer and turn it on. If you chose Type-C power, connect the other end of the USB cable to the 5 V power supply now. Check that the light bar lights up.
+
+## First-Time Setup
+
+The following instructions and lighting effects apply to Creator Status firmware V1.0.0. The Custom Color, Settings, and Firmware Update screens are illustrations.
+
+### Connect to the Light Bar Hotspot
+
+1. On first startup, connect your phone or computer to `Creator_Status_XXXXXX`. The last six characters identify the device. The default password is `987654321`.
+2. Open `http://192.168.254.1` or `http://creatorstatus.local` in a browser.
+3. Select **Start**, choose Chinese or English, then select **Next**.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-welcome.webp').default}
+        width="36%"
+    />
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-setup-language.webp').default}
+        width="36%"
+    />
+
+### Connect to Wi-Fi
+
+1. Select the refresh icon next to the network name to scan for nearby networks.
+2. Choose a 2.4 GHz Wi-Fi network. The list shows signal strength, and a lock icon indicates a secured network.
+3. Enter the Wi-Fi password (at least 6 characters) and select **Connect**.
+4. Once connected, note the IP address displayed for the light bar.
+
+:::tip
+
+The hotspot turns off 2 seconds after the light bar connects to the router. If the page disconnects, connect your phone or computer to the same local network as the light bar and open the IP address you noted in your browser to continue setup.
+
+:::
+
+### Connect a Printer (Optional)
+
+Select **Skip** in the upper-right corner to set up the printer later. To use Printer Sync, connect the printer and the light bar to the same local network.
+
+1. Enter the Moonraker port (default `7125`) in the printer scan port field and select the refresh icon on the right.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-connect-printer.webp').default}
+        width="36%"
+    />
+2. Select the printer from the list. If it does not appear, enter its IP address and port manually.
+3. Select **Connect**, then select **OK** when the connection succeeds.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-printer-connected.webp').default}
+        width="36%"
+    />
+
+## Web Control Panel
+
+After setup, open the light bar's IP address in a browser to control the light bar and check the printer connection.
+
+- Select the connection icon at the top left to configure the printer or the gear icon at the top right to open settings.
+- Use the switch to turn the light bar on (green) or off (gray). Confirm when prompted to turn it off.
+- Drag the brightness slider from 0% to 100%. Changes take effect immediately.
+- Choose one of the [RGB lighting modes](#rgb-lighting-modes) in the mode panel.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-dashboard.webp').default}
+    width="36%"
+/>
+
+### Custom Color
+
+Select **Custom** and drag on the color wheel or enter a hex color code such as `#FF0000`. Adjust brightness and opacity with the sliders. Check the preview swatch, then select **Save** to apply the color and return to the control panel. Select **Restore Defaults** to reset the color to white.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-custom-color.webp').default}
+    width="36%"
+/>
+
+## RGB Lighting Modes
+
+| No. | Mode | Effect | Adjustable settings |
+| --- | --- | --- | --- |
+| 0 | Printer Sync | Changes with printer status | Brightness, direction |
+| 1 | Rhythm-Light Sync | Reacts to ambient sound | Brightness |
+| 2 | Sunset Glow | Static gradient from warm orange to red | Brightness |
+| 3 | Blue Sky | Solid sky blue | Brightness, color |
+| 4 | Breathing | Slowly pulsing white | Brightness |
+| 5 | Green Meadow | Solid grass green | Brightness, color |
+| 6 | Falling Petals | Solid pink | Brightness, color |
+| 7 | Custom | Solid color of your choice | Brightness, color |
+
+### Printer Sync
+
+| Printer status | Light bar behavior |
+| --- | --- |
+| Standby or idle | White light slowly fades in and out |
+| Preparing or downloading | A wave of orange and yellow moves along the bar before printing starts |
+| Printing | White LEDs light up in sequence to show print progress |
+| Paused | The progress bar pulses white at the current progress level |
+| Print complete | Solid green for 15 minutes, then the standby effect resumes |
+| Error or fault | Red light flashes twice per second |
+
+The following effects take priority over the printer status effects above.
+
+| Status | Light bar behavior |
+| --- | --- |
+| Printer disconnected | Purple chasing lights |
+| Printer alert | Cyan chasing lights |
+
+### Rhythm-Light Sync
+
+The built-in microphone picks up ambient sound. The controller uses FFT to analyze frequencies from 250 Hz to 2500 Hz. As the volume increases, more LEDs light up (0 to 35) and the color changes from blue (quiet) to purple (moderate) to red (loud). Use the brightness slider to adjust overall sensitivity.
+
+## System Settings
+
+Select the gear icon in the upper-right corner of the control panel to open settings.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-settings.webp').default}
+    width="36%"
+/>
+
+<Tabs groupId="creator-status-settings">
+<TabItem value="direction" label="Direction">
+
+Choose **Left to Right** or **Right to Left** to match the installation. Check the arrow in the preview and select **OK**. This setting determines which way the progress bar fills.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-direction.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="network" label="Network">
+
+- Open **Wi-Fi Settings** to switch networks or update the Wi-Fi password. Select the network, enter the password, and select **Connect**.
+- Open **AP Settings** to change the light bar's hotspot name and password. Neither can contain spaces. The password must be at least 8 characters long.
+
+</TabItem>
+<TabItem value="language" label="Language">
+
+Open **Language Settings**, select Chinese or English, then select **OK**.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-language.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="reset" label="Factory Reset">
+
+Factory reset is unavailable while a print is running or paused. Select **Factory Reset** and confirm to clear Wi-Fi, printer, and RGB settings. The light bar restarts and opens the setup wizard.
+
+<ImageView
+    src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-factory-reset.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="about" label="About Status">
+
+Open **About Status** to view the IP address, serial number, and firmware version.
+
+</TabItem>
+</Tabs>
+
+## Network and Connectivity
+
+### Wi-Fi Modes
+
+| Mode | Behavior |
+| --- | --- |
+| STA | The light bar connects to a router for normal operation |
+| AP | The light bar creates a hotspot for initial setup or network recovery |
+| APSTA | During setup, the light bar connects to the router while its hotspot remains active |
+
+The scan lists up to 20 networks with the strongest signals. If the connection drops, the light bar waits 5 seconds before trying to reconnect, up to 3 times. The page reports an incorrect password. After repeated connection failures, the light bar turns its hotspot back on.
+
+### Printer Discovery
+
+The light bar uses ICMP ping to detect devices on the same subnet, then checks the Moonraker port (default `7125`) over HTTP. Discovery takes about 10 to 50 seconds depending on the number of devices on the network and can find up to 256 printers.
+
+## Firmware Update
+
+1. Open **Settings → Firmware Update** and check the current firmware version.
+2. Select the folder icon next to the file field and choose the `.bin` firmware file for Creator Status.
+    <ImageView
+        src={require('@site/docs/more-series/creator-module/creator-status/img/creator-status-firmware-update.webp').default}
+        width="36%"
+    />
+3. Select **Upload Firmware**. The page shows the progress percentage, and the light bar displays chasing lights.
+4. Wait for the firmware to be written and verified. If verification succeeds, the light bar restarts after 2 seconds and runs the new firmware.

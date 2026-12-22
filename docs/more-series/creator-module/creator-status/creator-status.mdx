@@ -1,0 +1,375 @@
+---
+sidebar_position: 1
+description: Creator Status 智能状态灯条适用于 Creality K2 / K2 Pro / K2 Plus。
+---
+
+# Creator Status
+
+{/* import lib start */}
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+{/* import lib end */}
+
+<div class="div-table">
+
+{/* main image */}
+
+<ImageView
+    src={require('./img/creator-status-title.webp').default}
+    width="35%"
+    class="right-image"
+/>
+
+## 产品简介
+
+Creator Status 适用于 Creality K2 / K2 Pro / K2 Plus。灯条采用漫反射设计，光线柔和均匀，通过不同灯效显示打印进度和打印机状态。
+
+- 在 Web 界面调节亮度，切换灯效或自定义颜色。
+- 内置高灵敏度麦克风，灯光可随环境声音变化。
+- 外壳采用阳极氧化铝合金。
+
+## 技术规格
+
+| 项目 | 参数 |
+| --- | --- |
+| 主控芯片 | ESP32-C3 |
+| LED 数量 | 35 颗 WS2812B |
+| LED 控制引脚 | GPIO5 |
+| 音频芯片 | ES8311（I2S 接口） |
+| Wi-Fi | 802.11 b/g/n（2.4 GHz），板载 PCB 天线 |
+| 控制板电源输入 | DC 24 V（`24V-IN`）或 DC 5 V（USB Type-C） |
+| 最大功耗 | 约 5 W（白光全亮时） |
+| 工作温度 | 摄氏 0 至 60 度 |
+
+</div>
+
+## 包装清单
+
+<ImageView
+    src={require('./img/creator-status-kit.webp').default}
+    width="65%"
+/>
+
+## 硬件安装
+
+以下以 K2 Plus 为例。安装前先[下载控制板底座模型](https://github.com/bigtreetech/Creator-Status/tree/master/PCB%20Print)并打印底座。
+
+:::warning
+
+关闭打印机，拔下打印机电源线，断开控制板供电，待热床完全冷却后再开始安装。安装和接线期间保持断电，装回背板后再通电。
+
+:::
+
+### 安装灯条
+
+1. 用随附的酒精棉和清洁布清洁热床前侧的粘贴位置，待表面干燥。
+    <ImageView
+        src={require('./img/creator-status-clean-bed.webp').default}
+        width="48%"
+    />
+2. 取下灯条左侧盖板，将通信线插入左侧接口，再装回盖板。
+    <ImageView
+        src={require('./img/creator-status-remove-end-cap.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-light-bar-port.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-connect-light-bar.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-refit-end-cap.webp').default}
+        width="48%"
+    />
+3. 撕去灯条背面的离型膜，将灯条对准热床前侧的中心，按压粘牢。
+    <ImageView
+        src={require('./img/creator-status-mount-light-bar.webp').default}
+        width="48%"
+    />
+
+### 安装控制板
+
+1. 确认电源线已拔下，拆下打印机背板。
+    <ImageView
+        src={require('./img/creator-status-rear-panel.webp').default}
+        width="48%"
+    />
+2. 用随附的螺丝将控制板固定在打印好的底座上。
+    <ImageView
+        src={require('./img/creator-status-printed-mount.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-secure-board.webp').default}
+        width="48%"
+    />
+3. 将随附的背胶贴到底座背面，按图示将底座粘在打印机后部隔板上。
+    <ImageView
+        src={require('./img/creator-status-mount-adhesive.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-mount-board.webp').default}
+        width="48%"
+    />
+
+### 连接通信线和电源线
+
+1. 按图示用随附的胶带固定通信线，向后走线。用扎带将通信线固定在热床线束拖链上，再从后部走线孔穿出。
+    <ImageView
+        src={require('./img/creator-status-route-cable.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-tape-cable.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-cable-chain.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-cable-opening.webp').default}
+        width="48%"
+    />
+2. 将灯条通信线插入图中右侧的通信接口。左侧的 `24V-IN` 接口仅用于 DC 24 V 供电。
+    <ImageView
+        src={require('./img/creator-status-board-connectors.webp').default}
+        width="48%"
+    />
+
+选择一种供电方式，按对应步骤接线。
+
+<Tabs groupId="creator-status-power">
+<TabItem value="dc-24v" label="DC 24 V">
+
+1. 将控制板电源线插入 `24V-IN` 接口，沿打印机背部线束将电源线引到打印机电源处。
+    <ImageView
+        src={require('./img/creator-status-power-cable.webp').default}
+        width="48%"
+    />
+2. 将红线接到电源 24 V 直流输出的 `+V` 端子，黑线接到 `-V` 端子。切勿接到交流输入端子，也不要将灯条直接接到 24 V 输出端。
+    <ImageView
+        src={require('./img/creator-status-power-terminals.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-power-connection.webp').default}
+        width="48%"
+    />
+
+</TabItem>
+<TabItem value="type-c-5v" label="Type-C 5 V">
+
+将 USB 线插入控制板的 Type-C 接口，另一端暂不接通 5 V 电源。无需连接 `24V-IN` 接口或打印机电源端子。
+
+</TabItem>
+</Tabs>
+
+### 装回背板并检查灯条
+
+1. 检查接线和极性，用扎带固定多余线缆，确保线缆不妨碍热床移动。
+    <ImageView
+        src={require('./img/creator-status-tie-cables.webp').default}
+        width="48%"
+    />
+    <ImageView
+        src={require('./img/creator-status-rear-wiring.webp').default}
+        width="48%"
+    />
+2. 装回背板并拧紧螺丝。
+    <ImageView
+        src={require('./img/creator-status-rear-panel.webp').default}
+        width="48%"
+    />
+3. 插上打印机电源线并开机。如果选择 Type-C 供电，此时再将 USB 线另一端接到 5 V 电源。检查灯条是否亮起。
+
+## 首次配置
+
+以下操作和灯效说明适用于 Creator Status 固件 V1.0.0。自定义颜色页与设置页的配图，以及固件更新页的配图均为示意图。
+
+### 连接灯条热点
+
+1. 首次开机后，用手机或电脑连接 `Creator_Status_XXXXXX`，末尾六位是设备标识。默认密码为 `987654321`。
+2. 在浏览器中打开 `http://192.168.254.1` 或 `http://creatorstatus.local`。
+3. 点击 **Start**，选择中文或英文，再点击 **下一步**。
+    <ImageView
+        src={require('./img/creator-status-welcome.webp').default}
+        width="36%"
+    />
+    <ImageView
+        src={require('./img/creator-status-setup-language.webp').default}
+        width="36%"
+    />
+
+### 连接 Wi-Fi
+
+1. 点击网络名称旁的刷新图标，扫描附近的网络。
+2. 选择 2.4 GHz Wi-Fi 网络。列表中会显示信号强度，锁形图标表示网络已加密。
+3. 输入 Wi-Fi 密码（至少 6 个字符），点击 **连接**。
+4. 连接成功后，记下页面显示的灯条 IP 地址。
+
+:::tip
+
+灯条连上路由器 2 秒后会关闭自身热点。如果页面断开，请将手机或电脑连接到与灯条相同的局域网，在浏览器中输入刚才记下的 IP 地址，继续配置。
+
+:::
+
+### 连接打印机（可选）
+
+点击右上角的 **跳过** 可稍后配置。需要使用联动模式时，请将打印机和灯条连接到同一局域网。
+
+1. 在 **打印机扫描端口** 中输入 Moonraker 端口号（默认 `7125`），点击右侧刷新图标。
+    <ImageView
+        src={require('./img/creator-status-connect-printer.webp').default}
+        width="36%"
+    />
+2. 在列表中选择打印机。如果未找到打印机，可手动输入打印机的 IP 地址和端口号。
+3. 点击 **连接**。看到连接成功的提示后，点击 **确定**。
+    <ImageView
+        src={require('./img/creator-status-printer-connected.webp').default}
+        width="36%"
+    />
+
+## Web 控制面板
+
+配置完成后，在浏览器中打开灯条的 IP 地址，即可控制灯条并查看打印机连接状态。
+
+- 点击左上角的连接图标可配置打印机，点击右上角的齿轮图标可打开设置。
+- 使用开关控制灯条。绿色表示开启，灰色表示关闭。关闭时需确认。
+- 拖动亮度滑块可在 0% 至 100% 之间实时调节亮度。
+- 在 **模式** 中选择一种 [RGB 灯效](#rgb-灯效模式)。
+
+<ImageView
+    src={require('./img/creator-status-dashboard.webp').default}
+    width="36%"
+/>
+
+### 自定义颜色
+
+选择 **自定义**，在色轮上拖动或输入十六进制颜色代码（例如 `#FF0000`），用滑块调节明度和透明度，再通过预览圆点确认颜色。点击 **保存** 应用颜色并返回主面板。点击 **恢复默认值** 可恢复白色。
+
+<ImageView
+    src={require('./img/creator-status-custom-color.webp').default}
+    width="36%"
+/>
+
+## RGB 灯效模式
+
+| 编号 | 模式 | 灯效 | 可调项 |
+| --- | --- | --- | --- |
+| 0 | 联动模式 | 根据打印机状态自动变化 | 亮度，方向 |
+| 1 | 音频律动 | 随环境声音变化 | 亮度 |
+| 2 | 晚霞孤鹜 | 暖橙色到红色的静态渐变 | 亮度 |
+| 3 | 蓝天白云 | 天蓝色常亮 | 亮度，颜色 |
+| 4 | 自由呼吸 | 白光缓慢明暗交替 | 亮度 |
+| 5 | 青葱草原 | 草绿色常亮 | 亮度，颜色 |
+| 6 | 落英缤纷 | 粉色常亮 | 亮度，颜色 |
+| 7 | 自定义 | 自选颜色常亮 | 亮度，颜色 |
+
+### 联动模式
+
+| 打印机状态 | 灯效 |
+| --- | --- |
+| 待机或空闲 | 白光缓慢呼吸 |
+| 准备或下载中 | 橙黄色渐变波浪，尚未开始打印 |
+| 打印中 | 白色 LED 随打印进度依次点亮 |
+| 暂停 | 保留当前进度，白光缓慢呼吸 |
+| 打印完成 | 绿灯常亮 15 分钟后恢复待机灯效 |
+| 报错或故障 | 红灯每秒闪烁 2 次 |
+
+以下两种状态的灯效优先于上表中的打印状态灯效。
+
+| 状态 | 灯效 |
+| --- | --- |
+| 与打印机断开连接 | 紫色跑马灯 |
+| 打印机报警 | 青色跑马灯 |
+
+### 音频律动
+
+内置麦克风采集环境声音，控制板通过 FFT 分析 250 Hz 至 2500 Hz 的音频信号。音量越大，点亮的 LED 越多（0 至 35 颗），颜色由蓝色（低音量）变为紫色（中音量），再变为红色（高音量）。可通过亮度滑块调节整体灵敏度。
+
+## 系统设置
+
+点击主面板右上角的齿轮图标打开设置。
+
+<ImageView
+    src={require('./img/creator-status-settings.webp').default}
+    width="36%"
+/>
+
+<Tabs groupId="creator-status-settings">
+<TabItem value="direction" label="灯条方向">
+
+根据实际安装方向选择 **自左向右** 或 **自右向左**，核对示意图上的箭头后点击 **确定**。此设置决定进度条的填充方向。
+
+<ImageView
+    src={require('./img/creator-status-direction.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="network" label="网络">
+
+- **Wi-Fi 设置** 用于更换路由器或更新 Wi-Fi 密码。选择网络，输入密码，点击 **连接**。
+- **AP 设置** 用于更改灯条的热点名称和密码。名称和密码均不能包含空格，密码至少为 8 个字符。
+
+</TabItem>
+<TabItem value="language" label="语言">
+
+打开 **语言设置**，选择中文或英文，点击 **确定**。
+
+<ImageView
+    src={require('./img/creator-status-language.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="reset" label="恢复出厂">
+
+打印或暂停期间无法恢复出厂设置。点击 **恢复出厂** 并确认后，灯条会清除 Wi-Fi 配置，打印机连接和 RGB 灯效设置，重启后进入首次配置向导。
+
+<ImageView
+    src={require('./img/creator-status-factory-reset.webp').default}
+    width="36%"
+/>
+
+</TabItem>
+<TabItem value="about" label="关于 Status">
+
+打开 **关于 Status** 查看 IP 地址，序列号和固件版本。
+
+</TabItem>
+</Tabs>
+
+## 网络与连接
+
+### Wi-Fi 工作模式
+
+| 模式 | 说明 |
+| --- | --- |
+| STA | 灯条连接到路由器，供日常使用 |
+| AP | 灯条创建热点，用于首次配置或网络故障恢复 |
+| APSTA | 配置期间，灯条连接路由器并同时提供热点 |
+
+扫描时最多显示信号最强的 20 个网络。连接断开后，灯条会等待 5 秒再尝试重连，最多重试 3 次。如果密码错误，页面会提示密码错误。如果多次连接失败，灯条会重新开启热点。
+
+### 打印机发现
+
+灯条通过 ICMP ping 检测同一网段内的设备，再通过 HTTP 验证 Moonraker 端口（默认 `7125`）。扫描约需 10 至 50 秒，具体取决于局域网内的设备数量，最多可发现 256 台打印机。
+
+## 固件更新
+
+1. 打开 **设置 → 固件更新**，查看当前固件版本。
+2. 点击 **文件选择** 右侧的文件夹图标，选择适用于 Creator Status 的 `.bin` 固件文件。
+    <ImageView
+        src={require('./img/creator-status-firmware-update.webp').default}
+        width="36%"
+    />
+3. 点击 **固件上传**。页面会显示进度百分比，灯条显示跑马灯效果。
+4. 等待固件写入并自动校验。校验通过后，灯条会在 2 秒后自动重启并运行新固件。

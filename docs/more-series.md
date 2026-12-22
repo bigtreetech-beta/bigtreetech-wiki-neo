@@ -1,3 +1,9 @@
+---
+displayed_sidebar: moreSidebar
+---
+
 # 更多系列
 
-暂无其他系列。
+import DocCardList from '@theme/DocCardList';
+
+<DocCardList />
