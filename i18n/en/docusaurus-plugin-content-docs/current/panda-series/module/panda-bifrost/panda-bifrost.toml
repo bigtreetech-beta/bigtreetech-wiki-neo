@@ -1,0 +1,711 @@
+[metadata]
+
+[[block]]
+key = "ed903bd3e365c581"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 组装 Panda Bifrost V1.0，连接 Wi-Fi 和 Bambu Lab 打印机，再绑定其他 Panda 设备。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Assemble Panda Bifrost V1.0, connect it to Wi-Fi and a Bambu Lab printer, and bind other Panda devices.
+---
+'''
+
+[[block]]
+key = "5e617156872de523"
+type = "heading"
+origin = '''
+# Panda Bifrost
+'''
+translate = '''
+# Panda Bifrost
+'''
+
+[[block]]
+key = "62dcfbcadf4539a8"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{62dcfbcadf4539a8-cb6d5d83d49a32ec}}
+
+{{62dcfbcadf4539a8-9c3aaedc83e362c7}}
+
+{{62dcfbcadf4539a8-576bbe9ec92aba42}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{62dcfbcadf4539a8-cb6d5d83d49a32ec}}
+
+{{62dcfbcadf4539a8-9c3aaedc83e362c7}}
+
+{{62dcfbcadf4539a8-576bbe9ec92aba42}}
+
+</div>
+'''
+
+[[block]]
+key = "62dcfbcadf4539a8-cb6d5d83d49a32ec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "62dcfbcadf4539a8-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "62dcfbcadf4539a8-576bbe9ec92aba42"
+type = "paragraph"
+origin = '''
+Panda Bifrost V1.0 是连接 Bambu Lab 打印机与 Panda 外设的无线网关。先将打印机绑定到 Panda Bifrost，再让其他 Panda 设备连接网关。一个网关最多可同时连接 20 台外设。
+'''
+translate = '''
+Panda Bifrost V1.0 is a wireless gateway that connects Panda accessories to a Bambu Lab printer. Bind the printer to Panda Bifrost first, then connect your other Panda devices to the gateway. Each gateway supports up to 20 accessories at once.
+'''
+
+[[block]]
+key = "4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "2927ea662c6c7e70"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 主控模块 | ESP32-S3-WROOM-1-N16R8 |
+| 电源输入 | USB-A，5 V / 1 A |
+| 峰值电流 | 0.1 A（5 V 供电时） |
+| 逻辑电压 | 3.3 V |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Controller module | ESP32-S3-WROOM-1-N16R8 |
+| Power input | USB-A, 5 V / 1 A |
+| Peak current | 0.1 A at 5 V |
+| Logic voltage | 3.3 V |
+'''
+
+[[block]]
+key = "161fdbf56413b0ff"
+type = "heading"
+origin = '''
+## 尺寸与接口
+'''
+translate = '''
+## Dimensions and Ports
+'''
+
+[[block]]
+key = "6799be837309ffba"
+type = "paragraph"
+origin = '''
+主板和外壳的尺寸如下，单位为 mm。
+'''
+translate = '''
+All board and enclosure dimensions are in millimeters.
+'''
+
+[[block]]
+key = "41d7519db9b3d689"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-board-dimensions.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-board-dimensions.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "95a1ad0f7d4335c1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-case-dimensions.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-case-dimensions.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "7b52f7759b510c74"
+type = "paragraph"
+origin = '''
+通过 USB-A 插头供电。主板上还预留了固件烧录接口。
+'''
+translate = '''
+The USB-A plug supplies power. The board also has a programming interface for flashing firmware.
+'''
+
+[[block]]
+key = "cb79d44a02da92bb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-ports.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-bifrost-ports.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "76034c3a1b0587bf"
+type = "heading"
+origin = '''
+## 组装外壳
+'''
+translate = '''
+## Assemble the Enclosure
+'''
+
+[[block]]
+key = "3cd89207bc209c12"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{3cd89207bc209c12-5eb6584f451108f9}}
+
+:::
+'''
+translate = '''
+:::info[STEP files]
+
+{{3cd89207bc209c12-5eb6584f451108f9}}
+
+:::
+'''
+
+[[block]]
+key = "3cd89207bc209c12-5eb6584f451108f9"
+type = "paragraph"
+origin = '''
+从 [Panda Bifrost 外壳模型目录](https://github.com/bigtreetech/PandaBifrost/tree/master/3D) 下载上盖和底壳。建议使用 0.15 mm 层高打印，无需支撑。
+'''
+translate = '''
+Download the top and bottom halves from the [Panda Bifrost enclosure folder](https://github.com/bigtreetech/PandaBifrost/tree/master/3D). We recommend printing them at a layer height of 0.15 mm without supports.
+'''
+
+[[block]]
+key = "22172f94b0fec9a2"
+type = "list"
+composite = true
+origin = '''
+{{22172f94b0fec9a2-66c7faedfecd2c3e}}
+
+{{22172f94b0fec9a2-cb56b471fd421e7b}}
+'''
+translate = '''
+{{22172f94b0fec9a2-66c7faedfecd2c3e}}
+
+{{22172f94b0fec9a2-cb56b471fd421e7b}}
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-66c7faedfecd2c3e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{22172f94b0fec9a2-66c7faedfecd2c3e-c8ee766fe838d3c4}}
+
+    {{22172f94b0fec9a2-66c7faedfecd2c3e-49eb97e43fdad7a7}}
+
+    {{22172f94b0fec9a2-66c7faedfecd2c3e-3c856c991d58a6cb}}
+'''
+translate = '''
+1. {{22172f94b0fec9a2-66c7faedfecd2c3e-c8ee766fe838d3c4}}
+
+    {{22172f94b0fec9a2-66c7faedfecd2c3e-49eb97e43fdad7a7}}
+
+    {{22172f94b0fec9a2-66c7faedfecd2c3e-3c856c991d58a6cb}}
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-66c7faedfecd2c3e-c8ee766fe838d3c4"
+type = "paragraph"
+origin = '''
+按图示方向将主板装入底壳，确认主板完全就位。
+'''
+translate = '''
+Orient the board as shown and seat it fully in the bottom half of the enclosure.
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-66c7faedfecd2c3e-49eb97e43fdad7a7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-align-board.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-align-board.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-66c7faedfecd2c3e-3c856c991d58a6cb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-seat-board.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-seat-board.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-cb56b471fd421e7b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{22172f94b0fec9a2-cb56b471fd421e7b-b2eba3817bf7943b}}
+
+    {{22172f94b0fec9a2-cb56b471fd421e7b-146568a06e4a6dfb}}
+
+    {{22172f94b0fec9a2-cb56b471fd421e7b-44912defe03be680}}
+'''
+translate = '''
+2. {{22172f94b0fec9a2-cb56b471fd421e7b-b2eba3817bf7943b}}
+
+    {{22172f94b0fec9a2-cb56b471fd421e7b-146568a06e4a6dfb}}
+
+    {{22172f94b0fec9a2-cb56b471fd421e7b-44912defe03be680}}
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-cb56b471fd421e7b-b2eba3817bf7943b"
+type = "paragraph"
+origin = '''
+将带有 BQ 图案的上盖对准底壳，按压至听到「咔哒」声。
+'''
+translate = '''
+Align the lid with the BQ logo over the bottom half and press down until it clicks into place.
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-cb56b471fd421e7b-146568a06e4a6dfb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-align-cover.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-align-cover.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "22172f94b0fec9a2-cb56b471fd421e7b-44912defe03be680"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-assembled.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-assembled.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "6a35481d8d270228"
+type = "heading"
+origin = '''
+## 连接 Wi-Fi
+'''
+translate = '''
+## Connect to Wi-Fi
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2"
+type = "list"
+composite = true
+origin = '''
+{{54278ceffa9ff9f2-071d43a713028847}}
+
+{{54278ceffa9ff9f2-b7697439d01e2461}}
+
+{{54278ceffa9ff9f2-3700e43a960af7fa}}
+'''
+translate = '''
+{{54278ceffa9ff9f2-071d43a713028847}}
+
+{{54278ceffa9ff9f2-b7697439d01e2461}}
+
+{{54278ceffa9ff9f2-3700e43a960af7fa}}
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-071d43a713028847"
+type = "listItem"
+composite = true
+origin = '''
+1. {{54278ceffa9ff9f2-071d43a713028847-fe04ea0b3e4fc1d6}}
+
+    {{54278ceffa9ff9f2-071d43a713028847-b73b9612426a1477}}
+'''
+translate = '''
+1. {{54278ceffa9ff9f2-071d43a713028847-fe04ea0b3e4fc1d6}}
+
+    {{54278ceffa9ff9f2-071d43a713028847-b73b9612426a1477}}
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-071d43a713028847-fe04ea0b3e4fc1d6"
+type = "paragraph"
+origin = '''
+给 Panda Bifrost 通电，用手机或电脑连接 `Panda_Bifrost_XXXXXXXXXXXX` 热点。默认密码为 `987654321`。
+'''
+translate = '''
+Power on Panda Bifrost. On your phone or computer, connect to the `Panda_Bifrost_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-071d43a713028847-b73b9612426a1477"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-hotspot.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bifrost/img/panda-bifrost-hotspot.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-b7697439d01e2461"
+type = "listItem"
+composite = true
+origin = '''
+2. {{54278ceffa9ff9f2-b7697439d01e2461-22106cda60d6b2c1}}
+
+    {{54278ceffa9ff9f2-b7697439d01e2461-337d4d7665fa1418}}
+'''
+translate = '''
+2. {{54278ceffa9ff9f2-b7697439d01e2461-22106cda60d6b2c1}}
+
+    {{54278ceffa9ff9f2-b7697439d01e2461-337d4d7665fa1418}}
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-b7697439d01e2461-22106cda60d6b2c1"
+type = "paragraph"
+origin = '''
+用浏览器打开 `http://192.168.254.1/`，选择语言。
+'''
+translate = '''
+Open `http://192.168.254.1/` in a browser and select a language.
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-b7697439d01e2461-337d4d7665fa1418"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-language.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-bifrost-language.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-3700e43a960af7fa"
+type = "listItem"
+composite = true
+origin = '''
+3. {{54278ceffa9ff9f2-3700e43a960af7fa-35e4cb88aff6f8b0}}
+
+    {{54278ceffa9ff9f2-3700e43a960af7fa-e19d24b2825913ed}}
+'''
+translate = '''
+3. {{54278ceffa9ff9f2-3700e43a960af7fa-35e4cb88aff6f8b0}}
+
+    {{54278ceffa9ff9f2-3700e43a960af7fa-e19d24b2825913ed}}
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-3700e43a960af7fa-35e4cb88aff6f8b0"
+type = "paragraph"
+origin = '''
+扫描 Wi-Fi 网络，选择目标网络，输入密码并点击「连接」。
+'''
+translate = '''
+Scan for Wi-Fi networks, select your network, enter the password, and click **Connect**.
+'''
+
+[[block]]
+key = "54278ceffa9ff9f2-3700e43a960af7fa-e19d24b2825913ed"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-wifi.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-bifrost-wifi.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "8885ae2fb79521a9"
+type = "heading"
+origin = '''
+## 绑定打印机和外设
+'''
+translate = '''
+## Bind the Printer and Accessories
+'''
+
+[[block]]
+key = "62a36acccd532e22"
+type = "list"
+composite = true
+origin = '''
+{{62a36acccd532e22-bfaf610b805f3114}}
+
+{{62a36acccd532e22-70a6682cd03f63de}}
+{{62a36acccd532e22-fb943998c2f9e8db}}
+'''
+translate = '''
+{{62a36acccd532e22-bfaf610b805f3114}}
+
+{{62a36acccd532e22-70a6682cd03f63de}}
+{{62a36acccd532e22-fb943998c2f9e8db}}
+'''
+
+[[block]]
+key = "62a36acccd532e22-bfaf610b805f3114"
+type = "listItem"
+composite = true
+origin = '''
+1. {{62a36acccd532e22-bfaf610b805f3114-e1f7c7eedb60a115}}
+
+    {{62a36acccd532e22-bfaf610b805f3114-2d975263947b48ad}}
+'''
+translate = '''
+1. {{62a36acccd532e22-bfaf610b805f3114-e1f7c7eedb60a115}}
+
+    {{62a36acccd532e22-bfaf610b805f3114-2d975263947b48ad}}
+'''
+
+[[block]]
+key = "62a36acccd532e22-bfaf610b805f3114-e1f7c7eedb60a115"
+type = "paragraph"
+origin = '''
+在 Panda Bifrost 的网页中点击「扫描」，选择要绑定的打印机。输入打印机访问码，点击「绑定」。
+'''
+translate = '''
+In the Panda Bifrost web interface, click **Scan** and select your printer. Enter the printer's access code and click **Bind**.
+'''
+
+[[block]]
+key = "62a36acccd532e22-bfaf610b805f3114-2d975263947b48ad"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-bind-printer.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-bifrost-bind-printer.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "62a36acccd532e22-70a6682cd03f63de"
+type = "listItem"
+composite = true
+origin = '''
+2. {{62a36acccd532e22-70a6682cd03f63de-898bb9f7632ae9e0}}
+'''
+translate = '''
+2. {{62a36acccd532e22-70a6682cd03f63de-898bb9f7632ae9e0}}
+'''
+
+[[block]]
+key = "62a36acccd532e22-70a6682cd03f63de-898bb9f7632ae9e0"
+type = "paragraph"
+origin = '''
+绑定成功后，网关会模拟打印机，以 `PandaBifrost` 为名称在局域网内广播。打开其他 Panda 设备的网页，点击「扫描」，选择 `PandaBifrost`。
+'''
+translate = '''
+Once bound, the gateway appears on the local network as a printer named `PandaBifrost`. Open the web interface of the Panda accessory, click **Scan**, and select `PandaBifrost`.
+'''
+
+[[block]]
+key = "62a36acccd532e22-fb943998c2f9e8db"
+type = "listItem"
+composite = true
+origin = '''
+3. {{62a36acccd532e22-fb943998c2f9e8db-d85d64cd09dec7aa}}
+
+    {{62a36acccd532e22-fb943998c2f9e8db-58b4577a73c1bf89}}
+'''
+translate = '''
+3. {{62a36acccd532e22-fb943998c2f9e8db-d85d64cd09dec7aa}}
+
+    {{62a36acccd532e22-fb943998c2f9e8db-58b4577a73c1bf89}}
+'''
+
+[[block]]
+key = "62a36acccd532e22-fb943998c2f9e8db-d85d64cd09dec7aa"
+type = "paragraph"
+origin = '''
+输入第 1 步使用的打印机访问码，点击「绑定」。
+'''
+translate = '''
+Enter the printer access code from step 1 and click **Bind**.
+'''
+
+[[block]]
+key = "62a36acccd532e22-fb943998c2f9e8db-58b4577a73c1bf89"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bifrost-bind-accessory.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-bifrost-bind-accessory.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "14ba6accf6f83d1c"
+type = "paragraph"
+origin = '''
+扫描时可通过广播信息中的 `DevName.bambu.com` 确认网关名称。以下为初版固件的广播示例。
+'''
+translate = '''
+To identify the gateway during a scan, check the `DevName.bambu.com` field in the broadcast. The following example is from the initial firmware release.
+'''
+
+[[block]]
+key = "94d9d68d3d54db7b"
+type = "code"
+origin = '''
+```text
+Location: xxx.xxx.xxx.xxx
+USN: B1098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBifrost
+DevVersion.bambu.com: 01.00.00.00
+```
+'''
+translate = '''
+```text
+Location: xxx.xxx.xxx.xxx
+USN: B1098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBifrost
+DevVersion.bambu.com: 01.00.00.00
+```
+'''
+
+[[block]]
+key = "97b3b27d1a4edbdf"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{97b3b27d1a4edbdf-c7a4d79cd1d5acdf}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{97b3b27d1a4edbdf-c7a4d79cd1d5acdf}}
+
+:::
+'''
+
+[[block]]
+key = "97b3b27d1a4edbdf-c7a4d79cd1d5acdf"
+type = "paragraph"
+origin = '''
+通过 Panda Bifrost 连接 Panda Touch 时，不支持云模式，无法预览打印机 SD 卡中的文件，也无法从 U 盘发起打印任务。
+'''
+translate = '''
+When connected through Panda Bifrost, Panda Touch cannot use cloud mode, preview files on the printer's SD card, or start prints from a USB drive.
+'''
+
+[[block]]
+key = "b600d241dbd7256c"
+type = "heading"
+origin = '''
+## 固件下载
+'''
+translate = '''
+## Firmware Downloads
+'''
+
+[[block]]
+key = "425014e86322990e"
+type = "paragraph"
+origin = '''
+点击版本号下载对应的 `.bin` 文件。
+'''
+translate = '''
+Click a version number to download the corresponding `.bin` file.
+'''
+
+[[block]]
+key = "391861adf777cb14"
+type = "table"
+origin = '''
+| 固件版本 | 文件 |
+| --- | --- |
+| [01.00.00.02](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.02/panda_bifrost_01.00.00.02.bin) | `panda_bifrost_01.00.00.02.bin` |
+| [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin)（首次发布） | `panda_bifrost_01.00.00.00.bin` |
+'''
+translate = '''
+| Firmware version | File |
+| --- | --- |
+| [01.00.00.02](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.02/panda_bifrost_01.00.00.02.bin) | `panda_bifrost_01.00.00.02.bin` |
+| [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBifrost/master/Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin) (initial release) | `panda_bifrost_01.00.00.00.bin` |
+'''
+
+[[block]]
+key = "770ebd26c4ddb1bd"
+type = "paragraph"
+origin = '''
+如需提交功能建议，请前往 [Panda Bifrost Issues](https://github.com/bigtreetech/PandaBifrost/issues)。
+'''
+translate = '''
+Submit feature requests on [Panda Bifrost Issues](https://github.com/bigtreetech/PandaBifrost/issues).
+'''
+
+[[block]]
+key = "1fc32544fb698fb2"
+type = "heading"
+origin = '''
+## 修订历史
+'''
+translate = '''
+## Revision History
+'''
+
+[[block]]
+key = "4d2aef5303f72425"
+type = "table"
+origin = '''
+| 版本 | 日期 | 更新内容 |
+| --- | --- | --- |
+| V1.00 | 2025-10-28 | 初始版本 |
+'''
+translate = '''
+| Version | Date | Changes |
+| --- | --- | --- |
+| V1.00 | 2025-10-28 | Initial release |
+'''
