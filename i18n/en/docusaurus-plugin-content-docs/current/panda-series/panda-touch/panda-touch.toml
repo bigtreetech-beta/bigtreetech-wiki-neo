@@ -1,0 +1,512 @@
+[metadata]
+
+[[block]]
+key = "f25f52399425ad13"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 了解 Panda Touch 的硬件参数，打印机固件兼容性，连接方式和供电选项。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Check Panda Touch specifications, printer firmware compatibility, connection modes, and power options.
+---
+'''
+
+[[block]]
+key = "2380ca04059fdd52"
+type = "heading"
+origin = '''
+# Panda Touch
+'''
+translate = '''
+# Panda Touch
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "f4de252aaabd6f77"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-touch-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "0c6bf600ef50331e"
+type = "paragraph"
+origin = '''
+Panda Touch 是一款用于拓竹打印机的 5 英寸触摸屏。您可以查看打印进度和温度，管理耗材，也可以在多台打印机之间切换或进行组打印。
+'''
+translate = '''
+Panda Touch is a 5-inch touchscreen for Bambu Lab printers. You can check print progress and temperatures, manage filament, switch between printers, and start group prints.
+'''
+
+[[block]]
+key = "faaf787b1d8a69e0"
+type = "paragraph"
+origin = '''
+您可以将 Panda Touch 放在磁性充电座上使用，也可以取下屏幕，使用内置电池短时供电。
+'''
+translate = '''
+Use Panda Touch on its magnetic charging dock or lift it off the dock for brief use on battery power.
+'''
+
+[[block]]
+key = "05d69049c7a3d9b7"
+type = "paragraph"
+origin = '''
+升级 Panda Touch 前，请先阅读[固件升级指南](./panda-touch-release.mdx#ota)。
+'''
+translate = '''
+Before updating Panda Touch, see the [firmware update guide](./panda-touch-release.mdx#ota).
+'''
+
+[[block]]
+key = "3532a05152fcc6d3"
+type = "heading"
+origin = '''
+## 打印机固件兼容性
+'''
+translate = '''
+## Printer Firmware Compatibility
+'''
+
+[[block]]
+key = "45254a7a3c565e00"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[已知固件兼容性问题]
+
+{{45254a7a3c565e00-92173a673a948ead}}
+
+{{45254a7a3c565e00-da42daf1a6008009}}
+
+{{45254a7a3c565e00-c6e03d0c940d8ca1}}
+
+:::
+'''
+translate = '''
+:::warning[Known Firmware Compatibility Issues]
+
+{{45254a7a3c565e00-92173a673a948ead}}
+
+{{45254a7a3c565e00-da42daf1a6008009}}
+
+{{45254a7a3c565e00-c6e03d0c940d8ca1}}
+
+:::
+'''
+
+[[block]]
+key = "45254a7a3c565e00-92173a673a948ead"
+type = "paragraph"
+origin = '''
+更新打印机固件前，请核对产品页面上的兼容版本。拓竹的固件更新可能会限制 Panda Touch 的功能。由此造成的功能损失不在 Panda Touch 的保修范围内。
+'''
+translate = '''
+Check the compatible versions on the product page before updating your printer firmware. Bambu Lab firmware updates may restrict Panda Touch features. The Panda Touch warranty does not cover loss of functionality caused by these updates.
+'''
+
+[[block]]
+key = "45254a7a3c565e00-da42daf1a6008009"
+type = "paragraph"
+origin = '''
+拓竹公布的授权和身份验证机制可能会影响启动打印，控制运动，调节温度和风扇，以及设置和校准 AMS。您仍可查看打印进度，喷嘴温度和热床温度。在支持开发者模式的固件上，您可以在局域网模式下手动启用开发者模式，恢复完整的控制功能。
+'''
+translate = '''
+Bambu Lab's authorization and authentication changes may affect starting prints, controlling motion, adjusting temperatures and fans, and configuring and calibrating the AMS. You can still check print progress and nozzle and bed temperatures. On firmware that supports Developer Mode, you can manually enable it in LAN mode to restore full control.
+'''
+
+[[block]]
+key = "45254a7a3c565e00-c6e03d0c940d8ca1"
+type = "paragraph"
+origin = '''
+BIGTREETECH 会跟踪拓竹的测试版固件。如果发现影响 Panda Touch 功能的更新，我们会通过电子邮件，速卖通聊天和社交平台发布提醒，方便您决定是否更新。
+'''
+translate = '''
+BIGTREETECH monitors Bambu Lab beta firmware. If an update affects Panda Touch, we will notify you by email, AliExpress chat, and social media so you can decide whether to update.
+'''
+
+[[block]]
+key = "db001c138cc5c069"
+type = "paragraph"
+origin = '''
+下表列出各机型已确认兼容的打印机固件版本上限。
+'''
+translate = '''
+The table lists the latest printer firmware versions confirmed compatible for each model.
+'''
+
+[[block]]
+key = "a9b987c241426b28"
+type = "table"
+origin = '''
+| 打印机型号 | 兼容至 |
+| --- | --- |
+| P1P / P1S | `01.07.00.00` |
+| X1C | `01.08.02.00` |
+| X1E | `01.01.02.00` |
+| A1 | `01.04.00.00` |
+| A1 mini | `01.04.00.00` |
+'''
+translate = '''
+| Printer model | Compatible through |
+| --- | --- |
+| P1P / P1S | `01.07.00.00` |
+| X1C | `01.08.02.00` |
+| X1E | `01.01.02.00` |
+| A1 | `01.04.00.00` |
+| A1 mini | `01.04.00.00` |
+'''
+
+[[block]]
+key = "0c7995ce3a6ec0d6"
+type = "paragraph"
+origin = '''
+Panda Touch 从 V1.0.8.1 开始支持通过局域网连接 A2L。将两台设备接入同一局域网后，可使用[自动扫描](./panda-touch-firmware.mdx#自动扫描)添加打印机。
+'''
+translate = '''
+Panda Touch V1.0.8.1 adds LAN support for the A2L. Connect both devices to the same local network, then use [Auto Scan](./panda-touch-firmware.mdx#auto-scan) to add the printer.
+'''
+
+[[block]]
+key = "be79f852777672eb"
+type = "paragraph"
+origin = '''
+有关固件授权变更的详细信息，请参阅以下公告。
+'''
+translate = '''
+For details about the firmware changes, see the following announcements.
+'''
+
+[[block]]
+key = "59069f6fab6f8374"
+type = "list"
+composite = true
+origin = '''
+{{59069f6fab6f8374-cf2f15c539ff2cfa}}
+{{59069f6fab6f8374-7ba4c3d8fe78dd11}}
+{{59069f6fab6f8374-3e46b9f980a4290f}}
+'''
+translate = '''
+{{59069f6fab6f8374-cf2f15c539ff2cfa}}
+{{59069f6fab6f8374-7ba4c3d8fe78dd11}}
+{{59069f6fab6f8374-3e46b9f980a4290f}}
+'''
+
+[[block]]
+key = "59069f6fab6f8374-cf2f15c539ff2cfa"
+type = "listItem"
+composite = true
+origin = '''
+- {{59069f6fab6f8374-cf2f15c539ff2cfa-ab6c0bfbef1d1138}}
+'''
+translate = '''
+- {{59069f6fab6f8374-cf2f15c539ff2cfa-ab6c0bfbef1d1138}}
+'''
+
+[[block]]
+key = "59069f6fab6f8374-cf2f15c539ff2cfa-ab6c0bfbef1d1138"
+type = "paragraph"
+origin = '''
+[BIGTREETECH 关于拓竹安全固件更新的公告](https://bigtree-tech.com/blogs/news/announcement-on-bambu-lab-security-firmware-update)
+'''
+translate = '''
+[BIGTREETECH announcement on the Bambu Lab security firmware update](https://bigtree-tech.com/blogs/news/announcement-on-bambu-lab-security-firmware-update)
+'''
+
+[[block]]
+key = "59069f6fab6f8374-7ba4c3d8fe78dd11"
+type = "listItem"
+composite = true
+origin = '''
+- {{59069f6fab6f8374-7ba4c3d8fe78dd11-ef46235cc8e73859}}
+'''
+translate = '''
+- {{59069f6fab6f8374-7ba4c3d8fe78dd11-ef46235cc8e73859}}
+'''
+
+[[block]]
+key = "59069f6fab6f8374-7ba4c3d8fe78dd11-ef46235cc8e73859"
+type = "paragraph"
+origin = '''
+[拓竹固件授权控制系统介绍](https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/)
+'''
+translate = '''
+[Bambu Lab's authorization control system](https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/)
+'''
+
+[[block]]
+key = "59069f6fab6f8374-3e46b9f980a4290f"
+type = "listItem"
+composite = true
+origin = '''
+- {{59069f6fab6f8374-3e46b9f980a4290f-bb71c9f1b9892684}}
+'''
+translate = '''
+- {{59069f6fab6f8374-3e46b9f980a4290f-bb71c9f1b9892684}}
+'''
+
+[[block]]
+key = "59069f6fab6f8374-3e46b9f980a4290f-bb71c9f1b9892684"
+type = "paragraph"
+origin = '''
+[Bambu Connect 更新与第三方集成](https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/)
+'''
+translate = '''
+[Bambu Connect updates and third-party integration](https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/)
+'''
+
+[[block]]
+key = "2eed4535dfc05cef"
+type = "heading"
+origin = '''
+## 使用须知
+'''
+translate = '''
+## Using Panda Touch
+'''
+
+[[block]]
+key = "c7509693f9dc3003"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[连接模式与打印控制]
+
+{{c7509693f9dc3003-493ff9103b9a289e}}
+
+:::
+'''
+translate = '''
+:::warning[Connection Modes and Print Controls]
+
+{{c7509693f9dc3003-493ff9103b9a289e}}
+
+:::
+'''
+
+[[block]]
+key = "c7509693f9dc3003-493ff9103b9a289e"
+type = "paragraph"
+origin = '''
+使用兼容固件的 P1P 或 P1S 开启 `仅局域网` 模式后，您无需在 Panda Touch 上登录云账号即可使用打印机的全部功能。打印机连接云端时，请在 Panda Touch 上启用[云模式](./panda-touch-firmware.mdx#云模式功能)，以便控制加热和打印。
+'''
+translate = '''
+With compatible firmware and LAN Only mode enabled on a P1P or P1S, you can use all printer functions without signing in to a cloud account on Panda Touch. If the printer connects to the cloud, enable [cloud mode](./panda-touch-firmware.mdx#cloud-mode-features) on Panda Touch to control heating and printing.
+'''
+
+[[block]]
+key = "9b709449a6e267bf"
+type = "list"
+composite = true
+origin = '''
+{{9b709449a6e267bf-f91fcd3a61b4fb67}}
+{{9b709449a6e267bf-ba890b3b7691f008}}
+{{9b709449a6e267bf-9240708cfba0f7c9}}
+{{9b709449a6e267bf-44f25c15fa4b8fc8}}
+'''
+translate = '''
+{{9b709449a6e267bf-f91fcd3a61b4fb67}}
+{{9b709449a6e267bf-ba890b3b7691f008}}
+{{9b709449a6e267bf-9240708cfba0f7c9}}
+{{9b709449a6e267bf-44f25c15fa4b8fc8}}
+'''
+
+[[block]]
+key = "9b709449a6e267bf-f91fcd3a61b4fb67"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b709449a6e267bf-f91fcd3a61b4fb67-9a1a5a3d253466e2}}
+'''
+translate = '''
+- {{9b709449a6e267bf-f91fcd3a61b4fb67-9a1a5a3d253466e2}}
+'''
+
+[[block]]
+key = "9b709449a6e267bf-f91fcd3a61b4fb67-9a1a5a3d253466e2"
+type = "paragraph"
+origin = '''
+**文件与选盘** 使用 Panda Touch V1.0.8.1 时，您可以浏览打印机存储卡或 U 盘中的文件夹，打开已切片的 `.3mf` 文件。打印多盘文件时，列表模式默认打印第 1 盘。要选择其他盘，请切换到缩略图模式，详见[多盘打印](./panda-touch-firmware.mdx#多盘打印)。
+'''
+translate = '''
+**Files and plates** With Panda Touch V1.0.8.1, you can browse folders on the printer's memory card or a USB drive and open sliced `.3mf` files. List view defaults to plate 1. To select another plate, switch to thumbnail view. See [Multi-Plate Printing](./panda-touch-firmware.mdx#multi-plate-printing).
+'''
+
+[[block]]
+key = "9b709449a6e267bf-ba890b3b7691f008"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b709449a6e267bf-ba890b3b7691f008-10ac94b33889ee53}}
+'''
+translate = '''
+- {{9b709449a6e267bf-ba890b3b7691f008-10ac94b33889ee53}}
+'''
+
+[[block]]
+key = "9b709449a6e267bf-ba890b3b7691f008-10ac94b33889ee53"
+type = "paragraph"
+origin = '''
+**U 盘** 请使用容量不超过 8 GB 的 `FAT32` 格式 U 盘。
+'''
+translate = '''
+**USB drive** Use a `FAT32` USB drive with a capacity of up to 8 GB.
+'''
+
+[[block]]
+key = "9b709449a6e267bf-9240708cfba0f7c9"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b709449a6e267bf-9240708cfba0f7c9-e2b68f5c00e0808e}}
+'''
+translate = '''
+- {{9b709449a6e267bf-9240708cfba0f7c9-e2b68f5c00e0808e}}
+'''
+
+[[block]]
+key = "9b709449a6e267bf-9240708cfba0f7c9-e2b68f5c00e0808e"
+type = "paragraph"
+origin = '''
+**电池续航** 内置锂电池可供电约 20–30 分钟，具体时间取决于屏幕亮度。电量即将耗尽时，屏幕可能会闪烁。这是正常的低电量提示，请立即充电或关机。
+'''
+translate = '''
+**Battery life** The built-in lithium battery lasts about 20–30 minutes, depending on screen brightness. The screen may flicker when the battery is nearly empty. This is a normal low-battery warning. Recharge or turn off Panda Touch immediately.
+'''
+
+[[block]]
+key = "9b709449a6e267bf-44f25c15fa4b8fc8"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b709449a6e267bf-44f25c15fa4b8fc8-59bc3748ac158193}}
+'''
+translate = '''
+- {{9b709449a6e267bf-44f25c15fa4b8fc8-59bc3748ac158193}}
+'''
+
+[[block]]
+key = "9b709449a6e267bf-44f25c15fa4b8fc8-59bc3748ac158193"
+type = "paragraph"
+origin = '''
+**供电方式** 如果经常开关打印机，建议将背面的电源开关拨至 `DC 5V`，由充电座直接供电，减少电池的充放电次数。需要离座使用时，请切换到电池供电模式。
+'''
+translate = '''
+**Power source** If you frequently turn the printer on and off, set the rear switch to `DC 5V`. The dock powers the display directly, reducing battery cycles. Switch to battery power to use Panda Touch away from the dock.
+'''
+
+[[block]]
+key = "feb7b0f2778857cf"
+type = "heading"
+origin = '''
+## 基本参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "5a310b28e44a5185"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 微处理器 | ESP32S3R8，Xtensa 32 位双核 LX7，最高 240 MHz |
+| 存储器 | 8 MB PSRAM，16 MB Flash |
+| 屏幕尺寸 | 5 英寸 |
+| 分辨率 | $800 \times 480$ 像素 |
+| 可视角度 | IPS 全视角 |
+| 显示颜色 | 约 1670 万色 |
+| 通信方式 | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| 工作温度 | $0$ 至 $60\,^\circ\mathrm{C}$ |
+| 工作电流（充满电） | 亮屏时为 0.6 A，息屏时为 0.2 A |
+| 工作电流（充电中） | 亮屏时为 1.25 A（2024 年 5 月后为 0.95 A），息屏时为 0.85 A |
+| 逻辑电压 | 3.3 V |
+| 内置电池 | 最长可供电 30 分钟 |
+| 充电时间 | 1.2 小时 |
+| 扩展接口 | I2C 接口可连接温湿度传感器，USB 接口可读取 `FAT32` 格式 U 盘中的 `.3mf` 文件 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Processor | ESP32S3R8, dual-core 32-bit Xtensa LX7, up to 240 MHz |
+| Memory | 8 MB PSRAM, 16 MB flash |
+| Screen size | 5 inches |
+| Resolution | $800 \times 480$ pixels |
+| Viewing angle | Wide-angle IPS |
+| Colors | 16.7 million |
+| Connectivity | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | $0$ to $60\,^\circ\mathrm{C}$ |
+| Operating current (fully charged) | 0.6 A with the screen on, 0.2 A with the screen off |
+| Operating current (charging) | 1.25 A with the screen on (0.95 A after May 2024), 0.85 A with the screen off |
+| Logic voltage | 3.3 V |
+| Built-in battery | Up to 30 minutes of portable use |
+| Charging time | 1.2 hours |
+| Expansion ports | I2C for a temperature and humidity sensor, USB for reading `.3mf` files from a `FAT32` USB drive |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

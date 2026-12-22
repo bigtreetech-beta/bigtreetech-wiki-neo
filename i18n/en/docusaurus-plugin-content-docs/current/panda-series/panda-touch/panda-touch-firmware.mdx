@@ -1,0 +1,658 @@
+---
+sidebar_position: 3
+description: Learn how to connect Panda Touch to your printers, manage filament and print jobs, and use multi-plate and group printing.
+---
+
+# Panda Touch Software Settings
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## First-Time Connection Guide
+
+After initial startup or executing the `factory reset` command, you will see the following screen.
+
+### Language Selection Guide
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-language-selection.webp').default}
+    width="80%"
+/>
+
+- Select a language for Panda Touch, then tap `Next`.
+
+### Wi-Fi Connection Guide {/* #wifi-connection-guide */}
+
+The example below shows V1.0.3. The layout may vary slightly in other versions.
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-wifi-setup.webp').default}
+    width="80%"
+/>
+
+- During the initial setup process, Panda Touch will scan for Wi-Fi networks and display up to 20 networks with the strongest signal strength. If you cannot find the desired network in the list, tap `Refresh`, and Panda Touch will rescan for Wi-Fi networks.
+
+:::note
+
+The current firmware does not support connecting to hidden Wi-Fi networks. Panda Touch cannot scan for other networks while it is connecting to Wi-Fi.
+
+:::
+
+- Tap the Wi-Fi network name in the list to open the [on-screen keyboard](#keyboard-input). Enter the password (8–64 characters), then tap `OK` to start connecting.
+- The icon next to the Wi-Fi network name shows the connection status. A spinning icon means Panda Touch is connecting. A check mark means the connection is successful.
+- Once connected, the `Next` button becomes available. Tap `Next` to open the printer connection menu.
+
+:::note
+
+If you are using a Wi-Fi network with multiple access points sharing the same SSID, select the SSID with the strongest signal strength from the list.
+
+:::
+
+<div id="打印机连接菜单" style={{scrollMarginTop: 'var(--ifm-navbar-height)'}} />
+
+### Printer Connection Menu
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-printer-connection.webp').default}
+    width="80%"
+/>
+
+- There are two ways to connect Panda Touch to a printer.
+    1. [Auto Scan](#auto-scan) (recommended).
+    2. [Manual Input](#manual-input).
+
+### Locating Your Connection Details
+
+You may need the printer's IP address, access code, and serial number. The steps below show where to find them on a P1P or P1S.
+
+#### P1P & P1S
+
+1. On the printer, go to `Settings → WLAN` and press `OK` to view the IP address and access code.
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-p1-wlan-menu.webp').default}
+        width="80%"
+    />
+2. For manual setup, return to `Settings`, select `Device`, and press `OK` to find the full serial number.
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-p1-device-menu.webp').default}
+        width="80%"
+    />
+
+| Printer information | Panda Touch field | Auto Scan | Manual setup |
+| --- | --- | --- | --- |
+| IP address | `Printer IP` | Filled automatically | Enter manually |
+| Access code | `Access Code` | Enter manually | Enter manually |
+| Serial number | `SN` | Filled automatically | Enter manually |
+
+Keep the access code and full serial number private. Hide them and the IP address before sharing screenshots.
+
+#### Auto Scan
+
+- Connect Panda Touch and the printer to the same local network, then tap `Scan`. Panda Touch can discover Bambu Lab printers with 15- or 18-character serial numbers (SNs). For example, the scan results show the full 18-character serial number of an A2L.
+- Check the printer name and serial number in the scan results. Tap the printer you want to add, then tap `Confirm` in the pop-up window. When you return to the connection screen, Panda Touch fills in `Name`, `Printer IP`, `SN`, and `Model`. You do not need to enter the serial number manually.
+- You still need to enter the `Access Code`. Find it in the printer's Wi-Fi or LAN settings. Tap the text next to the `i` icon for illustrated instructions. For a P1P or P1S, you can also see [Locating Your Connection Details](#locating-your-connection-details).
+- After entering the access code, tap `Confirm` to connect. You can also fill in the optional information described below before confirming.
+- Printers already in the printer list may still appear in the scan results. They are marked `Already added` next to the printer icon and cannot be added again.
+- If you cannot find your printer, check that both devices are on the same local network, then tap `Refresh` in the lower-right corner to scan again. You can also tap `Cancel` to return to the connection screen and follow the [Manual Input](#manual-input) steps below.
+
+#### Manual Input
+
+- Tap the printer icon on the left to open the model selection menu. Select the model that matches your printer. The list below shows a few examples.
+    - P1P
+    - P1S
+    - X1C
+    - A1 mini
+    - A1
+
+    After you select a printer using its icon, the `Model` field is filled in with the corresponding model name.
+
+- After selecting the printer model, complete the four required fields. These identify the printer and allow Panda Touch to connect to it. Tap the underlined `How to get IP, Access Code, and SN Code.` next to the `i` icon in the lower-left corner, then swipe left or right through the illustrated instructions.
+
+    - `Name`: Enter a name that helps you identify this printer (1–15 characters).
+    - `Printer IP`: Enter the printer's current IP address (7–15 characters). Panda Touch uses this address to connect to the printer.
+    - `Access Code`: Used to connect to the printer. Enter the complete access code shown in the printer's network settings. The initial setup field accepts 4–8 characters. Use the exact code shown on your printer.
+    - `SN`: Enter the complete 15- or 18-character serial number exactly as shown on the printer.
+
+- There are four optional fields to help you identify the printer's settings later. Swipe up in the input area on the right to see the remaining fields.
+
+    - `Model`: Identifies the printer model. When you select the printer using its icon, Panda Touch displays the corresponding image and fills in the model name (up to 15 characters).
+    - `Filament color`: The color of the filament used by the printer (up to 6 characters).
+    - `Filament material`: The type of filament used by the printer (up to 6 characters).
+    - `Nozzle diameter`: The diameter of the printer's nozzle (up to 6 characters).
+
+- `Confirm` button
+
+    Once you have completed the four required fields, tap `Confirm` to connect to the printer. The title bar on Panda Touch shows the connection status. If `Confirm` is still grayed out, check for empty fields and make sure the serial number is complete.
+
+## Cloud Mode Features
+
+If your P1P or P1S is not set to `LAN Only` mode, sign in to your Bambu Lab account to use the following functions in cloud mode.
+
+- Heat up
+- Start Printing
+- Pause Printing
+- Stop Printing
+
+Follow these steps to switch communication between Panda Touch and the P1P or P1S to cloud mode. The `Enable cloud` checkbox is hidden when you add the first printer. Finish adding it, sign in to your Bambu Lab account, then edit the printer.
+
+<div id="log-in-to-your-takitake-account" style={{scrollMarginTop: 'var(--ifm-navbar-height)'}} />
+
+### Log in to Your Bambu Lab Account
+
+- Tap the settings icon on the left, then tap `Login BambuLab Account`. The example below shows V1.0.4.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-add-account.webp').default}
+        width="80%"
+    />
+
+- Select the region associated with your Bambu Lab account using the arrow in the upper-right corner of the pop-up window.
+
+- For `CHINA`, enter your phone number in the `Account` field. For `GLOBAL`, enter the email address you used to register your account.
+
+::::info[How to find your Bambu Lab account information]
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-login.webp').default}
+    width="80%"
+/>
+
+Tap `Send Code`. When you receive the text message or email, enter the 6-digit code in the `Code` field and tap `Confirm`.
+
+If the code does not arrive or sign-in fails, check the account region and your phone number or email address. If Panda Touch cannot send the code, check its network connection. If the code is invalid or has expired, request a new code and sign in with the one you just received.
+
+:::warning[Known Issue]
+
+If two-step verification is enabled for your Bambu Lab account, you may have trouble signing in when enabling Cloud Mode on Panda Touch. If this happens, you can temporarily turn off two-step verification for your account. Sign in and enable Cloud Mode on Panda Touch, then turn two-step verification back on immediately.
+
+Your sign-in information on Panda Touch may expire after about three months. Sign in again when prompted. If you encounter the same two-step verification issue, you may need to repeat the steps above.
+
+:::
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-account-verification.webp').default}
+    width="80%"
+/>
+
+::::
+
+### Synchronizing printers under an account to a local device
+
+- After you sign in, Panda Touch asks whether to switch all existing printers to cloud mode.
+
+- Switch all printers together only if you want them all to use cloud mode. If any printer is set to `LAN Only` or you want to keep some printers on the local network, tap `No`. Then [change the connection mode for each printer](#how-to-switch-the-communication-between-pandatouch-and-the-printer) as needed.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-login-confirmation.webp').default}
+        width="80%"
+    />
+
+- Tap `Yes` to switch all existing printers to cloud mode.
+
+- Keep the printers and Panda Touch on the same network during this process. If a printer fails to switch, check the network connection and cloud mode settings. If the printer's IP address has changed, edit the address for that printer on Panda Touch.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-printer-sync.webp').default}
+        width="80%"
+    />
+
+- Once the printer is working in cloud mode, you will notice a green cloud associated with its card in the multi-printer view. The cloud indicates how the printer is communicating with Panda Touch.
+
+- A pair of arrows on the card indicates the connection status of that printer. Green arrows indicate a connection.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-cloud-mode.webp').default}
+        width="80%"
+    />
+
+### How to delete a logged in account
+
+- Tap the `X` in the upper-right corner of the account information panel to remove the account information saved on Panda Touch.
+
+- After you remove the account information, Panda Touch communicates with the printer over the local network. This changes the connection used by Panda Touch and leaves the printer's own `LAN Only` setting unchanged. Some functions that rely on cloud mode may be unavailable.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-remove-account.webp').default}
+        width="80%"
+    />
+
+### How to switch the connection mode between Panda Touch and the printer {/* #how-to-switch-the-communication-between-pandatouch-and-the-printer */}
+
+- Tap the printer icon on the left to open the page listing printers and groups.
+- Locate the printer for which you want to enable or disable Cloud Mode.
+- Find `Edit` on the printer card and tap it. In List View, tap `Edit` in the row for that printer.
+- Select `Enable cloud` to switch this printer to cloud mode. To return to a LAN connection, clear `Enable cloud`.
+- Tap `Confirm` to save. Return to the printer list and check the cloud icon and connection status for that printer.
+
+:::tip
+
+First sign in to your Bambu Lab account in Settings. If you see a message that the printer is not linked to this account, add it to the account in Bambu Studio or Bambu Handy. Then return to Panda Touch and enable cloud mode.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-connection-mode.webp').default}
+    width="80%"
+/>
+
+:::
+
+## Keyboard Input
+
+1. Use this key to hide or show the entered information.
+2. Switch between uppercase and lowercase letters.
+3. Switch to `Symbol Input`.
+4. Switch to `Number Input`.
+
+- Letter Input
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-keyboard-letters.webp').default}
+        width="80%"
+    />
+
+- Symbol Input
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-keyboard-symbols.webp').default}
+        width="80%"
+    />
+
+- Number Input
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-keyboard-numbers.webp').default}
+        width="80%"
+    />
+
+## Print jobs and thumbnail displays
+
+During a print, you can check the file name, progress, and thumbnail on the Panda Touch home screen. For a multi-plate file, the thumbnail corresponds to the plate being printed. The following example shows a print job on the home screen.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-print-thumbnail.webp').default}
+    width="80%"
+/>
+
+:::info
+
+**Viewing thumbnails**: Open the file browser and select the printer's memory card or the USB drive. If you see a list of files, tap the image icon on the right to switch to Thumbnail View. Tap the file icon on the right to return to List View. Allow time for thumbnails to load the first time you open the folder.
+
+**Thumbnail mismatch**: Check the printer name in the title bar, the current file name, and the plate number. Different plates in the same file can contain different models. After changing printers or jobs, allow time for the current image to load. The file browser shows a default image when no thumbnail is available or the thumbnail cannot be read.
+
+**Browsing files again**: Reading previews and print information from the printer's memory card takes time. If you often return to the same folder or choose different plates from the same file, you can enable USB drive caching as described below.
+
+:::
+
+### USB Drive Caching
+
+Starting with V1.0.8.1, Panda Touch can cache thumbnails, plate numbers, and filament information from the printer's memory card on a USB drive. In LAN mode, it can also cache the images and object data used for object skipping. This can reduce the wait when browsing the same files or selecting a plate again.
+
+- Insert a writable USB drive formatted as `FAT32` into the USB port on Panda Touch and wait for Panda Touch to recognize it.
+- Tap the settings icon on the left, open the `General` tab, and scroll down to `Cache thumbnails to USB`, highlighted in red below. Caching is off by default. The example shows it turned on.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-usb-cache-enabled.webp').default}
+        width="80%"
+    />
+
+- Tap `Cache thumbnails to USB` and select `On` in the pop-up window. To disable caching, select `Off` in the same window.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-usb-cache-options.webp').default}
+        width="80%"
+    />
+
+- When you change the setting, Panda Touch asks for confirmation. Tap `Confirm` to save the setting and restart Panda Touch. Tap `Cancel` to keep the previous setting.
+- After the restart, connect to the printer and open its memory card in the file browser. The first time you open a folder or select a plate, Panda Touch still needs to read the data over the network. It can use the cached data when you return to the same files.
+
+:::note
+
+- If Panda Touch is checking the USB drive, wait for the check to finish. If `Confirm` is unavailable when enabling caching, follow the prompt and make sure the drive is inserted and writable.
+- The cache is stored in `.PandaTouch/FTPS` on the USB drive and uses up to about 2 GiB. Panda Touch automatically removes older entries when it reaches this limit.
+- You still need a connection to the printer. If the drive is removed or the cache is unavailable, Panda Touch can still read the printer's memory card over the network. If caching fails, check the USB drive.
+
+:::
+
+## Filament Control {/* #consumables-control */}
+
+Panda Touch lets you set the type and color of the filament on the external spool holder and in the AMS. You can also load and unload filament from this menu. Before you start, check the selected printer, AMS unit, and filament slot.
+
+The image below shows the filament page in earlier firmware. In that interface, a red border marks the selected filament. With an AMS connected, `Load` and `Unload` are grayed out when no spool is selected. For V1.0.8.1, follow the steps below the image.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-filament-overview.webp').default}
+    width="80%"
+/>
+
+In V1.0.8.1, tap the control icon on the left and open the `Filament` tab. Use the small spools at the top to switch between the external spool holder and the AMS units. Use the large spools below to view and manage the filament.
+
+- **Selecting a spool**: Tap the AMS unit at the top of the page. A small arrow marks the selected unit. Check the AMS identifier below, then tap the large spool or its pencil icon to open the action menu.
+- **Editing filament**: Tap `Edit` to set the filament type and color for that spool. If the printer has detected an RFID tag on the filament, `Edit` is grayed out. If the printer is reading filament information, wait for it to finish.
+- **Loading and unloading with an AMS**: Tap a spool that is not currently loaded and select `Load`. To unload the current filament, tap the spool in use and select `Unload`. Follow the on-screen instructions to complete the operation.
+- **External spool holder**: Tap the spool marked `Ext` at the top, then tap the large spool below. The menu shows separate `Load` and `Unload` buttons. If the printer does not detect that external filament is loaded, `Unload` is unavailable.
+- **Reading filament again**: To refresh AMS filament information, tap the corresponding spool and select `Re-Read`. You cannot start another read while that filament is loaded or being read. If the AMS is busy, wait for the current operation to finish before retrying. If the slot is empty, insert filament first.
+
+### AMS Humidity and Remaining Filament
+
+- On a standard AMS, the letter below the water drop icon indicates the humidity level from A to E. In the example below, the `A` on the left identifies AMS A. The `D` under the water drop on the right is the humidity level.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-ams-humidity-level.webp').default}
+        width="80%"
+    />
+
+- On an AMS 2 Pro or AMS HT, the value below the water drop is the humidity percentage. In the example below, AMS B is selected. The `36%` on the right is the humidity in that AMS. The `43%` below the black spool is the estimated filament remaining on that spool.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-ams2-humidity-and-remaining.webp').default}
+        width="80%"
+    />
+
+- If you have multiple AMS units, tap the small spools at the top to check each unit's humidity and the filament remaining in each slot. Humidity and remaining filament percentages are hidden for AMS Lite and external spools.
+- To see the remaining percentage, enable filament estimation on the printer and use filament with an RFID tag. Panda Touch displays a percentage below the corresponding spool only after receiving valid data.
+- The humidity reading is hidden when valid humidity data is unavailable. The remaining percentage is hidden if the slot is empty, the filament is being read, estimation is off, or no valid estimate is available. A reading of `0%` means the printer reported an estimate of zero. Check the slot status to see whether a spool is present.
+
+## Filament Drying {/* #supplies-drying */}
+
+On an X1 series or P1S printer, you can start filament drying from Panda Touch. Make sure the printer is not printing before following the steps below.
+
+- In V1.0.8.1, tap the drying icon in the lower-right corner of the `Filament` page. In the earlier interface shown below, the `Drying` button outlined in red serves the same purpose.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-drying-preparation.webp').default}
+    width="65%"
+/>
+
+- Follow the steps on the right side of the screen. Clear the space above and below the heat bed, unload the filament from the toolhead as prompted, and tap `Prepare`.
+- Check that the toolhead and bed have moved to the preset positions. Place the filament as illustrated, select the filament type, check the bed temperature and drying time, then tap `Start dry`.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-filament-drying.webp').default}
+    width="65%"
+/>
+
+## Object Skipping {/* #part-skip */}
+
+If an object fails during a print, you can select it on Panda Touch and let the printer continue printing the other objects on the same plate.
+
+:::note
+
+After you submit the request, the printer finishes the current layer and starts skipping the selected objects on the next layer.
+
+:::
+
+<Tabs groupId="panda-touch-object-skipping">
+<TabItem value="lan" label="LAN Mode">
+
+Starting with V1.0.8.1, you can also select and skip objects from the Panda Touch home screen in LAN mode. This example shows how to skip three objects on the current plate.
+
+1. Check the printer name and print job on the home screen. Tap the object skipping icon to the left of `Pause` and wait for the object information and image to load. For a multi-plate file, check the object positions against the plate being printed.
+2. Tap the objects to skip in the image on the left. The area you tap is enlarged on the right. The count in the lower-left corner includes both previously skipped objects and your current selection. In this example, three objects are newly selected. Before submitting, tap a newly selected object again to deselect it. Previously skipped objects cannot be restored.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-lan-object-skipping.webp').default}
+        width="80%"
+    />
+
+3. Check your selection and tap `Skip` to send the request to the printer. Tap `Back` to leave without sending a request.
+4. On the home screen, Panda Touch updates the object status and skipped-object count using the printer's feedback. In the example below, `(3)` beside the icon indicates that three objects have been skipped.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-lan-skipped-objects-home.webp').default}
+        width="80%"
+    />
+
+:::note
+
+The current plate must contain at least two identifiable objects. Panda Touch also needs valid object information and the corresponding image for that plate. If loading fails and `Retry` appears, tap it to try again. If you see `Object skipping is unavailable for the current print task.`, tap `Back` to exit.
+
+:::
+
+</TabItem>
+<TabItem value="cloud" label="Cloud Mode">
+
+- Start a print from Bambu Studio or Bambu Handy. Once Panda Touch obtains the object information and image for the current job, the object skipping icon appears to the left of `Pause` on the home screen.
+
+- Tap the object skipping icon, then tap the objects you want to skip in the image. You can select more than one object. To undo a selection, tap the object again before submitting.
+- Check the selected objects and the count, then tap `Skip`. To leave without submitting your selection, tap `Back`. The animation below shows the procedure.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-cloud-object-skipping.webp').default}
+    width="65%"
+/>
+
+:::note
+
+- For cloud mode, we recommend starting a new job from Bambu Studio V1.6 or later, or from Bambu Handy. If the icon is missing on a reprint or a job sliced with an older version, try slicing again and starting a new job from Bambu Studio.
+- Object skipping is unavailable when there is only one identifiable object. The V1.0.8.1 selection screen handles up to 64 objects and also requires the object information and image for the current plate.
+
+:::
+
+</TabItem>
+</Tabs>
+
+## Multi-Plate Printing
+
+Starting with V1.0.8.1, you can open a sliced multi-plate `.3mf` file from the printer's memory card or a USB drive and select one plate to print. The following example uses Plate 2.
+
+1. Slice the plates in Bambu Studio or OrcaSlicer and export all plates to one `.3mf` file. See the export example in [Precautions for printing from USB](#precautions-for-printing-from-usb).
+2. Tap the folder icon on the left to open the file browser. Choose the tab for the device that contains the file.
+    - **Printer's memory card**: Tap the printer you want to use in the printer list to switch to [single-printer control](#switching-between-printer-group-control-and-individual-printer-control). Return to the file browser, tap the tab with that printer's name, and open the folder containing your file.
+    - **USB drive**: Insert the drive into Panda Touch and wait for it to be recognized. Tap the `USB Flash Drive` tab and open the folder containing your file.
+3. If you see only a list of files, tap the image icon on the right to switch to Thumbnail View. Tap the file's thumbnail and wait for the plate information to load.
+4. In the `Select a plate` window, tap `Plate 2`. Check that the mark appears next to Plate 2, then tap `Confirm`. To choose another file, tap `Cancel`.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-multi-plate-selection.webp').default}
+        width="80%"
+    />
+
+5. In the print settings window, check the filaments and print options for the selected plate. If you use an AMS, check the slot assigned to each filament. Plates in the same file can use different filaments. For details, see [Start printing using one printer](#start-printing-using-one-printer).
+6. Tap `Confirm`, check the printer model and filaments again, then tap `Print`. If using a USB drive, wait for Panda Touch to upload the file to the printer's memory card. Once printing starts, you can check the current plate's thumbnail and print progress on the home screen.
+
+:::note
+
+- **No plate selection window**: List View uses Plate 1 by default. Switch to Thumbnail View and reopen the file to select a different plate. If only one plate is detected, the selection window does not appear either.
+- **Prompt to switch to single-printer control**: Group printing is currently unavailable when selecting a plate from a multi-plate file on the printer's memory card. Tap the individual printer's card and reopen the file.
+- **File source changed**: Check the selected printer and the folder containing the file, then open the file again.
+
+:::
+
+## HMS (Health Management System)
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-hms-notifications.webp').default}
+    width="80%"
+/>
+
+- Tap the title bar of Panda Touch and the HMS Notification Center menu will expand.
+- Panda Touch normally opens the notification center when it detects a new HMS notification. If it does not open automatically, tap the title bar to check for notifications.
+- The numbers in the red circles at the top left of the title bar identify the printers with HMS notifications. The upper-right corner of the notification center shows the total number of notifications. One printer can have several notifications.
+- Tap the relevant HMS notification to display a QR code. Scan it with your phone to open the troubleshooting instructions for that issue on the Wiki.
+- Tap `X` to ignore this notification.
+- Tap `Ignore All` to clear the current list. If a printer reports the same problem again, the notification can reappear. For example, you may see a notification you dismissed if an X1C reports it again.
+
+## Grouping Logic
+
+Panda Touch allows you to create up to 10 groups, each of which can contain single or multiple printers.
+
+### How to add to a group
+
+- Tap `+` in the list of connected printers to open the multifunction menu.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-printer-list-add.webp').default}
+        width="80%"
+    />
+
+- Select `Add Group`.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-add-group.webp').default}
+        width="80%"
+    />
+
+- Select the printers you want to add, then check `Leader` on one printer's card. In the image below, the check mark at the bottom of a card indicates a selected printer. The check mark next to `Leader` identifies the group leader. Other printers in the group follow the group commands sent to the leader.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-printer-selection.webp').default}
+        width="80%"
+    />
+
+- Tap `Next`, enter a group name, then tap `OK`. If a group with that name already exists, enter another name and confirm again.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-name.webp').default}
+        width="80%"
+    />
+
+- The new group now appears in the printer list. Tap the group card to control the entire group. The control page displays the controls of the group leader.
+
+### Switching between printer group control and individual printer control
+
+- To control a single printer, tap its card. The title bar shows `P-<printer name>`. You can now send commands to that printer individually, even if it belongs to a group.
+- If you have just sent an individual printer a command that takes time, such as homing, a group command sent while that printer is busy may be ignored. Wait for the individual operation to finish before sending the group command.
+- To control the entire group, tap its card. The title bar shows `G-<group name>\<leader name>`. Check the group and leader names before sending a group command. The other printers in the group follow the leader.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-created.webp').default}
+    width="80%"
+/>
+
+### Precautions for printing from USB
+
+Please note the following points when attempting to print from USB.
+
+- Ensure that the file system of the USB flash drive is formatted as `FAT32`.
+- Slice the project in Bambu Studio or OrcaSlicer. To save multiple sliced plates in one file, open the menu next to the print button and choose the option to export all sliced plates. In the example below, this option is labeled `Export all sliced file`.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-export-all-plates.webp').default}
+        width="40%"
+    />
+
+- Save the exported `.3mf` file to the USB drive. Keep the following points in mind.
+
+    - Exporting only the current plate leaves the other plates out of the sliced file. To choose a plate on Panda Touch, export all plates as shown above.
+    - Use a sliced `.3mf` file, such as `13min.gcode.3mf`. Direct USB printing of files ending in `.gcode` is currently unsupported.
+    - Files can be stored in the root directory of the USB drive or in a folder. If you used a folder, open it in the file browser.
+
+- Insert the USB drive into Panda Touch and wait for it to be recognized. Tap the folder icon on the left and open `USB Flash Drive`. For a multi-plate file, switch to Thumbnail View and follow [Multi-Plate Printing](#multi-plate-printing) to choose the plate.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-usb-file-browser.webp').default}
+        width="80%"
+    />
+
+### Start printing using one printer
+
+- Select the printer in the printer list and check its name in the title bar. In the file browser, open the printer's memory card or USB drive and choose the file. For a multi-plate file, select the plate you want to print.
+- Check the file name in the print settings window. The available options depend on the printer model and connected devices.
+    - `Bed Leveling`: Select this to level the bed before printing.
+    - `Flow Calibration`: Select this to calibrate flow before printing. This option is hidden on the P1P and P1S.
+    - `Timelapse`: Choose whether to record a timelapse of this print.
+    - `Use AMS`: Panda Touch displays this option based on the connected AMS and available slots. Before printing with an AMS, check the filament assignments as described below.
+    - `Auto Power-off`: When the paired Panda PWR is online, select this to enable automatic power-off after printing.
+    - `RST Usage`: When the paired Panda PWR is online, select this to reset its recorded energy usage.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-single-print-settings.webp').default}
+        width="80%"
+    />
+
+- Make sure the `.3mf` file was sliced for the selected printer model. The example above shows only `Bed Leveling` and `Timelapse`. The options on your printer may differ.
+- If you use an AMS, check the type, color, and actual slot of each filament used on the selected plate.
+    1. In the print settings window, tap the filament card for the assignment you want to change.
+    2. Choose the slot containing the correct filament from the list. Check the updated slot number on the card. For a multicolor file, repeat this check for the other filaments.
+    3. If the file is missing project filament IDs, Panda Touch cannot create the AMS mapping. Export the sliced file again from your slicer and retry.
+- Tap `Confirm`. In the final prompt, check the printer model and AMS filaments again. Tap `Print` to submit the job or `Close` to exit.
+
+- When printing from USB, Panda Touch first uploads the file to the printer's memory card. The destination folder depends on the printer model and directory settings. Check the following before uploading.
+    1. A memory card is inserted in the printer.
+    2. The memory card has enough free space for the file.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-single-file-upload.webp').default}
+        width="80%"
+    />
+
+- Large `.3mf` files may take several minutes to transfer. Wait for the upload to finish before removing the USB drive.
+
+- After submitting the print request, Panda Touch returns to the home screen and displays the current printer's data. You can check the printer's preparation status and print progress there.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-single-print-progress.webp').default}
+        width="80%"
+    />
+
+### Group printing
+
+- This example starts a group print from a USB drive. Select the group in the printer list and check the group and leader names in the title bar. Make sure all printers in the group are connected and none is printing.
+- Insert the USB drive into Panda Touch and tap `USB Flash Drive` in the file browser. Open the folder containing your `.3mf` file and select the file. For a plate other than Plate 1, open the file in Thumbnail View.
+- Check the file name and print settings. Depending on the printer models and connected devices in the group, you may see the following options.
+    - `Bed Leveling`: Choose whether the printers should level their beds before printing.
+    - `Flow Calibration`: This option is hidden if the group contains only P1P and P1S printers.
+    - `Timelapse`: Choose whether to record a timelapse for this group print.
+    - `Use AMS`: If any printers have an AMS connected, check that the printers using an AMS have matching filaments in the same slot positions.
+    - `Auto Power-off`: If a paired Panda PWR is online in the group, you can enable automatic power-off after printing.
+    - `RST Usage`: If a paired Panda PWR is online in the group, you can reset the recorded energy usage.
+
+- A group can contain different printer models. For example, a group with an X1C, P1P, and P1S displays `Flow Calibration`. If selected, Panda Touch applies it to the X1C and skips it for the P1P and P1S. The following image shows an example of a group print settings window.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-print-settings.webp').default}
+        width="80%"
+    />
+
+- The selected group determines which printers receive the job. Check its members. To print on only one member, leave group printing, tap that printer's card, and follow [Start printing using one printer](#start-printing-using-one-printer).
+- If a member is already printing, Panda Touch displays a message that a print is in progress. Wait for that job to finish before starting the group print.
+
+- Make sure the `.3mf` file is compatible with every printer in the group. A file sliced for the leader may be unsuitable for another printer model.
+- The printers using an AMS share the filament mapping for this job. For example, if a filament is assigned to slot A2, make sure slot A2 on every printer using an AMS contains that filament.
+- Tap `Confirm`, then tap `Print` in the final prompt.
+
+- Panda Touch uploads the file from the USB drive to each printer's memory card. Check the following on every printer before uploading.
+    1. A memory card is inserted in the printer.
+    2. There is enough free space on the card for the file.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-file-upload.webp').default}
+        width="80%"
+    />
+
+- Large `.3mf` files can take several minutes to transfer to each printer. Check each printer's upload progress and wait for all transfers to finish before removing the USB drive.
+
+    <ImageView
+        src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-print-progress.webp').default}
+        width="80%"
+    />
+
+- Once printing starts, you can view the print summary on the multi-printer status page. Each printer in the group has its own card showing preparation status or print progress.
+
+### Group Printing Description
+
+When you select a group with multiple printers printing, Panda Touch displays the page below. Each card shows the file name, temperatures, print progress, and time remaining for one printer.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-multi-printer-status.webp').default}
+    width="80%"
+/>
+
+The group controls on the right of the image above perform the following actions, from top to bottom.
+
+1. Turn the chamber lights on or off for the printers in the current print list.
+2. Stop all print jobs in the current list.
+3. Pause or resume all print jobs in the current list.
+
+### Group Print Setup Delay
+
+Tap the settings icon on the left and open the `General` tab. Tap `Multi printing heat delay` to choose 1, 2, or 5 minutes.
+
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/img/panda-touch-v1-0-8-1-group-heat-delay.webp').default}
+    width="80%"
+/>
+
+This sets the maximum time to wait before sending the job to the next printer in the group. For example, with a 2-minute delay, Panda Touch ends the wait early if the current printer enters the nozzle cleaning stage. Otherwise, it proceeds to the next printer when the 2 minutes have elapsed.

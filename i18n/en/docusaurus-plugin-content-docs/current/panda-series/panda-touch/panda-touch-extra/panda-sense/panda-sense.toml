@@ -1,0 +1,692 @@
+[metadata]
+
+[[block]]
+key = "0b75683c240041e7"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 了解 Panda Sense 的规格和接口，安装温湿度传感器并在 Panda Touch 上查看读数。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Review Panda Sense specifications and connectors, install the sensor, and view temperature and humidity on Panda Touch.
+---
+'''
+
+[[block]]
+key = "1ccb72256d3023c1"
+type = "heading"
+origin = '''
+# Panda Sense
+'''
+translate = '''
+# Panda Sense
+'''
+
+[[block]]
+key = "0be2948f7a622f7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-title.webp').default}
+    width="55%"
+    class="right-image"
+/>
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "91e9962b96222ec3"
+type = "paragraph"
+origin = '''
+Panda Sense 用于测量打印机内部的温度和湿度。连接传感器后，您可以在运行 V1.0.6 或更高版本固件的 Panda Touch 上查看读数。
+'''
+translate = '''
+Panda Sense measures temperature and humidity inside the printer. Connect the sensor to view readings on Panda Touch with firmware V1.0.6 or later.
+'''
+
+[[block]]
+key = "a52f04e7fd673faa"
+type = "heading"
+origin = '''
+## 规格参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "057575cd0fdb587d"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 传感器模块 | AHT30 |
+| 连接接口 | PH2.0 4 针 |
+| 工作电压 | 3.3 V |
+| 温度检测范围 | $-40\,^\circ\mathrm{C}$ 至 $120\,^\circ\mathrm{C}$ |
+| 温度精度 | 在 $10\,^\circ\mathrm{C}$ 至 $60\,^\circ\mathrm{C}$ 范围内为 $\pm 0.5\,^\circ\mathrm{C}$ |
+| 湿度检测范围 | 0–100% RH |
+| 湿度精度 | 在 20% RH 至 80% RH 范围内为 $\pm 3\%$ |
+| 产品尺寸 | $27.98 \times 27.95 \times 11$ mm |
+| 连接线长度 | 800 mm |
+| Panda Touch 固件版本 | V1.0.6 及以上版本 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Sensor module | AHT30 |
+| Connector | 4-pin PH2.0 |
+| Operating voltage | 3.3 V |
+| Temperature range | $-40\,^\circ\mathrm{C}$ to $120\,^\circ\mathrm{C}$ |
+| Temperature accuracy | $\pm 0.5\,^\circ\mathrm{C}$ from $10\,^\circ\mathrm{C}$ to $60\,^\circ\mathrm{C}$ |
+| Humidity range | 0–100% RH |
+| Humidity accuracy | $\pm 3\%$ from 20% RH to 80% RH |
+| Dimensions | $27.98 \times 27.95 \times 11$ mm |
+| Cable length | 800 mm |
+| Panda Touch firmware | V1.0.6 or later |
+'''
+
+[[block]]
+key = "b6f6b3e7278707dc"
+type = "heading"
+origin = '''
+## 产品尺寸
+'''
+translate = '''
+## Product Dimensions
+'''
+
+[[block]]
+key = "8f86eb9ce578a761"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-dimensions.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-dimensions.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "22a93631846f434a"
+type = "heading"
+origin = '''
+## 接口
+'''
+translate = '''
+## Interface
+'''
+
+[[block]]
+key = "d10fed2d8914bf6e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-interfaces.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-interfaces.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "84648645059ab944"
+type = "heading"
+origin = '''
+## 指示灯说明
+'''
+translate = '''
+## Indicator Light Explanation
+'''
+
+[[block]]
+key = "b90f2aa9a9a24710"
+type = "paragraph"
+origin = '''
+绿色指示灯亮起时，表示设备已正常通电。
+'''
+translate = '''
+A green indicator light means the sensor is powered on.
+'''
+
+[[block]]
+key = "714a9c2a85757002"
+type = "heading"
+origin = '''
+## 安装指南
+'''
+translate = '''
+## Installation Guide
+'''
+
+[[block]]
+key = "022e94791991d935"
+type = "heading"
+origin = '''
+### 安装准备
+'''
+translate = '''
+### Before You Begin
+'''
+
+[[block]]
+key = "5d53aa1ac4d55956"
+type = "paragraph"
+origin = '''
+准备下图所示的部件。请提前从 [bigtreetech/PandaSense](https://github.com/bigtreetech/PandaSense) 仓库的 [Print_Files 目录](https://github.com/bigtreetech/PandaSense/tree/master/Print_Files) 下载并打印安装支架。
+'''
+translate = '''
+Gather the parts shown below. Download the mounting bracket from the [Print_Files folder](https://github.com/bigtreetech/PandaSense/tree/master/Print_Files) in [bigtreetech/PandaSense](https://github.com/bigtreetech/PandaSense) and print it before assembly.
+'''
+
+[[block]]
+key = "9aa5ec330bc8f885"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-installation-parts.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-installation-parts.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "9d9cd90a55a6e1cf"
+type = "admonition"
+composite = true
+origin = '''
+:::tip
+
+{{9d9cd90a55a6e1cf-1dc2e5919f9d842d}}
+
+:::
+'''
+translate = '''
+:::tip
+
+{{9d9cd90a55a6e1cf-1dc2e5919f9d842d}}
+
+:::
+'''
+
+[[block]]
+key = "9d9cd90a55a6e1cf-1dc2e5919f9d842d"
+type = "paragraph"
+origin = '''
+请确认 Panda Touch 的固件版本为 V1.0.6 或更高版本。先将 Panda Sense 磁吸固定在打印机内部，再布置连接线。
+'''
+translate = '''
+Check that Panda Touch is running firmware V1.0.6 or later. Attach Panda Sense magnetically inside the printer, then route the cable.
+'''
+
+[[block]]
+key = "b647eea88d1c282f"
+type = "heading"
+origin = '''
+### 安装步骤
+'''
+translate = '''
+### Installation Steps
+'''
+
+[[block]]
+key = "37ed404cce71745c"
+type = "list"
+composite = true
+origin = '''
+{{37ed404cce71745c-966bc27dad266b37}}
+
+{{37ed404cce71745c-77af81d30d73072f}}
+
+{{37ed404cce71745c-d037b939fc0a29ca}}
+
+{{37ed404cce71745c-6d3b6a0639897283}}
+
+{{37ed404cce71745c-8bcbb61c8a2269d3}}
+'''
+translate = '''
+{{37ed404cce71745c-966bc27dad266b37}}
+
+{{37ed404cce71745c-77af81d30d73072f}}
+
+{{37ed404cce71745c-d037b939fc0a29ca}}
+
+{{37ed404cce71745c-6d3b6a0639897283}}
+
+{{37ed404cce71745c-8bcbb61c8a2269d3}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-966bc27dad266b37"
+type = "listItem"
+composite = true
+origin = '''
+1. {{37ed404cce71745c-966bc27dad266b37-264c73d049ebf402}}
+
+    {{37ed404cce71745c-966bc27dad266b37-e2776f77a4d2095c}}
+'''
+translate = '''
+1. {{37ed404cce71745c-966bc27dad266b37-264c73d049ebf402}}
+
+    {{37ed404cce71745c-966bc27dad266b37-e2776f77a4d2095c}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-966bc27dad266b37-264c73d049ebf402"
+type = "paragraph"
+origin = '''
+使用电烙铁将热熔螺母嵌入打印好的支架。
+'''
+translate = '''
+Use a soldering iron to seat the heat-set insert in the printed bracket.
+'''
+
+[[block]]
+key = "37ed404cce71745c-966bc27dad266b37-e2776f77a4d2095c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-insert-nut.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-insert-nut.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "37ed404cce71745c-77af81d30d73072f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{37ed404cce71745c-77af81d30d73072f-96236a7c73a274af}}
+
+    {{37ed404cce71745c-77af81d30d73072f-3b5870b45a2a12ba}}
+'''
+translate = '''
+2. {{37ed404cce71745c-77af81d30d73072f-96236a7c73a274af}}
+
+    {{37ed404cce71745c-77af81d30d73072f-3b5870b45a2a12ba}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-77af81d30d73072f-96236a7c73a274af"
+type = "paragraph"
+origin = '''
+再嵌入两颗热熔螺母，用 M3 x 5 圆头螺钉将 Panda Sense Dock 固定到支架上。
+'''
+translate = '''
+Install two more heat-set inserts. Use M3 x 5 round-head screws to fasten the Panda Sense Dock to the bracket.
+'''
+
+[[block]]
+key = "37ed404cce71745c-77af81d30d73072f-3b5870b45a2a12ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-mount-dock.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-mount-dock.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "37ed404cce71745c-d037b939fc0a29ca"
+type = "listItem"
+composite = true
+origin = '''
+3. {{37ed404cce71745c-d037b939fc0a29ca-48538c778c65b0a3}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-7298d3de0cdce31a}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-51f0a2811241910d}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-5c1e809e188a0709}}
+'''
+translate = '''
+3. {{37ed404cce71745c-d037b939fc0a29ca-48538c778c65b0a3}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-7298d3de0cdce31a}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-51f0a2811241910d}}
+
+    {{37ed404cce71745c-d037b939fc0a29ca-5c1e809e188a0709}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-d037b939fc0a29ca-48538c778c65b0a3"
+type = "paragraph"
+origin = '''
+将装有 Panda Sense Dock 的支架固定到 Panda Touch USB Dock 上。
+'''
+translate = '''
+Secure the assembled bracket to the Panda Touch USB Dock.
+'''
+
+[[block]]
+key = "37ed404cce71745c-d037b939fc0a29ca-7298d3de0cdce31a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-attach-bracket.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-attach-bracket.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "37ed404cce71745c-d037b939fc0a29ca-51f0a2811241910d"
+type = "paragraph"
+origin = '''
+对照下图检查支架的安装方向。
+'''
+translate = '''
+Check the orientation of the bracket against the image below.
+'''
+
+[[block]]
+key = "37ed404cce71745c-d037b939fc0a29ca-5c1e809e188a0709"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-assembled-dock.webp').default}
+    width="55%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-assembled-dock.webp').default}
+    width="55%"
+/>
+'''
+
+[[block]]
+key = "37ed404cce71745c-6d3b6a0639897283"
+type = "listItem"
+composite = true
+origin = '''
+4. {{37ed404cce71745c-6d3b6a0639897283-4054796e21c69fee}}
+
+    {{37ed404cce71745c-6d3b6a0639897283-6bffcda51f290c0b}}
+'''
+translate = '''
+4. {{37ed404cce71745c-6d3b6a0639897283-4054796e21c69fee}}
+
+    {{37ed404cce71745c-6d3b6a0639897283-6bffcda51f290c0b}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-6d3b6a0639897283-4054796e21c69fee"
+type = "paragraph"
+origin = '''
+将 Panda Sense Touch 安装到 Panda Touch 背面的 I2C 接口上。
+'''
+translate = '''
+Fit the Panda Sense Touch adapter to the I2C port on the back of Panda Touch.
+'''
+
+[[block]]
+key = "37ed404cce71745c-6d3b6a0639897283-6bffcda51f290c0b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-i2c-adapter.webp').default}
+    width="80%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-i2c-adapter.webp').default}
+    width="80%"
+/>
+'''
+
+[[block]]
+key = "37ed404cce71745c-8bcbb61c8a2269d3"
+type = "listItem"
+composite = true
+origin = '''
+5. {{37ed404cce71745c-8bcbb61c8a2269d3-761914ecab70c32b}}
+
+    {{37ed404cce71745c-8bcbb61c8a2269d3-ac705c2d77a42806}}
+'''
+translate = '''
+5. {{37ed404cce71745c-8bcbb61c8a2269d3-761914ecab70c32b}}
+
+    {{37ed404cce71745c-8bcbb61c8a2269d3-ac705c2d77a42806}}
+'''
+
+[[block]]
+key = "37ed404cce71745c-8bcbb61c8a2269d3-761914ecab70c32b"
+type = "paragraph"
+origin = '''
+将连接线插入 Panda Sense Dock 的接口，再将 Panda Touch 吸附到 Panda Touch USB Dock 上。此时 Panda Sense 即可工作。
+'''
+translate = '''
+Plug the cable into the Panda Sense Dock and place Panda Touch on the magnetic Panda Touch USB Dock. Panda Sense is now ready to use.
+'''
+
+[[block]]
+key = "37ed404cce71745c-8bcbb61c8a2269d3-ac705c2d77a42806"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-cable-connection.webp').default}
+    width="70%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-cable-connection.webp').default}
+    width="70%"
+/>
+'''
+
+[[block]]
+key = "dadd3e45c0cedf3b"
+type = "heading"
+origin = '''
+### 查看温度和湿度
+'''
+translate = '''
+### Viewing Temperature and Humidity
+'''
+
+[[block]]
+key = "7f88080adec42af5"
+type = "paragraph"
+origin = '''
+您可以在 Panda Touch 主页和温度与轴移动页面查看读数。下图分别展示打印机空闲时和打印中的主页，以及温度与轴移动页面。
+'''
+translate = '''
+You can check the readings on the Panda Touch home screen and the temperature and axis movement screen. The images below show the home screen while idle, the home screen during printing, and the temperature and axis movement screen.
+'''
+
+[[block]]
+key = "54a878a9ed555053"
+type = "list"
+composite = true
+origin = '''
+{{54a878a9ed555053-9fb0614319430514}}
+
+{{54a878a9ed555053-d4bb0222f0523475}}
+
+{{54a878a9ed555053-8191f9682324af92}}
+'''
+translate = '''
+{{54a878a9ed555053-9fb0614319430514}}
+
+{{54a878a9ed555053-d4bb0222f0523475}}
+
+{{54a878a9ed555053-8191f9682324af92}}
+'''
+
+[[block]]
+key = "54a878a9ed555053-9fb0614319430514"
+type = "listItem"
+composite = true
+origin = '''
+- {{54a878a9ed555053-9fb0614319430514-d4d32560c7f3e2f3}}
+
+    {{54a878a9ed555053-9fb0614319430514-751de7a3e76bb1dc}}
+'''
+translate = '''
+- {{54a878a9ed555053-9fb0614319430514-d4d32560c7f3e2f3}}
+
+    {{54a878a9ed555053-9fb0614319430514-751de7a3e76bb1dc}}
+'''
+
+[[block]]
+key = "54a878a9ed555053-9fb0614319430514-d4d32560c7f3e2f3"
+type = "paragraph"
+origin = '''
+打印机空闲时
+'''
+translate = '''
+Printer idle
+'''
+
+[[block]]
+key = "54a878a9ed555053-9fb0614319430514-751de7a3e76bb1dc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-idle-readings.webp').default}
+    width="70%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-idle-readings.webp').default}
+    width="70%"
+/>
+'''
+
+[[block]]
+key = "54a878a9ed555053-d4bb0222f0523475"
+type = "listItem"
+composite = true
+origin = '''
+- {{54a878a9ed555053-d4bb0222f0523475-5d6939f9954fe87e}}
+
+    {{54a878a9ed555053-d4bb0222f0523475-66db8f807b457695}}
+'''
+translate = '''
+- {{54a878a9ed555053-d4bb0222f0523475-5d6939f9954fe87e}}
+
+    {{54a878a9ed555053-d4bb0222f0523475-66db8f807b457695}}
+'''
+
+[[block]]
+key = "54a878a9ed555053-d4bb0222f0523475-5d6939f9954fe87e"
+type = "paragraph"
+origin = '''
+打印过程中
+'''
+translate = '''
+Print in progress
+'''
+
+[[block]]
+key = "54a878a9ed555053-d4bb0222f0523475-66db8f807b457695"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-printing-readings.webp').default}
+    width="70%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-printing-readings.webp').default}
+    width="70%"
+/>
+'''
+
+[[block]]
+key = "54a878a9ed555053-8191f9682324af92"
+type = "listItem"
+composite = true
+origin = '''
+- {{54a878a9ed555053-8191f9682324af92-3556782551adc972}}
+
+    {{54a878a9ed555053-8191f9682324af92-79e4d9f40b023409}}
+'''
+translate = '''
+- {{54a878a9ed555053-8191f9682324af92-3556782551adc972}}
+
+    {{54a878a9ed555053-8191f9682324af92-79e4d9f40b023409}}
+'''
+
+[[block]]
+key = "54a878a9ed555053-8191f9682324af92-3556782551adc972"
+type = "paragraph"
+origin = '''
+温度与轴移动页面
+'''
+translate = '''
+Temperature and axis movement screen
+'''
+
+[[block]]
+key = "54a878a9ed555053-8191f9682324af92-79e4d9f40b023409"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/panda-sense-temperature-readings.webp').default}
+    width="70%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/panda-series/panda-touch/panda-touch-extra/panda-sense/img/panda-sense-temperature-readings.webp').default}
+    width="70%"
+/>
+'''

@@ -1,0 +1,128 @@
+---
+sidebar_position: 2
+description: 核对 Panda Touch 包装清单，安装磁性充电座，连接电源并选择供电模式。
+---
+
+# Panda Touch 硬件
+
+:::info[Panda Touch CAD 文件]
+
+您可以从 GitHub 仓库 [bigtreetech/PandaTouch](https://github.com/bigtreetech/PandaTouch) 的 [3D 目录](https://github.com/bigtreetech/PandaTouch/tree/master/3D) 下载 CAD 文件。
+
+:::
+
+## 装配说明
+
+### 概述
+
+<ImageView
+    src={require('./img/panda-touch-rear-panel.webp').default}
+    width="70%"
+/>
+
+:::tip
+
+取下屏幕使用时，请将背面的开关拨至电池供电位置。如果经常开关打印机，建议使用 `DC 5V`，让磁性充电座直接供电。拨至 `OFF` 可关闭 Panda Touch。
+
+:::
+
+### 充电座
+
+<ImageView
+    src={require('./img/panda-touch-charging-dock.webp').default}
+    width="70%"
+/>
+
+:::tip
+
+充电座的电源输入接口具有热插拔保护，支持带电插拔电源线。
+
+:::
+
+### 包装清单
+
+| 部件 | 数量 | 示意图 |
+| --- | --- | --- |
+| Panda Touch | 1 | <ImageView src={require('./img/panda-touch-package-display.webp').default} width="45%" /> |
+| 安装支架 | 1 | <ImageView src={require('./img/panda-touch-package-bracket.webp').default} width="45%" /> |
+| 磁性充电座 | 1 | <ImageView src={require('./img/panda-touch-package-charging-dock.webp').default} width="45%" /> |
+| USB-C 充电线 | 1 | <ImageView src={require('./img/panda-touch-package-usb-c-cable.webp').default} width="45%" /> |
+| M3 x 6 螺钉和内六角扳手 | 螺钉 4 颗，扳手 1 把 | <ImageView src={require('./img/panda-touch-package-mounting-hardware.webp').default} width="45%" /> |
+| BTT 小鸭 | 1 | <ImageView src={require('./img/panda-touch-package-duck.webp').default} width="45%" /> |
+
+### 安装 Panda Touch {/* #安装panda-touch */}
+
+1. 使用内六角扳手和两颗 M3 x 6 沉头螺钉，将充电座固定到安装支架上。
+
+    <ImageView
+        src={require('./img/panda-touch-mount-bracket.webp').default}
+        width="55%"
+    />
+
+2. 撕下安装支架底部的保护膜。
+
+    <ImageView
+        src={require('./img/panda-touch-remove-backing.webp').default}
+        width="55%"
+    />
+
+3. 清洁打印机的安装表面，去除油污。将支架对准打印机原装屏幕的中央，按紧支架，使胶面完全贴合。等待 12 小时，让支架粘牢。
+
+    <ImageView
+        src={require('./img/panda-touch-attach-bracket.webp').default}
+        width="55%"
+    />
+
+4. 将 Panda Touch 吸附到磁性充电座上。
+
+    <ImageView
+        src={require('./img/panda-touch-attach-display.webp').default}
+        width="55%"
+    />
+
+### 接线和电源连接
+
+1. 取下打印机 USB 接口处的泡沫保护块，露出接口。
+
+    <ImageView
+        src={require('./img/panda-touch-expose-usb-port.webp').default}
+        width="55%"
+    />
+
+2. 将充电线穿过打印机右侧的孔，把 USB-C 插头插入充电座的电源输入接口。
+
+    <ImageView
+        src={require('./img/panda-touch-route-cable.webp').default}
+        width="55%"
+    />
+
+3. 将 USB-A 插头插入打印机的 USB 接口，按图将充电线卡入线夹。
+
+    <ImageView
+        src={require('./img/panda-touch-secure-cable.webp').default}
+        width="65%"
+    />
+
+    :::warning
+
+    请确认充电线已完全卡入线夹，以免工具头归位时勾住线缆。
+
+    :::
+
+4. 根据使用方式选择背面电源开关的位置。
+
+    <ImageView
+        src={require('./img/panda-touch-power-switch.webp').default}
+        width="65%"
+    />
+
+    - **关闭** 拨至 `OFF` 后，Panda Touch 关机。充电座接通电源时，电池仍会充电。
+    - **电池供电** 如果不经常开关打印机，可选择此模式。在充电座上时，USB 同时供电和充电。取下后由电池供电，最长可使用 30 分钟。放回充电座后，USB 恢复供电和充电。Panda Touch 没有电池电量指示灯，适合短时间离座使用。
+    - **直流供电** 如果经常开关打印机，建议选择 `DC 5V`，减少电池的充放电次数。USB 直接供电，同时为电池充电。取下屏幕后，Panda Touch 会关机，无需消耗电池电量。要继续使用，请将开关拨至电池供电位置。
+
+5. 确认 Panda Touch 已开机，按屏幕提示完成[首次连接](./panda-touch-firmware.mdx#首次连接指南)。
+
+    <ImageView
+        src={require('./img/panda-touch-power-on.webp').default}
+        width="55%"
+    />

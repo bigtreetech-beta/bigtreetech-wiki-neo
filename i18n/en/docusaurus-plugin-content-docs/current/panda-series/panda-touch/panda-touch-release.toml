@@ -1,0 +1,1963 @@
+[metadata]
+
+[[block]]
+key = "cfeb8bf8def07e36"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 4
+description: 下载并升级 Panda Touch 固件，查看各版本的新增功能和修复记录。
+---
+'''
+translate = '''
+---
+sidebar_position: 4
+description: Download and update Panda Touch firmware and review the features and fixes in each release.
+---
+'''
+
+[[block]]
+key = "b596f135be4bd003"
+type = "heading"
+origin = '''
+# Panda Touch 固件发布记录
+'''
+translate = '''
+# Panda Touch Firmware Release History
+'''
+
+[[block]]
+key = "6f45560a0882263c"
+type = "heading"
+origin = '''
+## 固件升级（OTA） {/* #ota */}
+'''
+translate = '''
+## Firmware Update (OTA) {/* #ota */}
+'''
+
+[[block]]
+key = "b81b26155642ff1a"
+type = "heading"
+origin = '''
+### 下载升级文件
+'''
+translate = '''
+### Download the Update Files
+'''
+
+[[block]]
+key = "5da536356a375124"
+type = "paragraph"
+origin = '''
+在 [V1.0.8.1 发布页](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1) 展开 `Assets`，下载同一版本的以下两个文件。
+'''
+translate = '''
+Expand `Assets` on the [V1.0.8.1 release page](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1) and download both files from the same release.
+'''
+
+[[block]]
+key = "5709702884e7a463"
+type = "list"
+composite = true
+origin = '''
+{{5709702884e7a463-e433b1756ca289d9}}
+{{5709702884e7a463-088a1afea495ebce}}
+'''
+translate = '''
+{{5709702884e7a463-e433b1756ca289d9}}
+{{5709702884e7a463-088a1afea495ebce}}
+'''
+
+[[block]]
+key = "5709702884e7a463-e433b1756ca289d9"
+type = "listItem"
+composite = true
+origin = '''
+- {{5709702884e7a463-e433b1756ca289d9-d8bf082f2154e731}}
+'''
+translate = '''
+- {{5709702884e7a463-e433b1756ca289d9-d8bf082f2154e731}}
+'''
+
+[[block]]
+key = "5709702884e7a463-e433b1756ca289d9-d8bf082f2154e731"
+type = "paragraph"
+origin = '''
+**固件** 下载 `panda_touch-v1.0.8.1.bin`。
+'''
+translate = '''
+**Firmware** Download `panda_touch-v1.0.8.1.bin`.
+'''
+
+[[block]]
+key = "5709702884e7a463-088a1afea495ebce"
+type = "listItem"
+composite = true
+origin = '''
+- {{5709702884e7a463-088a1afea495ebce-7d0047138470b95e}}
+'''
+translate = '''
+- {{5709702884e7a463-088a1afea495ebce-7d0047138470b95e}}
+'''
+
+[[block]]
+key = "5709702884e7a463-088a1afea495ebce-7d0047138470b95e"
+type = "paragraph"
+origin = '''
+**界面资源** 选择一个 `.img` 文件。例如，简体中文使用 `zh-CN.img`，美式英语使用 `en-US.img`。语言文件已包含基础图形和字体，无需再安装默认的 `.img` 文件。
+'''
+translate = '''
+**Interface resources** Choose one `.img` file. For example, use `zh-CN.img` for Simplified Chinese or `en-US.img` for US English. Each language image includes the base graphics and fonts, so you do not need to install the default `.img` as well.
+'''
+
+[[block]]
+key = "e8e7dc9a1b3d5661"
+type = "paragraph"
+origin = '''
+`Source code` 压缩包不能用于升级。打印屏保的外置字体包也不属于本次升级文件。
+'''
+translate = '''
+The `Source code` archives cannot be installed as firmware. External font packages for the printing screensaver are separate from these update files.
+'''
+
+[[block]]
+key = "125e52bb99d947d2"
+type = "heading"
+origin = '''
+### 安装并验证
+'''
+translate = '''
+### Install and Verify
+'''
+
+[[block]]
+key = "b63a12b9ff0dce21"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{b63a12b9ff0dce21-eb0bcca2e70caf77}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{b63a12b9ff0dce21-eb0bcca2e70caf77}}
+
+:::
+'''
+
+[[block]]
+key = "b63a12b9ff0dce21-eb0bcca2e70caf77"
+type = "paragraph"
+origin = '''
+请在打印结束后再升级。保持 Panda Touch 供电和网络连接稳定，文件写入期间请勿断电或手动重启。
+'''
+translate = '''
+Wait until printing has finished. Keep Panda Touch connected to a stable power supply and network. Do not disconnect power or restart the device manually while it is writing either file.
+'''
+
+[[block]]
+key = "8c0676bdb958909c"
+type = "list"
+composite = true
+origin = '''
+{{8c0676bdb958909c-ac5fa02d215ef757}}
+{{8c0676bdb958909c-fd37c3491ad322a0}}
+{{8c0676bdb958909c-34a3f9c3b82e2a8f}}
+{{8c0676bdb958909c-6a57ea5b89f5ccce}}
+'''
+translate = '''
+{{8c0676bdb958909c-ac5fa02d215ef757}}
+{{8c0676bdb958909c-fd37c3491ad322a0}}
+{{8c0676bdb958909c-34a3f9c3b82e2a8f}}
+{{8c0676bdb958909c-6a57ea5b89f5ccce}}
+'''
+
+[[block]]
+key = "8c0676bdb958909c-ac5fa02d215ef757"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8c0676bdb958909c-ac5fa02d215ef757-e26b08bdb212fde5}}
+'''
+translate = '''
+1. {{8c0676bdb958909c-ac5fa02d215ef757-e26b08bdb212fde5}}
+'''
+
+[[block]]
+key = "8c0676bdb958909c-ac5fa02d215ef757-e26b08bdb212fde5"
+type = "paragraph"
+origin = '''
+将电脑或手机与 Panda Touch 连接到同一局域网。在 Panda Touch 的 `设置 → 网络` 中查看 Panda Touch 的 IP 地址。
+'''
+translate = '''
+Connect your computer or phone to the same local network as Panda Touch. On Panda Touch, open `Settings → Network` and find the IP address of the display itself.
+'''
+
+[[block]]
+key = "8c0676bdb958909c-fd37c3491ad322a0"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8c0676bdb958909c-fd37c3491ad322a0-0f004929d1a61c00}}
+'''
+translate = '''
+2. {{8c0676bdb958909c-fd37c3491ad322a0-0f004929d1a61c00}}
+'''
+
+[[block]]
+key = "8c0676bdb958909c-fd37c3491ad322a0-0f004929d1a61c00"
+type = "paragraph"
+origin = '''
+在浏览器中打开该 IP 地址，点击 `Update FW`，再点击 `Choose File`，选择下载的 `.bin` 文件。等待升级完成，Panda Touch 会自动重启。
+'''
+translate = '''
+Open that IP address in a browser. Select `Update FW`, then `Choose File` and select the downloaded `.bin` file. Wait for Panda Touch to finish the update and restart automatically.
+'''
+
+[[block]]
+key = "8c0676bdb958909c-34a3f9c3b82e2a8f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8c0676bdb958909c-34a3f9c3b82e2a8f-50d201eae2999b8b}}
+'''
+translate = '''
+3. {{8c0676bdb958909c-34a3f9c3b82e2a8f-50d201eae2999b8b}}
+'''
+
+[[block]]
+key = "8c0676bdb958909c-34a3f9c3b82e2a8f-50d201eae2999b8b"
+type = "paragraph"
+origin = '''
+重新打开 Panda Touch 的网页，点击 `Update File`，再点击 `Choose File`，选择同一版本的 `.img` 文件。等待设备再次自动重启。
+'''
+translate = '''
+Reopen the Panda Touch web interface. Select `Update File`, then `Choose File` and select the `.img` file from the same release. Wait for the device to restart again.
+'''
+
+[[block]]
+key = "8c0676bdb958909c-6a57ea5b89f5ccce"
+type = "listItem"
+composite = true
+origin = '''
+4. {{8c0676bdb958909c-6a57ea5b89f5ccce-2146ae19f6fa6223}}
+'''
+translate = '''
+4. {{8c0676bdb958909c-6a57ea5b89f5ccce-2146ae19f6fa6223}}
+'''
+
+[[block]]
+key = "8c0676bdb958909c-6a57ea5b89f5ccce-2146ae19f6fa6223"
+type = "paragraph"
+origin = '''
+在 `设置 → 通用` 中确认固件版本为 V1.0.8.1，并检查所选语言的文字和图标是否显示正常。
+'''
+translate = '''
+In `Settings → General`, confirm that the firmware version is V1.0.8.1. Check that text and icons display correctly in the selected language.
+'''
+
+[[block]]
+key = "b52343ab894f4864"
+type = "paragraph"
+origin = '''
+如果屏幕显示 `OTA is not finished yet`，请按第 3 步上传配套的 `.img` 文件。若重启后网页无法打开，请核对屏幕当前显示的 IP 地址。
+'''
+translate = '''
+If the display shows `OTA is not finished yet`, follow step 3 to upload the matching `.img` file. If the page does not open after a restart, check the current IP address on the display.
+'''
+
+[[block]]
+key = "68c8845911407dd1"
+type = "heading"
+origin = '''
+## 版本记录
+'''
+translate = '''
+## Version History
+'''
+
+[[block]]
+key = "fffd458037e266ee"
+type = "heading"
+origin = '''
+### [V1.0.8.1](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1)
+'''
+translate = '''
+### [V1.0.8.1](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1)
+'''
+
+[[block]]
+key = "2cf6c35cc23e9181"
+type = "heading"
+origin = '''
+#### 新增功能
+'''
+translate = '''
+#### New Features
+'''
+
+[[block]]
+key = "bf928377b5824110"
+type = "list"
+composite = true
+origin = '''
+{{bf928377b5824110-b14a9d5fc612eea9}}
+{{bf928377b5824110-ab3bc12f6a20d25c}}
+{{bf928377b5824110-1d8e251e104ead40}}
+{{bf928377b5824110-9f56213b72c8a6f1}}
+{{bf928377b5824110-3864a5cd64d5b78f}}
+{{bf928377b5824110-bf4e1a56dd25dc05}}
+'''
+translate = '''
+{{bf928377b5824110-b14a9d5fc612eea9}}
+{{bf928377b5824110-ab3bc12f6a20d25c}}
+{{bf928377b5824110-1d8e251e104ead40}}
+{{bf928377b5824110-9f56213b72c8a6f1}}
+{{bf928377b5824110-3864a5cd64d5b78f}}
+{{bf928377b5824110-bf4e1a56dd25dc05}}
+'''
+
+[[block]]
+key = "bf928377b5824110-b14a9d5fc612eea9"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-b14a9d5fc612eea9-d16a791deb119dd5}}
+'''
+translate = '''
+- {{bf928377b5824110-b14a9d5fc612eea9-d16a791deb119dd5}}
+'''
+
+[[block]]
+key = "bf928377b5824110-b14a9d5fc612eea9-d16a791deb119dd5"
+type = "paragraph"
+origin = '''
+**A2L 局域网连接** 新增 A2L 局域网连接支持，修复序列号较长时无法连接的问题，完善型号识别和耗材状态显示。
+'''
+translate = '''
+**A2L LAN Connection** Added support for A2L printers in LAN mode, fixed connection failures with longer serial numbers, and improved model identification and filament status displays.
+'''
+
+[[block]]
+key = "bf928377b5824110-ab3bc12f6a20d25c"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-ab3bc12f6a20d25c-bb7fe71c8a10fb1a}}
+'''
+translate = '''
+- {{bf928377b5824110-ab3bc12f6a20d25c-bb7fe71c8a10fb1a}}
+'''
+
+[[block]]
+key = "bf928377b5824110-ab3bc12f6a20d25c-bb7fe71c8a10fb1a"
+type = "paragraph"
+origin = '''
+**局域网零件跳过** 支持在局域网模式下从主页选择并跳过零件，跳过状态和数量随打印机反馈更新。
+'''
+translate = '''
+**Object Skipping in LAN Mode** Added support for selecting and skipping objects from the home screen in LAN mode. The skipped objects and their count update based on printer feedback.
+'''
+
+[[block]]
+key = "bf928377b5824110-1d8e251e104ead40"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-1d8e251e104ead40-ae9725aa40a28aba}}
+'''
+translate = '''
+- {{bf928377b5824110-1d8e251e104ead40-ae9725aa40a28aba}}
+'''
+
+[[block]]
+key = "bf928377b5824110-1d8e251e104ead40-ae9725aa40a28aba"
+type = "paragraph"
+origin = '''
+**多盘打印** 在缩略图模式下打开打印机存储卡或 U 盘中的多盘切片文件，可选择需要打印的盘，并确认对应的耗材映射和打印参数。详见[多盘打印](./panda-touch-firmware.mdx#多盘打印)。
+'''
+translate = '''
+**Multi-Plate Printing** Open a sliced multi-plate file from the printer's memory card or a USB drive in Thumbnail View. Select a plate to print, then confirm its filament mapping and print settings. See [Multi-Plate Printing](./panda-touch-firmware.mdx#multi-plate-printing).
+'''
+
+[[block]]
+key = "bf928377b5824110-9f56213b72c8a6f1"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-9f56213b72c8a6f1-b3af3e67bc610b5d}}
+'''
+translate = '''
+- {{bf928377b5824110-9f56213b72c8a6f1-b3af3e67bc610b5d}}
+'''
+
+[[block]]
+key = "bf928377b5824110-9f56213b72c8a6f1-b3af3e67bc610b5d"
+type = "paragraph"
+origin = '''
+**耗材余量显示** 打印机开启余量估算并提供有效的 RFID 耗材余量数据时，在料盘下方显示余量百分比。无有效数据时隐藏该百分比。
+'''
+translate = '''
+**Remaining Filament** A percentage appears below the spool when remaining filament estimation is enabled on the printer and the printer reports valid data for RFID-equipped filament. The percentage is hidden when no valid data is available.
+'''
+
+[[block]]
+key = "bf928377b5824110-3864a5cd64d5b78f"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-3864a5cd64d5b78f-8605ddb03ba58a85}}
+'''
+translate = '''
+- {{bf928377b5824110-3864a5cd64d5b78f-8605ddb03ba58a85}}
+'''
+
+[[block]]
+key = "bf928377b5824110-3864a5cd64d5b78f-8605ddb03ba58a85"
+type = "paragraph"
+origin = '''
+**U 盘缓存** 支持将打印机存储卡中的缩略图缓存到 U 盘，同时保存盘号和耗材信息，缩短再次浏览文件和选盘时的等待时间。还可缓存局域网零件跳过所需的图片和零件信息。
+'''
+translate = '''
+**USB Drive Caching** Panda Touch can cache thumbnails, plate numbers, and filament data from the printer's memory card on a USB drive to speed up subsequent browsing and plate selection. It can also cache the images and object data needed for object skipping in LAN mode.
+'''
+
+[[block]]
+key = "bf928377b5824110-bf4e1a56dd25dc05"
+type = "listItem"
+composite = true
+origin = '''
+- {{bf928377b5824110-bf4e1a56dd25dc05-196c597e47ebda99}}
+'''
+translate = '''
+- {{bf928377b5824110-bf4e1a56dd25dc05-196c597e47ebda99}}
+'''
+
+[[block]]
+key = "bf928377b5824110-bf4e1a56dd25dc05-196c597e47ebda99"
+type = "paragraph"
+origin = '''
+**Panda PWR V2 联动** 可在 Panda Touch 上查看电压和电流，以及功率和用电量。还可控制交流电源及 USB-A 和 USB-C 输出。详见[通过 Panda Touch 控制](../module/panda-pwr-v2/panda-pwr-v2.mdx#通过-panda-touch-控制)。
+'''
+translate = '''
+**Panda PWR V2 Integration** Added support for viewing voltage, current, power, and energy use on Panda Touch and controlling the AC, USB-A, and USB-C outputs. See [Control with Panda Touch](../module/panda-pwr-v2/panda-pwr-v2.mdx#control-with-panda-touch).
+'''
+
+[[block]]
+key = "699fba7ea7b3e874"
+type = "heading"
+origin = '''
+#### Bug 修复 {/* #bug修复 */}
+'''
+translate = '''
+#### Bug Fixes
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016"
+type = "list"
+composite = true
+origin = '''
+{{e1a0ae9eb205f016-93c4f77e11beb8f4}}
+{{e1a0ae9eb205f016-42ad37a2e02f8c72}}
+{{e1a0ae9eb205f016-9f82d9fc2921abf4}}
+{{e1a0ae9eb205f016-053d61000723d9f7}}
+{{e1a0ae9eb205f016-43b9a79a4c70531c}}
+{{e1a0ae9eb205f016-c8a00777be5732bc}}
+{{e1a0ae9eb205f016-acdad3e90e687bd5}}
+{{e1a0ae9eb205f016-8b80e53cb978dc75}}
+{{e1a0ae9eb205f016-b76dd3a828ef8445}}
+{{e1a0ae9eb205f016-eed6c8daae09f77a}}
+'''
+translate = '''
+{{e1a0ae9eb205f016-93c4f77e11beb8f4}}
+{{e1a0ae9eb205f016-42ad37a2e02f8c72}}
+{{e1a0ae9eb205f016-9f82d9fc2921abf4}}
+{{e1a0ae9eb205f016-053d61000723d9f7}}
+{{e1a0ae9eb205f016-43b9a79a4c70531c}}
+{{e1a0ae9eb205f016-c8a00777be5732bc}}
+{{e1a0ae9eb205f016-acdad3e90e687bd5}}
+{{e1a0ae9eb205f016-8b80e53cb978dc75}}
+{{e1a0ae9eb205f016-b76dd3a828ef8445}}
+{{e1a0ae9eb205f016-eed6c8daae09f77a}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-93c4f77e11beb8f4"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-93c4f77e11beb8f4-a40c9e7152591700}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-93c4f77e11beb8f4-a40c9e7152591700}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-93c4f77e11beb8f4-a40c9e7152591700"
+type = "paragraph"
+origin = '''
+**AMS 识别与进料** 修复 AMS 设备和槽位识别错误，以及 AMS Lite 和 H2 系列当前进料位置显示异常的问题。耗材信息重新读取完成后，加载提示会正常消失。
+'''
+translate = '''
+**AMS Detection and Filament Loading** Fixed incorrect AMS unit and slot identification, incorrect active slot indicators on AMS Lite and H2 series printers, and a loading indicator that remained visible after filament data was reread.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-42ad37a2e02f8c72"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-42ad37a2e02f8c72-fdf39a574d102816}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-42ad37a2e02f8c72-fdf39a574d102816}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-42ad37a2e02f8c72-fdf39a574d102816"
+type = "paragraph"
+origin = '''
+**空槽与未知耗材** 修复未知耗材显示为空槽的问题，清除空槽残留的耗材信息，并使大小料盘的显示保持一致。已连接但未装入耗材的 AMS 也能正常显示。
+'''
+translate = '''
+**Empty Slots and Unknown Filament** Fixed unknown filament appearing as an empty slot, old filament details remaining in empty slots, and inconsistent large and small spool views. Connected AMS units with no filament now display correctly.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-9f82d9fc2921abf4"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-9f82d9fc2921abf4-e3b8e3d041a12dbf}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-9f82d9fc2921abf4-e3b8e3d041a12dbf}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-9f82d9fc2921abf4-e3b8e3d041a12dbf"
+type = "paragraph"
+origin = '''
+**多色和多盘耗材映射** 修复多色文件和多盘文件的耗材映射错误，确保打印时使用所选盘对应的耗材和 AMS 槽位。
+'''
+translate = '''
+**Filament Mapping for Multi-Color and Multi-Plate Files** Fixed mapping errors in multi-color and multi-plate files so each print uses the filaments and AMS slots for the selected plate.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-053d61000723d9f7"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-053d61000723d9f7-3eece96fb6e01ebc}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-053d61000723d9f7-3eece96fb6e01ebc}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-053d61000723d9f7-3eece96fb6e01ebc"
+type = "paragraph"
+origin = '''
+**再次打印** 修复从打印历史或主页再次打印时，盘号及 AMS 或外挂料盘映射未完整恢复导致的换料报错。
+'''
+translate = '''
+**Reprinting** Fixed filament change errors when reprinting from Print History or the home screen. Panda Touch now restores the plate number and the mappings for the AMS or external spool.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-43b9a79a4c70531c"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-43b9a79a4c70531c-45f5d7a49731369a}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-43b9a79a4c70531c-45f5d7a49731369a}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-43b9a79a4c70531c-45f5d7a49731369a"
+type = "paragraph"
+origin = '''
+**图片加载与刷新** 修复主页及文件浏览和零件跳过界面误显示其他盘的图片或残留旧图的问题。加载提示现在会正常消失，图片的颜色和透明度也能正确显示。
+'''
+translate = '''
+**Image Loading and Refresh** Fixed images from the wrong plate, stale images, persistent loading indicators, and incorrect colors or transparency on the home screen, in the file browser, and on the object skipping screen.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-c8a00777be5732bc"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-c8a00777be5732bc-a8edd91fb776d3df}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-c8a00777be5732bc-a8edd91fb776d3df}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-c8a00777be5732bc-a8edd91fb776d3df"
+type = "paragraph"
+origin = '''
+**存储卡状态** 修复打印机未插卡时反复提示无卡和重复读取目录的问题。插拔或更换存储卡后，文件页面会自动刷新。
+'''
+translate = '''
+**Memory Card Status** Fixed repeated warnings and directory reads when the printer has no memory card. The file browser refreshes when a card is inserted, removed, or replaced.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-acdad3e90e687bd5"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-acdad3e90e687bd5-d19edcd1df8fc1f0}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-acdad3e90e687bd5-d19edcd1df8fc1f0}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-acdad3e90e687bd5-d19edcd1df8fc1f0"
+type = "paragraph"
+origin = '''
+**U 盘文件上传** 修复将 U 盘文件上传到打印机时，上传初期卡住或传输失败的问题。
+'''
+translate = '''
+**USB Drive Uploads** Fixed uploads from a USB drive to the printer stalling near the start or failing during transfer.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-8b80e53cb978dc75"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-8b80e53cb978dc75-563f0c5cd496fc4e}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-8b80e53cb978dc75-563f0c5cd496fc4e}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-8b80e53cb978dc75-563f0c5cd496fc4e"
+type = "paragraph"
+origin = '''
+**打印机管理** 修复扫描和删除打印机时的异常。调整打印机顺序后，点击卡片可正确切换到对应设备。删除或重新添加打印机后，卡片也能正确对应设备。完善手动型号选择。
+'''
+translate = '''
+**Printer Management** Fixed problems with printer scanning and deletion. Tapping a card after reordering, deleting, or adding printers again now selects the correct printer. Improved manual model selection.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-b76dd3a828ef8445"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-b76dd3a828ef8445-5378aafc4e36497b}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-b76dd3a828ef8445-5378aafc4e36497b}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-b76dd3a828ef8445-5378aafc4e36497b"
+type = "paragraph"
+origin = '''
+**Panda PWR 绑定** 修复绑定确认异常的问题。取消绑定后重试，或在绑定失败或超时后重试，都不会再影响其他已绑定设备。
+'''
+translate = '''
+**Panda PWR Pairing** Fixed pairing confirmation issues and cases where retrying after cancellation, failure, or timeout could affect other paired devices.
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-eed6c8daae09f77a"
+type = "listItem"
+composite = true
+origin = '''
+- {{e1a0ae9eb205f016-eed6c8daae09f77a-748d19f61fbf26ed}}
+'''
+translate = '''
+- {{e1a0ae9eb205f016-eed6c8daae09f77a-748d19f61fbf26ed}}
+'''
+
+[[block]]
+key = "e1a0ae9eb205f016-eed6c8daae09f77a-748d19f61fbf26ed"
+type = "paragraph"
+origin = '''
+**页面和按钮显示** 修复开始打印时主页短暂显示空闲的问题，同时修复切换页面时旧画面闪回或画面撕裂，以及按钮状态显示异常的问题。
+'''
+translate = '''
+**Screen and Button Display** Fixed incorrect button states, the home screen briefly showing Idle when printing started, and screen tearing or flashes of the previous page during navigation.
+'''
+
+[[block]]
+key = "53fe8dacae4425c4"
+type = "heading"
+origin = '''
+#### 功能优化
+'''
+translate = '''
+#### Functional Optimizations
+'''
+
+[[block]]
+key = "e581cc01c5454f96"
+type = "list"
+composite = true
+origin = '''
+{{e581cc01c5454f96-9d1c90fc4ae0b45b}}
+{{e581cc01c5454f96-3e5026bd08b0a14f}}
+{{e581cc01c5454f96-141e379ffb627920}}
+{{e581cc01c5454f96-af4f768d9c746276}}
+{{e581cc01c5454f96-be23225457d36df9}}
+{{e581cc01c5454f96-ebb90cced8718554}}
+{{e581cc01c5454f96-3bb5966c94bd0576}}
+{{e581cc01c5454f96-21325d1ea8e09da4}}
+{{e581cc01c5454f96-994f0095d346cbfd}}
+'''
+translate = '''
+{{e581cc01c5454f96-9d1c90fc4ae0b45b}}
+{{e581cc01c5454f96-3e5026bd08b0a14f}}
+{{e581cc01c5454f96-141e379ffb627920}}
+{{e581cc01c5454f96-af4f768d9c746276}}
+{{e581cc01c5454f96-be23225457d36df9}}
+{{e581cc01c5454f96-ebb90cced8718554}}
+{{e581cc01c5454f96-3bb5966c94bd0576}}
+{{e581cc01c5454f96-21325d1ea8e09da4}}
+{{e581cc01c5454f96-994f0095d346cbfd}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-9d1c90fc4ae0b45b"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-9d1c90fc4ae0b45b-b63ac01b35c682c3}}
+'''
+translate = '''
+- {{e581cc01c5454f96-9d1c90fc4ae0b45b-b63ac01b35c682c3}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-9d1c90fc4ae0b45b-b63ac01b35c682c3"
+type = "paragraph"
+origin = '''
+**界面字体** 补齐部分符号和日文汉字，修复多语言提示中的缺字问题。
+'''
+translate = '''
+**Interface Fonts** Added missing symbols and Japanese characters so translated messages display correctly.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-3e5026bd08b0a14f"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-3e5026bd08b0a14f-4a238a2dba5ced4c}}
+'''
+translate = '''
+- {{e581cc01c5454f96-3e5026bd08b0a14f-4a238a2dba5ced4c}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-3e5026bd08b0a14f-4a238a2dba5ced4c"
+type = "paragraph"
+origin = '''
+**AMS 湿度显示** 普通 AMS 显示 A–E 湿度等级，AMS 2 Pro 和 AMS HT 显示湿度百分比。切换设备时刷新数据，无有效数据时隐藏湿度。
+'''
+translate = '''
+**AMS Humidity** Standard AMS units show humidity levels A–E. AMS 2 Pro and AMS HT show humidity as a percentage. The reading updates when you switch units and is hidden when no valid data is available.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-141e379ffb627920"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-141e379ffb627920-b85099a06d488fe1}}
+'''
+translate = '''
+- {{e581cc01c5454f96-141e379ffb627920-b85099a06d488fe1}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-141e379ffb627920-b85099a06d488fe1"
+type = "paragraph"
+origin = '''
+**打印屏保字体** 新增外置字体包支持，改善打印机名称和文件名中的中文等字符显示。字体包通过 U 盘加载，其他语言的字体包可通过 [GitHub Issues](https://github.com/bigtreetech/PandaTouch/issues/new) 申请。
+'''
+translate = '''
+**Printing Screensaver Fonts** Added support for external font packages to improve the display of Chinese and other characters in printer and file names. Packages are loaded from a USB drive. You can request font packages for other languages through [GitHub Issues](https://github.com/bigtreetech/PandaTouch/issues/new).
+'''
+
+[[block]]
+key = "e581cc01c5454f96-af4f768d9c746276"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-af4f768d9c746276-77df91b304cfaa48}}
+'''
+translate = '''
+- {{e581cc01c5454f96-af4f768d9c746276-77df91b304cfaa48}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-af4f768d9c746276-77df91b304cfaa48"
+type = "paragraph"
+origin = '''
+**缩略图显示** 优化局域网模式下主页图片的恢复，改进文件缩略图的加载提示和刷新，并改善与 OrcaSlicer 文件的兼容性。缩略图缺失或加载失败时显示默认图片。
+'''
+translate = '''
+**Thumbnails** Improved home screen image recovery in LAN mode, thumbnail loading indicators and refresh behavior, and compatibility with OrcaSlicer files. A default image appears if the thumbnail is missing or fails to load.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-be23225457d36df9"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-be23225457d36df9-85e40ee112f9627b}}
+'''
+translate = '''
+- {{e581cc01c5454f96-be23225457d36df9-85e40ee112f9627b}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-be23225457d36df9-85e40ee112f9627b"
+type = "paragraph"
+origin = '''
+**文件读取与打印** 减少读取文件和耗材信息时的整页刷新，取消 U 盘文件上传后的固定等待时间，打印请求提交成功后自动返回主页。
+'''
+translate = '''
+**File Browsing and Printing** Reduced full-page refreshes while reading file and filament data, removed the fixed delay after USB drive uploads, and added an automatic return to the home screen after a print request is submitted successfully.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-ebb90cced8718554"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-ebb90cced8718554-4341afc7bee3c8e6}}
+'''
+translate = '''
+- {{e581cc01c5454f96-ebb90cced8718554-4341afc7bee3c8e6}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-ebb90cced8718554-4341afc7bee3c8e6"
+type = "paragraph"
+origin = '''
+**Panda PWR 连接** 优化通信超时处理，改进状态查询和失败后的重试机制。绑定后的连接和状态更新更稳定，IP 地址显示更快。
+'''
+translate = '''
+**Panda PWR Connection** Improved timeouts, status queries, and retries after failures. Connections and status updates after pairing are more reliable, and the IP address appears sooner.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-3bb5966c94bd0576"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-3bb5966c94bd0576-6092cc2728941cf1}}
+'''
+translate = '''
+- {{e581cc01c5454f96-3bb5966c94bd0576-6092cc2728941cf1}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-3bb5966c94bd0576-6092cc2728941cf1"
+type = "paragraph"
+origin = '''
+**内存占用** 优化打印机状态数据的接收和处理，减少内存占用。
+'''
+translate = '''
+**Memory Usage** Reduced memory usage when receiving and processing printer status data.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-21325d1ea8e09da4"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-21325d1ea8e09da4-5f78d12e88274131}}
+'''
+translate = '''
+- {{e581cc01c5454f96-21325d1ea8e09da4-5f78d12e88274131}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-21325d1ea8e09da4-5f78d12e88274131"
+type = "paragraph"
+origin = '''
+**界面显示** 优化键盘按键的局部刷新，默认隐藏设置中网络页面上的 App 添加设备二维码及提示。
+'''
+translate = '''
+**Interface Display** Improved partial screen refreshes when tapping keys. The QR code and instructions for adding a device through the app are hidden by default under Settings > Network.
+'''
+
+[[block]]
+key = "e581cc01c5454f96-994f0095d346cbfd"
+type = "listItem"
+composite = true
+origin = '''
+- {{e581cc01c5454f96-994f0095d346cbfd-d459a83701556aae}}
+'''
+translate = '''
+- {{e581cc01c5454f96-994f0095d346cbfd-d459a83701556aae}}
+'''
+
+[[block]]
+key = "e581cc01c5454f96-994f0095d346cbfd-d459a83701556aae"
+type = "paragraph"
+origin = '''
+**用电量单位** 将 Panda PWR 的用电量显示单位修正为 `kWh`。
+'''
+translate = '''
+**Energy Unit** Corrected the unit for energy usage on Panda PWR to `kWh`.
+'''
+
+[[block]]
+key = "2c6fb51164f1d5be"
+type = "heading"
+origin = '''
+### [V1.0.8.0](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.0)
+'''
+translate = '''
+### [V1.0.8.0](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.0)
+'''
+
+[[block]]
+key = "d3abe7306f0af605"
+type = "heading"
+origin = '''
+#### Bug 修复 {/* #bug修复-1 */}
+'''
+translate = '''
+#### Bug Fixes
+'''
+
+[[block]]
+key = "19fd88690b231eec"
+type = "list"
+composite = true
+origin = '''
+{{19fd88690b231eec-76471c716d3e5ce1}}
+{{19fd88690b231eec-c23f8bff383f5a48}}
+{{19fd88690b231eec-d70d8f602c670db1}}
+{{19fd88690b231eec-35f2ff2714668fa4}}
+{{19fd88690b231eec-dcc306d0d83fec48}}
+{{19fd88690b231eec-f5b12e06efe2b9fe}}
+{{19fd88690b231eec-9b531968a6b2e555}}
+{{19fd88690b231eec-92a35c3ff7a4cdf4}}
+'''
+translate = '''
+{{19fd88690b231eec-76471c716d3e5ce1}}
+{{19fd88690b231eec-c23f8bff383f5a48}}
+{{19fd88690b231eec-d70d8f602c670db1}}
+{{19fd88690b231eec-35f2ff2714668fa4}}
+{{19fd88690b231eec-dcc306d0d83fec48}}
+{{19fd88690b231eec-f5b12e06efe2b9fe}}
+{{19fd88690b231eec-9b531968a6b2e555}}
+{{19fd88690b231eec-92a35c3ff7a4cdf4}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-76471c716d3e5ce1"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-76471c716d3e5ce1-d8d5e7827b065e7d}}
+'''
+translate = '''
+- {{19fd88690b231eec-76471c716d3e5ce1-d8d5e7827b065e7d}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-76471c716d3e5ce1-d8d5e7827b065e7d"
+type = "paragraph"
+origin = '''
+**休眠 / 唤醒重启问题** 修复休眠 / 唤醒崩溃导致的反复重启问题。
+'''
+translate = '''
+**Sleep / Wake Reboot Issue** Fixed repeated reboot issues caused by sleep / wake crashes.
+'''
+
+[[block]]
+key = "19fd88690b231eec-c23f8bff383f5a48"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-c23f8bff383f5a48-7fcd7ccd6a3054c7}}
+'''
+translate = '''
+- {{19fd88690b231eec-c23f8bff383f5a48-7fcd7ccd6a3054c7}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-c23f8bff383f5a48-7fcd7ccd6a3054c7"
+type = "paragraph"
+origin = '''
+**唤醒 / 开始打印重启问题** 修复唤醒或开始打印后频繁短周期重启，循环重启的问题。
+'''
+translate = '''
+**Wake / Print Start Reboot Issue** Fixed frequent short-cycle reboot issues and reboot loops after wake or print start.
+'''
+
+[[block]]
+key = "19fd88690b231eec-d70d8f602c670db1"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-d70d8f602c670db1-922c24212c193302}}
+'''
+translate = '''
+- {{19fd88690b231eec-d70d8f602c670db1-922c24212c193302}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-d70d8f602c670db1-922c24212c193302"
+type = "paragraph"
+origin = '''
+**OTA IMG 升级问题** 增加 OTA IMG 升级校验并提升升级稳定性，降低升级过程中刷写失败的概率。
+'''
+translate = '''
+**OTA IMG Update Issue** Added validation to the OTA IMG update process and improved update stability.
+'''
+
+[[block]]
+key = "19fd88690b231eec-35f2ff2714668fa4"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-35f2ff2714668fa4-6b868fdb997a1c32}}
+'''
+translate = '''
+- {{19fd88690b231eec-35f2ff2714668fa4-6b868fdb997a1c32}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-35f2ff2714668fa4-6b868fdb997a1c32"
+type = "paragraph"
+origin = '''
+**AMS2 / AMS-HT 检测问题** 修复 AMS2 / AMS-HT 的搜索和检测逻辑。
+'''
+translate = '''
+**AMS2 / AMS-HT Detection Issue** Fixed AMS2 / AMS-HT search and detection logic.
+'''
+
+[[block]]
+key = "19fd88690b231eec-dcc306d0d83fec48"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-dcc306d0d83fec48-f8a831cae3f10e68}}
+'''
+translate = '''
+- {{19fd88690b231eec-dcc306d0d83fec48-f8a831cae3f10e68}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-dcc306d0d83fec48-f8a831cae3f10e68"
+type = "paragraph"
+origin = '''
+**外挂料架进料问题** 修复外挂料架加载逻辑，确保进料 / 退料操作正常。
+'''
+translate = '''
+**External Spool Loading Issue** Fixed external spool holder loading logic to ensure feed / unload operations work correctly.
+'''
+
+[[block]]
+key = "19fd88690b231eec-f5b12e06efe2b9fe"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-f5b12e06efe2b9fe-2e7d4649e9eef878}}
+'''
+translate = '''
+- {{19fd88690b231eec-f5b12e06efe2b9fe-2e7d4649e9eef878}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-f5b12e06efe2b9fe-2e7d4649e9eef878"
+type = "paragraph"
+origin = '''
+**外挂料架刷新和 AMS 槽位映射问题** 修复外挂料架刷新和 AMS 槽位映射问题，确保槽位状态正确显示。
+'''
+translate = '''
+**External Spool Refresh and AMS Slot Mapping Issue** Fixed external spool refresh and AMS slot mapping issues to ensure slot status is displayed correctly.
+'''
+
+[[block]]
+key = "19fd88690b231eec-9b531968a6b2e555"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-9b531968a6b2e555-2992de17b345ed35}}
+'''
+translate = '''
+- {{19fd88690b231eec-9b531968a6b2e555-2992de17b345ed35}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-9b531968a6b2e555-2992de17b345ed35"
+type = "paragraph"
+origin = '''
+**Wi-Fi 兼容性问题** 优化 WPA2 / WPA3 Wi-Fi 兼容性。
+'''
+translate = '''
+**Wi-Fi Compatibility Issue** Improved WPA2 / WPA3 Wi-Fi compatibility.
+'''
+
+[[block]]
+key = "19fd88690b231eec-92a35c3ff7a4cdf4"
+type = "listItem"
+composite = true
+origin = '''
+- {{19fd88690b231eec-92a35c3ff7a4cdf4-6f21b2604d6e3608}}
+'''
+translate = '''
+- {{19fd88690b231eec-92a35c3ff7a4cdf4-6f21b2604d6e3608}}
+'''
+
+[[block]]
+key = "19fd88690b231eec-92a35c3ff7a4cdf4-6f21b2604d6e3608"
+type = "paragraph"
+origin = '''
+**云账号登录重启问题** 修复登录 Bambu Lab 云账号时可能导致设备重启的问题。
+'''
+translate = '''
+**Cloud Account Login Reboot Issue** Fixed a device reboot issue that could occur when logging in to a Bambu Lab cloud account.
+'''
+
+[[block]]
+key = "53fe8dacae4425c4"
+type = "heading"
+origin = '''
+#### 功能优化
+'''
+translate = '''
+#### Functional Optimizations
+'''
+
+[[block]]
+key = "560aba62cdd399a5"
+type = "list"
+composite = true
+origin = '''
+{{560aba62cdd399a5-90aaab6d5b0fc13c}}
+{{560aba62cdd399a5-63ff44616c3d9457}}
+{{560aba62cdd399a5-0e71275e3a2aaf83}}
+{{560aba62cdd399a5-a8790ef72f277080}}
+{{560aba62cdd399a5-f2838d051349c336}}
+{{560aba62cdd399a5-b7949c60aa359a14}}
+{{560aba62cdd399a5-707f476c1fb30099}}
+{{560aba62cdd399a5-74e52a59b2f3760d}}
+{{560aba62cdd399a5-fb56bf46358d1d88}}
+{{560aba62cdd399a5-873c9b99df29fedf}}
+{{560aba62cdd399a5-61de9cc24659df86}}
+'''
+translate = '''
+{{560aba62cdd399a5-90aaab6d5b0fc13c}}
+{{560aba62cdd399a5-63ff44616c3d9457}}
+{{560aba62cdd399a5-0e71275e3a2aaf83}}
+{{560aba62cdd399a5-a8790ef72f277080}}
+{{560aba62cdd399a5-f2838d051349c336}}
+{{560aba62cdd399a5-b7949c60aa359a14}}
+{{560aba62cdd399a5-707f476c1fb30099}}
+{{560aba62cdd399a5-74e52a59b2f3760d}}
+{{560aba62cdd399a5-fb56bf46358d1d88}}
+{{560aba62cdd399a5-873c9b99df29fedf}}
+{{560aba62cdd399a5-61de9cc24659df86}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-90aaab6d5b0fc13c"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-90aaab6d5b0fc13c-26fb2a3a5a00f1cb}}
+'''
+translate = '''
+- {{560aba62cdd399a5-90aaab6d5b0fc13c-26fb2a3a5a00f1cb}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-90aaab6d5b0fc13c-26fb2a3a5a00f1cb"
+type = "paragraph"
+origin = '''
+**打印唤醒行为** 优化打印唤醒逻辑，打印任务运行时设备保持唤醒状态。
+'''
+translate = '''
+**Print Wake Behavior** Optimized print wake behavior so the device stays awake while a print task is running.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-63ff44616c3d9457"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-63ff44616c3d9457-f0381af738d2b8b7}}
+'''
+translate = '''
+- {{560aba62cdd399a5-63ff44616c3d9457-f0381af738d2b8b7}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-63ff44616c3d9457-f0381af738d2b8b7"
+type = "paragraph"
+origin = '''
+**固件警告流程** 重新设计固件警告流程，使恢复路径更加清晰。
+'''
+translate = '''
+**Firmware Warning Flow** Redesigned the firmware warning flow to make the recovery path clearer.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-0e71275e3a2aaf83"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-0e71275e3a2aaf83-be8641beb5f14ceb}}
+'''
+translate = '''
+- {{560aba62cdd399a5-0e71275e3a2aaf83-be8641beb5f14ceb}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-0e71275e3a2aaf83-be8641beb5f14ceb"
+type = "paragraph"
+origin = '''
+**固件升级警告提示** 优化固件升级过程中的警告提示。
+'''
+translate = '''
+**Firmware Update Warning Prompts** Optimized warning prompts during firmware updates.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-a8790ef72f277080"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-a8790ef72f277080-fbd9a1b946772877}}
+'''
+translate = '''
+- {{560aba62cdd399a5-a8790ef72f277080-fbd9a1b946772877}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-a8790ef72f277080-fbd9a1b946772877"
+type = "paragraph"
+origin = '''
+**AMS 界面** 重新设计 AMS 界面，槽位布局和状态显示更加清晰。
+'''
+translate = '''
+**AMS Interface** Redesigned the AMS interface with clearer slot layout and status display.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-f2838d051349c336"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-f2838d051349c336-e2090e03566eeddc}}
+'''
+translate = '''
+- {{560aba62cdd399a5-f2838d051349c336-e2090e03566eeddc}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-f2838d051349c336-e2090e03566eeddc"
+type = "paragraph"
+origin = '''
+**耗材管理界面** 重构耗材管理界面及相关耗材管理逻辑。
+'''
+translate = '''
+**Filament Management Interface** Refactored the filament management interface and related filament management logic.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-b7949c60aa359a14"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-b7949c60aa359a14-347c22923b087ac6}}
+'''
+translate = '''
+- {{560aba62cdd399a5-b7949c60aa359a14-347c22923b087ac6}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-b7949c60aa359a14-347c22923b087ac6"
+type = "paragraph"
+origin = '''
+**打印机 / 分组列表模式** 新增打印机和分组列表视图模式。
+'''
+translate = '''
+**Printer / Group List View Modes** Added printer and group list view modes.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-707f476c1fb30099"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-707f476c1fb30099-4d2a37f44bd062a8}}
+'''
+translate = '''
+- {{560aba62cdd399a5-707f476c1fb30099-4d2a37f44bd062a8}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-707f476c1fb30099-4d2a37f44bd062a8"
+type = "paragraph"
+origin = '''
+**进料 / 退料操作流程** 优化进料 / 退料操作流程中的步骤提示。
+'''
+translate = '''
+**Feed / Unload Operation Flow** Optimized step prompts in the feed / unload operation flow.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-74e52a59b2f3760d"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-74e52a59b2f3760d-60c7f4a3fa54e607}}
+'''
+translate = '''
+- {{560aba62cdd399a5-74e52a59b2f3760d-60c7f4a3fa54e607}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-74e52a59b2f3760d-60c7f4a3fa54e607"
+type = "paragraph"
+origin = '''
+**警告弹窗** 优化警告弹窗。
+'''
+translate = '''
+**Warning Popups** Optimized warning popups.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-fb56bf46358d1d88"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-fb56bf46358d1d88-7dc03b6aaa713a78}}
+'''
+translate = '''
+- {{560aba62cdd399a5-fb56bf46358d1d88-7dc03b6aaa713a78}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-fb56bf46358d1d88-7dc03b6aaa713a78"
+type = "paragraph"
+origin = '''
+**打印中屏保模式** 新增打印过程中的屏保模式，避免打印时误操作。
+'''
+translate = '''
+**Screen Saver Mode** Added a screen saver mode during printing to help prevent accidental operation while a print is running.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-873c9b99df29fedf"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-873c9b99df29fedf-9db24f9a02e6982b}}
+'''
+translate = '''
+- {{560aba62cdd399a5-873c9b99df29fedf-9db24f9a02e6982b}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-873c9b99df29fedf-9db24f9a02e6982b"
+type = "paragraph"
+origin = '''
+**文件管理器界面** 重构文件管理器界面，并优化文件管理逻辑和缩略图显示逻辑。
+'''
+translate = '''
+**File Manager Interface** Refactored the file manager interface and improved file management logic and thumbnail display logic.
+'''
+
+[[block]]
+key = "560aba62cdd399a5-61de9cc24659df86"
+type = "listItem"
+composite = true
+origin = '''
+- {{560aba62cdd399a5-61de9cc24659df86-c402e82e38aac036}}
+'''
+translate = '''
+- {{560aba62cdd399a5-61de9cc24659df86-c402e82e38aac036}}
+'''
+
+[[block]]
+key = "560aba62cdd399a5-61de9cc24659df86-c402e82e38aac036"
+type = "paragraph"
+origin = '''
+**通知提示** 更新通知提示并新增通知消息内容。
+'''
+translate = '''
+**Notification Prompts** Updated notification prompts and added new notification message content.
+'''
+
+[[block]]
+key = "70f1784445bc6d0f"
+type = "heading"
+origin = '''
+### [V1.0.7.3](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7.3)
+'''
+translate = '''
+### [V1.0.7.3](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7.3)
+'''
+
+[[block]]
+key = "dc5e703b85e1458f"
+type = "list"
+composite = true
+origin = '''
+{{dc5e703b85e1458f-dc5e703b85e1458f}}
+'''
+translate = '''
+{{dc5e703b85e1458f-dc5e703b85e1458f}}
+'''
+
+[[block]]
+key = "dc5e703b85e1458f-dc5e703b85e1458f"
+type = "listItem"
+composite = true
+origin = '''
+- {{dc5e703b85e1458f-dc5e703b85e1458f-b0e9692e52d5d239}}
+'''
+translate = '''
+- {{dc5e703b85e1458f-dc5e703b85e1458f-b0e9692e52d5d239}}
+'''
+
+[[block]]
+key = "dc5e703b85e1458f-dc5e703b85e1458f-b0e9692e52d5d239"
+type = "paragraph"
+origin = '''
+添加固件不兼容提示。
+'''
+translate = '''
+Added a firmware incompatibility warning.
+'''
+
+[[block]]
+key = "fbf5bd1a22883300"
+type = "heading"
+origin = '''
+### [V1.0.7.1](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.7.1/panda_touch-v1.0.7.1.bin)
+'''
+translate = '''
+### [V1.0.7.1](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.7.1/panda_touch-v1.0.7.1.bin)
+'''
+
+[[block]]
+key = "13200f93f63c9fe3"
+type = "heading"
+origin = '''
+#### Bug 修复 {/* #bug修复-2 */}
+'''
+translate = '''
+#### Bug Fixes
+'''
+
+[[block]]
+key = "8329664a171f003f"
+type = "list"
+composite = true
+origin = '''
+{{8329664a171f003f-c06e523f22a0ccbb}}
+{{8329664a171f003f-18bfb706728fbc03}}
+{{8329664a171f003f-4e604d9fe7bb7688}}
+{{8329664a171f003f-5cbd25add1425e9e}}
+{{8329664a171f003f-27629da5826568e8}}
+{{8329664a171f003f-189da38015fd5830}}
+'''
+translate = '''
+{{8329664a171f003f-c06e523f22a0ccbb}}
+{{8329664a171f003f-18bfb706728fbc03}}
+{{8329664a171f003f-4e604d9fe7bb7688}}
+{{8329664a171f003f-5cbd25add1425e9e}}
+{{8329664a171f003f-27629da5826568e8}}
+{{8329664a171f003f-189da38015fd5830}}
+'''
+
+[[block]]
+key = "8329664a171f003f-c06e523f22a0ccbb"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-c06e523f22a0ccbb-9749d6adcbba1f30}}
+'''
+translate = '''
+- {{8329664a171f003f-c06e523f22a0ccbb-9749d6adcbba1f30}}
+'''
+
+[[block]]
+key = "8329664a171f003f-c06e523f22a0ccbb-9749d6adcbba1f30"
+type = "paragraph"
+origin = '''
+**Panda Sense 问题** Panda Sense 温度值有时不更新。
+'''
+translate = '''
+**Panda Sense Issue** Panda Sense temperature values occasionally fail to update.
+'''
+
+[[block]]
+key = "8329664a171f003f-18bfb706728fbc03"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-18bfb706728fbc03-330daa1b3f8fa039}}
+'''
+translate = '''
+- {{8329664a171f003f-18bfb706728fbc03-330daa1b3f8fa039}}
+'''
+
+[[block]]
+key = "8329664a171f003f-18bfb706728fbc03-330daa1b3f8fa039"
+type = "paragraph"
+origin = '''
+**零件跳过不可用** 有些打印任务无法使用零件跳过功能。
+'''
+translate = '''
+**Part Skipping Unavailable** Part skipping functionality is unavailable for certain print jobs.
+'''
+
+[[block]]
+key = "8329664a171f003f-4e604d9fe7bb7688"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-4e604d9fe7bb7688-1eaf47a97557bf32}}
+'''
+translate = '''
+- {{8329664a171f003f-4e604d9fe7bb7688-1eaf47a97557bf32}}
+'''
+
+[[block]]
+key = "8329664a171f003f-4e604d9fe7bb7688-1eaf47a97557bf32"
+type = "paragraph"
+origin = '''
+**重打印功能异常** 同步拓竹最新云打印请求格式（暂不支持自定义耗材）。
+'''
+translate = '''
+**Reprint Functionality Anomaly** Synchronized with Bambu Cloud's latest print request format (custom filaments not yet supported).
+'''
+
+[[block]]
+key = "8329664a171f003f-5cbd25add1425e9e"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-5cbd25add1425e9e-21f6ccdebfbc0af4}}
+'''
+translate = '''
+- {{8329664a171f003f-5cbd25add1425e9e-21f6ccdebfbc0af4}}
+'''
+
+[[block]]
+key = "8329664a171f003f-5cbd25add1425e9e-21f6ccdebfbc0af4"
+type = "paragraph"
+origin = '''
+**AMS 打印异常** 可配置 AMS 映射（当前仅支持 AMS-1，不支持自定义耗材）。
+'''
+translate = '''
+**AMS Printing Anomaly** Configurable AMS mapping (currently limited to AMS-1, with no support for custom filaments).
+'''
+
+[[block]]
+key = "8329664a171f003f-27629da5826568e8"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-27629da5826568e8-ee12441996ae674b}}
+'''
+translate = '''
+- {{8329664a171f003f-27629da5826568e8-ee12441996ae674b}}
+'''
+
+[[block]]
+key = "8329664a171f003f-27629da5826568e8-ee12441996ae674b"
+type = "paragraph"
+origin = '''
+**FTPS 缩略图** 修复了其他目录中的缩略图不显示的问题。
+'''
+translate = '''
+**FTPS thumbnails** Fixed an issue that prevented thumbnails from appearing in other directories.
+'''
+
+[[block]]
+key = "8329664a171f003f-189da38015fd5830"
+type = "listItem"
+composite = true
+origin = '''
+- {{8329664a171f003f-189da38015fd5830-c52e7a9fdbe15825}}
+'''
+translate = '''
+- {{8329664a171f003f-189da38015fd5830-c52e7a9fdbe15825}}
+'''
+
+[[block]]
+key = "8329664a171f003f-189da38015fd5830-c52e7a9fdbe15825"
+type = "paragraph"
+origin = '''
+**SD 卡文件日期** 修复了文件日期中年份信息丢失的问题。
+'''
+translate = '''
+**SD card file dates** Fixed an issue that caused the year to be missing from file dates.
+'''
+
+[[block]]
+key = "232ac10d59162e3a"
+type = "heading"
+origin = '''
+#### 功能优化 {/* #功能优化-2 */}
+'''
+translate = '''
+#### Functional Optimizations {/* #feature-enhancements */}
+'''
+
+[[block]]
+key = "c0607645e0982d86"
+type = "list"
+composite = true
+origin = '''
+{{c0607645e0982d86-d781f9af03da433d}}
+{{c0607645e0982d86-5dcc1334e60b6fbb}}
+{{c0607645e0982d86-53d9a96edfe9725b}}
+'''
+translate = '''
+{{c0607645e0982d86-d781f9af03da433d}}
+{{c0607645e0982d86-5dcc1334e60b6fbb}}
+{{c0607645e0982d86-53d9a96edfe9725b}}
+'''
+
+[[block]]
+key = "c0607645e0982d86-d781f9af03da433d"
+type = "listItem"
+composite = true
+origin = '''
+- {{c0607645e0982d86-d781f9af03da433d-174792484d2801a5}}
+'''
+translate = '''
+- {{c0607645e0982d86-d781f9af03da433d-174792484d2801a5}}
+'''
+
+[[block]]
+key = "c0607645e0982d86-d781f9af03da433d-174792484d2801a5"
+type = "paragraph"
+origin = '''
+**提升缩略图尺寸** 通过 Bambu Studio 或 Bambu Handy 打印时，主页缩略图分辨率由 $128 \times 128$ 增大至 $280 \times 306$。
+'''
+translate = '''
+**Increased thumbnail size** When printing from Bambu Studio or Bambu Handy, the home screen thumbnail resolution increased from $128 \times 128$ to $280 \times 306$.
+'''
+
+[[block]]
+key = "c0607645e0982d86-5dcc1334e60b6fbb"
+type = "listItem"
+composite = true
+origin = '''
+- {{c0607645e0982d86-5dcc1334e60b6fbb-97a9f7a6b7501be7}}
+'''
+translate = '''
+- {{c0607645e0982d86-5dcc1334e60b6fbb-97a9f7a6b7501be7}}
+'''
+
+[[block]]
+key = "c0607645e0982d86-5dcc1334e60b6fbb-97a9f7a6b7501be7"
+type = "paragraph"
+origin = '''
+**后台机型实时更新** 实时从云服务器同步打印机机型。
+'''
+translate = '''
+**Real-time printer model updates in the background** Printer models are synchronized in real-time from the cloud server.
+'''
+
+[[block]]
+key = "c0607645e0982d86-53d9a96edfe9725b"
+type = "listItem"
+composite = true
+origin = '''
+- {{c0607645e0982d86-53d9a96edfe9725b-0f49325322fe8b5d}}
+'''
+translate = '''
+- {{c0607645e0982d86-53d9a96edfe9725b-0f49325322fe8b5d}}
+'''
+
+[[block]]
+key = "c0607645e0982d86-53d9a96edfe9725b-0f49325322fe8b5d"
+type = "paragraph"
+origin = '''
+**调整 MQTT 缓存** 将 MQTT 缓冲区大小调整为 40 KB。
+'''
+translate = '''
+**Adjusted MQTT cache** The MQTT buffer size was adjusted to 40 KB.
+'''
+
+[[block]]
+key = "cfb88366bed34996"
+type = "heading"
+origin = '''
+### [V1.0.7](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7)
+'''
+translate = '''
+### [V1.0.7](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.7)
+'''
+
+[[block]]
+key = "173b6cca1b14f4fc"
+type = "heading"
+origin = '''
+#### Bug 修复 {/* #修复bug */}
+'''
+translate = '''
+#### Bug Fixes
+'''
+
+[[block]]
+key = "f01ca40dfc7b76c3"
+type = "list"
+composite = true
+origin = '''
+{{f01ca40dfc7b76c3-7dd9962ce3615962}}
+{{f01ca40dfc7b76c3-30746ea8467f283a}}
+'''
+translate = '''
+{{f01ca40dfc7b76c3-7dd9962ce3615962}}
+{{f01ca40dfc7b76c3-30746ea8467f283a}}
+'''
+
+[[block]]
+key = "f01ca40dfc7b76c3-7dd9962ce3615962"
+type = "listItem"
+composite = true
+origin = '''
+- {{f01ca40dfc7b76c3-7dd9962ce3615962-6d2e7c773a9dc782}}
+'''
+translate = '''
+- {{f01ca40dfc7b76c3-7dd9962ce3615962-6d2e7c773a9dc782}}
+'''
+
+[[block]]
+key = "f01ca40dfc7b76c3-7dd9962ce3615962-6d2e7c773a9dc782"
+type = "paragraph"
+origin = '''
+**修复打印机名称不同步问题** 实时获取服务器上打印机名称，如果发生变化就更新它。
+'''
+translate = '''
+**Fixed printer name synchronization issue** Real-time retrieval of printer names from the server, updating them upon change.
+'''
+
+[[block]]
+key = "f01ca40dfc7b76c3-30746ea8467f283a"
+type = "listItem"
+composite = true
+origin = '''
+- {{f01ca40dfc7b76c3-30746ea8467f283a-60e7085e1c822d3d}}
+'''
+translate = '''
+- {{f01ca40dfc7b76c3-30746ea8467f283a-60e7085e1c822d3d}}
+'''
+
+[[block]]
+key = "f01ca40dfc7b76c3-30746ea8467f283a-60e7085e1c822d3d"
+type = "paragraph"
+origin = '''
+**修复轴方向错误问题** 修复控制 A1 和 A1 mini 的 Y 轴和 Z 轴运动时方向错误的问题。
+'''
+translate = '''
+**Fixed axis direction error** Fixed incorrect Y-axis and Z-axis movement directions on the A1 and A1 mini.
+'''
+
+[[block]]
+key = "802a213b28f30e45"
+type = "heading"
+origin = '''
+#### 新特性
+'''
+translate = '''
+#### New Features
+'''
+
+[[block]]
+key = "3bb886fbce01c2a9"
+type = "list"
+composite = true
+origin = '''
+{{3bb886fbce01c2a9-a45715d634a0eac8}}
+{{3bb886fbce01c2a9-e833e37cf1cc4264}}
+'''
+translate = '''
+{{3bb886fbce01c2a9-a45715d634a0eac8}}
+{{3bb886fbce01c2a9-e833e37cf1cc4264}}
+'''
+
+[[block]]
+key = "3bb886fbce01c2a9-a45715d634a0eac8"
+type = "listItem"
+composite = true
+origin = '''
+- {{3bb886fbce01c2a9-a45715d634a0eac8-a4eebb6f46f6ac30}}
+'''
+translate = '''
+- {{3bb886fbce01c2a9-a45715d634a0eac8-a4eebb6f46f6ac30}}
+'''
+
+[[block]]
+key = "3bb886fbce01c2a9-a45715d634a0eac8-a4eebb6f46f6ac30"
+type = "paragraph"
+origin = '''
+**支持零件跳过** 允许用户在打印机上选择需要跳过的零件。
+'''
+translate = '''
+**Support for Part Skipping** Allows users to select parts to skip during printing.
+'''
+
+[[block]]
+key = "3bb886fbce01c2a9-e833e37cf1cc4264"
+type = "listItem"
+composite = true
+origin = '''
+- {{3bb886fbce01c2a9-e833e37cf1cc4264-bbf9e1517fba0c72}}
+'''
+translate = '''
+- {{3bb886fbce01c2a9-e833e37cf1cc4264-bbf9e1517fba0c72}}
+'''
+
+[[block]]
+key = "3bb886fbce01c2a9-e833e37cf1cc4264-bbf9e1517fba0c72"
+type = "paragraph"
+origin = '''
+**支持烘干耗材** 允许用户在 P1S 上烘干耗材。
+'''
+translate = '''
+**Support for Material Drying** Enables users to dry materials on the P1S.
+'''
+
+[[block]]
+key = "eedc78717c896a7f"
+type = "heading"
+origin = '''
+### [V1.0.6.3](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.6.3/panda_touch-v1.0.6.3.bin)
+'''
+translate = '''
+### [V1.0.6.3](https://github.com/bigtreetech/PandaTouch/blob/master/Firmware/1.0.6.3/panda_touch-v1.0.6.3.bin)
+'''
+
+[[block]]
+key = "d2baf64f8c28d465"
+type = "heading"
+origin = '''
+#### Bug 修复 {/* #修复bug-1 */}
+'''
+translate = '''
+#### Bug Fixes
+'''
+
+[[block]]
+key = "3d81b813ca5c0f26"
+type = "list"
+composite = true
+origin = '''
+{{3d81b813ca5c0f26-9088a255c64b8987}}
+{{3d81b813ca5c0f26-97b47aef71ea18bb}}
+'''
+translate = '''
+{{3d81b813ca5c0f26-9088a255c64b8987}}
+{{3d81b813ca5c0f26-97b47aef71ea18bb}}
+'''
+
+[[block]]
+key = "3d81b813ca5c0f26-9088a255c64b8987"
+type = "listItem"
+composite = true
+origin = '''
+- {{3d81b813ca5c0f26-9088a255c64b8987-22f9fcfb00a2faed}}
+'''
+translate = '''
+- {{3d81b813ca5c0f26-9088a255c64b8987-22f9fcfb00a2faed}}
+'''
+
+[[block]]
+key = "3d81b813ca5c0f26-9088a255c64b8987-22f9fcfb00a2faed"
+type = "paragraph"
+origin = '''
+**打印时崩溃** 从 U 盘打印时崩溃重启。
+'''
+translate = '''
+**Crash during printing** Device crashes and reboots when printing from a USB drive.
+'''
+
+[[block]]
+key = "3d81b813ca5c0f26-97b47aef71ea18bb"
+type = "listItem"
+composite = true
+origin = '''
+- {{3d81b813ca5c0f26-97b47aef71ea18bb-03625a8178363fc5}}
+'''
+translate = '''
+- {{3d81b813ca5c0f26-97b47aef71ea18bb-03625a8178363fc5}}
+'''
+
+[[block]]
+key = "3d81b813ca5c0f26-97b47aef71ea18bb-03625a8178363fc5"
+type = "paragraph"
+origin = '''
+**在 OTA 页面崩溃** 在 OTA 页面点击 Wi-Fi 名称时崩溃重启。
+'''
+translate = '''
+**Crash on OTA page** Device crashes and reboots when tapping a Wi-Fi name on the OTA page.
+'''
+
+[[block]]
+key = "4ff1df4ff7084ebe"
+type = "heading"
+origin = '''
+#### 功能修改
+'''
+translate = '''
+#### Feature Changes
+'''
+
+[[block]]
+key = "71e89ce55163dfa1"
+type = "list"
+composite = true
+origin = '''
+{{71e89ce55163dfa1-71e89ce55163dfa1}}
+'''
+translate = '''
+{{71e89ce55163dfa1-71e89ce55163dfa1}}
+'''
+
+[[block]]
+key = "71e89ce55163dfa1-71e89ce55163dfa1"
+type = "listItem"
+composite = true
+origin = '''
+- {{71e89ce55163dfa1-71e89ce55163dfa1-f999ee9b3c4441d6}}
+'''
+translate = '''
+- {{71e89ce55163dfa1-71e89ce55163dfa1-f999ee9b3c4441d6}}
+'''
+
+[[block]]
+key = "71e89ce55163dfa1-71e89ce55163dfa1-f999ee9b3c4441d6"
+type = "paragraph"
+origin = '''
+打印时停止加载缩略图。
+'''
+translate = '''
+Thumbnail loading stops during printing.
+'''
