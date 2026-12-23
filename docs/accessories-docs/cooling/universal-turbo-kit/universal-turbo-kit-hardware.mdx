@@ -1,0 +1,76 @@
+---
+sidebar_position: 2
+description: 选择 Universal Turbo Kit 的 Voron 排气罩，按手动或主板调速方式连接鼓风机。
+---
+
+# Universal Turbo Kit 硬件安装
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 外形尺寸
+
+<ImageView src={require('./img/universal-turbo-kit-dimensions-1.webp').default} width="80%" />
+
+<ImageView src={require('./img/universal-turbo-kit-dimensions-2.webp').default} width="80%" />
+
+<ImageView src={require('./img/universal-turbo-kit-dimensions-3.webp').default} width="80%" />
+
+<ImageView src={require('./img/universal-turbo-kit-dimensions-4.webp').default} width="80%" />
+
+## 准备 Voron 打印件 {/* #printed-parts */}
+
+打开 [Voron 2.4 和 Trident 模型目录](<https://github.com/bigtreetech/Universal-Turbo-Kit/tree/master/3D%20Model/Voron2.4%26Trident>)。按工具头配置准备 `Stealthburner Parts` 中的打印件，另备 1 个 BIGTREETECH KNOMI V2.0，1 根 15 mm CPAP 风管和 2 条扎带。
+
+按是否使用 SFS V2.0 和 60 mm 排气风扇，选择一种排气罩。
+
+| 模型 | 另需配件 |
+| --- | --- |
+| `Voron-Exhaust-UTK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-UTK-without-fan` | 无 |
+| `Voron-Exhaust-UTK-SFS-with-fan` | SFS V2.0 和 60 mm 轴流风扇 |
+| `Voron-Exhaust-UTK-with-fan` | 60 mm 轴流风扇 |
+
+优先选择不带排气风扇的封闭式排气罩，可降低噪音。若需要保持打印腔负压，请选用风力足够的 60 mm 风扇。此时鼓风机没有完全封闭，噪音会增大。
+
+带 SFS 的排气罩基于 [MichalKelnar_1267496 的设计](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files) 改编。
+
+## 接线
+
+:::warning
+
+先断电再接线。鼓风机由 24 V 直流电源供电。主板风扇接口提供调速信号，不能代替鼓风机电源。
+
+:::
+
+<Tabs groupId="universal-turbo-kit-control">
+
+    <TabItem value="board" label="主板或 Pi 控制" default>
+
+        1. 将无刷驱动电源线插入转接板。
+        2. 将 3 针 XH2.54 连接器插入转接板。
+        3. 按布线路径裁剪电源线和信号线，将线端接入转接板。
+        4. 对照接线图连接 24 V 直流电源，核对正负极。
+        5. 将信号线接至主板或 Pi 的风扇控制接口，确认信号电压在 3.3–24 V 范围内。
+
+        <ImageView src={require('./img/universal-turbo-kit-controller-wiring.webp').default} width="100%" />
+
+        <ImageView src={require('./img/universal-turbo-kit-signal-wiring.webp').default} width="100%" />
+
+        确认接线后，按[软件配置](./universal-turbo-kit-firmware.mdx)设置调速参数。
+
+    </TabItem>
+
+    <TabItem value="manual" label="电位器手动调速">
+
+        1. 在电源关闭时接好 24 V 直流电源线。
+        2. 将 3 针 XH2.54 连接器插入电位器。
+        3. 核对接线后通电，转动旋钮调节转速。此方式无需设置打印机固件。
+
+    </TabItem>
+
+</Tabs>

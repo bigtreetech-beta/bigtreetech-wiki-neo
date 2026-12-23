@@ -1,0 +1,91 @@
+---
+sidebar_position: 2
+description: Connect the PTFE tubes between the ViViD main unit, Buffer, and toolhead, and choose a USB connection order.
+---
+
+# BIGTREETECH ViViD Hardware Installation
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Connect the PTFE tubes
+
+:::warning
+
+Route the tubes smoothly with a bend radius of at least 60 mm. We recommend 100 mm or more. Tight bends increase resistance and can cause failed filament changes or broken filament.
+
+:::
+
+1. Remove the retaining clips from the fittings. Connect ports T0 through T3 on the ViViD main unit to the matching ports on the Buffer.
+2. Push each PTFE tube all the way in, reinstall the clips, and check that each tube is secure.
+
+    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ptfe-inlets.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ptfe-routing.webp').default} width="80%" />
+
+3. Connect the Buffer outlet to the toolhead with a PTFE tube. Reinstall the outlet clip to keep the tube from coming loose during repeated loading and unloading.
+
+    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-buffer-outlet.webp').default} width="80%" />
+
+### Voron 2.4 mounting option
+
+With the [modified filter housing](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/STL/Voron2.4), you can mount the Buffer at the chamber grille and place the ViViD main unit on top of the printer to simplify tube routing.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-voron-filter.webp').default} width="80%" />
+
+## Connect to the host
+
+Turn off the power before wiring. Both connection orders below work the same way. Choose whichever suits your layout. Use a cable with MX3.0 connectors at both ends to link the two devices.
+
+<Tabs groupId="vivid-usb-order">
+
+    <TabItem value="vivid-first" label="ViViD main unit first" default>
+
+        1. Use the supplied USB cable to connect a USB port on the host to `Input` on the ViViD main unit.
+        2. Use the MX3.0 cable to connect `Output` on the main unit to `Input` on the Buffer.
+
+        <ImageView src={require('./img/vivid-host-to-unit-en.webp').default} width="80%" />
+
+        <ImageView src={require('./img/vivid-unit-to-buffer-en.webp').default} width="80%" />
+
+    </TabItem>
+
+    <TabItem value="buffer-first" label="Buffer first">
+
+        1. Use the supplied USB cable to connect a USB port on the host to `Input` on the Buffer.
+        2. Use the MX3.0 cable to connect `Output` on the Buffer to `Input` on the main unit.
+
+        <ImageView src={require('./img/vivid-host-to-buffer-en.webp').default} width="80%" />
+
+        <ImageView src={require('./img/vivid-buffer-to-unit-en.webp').default} width="80%" />
+
+    </TabItem>
+
+</Tabs>
+
+### USB hub and ferrite cores
+
+If your host has USB ports driven directly by the SoC, as on the BIGTREETECH Pi V1.2 or Pi 2, use the supplied USB hub adapter cable to improve communication stability over long cable runs.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-hub.webp').default} width="80%" />
+
+USB cables routed near stepper motors may lose communication when the motors run. You can fit a ferrite core to the USB cable. If the interference comes from a motor cable, we recommend fitting a ferrite core to that cable near the mainboard.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ferrite.webp').default} width="65%" />
+
+<ImageView src={require('./img/vivid-motor-cable-en.webp').default} width="65%" />
+
+## Connect AC power
+
+1. Check that all wiring is complete, then connect the ViViD main unit with a standard three-pin IEC power cord.
+
+    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-power.webp').default} width="60%" />
+
+2. Set the power switch to `ON` by pressing the side marked `I`.
+3. The indicator glows light red if the software is not yet configured or Klipper is not connected. Continue to [install and configure MMS](./vivid-firmware.mdx).
+
+    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-indicator.webp').default} width="65%" />

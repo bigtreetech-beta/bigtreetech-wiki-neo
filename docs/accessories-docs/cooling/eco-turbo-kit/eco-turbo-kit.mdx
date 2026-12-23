@@ -1,0 +1,54 @@
+---
+sidebar_position: 1
+description: 区分 Eco Turbo Kit 的 24 V 供电和风扇控制信号，了解驱动板及散热风扇规格。
+---
+
+# Eco Turbo Kit
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/eco-turbo-kit-title.webp').default} width="40%" class="right-image" />
+
+## 产品简介
+
+BIQU Eco Turbo Kit 使用涡轮鼓风机为打印件散热。驱动板通过快接端子和预压接线材连接打印机，接收主板的风扇控制信号。独立的 24 V 无刷风扇为驱动板散热。
+
+</div>
+
+:::warning
+
+驱动板电源输入为 DC 24 V。5–24 V 是风扇控制信号的输入范围。请分别核对电源端子和信号端子。
+
+:::
+
+## 产品参数
+
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | STM32F042F6P6，32 位 ARM Cortex-M0，48 MHz |
+| 电源输入 | DC 24 V |
+| 风扇控制信号输入 | DC 5–24 V |
+| 电源芯片 | CJ7533S，最大输出电流 300 mA |
+| 涡轮风扇接口 | 1 个 XH2.54，3 针 |
+| 驱动板散热风扇接口 | 1 个 XH2.54，2 针 |
+| 风扇接口最大输出电流 | 3 A |
+
+板上预留 BOOT 按键，可进入 DFU 模式更新引导程序。
+
+## 安装准备
+
+核对下图中的套件配件。风管需另购，安装前请准备好[打印件](./eco-turbo-kit-hardware.mdx#printed-parts)。
+
+<ImageView src={require('./img/eco-turbo-kit-contents.webp').default} width="80%" />
+
+<ImageView src={require('./img/eco-turbo-kit-hose.webp').default} width="55%" />
+
+<ImageView src={require('./img/eco-turbo-kit-printed-parts.webp').default} width="80%" />
+
+<DocCardList />

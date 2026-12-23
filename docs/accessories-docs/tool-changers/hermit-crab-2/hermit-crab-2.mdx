@@ -1,0 +1,51 @@
+---
+sidebar_position: 1
+description: 比较 Hermit Crab 2 和 Hermit Crab 2 CAN 的主控，接口，供电和固件支持。
+---
+
+# Hermit Crab 2 系列
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/hermit-crab-2-title.webp').default} width="40%" class="right-image" />
+
+## 产品简介
+
+Hermit Crab 2 系列通过一块固定板和多块工具板快速更换打印头。标准版通过线缆连接打印机主板。CAN 版集成 RP2040 和 TMC2209，可通过 USB 或 CAN 连接 Klipper 上位机。
+
+</div>
+
+## 选择版本
+
+| 项目 | Hermit Crab 2 | Hermit Crab 2 CAN |
+| --- | --- | --- |
+| 固件 | Klipper，Marlin，RRF | Klipper |
+| 材质 | 铝合金 | 铝合金 |
+| 输入电压 | DC 12–24 V | DC 12–24 V |
+| 主控 | 无 | RP2040，双核 ARM Cortex-M0+，133 MHz |
+| 逻辑电压 | — | 3.3 V |
+| 加热棒 HE0 | 最大 3 A | 最大 6 A |
+| 风扇接口 | FAN0 四线，FAN1 和 FAN2 两线 | FAN0 四线，FAN1 和 FAN2 两线 |
+| 风扇接口电流上限 | 0.75 A，峰值 0.9 A | 0.75 A，峰值 0.9 A |
+| 5 V 输出 | 最大 1 A | 最大 1 A |
+| 挤出电机 | E0 | E0，TMC2209，UART 模式 |
+| 板载加速度计 | 无 | LIS2DW |
+| 板载温度转换芯片 | 无 | MAX31865 |
+| 测温接口 | — | 1 路，可选 NTC 100K，PT100 或 PT1000 |
+| 扩展接口 | RGB，I2C，Probe | RGB，I2C，Probe，STOP，USB Type-C，CAN（XT30） |
+
+:::warning
+
+CAN 版加热棒，电机驱动和风扇的总电流必须小于 9 A。标准版加热棒上限为 3 A，不能按 CAN 版的 6 A 选型。
+
+:::
+
+CAN 版的 5 V 和 12 V 电路带电子保险丝，加热棒和风扇输出带保护电路。使用标准版时，直接按打印机主板配置接口，无需执行 CAN 版的烧录步骤。
+
+<DocCardList />

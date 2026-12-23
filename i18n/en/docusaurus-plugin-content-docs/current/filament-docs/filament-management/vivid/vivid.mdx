@@ -1,0 +1,82 @@
+---
+sidebar_position: 1
+description: Learn how filament travels through the four-slot BIGTREETECH ViViD system, how it changes filaments, and how to set up drying.
+---
+
+# BIGTREETECH ViViD
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-title.webp').default} width="40%" class="right-image" />
+
+## Overview
+
+BIGTREETECH ViViD feeds filament from four slots through a Buffer to a single toolhead. With Klipper and MMS, it supports multicolor printing, runout detection, and automatic spool switching when the required conditions are met. The main unit can also heat and dry filament.
+
+</div>
+
+## Getting started
+
+1. Follow the [hardware installation instructions](./vivid-hardware.mdx) to connect the PTFE tubes, USB cables, and power. Check the slot number for each tube.
+2. Follow the [software configuration instructions](./vivid-firmware.mdx) to install MMS and verify that both the main unit and the Buffer are connected. Configure the sensors, cutter, purge position, and nozzle wiping path for your toolhead.
+3. Preload the slots one at a time and calibrate the feed distance. Test loading and unloading in a single slot before trying filament changes and multicolor printing.
+
+## Slots and filament path
+
+From left to right, T0 through T3 correspond to `SLOT0` through `SLOT3`. Match the numbers at both ends of each tube between the main unit and the Buffer. Running a command from `T0` through `T3` requests a filament change. To grip the filament in a slot without changing filament, use the slot selection function.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-slots.webp').default} width="70%" />
+
+Filament travels from the main unit's inlet into the Buffer, then through the outlet and PTFE tube to the toolhead. The extruder feeds it into the nozzle. We recommend installing an Entry sensor before the extruder gears to detect when filament arrives.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-filament-path.webp').default} width="100%" />
+
+## How a filament change works
+
+1. **Unload the current filament**. If filament is already in the path, MMS unloads it according to the sensor states and configuration. It forms the tip when temperature conditions allow. If the cutter is enabled, it cuts the filament. MMS then retracts the remaining filament to just before the Gate sensor on the Buffer.
+2. **Feed the new filament**. MMS selects the target slot and feeds the filament. If an Entry sensor is installed, it detects when the filament reaches the extruder. Otherwise, the system estimates the position from the Buffer sensors.
+3. **Grip the filament**. The extruder gears try to grip the filament while MMS checks the Buffer signals. If the attempt fails, MMS retracts the filament and retries according to the configuration.
+4. **Purge and wipe the nozzle**. With these functions enabled, the toolhead moves to the configured position, extrudes the remaining material, and follows the wiping path to clean the nozzle.
+
+## Filament drying
+
+Set the target temperature for `ViViD Heater` in Mainsail or use the heating screen in KlipperScreen for ViViD.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-heater.webp').default} width="65%" />
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-dryer.webp').default} width="65%" />
+
+The table lists recommended temperatures and the default drying times in KlipperScreen for ViViD.
+
+| Filament | Drying temperature | Time |
+| --- | --- | --- |
+| PLA | 45 $^\circ\mathrm{C}$ | 4 hours |
+| PETG | 50 $^\circ\mathrm{C}$ | 4 hours |
+| ABS | 55 $^\circ\mathrm{C}$ | 4 hours |
+| ASA | 55 $^\circ\mathrm{C}$ | 4 hours |
+
+### Adjust the vent
+
+The temperature and humidity sensors are on the left and right dividers inside the chamber. If humidity is high during heating, rotate the vent to release moisture. Close the vent after heating to limit moisture entering from outside.
+
+Vent open
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-open.webp').default} width="55%" />
+
+Vent closed
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-closed.webp').default} width="55%" />
+
+### Drying while idle
+
+If heating stops early while the printer is idle, check Klipper's `[idle_timeout]` section. For 4 hours of uninterrupted drying, you can set `timeout` in that section to `14400` seconds. This setting affects the entire printer's idle behavior. Check the existing shutdown and heater control logic before making changes and avoid duplicate sections.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-idle-timeout.webp').default} width="75%" />
+
+<DocCardList />

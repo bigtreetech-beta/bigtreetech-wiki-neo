@@ -1,0 +1,82 @@
+---
+sidebar_position: 1
+description: 了解 BIGTREETECH ViViD 四槽供料系统的耗材路径，换料步骤和烘干设置。
+---
+
+# BIGTREETECH ViViD
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/vivid-title.webp').default} width="40%" class="right-image" />
+
+## 产品简介
+
+BIGTREETECH ViViD 通过缓冲器（Buffer）将四个槽位的耗材送至同一个工具头。配合 Klipper 和 MMS，可进行多色打印，监测断料并在满足条件时自动续料。主机也可为耗材加热烘干。
+
+</div>
+
+## 首次使用
+
+1. 按[硬件安装](./vivid-hardware.mdx)连接 PTFE 管，USB 线和电源。核对每根管路的槽位编号。
+2. 按[软件配置](./vivid-firmware.mdx)安装 MMS，确认主机和 Buffer 均已连接。根据实际工具头设置传感器，切刀，冲刷位置和擦嘴路径。
+3. 依次预装耗材，完成送料距离校准。先验证单槽进退料，再测试换料和多色打印。
+
+## 槽位和耗材路径
+
+从左到右，T0 至 T3 对应 `SLOT0` 至 `SLOT3`。主机和 Buffer 两端的编号要一一对应。执行 `T0` 至 `T3` 会请求换料。若只需夹紧某个槽位的耗材，请使用选料功能。
+
+<ImageView src={require('./img/vivid-slots.webp').default} width="70%" />
+
+耗材从主机进料口进入 Buffer，通过出口后沿 PTFE 管到达工具头，最后由挤出机送入喷嘴。建议在挤出机齿轮前安装进料传感器（Entry Sensor），便于判断耗材是否到位。
+
+<ImageView src={require('./img/vivid-filament-path.webp').default} width="100%" />
+
+## 一次换料如何完成
+
+1. **退出原耗材**。若料路中已有耗材，MMS 会根据传感器状态和配置执行退料。满足温度条件时进行尖端成型。启用切刀时切断耗材，再将剩余耗材退回 Buffer 的 Gate 传感器前。
+2. **送入新耗材**。选择目标槽位并送料。装有 Entry 传感器时，可据此判断耗材是否到达挤出机。未安装时，系统依靠 Buffer 的传感器估算位置。
+3. **挤出机夹料**。挤出轮尝试夹住耗材，MMS 检查缓冲器信号。若夹料失败，系统按配置退料并重试。
+4. **冲刷和擦嘴**。启用相应功能后，工具头移动到设定位置，挤出残留材料，再沿擦嘴路径清理喷嘴。
+
+## 耗材烘干
+
+在 Mainsail 中设置 `ViViD Heater` 的目标温度，或使用 ViViD 版 KlipperScreen 的加热界面。
+
+<ImageView src={require('./img/vivid-heater.webp').default} width="65%" />
+
+<ImageView src={require('./img/vivid-dryer.webp').default} width="65%" />
+
+下表为推荐温度和 ViViD 版 KlipperScreen 的默认烘干时间。
+
+| 耗材 | 烘干温度 | 时间 |
+| --- | --- | --- |
+| PLA | 45 $^\circ\mathrm{C}$ | 4 小时 |
+| PETG | 50 $^\circ\mathrm{C}$ | 4 小时 |
+| ABS | 55 $^\circ\mathrm{C}$ | 4 小时 |
+| ASA | 55 $^\circ\mathrm{C}$ | 4 小时 |
+
+### 调节排风口
+
+温湿度传感器位于仓内左右两侧隔板上。加热时若湿度较高，旋转排风口排出湿气。停止加热后关闭排风口，减少外部水汽进入。
+
+打开状态：
+
+<ImageView src={require('./img/vivid-vent-open.webp').default} width="55%" />
+
+关闭状态：
+
+<ImageView src={require('./img/vivid-vent-closed.webp').default} width="55%" />
+
+### 待机烘干
+
+若待机时加热提前停止，请检查 Klipper 的 `[idle_timeout]`。需要连续烘干 4 小时时，可将该段的 `timeout` 设为 `14400` 秒。该设置影响整台打印机的待机行为，调整前请检查现有的关机和加热器关闭逻辑，避免重复定义配置段。
+
+<ImageView src={require('./img/vivid-idle-timeout.webp').default} width="75%" />
+
+<DocCardList />

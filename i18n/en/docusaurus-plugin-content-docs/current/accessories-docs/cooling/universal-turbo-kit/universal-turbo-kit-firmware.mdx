@@ -1,0 +1,60 @@
+---
+sidebar_position: 3
+description: Configure Universal Turbo Kit fan speed in Klipper or Marlin and check that the fan starts and stops.
+---
+
+# Universal Turbo Kit Software Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+These settings apply to [mainboard speed control](./universal-turbo-kit-hardware.mdx). Manual speed control with the potentiometer requires no changes to the printer firmware.
+
+## Configure fan speed in your firmware
+
+<Tabs groupId="universal-turbo-kit-firmware">
+
+    <TabItem value="klipper" label="Klipper" default>
+
+        Refer to the mainboard pinout and replace `<FAN_PIN>` with the pin for the fan port connected to the signal wire. If `printer.cfg` already contains a `[fan]` section, edit that section to avoid duplicate definitions. The settings below come from the official [Universal-Turbo-Kit.cfg](https://github.com/bigtreetech/Universal-Turbo-Kit/blob/master/Firmware/Universal-Turbo-Kit.cfg).
+
+        ```klipper_cfg title="printer.cfg"
+        [fan]
+        pin: <FAN_PIN>
+        max_power: 0.8
+        shutdown_speed: 0
+        cycle_time: 0.005
+        hardware_pwm: False
+        kick_start_time: 0.100
+        off_below: 0.1
+        ```
+
+        This example limits the maximum output to 80% and sets the software PWM period to 0.005 seconds. A shorter period increases the load on the MCU. If you encounter scheduling errors or erratic fan speeds, stop the printer and check the MCU load and PWM settings.
+
+        Save the configuration and restart Klipper. Start at low speed and gradually increase it. Check that the fan starts, responds to speed changes, and stops.
+
+        - `max_power` limits the maximum output. To recalibrate it, set it to `1.0` and gradually increase the fan speed in the console. Record the percentage at which the actual speed stops increasing. Divide that percentage by 100 and enter the result here.
+        - `off_below` sets the low-speed cutoff. The driver stops the fan below an 8% duty cycle. With `max_power` set to 0.8, the cutoff is `0.08 / 0.8 = 0.1`. Recheck low-speed operation after changing the maximum output.
+        - To measure the cutoff, temporarily set `off_below` to `0.0`. Start the fan and gradually reduce the speed until you find the lowest percentage at which it runs steadily. Convert that percentage to a decimal. Set the cutoff to that value or slightly higher, then check that the fan starts from a standstill.
+
+    </TabItem>
+
+    <TabItem value="marlin" label="Marlin">
+
+        1. Enable `FAN_SOFT_PWM`.
+        2. Set `SOFT_PWM_SCALE` to `5`.
+        3. Recompile and flash the firmware. Use the fan control menu to check that you can change the fan speed and stop the fan.
+
+    </TabItem>
+
+    <TabItem value="duet" label="Duet">
+
+        Check the fan output on your board against the [Duet fan wiring guide](https://docs.duet3d.com/en/User_manual/Connecting_hardware/Fans_connecting) before connecting the kit's speed control wire. The blower still requires a 24 V power supply.
+
+    </TabItem>
+
+</Tabs>

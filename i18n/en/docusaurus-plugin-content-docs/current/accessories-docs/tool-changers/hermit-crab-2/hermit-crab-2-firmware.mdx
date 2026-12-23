@@ -1,0 +1,182 @@
+---
+sidebar_position: 3
+description: Build and flash Klipper firmware for Hermit Crab 2 CAN, set up USB or CAN communication, and check the pin assignments.
+---
+
+# Hermit Crab 2 CAN Firmware Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+This page applies only to Hermit Crab 2 CAN. The standard version does not require separate firmware. Check the wiring against the [hardware instructions](./hermit-crab-2-hardware.mdx?version=can) first.
+
+## Choose a flashing method
+
+| Use case | Klipper communication interface | Bootloader offset |
+| --- | --- | --- |
+| USB communication, direct flashing | USBSERIAL | No bootloader |
+| CAN communication, direct flashing | CAN bus | No bootloader |
+| CAN communication, updates via Katapult | CAN bus | 16KiB bootloader |
+
+:::warning
+
+Flashing firmware built with `No bootloader` overwrites Katapult. After installing Katapult for the first time, flash Klipper again. If Katapult is already installed and the offset matches, you can compile Klipper and update it over CAN.
+
+:::
+
+## Configure the CAN bus
+
+Skip this section for USB communication. For CAN, connect a CAN adapter such as a U2C and check the 120 $\Omega$ termination resistor at each end of the bus. The host, Katapult, and Klipper must use the same bitrate.
+
+On systems using ifupdown, enter the following settings in `/etc/network/interfaces.d/can0`. If a `can0` entry already exists, edit it in place.
+
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+
+Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `1024`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
+
+## Enter USB flashing mode
+
+Use the RP2040 BOOTSEL mode to flash firmware directly or install Katapult for the first time.
+
+1. Stop printing and make sure the heaters are off. Run `sudo systemctl stop klipper` on the host.
+2. Disconnect external power and USB from the board. If powering the board by USB alone, fit the `VUSB` jumper.
+3. Hold down BOOT and connect the board to the host with a USB Type-C data cable. Release BOOT once the board powers on.
+4. Run `lsusb` and check for `2e8a:0003`. If several boards are in flashing mode, disconnect the others before proceeding.
+
+## Install Katapult (optional)
+
+Complete this section only if you plan to update the firmware over CAN. Skip the clone command if you have already downloaded [Arksine/katapult](https://github.com/Arksine/katapult).
+
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult.git
+cd ~/katapult
+make clean
+make menuconfig
+```
+
+Use the following settings when installing Katapult over USB for the first time. You do not need to build the separate deployment application.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Build Katapult deployment application | Do not build |
+| Communication Interface | CAN bus |
+| CAN RX gpio number | 4 |
+| CAN TX gpio number | 5 |
+| CAN bus speed | 1000000 |
+
+The status LED is optional. To enable it, use `gpio16` as shown in the pinout. The board uses `gpio26` for RGB.
+
+Press `Q` to exit and `Y` to save. Make sure the target board is in BOOTSEL mode, then run the following commands.
+
+```bash
+make
+make flash FLASH_DEVICE=2e8a:0003
+```
+
+`make flash` clears the startup marker for the existing application. Once the board restarts in Katapult, you can flash Klipper over CAN.
+
+## Compile Klipper
+
+Run the following commands on the host. Verify the configuration whenever you switch target boards.
+
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+
+Enable `Enable extra low-level configuration options` and use the settings below.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | `No bootloader` for direct flashing, `16KiB bootloader` for updates via Katapult |
+| Flash chip | When using `No bootloader`, select `GENERIC_03H with CLKDIV 4` |
+| Communication interface | `USBSERIAL` for USB, `CAN bus` for CAN |
+| CAN RX / TX | RX `4`, TX `5` (CAN only) |
+| CAN bus speed | `1000000` (CAN only) |
+
+Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for the bootloader offset you selected.
+
+- For direct flashing (`No bootloader`), check for `~/klipper/out/klipper.uf2`.
+- For updates via Katapult (`16KiB bootloader`), check for `~/klipper/out/klipper.bin`.
+
+## Flash Klipper
+
+<Tabs groupId="hermit-crab-2-flash-method">
+
+    <TabItem value="usb" label="Direct USB flashing" default>
+
+        Make sure you selected `No bootloader` and the board is in BOOTSEL mode.
+
+        ```bash
+        cd ~/klipper
+        make flash FLASH_DEVICE=2e8a:0003
+        ```
+
+        For subsequent updates over USB, stop Klipper first. In the `make flash` command, replace `2e8a:0003` with the board's current full path under `/dev/serial/by-id/`.
+
+    </TabItem>
+
+    <TabItem value="katapult" label="Update via Katapult">
+
+        Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Stop Klipper, then query devices that have not yet been assigned a node ID.
+
+        ```bash
+        sudo systemctl stop klipper
+        python3 ~/katapult/scripts/flashtool.py -i can0 -q
+        ```
+
+        Record the target board's UUID after the initial installation. If an existing Klipper node does not appear, check the UUID in its original configuration. Verify the target board and replace `<UUID>` below with its actual UUID before running the command.
+
+        ```bash
+        python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <UUID>
+        ```
+
+        Wait for flashing and verification to finish. If only Katapult appears, check the firmware bootloader offset and CAN settings.
+
+    </TabItem>
+
+</Tabs>
+
+## Configure the printer
+
+1. For CAN, turn off the power, disconnect the USB flashing cable, remove the USB power jumper, and restore normal power. For USB communication, leave the data cable connected and set the jumper to match the power source.
+2. For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` while Klipper is stopped. Confirm that the target board reports `Application: Klipper` and record its UUID.
+3. Download [sample-bigtreetech-hermit-crab-2-canbus.cfg](https://github.com/bigtreetech/HermitCrab/blob/master/HermitCrab2/sample-bigtreetech-hermit-crab-2-canbus.cfg) and save it in the same directory as `printer.cfg`. Edit the file as described below before including it in `printer.cfg`.
+
+    ```klipper_cfg title="printer.cfg"
+    [include sample-bigtreetech-hermit-crab-2-canbus.cfg]
+    ```
+
+In `[mcu HermitCrab2]`, keep only `serial:` for USB and enter the actual path. For CAN, keep only `canbus_uuid:` and enter the actual UUID. Remove or comment out sections for hardware you have not connected. Merge any settings already defined in `printer.cfg` into the existing sections to avoid duplicates.
+
+### Check the toolhead pin assignments
+
+The sample names the MCU `HermitCrab2` but uses `HC2:gpio26` in the RGB section. If you keep the sample MCU name, change the RGB pin to `HermitCrab2:gpio26`. Enable the following functions only if the corresponding hardware is connected.
+
+| Function | Pins |
+| --- | --- |
+| Extruder STEP / DIR / EN | `gpio18`, `!gpio17`, `!gpio21` |
+| TMC2209 UART | `gpio19` |
+| Heater cartridge / NTC 100K | `gpio22`, `gpio27` |
+| MAX31865 chip select / SPI | `gpio9`, `spi1a` |
+| LIS2DW chip select / SPI | `gpio1`, `spi0a` |
+
+Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`. Set the current, rotation distance, temperature limits, and PID values for your motor and hotend. For a PT100 or PT1000, configure the MAX31865 to match the sensor type and DIP switch settings. Do not enable the NTC configuration at the same time.
+
+Save the configuration and run `sudo systemctl start klipper`. Once Klipper is ready, check the temperature readings at room temperature, then test each connected fan and probe. If any reading is abnormal, leave the heaters off and disconnect power before checking the wiring and sensor settings.

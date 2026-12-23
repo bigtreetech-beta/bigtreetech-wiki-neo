@@ -1,0 +1,476 @@
+[metadata]
+
+[[block]]
+key = "a1f4696ca92772a3"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 核对 Hermit Crab 2 的接线和风扇跳帽，设置 CAN 版的供电，终端电阻和测温接口。
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Check the Hermit Crab 2 wiring and fan jumpers and configure power, CAN termination, and temperature sensing on the CAN version.
+---
+'''
+
+[[block]]
+key = "cdea0ba4049adfe1"
+type = "heading"
+origin = '''
+# Hermit Crab 2 系列 硬件安装
+'''
+translate = '''
+# Hermit Crab 2 Series Hardware Installation
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "4c7612385f809a03"
+type = "paragraph"
+origin = '''
+标准版尺寸（单位为 mm）
+'''
+translate = '''
+Standard version dimensions (mm)
+'''
+
+[[block]]
+key = "a73be4cd0463e80f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-dimensions-standard.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-dimensions-standard.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "0d872b9937475b78"
+type = "paragraph"
+origin = '''
+CAN 版尺寸（单位为 mm）
+'''
+translate = '''
+CAN version dimensions (mm)
+'''
+
+[[block]]
+key = "8986cd72507b6e96"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-dimensions-can.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-dimensions-can.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "d508409e69f7a3f3"
+type = "heading"
+origin = '''
+## 连接固定板
+'''
+translate = '''
+## Connect the fixed plate
+'''
+
+[[block]]
+key = "f0546884b7485630"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{f0546884b7485630-a3cbb94ba022a80a}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{f0546884b7485630-a3cbb94ba022a80a}}
+
+:::
+'''
+
+[[block]]
+key = "f0546884b7485630-a3cbb94ba022a80a"
+type = "paragraph"
+origin = '''
+接线和调整跳帽前请断开电源和 USB。对照接口标记核对电源极性及 CANH，CANL 的位置。将电源线接到通信引脚会烧坏设备。
+'''
+translate = '''
+Disconnect power and USB before wiring or changing jumpers. Check the power polarity and the positions of CANH and CANL against the connector markings. Connecting power to the communication pins will damage the device.
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="hermit-crab-2-version" queryString="version">
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac}}
+
+    {{95a3bb9bcce50c88-e0f034928587c808}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="hermit-crab-2-version" queryString="version">
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac}}
+
+    {{95a3bb9bcce50c88-e0f034928587c808}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-71a1fb7e7f08a2ac"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="standard" label="Hermit Crab 2" default>
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac-f3c76581f55d6fb8}}
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac-3a3deb57b4ee8023}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="standard" label="Hermit Crab 2" default>
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac-f3c76581f55d6fb8}}
+
+    {{95a3bb9bcce50c88-71a1fb7e7f08a2ac-3a3deb57b4ee8023}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-71a1fb7e7f08a2ac-f3c76581f55d6fb8"
+type = "paragraph"
+origin = '''
+标准版通过线缆接到打印机主板。下图以 Octopus Pro 为例。使用其他主板时请逐一核对接口定义和线序。
+'''
+translate = '''
+The standard version connects to the printer mainboard by cable. The example below uses an Octopus Pro. For other mainboards, check each pin assignment and the wire order.
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-71a1fb7e7f08a2ac-3a3deb57b4ee8023"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-octopus-pro-wiring.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-octopus-pro-wiring.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="can" label="Hermit Crab 2 CAN">
+
+    {{95a3bb9bcce50c88-e0f034928587c808-1d9b1de9b59574c1}}
+
+    {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="can" label="Hermit Crab 2 CAN">
+
+    {{95a3bb9bcce50c88-e0f034928587c808-1d9b1de9b59574c1}}
+
+    {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-1d9b1de9b59574c1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-can-pinout.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-can-pinout.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4"
+type = "list"
+composite = true
+origin = '''
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a}}
+'''
+translate = '''
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5}}
+{{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a}}
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41"
+type = "listItem"
+composite = true
+origin = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41-619d91d3ee72754e}}
+'''
+translate = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41-619d91d3ee72754e}}
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-e893b8697237ca41-619d91d3ee72754e"
+type = "paragraph"
+origin = '''
+使用 DC 12–24 V 供电。仅通过 USB 烧录且未接外部电源时，短接 `VUSB`，确认电源指示灯亮起。恢复外部供电前先断电并取下跳帽。
+'''
+translate = '''
+Use a 12–24 V DC supply. When flashing over USB with no external power connected, fit the `VUSB` jumper and check that the power LED lights up. Turn the power off and remove the jumper before reconnecting external power.
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3"
+type = "listItem"
+composite = true
+origin = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3-c47159e73d72dc8f}}
+'''
+translate = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3-c47159e73d72dc8f}}
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-05bf16f7321189e3-c47159e73d72dc8f"
+type = "paragraph"
+origin = '''
+使用 CAN 时，确认两端各有一个 120 $\Omega$ 终端电阻。只有位于总线末端时才短接板上的 `120R`。
+'''
+translate = '''
+For CAN, check that each end of the bus has a 120 $\Omega$ termination resistor. Fit the `120R` jumper only if the board is at one end of the bus.
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5"
+type = "listItem"
+composite = true
+origin = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5-a22ed6c036468b02}}
+'''
+translate = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5-a22ed6c036468b02}}
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-805b5de3c39d3cc5-a22ed6c036468b02"
+type = "paragraph"
+origin = '''
+按图选择 NTC 100K，PT100 或 PT1000。NTC 100K 使用 `gpio27`。两线 PT100 或 PT1000 使用 MAX31865，拨码与 Klipper 的传感器参数必须匹配。
+'''
+translate = '''
+Select NTC 100K, PT100, or PT1000 as shown. NTC 100K uses `gpio27`. A two-wire PT100 or PT1000 uses the MAX31865. The DIP switch settings must match the sensor settings in Klipper.
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a"
+type = "listItem"
+composite = true
+origin = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a-6e52e4e5c6ccb98c}}
+'''
+translate = '''
+- {{95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a-6e52e4e5c6ccb98c}}
+'''
+
+[[block]]
+key = "95a3bb9bcce50c88-e0f034928587c808-0612534f87ace8e4-70edd70d90b9935a-6e52e4e5c6ccb98c"
+type = "paragraph"
+origin = '''
+板载 NTC 使用 `gpio28`，请勿将它设为热端温度传感器。
+'''
+translate = '''
+The onboard NTC uses `gpio28`. Do not assign this pin to the hotend temperature sensor.
+'''
+
+[[block]]
+key = "8a33e14f39f7ba2a"
+type = "heading"
+origin = '''
+## 风扇电压
+'''
+translate = '''
+## Fan voltage
+'''
+
+[[block]]
+key = "643d6c1f6f4032df"
+type = "paragraph"
+origin = '''
+按风扇额定电压设置对应的 VFAN 跳帽，再插入风扇。不同接口的可选电压不同。接线图中的 24 V 档用于 24 V 供电示例。
+'''
+translate = '''
+Set the corresponding VFAN jumper to the fan's rated voltage before connecting the fan. Voltage options vary by port. The 24 V position in the diagram assumes a 24 V supply.
+'''
+
+[[block]]
+key = "7f9108dddcd36360"
+type = "table"
+origin = '''
+| 接口 | 风扇 | 图示可选电压 | CAN 版控制引脚 |
+| --- | --- | --- | --- |
+| FAN0 | 四线 | 5 V 或 12 V | PWM `gpio13`，测速 `gpio12` |
+| FAN1 | 两线 | 5 V 或 24 V | `gpio14` |
+| FAN2 | 两线 | 12 V 或 24 V | `gpio15` |
+'''
+translate = '''
+| Port | Fan | Voltage options shown | Control pins on the CAN version |
+| --- | --- | --- | --- |
+| FAN0 | 4-wire | 5 V or 12 V | PWM `gpio13`, tachometer `gpio12` |
+| FAN1 | 2-wire | 5 V or 24 V | `gpio14` |
+| FAN2 | 2-wire | 12 V or 24 V | `gpio15` |
+'''
+
+[[block]]
+key = "77f9e1325a839623"
+type = "heading"
+origin = '''
+### 四线风扇
+'''
+translate = '''
+### Four-wire fan
+'''
+
+[[block]]
+key = "69655b4eb3e670a1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-four-wire-fan.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-four-wire-fan.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "86627380b507f5e6"
+type = "heading"
+origin = '''
+### 两线风扇
+'''
+translate = '''
+### Two-wire fans
+'''
+
+[[block]]
+key = "9cbc2f8906bfb98f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-two-wire-fans.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-two-wire-fans.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "e82ea90ae89e16d5"
+type = "heading"
+origin = '''
+## BLTouch 和 RGB
+'''
+translate = '''
+## BLTouch and RGB
+'''
+
+[[block]]
+key = "2c4c877b07119581"
+type = "paragraph"
+origin = '''
+按图连接 BLTouch。CAN 版的控制引脚为 `gpio23`，检测引脚为 `gpio24`。
+'''
+translate = '''
+Connect the BLTouch as shown. On the CAN version, the control pin is `gpio23` and the sensor pin is `gpio24`.
+'''
+
+[[block]]
+key = "2ef9287eeb3122c3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-bltouch.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-bltouch.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "77765b347c1c6490"
+type = "paragraph"
+origin = '''
+连接 RGB 前核对电源，信号和地线。CAN 版 RGB 数据引脚为 `gpio26`，板载状态灯为 `gpio16`。
+'''
+translate = '''
+Check the power, signal, and ground wires before connecting RGB lighting. The CAN version uses `gpio26` for RGB data and `gpio16` for the onboard status LED.
+'''
+
+[[block]]
+key = "0deb39a2787b39db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-rgb.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-rgb.webp').default} width="80%" />
+'''

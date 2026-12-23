@@ -1,0 +1,82 @@
+---
+sidebar_position: 2
+description: 核对 Hermit Crab 2 的接线和风扇跳帽，设置 CAN 版的供电，终端电阻和测温接口。
+---
+
+# Hermit Crab 2 系列 硬件安装
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 外形尺寸
+
+标准版尺寸（单位为 mm）
+
+<ImageView src={require('./img/hermit-crab-2-dimensions-standard.webp').default} width="80%" />
+
+CAN 版尺寸（单位为 mm）
+
+<ImageView src={require('./img/hermit-crab-2-dimensions-can.webp').default} width="80%" />
+
+## 连接固定板
+
+:::danger
+
+接线和调整跳帽前请断开电源和 USB。对照接口标记核对电源极性及 CANH，CANL 的位置。将电源线接到通信引脚会烧坏设备。
+
+:::
+
+<Tabs groupId="hermit-crab-2-version" queryString="version">
+
+    <TabItem value="standard" label="Hermit Crab 2" default>
+
+        标准版通过线缆接到打印机主板。下图以 Octopus Pro 为例。使用其他主板时请逐一核对接口定义和线序。
+
+        <ImageView src={require('./img/hermit-crab-2-octopus-pro-wiring.webp').default} width="100%" />
+
+    </TabItem>
+
+    <TabItem value="can" label="Hermit Crab 2 CAN">
+
+        <ImageView src={require('./img/hermit-crab-2-can-pinout.webp').default} width="100%" />
+
+        - 使用 DC 12–24 V 供电。仅通过 USB 烧录且未接外部电源时，短接 `VUSB`，确认电源指示灯亮起。恢复外部供电前先断电并取下跳帽。
+        - 使用 CAN 时，确认两端各有一个 120 $\Omega$ 终端电阻。只有位于总线末端时才短接板上的 `120R`。
+        - 按图选择 NTC 100K，PT100 或 PT1000。NTC 100K 使用 `gpio27`。两线 PT100 或 PT1000 使用 MAX31865，拨码与 Klipper 的传感器参数必须匹配。
+        - 板载 NTC 使用 `gpio28`，请勿将它设为热端温度传感器。
+
+    </TabItem>
+
+</Tabs>
+
+## 风扇电压
+
+按风扇额定电压设置对应的 VFAN 跳帽，再插入风扇。不同接口的可选电压不同。接线图中的 24 V 档用于 24 V 供电示例。
+
+| 接口 | 风扇 | 图示可选电压 | CAN 版控制引脚 |
+| --- | --- | --- | --- |
+| FAN0 | 四线 | 5 V 或 12 V | PWM `gpio13`，测速 `gpio12` |
+| FAN1 | 两线 | 5 V 或 24 V | `gpio14` |
+| FAN2 | 两线 | 12 V 或 24 V | `gpio15` |
+
+### 四线风扇
+
+<ImageView src={require('./img/hermit-crab-2-four-wire-fan.webp').default} width="80%" />
+
+### 两线风扇
+
+<ImageView src={require('./img/hermit-crab-2-two-wire-fans.webp').default} width="80%" />
+
+## BLTouch 和 RGB
+
+按图连接 BLTouch。CAN 版的控制引脚为 `gpio23`，检测引脚为 `gpio24`。
+
+<ImageView src={require('./img/hermit-crab-2-bltouch.webp').default} width="80%" />
+
+连接 RGB 前核对电源，信号和地线。CAN 版 RGB 数据引脚为 `gpio26`，板载状态灯为 `gpio16`。
+
+<ImageView src={require('./img/hermit-crab-2-rgb.webp').default} width="80%" />

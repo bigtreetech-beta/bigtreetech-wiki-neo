@@ -1,0 +1,941 @@
+[metadata]
+
+[[block]]
+key = "7f919443904cdc24"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 为 Hermit Crab 2 CAN 编译和写入 Klipper 固件，配置 USB 或 CAN 并核对引脚。
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Build and flash Klipper firmware for Hermit Crab 2 CAN, set up USB or CAN communication, and check the pin assignments.
+---
+'''
+
+[[block]]
+key = "740ae480215f73a0"
+type = "heading"
+origin = '''
+# Hermit Crab 2 CAN 固件配置
+'''
+translate = '''
+# Hermit Crab 2 CAN Firmware Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "0c40f5e1456a8f74"
+type = "paragraph"
+origin = '''
+本页仅适用于 Hermit Crab 2 CAN。标准版无需单独烧录。请先按[硬件说明](./hermit-crab-2-hardware.mdx?version=can)核对接线。
+'''
+translate = '''
+This page applies only to Hermit Crab 2 CAN. The standard version does not require separate firmware. Check the wiring against the [hardware instructions](./hermit-crab-2-hardware.mdx?version=can) first.
+'''
+
+[[block]]
+key = "b99d7967a8be3010"
+type = "heading"
+origin = '''
+## 选择烧录方式
+'''
+translate = '''
+## Choose a flashing method
+'''
+
+[[block]]
+key = "eb2f3d1c98aa5658"
+type = "table"
+origin = '''
+| 使用场景 | Klipper 通信接口 | Bootloader offset |
+| --- | --- | --- |
+| USB 通信，直接写入 | USBSERIAL | No bootloader |
+| CAN 通信，直接写入 | CAN bus | No bootloader |
+| CAN 通信，通过 Katapult 更新 | CAN bus | 16KiB bootloader |
+'''
+translate = '''
+| Use case | Klipper communication interface | Bootloader offset |
+| --- | --- | --- |
+| USB communication, direct flashing | USBSERIAL | No bootloader |
+| CAN communication, direct flashing | CAN bus | No bootloader |
+| CAN communication, updates via Katapult | CAN bus | 16KiB bootloader |
+'''
+
+[[block]]
+key = "d4bd92448093db84"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{d4bd92448093db84-085bbbf455eaccbd}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{d4bd92448093db84-085bbbf455eaccbd}}
+
+:::
+'''
+
+[[block]]
+key = "d4bd92448093db84-085bbbf455eaccbd"
+type = "paragraph"
+origin = '''
+直接写入 `No bootloader` 固件会覆盖 Katapult。首次安装 Katapult 后，需要重新写入 Klipper。已有 Katapult 且偏移量匹配时，可直接编译 Klipper 并通过 CAN 更新。
+'''
+translate = '''
+Flashing firmware built with `No bootloader` overwrites Katapult. After installing Katapult for the first time, flash Klipper again. If Katapult is already installed and the offset matches, you can compile Klipper and update it over CAN.
+'''
+
+[[block]]
+key = "89180b79487e7229"
+type = "heading"
+origin = '''
+## 配置 CAN 总线
+'''
+translate = '''
+## Configure the CAN bus
+'''
+
+[[block]]
+key = "aea848f1633d2dba"
+type = "paragraph"
+origin = '''
+USB 通信可跳过本节。使用 CAN 时，连接 U2C 等 CAN 适配器，并核对两端的 120 $\Omega$ 终端电阻。上位机，Katapult 和 Klipper 的速率必须一致。
+'''
+translate = '''
+Skip this section for USB communication. For CAN, connect a CAN adapter such as a U2C and check the 120 $\Omega$ termination resistor at each end of the bus. The host, Katapult, and Klipper must use the same bitrate.
+'''
+
+[[block]]
+key = "a7a3e06d5554e716"
+type = "paragraph"
+origin = '''
+使用 ifupdown 的系统可在 `/etc/network/interfaces.d/can0` 中配置以下参数。已有 `can0` 配置时请修改原条目。
+'''
+translate = '''
+On systems using ifupdown, enter the following settings in `/etc/network/interfaces.d/can0`. If a `can0` entry already exists, edit it in place.
+'''
+
+[[block]]
+key = "b9fe0668e0d92281"
+type = "code"
+origin = '''
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+'''
+translate = '''
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+'''
+
+[[block]]
+key = "bad3d3ae0c451715"
+type = "paragraph"
+origin = '''
+重启上位机后运行 `ip -details link show can0`，确认接口已启用，速率为 `1000000`，队列长度为 `1024`。其他网络管理方式请参考 [Klipper CAN 总线说明](https://www.klipper3d.org/CANBUS.html)。
+'''
+translate = '''
+Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `1024`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
+'''
+
+[[block]]
+key = "43d236209239cfc2"
+type = "heading"
+origin = '''
+## 进入 USB 烧录模式
+'''
+translate = '''
+## Enter USB flashing mode
+'''
+
+[[block]]
+key = "f58d7f3833f2babb"
+type = "paragraph"
+origin = '''
+直接写入固件或首次安装 Katapult 时，使用 RP2040 的 BOOTSEL 模式。
+'''
+translate = '''
+Use the RP2040 BOOTSEL mode to flash firmware directly or install Katapult for the first time.
+'''
+
+[[block]]
+key = "a40a872b1e2c4738"
+type = "list"
+composite = true
+origin = '''
+{{a40a872b1e2c4738-0206527614650546}}
+{{a40a872b1e2c4738-1fe8dafed27ee2d7}}
+{{a40a872b1e2c4738-8571d793008e4a41}}
+{{a40a872b1e2c4738-79474cf7a7cd2a97}}
+'''
+translate = '''
+{{a40a872b1e2c4738-0206527614650546}}
+{{a40a872b1e2c4738-1fe8dafed27ee2d7}}
+{{a40a872b1e2c4738-8571d793008e4a41}}
+{{a40a872b1e2c4738-79474cf7a7cd2a97}}
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-0206527614650546"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a40a872b1e2c4738-0206527614650546-a949176df7d57a11}}
+'''
+translate = '''
+1. {{a40a872b1e2c4738-0206527614650546-a949176df7d57a11}}
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-0206527614650546-a949176df7d57a11"
+type = "paragraph"
+origin = '''
+停止打印，确认加热器已关闭。在上位机执行 `sudo systemctl stop klipper`。
+'''
+translate = '''
+Stop printing and make sure the heaters are off. Run `sudo systemctl stop klipper` on the host.
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-1fe8dafed27ee2d7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a40a872b1e2c4738-1fe8dafed27ee2d7-8ce087bf3ef6b2ba}}
+'''
+translate = '''
+2. {{a40a872b1e2c4738-1fe8dafed27ee2d7-8ce087bf3ef6b2ba}}
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-1fe8dafed27ee2d7-8ce087bf3ef6b2ba"
+type = "paragraph"
+origin = '''
+断开板卡电源和 USB。仅用 USB 供电时，短接 `VUSB`。
+'''
+translate = '''
+Disconnect external power and USB from the board. If powering the board by USB alone, fit the `VUSB` jumper.
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-8571d793008e4a41"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a40a872b1e2c4738-8571d793008e4a41-4206aa57170ea857}}
+'''
+translate = '''
+3. {{a40a872b1e2c4738-8571d793008e4a41-4206aa57170ea857}}
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-8571d793008e4a41-4206aa57170ea857"
+type = "paragraph"
+origin = '''
+按住 BOOT，通过 Type-C 数据线连接上位机，上电后松开 BOOT。
+'''
+translate = '''
+Hold down BOOT and connect the board to the host with a USB Type-C data cable. Release BOOT once the board powers on.
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-79474cf7a7cd2a97"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a40a872b1e2c4738-79474cf7a7cd2a97-77e97a892345fdc3}}
+'''
+translate = '''
+4. {{a40a872b1e2c4738-79474cf7a7cd2a97-77e97a892345fdc3}}
+'''
+
+[[block]]
+key = "a40a872b1e2c4738-79474cf7a7cd2a97-77e97a892345fdc3"
+type = "paragraph"
+origin = '''
+运行 `lsusb`，确认出现 `2e8a:0003`。如有多块板处于烧录模式，请先断开其他板。
+'''
+translate = '''
+Run `lsusb` and check for `2e8a:0003`. If several boards are in flashing mode, disconnect the others before proceeding.
+'''
+
+[[block]]
+key = "266713a5a2b419dd"
+type = "heading"
+origin = '''
+## 安装 Katapult（可选）
+'''
+translate = '''
+## Install Katapult (optional)
+'''
+
+[[block]]
+key = "5a4b621ec2272ad8"
+type = "paragraph"
+origin = '''
+仅在需要通过 CAN 更新固件时执行。若已下载 [Arksine/katapult](https://github.com/Arksine/katapult)，跳过克隆命令。
+'''
+translate = '''
+Complete this section only if you plan to update the firmware over CAN. Skip the clone command if you have already downloaded [Arksine/katapult](https://github.com/Arksine/katapult).
+'''
+
+[[block]]
+key = "ace3ccdfe2bb0f95"
+type = "code"
+origin = '''
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult.git
+cd ~/katapult
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult.git
+cd ~/katapult
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "ff0561c6be9150f8"
+type = "paragraph"
+origin = '''
+通过 USB 首次安装 Katapult 时，按下表设置。无需额外编译部署程序。
+'''
+translate = '''
+Use the following settings when installing Katapult over USB for the first time. You do not need to build the separate deployment application.
+'''
+
+[[block]]
+key = "9c31d1a0a0d97d80"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Build Katapult deployment application | Do not build |
+| Communication Interface | CAN bus |
+| CAN RX gpio number | 4 |
+| CAN TX gpio number | 5 |
+| CAN bus speed | 1000000 |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Build Katapult deployment application | Do not build |
+| Communication Interface | CAN bus |
+| CAN RX gpio number | 4 |
+| CAN TX gpio number | 5 |
+| CAN bus speed | 1000000 |
+'''
+
+[[block]]
+key = "7b465ce21f59d577"
+type = "paragraph"
+origin = '''
+状态灯可不启用。如需启用，按板卡引脚图使用 `gpio16`，`gpio26` 用于 RGB。
+'''
+translate = '''
+The status LED is optional. To enable it, use `gpio16` as shown in the pinout. The board uses `gpio26` for RGB.
+'''
+
+[[block]]
+key = "54261cdcef5f24a9"
+type = "paragraph"
+origin = '''
+按 `Q` 退出并按 `Y` 保存。确认目标板已进入 BOOTSEL 模式，再执行：
+'''
+translate = '''
+Press `Q` to exit and `Y` to save. Make sure the target board is in BOOTSEL mode, then run the following commands.
+'''
+
+[[block]]
+key = "29b19af9c7c02638"
+type = "code"
+origin = '''
+```bash
+make
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+translate = '''
+```bash
+make
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+
+[[block]]
+key = "7214fb8973401ca8"
+type = "paragraph"
+origin = '''
+`make flash` 会清除原应用程序的启动标记。板卡重启并进入 Katapult 后，即可通过 CAN 写入 Klipper。
+'''
+translate = '''
+`make flash` clears the startup marker for the existing application. Once the board restarts in Katapult, you can flash Klipper over CAN.
+'''
+
+[[block]]
+key = "95490f1ce6305d6b"
+type = "heading"
+origin = '''
+## 编译 Klipper
+'''
+translate = '''
+## Compile Klipper
+'''
+
+[[block]]
+key = "a1b4b811561bfe62"
+type = "paragraph"
+origin = '''
+在上位机执行以下命令。切换目标板后请重新核对配置。
+'''
+translate = '''
+Run the following commands on the host. Verify the configuration whenever you switch target boards.
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "8251473c2d7722df"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`，按下表配置。
+'''
+translate = '''
+Enable `Enable extra low-level configuration options` and use the settings below.
+'''
+
+[[block]]
+key = "e4bda73f4abf372a"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | 直接写入选 `No bootloader`，通过 Katapult 更新选 `16KiB bootloader` |
+| Flash chip | 使用 `No bootloader` 时选 `GENERIC_03H with CLKDIV 4` |
+| Communication interface | USB 选 `USBSERIAL`，CAN 选 `CAN bus` |
+| CAN RX / TX | RX `4`，TX `5`，仅 CAN 需要 |
+| CAN bus speed | `1000000`，仅 CAN 需要 |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | `No bootloader` for direct flashing, `16KiB bootloader` for updates via Katapult |
+| Flash chip | When using `No bootloader`, select `GENERIC_03H with CLKDIV 4` |
+| Communication interface | `USBSERIAL` for USB, `CAN bus` for CAN |
+| CAN RX / TX | RX `4`, TX `5` (CAN only) |
+| CAN bus speed | `1000000` (CAN only) |
+'''
+
+[[block]]
+key = "cd3f36fadbbebc90"
+type = "paragraph"
+origin = '''
+按 `Q` 退出并按 `Y` 保存。执行 `make` 后，根据所选的启动偏移量检查生成的固件文件。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for the bootloader offset you selected.
+'''
+
+[[block]]
+key = "c0c4c84356848c86"
+type = "list"
+composite = true
+origin = '''
+{{c0c4c84356848c86-9db9db8b3fbaf766}}
+{{c0c4c84356848c86-72a7f510420a262a}}
+'''
+translate = '''
+{{c0c4c84356848c86-9db9db8b3fbaf766}}
+{{c0c4c84356848c86-72a7f510420a262a}}
+'''
+
+[[block]]
+key = "c0c4c84356848c86-9db9db8b3fbaf766"
+type = "listItem"
+composite = true
+origin = '''
+- {{c0c4c84356848c86-9db9db8b3fbaf766-9bb0559fed03ce94}}
+'''
+translate = '''
+- {{c0c4c84356848c86-9db9db8b3fbaf766-9bb0559fed03ce94}}
+'''
+
+[[block]]
+key = "c0c4c84356848c86-9db9db8b3fbaf766-9bb0559fed03ce94"
+type = "paragraph"
+origin = '''
+直接写入（`No bootloader`）生成 `~/klipper/out/klipper.uf2`。
+'''
+translate = '''
+For direct flashing (`No bootloader`), check for `~/klipper/out/klipper.uf2`.
+'''
+
+[[block]]
+key = "c0c4c84356848c86-72a7f510420a262a"
+type = "listItem"
+composite = true
+origin = '''
+- {{c0c4c84356848c86-72a7f510420a262a-7993d14cf8a5745b}}
+'''
+translate = '''
+- {{c0c4c84356848c86-72a7f510420a262a-7993d14cf8a5745b}}
+'''
+
+[[block]]
+key = "c0c4c84356848c86-72a7f510420a262a-7993d14cf8a5745b"
+type = "paragraph"
+origin = '''
+通过 Katapult 更新（`16KiB bootloader`）生成 `~/klipper/out/klipper.bin`。
+'''
+translate = '''
+For updates via Katapult (`16KiB bootloader`), check for `~/klipper/out/klipper.bin`.
+'''
+
+[[block]]
+key = "f9d97d5c9485a1cf"
+type = "heading"
+origin = '''
+## 写入 Klipper
+'''
+translate = '''
+## Flash Klipper
+'''
+
+[[block]]
+key = "6d651c798dbe31bb"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="hermit-crab-2-flash-method">
+
+    {{6d651c798dbe31bb-5729f681e93ef877}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="hermit-crab-2-flash-method">
+
+    {{6d651c798dbe31bb-5729f681e93ef877}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-5729f681e93ef877"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="usb" label="USB 直接写入" default>
+
+    {{6d651c798dbe31bb-5729f681e93ef877-875b2617d31e5fa2}}
+
+    {{6d651c798dbe31bb-5729f681e93ef877-a13732c00522cf0a}}
+
+    {{6d651c798dbe31bb-5729f681e93ef877-636ba538e5f9e145}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="usb" label="Direct USB flashing" default>
+
+    {{6d651c798dbe31bb-5729f681e93ef877-875b2617d31e5fa2}}
+
+    {{6d651c798dbe31bb-5729f681e93ef877-a13732c00522cf0a}}
+
+    {{6d651c798dbe31bb-5729f681e93ef877-636ba538e5f9e145}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-5729f681e93ef877-875b2617d31e5fa2"
+type = "paragraph"
+origin = '''
+确认已选 `No bootloader`，并且板卡处于 BOOTSEL 模式。
+'''
+translate = '''
+Make sure you selected `No bootloader` and the board is in BOOTSEL mode.
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-5729f681e93ef877-a13732c00522cf0a"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-5729f681e93ef877-636ba538e5f9e145"
+type = "paragraph"
+origin = '''
+若使用 USB 通信，后续更新可先停止 Klipper，再将 `make flash` 命令中的 `2e8a:0003` 替换为板卡当前的 `/dev/serial/by-id/` 完整路径。
+'''
+translate = '''
+For subsequent updates over USB, stop Klipper first. In the `make flash` command, replace `2e8a:0003` with the board's current full path under `/dev/serial/by-id/`.
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="katapult" label="通过 Katapult 更新">
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-1e5e4e70d9b9cf97}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-c3d34f12fa115eb9}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-010e294d2b71c889}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-f32b81c6b534f41b}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-192b6a4cbe0cd614}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="katapult" label="Update via Katapult">
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-1e5e4e70d9b9cf97}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-c3d34f12fa115eb9}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-010e294d2b71c889}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-f32b81c6b534f41b}}
+
+    {{6d651c798dbe31bb-8356a7b5df1e8a2f-192b6a4cbe0cd614}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f-1e5e4e70d9b9cf97"
+type = "paragraph"
+origin = '''
+确认固件偏移量为 16 KiB，板卡已供电并接入 CAN 总线。先停止 Klipper，再查询尚未分配节点 ID 的设备。
+'''
+translate = '''
+Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Stop Klipper, then query devices that have not yet been assigned a node ID.
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f-c3d34f12fa115eb9"
+type = "code"
+origin = '''
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+translate = '''
+```bash
+sudo systemctl stop klipper
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f-010e294d2b71c889"
+type = "paragraph"
+origin = '''
+首次安装后记录目标板的 UUID。若已有 Klipper 节点且查询不到，请核对原配置中的 UUID。确认目标板后，将下方 `<UUID>` 替换为实际值再运行。
+'''
+translate = '''
+Record the target board's UUID after the initial installation. If an existing Klipper node does not appear, check the UUID in its original configuration. Verify the target board and replace `<UUID>` below with its actual UUID before running the command.
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f-f32b81c6b534f41b"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <UUID>
+```
+'''
+translate = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <UUID>
+```
+'''
+
+[[block]]
+key = "6d651c798dbe31bb-8356a7b5df1e8a2f-192b6a4cbe0cd614"
+type = "paragraph"
+origin = '''
+等待写入和校验完成。若只能识别到 Katapult，请检查固件的启动偏移和 CAN 参数。
+'''
+translate = '''
+Wait for flashing and verification to finish. If only Katapult appears, check the firmware bootloader offset and CAN settings.
+'''
+
+[[block]]
+key = "a2bfb47be4e5b58e"
+type = "heading"
+origin = '''
+## 配置打印机
+'''
+translate = '''
+## Configure the printer
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679"
+type = "list"
+composite = true
+origin = '''
+{{1a7139aa5ccc6679-c7fc9885003be19b}}
+{{1a7139aa5ccc6679-bbd24cc7cb13c7dc}}
+{{1a7139aa5ccc6679-ac9cac4dc22bf8fb}}
+'''
+translate = '''
+{{1a7139aa5ccc6679-c7fc9885003be19b}}
+{{1a7139aa5ccc6679-bbd24cc7cb13c7dc}}
+{{1a7139aa5ccc6679-ac9cac4dc22bf8fb}}
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-c7fc9885003be19b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1a7139aa5ccc6679-c7fc9885003be19b-3058427750c13922}}
+'''
+translate = '''
+1. {{1a7139aa5ccc6679-c7fc9885003be19b-3058427750c13922}}
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-c7fc9885003be19b-3058427750c13922"
+type = "paragraph"
+origin = '''
+使用 CAN 时，断电后拔下烧录用的 USB 线，取下 USB 供电跳帽并恢复正常供电。使用 USB 通信时，保留数据线并按供电方式设置跳帽。
+'''
+translate = '''
+For CAN, turn off the power, disconnect the USB flashing cable, remove the USB power jumper, and restore normal power. For USB communication, leave the data cable connected and set the jumper to match the power source.
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-bbd24cc7cb13c7dc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1a7139aa5ccc6679-bbd24cc7cb13c7dc-12d4395aee6db02f}}
+'''
+translate = '''
+2. {{1a7139aa5ccc6679-bbd24cc7cb13c7dc-12d4395aee6db02f}}
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-bbd24cc7cb13c7dc-12d4395aee6db02f"
+type = "paragraph"
+origin = '''
+USB 连接运行 `ls /dev/serial/by-id/`，记录对应板卡的完整路径。CAN 连接在 Klipper 停止时运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，确认目标板显示 `Application: Klipper` 并记录 UUID。
+'''
+translate = '''
+For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` while Klipper is stopped. Confirm that the target board reports `Application: Klipper` and record its UUID.
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-ac9cac4dc22bf8fb"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1a7139aa5ccc6679-ac9cac4dc22bf8fb-38c9d73356ce46ec}}
+
+    {{1a7139aa5ccc6679-ac9cac4dc22bf8fb-591920bfa24c8606}}
+'''
+translate = '''
+3. {{1a7139aa5ccc6679-ac9cac4dc22bf8fb-38c9d73356ce46ec}}
+
+    {{1a7139aa5ccc6679-ac9cac4dc22bf8fb-591920bfa24c8606}}
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-ac9cac4dc22bf8fb-38c9d73356ce46ec"
+type = "paragraph"
+origin = '''
+下载 [sample-bigtreetech-hermit-crab-2-canbus.cfg](https://github.com/bigtreetech/HermitCrab/blob/master/HermitCrab2/sample-bigtreetech-hermit-crab-2-canbus.cfg)，放入 `printer.cfg` 所在目录。先按下文调整文件，再在 `printer.cfg` 中引入。
+'''
+translate = '''
+Download [sample-bigtreetech-hermit-crab-2-canbus.cfg](https://github.com/bigtreetech/HermitCrab/blob/master/HermitCrab2/sample-bigtreetech-hermit-crab-2-canbus.cfg) and save it in the same directory as `printer.cfg`. Edit the file as described below before including it in `printer.cfg`.
+'''
+
+[[block]]
+key = "1a7139aa5ccc6679-ac9cac4dc22bf8fb-591920bfa24c8606"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include sample-bigtreetech-hermit-crab-2-canbus.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include sample-bigtreetech-hermit-crab-2-canbus.cfg]
+```
+'''
+
+[[block]]
+key = "c4ed58805684f8e2"
+type = "paragraph"
+origin = '''
+在 `[mcu HermitCrab2]` 中，USB 连接只保留 `serial:` 并填入实际路径。CAN 连接只保留 `canbus_uuid:` 并填入实际 UUID。删除或注释未接入的功能段，已在 `printer.cfg` 中定义的功能请合并到原配置，避免重复。
+'''
+translate = '''
+In `[mcu HermitCrab2]`, keep only `serial:` for USB and enter the actual path. For CAN, keep only `canbus_uuid:` and enter the actual UUID. Remove or comment out sections for hardware you have not connected. Merge any settings already defined in `printer.cfg` into the existing sections to avoid duplicates.
+'''
+
+[[block]]
+key = "f1aceda07c380042"
+type = "heading"
+origin = '''
+### 核对工具头引脚
+'''
+translate = '''
+### Check the toolhead pin assignments
+'''
+
+[[block]]
+key = "26fa7c2fab645612"
+type = "paragraph"
+origin = '''
+示例将 MCU 命名为 `HermitCrab2`，但 RGB 段使用了 `HC2:gpio26`。如果沿用示例 MCU 名，请把 RGB 引脚改为 `HermitCrab2:gpio26`。仅在实际接入对应部件时启用以下功能。
+'''
+translate = '''
+The sample names the MCU `HermitCrab2` but uses `HC2:gpio26` in the RGB section. If you keep the sample MCU name, change the RGB pin to `HermitCrab2:gpio26`. Enable the following functions only if the corresponding hardware is connected.
+'''
+
+[[block]]
+key = "8643d51dbc9a3751"
+type = "table"
+origin = '''
+| 功能 | 引脚 |
+| --- | --- |
+| 挤出机 STEP / DIR / EN | `gpio18`，`!gpio17`，`!gpio21` |
+| TMC2209 UART | `gpio19` |
+| 加热棒 / NTC 100K | `gpio22`，`gpio27` |
+| MAX31865 片选 / SPI | `gpio9`，`spi1a` |
+| LIS2DW 片选 / SPI | `gpio1`，`spi0a` |
+'''
+translate = '''
+| Function | Pins |
+| --- | --- |
+| Extruder STEP / DIR / EN | `gpio18`, `!gpio17`, `!gpio21` |
+| TMC2209 UART | `gpio19` |
+| Heater cartridge / NTC 100K | `gpio22`, `gpio27` |
+| MAX31865 chip select / SPI | `gpio9`, `spi1a` |
+| LIS2DW chip select / SPI | `gpio1`, `spi0a` |
+'''
+
+[[block]]
+key = "e563b427904fe1db"
+type = "paragraph"
+origin = '''
+以上 GPIO 引脚使用 `HermitCrab2:` 前缀，反相符号放在前缀前，例如 `!HermitCrab2:gpio17`。按实际电机和热端设置电流，旋转距离，温度限制及 PID。使用 PT100 或 PT1000 时，请按传感器类型和硬件拨码设置 MAX31865，不要同时启用 NTC 配置。
+'''
+translate = '''
+Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`. Set the current, rotation distance, temperature limits, and PID values for your motor and hotend. For a PT100 or PT1000, configure the MAX31865 to match the sensor type and DIP switch settings. Do not enable the NTC configuration at the same time.
+'''
+
+[[block]]
+key = "8be48e2cb91f1417"
+type = "paragraph"
+origin = '''
+保存后执行 `sudo systemctl start klipper`。确认 Klipper 就绪，先在室温下检查温度读数，再分别测试已连接的风扇和探针。读数异常时请保持加热器关闭，断电核对接线和传感器配置。
+'''
+translate = '''
+Save the configuration and run `sudo systemctl start klipper`. Once Klipper is ready, check the temperature readings at room temperature, then test each connected fan and probe. If any reading is abnormal, leave the heaters off and disconnect power before checking the wiring and sensor settings.
+'''

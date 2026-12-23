@@ -1,0 +1,47 @@
+---
+sidebar_position: 1
+description: Check the MMB Cubic V1.0 supply voltage range, heated bed and heater cartridge ratings, fan ports, and expansion connectors.
+---
+
+# MMB Cubic V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-title.webp').default} width="40%" class="right-image" />
+
+## Overview
+
+BIGTREETECH MMB Cubic V1.0 adds heater, temperature sensor, fan, and probe connections to the MMB system. It communicates with the Klipper host over USB or CAN. The board includes a BOOT button, a replaceable fuse, and thermistor input protection.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Dimensions | 60 mm $\times$ 60 mm |
+| MCU | RP2040, ARM Cortex-M0+, 133 MHz |
+| Voltage regulator | LN5016, maximum output current of 1.5 A |
+| Board power input (DCIN) | 24–36 V DC |
+| Logic voltage | 3.3 V DC |
+| Heated bed (VBED) | Output voltage follows DCIN, 10 A maximum |
+| Heater cartridge (HE) | Output voltage follows DCIN, 5 A and 120 W at 24 V |
+| Fans | 3 speed-controlled two-wire fans, 1 A combined, 1.5 A peak |
+| Combined heater cartridge and fan current | 10 A maximum, subject to the individual port limits |
+| 5 V and 12 V outputs | 1.5 A peak each |
+| Temperature inputs | TH0, TH1, and TH2, configured for NTC 100K by default |
+| Other connectors | PROBE, RGB, CAN, USB Type-C |
+
+:::danger
+
+The output voltages of both VBED and HE follow the board's input voltage. With a 36 V supply, do not connect a 24 V heated bed or heater cartridge. Check the rated voltage and current of each load before wiring.
+
+:::
+
+<DocCardList />

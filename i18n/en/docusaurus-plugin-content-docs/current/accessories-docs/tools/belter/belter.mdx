@@ -1,0 +1,146 @@
+---
+sidebar_position: 1
+description: Use Belter to measure belt deflection, estimate tension, and compare the two belts on a CoreXY printer.
+---
+
+# Belter
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-title.webp').default} width="40%" class="right-image" />
+
+## Overview
+
+Belter measures belt deflection with a digital depth gauge. Enter the readings in the [Belter Calculation Tool](https://belter.bttwiki.com/) to estimate the tension of a single belt or compare the two belts on a CoreXY printer. Measure again after each adjustment.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Bracket | Anodized aluminum alloy |
+| Depth gauge units | Inches or millimeters |
+| Battery | 1 CR2032, 3 V, included |
+
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-structure.webp').default} width="65%" />
+
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-dimensions.webp').default} width="65%" />
+
+## Prepare the printed parts
+
+Download the following models from [PrintParts](https://github.com/bigtreetech/Belter-belt-tension-Tool/tree/master/PrintParts).
+
+- Install the `ProbeTip` measuring probe before taking readings.
+- Use the `Hand Held bracket` and `Plunger` for one-handed operation.
+- Use the `BIQU Belter Zeroing tool` for calibration.
+
+## Calibrate the tool
+
+1. Open the [Belter Calculation Tool](https://belter.bttwiki.com/).
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calculator.webp').default} width="80%" />
+
+2. Push the bracket against the depth gauge until the two sit flush. Tighten the bracket screws and check that the bracket is secure.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-structure.webp').default} width="65%" />
+
+3. Zero the depth gauge.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-zero.webp').default} width="60%" />
+
+4. Fit the `BIQU Belter Zeroing tool` calibration fixture.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-zeroing-tool.webp').default} width="60%" />
+
+5. Record the reading and enter it in `Belter Calibration Reading`.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calibration-reading.webp').default} width="80%" />
+
+6. Use calipers to measure the belt thickness.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-belt-thickness.webp').default} width="60%" />
+
+7. Enter the thickness in `Belt Thickness`.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-thickness-input.webp').default} width="80%" />
+
+8. Select the option that matches the belt width. For a custom belt, select `Custom Range` and enter the lower and upper tension limits.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-tension-range.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-custom-range.webp').default} width="80%" />
+
+## Measure and adjust tension
+
+Remove the calibration fixture and fit Belter to the belt as shown. Use the same measurement method and calibration settings throughout. The tool updates the results as you enter readings. Use the estimates only as a guide when adjusting tension.
+
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-measurement.webp').default} width="70%" />
+
+<Tabs groupId="belter-measurement">
+
+    <TabItem value="compare" label="Compare two belts" default>
+
+        1. Select `Compare Belts`. Measure belt A and enter the reading in `Belt A Reading`.
+        2. Measure belt B the same way and enter the reading in `Belt B Reading`.
+        3. Check `Balance` and `Difference %`. You can consider the belt tensions balanced if the difference is 10% or less.
+        4. Check `Tension Range` to make sure both belts are within the recommended range. If either belt is outside the range, adjust it and measure again, even if the two tensions are balanced.
+
+        <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-compare-belts.webp').default} width="80%" />
+
+    </TabItem>
+
+    <TabItem value="single" label="Measure a single belt">
+
+        1. Select `Single Belt` and enter the reading in `Belter Reading`.
+        2. Check whether the estimated tension is within the recommended range for the selected belt width. If it is outside the range, adjust the tension and measure again.
+
+        <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-single-belt.webp').default} width="80%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Calibrate the calculation model (optional)
+
+The tool includes a default model. Follow these steps only if you need to fit the parameters to your own Belter and measurement setup. You still need to calibrate the tool before using the default model.
+
+1. Verify that `Belter Calibration Reading`, `Belt Thickness`, and `Belt Width` match your test conditions.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calibration-settings.webp').default} width="80%" />
+
+2. Prepare 16 test loads from 500 g to 2000 g in 100 g increments. You can fill a container larger than 2 L with water and check the total mass of each load on a digital scale.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-water-load.webp').default} width="55%" />
+
+3. Hang the 500 g load from the belt first and wait for the setup to stabilize.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-weight-test.webp').default} width="55%" />
+
+4. Fit Belter and record the reading in the [calibration spreadsheet](<https://github.com/bigtreetech/Belter-belt-tension-Tool/blob/master/Calculation%20Tool/BIQU_Belter_Calibration_Data.xlsx>). Remove Belter completely after each measurement and reinstall it for the next one. Take 12 readings for each load.
+5. Increase the load in steps and repeat the measurements up to 2000 g. The spreadsheet discards the highest and lowest readings for each load and averages the remaining 10. Check `StDev` to assess repeatability.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-test-data.webp').default} width="100%" />
+
+6. Copy all 16 averages from the `Average (trimmed 10)` row in order of increasing load. You can include the row label. The tool ignores it automatically.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-average.webp').default} width="100%" />
+
+7. Expand `Fit Parameters from Test Data`, click any test data field, and paste the values. The tool fills the fields in order from 500 g to 2000 g.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-fit-parameters.webp').default} width="80%" />
+
+8. Check the fitted coefficient `A` and exponent `p`. The tool estimates tension using `Tension = A / (dmax - d)^p` and automatically applies the new parameters to both measurement modes.
+
+    <ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-fit-result.webp').default} width="80%" />
+
+## Community acknowledgments
+
+Thank you to everyone who helped develop and test Belter. Special thanks to @rongith for the belt deflection measurements and test data and to @anokfireball for proposing and analyzing the nonlinear tension estimation model.

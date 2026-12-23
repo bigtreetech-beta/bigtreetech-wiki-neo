@@ -1,0 +1,54 @@
+---
+sidebar_position: 1
+description: Identify the 24 V power input and fan control signal on the Eco Turbo Kit and check the driver board and cooling fan specifications.
+---
+
+# Eco Turbo Kit
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-title.webp').default} width="40%" class="right-image" />
+
+## Overview
+
+The BIQU Eco Turbo Kit uses a turbo blower to cool printed parts. The driver board connects to the printer through quick-connect terminals and pre-crimped cables and receives the fan control signal from the mainboard. A separate 24 V brushless fan cools the driver board.
+
+</div>
+
+:::warning
+
+The driver board requires 24 V DC power. The 5–24 V range applies to the fan control signal. Check the power and signal terminals separately.
+
+:::
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | STM32F042F6P6, 32-bit ARM Cortex-M0, 48 MHz |
+| Power input | 24 V DC |
+| Fan control signal input | 5–24 V DC |
+| Voltage regulator | CJ7533S, maximum output current of 300 mA |
+| Blower connector | 1 XH2.54, 3-pin |
+| Driver board cooling fan connector | 1 XH2.54, 2-pin |
+| Maximum fan output current | 3 A |
+
+Use the BOOT button on the board to enter DFU mode and update the bootloader.
+
+## Before installation
+
+Check the kit contents against the images below. Purchase the hose separately and prepare the [printed parts](./eco-turbo-kit-hardware.mdx#printed-parts) before installation.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-contents.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose.webp').default} width="55%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-printed-parts.webp').default} width="80%" />
+
+<DocCardList />

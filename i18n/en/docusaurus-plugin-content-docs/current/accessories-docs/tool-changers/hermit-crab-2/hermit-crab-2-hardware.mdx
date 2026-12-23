@@ -1,0 +1,82 @@
+---
+sidebar_position: 2
+description: Check the Hermit Crab 2 wiring and fan jumpers and configure power, CAN termination, and temperature sensing on the CAN version.
+---
+
+# Hermit Crab 2 Series Hardware Installation
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Dimensions
+
+Standard version dimensions (mm)
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-dimensions-standard.webp').default} width="80%" />
+
+CAN version dimensions (mm)
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-dimensions-can.webp').default} width="80%" />
+
+## Connect the fixed plate
+
+:::danger
+
+Disconnect power and USB before wiring or changing jumpers. Check the power polarity and the positions of CANH and CANL against the connector markings. Connecting power to the communication pins will damage the device.
+
+:::
+
+<Tabs groupId="hermit-crab-2-version" queryString="version">
+
+    <TabItem value="standard" label="Hermit Crab 2" default>
+
+        The standard version connects to the printer mainboard by cable. The example below uses an Octopus Pro. For other mainboards, check each pin assignment and the wire order.
+
+        <ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-octopus-pro-wiring.webp').default} width="100%" />
+
+    </TabItem>
+
+    <TabItem value="can" label="Hermit Crab 2 CAN">
+
+        <ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-can-pinout.webp').default} width="100%" />
+
+        - Use a 12–24 V DC supply. When flashing over USB with no external power connected, fit the `VUSB` jumper and check that the power LED lights up. Turn the power off and remove the jumper before reconnecting external power.
+        - For CAN, check that each end of the bus has a 120 $\Omega$ termination resistor. Fit the `120R` jumper only if the board is at one end of the bus.
+        - Select NTC 100K, PT100, or PT1000 as shown. NTC 100K uses `gpio27`. A two-wire PT100 or PT1000 uses the MAX31865. The DIP switch settings must match the sensor settings in Klipper.
+        - The onboard NTC uses `gpio28`. Do not assign this pin to the hotend temperature sensor.
+
+    </TabItem>
+
+</Tabs>
+
+## Fan voltage
+
+Set the corresponding VFAN jumper to the fan's rated voltage before connecting the fan. Voltage options vary by port. The 24 V position in the diagram assumes a 24 V supply.
+
+| Port | Fan | Voltage options shown | Control pins on the CAN version |
+| --- | --- | --- | --- |
+| FAN0 | 4-wire | 5 V or 12 V | PWM `gpio13`, tachometer `gpio12` |
+| FAN1 | 2-wire | 5 V or 24 V | `gpio14` |
+| FAN2 | 2-wire | 12 V or 24 V | `gpio15` |
+
+### Four-wire fan
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-four-wire-fan.webp').default} width="80%" />
+
+### Two-wire fans
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-two-wire-fans.webp').default} width="80%" />
+
+## BLTouch and RGB
+
+Connect the BLTouch as shown. On the CAN version, the control pin is `gpio23` and the sensor pin is `gpio24`.
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-bltouch.webp').default} width="80%" />
+
+Check the power, signal, and ground wires before connecting RGB lighting. The CAN version uses `gpio26` for RGB data and `gpio16` for the onboard status LED.
+
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-rgb.webp').default} width="80%" />

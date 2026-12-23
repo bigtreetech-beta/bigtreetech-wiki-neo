@@ -1,0 +1,143 @@
+---
+sidebar_position: 2
+description: 连接 Eco Turbo Kit 的供电和调速信号，并在 Voron 2.4 上安装风管和排气罩。
+---
+
+# Eco Turbo Kit 硬件安装
+
+## 外形尺寸
+
+<ImageView src={require('./img/eco-turbo-kit-blower-dimensions.webp').default} width="80%" />
+
+<ImageView src={require('./img/eco-turbo-kit-board-dimensions.webp').default} width="80%" />
+
+## 驱动板接口
+
+<ImageView src={require('./img/eco-turbo-kit-interfaces.webp').default} width="100%" />
+
+:::danger
+
+断电后接线。鼓风机和主板使用同一电源时共地。使用独立电源时，请连接两个电源的直流负极，确保控制信号有共同的参考地。信号端子的 `FAN-` 不是 GND，严禁直接接地。
+
+:::
+
+### 控制信号与电源
+
+将驱动板的风扇信号输入接到主板风扇接口，信号范围为 5–24 V。
+
+<ImageView src={require('./img/eco-turbo-kit-fan-input.webp').default} width="80%" />
+
+接好 DC 24 V 电源，确认正负极。
+
+<ImageView src={require('./img/eco-turbo-kit-power-input.webp').default} width="80%" />
+
+### 烧录接口
+
+<ImageView src={require('./img/eco-turbo-kit-programming.webp').default} width="80%" />
+
+### 驱动板散热风扇
+
+将随附的 24 V 散热风扇接到两针接口。输入 PWM 占空比低于 10% 时，散热风扇停转。占空比升至 10% 时，风扇以半速运行，半速和全速的切换点为 50%。
+
+<ImageView src={require('./img/eco-turbo-kit-cooling-fan.webp').default} width="80%" />
+
+### 涡轮风扇
+
+三针接口用于驱动板与鼓风机之间的连接。请勿用此接口将鼓风机直接接到打印机主板。
+
+<ImageView src={require('./img/eco-turbo-kit-blower.webp').default} width="80%" />
+
+## 准备 Voron 打印件 {/* #printed-parts */}
+
+打开 [Voron 2.4 和 Trident 模型目录](<https://github.com/bigtreetech/Eco-Turbo-Kit/tree/master/3D%20Model/Voron%202.4%26Trident>)。按工具头配置准备 `Stealthburner Parts` 中的打印件，另备 1 个 BIGTREETECH KNOMI V2.0，1 根 15 mm CPAP 风管和 2 条扎带。
+
+按是否使用 SFS V2.0 和 60 mm 排气风扇，选择一种排气罩。
+
+| 模型 | 另需配件 |
+| --- | --- |
+| `Voron-Exhaust-ETK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-ETK-without-fan` | 无 |
+| `Voron-Exhaust-ETK-SFS-with-fan` | SFS V2.0 和 60 mm 轴流风扇 |
+| `Voron-Exhaust-ETK-with-fan` | 60 mm 轴流风扇 |
+
+优先选择不带排气风扇的封闭式排气罩，可降低噪音。若需要保持打印腔负压，请选用风力足够的 60 mm 风扇。此时鼓风机没有完全封闭，噪音会增大。
+
+带 SFS 的排气罩基于 [MichalKelnar_1267496 的设计](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files) 改编。
+
+## 在 Voron 2.4 上安装
+
+以下以带 SFS V2.0 和 6020 排气风扇的配置为例。不使用相应配件时跳过其安装和理线步骤。
+
+1. 在打印外壳上热熔安装 8 个 M3 嵌件，正面 2 个，另一面 6 个。使嵌件与外壳表面齐平。
+
+    <ImageView src={require('./img/eco-turbo-kit-inserts-front.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-inserts-back.webp').default} width="80%" />
+
+2. 将打印好的风管接头装到鼓风机上。
+
+    <ImageView src={require('./img/eco-turbo-kit-hose-adapter.webp').default} width="80%" />
+
+3. 将 SFS 线缆穿过预留孔，把 SFS 放入安装槽，用 3 颗 M3 $\times$ 6 螺丝固定。
+
+    <ImageView src={require('./img/eco-turbo-kit-sfs-cable.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-sfs-mount.webp').default} width="80%" />
+
+4. 用 3 颗 M3 $\times$ 8 螺丝将外壳固定在鼓风机组件上。
+
+    <ImageView src={require('./img/eco-turbo-kit-housing.webp').default} width="80%" />
+
+5. 将 SFS 线缆卡入线夹。
+
+    <ImageView src={require('./img/eco-turbo-kit-cable-clip.webp').default} width="80%" />
+
+6. 用 4 颗 M3 $\times$ 30 螺丝将 6020 排气风扇固定到外壳。
+
+    <ImageView src={require('./img/eco-turbo-kit-exhaust-fan.webp').default} width="80%" />
+
+7. 接好电源线和风扇线，通过图示线槽走线。
+
+    <ImageView src={require('./img/eco-turbo-kit-cables.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-cable-slot.webp').default} width="80%" />
+
+8. 用 2 颗 M3 $\times$ 12 螺丝固定盖板。
+
+    <ImageView src={require('./img/eco-turbo-kit-cover.webp').default} width="80%" />
+
+9. 按图裁剪风管。
+
+    <ImageView src={require('./img/eco-turbo-kit-hose-cut.webp').default} width="80%" />
+
+10. 将 M5 弹片螺母装入型材槽，对准打印支架的孔距，用 2 颗 M5 $\times$ 10 螺丝固定支架。
+
+    <ImageView src={require('./img/eco-turbo-kit-t-nuts.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-bracket.webp').default} width="80%" />
+
+11. 将风管穿过排气罩右起第二个孔，旋入打印好的风管接头。
+
+    <ImageView src={require('./img/eco-turbo-kit-hose-routing.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-hose-connection.webp').default} width="80%" />
+
+12. 用 2 颗 M3 $\times$ 12 螺丝穿过排气罩和支架，固定外壳。
+
+    <ImageView src={require('./img/eco-turbo-kit-cover-mount.webp').default} width="80%" />
+
+    <ImageView src={require('./img/eco-turbo-kit-bracket-mount.webp').default} width="80%" />
+
+13. 插入 SFS 快接按钮并旋转 90 度。将 PTFE 管插入按钮，推到底，确认已在 SFS 内就位。
+
+    <ImageView src={require('./img/eco-turbo-kit-sfs-tube.webp').default} width="80%" />
+
+### 检查安装
+
+对照机内和机外视图检查风管及固定位置，再按接线图核对线序。
+
+<ImageView src={require('./img/eco-turbo-kit-interior.webp').default} width="80%" />
+
+<ImageView src={require('./img/eco-turbo-kit-exterior.webp').default} width="80%" />
+
+<ImageView src={require('./img/eco-turbo-kit-wiring.webp').default} width="100%" />

@@ -1,0 +1,90 @@
+---
+sidebar_position: 2
+description: 查看 MMB Cubic V1.0 引脚，选择风扇电压并连接加热器，温度传感器和探针。
+---
+
+# MMB Cubic V1.0 硬件安装
+
+## 外形尺寸
+
+:::info[STEP 模型]
+
+[MMB Cubic V1.0](<https://github.com/bigtreetech/MMB-Cubic/blob/master/3D/MMB%20Cubic%20V1.0.step>)
+
+:::
+
+<ImageView src={require('./img/mmb-cubic-dimensions.webp').default} width="80%" />
+
+## 接口和引脚
+
+断开外部电源和 USB 后再接线或更换跳帽。按图核对 DCIN 正负极。
+
+<ImageView src={require('./img/mmb-cubic-interfaces.webp').default} width="80%" />
+
+<ImageView src={require('./img/mmb-cubic-pinout.webp').default} width="100%" />
+
+## USB 供电
+
+仅通过 USB 给控制电路供电时，短接 `USB_5V`。接入 USB 后，3.3 V 指示灯亮起。改用外部电源前先断电并取下跳帽。
+
+<ImageView src={require('./img/mmb-cubic-usb-power.webp').default} width="65%" />
+
+## 加热棒和热床
+
+:::danger
+
+`HE` 和 `VBED` 均直接使用 DCIN 电压。36 V 供电时不得连接 24 V 负载。断电接线，温度传感器安装和读数检查完成前请勿加热。
+
+:::
+
+- 加热棒接 `HE`，控制引脚为 `gpio11`。24 V 时按 5 A，120 W 选型。
+
+    <ImageView src={require('./img/mmb-cubic-heater.webp').default} width="80%" />
+
+- 热床接 `VBED`，控制引脚为 `gpio10`，最大电流 10 A。
+
+    <ImageView src={require('./img/mmb-cubic-bed.webp').default} width="80%" />
+
+## 温度传感器
+
+TH0，TH1 和 TH2 分别对应 `gpio26`，`gpio27` 和 `gpio28`。默认接 NTC 100K。用 PT1000 时，在图中红框标示的对应位置加装 4.12 $\mathrm{k}\Omega$ 电阻，并在 Klipper 中选择匹配的传感器类型。
+
+<ImageView src={require('./img/mmb-cubic-thermistors.webp').default} width="80%" />
+
+<ImageView src={require('./img/mmb-cubic-pt1000-resistors.webp').default} width="80%" />
+
+## 风扇电压
+
+每路风扇通过独立跳帽选择电压。按图示方向，左侧为 5 V，中间为 12 V，右侧为 DCIN。
+
+:::danger
+
+DCIN 档的输出电压与主板输入电压相同。主板以 36 V 供电时，DCIN 档输出 36 V，不能接 24 V 风扇。请先断电，核对风扇额定电压后再设置跳帽，选错电压可能烧毁风扇。
+
+:::
+
+<ImageView src={require('./img/mmb-cubic-fan-voltage.webp').default} width="90%" />
+
+| 接口 | Klipper 引脚 |
+| --- | --- |
+| FAN0 | `Cubic:gpio8` |
+| FAN1 | `Cubic:gpio7` |
+| FAN2 | `Cubic:gpio6` |
+
+三路按合计 1 A，峰值 1.5 A 选型。24 V 时单路可达 1 A，三路不能同时按每路 1 A 使用。使用 5 V 或 12 V 时，三路合计也不得超过 1.5 A 的峰值限制。
+
+## CAN 总线
+
+将 CANH 与 CANH 相连，CANL 与 CANL 相连。仅当板子位于总线一端时短接 `CAN-120R`，整条总线只在两端各接一个 120 $\Omega$ 终端电阻。
+
+<ImageView src={require('./img/mmb-cubic-can.webp').default} width="80%" />
+
+## RGB 和探针
+
+RGB 的信号引脚为 `gpio9`。按图核对 5 V，信号和 GND。
+
+<ImageView src={require('./img/mmb-cubic-rgb.webp').default} width="80%" />
+
+探针接口的舵机控制引脚为 `gpio13`，检测引脚为 `gpio12`。
+
+<ImageView src={require('./img/mmb-cubic-probe.webp').default} width="80%" />

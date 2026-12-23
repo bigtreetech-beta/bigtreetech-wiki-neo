@@ -1,0 +1,249 @@
+[metadata]
+
+[[block]]
+key = "78b0179527da5a98"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 区分 Eco Turbo Kit 的 24 V 供电和风扇控制信号，了解驱动板及散热风扇规格。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Identify the 24 V power input and fan control signal on the Eco Turbo Kit and check the driver board and cooling fan specifications.
+---
+'''
+
+[[block]]
+key = "7b07ebd0497a671b"
+type = "heading"
+origin = '''
+# Eco Turbo Kit
+'''
+translate = '''
+# Eco Turbo Kit
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "8df7732d208cd9c2"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{8df7732d208cd9c2-ce45ab86bb18c480}}
+
+{{8df7732d208cd9c2-9c3aaedc83e362c7}}
+
+{{8df7732d208cd9c2-4351b1cb5ab0141d}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{8df7732d208cd9c2-ce45ab86bb18c480}}
+
+{{8df7732d208cd9c2-9c3aaedc83e362c7}}
+
+{{8df7732d208cd9c2-4351b1cb5ab0141d}}
+
+</div>
+'''
+
+[[block]]
+key = "8df7732d208cd9c2-ce45ab86bb18c480"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-title.webp').default} width="40%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-title.webp').default} width="40%" class="right-image" />
+'''
+
+[[block]]
+key = "8df7732d208cd9c2-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "8df7732d208cd9c2-4351b1cb5ab0141d"
+type = "paragraph"
+origin = '''
+BIQU Eco Turbo Kit 使用涡轮鼓风机为打印件散热。驱动板通过快接端子和预压接线材连接打印机，接收主板的风扇控制信号。独立的 24 V 无刷风扇为驱动板散热。
+'''
+translate = '''
+The BIQU Eco Turbo Kit uses a turbo blower to cool printed parts. The driver board connects to the printer through quick-connect terminals and pre-crimped cables and receives the fan control signal from the mainboard. A separate 24 V brushless fan cools the driver board.
+'''
+
+[[block]]
+key = "980b3ed90366e067"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{980b3ed90366e067-54834cf966a47e34}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{980b3ed90366e067-54834cf966a47e34}}
+
+:::
+'''
+
+[[block]]
+key = "980b3ed90366e067-54834cf966a47e34"
+type = "paragraph"
+origin = '''
+驱动板电源输入为 DC 24 V。5–24 V 是风扇控制信号的输入范围。请分别核对电源端子和信号端子。
+'''
+translate = '''
+The driver board requires 24 V DC power. The 5–24 V range applies to the fan control signal. Check the power and signal terminals separately.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "4d477d750729af81"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 主控 | STM32F042F6P6，32 位 ARM Cortex-M0，48 MHz |
+| 电源输入 | DC 24 V |
+| 风扇控制信号输入 | DC 5–24 V |
+| 电源芯片 | CJ7533S，最大输出电流 300 mA |
+| 涡轮风扇接口 | 1 个 XH2.54，3 针 |
+| 驱动板散热风扇接口 | 1 个 XH2.54，2 针 |
+| 风扇接口最大输出电流 | 3 A |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | STM32F042F6P6, 32-bit ARM Cortex-M0, 48 MHz |
+| Power input | 24 V DC |
+| Fan control signal input | 5–24 V DC |
+| Voltage regulator | CJ7533S, maximum output current of 300 mA |
+| Blower connector | 1 XH2.54, 3-pin |
+| Driver board cooling fan connector | 1 XH2.54, 2-pin |
+| Maximum fan output current | 3 A |
+'''
+
+[[block]]
+key = "8f1be6530d35558b"
+type = "paragraph"
+origin = '''
+板上预留 BOOT 按键，可进入 DFU 模式更新引导程序。
+'''
+translate = '''
+Use the BOOT button on the board to enter DFU mode and update the bootloader.
+'''
+
+[[block]]
+key = "6af6711286fb20db"
+type = "heading"
+origin = '''
+## 安装准备
+'''
+translate = '''
+## Before installation
+'''
+
+[[block]]
+key = "3144055e4a5ca5e6"
+type = "paragraph"
+origin = '''
+核对下图中的套件配件。风管需另购，安装前请准备好[打印件](./eco-turbo-kit-hardware.mdx#printed-parts)。
+'''
+translate = '''
+Check the kit contents against the images below. Purchase the hose separately and prepare the [printed parts](./eco-turbo-kit-hardware.mdx#printed-parts) before installation.
+'''
+
+[[block]]
+key = "aa8d50e33b3428cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-contents.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-contents.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "ed7dbb9ffa043d18"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-hose.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "f8d661284a4ab405"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-printed-parts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-printed-parts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

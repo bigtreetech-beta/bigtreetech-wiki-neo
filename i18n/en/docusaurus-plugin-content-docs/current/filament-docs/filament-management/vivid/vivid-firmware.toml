@@ -1,0 +1,2078 @@
+[metadata]
+
+[[block]]
+key = "39eaee3b957b634d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 在 Klipper 中配置 ViViD，校准四个槽位，使用 OrcaSlicer 进行多色打印并排查换料故障。
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Configure ViViD in Klipper, calibrate all four slots, set up multicolor printing in OrcaSlicer, and troubleshoot filament changes.
+---
+'''
+
+[[block]]
+key = "fb3b42d0a9dee71d"
+type = "heading"
+origin = '''
+# BIGTREETECH ViViD 软件配置
+'''
+translate = '''
+# BIGTREETECH ViViD Software Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "2f3f767144361124"
+type = "paragraph"
+origin = '''
+本页适用于 MMS 0.1.0496，源码见 [bigtreetech/BIGTREETECH_MMS](https://github.com/bigtreetech/BIGTREETECH_MMS)。开始前请完成[硬件安装](./vivid-hardware.mdx)，停止打印，备份打印机配置和自定义宏。
+'''
+translate = '''
+This guide covers MMS 0.1.0496. The source code is available at [bigtreetech/BIGTREETECH_MMS](https://github.com/bigtreetech/BIGTREETECH_MMS). Before you begin, complete the [hardware installation](./vivid-hardware.mdx), stop printing, and back up your printer configuration and custom macros.
+'''
+
+[[block]]
+key = "855fe8f5b004fb8e"
+type = "heading"
+origin = '''
+## 安装或升级 MMS
+'''
+translate = '''
+## Install or update MMS
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731"
+type = "list"
+composite = true
+origin = '''
+{{b4b8df5a2b4f3731-1659a8a4a0fba398}}
+{{b4b8df5a2b4f3731-3ca2feaed336e06f}}
+{{b4b8df5a2b4f3731-c9351cf93f1f18d8}}
+'''
+translate = '''
+{{b4b8df5a2b4f3731-1659a8a4a0fba398}}
+{{b4b8df5a2b4f3731-3ca2feaed336e06f}}
+{{b4b8df5a2b4f3731-c9351cf93f1f18d8}}
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-1659a8a4a0fba398"
+type = "listItem"
+composite = true
+origin = '''
+- {{b4b8df5a2b4f3731-1659a8a4a0fba398-df853cf8f68c65b9}}
+'''
+translate = '''
+- {{b4b8df5a2b4f3731-1659a8a4a0fba398-df853cf8f68c65b9}}
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-1659a8a4a0fba398-df853cf8f68c65b9"
+type = "paragraph"
+origin = '''
+上位机需要 Python 3。Klipper 请使用 [938300f](https://github.com/Klipper3d/klipper/commit/938300f3c3cc25448c499a3a8ca5b47b7a6d4fa8) 或更新版本，打印机配置中需启用 `[pause_resume]`。
+'''
+translate = '''
+The host requires Python 3. Use Klipper [938300f](https://github.com/Klipper3d/klipper/commit/938300f3c3cc25448c499a3a8ca5b47b7a6d4fa8) or later and enable `[pause_resume]` in the printer configuration.
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-3ca2feaed336e06f"
+type = "listItem"
+composite = true
+origin = '''
+- {{b4b8df5a2b4f3731-3ca2feaed336e06f-90f2a0b3145eb95f}}
+'''
+translate = '''
+- {{b4b8df5a2b4f3731-3ca2feaed336e06f-90f2a0b3145eb95f}}
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-3ca2feaed336e06f-90f2a0b3145eb95f"
+type = "paragraph"
+origin = '''
+上传时自动处理 G-code 需要 Moonraker 支持 [文件处理接口](https://github.com/Arksine/moonraker/commit/b8b28bc)。旧版 Moonraker 仍可执行普通换料和打印已处理的文件。
+'''
+translate = '''
+Automatic G-code processing during upload requires Moonraker with the [file processor API](https://github.com/Arksine/moonraker/commit/b8b28bc). Older versions of Moonraker still support regular tool changes and printing files that have already been processed.
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-c9351cf93f1f18d8"
+type = "listItem"
+composite = true
+origin = '''
+- {{b4b8df5a2b4f3731-c9351cf93f1f18d8-8655c37b45ba65e4}}
+'''
+translate = '''
+- {{b4b8df5a2b4f3731-c9351cf93f1f18d8-8655c37b45ba65e4}}
+'''
+
+[[block]]
+key = "b4b8df5a2b4f3731-c9351cf93f1f18d8-8655c37b45ba65e4"
+type = "paragraph"
+origin = '''
+如果所用的 Klipper 或 KlipperScreen 源码已集成 ViViD，请沿用该版本的更新方式，避免重复安装。
+'''
+translate = '''
+If your Klipper or KlipperScreen source already includes ViViD, use its existing update procedure to avoid installing ViViD twice.
+'''
+
+[[block]]
+key = "e569505387976adc"
+type = "paragraph"
+origin = '''
+通过 SSH 登录上位机，根据当前安装状态选择操作。
+'''
+translate = '''
+Connect to the host over SSH and choose the procedure that matches your installation.
+'''
+
+[[block]]
+key = "3c30ba5461a76214"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="vivid-mms-install">
+
+    {{3c30ba5461a76214-95a86a2e3f489246}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="vivid-mms-install">
+
+    {{3c30ba5461a76214-95a86a2e3f489246}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="install" label="首次安装" default>
+
+    {{3c30ba5461a76214-95a86a2e3f489246-183b9e10d1a7e8e4}}
+
+    {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="install" label="First installation" default>
+
+    {{3c30ba5461a76214-95a86a2e3f489246-183b9e10d1a7e8e4}}
+
+    {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-183b9e10d1a7e8e4"
+type = "code"
+origin = '''
+```bash
+cd ~
+git clone https://github.com/bigtreetech/BIGTREETECH_MMS.git
+cd ~/BIGTREETECH_MMS
+./install.sh
+```
+'''
+translate = '''
+```bash
+cd ~
+git clone https://github.com/bigtreetech/BIGTREETECH_MMS.git
+cd ~/BIGTREETECH_MMS
+./install.sh
+```
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e"
+type = "list"
+composite = true
+origin = '''
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af}}
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256}}
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d}}
+'''
+translate = '''
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af}}
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256}}
+{{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af-e5fe36bbdbfde3a7}}
+'''
+translate = '''
+1. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af-e5fe36bbdbfde3a7}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-63a120da125418af-e5fe36bbdbfde3a7"
+type = "paragraph"
+origin = '''
+根据提示选择 ViViD 和 Buffer 的串口。未识别到设备时，请按下节手动填写。
+'''
+translate = '''
+Follow the prompts to select the serial ports for ViViD and the Buffer. If the installer does not detect a device, enter its path manually as described in the next section.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256-a352ac338476278b}}
+'''
+translate = '''
+2. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256-a352ac338476278b}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-52430b3bcde59256-a352ac338476278b"
+type = "paragraph"
+origin = '''
+根据实际安装情况选择切刀，进料传感器，冲刷和擦嘴功能。
+'''
+translate = '''
+Select the cutter, entry sensor, purging, and nozzle wiping options that match your hardware.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d-b1fc1e25cffd734d}}
+'''
+translate = '''
+3. {{3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d-b1fc1e25cffd734d}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-95a86a2e3f489246-359c989564b0879e-38ee4eb8016a958d-b1fc1e25cffd734d"
+type = "paragraph"
+origin = '''
+如需在触摸屏上操作 ViViD，按提示安装对应的 KlipperScreen 组件。按提示重启相关服务。
+'''
+translate = '''
+To control ViViD from a touchscreen, install the corresponding KlipperScreen component when prompted. Restart the relevant services as prompted.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="update" label="升级已有安装">
+
+    {{3c30ba5461a76214-9b530ffb8a144363-d1219f4b960aea77}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-45f47470a5821477}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-1b4a60c6c95a78d9}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="update" label="Update an existing installation">
+
+    {{3c30ba5461a76214-9b530ffb8a144363-d1219f4b960aea77}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-45f47470a5821477}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-1b4a60c6c95a78d9}}
+
+    {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-d1219f4b960aea77"
+type = "paragraph"
+origin = '''
+在原安装目录中执行以下命令。
+'''
+translate = '''
+Run the following commands in the original installation directory.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-45f47470a5821477"
+type = "code"
+origin = '''
+```bash
+cd ~/BIGTREETECH_MMS
+git pull origin master
+./install.sh -u
+```
+'''
+translate = '''
+```bash
+cd ~/BIGTREETECH_MMS
+git pull origin master
+./install.sh -u
+```
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-1b4a60c6c95a78d9"
+type = "paragraph"
+origin = '''
+脚本会备份旧配置，迁移支持的机型参数和槽位校准数据，并安装配套宏。升级后对照备份检查以下项目。
+'''
+translate = '''
+The script backs up the old configuration, migrates supported machine settings and slot calibration data, and installs the matching macros. After the update, compare the following items against your backup.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e"
+type = "list"
+composite = true
+origin = '''
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32}}
+'''
+translate = '''
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f}}
+{{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d-cd924de9e24e60ab}}
+'''
+translate = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d-cd924de9e24e60ab}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-5f54042d6b61361d-cd924de9e24e60ab"
+type = "paragraph"
+origin = '''
+核对两台设备的串口，传感器引脚，运动坐标和续料开关。
+'''
+translate = '''
+Check the serial ports for both devices, sensor pins, motion coordinates, and automatic spool switching settings.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2-5230aa78c8b071ed}}
+'''
+translate = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2-5230aa78c8b071ed}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-bcfbed25da91bcc2-5230aa78c8b071ed"
+type = "paragraph"
+origin = '''
+保留新版 `MMS_LOAD_SLOT` 宏，它会调用原生命令完成装载。
+'''
+translate = '''
+Keep the new `MMS_LOAD_SLOT` macro. It calls the native command to load filament.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f-bbea29fb6e081c5b}}
+'''
+translate = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f-bbea29fb6e081c5b}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-cb7a41c78cc0a69f-bbea29fb6e081c5b"
+type = "paragraph"
+origin = '''
+若旧配置中仍有 `buffer_feed_margin` 或 `buffer_refill_timeout`，请移除这两个已停用的参数。
+'''
+translate = '''
+If the old configuration still contains `buffer_feed_margin` or `buffer_refill_timeout`, remove these obsolete parameters.
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32-b9bf28e93bd61e2d}}
+'''
+translate = '''
+- {{3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32-b9bf28e93bd61e2d}}
+'''
+
+[[block]]
+key = "3c30ba5461a76214-9b530ffb8a144363-c33c8edd9789e29e-4b4e63b2e7015a32-b9bf28e93bd61e2d"
+type = "paragraph"
+origin = '''
+若曾用 `cutter_sensor` 引用切刀按钮，请将原按钮的引脚和适用的 ADC 参数迁移到 `[mms cut]` 中的 `cutter_sensor_pin` 及对应的模拟量设置，再移除旧的 `[gcode_button]` 定义，避免重复占用引脚。
+'''
+translate = '''
+If you previously used `cutter_sensor` to reference a cutter button, open `[mms cut]` and move the button's pin assignment to `cutter_sensor_pin`. Transfer any applicable ADC parameters to the corresponding analog settings, then remove the old `[gcode_button]` definition to avoid assigning the pin twice.
+'''
+
+[[block]]
+key = "988fcaa006ac6551"
+type = "paragraph"
+origin = '''
+可用 `./install.sh -g` 查看版本，`-h` 查看帮助，`-i` 安装，`-d` 卸载。脚本默认检查 GitHub 更新，使用 `-z` 可跳过检查。
+'''
+translate = '''
+Use `./install.sh -g` to check the version, `-h` for help, `-i` to install, or `-d` to uninstall. The script checks GitHub for updates by default. Use `-z` to skip this check.
+'''
+
+[[block]]
+key = "fe3a8c38870d536e"
+type = "heading"
+origin = '''
+## 连接设备
+'''
+translate = '''
+## Connect the devices
+'''
+
+[[block]]
+key = "519f0d60a651f764"
+type = "list"
+composite = true
+origin = '''
+{{519f0d60a651f764-65d73f7c0707ed2f}}
+
+{{519f0d60a651f764-52839ded6bc6a39f}}
+
+{{519f0d60a651f764-a34134170bce3030}}
+{{519f0d60a651f764-65892c6ff775fae0}}
+{{519f0d60a651f764-827f2c4f311ede2f}}
+'''
+translate = '''
+{{519f0d60a651f764-65d73f7c0707ed2f}}
+
+{{519f0d60a651f764-52839ded6bc6a39f}}
+
+{{519f0d60a651f764-a34134170bce3030}}
+{{519f0d60a651f764-65892c6ff775fae0}}
+{{519f0d60a651f764-827f2c4f311ede2f}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-65d73f7c0707ed2f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{519f0d60a651f764-65d73f7c0707ed2f-d0effda6b24ff05f}}
+
+    {{519f0d60a651f764-65d73f7c0707ed2f-c572350739cdb2e2}}
+'''
+translate = '''
+1. {{519f0d60a651f764-65d73f7c0707ed2f-d0effda6b24ff05f}}
+
+    {{519f0d60a651f764-65d73f7c0707ed2f-c572350739cdb2e2}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-65d73f7c0707ed2f-d0effda6b24ff05f"
+type = "paragraph"
+origin = '''
+检查 `printer.cfg` 及其引用的文件，确保只加载一次 MMS 入口。安装程序已添加时，无需重复填写。
+'''
+translate = '''
+Check `printer.cfg` and all included files to make sure the MMS entry point is loaded only once. Skip this entry if the installer already added it.
+'''
+
+[[block]]
+key = "519f0d60a651f764-65d73f7c0707ed2f-c572350739cdb2e2"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include bigtreetech-mms/mms/mms.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include bigtreetech-mms/mms/mms.cfg]
+```
+'''
+
+[[block]]
+key = "519f0d60a651f764-52839ded6bc6a39f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{519f0d60a651f764-52839ded6bc6a39f-872c2acdcbf388fc}}
+
+    {{519f0d60a651f764-52839ded6bc6a39f-34211795142d26aa}}
+'''
+translate = '''
+2. {{519f0d60a651f764-52839ded6bc6a39f-872c2acdcbf388fc}}
+
+    {{519f0d60a651f764-52839ded6bc6a39f-34211795142d26aa}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-52839ded6bc6a39f-872c2acdcbf388fc"
+type = "paragraph"
+origin = '''
+在上位机终端查看串口路径。
+'''
+translate = '''
+List the serial device paths in the host terminal.
+'''
+
+[[block]]
+key = "519f0d60a651f764-52839ded6bc6a39f-34211795142d26aa"
+type = "code"
+origin = '''
+```bash
+ls /dev/serial/by-id/
+```
+'''
+translate = '''
+```bash
+ls /dev/serial/by-id/
+```
+'''
+
+[[block]]
+key = "519f0d60a651f764-a34134170bce3030"
+type = "listItem"
+composite = true
+origin = '''
+3. {{519f0d60a651f764-a34134170bce3030-e97b57de3c225dde}}
+'''
+translate = '''
+3. {{519f0d60a651f764-a34134170bce3030-e97b57de3c225dde}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-a34134170bce3030-e97b57de3c225dde"
+type = "paragraph"
+origin = '''
+打开 `config/bigtreetech-mms/mms/mms.cfg`。将包含 `stm32g0b1xx_vivid` 的完整路径填入 `[mcu vivid]` 的 `serial`，将包含 `stm32f042x6_buffer` 的完整路径填入 `[mcu buffer]` 的 `serial`。自动识别正确时无需修改。
+'''
+translate = '''
+Open `config/bigtreetech-mms/mms/mms.cfg`. Copy the full path containing `stm32g0b1xx_vivid` into the `[mcu vivid]` section as the value of `serial`. Copy the full path containing `stm32f042x6_buffer` into the `[mcu buffer]` section as the value of `serial`. Leave the paths unchanged if the installer detected them correctly.
+'''
+
+[[block]]
+key = "519f0d60a651f764-65892c6ff775fae0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{519f0d60a651f764-65892c6ff775fae0-4f05b3bb51e92e28}}
+'''
+translate = '''
+4. {{519f0d60a651f764-65892c6ff775fae0-4f05b3bb51e92e28}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-65892c6ff775fae0-4f05b3bb51e92e28"
+type = "paragraph"
+origin = '''
+在 `[mms]` 中设置 `entry_sensor`。建议将传感器装在挤出机齿轮前约 5–15 mm 处，取消该项注释并填入实际引脚。若原有 `[filament_switch_sensor entry_sensor]` 使用同一引脚，请勿重复定义。未安装时请保留注释。
+'''
+translate = '''
+In `[mms]`, configure `entry_sensor`. We recommend installing the sensor about 5–15 mm before the extruder gears. Uncomment the setting and enter the actual pin. If an existing `[filament_switch_sensor entry_sensor]` section uses the same pin, avoid assigning it twice. Leave the setting commented out if no sensor is installed.
+'''
+
+[[block]]
+key = "519f0d60a651f764-827f2c4f311ede2f"
+type = "listItem"
+composite = true
+origin = '''
+5. {{519f0d60a651f764-827f2c4f311ede2f-511211824ab10fd6}}
+'''
+translate = '''
+5. {{519f0d60a651f764-827f2c4f311ede2f-511211824ab10fd6}}
+'''
+
+[[block]]
+key = "519f0d60a651f764-827f2c4f311ede2f-511211824ab10fd6"
+type = "paragraph"
+origin = '''
+保存并重启 Klipper。在控制台执行 `MMS_STATUS`，确认两个设备均已连接。若出现 `unable to connect MCU`，请根据报错中的设备名称检查 USB 线和串口路径。
+'''
+translate = '''
+Save the configuration and restart Klipper. Run `MMS_STATUS` in the console to verify that both devices are connected. If you see `unable to connect MCU`, check the USB cable and serial path for the device named in the error.
+'''
+
+[[block]]
+key = "ca10fd22d6730163"
+type = "heading"
+origin = '''
+## 设置工具头和换料位置
+'''
+translate = '''
+## Set toolhead and filament change positions
+'''
+
+[[block]]
+key = "096a1fc76d51160f"
+type = "paragraph"
+origin = '''
+下列文件均位于 `config/bigtreetech-mms/` 下。先让打印机归零，再通过 Mainsail 或 KlipperScreen 小步移动工具头，记录实际的 `(X, Y)` 坐标。
+'''
+translate = '''
+All files below are relative to `config/bigtreetech-mms/`. Home the printer first. Use Mainsail or KlipperScreen to jog the toolhead in small increments and record the actual `(X, Y)` coordinates.
+'''
+
+[[block]]
+key = "7a4ae183cd367385"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{7a4ae183cd367385-06ce749d35c25e53}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{7a4ae183cd367385-06ce749d35c25e53}}
+
+:::
+'''
+
+[[block]]
+key = "7a4ae183cd367385-06ce749d35c25e53"
+type = "paragraph"
+origin = '''
+示例坐标不能直接用于其他打印机。请检查整条移动路径，确保工具头不会撞到机架，切刀或打印件。核实坐标前请勿执行自动换料。
+'''
+translate = '''
+Do not copy the example coordinates directly to another printer. Check the entire travel path for collisions with the frame, cutter, or printed part. Do not run an automatic filament change until you have verified the coordinates.
+'''
+
+[[block]]
+key = "3ec88267639fae52"
+type = "heading"
+origin = '''
+### 切刀
+'''
+translate = '''
+### Cutter
+'''
+
+[[block]]
+key = "741adcf3dc5973fb"
+type = "paragraph"
+origin = '''
+在 `base/mms-cut.cfg` 的 `[mms cut]` 中设置 `enable`。安装切刀时设为 `1`，未安装时设为 `0`。
+'''
+translate = '''
+Open `base/mms-cut.cfg`. In `[mms cut]`, set `enable` to `1` if a cutter is installed or `0` if it is not.
+'''
+
+[[block]]
+key = "9b8870403ab426a5"
+type = "list"
+composite = true
+origin = '''
+{{9b8870403ab426a5-0a0402b1ea51d070}}
+{{9b8870403ab426a5-4f3d598d6e5fe78f}}
+{{9b8870403ab426a5-d4eb0135656bc371}}
+'''
+translate = '''
+{{9b8870403ab426a5-0a0402b1ea51d070}}
+{{9b8870403ab426a5-4f3d598d6e5fe78f}}
+{{9b8870403ab426a5-d4eb0135656bc371}}
+'''
+
+[[block]]
+key = "9b8870403ab426a5-0a0402b1ea51d070"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9b8870403ab426a5-0a0402b1ea51d070-c992948f6f508cd6}}
+'''
+translate = '''
+1. {{9b8870403ab426a5-0a0402b1ea51d070-c992948f6f508cd6}}
+'''
+
+[[block]]
+key = "9b8870403ab426a5-0a0402b1ea51d070-c992948f6f508cd6"
+type = "paragraph"
+origin = '''
+将切刀刚要接触触发机构的位置填入 `cutter_init_point`。
+'''
+translate = '''
+Enter the position just before the cutter contacts the trigger mechanism in `cutter_init_point`.
+'''
+
+[[block]]
+key = "9b8870403ab426a5-4f3d598d6e5fe78f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9b8870403ab426a5-4f3d598d6e5fe78f-effa93af9beefef6}}
+'''
+translate = '''
+2. {{9b8870403ab426a5-4f3d598d6e5fe78f-effa93af9beefef6}}
+'''
+
+[[block]]
+key = "9b8870403ab426a5-4f3d598d6e5fe78f-effa93af9beefef6"
+type = "paragraph"
+origin = '''
+将切刀完成切割的位置填入 `cutter_final_point`。Filametrix 通常沿 X 轴动作，A4T 通常沿 Y 轴动作。
+'''
+translate = '''
+Enter the position where the cutter finishes the cut in `cutter_final_point`. Filametrix typically moves along the X axis and A4T along the Y axis.
+'''
+
+[[block]]
+key = "9b8870403ab426a5-d4eb0135656bc371"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9b8870403ab426a5-d4eb0135656bc371-dafdadf9edd81b76}}
+'''
+translate = '''
+3. {{9b8870403ab426a5-d4eb0135656bc371-dafdadf9edd81b76}}
+'''
+
+[[block]]
+key = "9b8870403ab426a5-d4eb0135656bc371-dafdadf9edd81b76"
+type = "paragraph"
+origin = '''
+保存并重启 Klipper。确认已归零且路径畅通后执行 `MMS_CUTTER_TEST`，检查切刀能否切断耗材并回到起点。
+'''
+translate = '''
+Save the configuration and restart Klipper. After homing and checking that the path is clear, run `MMS_CUTTER_TEST`. Verify that the cutter cuts the filament and returns to its starting position.
+'''
+
+[[block]]
+key = "14cb162c15da1069"
+type = "heading"
+origin = '''
+### 冲刷和擦嘴
+'''
+translate = '''
+### Purging and nozzle wiping
+'''
+
+[[block]]
+key = "c2137987d65392ee"
+type = "paragraph"
+origin = '''
+打开 `base/mms-purge.cfg`。分别在 `[mms purge]` 和 `[mms brush]` 中用 `enable` 开启（`1`）或关闭（`0`）对应功能。
+'''
+translate = '''
+Open `base/mms-purge.cfg`. In each of the `[mms purge]` and `[mms brush]` sections, use `enable` to turn the corresponding function on (`1`) or off (`0`).
+'''
+
+[[block]]
+key = "c7fda530beecae9a"
+type = "table"
+origin = '''
+| 配置段 | 参数 | 设置方法 |
+| --- | --- | --- |
+| `[mms purge]` | `tray_point` | 设置废料桶上方的停靠点。选在正常打印区域外且工具头可到达的位置。关闭冲刷后，换料仍需使用此坐标 |
+| `[mms purge]` | `axis_first` | 按机构选择先移动 X 轴，先移动 Y 轴或两轴同时移动，避开切刀 |
+| `[mms purge]` | `orphan_filament_length` | 设置切断后需要冲出的残料长度，单位为 mm |
+| `[mms purge]` | `purge_modifier` | 调整冲刷量的倍率 |
+| `[mms purge]` | `eject_point` | 仅在有弹射机构时设置冲刷后的弹射位置 |
+| `[mms brush]` | `wipe_points` | 按运动顺序填写刷子上的擦嘴坐标 |
+| `[mms brush]` | `wipe_times` | 设置往返擦拭次数 |
+'''
+translate = '''
+| Section | Parameter | Setting |
+| --- | --- | --- |
+| `[mms purge]` | `tray_point` | Set a parking point above the waste bin, outside the normal print area but within the toolhead's reach. Filament changes still use this position when purging is disabled |
+| `[mms purge]` | `axis_first` | Choose whether to move X first, Y first, or both axes together to clear the cutter on your machine |
+| `[mms purge]` | `orphan_filament_length` | Set the length of residual filament to purge after cutting, in mm |
+| `[mms purge]` | `purge_modifier` | Set the purge volume multiplier |
+| `[mms purge]` | `eject_point` | Set the ejection position after purging only if the printer has an ejection mechanism |
+| `[mms brush]` | `wipe_points` | Enter the nozzle wiping coordinates on the brush in travel order |
+| `[mms brush]` | `wipe_times` | Set the number of back-and-forth wiping cycles |
+'''
+
+[[block]]
+key = "d9a6517d05cc0e9e"
+type = "heading"
+origin = '''
+### 打印和暂停宏
+'''
+translate = '''
+### Print and pause macros
+'''
+
+[[block]]
+key = "19703db0e5015058"
+type = "paragraph"
+origin = '''
+在现有 `PRINT_START` 宏中，将 `MMS_CHECK_START` 放在加热，移动和重置打印状态之前。检查未通过时，请先处理控制台提示的未完成任务。
+'''
+translate = '''
+In your existing `PRINT_START` macro, call `MMS_CHECK_START` before heating, moving, or resetting the print state. If the check fails, resolve the unfinished task reported in the console first.
+'''
+
+[[block]]
+key = "9ced6a40a828f958"
+type = "paragraph"
+origin = '''
+如已自定义 `PAUSE` 和 `RESUME`，请检查是否与 MMS 重复执行回抽，补偿或清洁。需要暂停超时后关闭喷嘴并在恢复时回温，可将 `MMS_PAUSE_COOL` 合并到现有 `[idle_timeout]` 的暂停分支。具体写法见[暂停恢复与切刀保护示例](https://github.com/bigtreetech/BIGTREETECH_MMS/blob/master/docs/zh/mms_config.md)。每个配置段只保留一份。
+'''
+translate = '''
+If you have customized `PAUSE` and `RESUME`, check that they do not repeat the retraction, compensation, or cleaning steps that MMS performs. To turn off the nozzle heater when a pause times out and reheat on resume, add `MMS_PAUSE_COOL` to the pause branch of your existing `[idle_timeout]` section. See the [pause recovery and cutter protection examples](https://github.com/bigtreetech/BIGTREETECH_MMS/blob/master/docs/zh/mms_config.md). Keep only one definition of each section.
+'''
+
+[[block]]
+key = "8bf95f1ac0c81e2b"
+type = "heading"
+origin = '''
+## 首次进料和校准
+'''
+translate = '''
+## Initial loading and calibration
+'''
+
+[[block]]
+key = "f2beb7ba3137fa28"
+type = "heading"
+origin = '''
+### 预装耗材
+'''
+translate = '''
+### Preload filament
+'''
+
+[[block]]
+key = "036b90b339f9056a"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="vivid-preload">
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade}}
+
+    {{036b90b339f9056a-605f660ef370da1c}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="vivid-preload">
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade}}
+
+    {{036b90b339f9056a-605f660ef370da1c}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "036b90b339f9056a-2cbb4ce08ef28ade"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="mainsail" label="Mainsail" default>
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade-de90771f68b2d819}}
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade-11e4c9538c0ec82a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="mainsail" label="Mainsail" default>
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade-de90771f68b2d819}}
+
+    {{036b90b339f9056a-2cbb4ce08ef28ade-11e4c9538c0ec82a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "036b90b339f9056a-2cbb4ce08ef28ade-de90771f68b2d819"
+type = "paragraph"
+origin = '''
+在宏面板展开 **MMS PRELOAD**，在 **SLOT_NUM** 中输入槽位编号（0 至 3），点击 **SEND**。也可以直接在控制台执行 `MMS_PRELOAD SLOT_NUM=0`，预装第一个槽位。
+'''
+translate = '''
+Expand **MMS PRELOAD** in the macro panel, enter the slot number (0 to 3) in **SLOT_NUM**, and click **SEND**. You can also run `MMS_PRELOAD SLOT_NUM=0` in the console to preload the first slot.
+'''
+
+[[block]]
+key = "036b90b339f9056a-2cbb4ce08ef28ade-11e4c9538c0ec82a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-preload-macro.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-preload-macro.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "036b90b339f9056a-605f660ef370da1c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="klipperscreen" label="KlipperScreen">
+
+    {{036b90b339f9056a-605f660ef370da1c-9e590100098ed526}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="klipperscreen" label="KlipperScreen">
+
+    {{036b90b339f9056a-605f660ef370da1c-9e590100098ed526}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "036b90b339f9056a-605f660ef370da1c-9e590100098ed526"
+type = "paragraph"
+origin = '''
+在 ViViD 页面选择目标槽位，点击 **Pre-Load**。若界面中没有 ViViD，请确认已安装配套的 KlipperScreen 组件并重启服务。
+'''
+translate = '''
+On the ViViD screen, select the target slot and tap **Pre-Load**. If ViViD is missing, check that the matching KlipperScreen component is installed and restart the service.
+'''
+
+[[block]]
+key = "58dfd3ddadf83263"
+type = "paragraph"
+origin = '''
+等选料电机转到位并开始送料后，将捋直的耗材垂直插入对应进料口。耗材触发 Buffer 的 Gate 传感器后，会自动回退一小段距离并待机。依次预装其余槽位。
+'''
+translate = '''
+Wait for the selector motor to align and the feed mechanism to start. Straighten the filament and insert it vertically into the corresponding inlet. Once the filament triggers the Gate sensor on the Buffer, it retracts slightly to the standby position. Preload the remaining slots one at a time.
+'''
+
+[[block]]
+key = "cba061555ed1aac5"
+type = "paragraph"
+origin = '''
+使用自动进料时，检查 `base/mms-motion.cfg` 中 `[mms autoload]` 的 `enable` 和 `hardware/mms-slot.cfg` 中对应槽位的 `autoload_enable`，两项都应设为 `1`。将耗材轻轻送到进料口触发开关，等电机对齐后再继续送入，避免耗材从侧面滑出。
+'''
+translate = '''
+For automatic loading, open `base/mms-motion.cfg` and check the `[mms autoload]` section's `enable` setting. In `hardware/mms-slot.cfg`, check `autoload_enable` for the corresponding slot. Set both values to `1`. Gently insert the filament until it triggers the inlet switch. Wait for the motor to align before feeding it farther so it does not slip out sideways.
+'''
+
+[[block]]
+key = "2bc738e5903f2438"
+type = "heading"
+origin = '''
+### 校准送料距离
+'''
+translate = '''
+### Calibrate the feed distance
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2"
+type = "list"
+composite = true
+origin = '''
+{{2fdc3494bd46b3a2-a5dd9c10640f1c2e}}
+{{2fdc3494bd46b3a2-fb05e55028916a9d}}
+{{2fdc3494bd46b3a2-2d1c308a2515bd16}}
+'''
+translate = '''
+{{2fdc3494bd46b3a2-a5dd9c10640f1c2e}}
+{{2fdc3494bd46b3a2-fb05e55028916a9d}}
+{{2fdc3494bd46b3a2-2d1c308a2515bd16}}
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-a5dd9c10640f1c2e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2fdc3494bd46b3a2-a5dd9c10640f1c2e-be99d42e76dd7f93}}
+'''
+translate = '''
+1. {{2fdc3494bd46b3a2-a5dd9c10640f1c2e-be99d42e76dd7f93}}
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-a5dd9c10640f1c2e-be99d42e76dd7f93"
+type = "paragraph"
+origin = '''
+确认打印机空闲，四个槽位的耗材均已预装，管路内没有残料阻塞。
+'''
+translate = '''
+Make sure the printer is idle, all four slots are preloaded, and no residual filament is blocking the tubes.
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-fb05e55028916a9d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2fdc3494bd46b3a2-fb05e55028916a9d-4b125027333e1fff}}
+'''
+translate = '''
+2. {{2fdc3494bd46b3a2-fb05e55028916a9d-4b125027333e1fff}}
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-fb05e55028916a9d-4b125027333e1fff"
+type = "paragraph"
+origin = '''
+在控制台执行 `MMS_BOWDEN_CALIBRATION`。MMS 将逐槽测量 Gate 到 Entry 的距离。未配置 Entry 时使用 Outlet。
+'''
+translate = '''
+Run `MMS_BOWDEN_CALIBRATION` in the console. MMS measures the distance from Gate to Entry for each slot. If Entry is not configured, it uses Outlet instead.
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-2d1c308a2515bd16"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2fdc3494bd46b3a2-2d1c308a2515bd16-aee35f975259237e}}
+'''
+translate = '''
+3. {{2fdc3494bd46b3a2-2d1c308a2515bd16-aee35f975259237e}}
+'''
+
+[[block]]
+key = "2fdc3494bd46b3a2-2d1c308a2515bd16-aee35f975259237e"
+type = "paragraph"
+origin = '''
+等待控制台显示 `mms bowden calibration finish`，核对每个槽位的测量结果。未就绪的槽位会被跳过。测量成功后按槽位保存，失败的槽位保留原值。排除卡料或传感器故障后重新校准。
+'''
+translate = '''
+Wait for `mms bowden calibration finish` in the console and check the measurements for each slot. MMS skips slots that are not ready. It saves successful measurements per slot and keeps the previous values for slots where calibration failed. Clear any jams or fix sensor faults, then recalibrate.
+'''
+
+[[block]]
+key = "7cc93a2c6dffebc6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-calibration.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-calibration.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "ccc36fe3cb662ccb"
+type = "heading"
+origin = '''
+### 测试进退料
+'''
+translate = '''
+### Test loading and unloading
+'''
+
+[[block]]
+key = "2be5b4a7853c9b12"
+type = "paragraph"
+origin = '''
+下表以槽位 0 为例。先确认工具头已归零，切刀和停靠点已验证。需要挤出时，先将喷嘴加热至耗材适用的温度。
+'''
+translate = '''
+The examples below use slot 0. First, make sure the toolhead is homed and you have verified the cutter and parking position. Before extruding, heat the nozzle to a suitable temperature for the filament.
+'''
+
+[[block]]
+key = "b6bf8225bed5eb09"
+type = "table"
+origin = '''
+| 操作 | 控制台命令 | ViViD 版 KlipperScreen |
+| --- | --- | --- |
+| 仅选中并夹紧耗材 | `MMS_SELECT_SLOT SLOT_NUM=0` | Select |
+| 将耗材送至挤出机 | `MMS_LOAD_SLOT SLOT_NUM=0` | Load |
+| 将当前耗材退至 Gate 前并释放选料器 | `MMS_EJECT_SLOT` | Eject |
+| 从槽位退出耗材以更换料盘 | `MMS_POP_SLOT SLOT_NUM=0` | 使用控制台 |
+| 手动向前送料 10 mm，负值为反向 | `MMS_MOVE_SLOT SLOT_NUM=0 DISTANCE=10` | 使用控制台 |
+'''
+translate = '''
+| Action | Console command | KlipperScreen for ViViD |
+| --- | --- | --- |
+| Select and grip the filament without loading it | `MMS_SELECT_SLOT SLOT_NUM=0` | Select |
+| Feed the filament to the extruder | `MMS_LOAD_SLOT SLOT_NUM=0` | Load |
+| Retract the current filament to just before Gate and release the selector | `MMS_EJECT_SLOT` | Eject |
+| Unload the filament from the slot to change the spool | `MMS_POP_SLOT SLOT_NUM=0` | Use the console |
+| Manually feed 10 mm forward. Use a negative distance to reverse | `MMS_MOVE_SLOT SLOT_NUM=0 DISTANCE=10` | Use the console |
+'''
+
+[[block]]
+key = "4b77aafa55db8aad"
+type = "paragraph"
+origin = '''
+旧版界面可能显示 **Extruder** 和 **Buffer**。若屏幕按钮与上表不同，请使用控制台命令。完成单槽测试后，再用 `T0` 至 `T3` 测试完整换料流程。
+'''
+translate = '''
+Older interfaces may show **Extruder** and **Buffer**. If your buttons differ from those in the table, use the console commands. After testing one slot, use `T0` through `T3` to test the full filament change sequence.
+'''
+
+[[block]]
+key = "223f6421ae079274"
+type = "heading"
+origin = '''
+## 断料检测和自动续料
+'''
+translate = '''
+## Runout detection and automatic spool switching
+'''
+
+[[block]]
+key = "6c49ba1d2ef80557"
+type = "paragraph"
+origin = '''
+MMS 0.1.0496 随附的 `mms.cfg` 将断料检测和自动续料都设为 `0`（关闭）。升级后请核对这两项的实际值。需要关闭时请填 `0`，不要删除或注释对应的配置行。
+'''
+translate = '''
+The `mms.cfg` file supplied with MMS 0.1.0496 sets both runout detection and automatic spool switching to `0` (off). Check both values after upgrading. To disable a feature, set it to `0`. Do not delete or comment out the setting.
+'''
+
+[[block]]
+key = "617f3bf39c15abcf"
+type = "list"
+composite = true
+origin = '''
+{{617f3bf39c15abcf-66c64c5867005d6d}}
+
+{{617f3bf39c15abcf-9a75c0211042cf10}}
+{{617f3bf39c15abcf-1d9427dae6fca051}}
+{{617f3bf39c15abcf-b18607120a63dc49}}
+'''
+translate = '''
+{{617f3bf39c15abcf-66c64c5867005d6d}}
+
+{{617f3bf39c15abcf-9a75c0211042cf10}}
+{{617f3bf39c15abcf-1d9427dae6fca051}}
+{{617f3bf39c15abcf-b18607120a63dc49}}
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-66c64c5867005d6d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{617f3bf39c15abcf-66c64c5867005d6d-63865160ae7d8bb2}}
+
+    {{617f3bf39c15abcf-66c64c5867005d6d-8e7f9c9dcb045165}}
+'''
+translate = '''
+1. {{617f3bf39c15abcf-66c64c5867005d6d-63865160ae7d8bb2}}
+
+    {{617f3bf39c15abcf-66c64c5867005d6d-8e7f9c9dcb045165}}
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-66c64c5867005d6d-63865160ae7d8bb2"
+type = "paragraph"
+origin = '''
+打开 `mms/mms.cfg`，在已有的 `[mms]` 中设置以下两项。如只需断料暂停，请将第二项保留为 `0`。
+'''
+translate = '''
+Open `mms/mms.cfg` and set the following two options in the existing `[mms]` section. To pause on runout without switching spools, leave the second option at `0`.
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-66c64c5867005d6d-8e7f9c9dcb045165"
+type = "code"
+origin = '''
+```klipper_cfg
+filament_detection_enable: 1
+endless_spool_enable: 1
+```
+'''
+translate = '''
+```klipper_cfg
+filament_detection_enable: 1
+endless_spool_enable: 1
+```
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-9a75c0211042cf10"
+type = "listItem"
+composite = true
+origin = '''
+2. {{617f3bf39c15abcf-9a75c0211042cf10-b307ed7a5ff48fbc}}
+'''
+translate = '''
+2. {{617f3bf39c15abcf-9a75c0211042cf10-b307ed7a5ff48fbc}}
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-9a75c0211042cf10-b307ed7a5ff48fbc"
+type = "paragraph"
+origin = '''
+使用自动续料时，确认 `base/mms-purge.cfg` 中的 `[mms purge]` 和 `base/mms-motion.cfg` 中的 `[mms swap]` 均已设置 `enable: 1`。
+'''
+translate = '''
+For automatic spool switching, open `base/mms-purge.cfg` and check the `[mms purge]` section. Then open `base/mms-motion.cfg` and check the `[mms swap]` section. Both sections must have `enable: 1`.
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-1d9427dae6fca051"
+type = "listItem"
+composite = true
+origin = '''
+3. {{617f3bf39c15abcf-1d9427dae6fca051-8c42d1590ff3a706}}
+'''
+translate = '''
+3. {{617f3bf39c15abcf-1d9427dae6fca051-8c42d1590ff3a706}}
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-1d9427dae6fca051-8c42d1590ff3a706"
+type = "paragraph"
+origin = '''
+在 `hardware/mms-slot.cfg` 中为各槽位设置 `endless_with_slot`。默认依次为 0 → 1 → 2 → 3 → 0。例如，槽位 0 的 `endless_with_slot: 1` 表示用槽位 1 续料。请预装与当前打印参数相容的备用耗材。
+'''
+translate = '''
+In `hardware/mms-slot.cfg`, set `endless_with_slot` for each slot. The default sequence is 0 → 1 → 2 → 3 → 0. For example, setting slot 0 to `endless_with_slot: 1` makes slot 1 its backup. Preload backup filament compatible with the current print settings.
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-b18607120a63dc49"
+type = "listItem"
+composite = true
+origin = '''
+4. {{617f3bf39c15abcf-b18607120a63dc49-c8f960d6c88ddcc4}}
+'''
+translate = '''
+4. {{617f3bf39c15abcf-b18607120a63dc49-c8f960d6c88ddcc4}}
+'''
+
+[[block]]
+key = "617f3bf39c15abcf-b18607120a63dc49-c8f960d6c88ddcc4"
+type = "paragraph"
+origin = '''
+保存并重启 Klipper。若断料后打印暂停，先检查提示并清理指定料路中的残料，补充耗材后再恢复打印。
+'''
+translate = '''
+Save the configuration and restart Klipper. If printing pauses after runout, check the message, clear any filament left in the indicated path, and replenish the filament before resuming.
+'''
+
+[[block]]
+key = "32148372952d4179"
+type = "heading"
+origin = '''
+## OrcaSlicer 多色打印
+'''
+translate = '''
+## Multicolor printing in OrcaSlicer
+'''
+
+[[block]]
+key = "34f1777e5f739980"
+type = "list"
+composite = true
+origin = '''
+{{34f1777e5f739980-d23a5889d863e62f}}
+
+{{34f1777e5f739980-7dd5b51ba8319dcc}}
+
+{{34f1777e5f739980-b0b9fe407a54729e}}
+
+{{34f1777e5f739980-bcd918aaf1b31ca7}}
+
+{{34f1777e5f739980-887431c323e7e45a}}
+
+{{34f1777e5f739980-0ae045371e3dc7c4}}
+'''
+translate = '''
+{{34f1777e5f739980-d23a5889d863e62f}}
+
+{{34f1777e5f739980-7dd5b51ba8319dcc}}
+
+{{34f1777e5f739980-b0b9fe407a54729e}}
+
+{{34f1777e5f739980-bcd918aaf1b31ca7}}
+
+{{34f1777e5f739980-887431c323e7e45a}}
+
+{{34f1777e5f739980-0ae045371e3dc7c4}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-d23a5889d863e62f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{34f1777e5f739980-d23a5889d863e62f-9f62c90e3a119be0}}
+
+    {{34f1777e5f739980-d23a5889d863e62f-b97dd42bcad57cf6}}
+'''
+translate = '''
+1. {{34f1777e5f739980-d23a5889d863e62f-9f62c90e3a119be0}}
+
+    {{34f1777e5f739980-d23a5889d863e62f-b97dd42bcad57cf6}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-d23a5889d863e62f-9f62c90e3a119be0"
+type = "paragraph"
+origin = '''
+关闭切片软件的尖端成型功能，避免与 MMS 的动作重复而造成堵料。
+'''
+translate = '''
+Clear **Enable filament ramming** in the slicer to avoid repeating the MMS tip forming sequence and causing clogs.
+'''
+
+[[block]]
+key = "34f1777e5f739980-d23a5889d863e62f-b97dd42bcad57cf6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-ramming.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-ramming-en.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "34f1777e5f739980-7dd5b51ba8319dcc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{34f1777e5f739980-7dd5b51ba8319dcc-48b1884377805d7f}}
+
+    {{34f1777e5f739980-7dd5b51ba8319dcc-7a503e3d98b5ae11}}
+'''
+translate = '''
+2. {{34f1777e5f739980-7dd5b51ba8319dcc-48b1884377805d7f}}
+
+    {{34f1777e5f739980-7dd5b51ba8319dcc-7a503e3d98b5ae11}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-7dd5b51ba8319dcc-48b1884377805d7f"
+type = "paragraph"
+origin = '''
+添加多种耗材，启用多耗材打印。避免选用打印温度相差过大的材料，以免低温材料在喉管中提前熔化。
+'''
+translate = '''
+Add multiple filaments to enable multimaterial printing. Avoid materials with very different printing temperatures. The lower-temperature material may melt prematurely in the heat break.
+'''
+
+[[block]]
+key = "34f1777e5f739980-7dd5b51ba8319dcc-7a503e3d98b5ae11"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-multi-material.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-multi-material-en.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "34f1777e5f739980-b0b9fe407a54729e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{34f1777e5f739980-b0b9fe407a54729e-6eccd984c53c4bf6}}
+
+    {{34f1777e5f739980-b0b9fe407a54729e-95234372da8917ca}}
+'''
+translate = '''
+3. {{34f1777e5f739980-b0b9fe407a54729e-6eccd984c53c4bf6}}
+
+    {{34f1777e5f739980-b0b9fe407a54729e-95234372da8917ca}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-b0b9fe407a54729e-6eccd984c53c4bf6"
+type = "paragraph"
+origin = '''
+开启擦拭塔（Wipe Tower），减少换色后的串色和漏料。
+'''
+translate = '''
+Enable the wipe tower (**Prime tower**) to reduce color contamination and oozing after color changes.
+'''
+
+[[block]]
+key = "34f1777e5f739980-b0b9fe407a54729e-95234372da8917ca"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-wipe-tower.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-wipe-tower-en.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "34f1777e5f739980-bcd918aaf1b31ca7"
+type = "listItem"
+composite = true
+origin = '''
+4. {{34f1777e5f739980-bcd918aaf1b31ca7-70e5437eb3df7238}}
+
+    {{34f1777e5f739980-bcd918aaf1b31ca7-917667067b6ac1dd}}
+'''
+translate = '''
+4. {{34f1777e5f739980-bcd918aaf1b31ca7-70e5437eb3df7238}}
+
+    {{34f1777e5f739980-bcd918aaf1b31ca7-917667067b6ac1dd}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-bcd918aaf1b31ca7-70e5437eb3df7238"
+type = "paragraph"
+origin = '''
+若模型尚未分件，选择 **拆分到零件**，保留各部分的相对位置。
+'''
+translate = '''
+If the model is still a single part, choose **Split** followed by **To Parts** to separate the parts while preserving their relative positions.
+'''
+
+[[block]]
+key = "34f1777e5f739980-bcd918aaf1b31ca7-917667067b6ac1dd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-split.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-split-en.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "34f1777e5f739980-887431c323e7e45a"
+type = "listItem"
+composite = true
+origin = '''
+5. {{34f1777e5f739980-887431c323e7e45a-5a1414efd77bbbc1}}
+
+    {{34f1777e5f739980-887431c323e7e45a-b43a0ff423023abb}}
+'''
+translate = '''
+5. {{34f1777e5f739980-887431c323e7e45a-5a1414efd77bbbc1}}
+
+    {{34f1777e5f739980-887431c323e7e45a-b43a0ff423023abb}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-887431c323e7e45a-5a1414efd77bbbc1"
+type = "paragraph"
+origin = '''
+在 **工艺** 的 **对象** 选项卡中为每个零件指定耗材，核对材料顺序与槽位映射。
+'''
+translate = '''
+Under **Process**, open the **Objects** tab and assign a filament to each part. Check that the filament order matches the slot mapping.
+'''
+
+[[block]]
+key = "34f1777e5f739980-887431c323e7e45a-b43a0ff423023abb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-assign.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-assign-en.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "34f1777e5f739980-0ae045371e3dc7c4"
+type = "listItem"
+composite = true
+origin = '''
+6. {{34f1777e5f739980-0ae045371e3dc7c4-cb74d6d0b3b1c743}}
+
+    {{34f1777e5f739980-0ae045371e3dc7c4-f68e64f645bae45c}}
+'''
+translate = '''
+6. {{34f1777e5f739980-0ae045371e3dc7c4-cb74d6d0b3b1c743}}
+
+    {{34f1777e5f739980-0ae045371e3dc7c4-f68e64f645bae45c}}
+'''
+
+[[block]]
+key = "34f1777e5f739980-0ae045371e3dc7c4-cb74d6d0b3b1c743"
+type = "paragraph"
+origin = '''
+检查切片预览。根据换色效果和外部冲刷机构调整冲刷量。调整后重新切片，再上传 G-code 进行试打。
+'''
+translate = '''
+Check the sliced preview. Adjust the flushing volume based on the color change results and any external purging mechanism. Slice again after making changes, then upload the G-code for a test print.
+'''
+
+[[block]]
+key = "34f1777e5f739980-0ae045371e3dc7c4-f68e64f645bae45c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-flush.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('./img/vivid-flush-en.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "73b45885ed92f2ea"
+type = "heading"
+origin = '''
+## 故障排查
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "63d9c57105e14885"
+type = "heading"
+origin = '''
+### 查看传感器状态
+'''
+translate = '''
+### Check sensor states
+'''
+
+[[block]]
+key = "b4ad74698e10a9b5"
+type = "paragraph"
+origin = '''
+在控制台执行 `MMS_STATUS` 或 `MMS_INFO`。`1` 表示已选中或已触发，`0` 表示未选中或未触发。
+'''
+translate = '''
+Run `MMS_STATUS` or `MMS_INFO` in the console. A value of `1` means selected or triggered. A value of `0` means unselected or inactive.
+'''
+
+[[block]]
+key = "a6cbb8b137bd46ce"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-sensor-status.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-sensor-status.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "2536fd8be150a0e3"
+type = "table"
+origin = '''
+| 字段 | 检查位置 |
+| --- | --- |
+| `selector` | 选料器是否夹紧该槽位 |
+| `inlet` | 主机进料口是否有耗材 |
+| `gate` | 耗材是否触发 Buffer 入口开关 |
+| `outlet` | Buffer 出口开关是否触发 |
+| `entry` | 耗材是否到达挤出机入口，仅在配置对应传感器后显示 |
+'''
+translate = '''
+| Field | What to check |
+| --- | --- |
+| `selector` | Whether the selector is gripping the filament in this slot |
+| `inlet` | Whether filament is present at the main unit's inlet |
+| `gate` | Whether filament has triggered the Buffer inlet switch |
+| `outlet` | Whether the Buffer outlet switch is triggered |
+| `entry` | Whether filament has reached the extruder inlet. This field appears only when the sensor is configured |
+'''
+
+[[block]]
+key = "1d1c13b09a0aaa51"
+type = "heading"
+origin = '''
+### 进料或退料失败
+'''
+translate = '''
+### Loading or unloading fails
+'''
+
+[[block]]
+key = "ee9bda3870b387b1"
+type = "list"
+composite = true
+origin = '''
+{{ee9bda3870b387b1-e17c5994b7062d2e}}
+{{ee9bda3870b387b1-d0adbdcb96e3e199}}
+{{ee9bda3870b387b1-6cc05b5bf76abab2}}
+{{ee9bda3870b387b1-0b8924d6638bba79}}
+'''
+translate = '''
+{{ee9bda3870b387b1-e17c5994b7062d2e}}
+{{ee9bda3870b387b1-d0adbdcb96e3e199}}
+{{ee9bda3870b387b1-6cc05b5bf76abab2}}
+{{ee9bda3870b387b1-0b8924d6638bba79}}
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-e17c5994b7062d2e"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9bda3870b387b1-e17c5994b7062d2e-f068f4624e136f70}}
+'''
+translate = '''
+- {{ee9bda3870b387b1-e17c5994b7062d2e-f068f4624e136f70}}
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-e17c5994b7062d2e-f068f4624e136f70"
+type = "paragraph"
+origin = '''
+**送料时磨料**。先排除 PTFE 管弯折和接头阻力。若料路畅通，在 `base/mms-motion.cfg` 的 `[mms delivery]` 中适当降低 `speed_drive` 和 `accel_drive`。
+'''
+translate = '''
+**Filament grinding during feeding**. Check for kinks in the PTFE tubes and resistance at the fittings. If the path is clear, open `base/mms-motion.cfg` and gradually reduce the values in the `[mms delivery]` section for `speed_drive` and `accel_drive`.
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-d0adbdcb96e3e199"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9bda3870b387b1-d0adbdcb96e3e199-586ed38c6772d150}}
+'''
+translate = '''
+- {{ee9bda3870b387b1-d0adbdcb96e3e199-586ed38c6772d150}}
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-d0adbdcb96e3e199-586ed38c6772d150"
+type = "paragraph"
+origin = '''
+**夹料失败（Charge）**。检查耗材能否顺利通过 Entry 传感器，管口与挤出轮之间有无台阶卡住耗材。
+'''
+translate = '''
+**The extruder fails to grip the filament (Charge)**. Check that the filament passes freely through the Entry sensor and does not catch on a ledge between the tube and the extruder gears.
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-6cc05b5bf76abab2"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9bda3870b387b1-6cc05b5bf76abab2-8b1dd7fbcd20b020}}
+'''
+translate = '''
+- {{ee9bda3870b387b1-6cc05b5bf76abab2-8b1dd7fbcd20b020}}
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-6cc05b5bf76abab2-8b1dd7fbcd20b020"
+type = "paragraph"
+origin = '''
+**退料失败（Eject）**。若仍显示 `entry=1`，检查切刀是否已切断耗材并回位，以及是否有残料压住传感器。
+'''
+translate = '''
+**Unloading fails (Eject)**. If the status still shows `entry=1`, check that the cutter has cut the filament and returned to its starting position. Check for residual filament pressing on the sensor.
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-0b8924d6638bba79"
+type = "listItem"
+composite = true
+origin = '''
+- {{ee9bda3870b387b1-0b8924d6638bba79-b606771b368cb256}}
+'''
+translate = '''
+- {{ee9bda3870b387b1-0b8924d6638bba79-b606771b368cb256}}
+'''
+
+[[block]]
+key = "ee9bda3870b387b1-0b8924d6638bba79-b606771b368cb256"
+type = "paragraph"
+origin = '''
+**换色后错层**。检查切刀和停靠路径是否超出行程或撞击结构件，再检查 XY 皮带是否跳齿，电机是否过热或失步。使用工具头切刀时不建议采用无传感器归零。
+'''
+translate = '''
+**Layer shifts after a color change**. Check whether the cutting or parking path exceeds the travel limits or collides with the printer frame. Check for skipped teeth on the XY belts, overheated motors, or missed steps. Sensorless homing is not recommended with a toolhead cutter.
+'''
+
+[[block]]
+key = "412ad2ecef9f7fba"
+type = "heading"
+origin = '''
+### 暂停后无法恢复
+'''
+translate = '''
+### Unable to resume after a pause
+'''
+
+[[block]]
+key = "ea2325e8ff7db696"
+type = "paragraph"
+origin = '''
+排除故障后，按控制台提示执行 `RESUME`。重新归零或释放电机后，原返回点会失效。需要放弃任务时，手动任务使用 `CLEAR_PAUSE`，打印任务使用 `CANCEL_PRINT`。
+'''
+translate = '''
+After clearing the fault, run `RESUME` as prompted in the console. Homing again or releasing the motors invalidates the original return position. To abandon a manual task, use `CLEAR_PAUSE`. To end a print job, use `CANCEL_PRINT`.
+'''
+
+[[block]]
+key = "24d2945aaf076504"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{24d2945aaf076504-e9450690e80da2a0}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{24d2945aaf076504-e9450690e80da2a0}}
+
+:::
+'''
+
+[[block]]
+key = "24d2945aaf076504-e9450690e80da2a0"
+type = "paragraph"
+origin = '''
+若切刀尚未回位，请勿归零，调平，停车或擦嘴。取消任务不会清除切刀回程状态。检查机构并确认 XYZ 位置仍可信后，可在空闲状态执行 `MMS_SIMPLE_CUT` 完成回程。若位置已不可信，请先按机型维修流程确认工具头安全脱离切刀机构，再重启 Klipper 并归零。
+'''
+translate = '''
+If the cutter has not returned, do not home, level the bed, park the toolhead, or wipe the nozzle. Canceling the task does not clear the pending cutter return. Inspect the mechanism and verify that the XYZ position is still reliable. You can then run `MMS_SIMPLE_CUT` while the printer is idle to complete the return. If the position is unreliable, follow the service procedure for your printer to confirm that the toolhead is safely clear of the cutter mechanism before restarting Klipper and homing.
+'''
+
+[[block]]
+key = "5d1230281cd05b4f"
+type = "heading"
+origin = '''
+### 无法开启烘干
+'''
+translate = '''
+### Filament drying will not start
+'''
+
+[[block]]
+key = "55f8c0943b157229"
+type = "paragraph"
+origin = '''
+检查床扇控制宏是否重写了 `SET_HEATER_TEMPERATURE`，导致只处理喷嘴和热床。若使用 `rename_existing: _SET_HEATER_TEMPERATURE`，请确保其他加热器的请求会传给原命令 `_SET_HEATER_TEMPERATURE HEATER={HEATER} TARGET={TARGET}`。保留原有的温度参数和床扇逻辑。
+'''
+translate = '''
+Check whether a bed fan macro overrides `SET_HEATER_TEMPERATURE` and handles only the nozzle and heated bed. If you use `rename_existing: _SET_HEATER_TEMPERATURE`, make sure the macro forwards requests for other heaters to the original command, `_SET_HEATER_TEMPERATURE HEATER={HEATER} TARGET={TARGET}`. Keep the existing temperature parameters and bed fan logic.
+'''
+
+[[block]]
+key = "8ee4e83881cc863d"
+type = "heading"
+origin = '''
+## 更新主机和 Buffer 固件
+'''
+translate = '''
+## Update the main unit and Buffer firmware
+'''
+
+[[block]]
+key = "31c25347ee0f0bf0"
+type = "paragraph"
+origin = '''
+ViViD 和 Buffer 均预装 Katapult。仅需更新 MMS 时，无需重新烧录设备。请在打印机空闲且供电稳定时操作，烧录期间不要断电或拔出 USB 线。
+'''
+translate = '''
+Both ViViD and the Buffer come with Katapult installed. You do not need to reflash the devices just to update MMS. Flash only while the printer is idle and the power supply is stable. Do not turn off the power or unplug USB during flashing.
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca"
+type = "list"
+composite = true
+origin = '''
+{{1deb32f6da9de6ca-8f9e5a854d189c85}}
+
+{{1deb32f6da9de6ca-2fa42c77adb79a6f}}
+{{1deb32f6da9de6ca-5b6fefb5229daa43}}
+'''
+translate = '''
+{{1deb32f6da9de6ca-8f9e5a854d189c85}}
+
+{{1deb32f6da9de6ca-2fa42c77adb79a6f}}
+{{1deb32f6da9de6ca-5b6fefb5229daa43}}
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-8f9e5a854d189c85"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1deb32f6da9de6ca-8f9e5a854d189c85-b755186e43f4d4d2}}
+
+    {{1deb32f6da9de6ca-8f9e5a854d189c85-0dccacd4cea8cdb9}}
+'''
+translate = '''
+1. {{1deb32f6da9de6ca-8f9e5a854d189c85-b755186e43f4d4d2}}
+
+    {{1deb32f6da9de6ca-8f9e5a854d189c85-0dccacd4cea8cdb9}}
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-8f9e5a854d189c85-b755186e43f4d4d2"
+type = "paragraph"
+origin = '''
+在上位机进入 MMS 目录，启动官方烧录脚本。
+'''
+translate = '''
+On the host, open the MMS directory and run the official flashing script.
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-8f9e5a854d189c85-0dccacd4cea8cdb9"
+type = "code"
+origin = '''
+```bash
+cd ~/BIGTREETECH_MMS
+./flash.sh
+```
+'''
+translate = '''
+```bash
+cd ~/BIGTREETECH_MMS
+./flash.sh
+```
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-2fa42c77adb79a6f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1deb32f6da9de6ca-2fa42c77adb79a6f-5763819614455691}}
+'''
+translate = '''
+2. {{1deb32f6da9de6ca-2fa42c77adb79a6f-5763819614455691}}
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-2fa42c77adb79a6f-5763819614455691"
+type = "paragraph"
+origin = '''
+对照串口路径选择包含 `vivid` 或 `buffer` 的目标设备。脚本会检查固件内容，默认写入对应的出厂固件。更新另一个设备时请重新运行脚本并核对设备编号。
+'''
+translate = '''
+Select the target device by checking its serial path for `vivid` or `buffer`. The script verifies the firmware contents and flashes the corresponding factory firmware by default. To update the other device, run the script again and verify the device ID.
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-5b6fefb5229daa43"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1deb32f6da9de6ca-5b6fefb5229daa43-33e3c1737b872c9c}}
+'''
+translate = '''
+3. {{1deb32f6da9de6ca-5b6fefb5229daa43-33e3c1737b872c9c}}
+'''
+
+[[block]]
+key = "1deb32f6da9de6ca-5b6fefb5229daa43-33e3c1737b872c9c"
+type = "paragraph"
+origin = '''
+烧录完成后重启 Klipper，检查两个 MCU 的连接状态。
+'''
+translate = '''
+After flashing, restart Klipper and check that both MCUs are connected.
+'''
+
+[[block]]
+key = "c0772b2c228575e3"
+type = "paragraph"
+origin = '''
+如需指定自编译固件，在同一目录执行 `./flash.sh -f ~/klipper/out/klipper.bin`。自编译固件可能缺少未连接上位机时的状态灯等预设功能。
+'''
+translate = '''
+To use firmware you compiled yourself, run `./flash.sh -f ~/klipper/out/klipper.bin` from the same directory. Custom builds may omit factory features such as the status LED indication when the host is disconnected.
+'''
+
+[[block]]
+key = "3b948507eb880723"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="vivid-mcu">
+
+    {{3b948507eb880723-5ae6c7d6784c0274}}
+
+    {{3b948507eb880723-e935afb982ba8071}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="vivid-mcu">
+
+    {{3b948507eb880723-5ae6c7d6784c0274}}
+
+    {{3b948507eb880723-e935afb982ba8071}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "3b948507eb880723-5ae6c7d6784c0274"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="vivid" label="ViViD" default>
+
+    {{3b948507eb880723-5ae6c7d6784c0274-8ff9387460822182}}
+
+    {{3b948507eb880723-5ae6c7d6784c0274-991d329a026d3279}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="vivid" label="ViViD" default>
+
+    {{3b948507eb880723-5ae6c7d6784c0274-8ff9387460822182}}
+
+    {{3b948507eb880723-5ae6c7d6784c0274-991d329a026d3279}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3b948507eb880723-5ae6c7d6784c0274-8ff9387460822182"
+type = "paragraph"
+origin = '''
+主机使用 STM32G0B1。
+'''
+translate = '''
+The main unit uses an STM32G0B1.
+'''
+
+[[block]]
+key = "3b948507eb880723-5ae6c7d6784c0274-991d329a026d3279"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-main-mcu.webp').default} width="85%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-main-mcu.webp').default} width="85%" />
+'''
+
+[[block]]
+key = "3b948507eb880723-e935afb982ba8071"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="buffer" label="Buffer">
+
+    {{3b948507eb880723-e935afb982ba8071-3af869751aa6708c}}
+
+    {{3b948507eb880723-e935afb982ba8071-aa616c4c47a67a66}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="buffer" label="Buffer">
+
+    {{3b948507eb880723-e935afb982ba8071-3af869751aa6708c}}
+
+    {{3b948507eb880723-e935afb982ba8071-aa616c4c47a67a66}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3b948507eb880723-e935afb982ba8071-3af869751aa6708c"
+type = "paragraph"
+origin = '''
+Buffer 使用 STM32F042。闪存容量有限，请按图关闭部分功能，避免固件超出可用空间。
+'''
+translate = '''
+The Buffer uses an STM32F042. Flash space is limited. Disable the features shown in the image so the firmware fits in the available space.
+'''
+
+[[block]]
+key = "3b948507eb880723-e935afb982ba8071-aa616c4c47a67a66"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-buffer-mcu.webp').default} width="85%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-buffer-mcu.webp').default} width="85%" />
+'''
+
+[[block]]
+key = "742a441c2d294962"
+type = "heading"
+origin = '''
+## 自定义换料动作
+'''
+translate = '''
+## Customize filament changes
+'''
+
+[[block]]
+key = "2aa312faae33e588"
+type = "paragraph"
+origin = '''
+可在对应模块中通过 `custom_before` 和 `custom_after` 指定动作前后调用的宏。例如，在 `[mms charge]` 中设置 `custom_before: MMS_CHARGE_CUSTOM_BEFORE` 时，需同时定义同名宏。请先独立验证宏的运动范围，避免在宏内再次触发换料或恢复打印。
+'''
+translate = '''
+Use `custom_before` and `custom_after` in the relevant module to specify macros to run before and after an action. For example, if the `[mms charge]` section contains `custom_before: MMS_CHARGE_CUSTOM_BEFORE`, you must also define the named macro. Verify the macro's travel range separately first. Do not trigger another filament change or resume printing from inside the macro.
+'''
+
+[[block]]
+key = "7f6d32f2be6b831a"
+type = "paragraph"
+origin = '''
+使用 Blobifier 收集冲刷废料时，可参考 [Blobifier 配置示例](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/examples/blobifier)。旧版 MMS 未集成 Spoolman，升级后请先核实所用版本支持的料盘管理功能。
+'''
+translate = '''
+If you use a Blobifier to collect purge waste, see the [Blobifier configuration example](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/examples/blobifier). Older versions of MMS did not integrate Spoolman. After upgrading, check which spool management features your version supports.
+'''

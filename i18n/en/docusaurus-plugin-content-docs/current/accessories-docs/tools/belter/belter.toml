@@ -1,0 +1,1223 @@
+[metadata]
+
+[[block]]
+key = "e1d4d3648948bd0f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 使用 Belter 测量皮带挠度，估算张力并比较 CoreXY 打印机的两条皮带。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Use Belter to measure belt deflection, estimate tension, and compare the two belts on a CoreXY printer.
+---
+'''
+
+[[block]]
+key = "2aeb37de8d3c518d"
+type = "heading"
+origin = '''
+# Belter
+'''
+translate = '''
+# Belter
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "527e5fb6f899595b"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{527e5fb6f899595b-2e2623c61268c310}}
+
+{{527e5fb6f899595b-9c3aaedc83e362c7}}
+
+{{527e5fb6f899595b-343dfec559ee65ce}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{527e5fb6f899595b-2e2623c61268c310}}
+
+{{527e5fb6f899595b-9c3aaedc83e362c7}}
+
+{{527e5fb6f899595b-343dfec559ee65ce}}
+
+</div>
+'''
+
+[[block]]
+key = "527e5fb6f899595b-2e2623c61268c310"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-title.webp').default} width="40%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-title.webp').default} width="40%" class="right-image" />
+'''
+
+[[block]]
+key = "527e5fb6f899595b-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "527e5fb6f899595b-343dfec559ee65ce"
+type = "paragraph"
+origin = '''
+Belter 通过数显深度计测量皮带挠度。将读数输入 [Belter Calculation Tool](https://belter.bttwiki.com/)，可估算单条皮带的张力，也可以比较 CoreXY 打印机上两条皮带的张力。调整后请重新测量。
+'''
+translate = '''
+Belter measures belt deflection with a digital depth gauge. Enter the readings in the [Belter Calculation Tool](https://belter.bttwiki.com/) to estimate the tension of a single belt or compare the two belts on a CoreXY printer. Measure again after each adjustment.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "208484fef4759053"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 支架 | 阳极氧化铝合金 |
+| 深度计单位 | 英寸或毫米 |
+| 电池 | 1 节 CR2032，3 V，随附 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Bracket | Anodized aluminum alloy |
+| Depth gauge units | Inches or millimeters |
+| Battery | 1 CR2032, 3 V, included |
+'''
+
+[[block]]
+key = "256d33941bc23b3c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-structure.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-structure.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "6d7b72eb554f701e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-dimensions.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-dimensions.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "bd2746a1d0973c16"
+type = "heading"
+origin = '''
+## 准备打印件
+'''
+translate = '''
+## Prepare the printed parts
+'''
+
+[[block]]
+key = "239b9ed481b1ad3c"
+type = "paragraph"
+origin = '''
+从 [PrintParts](https://github.com/bigtreetech/Belter-belt-tension-Tool/tree/master/PrintParts) 下载以下模型。
+'''
+translate = '''
+Download the following models from [PrintParts](https://github.com/bigtreetech/Belter-belt-tension-Tool/tree/master/PrintParts).
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8"
+type = "list"
+composite = true
+origin = '''
+{{9ca43c39e9b0d7c8-de804fe2e7ea7560}}
+{{9ca43c39e9b0d7c8-b5a9743c53e7e33c}}
+{{9ca43c39e9b0d7c8-4c7294119627fc6e}}
+'''
+translate = '''
+{{9ca43c39e9b0d7c8-de804fe2e7ea7560}}
+{{9ca43c39e9b0d7c8-b5a9743c53e7e33c}}
+{{9ca43c39e9b0d7c8-4c7294119627fc6e}}
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-de804fe2e7ea7560"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ca43c39e9b0d7c8-de804fe2e7ea7560-994baebeceadb9ed}}
+'''
+translate = '''
+- {{9ca43c39e9b0d7c8-de804fe2e7ea7560-994baebeceadb9ed}}
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-de804fe2e7ea7560-994baebeceadb9ed"
+type = "paragraph"
+origin = '''
+`ProbeTip` 用作测量探头，测量前请安装到位。
+'''
+translate = '''
+Install the `ProbeTip` measuring probe before taking readings.
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-b5a9743c53e7e33c"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ca43c39e9b0d7c8-b5a9743c53e7e33c-cc84bd9cca7b09c5}}
+'''
+translate = '''
+- {{9ca43c39e9b0d7c8-b5a9743c53e7e33c-cc84bd9cca7b09c5}}
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-b5a9743c53e7e33c-cc84bd9cca7b09c5"
+type = "paragraph"
+origin = '''
+`Hand Held bracket` 和 `Plunger` 用于单手操作。
+'''
+translate = '''
+Use the `Hand Held bracket` and `Plunger` for one-handed operation.
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-4c7294119627fc6e"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ca43c39e9b0d7c8-4c7294119627fc6e-7c9165acf7829b9d}}
+'''
+translate = '''
+- {{9ca43c39e9b0d7c8-4c7294119627fc6e-7c9165acf7829b9d}}
+'''
+
+[[block]]
+key = "9ca43c39e9b0d7c8-4c7294119627fc6e-7c9165acf7829b9d"
+type = "paragraph"
+origin = '''
+`BIQU Belter Zeroing tool` 用于校准。
+'''
+translate = '''
+Use the `BIQU Belter Zeroing tool` for calibration.
+'''
+
+[[block]]
+key = "8d9427a0560aac67"
+type = "heading"
+origin = '''
+## 校准工具
+'''
+translate = '''
+## Calibrate the tool
+'''
+
+[[block]]
+key = "a5f1a609d52b4875"
+type = "list"
+composite = true
+origin = '''
+{{a5f1a609d52b4875-a588e566d186d3d4}}
+
+{{a5f1a609d52b4875-54a06f0004eaeef2}}
+
+{{a5f1a609d52b4875-3b7aa2548ff90f72}}
+
+{{a5f1a609d52b4875-549f51246f69c0f3}}
+
+{{a5f1a609d52b4875-4f3d6dabe451f833}}
+
+{{a5f1a609d52b4875-bc0db2030722a0e8}}
+
+{{a5f1a609d52b4875-670598260b6b87de}}
+
+{{a5f1a609d52b4875-31efdae68e448793}}
+'''
+translate = '''
+{{a5f1a609d52b4875-a588e566d186d3d4}}
+
+{{a5f1a609d52b4875-54a06f0004eaeef2}}
+
+{{a5f1a609d52b4875-3b7aa2548ff90f72}}
+
+{{a5f1a609d52b4875-549f51246f69c0f3}}
+
+{{a5f1a609d52b4875-4f3d6dabe451f833}}
+
+{{a5f1a609d52b4875-bc0db2030722a0e8}}
+
+{{a5f1a609d52b4875-670598260b6b87de}}
+
+{{a5f1a609d52b4875-31efdae68e448793}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-a588e566d186d3d4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a5f1a609d52b4875-a588e566d186d3d4-c9febf688c0e27de}}
+
+    {{a5f1a609d52b4875-a588e566d186d3d4-6b750540ef70eacc}}
+'''
+translate = '''
+1. {{a5f1a609d52b4875-a588e566d186d3d4-c9febf688c0e27de}}
+
+    {{a5f1a609d52b4875-a588e566d186d3d4-6b750540ef70eacc}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-a588e566d186d3d4-c9febf688c0e27de"
+type = "paragraph"
+origin = '''
+打开 [Belter Calculation Tool](https://belter.bttwiki.com/)。
+'''
+translate = '''
+Open the [Belter Calculation Tool](https://belter.bttwiki.com/).
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-a588e566d186d3d4-6b750540ef70eacc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-calculator.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calculator.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-54a06f0004eaeef2"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a5f1a609d52b4875-54a06f0004eaeef2-65b56809a9f92535}}
+
+    {{a5f1a609d52b4875-54a06f0004eaeef2-256d33941bc23b3c}}
+'''
+translate = '''
+2. {{a5f1a609d52b4875-54a06f0004eaeef2-65b56809a9f92535}}
+
+    {{a5f1a609d52b4875-54a06f0004eaeef2-256d33941bc23b3c}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-54a06f0004eaeef2-65b56809a9f92535"
+type = "paragraph"
+origin = '''
+将支架推向深度计，确认两者贴合。拧紧支架螺丝，确保支架没有松动。
+'''
+translate = '''
+Push the bracket against the depth gauge until the two sit flush. Tighten the bracket screws and check that the bracket is secure.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-54a06f0004eaeef2-256d33941bc23b3c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-structure.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-structure.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-3b7aa2548ff90f72"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a5f1a609d52b4875-3b7aa2548ff90f72-5a58aeb5c368d082}}
+
+    {{a5f1a609d52b4875-3b7aa2548ff90f72-9b61c184aa70d038}}
+'''
+translate = '''
+3. {{a5f1a609d52b4875-3b7aa2548ff90f72-5a58aeb5c368d082}}
+
+    {{a5f1a609d52b4875-3b7aa2548ff90f72-9b61c184aa70d038}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-3b7aa2548ff90f72-5a58aeb5c368d082"
+type = "paragraph"
+origin = '''
+将深度计归零。
+'''
+translate = '''
+Zero the depth gauge.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-3b7aa2548ff90f72-9b61c184aa70d038"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-zero.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-zero.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-549f51246f69c0f3"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a5f1a609d52b4875-549f51246f69c0f3-764d6d2382253f6d}}
+
+    {{a5f1a609d52b4875-549f51246f69c0f3-f4ad0cafd7023adc}}
+'''
+translate = '''
+4. {{a5f1a609d52b4875-549f51246f69c0f3-764d6d2382253f6d}}
+
+    {{a5f1a609d52b4875-549f51246f69c0f3-f4ad0cafd7023adc}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-549f51246f69c0f3-764d6d2382253f6d"
+type = "paragraph"
+origin = '''
+装上校准件 `BIQU Belter Zeroing tool`。
+'''
+translate = '''
+Fit the `BIQU Belter Zeroing tool` calibration fixture.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-549f51246f69c0f3-f4ad0cafd7023adc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-zeroing-tool.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-zeroing-tool.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-4f3d6dabe451f833"
+type = "listItem"
+composite = true
+origin = '''
+5. {{a5f1a609d52b4875-4f3d6dabe451f833-6b42960566c54870}}
+
+    {{a5f1a609d52b4875-4f3d6dabe451f833-64a8d394e2da81d3}}
+'''
+translate = '''
+5. {{a5f1a609d52b4875-4f3d6dabe451f833-6b42960566c54870}}
+
+    {{a5f1a609d52b4875-4f3d6dabe451f833-64a8d394e2da81d3}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-4f3d6dabe451f833-6b42960566c54870"
+type = "paragraph"
+origin = '''
+记下读数，填入 `Belter Calibration Reading`。
+'''
+translate = '''
+Record the reading and enter it in `Belter Calibration Reading`.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-4f3d6dabe451f833-64a8d394e2da81d3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-calibration-reading.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calibration-reading.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-bc0db2030722a0e8"
+type = "listItem"
+composite = true
+origin = '''
+6. {{a5f1a609d52b4875-bc0db2030722a0e8-0874619aad207b7c}}
+
+    {{a5f1a609d52b4875-bc0db2030722a0e8-332c156ffc0caf8c}}
+'''
+translate = '''
+6. {{a5f1a609d52b4875-bc0db2030722a0e8-0874619aad207b7c}}
+
+    {{a5f1a609d52b4875-bc0db2030722a0e8-332c156ffc0caf8c}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-bc0db2030722a0e8-0874619aad207b7c"
+type = "paragraph"
+origin = '''
+用卡尺测量皮带厚度。
+'''
+translate = '''
+Use calipers to measure the belt thickness.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-bc0db2030722a0e8-332c156ffc0caf8c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-belt-thickness.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-belt-thickness.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-670598260b6b87de"
+type = "listItem"
+composite = true
+origin = '''
+7. {{a5f1a609d52b4875-670598260b6b87de-a4aec03aed548f36}}
+
+    {{a5f1a609d52b4875-670598260b6b87de-f4d2a18df3ebb321}}
+'''
+translate = '''
+7. {{a5f1a609d52b4875-670598260b6b87de-a4aec03aed548f36}}
+
+    {{a5f1a609d52b4875-670598260b6b87de-f4d2a18df3ebb321}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-670598260b6b87de-a4aec03aed548f36"
+type = "paragraph"
+origin = '''
+将厚度填入 `Belt Thickness`。
+'''
+translate = '''
+Enter the thickness in `Belt Thickness`.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-670598260b6b87de-f4d2a18df3ebb321"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-thickness-input.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-thickness-input.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-31efdae68e448793"
+type = "listItem"
+composite = true
+origin = '''
+8. {{a5f1a609d52b4875-31efdae68e448793-aabfc60d6fd6255d}}
+
+    {{a5f1a609d52b4875-31efdae68e448793-d93feba9a70a1cb8}}
+
+    {{a5f1a609d52b4875-31efdae68e448793-48ad88cf84dbd607}}
+'''
+translate = '''
+8. {{a5f1a609d52b4875-31efdae68e448793-aabfc60d6fd6255d}}
+
+    {{a5f1a609d52b4875-31efdae68e448793-d93feba9a70a1cb8}}
+
+    {{a5f1a609d52b4875-31efdae68e448793-48ad88cf84dbd607}}
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-31efdae68e448793-aabfc60d6fd6255d"
+type = "paragraph"
+origin = '''
+按皮带宽度选择对应规格。自定义皮带请选择 `Custom Range`，填入张力范围的下限和上限。
+'''
+translate = '''
+Select the option that matches the belt width. For a custom belt, select `Custom Range` and enter the lower and upper tension limits.
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-31efdae68e448793-d93feba9a70a1cb8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-tension-range.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-tension-range.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "a5f1a609d52b4875-31efdae68e448793-48ad88cf84dbd607"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-custom-range.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-custom-range.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "9fdb4849f41a1602"
+type = "heading"
+origin = '''
+## 测量和调整
+'''
+translate = '''
+## Measure and adjust tension
+'''
+
+[[block]]
+key = "0b04458b44f3d440"
+type = "paragraph"
+origin = '''
+取下校准件，按图将 Belter 装在皮带上。保持测量方式和校准参数一致。工具会在输入读数后自动更新结果，估算值仅供调整时参考。
+'''
+translate = '''
+Remove the calibration fixture and fit Belter to the belt as shown. Use the same measurement method and calibration settings throughout. The tool updates the results as you enter readings. Use the estimates only as a guide when adjusting tension.
+'''
+
+[[block]]
+key = "f3ce7c4c45eb5a4e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-measurement.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-measurement.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "4fbd3e262e81af47"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="belter-measurement">
+
+    {{4fbd3e262e81af47-1c76c2fc197becac}}
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="belter-measurement">
+
+    {{4fbd3e262e81af47-1c76c2fc197becac}}
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="compare" label="比较两条皮带" default>
+
+    {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a}}
+
+    {{4fbd3e262e81af47-1c76c2fc197becac-5b86bd1cf75dee1c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="compare" label="Compare two belts" default>
+
+    {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a}}
+
+    {{4fbd3e262e81af47-1c76c2fc197becac-5b86bd1cf75dee1c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a"
+type = "list"
+composite = true
+origin = '''
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686}}
+'''
+translate = '''
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1}}
+{{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4-97f245412239b457}}
+'''
+translate = '''
+1. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4-97f245412239b457}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-10d151ba6116d5a4-97f245412239b457"
+type = "paragraph"
+origin = '''
+选择 `Compare Belts`。测量皮带 A，将读数填入 `Belt A Reading`。
+'''
+translate = '''
+Select `Compare Belts`. Measure belt A and enter the reading in `Belt A Reading`.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326-481011de3a56fe7c}}
+'''
+translate = '''
+2. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326-481011de3a56fe7c}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-2e1a0c59473fe326-481011de3a56fe7c"
+type = "paragraph"
+origin = '''
+用相同方法测量皮带 B，将读数填入 `Belt B Reading`。
+'''
+translate = '''
+Measure belt B the same way and enter the reading in `Belt B Reading`.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1-90f6374be74f6df0}}
+'''
+translate = '''
+3. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1-90f6374be74f6df0}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-4c499cb2f329ceb1-90f6374be74f6df0"
+type = "paragraph"
+origin = '''
+查看 `Balance` 和 `Difference %`。差异不超过 10% 时，可视为两条皮带张力平衡。
+'''
+translate = '''
+Check `Balance` and `Difference %`. You can consider the belt tensions balanced if the difference is 10% or less.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686"
+type = "listItem"
+composite = true
+origin = '''
+4. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686-83d8339b818e3ffb}}
+'''
+translate = '''
+4. {{4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686-83d8339b818e3ffb}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-0db05735b7a65e9a-1c92e20dbe945686-83d8339b818e3ffb"
+type = "paragraph"
+origin = '''
+查看 `Tension Range`，确认两条皮带的张力都在建议范围内。若有一条超出范围，即使两条皮带已平衡，仍需调整并复测。
+'''
+translate = '''
+Check `Tension Range` to make sure both belts are within the recommended range. If either belt is outside the range, adjust it and measure again, even if the two tensions are balanced.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-1c76c2fc197becac-5b86bd1cf75dee1c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-compare-belts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-compare-belts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="single" label="测量单条皮带">
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708}}
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1-66db9e66a11b8fc3}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="single" label="Measure a single belt">
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708}}
+
+    {{4fbd3e262e81af47-6cfe89fcfee703b1-66db9e66a11b8fc3}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708"
+type = "list"
+composite = true
+origin = '''
+{{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658}}
+{{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac}}
+'''
+translate = '''
+{{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658}}
+{{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658-1a91700c394b8ffe}}
+'''
+translate = '''
+1. {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658-1a91700c394b8ffe}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-ecbba7dd32e58658-1a91700c394b8ffe"
+type = "paragraph"
+origin = '''
+选择 `Single Belt`，将读数填入 `Belter Reading`。
+'''
+translate = '''
+Select `Single Belt` and enter the reading in `Belter Reading`.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac-4b02a3e8b70160b2}}
+'''
+translate = '''
+2. {{4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac-4b02a3e8b70160b2}}
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-a07ee874c1c18708-66bd5c8dd390c7ac-4b02a3e8b70160b2"
+type = "paragraph"
+origin = '''
+查看估算张力是否在所选皮带宽度的建议范围内。若超出范围，调整后重新测量。
+'''
+translate = '''
+Check whether the estimated tension is within the recommended range for the selected belt width. If it is outside the range, adjust the tension and measure again.
+'''
+
+[[block]]
+key = "4fbd3e262e81af47-6cfe89fcfee703b1-66db9e66a11b8fc3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-single-belt.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-single-belt.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "cb37f8fb82819199"
+type = "heading"
+origin = '''
+## 校准计算模型（可选）
+'''
+translate = '''
+## Calibrate the calculation model (optional)
+'''
+
+[[block]]
+key = "f3a5679fa0e29d15"
+type = "paragraph"
+origin = '''
+工具已内置默认模型。只有需要根据自己的 Belter 和测量装置拟合参数时，才需要执行以下步骤。使用默认模型仍需先完成工具校准。
+'''
+translate = '''
+The tool includes a default model. Follow these steps only if you need to fit the parameters to your own Belter and measurement setup. You still need to calibrate the tool before using the default model.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1"
+type = "list"
+composite = true
+origin = '''
+{{4c0b6d8137245fd1-e094a93916c223b7}}
+
+{{4c0b6d8137245fd1-8000787c1813fc1b}}
+
+{{4c0b6d8137245fd1-a91f22d5e917d087}}
+
+{{4c0b6d8137245fd1-279f6d80bbe6d1e8}}
+{{4c0b6d8137245fd1-ee50193f84e71182}}
+
+{{4c0b6d8137245fd1-d4e932f197af9b7b}}
+
+{{4c0b6d8137245fd1-ff48a26a776e9276}}
+
+{{4c0b6d8137245fd1-f8a1bb21864a6ecc}}
+'''
+translate = '''
+{{4c0b6d8137245fd1-e094a93916c223b7}}
+
+{{4c0b6d8137245fd1-8000787c1813fc1b}}
+
+{{4c0b6d8137245fd1-a91f22d5e917d087}}
+
+{{4c0b6d8137245fd1-279f6d80bbe6d1e8}}
+{{4c0b6d8137245fd1-ee50193f84e71182}}
+
+{{4c0b6d8137245fd1-d4e932f197af9b7b}}
+
+{{4c0b6d8137245fd1-ff48a26a776e9276}}
+
+{{4c0b6d8137245fd1-f8a1bb21864a6ecc}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-e094a93916c223b7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4c0b6d8137245fd1-e094a93916c223b7-3eafb65a5b02dc7a}}
+
+    {{4c0b6d8137245fd1-e094a93916c223b7-aa4a3b1f1847feef}}
+'''
+translate = '''
+1. {{4c0b6d8137245fd1-e094a93916c223b7-3eafb65a5b02dc7a}}
+
+    {{4c0b6d8137245fd1-e094a93916c223b7-aa4a3b1f1847feef}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-e094a93916c223b7-3eafb65a5b02dc7a"
+type = "paragraph"
+origin = '''
+核对 `Belter Calibration Reading`，`Belt Thickness` 和 `Belt Width`，确保与测试条件一致。
+'''
+translate = '''
+Verify that `Belter Calibration Reading`, `Belt Thickness`, and `Belt Width` match your test conditions.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-e094a93916c223b7-aa4a3b1f1847feef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-calibration-settings.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-calibration-settings.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-8000787c1813fc1b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4c0b6d8137245fd1-8000787c1813fc1b-c0a3ef62a98f664c}}
+
+    {{4c0b6d8137245fd1-8000787c1813fc1b-47a1fe3016a7b502}}
+'''
+translate = '''
+2. {{4c0b6d8137245fd1-8000787c1813fc1b-c0a3ef62a98f664c}}
+
+    {{4c0b6d8137245fd1-8000787c1813fc1b-47a1fe3016a7b502}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-8000787c1813fc1b-c0a3ef62a98f664c"
+type = "paragraph"
+origin = '''
+准备 500 g 至 2000 g 的测试负载，每次增加 100 g，共 16 组。可用容量大于 2 L 的容器装水，用电子秤确认每组总质量。
+'''
+translate = '''
+Prepare 16 test loads from 500 g to 2000 g in 100 g increments. You can fill a container larger than 2 L with water and check the total mass of each load on a digital scale.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-8000787c1813fc1b-47a1fe3016a7b502"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-water-load.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-water-load.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-a91f22d5e917d087"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4c0b6d8137245fd1-a91f22d5e917d087-deb4e56406ac9244}}
+
+    {{4c0b6d8137245fd1-a91f22d5e917d087-0aa689fa42de555f}}
+'''
+translate = '''
+3. {{4c0b6d8137245fd1-a91f22d5e917d087-deb4e56406ac9244}}
+
+    {{4c0b6d8137245fd1-a91f22d5e917d087-0aa689fa42de555f}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-a91f22d5e917d087-deb4e56406ac9244"
+type = "paragraph"
+origin = '''
+先将 500 g 负载悬挂在皮带上，等待装置稳定。
+'''
+translate = '''
+Hang the 500 g load from the belt first and wait for the setup to stabilize.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-a91f22d5e917d087-0aa689fa42de555f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-weight-test.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-weight-test.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-279f6d80bbe6d1e8"
+type = "listItem"
+composite = true
+origin = '''
+4. {{4c0b6d8137245fd1-279f6d80bbe6d1e8-78b7d66d4334cf0e}}
+'''
+translate = '''
+4. {{4c0b6d8137245fd1-279f6d80bbe6d1e8-78b7d66d4334cf0e}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-279f6d80bbe6d1e8-78b7d66d4334cf0e"
+type = "paragraph"
+origin = '''
+装上 Belter，将读数记入[校准表格](<https://github.com/bigtreetech/Belter-belt-tension-Tool/blob/master/Calculation%20Tool/BIQU_Belter_Calibration_Data.xlsx>)。每次测量后完全取下 Belter，再重新安装。同一负载共测 12 次。
+'''
+translate = '''
+Fit Belter and record the reading in the [calibration spreadsheet](<https://github.com/bigtreetech/Belter-belt-tension-Tool/blob/master/Calculation%20Tool/BIQU_Belter_Calibration_Data.xlsx>). Remove Belter completely after each measurement and reinstall it for the next one. Take 12 readings for each load.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ee50193f84e71182"
+type = "listItem"
+composite = true
+origin = '''
+5. {{4c0b6d8137245fd1-ee50193f84e71182-2fe26643234f4582}}
+
+    {{4c0b6d8137245fd1-ee50193f84e71182-6d0640c073f3ced8}}
+'''
+translate = '''
+5. {{4c0b6d8137245fd1-ee50193f84e71182-2fe26643234f4582}}
+
+    {{4c0b6d8137245fd1-ee50193f84e71182-6d0640c073f3ced8}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ee50193f84e71182-2fe26643234f4582"
+type = "paragraph"
+origin = '''
+依次增大负载，重复测量至 2000 g。表格会从每组中去掉一个最高值和一个最低值，计算剩余 10 次的平均值。可通过 `StDev` 查看重复性。
+'''
+translate = '''
+Increase the load in steps and repeat the measurements up to 2000 g. The spreadsheet discards the highest and lowest readings for each load and averages the remaining 10. Check `StDev` to assess repeatability.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ee50193f84e71182-6d0640c073f3ced8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-test-data.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-test-data.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-d4e932f197af9b7b"
+type = "listItem"
+composite = true
+origin = '''
+6. {{4c0b6d8137245fd1-d4e932f197af9b7b-2465455fdba187d1}}
+
+    {{4c0b6d8137245fd1-d4e932f197af9b7b-073505ddfb9f2406}}
+'''
+translate = '''
+6. {{4c0b6d8137245fd1-d4e932f197af9b7b-2465455fdba187d1}}
+
+    {{4c0b6d8137245fd1-d4e932f197af9b7b-073505ddfb9f2406}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-d4e932f197af9b7b-2465455fdba187d1"
+type = "paragraph"
+origin = '''
+按负载从小到大的顺序，复制 `Average (trimmed 10)` 行的全部 16 个平均值。选中行标题也可以，工具会自动忽略它。
+'''
+translate = '''
+Copy all 16 averages from the `Average (trimmed 10)` row in order of increasing load. You can include the row label. The tool ignores it automatically.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-d4e932f197af9b7b-073505ddfb9f2406"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-average.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-average.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ff48a26a776e9276"
+type = "listItem"
+composite = true
+origin = '''
+7. {{4c0b6d8137245fd1-ff48a26a776e9276-e9e853f5b411ae18}}
+
+    {{4c0b6d8137245fd1-ff48a26a776e9276-15d511a1d325bca6}}
+'''
+translate = '''
+7. {{4c0b6d8137245fd1-ff48a26a776e9276-e9e853f5b411ae18}}
+
+    {{4c0b6d8137245fd1-ff48a26a776e9276-15d511a1d325bca6}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ff48a26a776e9276-e9e853f5b411ae18"
+type = "paragraph"
+origin = '''
+展开 `Fit Parameters from Test Data`，点击任意测试数据输入框并粘贴。工具会按 500 g 至 2000 g 的顺序填入数值。
+'''
+translate = '''
+Expand `Fit Parameters from Test Data`, click any test data field, and paste the values. The tool fills the fields in order from 500 g to 2000 g.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-ff48a26a776e9276-15d511a1d325bca6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-fit-parameters.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-fit-parameters.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-f8a1bb21864a6ecc"
+type = "listItem"
+composite = true
+origin = '''
+8. {{4c0b6d8137245fd1-f8a1bb21864a6ecc-8364f510db424b3d}}
+
+    {{4c0b6d8137245fd1-f8a1bb21864a6ecc-066d26624c404f52}}
+'''
+translate = '''
+8. {{4c0b6d8137245fd1-f8a1bb21864a6ecc-8364f510db424b3d}}
+
+    {{4c0b6d8137245fd1-f8a1bb21864a6ecc-066d26624c404f52}}
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-f8a1bb21864a6ecc-8364f510db424b3d"
+type = "paragraph"
+origin = '''
+核对拟合出的系数 `A` 和指数 `p`。工具按 `Tension = A / (dmax - d)^p` 估算张力，新参数自动应用于两种测量模式。
+'''
+translate = '''
+Check the fitted coefficient `A` and exponent `p`. The tool estimates tension using `Tension = A / (dmax - d)^p` and automatically applies the new parameters to both measurement modes.
+'''
+
+[[block]]
+key = "4c0b6d8137245fd1-f8a1bb21864a6ecc-066d26624c404f52"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/belter-fit-result.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tools/belter/img/belter-fit-result.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "dec4e0e3ca11b294"
+type = "heading"
+origin = '''
+## 社区致谢
+'''
+translate = '''
+## Community acknowledgments
+'''
+
+[[block]]
+key = "db1c99010a5597ca"
+type = "paragraph"
+origin = '''
+感谢参与 Belter 开发和测试的社区成员，特别感谢 @rongith 提供皮带挠度测量结果和测试数据，以及 @anokfireball 提出并分析非线性张力估算模型。
+'''
+translate = '''
+Thank you to everyone who helped develop and test Belter. Special thanks to @rongith for the belt deflection measurements and test data and to @anokfireball for proposing and analyzing the nonlinear tension estimation model.
+'''
