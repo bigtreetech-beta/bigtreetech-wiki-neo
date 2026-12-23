@@ -1,0 +1,151 @@
+---
+sidebar_position: 1
+description: 安装 Panda Branch Plus，连接 Wi-Fi，绑定打印机并通过 MQTT 网关连接其他 Panda 设备。
+---
+
+# Panda Branch Plus
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-branch-plus-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Branch Plus 配有 24 V / 2.8 A 电源适配器和 10 个可独立开关的供电接口。通过 Web UI 可分别控制各路输出。使用 `5V-OUT 5` 接口（5 V / 5 A）为 [Panda Hub Plus](../panda-hub-plus/panda-hub-plus.mdx) 供电。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 适用机型 | Bambu Lab A1，P1 和 X1 系列 |
+| 主板尺寸 | 180 $\times$ 20 mm |
+| 包装尺寸 | 256 $\times$ 124.5 $\times$ 63 mm |
+| 电源输入 | DC 24 V，接口尺寸为 5.5 $\times$ 2.1 mm |
+| Type-C 输出 | `5V-OUT 1` 至 `5V-OUT 4` 每路 5 V / 1.5 A，`5V-OUT 5` 为 5 V / 5 A |
+| MX3.0 双针输出 | 24 V，共 5 路，每路 2 A |
+| 无线连接 | ESP32-S3 模组，支持 Wi-Fi 和 MQTT 网关 |
+| 保护功能 | 静电防护，过流保护和短路保护 |
+
+以上电流为单路规格，不能将各路电流相加作为可同时使用的总输出。连接设备时请考虑随附适配器的供电能力。
+
+<ImageView src={require('./img/panda-branch-plus-ports.webp').default} width="100%" />
+
+## 安装
+
+从 [bigtreetech/PandaBranchPlus](https://github.com/bigtreetech/PandaBranchPlus/tree/master/Print_Files) 下载并打印对应机型的外壳和支架。将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+
+<Tabs groupId="panda-branch-plus-printer">
+
+    <TabItem value="mini" label="A1 mini" default>
+
+        <ImageView src={require('./img/panda-branch-plus-mini-enclosure.webp').default} width="90%" />
+
+        1. 用 2 颗 KM3 $\times$ 15 机牙螺丝固定打印好的支架。
+
+        2. 将组装好的外壳插入支架顶端的槽中，拧紧打印的手拧螺丝。
+
+            <ImageView src={require('./img/panda-branch-plus-mini-bracket.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        <ImageView src={require('./img/panda-branch-plus-a1-enclosure.webp').default} width="90%" />
+
+        在 Z 轴上选择以下一种安装方式。
+
+        - 用打印件固定支架，装入外壳并拧紧打印的手拧螺丝。
+
+            <ImageView src={require('./img/panda-branch-plus-a1-clip.webp').default} width="70%" />
+
+        - 用 2 颗 M3 $\times$ 15 机牙螺丝固定支架。
+
+            <ImageView src={require('./img/panda-branch-plus-a1-screws.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="px" label="P1 / X1">
+
+        <ImageView src={require('./img/panda-branch-plus-px-enclosure.webp').default} width="90%" />
+
+        用 2 颗 M3 $\times$ 15 机牙螺丝将支架固定在打印机右后方或后部上方。
+
+        <ImageView src={require('./img/panda-branch-plus-px-rear.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-branch-plus-px-top.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 首次使用
+
+### 连接 Wi-Fi
+
+1. 用手机或电脑连接热点 `Panda_Branch_Plus_XXXXXXXXXXXX`，默认密码为 `987654321`。
+
+2. 在浏览器中打开 `http://192.168.254.1/`，选择语言。
+
+    <ImageView src={require('./img/panda-branch-plus-language.webp').default} width="90%" />
+
+3. 扫描 Wi-Fi，选择要连接的网络，输入密码并点击连接。
+
+### 绑定打印机
+
+1. 点击扫描打印机，选择目标打印机。
+
+2. 输入打印机的访问码，点击绑定。
+
+## 控制供电
+
+在 Web UI 的电源页面，分别打开或关闭对应的 Type-C 和 24 V MX3.0 输出。
+
+<ImageView src={require('./img/panda-branch-plus-controls.webp').default} width="70%" />
+
+## 通过 MQTT 网关连接其他 Panda 设备
+
+Panda Branch Plus 绑定打印机后，会在局域网内以 `PandaBranchPlus` 为打印机名称广播设备信息。
+
+1. 打开其他 Panda 设备的 Web UI，扫描打印机并选择 `PandaBranchPlus`。
+
+2. 输入与已绑定打印机相同的访问码，点击绑定。
+
+### 广播示例
+
+```text
+Location: xxx.xxx.xxx.xxx
+USN: 41098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBranchPlus
+DevVersion.bambu.com: 01.00.00.00
+```
+
+### 使用限制
+
+最多可连接 20 个客户端。Panda Touch 通过 Panda Branch Plus 连接时，不支持以下功能。
+
+- 云模式
+
+- 查看打印机 SD 卡上的文件
+
+- 从 USB 闪存盘发起打印
+
+## 固件下载
+
+- [01.00.00.01](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.01/panda_branch_plus_01.00.00.01.bin)
+
+- [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.00/panda_branch_plus_01.00.00.00.bin)（初始出厂版本）
+
+## 技术支持
+
+如需提交功能建议，请前往 [Panda Branch Plus Issues](https://github.com/bigtreetech/PandaBranchPlus/issues)。如有使用问题，请联系 [service001@biqu3d.com](mailto:service001@biqu3d.com)。

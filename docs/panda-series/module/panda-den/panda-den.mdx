@@ -1,0 +1,112 @@
+---
+sidebar_position: 1
+description: 为 Bambu Lab A 系列，P 系列和 X 系列打印机安装 Panda Den，收集废料并收纳打印板和工具。
+---
+
+# Panda Den
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-den-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Den 是钢制收纳底座，可收集打印废料，收纳打印板和工具。选配的 RGB 灯光套件支持通过 Web UI 和 BQ App 控制灯效。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 材质 | 钢 |
+| 适用机型 | Bambu Lab A 系列，P 系列和 X 系列 |
+
+<ImageView src={require('./img/panda-den-dimensions.webp').default} width="60%" />
+
+<ImageView src={require('./img/panda-den-layout.webp').default} width="70%" />
+
+## 准备打印件
+
+从 [bigtreetech/PandaDen](https://github.com/bigtreetech/PandaDen/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/zh/models/1832235-panda-den-printout#profileId-1956684) 下载模型，包括 Panda RGB Controller 外壳，256 $\times$ 256 mm 打印板收纳架，工具抽屉用的 Gridfinity 底板及收纳件。
+
+安装前请根据机型打印[安装配件](https://makerworld.com/zh/models/1832235-panda-den-printout#profileId-2213499)。注意区分 P/X 系列和 X2D 的打印件。
+
+## 安装 RGB 灯条（可选）
+
+灯条需搭配 [Panda RGB Controller](../panda-rgb-controller/panda-rgb-controller.md) 使用。
+
+:::warning
+
+如果打印机已放在底座上，请先移开打印机，再翻转底座。
+
+:::
+
+1. 翻转底座，从底部缺口开始沿钣金内侧粘贴灯条。
+
+    <ImageView src={require('./img/panda-den-led-start.webp').default} width="90%" />
+
+2. 绕一圈回到缺口处，确认长度后沿灯条上的虚线剪断。
+
+    <ImageView src={require('./img/panda-den-led-trim.webp').default} width="70%" />
+
+3. 将底座翻回正面朝上。
+
+## 安装底座
+
+<Tabs groupId="panda-den-printer">
+
+    <TabItem value="a1" label="A1 系列" default>
+
+        1. 用随附的 2 颗 M4 $\times$ 5 半圆头螺丝将耗材架固定件装在底座左上角，用于固定原装耗材架。
+
+            <ImageView src={require('./img/panda-den-a1-spool-holder.webp').default} width="90%" />
+
+        2. 按图准备打印件，用随附的 2 颗 M4 $\times$ 8 半圆头螺丝将 A 系列导管固定在左侧废料口。
+
+            <ImageView src={require('./img/panda-den-a1-parts.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-den-a1-chute.webp').default} width="70%" />
+
+        3. 将打印机放在底座上，使打印机最左端对准下方的废料口，推入废料挡板。
+
+            <ImageView src={require('./img/panda-den-a1-guard.webp').default} width="90%" />
+
+        4. 装上打印板支架。
+
+            <ImageView src={require('./img/panda-den-a1-plate-holder.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="px" label="P/X 系列">
+
+        1. 用随附的 2 颗 M4 $\times$ 5 半圆头螺丝将耗材架固定件装在底座靠后的孔位，用于固定随附的耗材筒或原装耗材架。
+
+            <ImageView src={require('./img/panda-den-px-spool-holder.webp').default} width="90%" />
+
+        2. 按图准备打印件，用 6 颗 M3 $\times$ 6 沉头螺丝将配件包中的磁铁固定在废料导管上。
+
+            <ImageView src={require('./img/panda-den-px-parts.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-den-px-magnets.webp').default} width="70%" />
+
+        3. 将打印机放在底座上，把废料导管对准废料口并吸附在打印机背面。
+
+            <ImageView src={require('./img/panda-den-px-chute.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 清理废料
+
+取下抽屉底部的盖板，将废料从底部出口刮出。
+
+<ImageView src={require('./img/panda-den-waste.webp').default} width="70%" />

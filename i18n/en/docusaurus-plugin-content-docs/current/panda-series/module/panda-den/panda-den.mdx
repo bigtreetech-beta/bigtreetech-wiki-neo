@@ -1,0 +1,112 @@
+---
+sidebar_position: 1
+description: Install Panda Den for Bambu Lab A, P, and X series printers to collect waste and store build plates and tools.
+---
+
+# Panda Den
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Den is a steel base that collects print waste and stores build plates and tools. Control the optional RGB lighting through the web UI or BQ App.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Material | Steel |
+| Compatible printers | Bambu Lab A, P, and X series |
+
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-dimensions.webp').default} width="60%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-layout.webp').default} width="70%" />
+
+## Prepare the Printed Parts
+
+Download the Panda RGB Controller enclosure, 256 $\times$ 256 mm build plate holder, Gridfinity baseplate, and accessories for the tool drawer from [bigtreetech/PandaDen](https://github.com/bigtreetech/PandaDen/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/en/models/1832235-panda-den-printout#profileId-1956684).
+
+Print the [mounting parts](https://makerworld.com/en/models/1832235-panda-den-printout#profileId-2213499) for your printer before assembly. The P/X series and X2D use different printed parts.
+
+## Install the Optional RGB Strip
+
+The strip requires a [Panda RGB Controller](https://global.bttwiki.com/Panda_RGB_Controller.html).
+
+:::warning
+
+If the printer is already on the base, remove it before turning the base upside down.
+
+:::
+
+1. Turn the base upside down. Starting at the bottom notch, stick the strip to the inside of the metal frame.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-led-start.webp').default} width="90%" />
+
+2. Continue around the frame until you reach the notch again. Check the length and cut along the dotted line on the strip.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-led-trim.webp').default} width="70%" />
+
+3. Turn the base upright.
+
+## Install the Base
+
+<Tabs groupId="panda-den-printer">
+
+    <TabItem value="a1" label="A1 series" default>
+
+        1. Use the two supplied M4 $\times$ 5 button head screws to attach the spool holder mount to the upper left corner of the base. It holds the original spool holder.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-spool-holder.webp').default} width="90%" />
+
+        2. Prepare the printed parts shown below. Use the two supplied M4 $\times$ 8 button head screws to secure the A series chute in the left waste opening.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-parts.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-chute.webp').default} width="70%" />
+
+        3. Place the printer on the base with its left edge directly above the waste opening. Slide the waste guard into place.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-guard.webp').default} width="90%" />
+
+        4. Install the build plate holder.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-plate-holder.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="px" label="P/X series">
+
+        1. Use the two supplied M4 $\times$ 5 button head screws to install the spool holder mount in the rear mounting holes. It holds the supplied spool shaft or the original spool holder.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-spool-holder.webp').default} width="90%" />
+
+        2. Prepare the printed parts shown below. Secure the supplied magnets to the waste chute with six M3 $\times$ 6 countersunk screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-parts.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-magnets.webp').default} width="70%" />
+
+        3. Place the printer on the base. Align the chute with the waste outlet and attach it magnetically to the back of the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-chute.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Empty the Waste Drawer
+
+Lift off the cover at the bottom of the drawer and scrape the waste out through the opening.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-waste.webp').default} width="70%" />

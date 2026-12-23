@@ -1,0 +1,151 @@
+---
+sidebar_position: 1
+description: Install Panda Branch Plus, connect to Wi-Fi, bind your printer, and connect other Panda devices through the MQTT gateway.
+---
+
+# Panda Branch Plus
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Branch Plus includes a 24 V / 2.8 A power adapter and 10 power outputs that you can switch independently in the web UI. Use the `5V-OUT 5` Type-C port (5 V / 5 A) to power [Panda Hub Plus](../panda-hub-plus/panda-hub-plus.mdx).
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Compatible printers | Bambu Lab A1, P1, and X1 series |
+| Board dimensions | 180 $\times$ 20 mm |
+| Package dimensions | 256 $\times$ 124.5 $\times$ 63 mm |
+| Power input | 24 V DC, 5.5 $\times$ 2.1 mm connector |
+| Type-C outputs | `5V-OUT 1` to `5V-OUT 4` provide 5 V / 1.5 A each. `5V-OUT 5` provides 5 V / 5 A. |
+| 2-pin MX3.0 outputs | Five 24 V ports, 2 A each |
+| Wireless connectivity | ESP32-S3 module with Wi-Fi and MQTT gateway support |
+| Protection | ESD, overcurrent, and short-circuit protection |
+
+The current ratings apply to individual ports. Adding them together does not give the available simultaneous output. Keep the combined load within the capacity of the supplied adapter.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-ports.webp').default} width="100%" />
+
+## Installation
+
+Download and print the enclosure and bracket for your printer from [bigtreetech/PandaBranchPlus](https://github.com/bigtreetech/PandaBranchPlus/tree/master/Print_Files). Place the board between the two enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+
+<Tabs groupId="panda-branch-plus-printer">
+
+    <TabItem value="mini" label="A1 mini" default>
+
+        <ImageView src={require('./img/panda-branch-plus-mini-enclosure.webp').default} width="90%" />
+
+        1. Secure the printed bracket with two KM3 $\times$ 15 machine screws.
+
+        2. Slide the assembled enclosure into the slot at the top of the bracket and tighten the printed thumbscrew.
+
+            <ImageView src={require('./img/panda-branch-plus-mini-bracket.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        <ImageView src={require('./img/panda-branch-plus-a1-enclosure.webp').default} width="90%" />
+
+        Choose one of the following mounting methods for the Z-axis column.
+
+        - Secure the bracket with the printed part, insert the enclosure, and tighten the printed thumbscrew.
+
+            <ImageView src={require('./img/panda-branch-plus-a1-clip.webp').default} width="70%" />
+
+        - Secure the bracket with two M3 $\times$ 15 machine screws.
+
+            <ImageView src={require('./img/panda-branch-plus-a1-screws.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="px" label="P1 / X1">
+
+        <ImageView src={require('./img/panda-branch-plus-px-enclosure.webp').default} width="90%" />
+
+        Use two M3 $\times$ 15 machine screws to mount the bracket at the rear right or across the upper back of the printer.
+
+        <ImageView src={require('./img/panda-branch-plus-px-rear.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-branch-plus-px-top.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>
+
+## First-Time Setup
+
+### Connect to Wi-Fi
+
+1. Connect your phone or computer to the `Panda_Branch_Plus_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+
+2. Open `http://192.168.254.1/` in a browser and select a language.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-language.webp').default} width="90%" />
+
+3. Scan for Wi-Fi networks, select your network, enter its password, and click Connect.
+
+### Bind the Printer
+
+1. Scan for printers and select your printer.
+
+2. Enter the printer's access code and click Bind.
+
+## Control the Outputs
+
+On the Power page of the web UI, switch the individual Type-C and 24 V MX3.0 outputs on or off.
+
+<ImageView src={require('./img/panda-branch-plus-controls.webp').default} width="70%" />
+
+## Connect Other Panda Devices Through the MQTT Gateway
+
+Once bound to a printer, Panda Branch Plus advertises itself on the local network as a printer named `PandaBranchPlus`.
+
+1. Open the web UI of the other Panda device, scan for printers, and select `PandaBranchPlus`.
+
+2. Enter the same access code as the bound printer and click Bind.
+
+### Example Broadcast
+
+```text
+Location: xxx.xxx.xxx.xxx
+USN: 41098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBranchPlus
+DevVersion.bambu.com: 01.00.00.00
+```
+
+### Limitations
+
+The gateway supports up to 20 clients. When connected through Panda Branch Plus, Panda Touch does not support the following features.
+
+- Cloud mode
+
+- Viewing files on the printer's SD card
+
+- Starting a print from a USB drive
+
+## Firmware Downloads
+
+- [01.00.00.01](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.01/panda_branch_plus_01.00.00.01.bin)
+
+- [01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.00/panda_branch_plus_01.00.00.00.bin) (initial factory firmware)
+
+## Technical Support
+
+Submit feature requests through [Panda Branch Plus Issues](https://github.com/bigtreetech/PandaBranchPlus/issues). For support, contact [service001@biqu3d.com](mailto:service001@biqu3d.com).

@@ -1,0 +1,82 @@
+---
+sidebar_position: 1
+description: 组装 Panda Perch，按 AMS 数量安装支撑条，并下载收纳配件模型。
+---
+
+# Panda Perch
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 安装视频
+
+<iframe
+    title="Panda Perch PX 组装教程"
+    src="https://player.bilibili.com/player.html?isOutside=true&aid=115773343342099&bvid=BV1UPBLBJEMP&cid=34950481230&p=1&autoplay=0"
+    width="560"
+    height="315"
+    style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+/>
+
+[在哔哩哔哩观看](https://www.bilibili.com/video/BV1UPBLBJEMP/)
+
+## 组装框架
+
+1. 对齐左右侧板，用 BHCS M3 $\times$ 4 螺丝锁紧。
+
+    <ImageView src={require('./img/panda-perch-button-head.webp').default} width="38%" />
+
+    <ImageView src={require('./img/panda-perch-side-panels.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-perch-side-screws.webp').default} width="70%" />
+
+2. 用 FHCS M3 $\times$ 4 螺丝固定底部横梁。
+
+    <ImageView src={require('./img/panda-perch-flat-head.webp').default} width="38%" />
+
+    <ImageView src={require('./img/panda-perch-crossbar.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-perch-crossbar-screws.webp').default} width="70%" />
+
+3. 装上顶盖板，用 BHCS M3 $\times$ 4 螺丝固定。
+
+    <ImageView src={require('./img/panda-perch-button-head.webp').default} width="38%" />
+
+    <ImageView src={require('./img/panda-perch-top-panel.webp').default} width="90%" />
+
+## 安装 AMS 支撑条
+
+用 BHCS M3 $\times$ 4 螺丝固定支撑条侧面，再用 FHCS M3 $\times$ 14 螺丝将支撑条固定在顶板上。根据 AMS 或 AMS 2 Pro 的数量选择安装方式。
+
+<Tabs groupId="panda-perch-ams-count">
+
+    <TabItem value="one" label="1 台" default>
+
+        安装 2 根支撑条。
+
+        <ImageView src={require('./img/panda-perch-one-ams.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="two" label="2 台">
+
+        安装全部 4 根支撑条。
+
+        <ImageView src={require('./img/panda-perch-two-ams.webp').default} width="90%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 扩展打印件
+
+从 [bigtreetech/Panda_Perch](https://github.com/bigtreetech/Panda_Perch) / [MakerWorld](https://makerworld.com/zh/models/1802706-panda-perch-printable-collection#profileId-1922491) 下载打印板收纳架，工具收纳件和玻璃顶盖限位件等模型。
+
+<ImageView src={require('./img/panda-perch-accessories.webp').default} width="70%" />

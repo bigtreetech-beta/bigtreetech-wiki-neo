@@ -1,0 +1,205 @@
+---
+sidebar_position: 1
+description: Set up Panda Station or Naked Panda Station, fit the enclosure kit, and connect the interior lights and RGB strip.
+---
+
+# Panda Station
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Station is a rolling base for moving your printer and storing AMS units, filament, and VVD units. The enclosed version uses polycarbonate panels to slow the rise in humidity. The interior LEDs switch on and off with the door. Control the optional RGB kit through the web UI or BQ App.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Versions | Panda Station (enclosed) and Naked Panda Station (open frame) |
+| Materials | Aluminum alloy and steel, with additional polycarbonate panels on the enclosed version |
+| Compatible equipment | Devices with a footprint of up to 490 $\times$ 510 mm |
+
+<ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-dimensions.webp').default} width="50%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-layout.webp').default} width="50%" />
+
+## Printable Accessories
+
+Download the strip clips, Panda RGB Controller enclosure, filament tray holder, build plate holders (256 $\times$ 256 mm and H2 series), and Gridfinity baseplate and organizers for the tool drawer from [bigtreetech/PandaStation](https://github.com/bigtreetech/PandaStation/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/en/models/1820302-panda-station-printout#profileId-1942928).
+
+## Install the Base
+
+Remove the accessories from inside the cabinet. Use the packaging foam to protect the cabinet and turn it upside down.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-invert.webp').default} width="70%" />
+
+<Tabs groupId="panda-station-version">
+
+    <TabItem value="enclosed" label="Panda Station (enclosed)" default>
+
+        1. Secure the leveling casters to the base with 16 M5 $\times$ 6 round head screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-casters.webp').default} width="50%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-caster-fit.webp').default} width="50%" />
+
+        2. Fasten the drawer handle with two M4 $\times$ 14 round head screws and the door handle with two M4 $\times$ 8 round head screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-drawer-handle.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-station-door-handle.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-handles.webp').default} width="50%" />
+
+        3. To install the emergency stop button bracket for the H2D, remove the two countersunk screws shown, then secure the bracket with two M3 $\times$ 10 screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-remove-screws.webp').default} width="50%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-stop-bracket.webp').default} width="50%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-bracket-fit.webp').default} width="50%" />
+
+    </TabItem>
+
+    <TabItem value="naked" label="Naked Panda Station (open frame)">
+
+        1. Secure the leveling casters to the base with 16 M5 $\times$ 6 round head screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-casters.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-caster-fit.webp').default} width="50%" />
+
+        2. Fasten the drawer handle with two M4 $\times$ 14 round head screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-handle.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-handle-fit.webp').default} width="50%" />
+
+        3. To install the emergency stop button bracket for the H2D, secure it with two M3 $\times$ 10 screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-bracket.webp').default} width="50%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-naked-bracket-fit.webp').default} width="50%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Install the Optional Enclosure Kit
+
+The Panda Station Enclosure Kit converts Naked Panda Station into the enclosed version.
+
+### Upper Rear Panel
+
+1. Use a 2.0 mm hex key and four M3 $\times$ 8 countersunk screws to mount the circuit board on the upper rear panel. Insert the sealing plug.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-panel.webp').default} width="90%" />
+
+2. Secure the panel to the frame with nine M3 $\times$ 8 countersunk screws.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-panel-mount.webp').default} width="70%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-panel-fit.webp').default} width="50%" />
+
+### Door Sensor and Interior Lighting
+
+1. Install the Hall sensor board for the door as shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-sensor.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-sensor-fit.webp').default} width="90%" />
+
+2. Attach cable clips to the left and right rail brackets as needed. Plug in the 3-pin Hall sensor cable.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-cables.webp').default} width="50%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-1.webp').default} width="90%" />
+
+3. Peel off the adhesive backing. Stick the strip with the shorter cable to the inside of the front right post and the strip with the longer cable to the inside of the front left post.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-2.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-3.webp').default} width="90%" />
+
+4. Route the sensor and strip cables along the rail brackets. Connect the Hall sensor and right strip as shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-4.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-5.webp').default} width="90%" />
+
+5. Route and connect the left strip cable as shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-6.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-light-7.webp').default} width="90%" />
+
+### Front Door and Panels
+
+1. Fit the temperature and humidity gauge into the front door. Use a 2.5 mm hex driver to fasten the handle with M4 $\times$ 8 screws through the door panel. Open the hinges.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-door.webp').default} width="50%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-hinge.webp').default} width="50%" />
+
+2. Attach the door to the left post. Secure each hinge with three M2.5 $\times$ 5 screws and washers.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-door-mount.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-door-fit.webp').default} width="90%" />
+
+3. Use a 2.0 mm hex key and M3 $\times$ 8 screws to secure the left, right, and rear panels to the frame.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-panels.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-kit-finished.webp').default} width="70%" />
+
+## Install the Optional RGB Lighting
+
+Install the leveling casters first. The RGB strip requires a [Panda RGB Controller](https://global.bttwiki.com/Panda_RGB_Controller.html).
+
+:::note
+
+Naked Panda Station does not include the adapter board. Purchase either the Panda Station Enclosure Kit or the Panda Station Lighting Kit separately. The Lighting Kit also requires a printed mounting plate.
+
+:::
+
+1. Print the strip clips.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-clips.webp').default} width="70%" />
+
+2. On the enclosed version, remove the silicone plug from the cable opening first. Use a printed clip to secure the connector end of the strip near the opening. Feed the connector through the opening.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-port.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-end.webp').default} width="50%" />
+
+3. Run the strip around the bottom of the base and secure it with the printed clips.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-path.webp').default} width="70%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-holders.webp').default} width="70%" />
+
+4. On the enclosed version, remove the side panel marked in red. Skip panel removal on the open frame. Attach cable clips to the side of the post.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-panel.webp').default} width="70%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-cables.webp').default} width="50%" />
+
+5. Connect the longer 4-pin ribbon cable to the strip with the arrows on the connectors facing each other. Route the cable as shown and plug it into the adapter board at the top of the rear panel.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-connector.webp').default} width="70%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-routing.webp').default} width="70%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-station/img/panda-station-led-board.webp').default} width="70%" />

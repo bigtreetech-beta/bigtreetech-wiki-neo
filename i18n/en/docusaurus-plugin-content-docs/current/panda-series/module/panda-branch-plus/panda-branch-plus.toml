@@ -1,0 +1,1041 @@
+[metadata]
+
+[[block]]
+key = "4c7bbd41bf35a8e0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 安装 Panda Branch Plus，连接 Wi-Fi，绑定打印机并通过 MQTT 网关连接其他 Panda 设备。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Install Panda Branch Plus, connect to Wi-Fi, bind your printer, and connect other Panda devices through the MQTT gateway.
+---
+'''
+
+[[block]]
+key = "6bc6c2b3cd9ab004"
+type = "heading"
+origin = '''
+# Panda Branch Plus
+'''
+translate = '''
+# Panda Branch Plus
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "b630c5cbd5e606d3"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{b630c5cbd5e606d3-304e8a53bb2019b5}}
+
+{{b630c5cbd5e606d3-9c3aaedc83e362c7}}
+
+{{b630c5cbd5e606d3-66d26dd1c7ce795a}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{b630c5cbd5e606d3-304e8a53bb2019b5}}
+
+{{b630c5cbd5e606d3-9c3aaedc83e362c7}}
+
+{{b630c5cbd5e606d3-66d26dd1c7ce795a}}
+
+</div>
+'''
+
+[[block]]
+key = "b630c5cbd5e606d3-304e8a53bb2019b5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "b630c5cbd5e606d3-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "b630c5cbd5e606d3-66d26dd1c7ce795a"
+type = "paragraph"
+origin = '''
+Panda Branch Plus 配有 24 V / 2.8 A 电源适配器和 10 个可独立开关的供电接口。通过 Web UI 可分别控制各路输出。使用 `5V-OUT 5` 接口（5 V / 5 A）为 [Panda Hub Plus](../panda-hub-plus/panda-hub-plus.mdx) 供电。
+'''
+translate = '''
+Panda Branch Plus includes a 24 V / 2.8 A power adapter and 10 power outputs that you can switch independently in the web UI. Use the `5V-OUT 5` Type-C port (5 V / 5 A) to power [Panda Hub Plus](../panda-hub-plus/panda-hub-plus.mdx).
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "2cd5c00e5b2b7b10"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 适用机型 | Bambu Lab A1，P1 和 X1 系列 |
+| 主板尺寸 | 180 $\times$ 20 mm |
+| 包装尺寸 | 256 $\times$ 124.5 $\times$ 63 mm |
+| 电源输入 | DC 24 V，接口尺寸为 5.5 $\times$ 2.1 mm |
+| Type-C 输出 | `5V-OUT 1` 至 `5V-OUT 4` 每路 5 V / 1.5 A，`5V-OUT 5` 为 5 V / 5 A |
+| MX3.0 双针输出 | 24 V，共 5 路，每路 2 A |
+| 无线连接 | ESP32-S3 模组，支持 Wi-Fi 和 MQTT 网关 |
+| 保护功能 | 静电防护，过流保护和短路保护 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Compatible printers | Bambu Lab A1, P1, and X1 series |
+| Board dimensions | 180 $\times$ 20 mm |
+| Package dimensions | 256 $\times$ 124.5 $\times$ 63 mm |
+| Power input | 24 V DC, 5.5 $\times$ 2.1 mm connector |
+| Type-C outputs | `5V-OUT 1` to `5V-OUT 4` provide 5 V / 1.5 A each. `5V-OUT 5` provides 5 V / 5 A. |
+| 2-pin MX3.0 outputs | Five 24 V ports, 2 A each |
+| Wireless connectivity | ESP32-S3 module with Wi-Fi and MQTT gateway support |
+| Protection | ESD, overcurrent, and short-circuit protection |
+'''
+
+[[block]]
+key = "ab46ad7cb6317e3b"
+type = "paragraph"
+origin = '''
+以上电流为单路规格，不能将各路电流相加作为可同时使用的总输出。连接设备时请考虑随附适配器的供电能力。
+'''
+translate = '''
+The current ratings apply to individual ports. Adding them together does not give the available simultaneous output. Keep the combined load within the capacity of the supplied adapter.
+'''
+
+[[block]]
+key = "72779d243b03f8fb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-ports.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-ports.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "50ca82df59e0bc52"
+type = "heading"
+origin = '''
+## 安装
+'''
+translate = '''
+## Installation
+'''
+
+[[block]]
+key = "1668743edde32848"
+type = "paragraph"
+origin = '''
+从 [bigtreetech/PandaBranchPlus](https://github.com/bigtreetech/PandaBranchPlus/tree/master/Print_Files) 下载并打印对应机型的外壳和支架。将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+'''
+translate = '''
+Download and print the enclosure and bracket for your printer from [bigtreetech/PandaBranchPlus](https://github.com/bigtreetech/PandaBranchPlus/tree/master/Print_Files). Place the board between the two enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+'''
+
+[[block]]
+key = "cab5bf501368a31b"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-branch-plus-printer">
+
+    {{cab5bf501368a31b-7ba503e900d12523}}
+
+    {{cab5bf501368a31b-11e97a367a54d142}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-branch-plus-printer">
+
+    {{cab5bf501368a31b-7ba503e900d12523}}
+
+    {{cab5bf501368a31b-11e97a367a54d142}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="mini" label="A1 mini" default>
+
+    {{cab5bf501368a31b-7ba503e900d12523-ae278236bb3b7946}}
+
+    {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="mini" label="A1 mini" default>
+
+    {{cab5bf501368a31b-7ba503e900d12523-ae278236bb3b7946}}
+
+    {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-ae278236bb3b7946"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-mini-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-mini-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856"
+type = "list"
+composite = true
+origin = '''
+{{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586}}
+
+{{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4}}
+'''
+translate = '''
+{{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586}}
+
+{{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586"
+type = "listItem"
+composite = true
+origin = '''
+1. {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586-d53e27c8ec6b9e9e}}
+'''
+translate = '''
+1. {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586-d53e27c8ec6b9e9e}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-345d406dcb7a1586-d53e27c8ec6b9e9e"
+type = "paragraph"
+origin = '''
+用 2 颗 KM3 $\times$ 15 机牙螺丝固定打印好的支架。
+'''
+translate = '''
+Secure the printed bracket with two KM3 $\times$ 15 machine screws.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4"
+type = "listItem"
+composite = true
+origin = '''
+2. {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-c0cb194c4da50dea}}
+
+    {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-750f5017a26b4f36}}
+'''
+translate = '''
+2. {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-c0cb194c4da50dea}}
+
+    {{cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-750f5017a26b4f36}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-c0cb194c4da50dea"
+type = "paragraph"
+origin = '''
+将组装好的外壳插入支架顶端的槽中，拧紧打印的手拧螺丝。
+'''
+translate = '''
+Slide the assembled enclosure into the slot at the top of the bracket and tighten the printed thumbscrew.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-7ba503e900d12523-50cda21cfafb4856-6f70972dd48f61c4-750f5017a26b4f36"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-mini-bracket.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-mini-bracket.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1">
+
+    {{cab5bf501368a31b-11e97a367a54d142-ad07ee1ee3e68df9}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-23f6eba699be9e77}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1">
+
+    {{cab5bf501368a31b-11e97a367a54d142-ad07ee1ee3e68df9}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-23f6eba699be9e77}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-ad07ee1ee3e68df9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-a1-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-a1-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-23f6eba699be9e77"
+type = "paragraph"
+origin = '''
+在 Z 轴上选择以下一种安装方式。
+'''
+translate = '''
+Choose one of the following mounting methods for the Z-axis column.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83"
+type = "list"
+composite = true
+origin = '''
+{{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89}}
+
+{{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa}}
+'''
+translate = '''
+{{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89}}
+
+{{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89"
+type = "listItem"
+composite = true
+origin = '''
+- {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-407f6b78d0d5bda7}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-8bcddf522abffa26}}
+'''
+translate = '''
+- {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-407f6b78d0d5bda7}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-8bcddf522abffa26}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-407f6b78d0d5bda7"
+type = "paragraph"
+origin = '''
+用打印件固定支架，装入外壳并拧紧打印的手拧螺丝。
+'''
+translate = '''
+Secure the bracket with the printed part, insert the enclosure, and tighten the printed thumbscrew.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-564ee49803fdfd89-8bcddf522abffa26"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-a1-clip.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-a1-clip.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa"
+type = "listItem"
+composite = true
+origin = '''
+- {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-10b9e607edd44cf2}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-9897172b3eac5cb5}}
+'''
+translate = '''
+- {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-10b9e607edd44cf2}}
+
+    {{cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-9897172b3eac5cb5}}
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-10b9e607edd44cf2"
+type = "paragraph"
+origin = '''
+用 2 颗 M3 $\times$ 15 机牙螺丝固定支架。
+'''
+translate = '''
+Secure the bracket with two M3 $\times$ 15 machine screws.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-11e97a367a54d142-6dd49f5b15937d83-37ee0ae972d5efaa-9897172b3eac5cb5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-a1-screws.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-a1-screws.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-0d9279bfc64693d3"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="px" label="P1 / X1">
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-84eb2cb2667353ee}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-c2724b940b03978d}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-a4f6c405f33fbd82}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-6403bf36a47ec792}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="px" label="P1 / X1">
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-84eb2cb2667353ee}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-c2724b940b03978d}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-a4f6c405f33fbd82}}
+
+    {{cab5bf501368a31b-0d9279bfc64693d3-6403bf36a47ec792}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "cab5bf501368a31b-0d9279bfc64693d3-84eb2cb2667353ee"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-px-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-px-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-0d9279bfc64693d3-c2724b940b03978d"
+type = "paragraph"
+origin = '''
+用 2 颗 M3 $\times$ 15 机牙螺丝将支架固定在打印机右后方或后部上方。
+'''
+translate = '''
+Use two M3 $\times$ 15 machine screws to mount the bracket at the rear right or across the upper back of the printer.
+'''
+
+[[block]]
+key = "cab5bf501368a31b-0d9279bfc64693d3-a4f6c405f33fbd82"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-px-rear.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-px-rear.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "cab5bf501368a31b-0d9279bfc64693d3-6403bf36a47ec792"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-px-top.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-px-top.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "ba806baa0644738f"
+type = "heading"
+origin = '''
+## 首次使用
+'''
+translate = '''
+## First-Time Setup
+'''
+
+[[block]]
+key = "06b5eee72e48172c"
+type = "heading"
+origin = '''
+### 连接 Wi-Fi
+'''
+translate = '''
+### Connect to Wi-Fi
+'''
+
+[[block]]
+key = "103d307f9bcedfb7"
+type = "list"
+composite = true
+origin = '''
+{{103d307f9bcedfb7-2b2e2c15f662cdcc}}
+
+{{103d307f9bcedfb7-1e88d4385210f26e}}
+
+{{103d307f9bcedfb7-ea28de8d709650d0}}
+'''
+translate = '''
+{{103d307f9bcedfb7-2b2e2c15f662cdcc}}
+
+{{103d307f9bcedfb7-1e88d4385210f26e}}
+
+{{103d307f9bcedfb7-ea28de8d709650d0}}
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-2b2e2c15f662cdcc"
+type = "listItem"
+composite = true
+origin = '''
+1. {{103d307f9bcedfb7-2b2e2c15f662cdcc-a83e5f3d1e4e913f}}
+'''
+translate = '''
+1. {{103d307f9bcedfb7-2b2e2c15f662cdcc-a83e5f3d1e4e913f}}
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-2b2e2c15f662cdcc-a83e5f3d1e4e913f"
+type = "paragraph"
+origin = '''
+用手机或电脑连接热点 `Panda_Branch_Plus_XXXXXXXXXXXX`，默认密码为 `987654321`。
+'''
+translate = '''
+Connect your phone or computer to the `Panda_Branch_Plus_XXXXXXXXXXXX` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-1e88d4385210f26e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{103d307f9bcedfb7-1e88d4385210f26e-f24180f94b502364}}
+
+    {{103d307f9bcedfb7-1e88d4385210f26e-d3667e92120402e7}}
+'''
+translate = '''
+2. {{103d307f9bcedfb7-1e88d4385210f26e-f24180f94b502364}}
+
+    {{103d307f9bcedfb7-1e88d4385210f26e-d3667e92120402e7}}
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-1e88d4385210f26e-f24180f94b502364"
+type = "paragraph"
+origin = '''
+在浏览器中打开 `http://192.168.254.1/`，选择语言。
+'''
+translate = '''
+Open `http://192.168.254.1/` in a browser and select a language.
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-1e88d4385210f26e-d3667e92120402e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-language.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-branch-plus/img/panda-branch-plus-language.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-ea28de8d709650d0"
+type = "listItem"
+composite = true
+origin = '''
+3. {{103d307f9bcedfb7-ea28de8d709650d0-80f78c9ffc30789f}}
+'''
+translate = '''
+3. {{103d307f9bcedfb7-ea28de8d709650d0-80f78c9ffc30789f}}
+'''
+
+[[block]]
+key = "103d307f9bcedfb7-ea28de8d709650d0-80f78c9ffc30789f"
+type = "paragraph"
+origin = '''
+扫描 Wi-Fi，选择要连接的网络，输入密码并点击连接。
+'''
+translate = '''
+Scan for Wi-Fi networks, select your network, enter its password, and click Connect.
+'''
+
+[[block]]
+key = "75b435630fcacc44"
+type = "heading"
+origin = '''
+### 绑定打印机
+'''
+translate = '''
+### Bind the Printer
+'''
+
+[[block]]
+key = "5748fb814fe82a74"
+type = "list"
+composite = true
+origin = '''
+{{5748fb814fe82a74-63dd43f303d95b86}}
+
+{{5748fb814fe82a74-4df13f560113fc1e}}
+'''
+translate = '''
+{{5748fb814fe82a74-63dd43f303d95b86}}
+
+{{5748fb814fe82a74-4df13f560113fc1e}}
+'''
+
+[[block]]
+key = "5748fb814fe82a74-63dd43f303d95b86"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5748fb814fe82a74-63dd43f303d95b86-666ef10d2cef4192}}
+'''
+translate = '''
+1. {{5748fb814fe82a74-63dd43f303d95b86-666ef10d2cef4192}}
+'''
+
+[[block]]
+key = "5748fb814fe82a74-63dd43f303d95b86-666ef10d2cef4192"
+type = "paragraph"
+origin = '''
+点击扫描打印机，选择目标打印机。
+'''
+translate = '''
+Scan for printers and select your printer.
+'''
+
+[[block]]
+key = "5748fb814fe82a74-4df13f560113fc1e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5748fb814fe82a74-4df13f560113fc1e-81ffbaebd6b570d9}}
+'''
+translate = '''
+2. {{5748fb814fe82a74-4df13f560113fc1e-81ffbaebd6b570d9}}
+'''
+
+[[block]]
+key = "5748fb814fe82a74-4df13f560113fc1e-81ffbaebd6b570d9"
+type = "paragraph"
+origin = '''
+输入打印机的访问码，点击绑定。
+'''
+translate = '''
+Enter the printer's access code and click Bind.
+'''
+
+[[block]]
+key = "82efcb90cfc26b0b"
+type = "heading"
+origin = '''
+## 控制供电
+'''
+translate = '''
+## Control the Outputs
+'''
+
+[[block]]
+key = "60c7d8175cb8eb43"
+type = "paragraph"
+origin = '''
+在 Web UI 的电源页面，分别打开或关闭对应的 Type-C 和 24 V MX3.0 输出。
+'''
+translate = '''
+On the Power page of the web UI, switch the individual Type-C and 24 V MX3.0 outputs on or off.
+'''
+
+[[block]]
+key = "85302147584812e0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-branch-plus-controls.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-branch-plus-controls.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "1407ff02de6c7d85"
+type = "heading"
+origin = '''
+## 通过 MQTT 网关连接其他 Panda 设备
+'''
+translate = '''
+## Connect Other Panda Devices Through the MQTT Gateway
+'''
+
+[[block]]
+key = "99ae55c79e13f989"
+type = "paragraph"
+origin = '''
+Panda Branch Plus 绑定打印机后，会在局域网内以 `PandaBranchPlus` 为打印机名称广播设备信息。
+'''
+translate = '''
+Once bound to a printer, Panda Branch Plus advertises itself on the local network as a printer named `PandaBranchPlus`.
+'''
+
+[[block]]
+key = "80db569c50abd231"
+type = "list"
+composite = true
+origin = '''
+{{80db569c50abd231-a4b80852fb62cade}}
+
+{{80db569c50abd231-d5b9de3f897381cf}}
+'''
+translate = '''
+{{80db569c50abd231-a4b80852fb62cade}}
+
+{{80db569c50abd231-d5b9de3f897381cf}}
+'''
+
+[[block]]
+key = "80db569c50abd231-a4b80852fb62cade"
+type = "listItem"
+composite = true
+origin = '''
+1. {{80db569c50abd231-a4b80852fb62cade-e3da4d0e50656213}}
+'''
+translate = '''
+1. {{80db569c50abd231-a4b80852fb62cade-e3da4d0e50656213}}
+'''
+
+[[block]]
+key = "80db569c50abd231-a4b80852fb62cade-e3da4d0e50656213"
+type = "paragraph"
+origin = '''
+打开其他 Panda 设备的 Web UI，扫描打印机并选择 `PandaBranchPlus`。
+'''
+translate = '''
+Open the web UI of the other Panda device, scan for printers, and select `PandaBranchPlus`.
+'''
+
+[[block]]
+key = "80db569c50abd231-d5b9de3f897381cf"
+type = "listItem"
+composite = true
+origin = '''
+2. {{80db569c50abd231-d5b9de3f897381cf-5f8a21d97f1a0983}}
+'''
+translate = '''
+2. {{80db569c50abd231-d5b9de3f897381cf-5f8a21d97f1a0983}}
+'''
+
+[[block]]
+key = "80db569c50abd231-d5b9de3f897381cf-5f8a21d97f1a0983"
+type = "paragraph"
+origin = '''
+输入与已绑定打印机相同的访问码，点击绑定。
+'''
+translate = '''
+Enter the same access code as the bound printer and click Bind.
+'''
+
+[[block]]
+key = "9d97439315a306e0"
+type = "heading"
+origin = '''
+### 广播示例
+'''
+translate = '''
+### Example Broadcast
+'''
+
+[[block]]
+key = "2ed3e545c76eb4fe"
+type = "code"
+origin = '''
+```text
+Location: xxx.xxx.xxx.xxx
+USN: 41098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBranchPlus
+DevVersion.bambu.com: 01.00.00.00
+```
+'''
+translate = '''
+```text
+Location: xxx.xxx.xxx.xxx
+USN: 41098A316C65xxx
+DevConnect.bambu.com: lan
+DevModel.bambu.com: C12
+DevName.bambu.com: PandaBranchPlus
+DevVersion.bambu.com: 01.00.00.00
+```
+'''
+
+[[block]]
+key = "bbeeaee90bc0a5d2"
+type = "heading"
+origin = '''
+### 使用限制
+'''
+translate = '''
+### Limitations
+'''
+
+[[block]]
+key = "8774c9c361596356"
+type = "paragraph"
+origin = '''
+最多可连接 20 个客户端。Panda Touch 通过 Panda Branch Plus 连接时，不支持以下功能。
+'''
+translate = '''
+The gateway supports up to 20 clients. When connected through Panda Branch Plus, Panda Touch does not support the following features.
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca"
+type = "list"
+composite = true
+origin = '''
+{{5f2c791cc1a36fca-3c336fd6c535e9f9}}
+
+{{5f2c791cc1a36fca-d3cac664ef7f9a3d}}
+
+{{5f2c791cc1a36fca-f6dacf41670b35b3}}
+'''
+translate = '''
+{{5f2c791cc1a36fca-3c336fd6c535e9f9}}
+
+{{5f2c791cc1a36fca-d3cac664ef7f9a3d}}
+
+{{5f2c791cc1a36fca-f6dacf41670b35b3}}
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-3c336fd6c535e9f9"
+type = "listItem"
+composite = true
+origin = '''
+- {{5f2c791cc1a36fca-3c336fd6c535e9f9-c695b27ff4fbfc38}}
+'''
+translate = '''
+- {{5f2c791cc1a36fca-3c336fd6c535e9f9-c695b27ff4fbfc38}}
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-3c336fd6c535e9f9-c695b27ff4fbfc38"
+type = "paragraph"
+origin = '''
+云模式
+'''
+translate = '''
+Cloud mode
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-d3cac664ef7f9a3d"
+type = "listItem"
+composite = true
+origin = '''
+- {{5f2c791cc1a36fca-d3cac664ef7f9a3d-635e70614098fbb0}}
+'''
+translate = '''
+- {{5f2c791cc1a36fca-d3cac664ef7f9a3d-635e70614098fbb0}}
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-d3cac664ef7f9a3d-635e70614098fbb0"
+type = "paragraph"
+origin = '''
+查看打印机 SD 卡上的文件
+'''
+translate = '''
+Viewing files on the printer's SD card
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-f6dacf41670b35b3"
+type = "listItem"
+composite = true
+origin = '''
+- {{5f2c791cc1a36fca-f6dacf41670b35b3-18857fa2cb6457e1}}
+'''
+translate = '''
+- {{5f2c791cc1a36fca-f6dacf41670b35b3-18857fa2cb6457e1}}
+'''
+
+[[block]]
+key = "5f2c791cc1a36fca-f6dacf41670b35b3-18857fa2cb6457e1"
+type = "paragraph"
+origin = '''
+从 USB 闪存盘发起打印
+'''
+translate = '''
+Starting a print from a USB drive
+'''
+
+[[block]]
+key = "b600d241dbd7256c"
+type = "heading"
+origin = '''
+## 固件下载
+'''
+translate = '''
+## Firmware Downloads
+'''
+
+[[block]]
+key = "e465e0fc686af554"
+type = "list"
+composite = true
+origin = '''
+{{e465e0fc686af554-ab24c7f89c0844af}}
+
+{{e465e0fc686af554-c81af5daf0722ebe}}
+'''
+translate = '''
+{{e465e0fc686af554-ab24c7f89c0844af}}
+
+{{e465e0fc686af554-c81af5daf0722ebe}}
+'''
+
+[[block]]
+key = "e465e0fc686af554-ab24c7f89c0844af"
+type = "listItem"
+composite = true
+origin = '''
+- {{e465e0fc686af554-ab24c7f89c0844af-1a3672ab0b16f799}}
+'''
+translate = '''
+- {{e465e0fc686af554-ab24c7f89c0844af-1a3672ab0b16f799}}
+'''
+
+[[block]]
+key = "e465e0fc686af554-ab24c7f89c0844af-1a3672ab0b16f799"
+type = "paragraph"
+origin = '''
+[01.00.00.01](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.01/panda_branch_plus_01.00.00.01.bin)
+'''
+translate = '''
+[01.00.00.01](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.01/panda_branch_plus_01.00.00.01.bin)
+'''
+
+[[block]]
+key = "e465e0fc686af554-c81af5daf0722ebe"
+type = "listItem"
+composite = true
+origin = '''
+- {{e465e0fc686af554-c81af5daf0722ebe-495a3bd827b4ab1c}}
+'''
+translate = '''
+- {{e465e0fc686af554-c81af5daf0722ebe-495a3bd827b4ab1c}}
+'''
+
+[[block]]
+key = "e465e0fc686af554-c81af5daf0722ebe-495a3bd827b4ab1c"
+type = "paragraph"
+origin = '''
+[01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.00/panda_branch_plus_01.00.00.00.bin)（初始出厂版本）
+'''
+translate = '''
+[01.00.00.00](https://raw.githubusercontent.com/bigtreetech/PandaBranchPlus/master/Firmware/01.00.00.00/panda_branch_plus_01.00.00.00.bin) (initial factory firmware)
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical Support
+'''
+
+[[block]]
+key = "d984bb9acfb796dd"
+type = "paragraph"
+origin = '''
+如需提交功能建议，请前往 [Panda Branch Plus Issues](https://github.com/bigtreetech/PandaBranchPlus/issues)。如有使用问题，请联系 [service001@biqu3d.com](mailto:service001@biqu3d.com)。
+'''
+translate = '''
+Submit feature requests through [Panda Branch Plus Issues](https://github.com/bigtreetech/PandaBranchPlus/issues). For support, contact [service001@biqu3d.com](mailto:service001@biqu3d.com).
+'''

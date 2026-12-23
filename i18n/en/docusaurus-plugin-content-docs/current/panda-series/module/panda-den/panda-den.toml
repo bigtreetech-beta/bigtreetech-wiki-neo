@@ -1,0 +1,767 @@
+[metadata]
+
+[[block]]
+key = "161846027b70296c"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 为 Bambu Lab A 系列，P 系列和 X 系列打印机安装 Panda Den，收集废料并收纳打印板和工具。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Install Panda Den for Bambu Lab A, P, and X series printers to collect waste and store build plates and tools.
+---
+'''
+
+[[block]]
+key = "1419e6734c2e50d5"
+type = "heading"
+origin = '''
+# Panda Den
+'''
+translate = '''
+# Panda Den
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "a1a80831f9136cc1"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{a1a80831f9136cc1-4067cae2a9e08515}}
+
+{{a1a80831f9136cc1-9c3aaedc83e362c7}}
+
+{{a1a80831f9136cc1-cc1edfa83bd801ea}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{a1a80831f9136cc1-4067cae2a9e08515}}
+
+{{a1a80831f9136cc1-9c3aaedc83e362c7}}
+
+{{a1a80831f9136cc1-cc1edfa83bd801ea}}
+
+</div>
+'''
+
+[[block]]
+key = "a1a80831f9136cc1-4067cae2a9e08515"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "a1a80831f9136cc1-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "a1a80831f9136cc1-cc1edfa83bd801ea"
+type = "paragraph"
+origin = '''
+Panda Den 是钢制收纳底座，可收集打印废料，收纳打印板和工具。选配的 RGB 灯光套件支持通过 Web UI 和 BQ App 控制灯效。
+'''
+translate = '''
+Panda Den is a steel base that collects print waste and stores build plates and tools. Control the optional RGB lighting through the web UI or BQ App.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "fd76d6321565da70"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 材质 | 钢 |
+| 适用机型 | Bambu Lab A 系列，P 系列和 X 系列 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Material | Steel |
+| Compatible printers | Bambu Lab A, P, and X series |
+'''
+
+[[block]]
+key = "634284b6a8401aa7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-dimensions.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-dimensions.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "1ffcf74f65188947"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-layout.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-layout.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "bd2746a1d0973c16"
+type = "heading"
+origin = '''
+## 准备打印件
+'''
+translate = '''
+## Prepare the Printed Parts
+'''
+
+[[block]]
+key = "bc229aecb55acf15"
+type = "paragraph"
+origin = '''
+从 [bigtreetech/PandaDen](https://github.com/bigtreetech/PandaDen/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/zh/models/1832235-panda-den-printout#profileId-1956684) 下载模型，包括 Panda RGB Controller 外壳，256 $\times$ 256 mm 打印板收纳架，工具抽屉用的 Gridfinity 底板及收纳件。
+'''
+translate = '''
+Download the Panda RGB Controller enclosure, 256 $\times$ 256 mm build plate holder, Gridfinity baseplate, and accessories for the tool drawer from [bigtreetech/PandaDen](https://github.com/bigtreetech/PandaDen/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/en/models/1832235-panda-den-printout#profileId-1956684).
+'''
+
+[[block]]
+key = "b04e8f33db5a3124"
+type = "paragraph"
+origin = '''
+安装前请根据机型打印[安装配件](https://makerworld.com/zh/models/1832235-panda-den-printout#profileId-2213499)。注意区分 P/X 系列和 X2D 的打印件。
+'''
+translate = '''
+Print the [mounting parts](https://makerworld.com/en/models/1832235-panda-den-printout#profileId-2213499) for your printer before assembly. The P/X series and X2D use different printed parts.
+'''
+
+[[block]]
+key = "163a6c93e8109b50"
+type = "heading"
+origin = '''
+## 安装 RGB 灯条（可选）
+'''
+translate = '''
+## Install the Optional RGB Strip
+'''
+
+[[block]]
+key = "b5175a804ce061a2"
+type = "paragraph"
+origin = '''
+灯条需搭配 [Panda RGB Controller](../panda-rgb-controller/panda-rgb-controller.md) 使用。
+'''
+translate = '''
+The strip requires a [Panda RGB Controller](https://global.bttwiki.com/Panda_RGB_Controller.html).
+'''
+
+[[block]]
+key = "625ae25360a9a35b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{625ae25360a9a35b-7b852e97b41cea66}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{625ae25360a9a35b-7b852e97b41cea66}}
+
+:::
+'''
+
+[[block]]
+key = "625ae25360a9a35b-7b852e97b41cea66"
+type = "paragraph"
+origin = '''
+如果打印机已放在底座上，请先移开打印机，再翻转底座。
+'''
+translate = '''
+If the printer is already on the base, remove it before turning the base upside down.
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d"
+type = "list"
+composite = true
+origin = '''
+{{486ea0a0f9d19a5d-019905e47f0d4cfa}}
+
+{{486ea0a0f9d19a5d-916ae66e564bd6e7}}
+
+{{486ea0a0f9d19a5d-7daf9e7748d19d78}}
+'''
+translate = '''
+{{486ea0a0f9d19a5d-019905e47f0d4cfa}}
+
+{{486ea0a0f9d19a5d-916ae66e564bd6e7}}
+
+{{486ea0a0f9d19a5d-7daf9e7748d19d78}}
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-019905e47f0d4cfa"
+type = "listItem"
+composite = true
+origin = '''
+1. {{486ea0a0f9d19a5d-019905e47f0d4cfa-be2412d918d575b0}}
+
+    {{486ea0a0f9d19a5d-019905e47f0d4cfa-c1808a39f8b1ef56}}
+'''
+translate = '''
+1. {{486ea0a0f9d19a5d-019905e47f0d4cfa-be2412d918d575b0}}
+
+    {{486ea0a0f9d19a5d-019905e47f0d4cfa-c1808a39f8b1ef56}}
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-019905e47f0d4cfa-be2412d918d575b0"
+type = "paragraph"
+origin = '''
+翻转底座，从底部缺口开始沿钣金内侧粘贴灯条。
+'''
+translate = '''
+Turn the base upside down. Starting at the bottom notch, stick the strip to the inside of the metal frame.
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-019905e47f0d4cfa-c1808a39f8b1ef56"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-led-start.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-led-start.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-916ae66e564bd6e7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{486ea0a0f9d19a5d-916ae66e564bd6e7-9aff61971375b017}}
+
+    {{486ea0a0f9d19a5d-916ae66e564bd6e7-641ee405fcef8022}}
+'''
+translate = '''
+2. {{486ea0a0f9d19a5d-916ae66e564bd6e7-9aff61971375b017}}
+
+    {{486ea0a0f9d19a5d-916ae66e564bd6e7-641ee405fcef8022}}
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-916ae66e564bd6e7-9aff61971375b017"
+type = "paragraph"
+origin = '''
+绕一圈回到缺口处，确认长度后沿灯条上的虚线剪断。
+'''
+translate = '''
+Continue around the frame until you reach the notch again. Check the length and cut along the dotted line on the strip.
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-916ae66e564bd6e7-641ee405fcef8022"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-led-trim.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-led-trim.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-7daf9e7748d19d78"
+type = "listItem"
+composite = true
+origin = '''
+3. {{486ea0a0f9d19a5d-7daf9e7748d19d78-8c424fb1da707b7e}}
+'''
+translate = '''
+3. {{486ea0a0f9d19a5d-7daf9e7748d19d78-8c424fb1da707b7e}}
+'''
+
+[[block]]
+key = "486ea0a0f9d19a5d-7daf9e7748d19d78-8c424fb1da707b7e"
+type = "paragraph"
+origin = '''
+将底座翻回正面朝上。
+'''
+translate = '''
+Turn the base upright.
+'''
+
+[[block]]
+key = "44b9cd8ede69f004"
+type = "heading"
+origin = '''
+## 安装底座
+'''
+translate = '''
+## Install the Base
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-den-printer">
+
+    {{20b28eddc07fc1bc-60d24817b380773b}}
+
+    {{20b28eddc07fc1bc-380732d749eea987}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-den-printer">
+
+    {{20b28eddc07fc1bc-60d24817b380773b}}
+
+    {{20b28eddc07fc1bc-380732d749eea987}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1 系列" default>
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1 series" default>
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4"
+type = "list"
+composite = true
+origin = '''
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3}}
+'''
+translate = '''
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6}}
+
+{{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-15a801d0c6b8bf2e}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-7643493ae24e829c}}
+'''
+translate = '''
+1. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-15a801d0c6b8bf2e}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-7643493ae24e829c}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-15a801d0c6b8bf2e"
+type = "paragraph"
+origin = '''
+用随附的 2 颗 M4 $\times$ 5 半圆头螺丝将耗材架固定件装在底座左上角，用于固定原装耗材架。
+'''
+translate = '''
+Use the two supplied M4 $\times$ 5 button head screws to attach the spool holder mount to the upper left corner of the base. It holds the original spool holder.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-04e95d901f4c26dd-7643493ae24e829c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-a1-spool-holder.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-spool-holder.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93"
+type = "listItem"
+composite = true
+origin = '''
+2. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-4c7023e2856f8302}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-952773b0659e8863}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-9c812e24117fcefd}}
+'''
+translate = '''
+2. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-4c7023e2856f8302}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-952773b0659e8863}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-9c812e24117fcefd}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-4c7023e2856f8302"
+type = "paragraph"
+origin = '''
+按图准备打印件，用随附的 2 颗 M4 $\times$ 8 半圆头螺丝将 A 系列导管固定在左侧废料口。
+'''
+translate = '''
+Prepare the printed parts shown below. Use the two supplied M4 $\times$ 8 button head screws to secure the A series chute in the left waste opening.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-952773b0659e8863"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-a1-parts.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-parts.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-e25e768264be0f93-9c812e24117fcefd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-a1-chute.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-chute.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6"
+type = "listItem"
+composite = true
+origin = '''
+3. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-5b1aa274c80a3124}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-14994077a73e7b69}}
+'''
+translate = '''
+3. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-5b1aa274c80a3124}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-14994077a73e7b69}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-5b1aa274c80a3124"
+type = "paragraph"
+origin = '''
+将打印机放在底座上，使打印机最左端对准下方的废料口，推入废料挡板。
+'''
+translate = '''
+Place the printer on the base with its left edge directly above the waste opening. Slide the waste guard into place.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-7feccf25fab035e6-14994077a73e7b69"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-a1-guard.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-guard.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3"
+type = "listItem"
+composite = true
+origin = '''
+4. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-9f7917d26a20cee1}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-c92f0d97724135a3}}
+'''
+translate = '''
+4. {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-9f7917d26a20cee1}}
+
+    {{20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-c92f0d97724135a3}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-9f7917d26a20cee1"
+type = "paragraph"
+origin = '''
+装上打印板支架。
+'''
+translate = '''
+Install the build plate holder.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-60d24817b380773b-c5018339eeb9c7f4-f325a1c51b9f30b3-c92f0d97724135a3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-a1-plate-holder.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-a1-plate-holder.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="px" label="P/X 系列">
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="px" label="P/X series">
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4"
+type = "list"
+composite = true
+origin = '''
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87}}
+
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d}}
+
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56}}
+'''
+translate = '''
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87}}
+
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d}}
+
+{{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87"
+type = "listItem"
+composite = true
+origin = '''
+1. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-fcad6b40ec06c6c5}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-b003370e58cfb7b8}}
+'''
+translate = '''
+1. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-fcad6b40ec06c6c5}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-b003370e58cfb7b8}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-fcad6b40ec06c6c5"
+type = "paragraph"
+origin = '''
+用随附的 2 颗 M4 $\times$ 5 半圆头螺丝将耗材架固定件装在底座靠后的孔位，用于固定随附的耗材筒或原装耗材架。
+'''
+translate = '''
+Use the two supplied M4 $\times$ 5 button head screws to install the spool holder mount in the rear mounting holes. It holds the supplied spool shaft or the original spool holder.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-dad51a9adf9b3f87-b003370e58cfb7b8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-px-spool-holder.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-spool-holder.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-0c777e2be0bd10dc}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-5fa1cda9acfd48b1}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-3890fb1a3a890faa}}
+'''
+translate = '''
+2. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-0c777e2be0bd10dc}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-5fa1cda9acfd48b1}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-3890fb1a3a890faa}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-0c777e2be0bd10dc"
+type = "paragraph"
+origin = '''
+按图准备打印件，用 6 颗 M3 $\times$ 6 沉头螺丝将配件包中的磁铁固定在废料导管上。
+'''
+translate = '''
+Prepare the printed parts shown below. Secure the supplied magnets to the waste chute with six M3 $\times$ 6 countersunk screws.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-5fa1cda9acfd48b1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-px-parts.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-parts.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-a815670e46c9bd2d-3890fb1a3a890faa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-px-magnets.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-magnets.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56"
+type = "listItem"
+composite = true
+origin = '''
+3. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-fd92b5961a14ba29}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-5a15e0e88b0ca0f9}}
+'''
+translate = '''
+3. {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-fd92b5961a14ba29}}
+
+    {{20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-5a15e0e88b0ca0f9}}
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-fd92b5961a14ba29"
+type = "paragraph"
+origin = '''
+将打印机放在底座上，把废料导管对准废料口并吸附在打印机背面。
+'''
+translate = '''
+Place the printer on the base. Align the chute with the waste outlet and attach it magnetically to the back of the printer.
+'''
+
+[[block]]
+key = "20b28eddc07fc1bc-380732d749eea987-c743cdebc914a2b4-cd6ac7a62fa79c56-5a15e0e88b0ca0f9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-px-chute.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-px-chute.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "c1446fe7386f83fa"
+type = "heading"
+origin = '''
+## 清理废料
+'''
+translate = '''
+## Empty the Waste Drawer
+'''
+
+[[block]]
+key = "fa1c4a8bc70d1f67"
+type = "paragraph"
+origin = '''
+取下抽屉底部的盖板，将废料从底部出口刮出。
+'''
+translate = '''
+Lift off the cover at the bottom of the drawer and scrape the waste out through the opening.
+'''
+
+[[block]]
+key = "a3c8cbbeac3ce644"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-den-waste.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-den/img/panda-den-waste.webp').default} width="70%" />
+'''

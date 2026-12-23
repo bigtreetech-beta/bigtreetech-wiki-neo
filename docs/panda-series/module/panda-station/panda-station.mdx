@@ -1,0 +1,205 @@
+---
+sidebar_position: 1
+description: 安装 Panda Station 封箱版或框架版，组装封箱套件并连接照明和 RGB 灯条。
+---
+
+# Panda Station
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-station-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Station 是带脚轮的收纳底座，可移动打印机并收纳 AMS，耗材和 VVD。封箱版配有 PC 封板，可延缓箱内湿度上升。内置 LED 照明随开关门自动亮灭。选配的 RGB 套件支持通过 Web UI 和 BQ App 控制灯效。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 版本 | Panda Station（封箱版）和 Naked Panda Station（框架版） |
+| 材质 | 铝合金和钢，封箱版另配 PC 板 |
+| 适用设备 | 外形尺寸不超过 490 $\times$ 510 mm 的设备 |
+
+<ImageView src={require('./img/panda-station-dimensions.webp').default} width="50%" />
+
+<ImageView src={require('./img/panda-station-layout.webp').default} width="50%" />
+
+## 扩展打印件
+
+从 [bigtreetech/PandaStation](https://github.com/bigtreetech/PandaStation/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/zh/models/1820302-panda-station-printout#profileId-1942928) 下载灯条固定件，Panda RGB Controller 外壳，托盘耗材固定架，打印板收纳架（256 $\times$ 256 mm 和 H2 系列）以及工具抽屉用的 Gridfinity 底板和收纳件。
+
+## 安装底座
+
+取出箱内配件。用包装泡棉垫住箱体以防磕碰，翻转箱体使底面朝上。
+
+<ImageView src={require('./img/panda-station-invert.webp').default} width="70%" />
+
+<Tabs groupId="panda-station-version">
+
+    <TabItem value="enclosed" label="Panda Station（封箱版）" default>
+
+        1. 用 16 颗 M5 $\times$ 6 圆头螺丝固定底部福马轮。
+
+            <ImageView src={require('./img/panda-station-casters.webp').default} width="50%" />
+
+            <ImageView src={require('./img/panda-station-caster-fit.webp').default} width="50%" />
+
+        2. 用 2 颗 M4 $\times$ 14 圆头螺丝固定抽屉把手，再用 2 颗 M4 $\times$ 8 圆头螺丝固定门把手。
+
+            <ImageView src={require('./img/panda-station-drawer-handle.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-station-door-handle.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-station-handles.webp').default} width="50%" />
+
+        3. 如需为 H2D 安装急停按钮支架，先拆下图示的 2 颗沉头螺丝，再用 2 颗 M3 $\times$ 10 螺丝固定支架。
+
+            <ImageView src={require('./img/panda-station-remove-screws.webp').default} width="50%" />
+
+            <ImageView src={require('./img/panda-station-stop-bracket.webp').default} width="50%" />
+
+            <ImageView src={require('./img/panda-station-bracket-fit.webp').default} width="50%" />
+
+    </TabItem>
+
+    <TabItem value="naked" label="Naked Panda Station（框架版）">
+
+        1. 用 16 颗 M5 $\times$ 6 圆头螺丝固定底部福马轮。
+
+            <ImageView src={require('./img/panda-station-naked-casters.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-station-naked-caster-fit.webp').default} width="50%" />
+
+        2. 用 2 颗 M4 $\times$ 14 圆头螺丝固定抽屉把手。
+
+            <ImageView src={require('./img/panda-station-naked-handle.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-station-naked-handle-fit.webp').default} width="50%" />
+
+        3. 如需为 H2D 安装急停按钮支架，用 2 颗 M3 $\times$ 10 螺丝固定支架。
+
+            <ImageView src={require('./img/panda-station-naked-bracket.webp').default} width="50%" />
+
+            <ImageView src={require('./img/panda-station-naked-bracket-fit.webp').default} width="50%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 安装封箱套件（可选）
+
+Panda Station Enclosure Kit 用于将 Naked Panda Station 升级为封箱版。
+
+### 后部上封板
+
+1. 用 H2.0 内六角扳手和 4 颗 M3 $\times$ 8 沉头螺丝将电路板固定在后部上封板上，装入密封塞。
+
+    <ImageView src={require('./img/panda-station-kit-panel.webp').default} width="90%" />
+
+2. 用 9 颗 M3 $\times$ 8 沉头螺丝将封板固定在框架上。
+
+    <ImageView src={require('./img/panda-station-kit-panel-mount.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-station-kit-panel-fit.webp').default} width="50%" />
+
+### 开门检测与内部照明
+
+1. 按图安装开门检测霍尔板。
+
+    <ImageView src={require('./img/panda-station-kit-sensor.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-sensor-fit.webp').default} width="90%" />
+
+2. 在左右导轨支架上粘贴布线扣，数量可按需调整。插上霍尔板的 3 针连接线。
+
+    <ImageView src={require('./img/panda-station-kit-cables.webp').default} width="50%" />
+
+    <ImageView src={require('./img/panda-station-kit-light-1.webp').default} width="90%" />
+
+3. 撕下灯条背胶的离型纸，将线缆较短的灯条贴在右前立柱内侧，线缆较长的灯条贴在左前立柱内侧。
+
+    <ImageView src={require('./img/panda-station-kit-light-2.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-light-3.webp').default} width="90%" />
+
+4. 沿导轨支架布置霍尔板和灯条的线缆，按图连接霍尔板与右侧灯条。
+
+    <ImageView src={require('./img/panda-station-kit-light-4.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-light-5.webp').default} width="90%" />
+
+5. 按图布置并连接左侧灯条的线缆。
+
+    <ImageView src={require('./img/panda-station-kit-light-6.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-light-7.webp').default} width="90%" />
+
+### 前门与封板
+
+1. 将温湿度计装入前门的圆孔。用 H2.5 内六角螺丝刀将 M4 $\times$ 8 螺丝穿过门板，固定门把手，再打开合页。
+
+    <ImageView src={require('./img/panda-station-kit-door.webp').default} width="50%" />
+
+    <ImageView src={require('./img/panda-station-kit-hinge.webp').default} width="50%" />
+
+2. 将前门固定在左侧立柱上。每个合页用 3 颗带垫圈的 M2.5 $\times$ 5 螺丝固定。
+
+    <ImageView src={require('./img/panda-station-kit-door-mount.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-door-fit.webp').default} width="90%" />
+
+3. 用 H2.0 内六角扳手和 M3 $\times$ 8 螺丝将左右两侧及后方的封板固定在框架上。
+
+    <ImageView src={require('./img/panda-station-kit-panels.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-kit-finished.webp').default} width="70%" />
+
+## 安装 RGB 氛围灯（可选）
+
+先装好底部福马轮。RGB 灯条需搭配 [Panda RGB Controller](../panda-rgb-controller/panda-rgb-controller.md) 使用。
+
+:::note
+
+Naked Panda Station 没有转接板，需另购 Panda Station Enclosure Kit 或 Panda Station Lighting Kit。使用 Lighting Kit 时还需打印固定板。
+
+:::
+
+1. 打印灯条固定件。
+
+    <ImageView src={require('./img/panda-station-led-clips.webp').default} width="70%" />
+
+2. 封箱版需先取下走线孔上的硅胶塞。用打印件将灯条接线端固定在走线孔附近的安装孔处，将接头穿入走线孔。
+
+    <ImageView src={require('./img/panda-station-led-port.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-station-led-end.webp').default} width="50%" />
+
+3. 沿底部绕一圈，用打印件固定灯条。
+
+    <ImageView src={require('./img/panda-station-led-path.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-station-led-holders.webp').default} width="70%" />
+
+4. 封箱版需先拆下图中红线标出的侧板，框架版跳过拆板操作。在立柱侧面贴上理线夹。
+
+    <ImageView src={require('./img/panda-station-led-panel.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-station-led-cables.webp').default} width="50%" />
+
+5. 将盒内较长的 4 针排线接到灯条上，使接头上的箭头相对。沿图示路径走线，将排线插入背板上方的转接板。
+
+    <ImageView src={require('./img/panda-station-led-connector.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-station-led-routing.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-station-led-board.webp').default} width="70%" />
