@@ -13,7 +13,7 @@ import DocCardList from '@theme/DocCardList';
 
 <div class="div-table">
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-title.webp').default} width="40%" class="right-image" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-title.webp').default} width="40%" class="right-image" />
 
 ## Overview
 
@@ -31,11 +31,11 @@ BIGTREETECH ViViD feeds filament from four slots through a Buffer to a single to
 
 From left to right, T0 through T3 correspond to `SLOT0` through `SLOT3`. Match the numbers at both ends of each tube between the main unit and the Buffer. Running a command from `T0` through `T3` requests a filament change. To grip the filament in a slot without changing filament, use the slot selection function.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-slots.webp').default} width="70%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-slots.webp').default} width="70%" />
 
 Filament travels from the main unit's inlet into the Buffer, then through the outlet and PTFE tube to the toolhead. The extruder feeds it into the nozzle. We recommend installing an Entry sensor before the extruder gears to detect when filament arrives.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-filament-path.webp').default} width="100%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-filament-path.webp').default} width="100%" />
 
 ## How a filament change works
 
@@ -48,9 +48,9 @@ Filament travels from the main unit's inlet into the Buffer, then through the ou
 
 Set the target temperature for `ViViD Heater` in Mainsail or use the heating screen in KlipperScreen for ViViD.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-heater.webp').default} width="65%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-heater.webp').default} width="65%" />
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-dryer.webp').default} width="65%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-dryer.webp').default} width="65%" />
 
 The table lists recommended temperatures and the default drying times in KlipperScreen for ViViD.
 
@@ -67,16 +67,16 @@ The temperature and humidity sensors are on the left and right dividers inside t
 
 Vent open
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-open.webp').default} width="55%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-vent-open.webp').default} width="55%" />
 
 Vent closed
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-closed.webp').default} width="55%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-vent-closed.webp').default} width="55%" />
 
 ### Drying while idle
 
 If heating stops early while the printer is idle, check Klipper's `[idle_timeout]` section. For 4 hours of uninterrupted drying, you can set `timeout` in that section to `14400` seconds. This setting affects the entire printer's idle behavior. Check the existing shutdown and heater control logic before making changes and avoid duplicate sections.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-idle-timeout.webp').default} width="75%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-idle-timeout.webp').default} width="75%" />
 
 <DocCardList />

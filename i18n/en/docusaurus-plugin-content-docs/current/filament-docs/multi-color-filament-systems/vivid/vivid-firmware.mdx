@@ -128,7 +128,7 @@ If you have customized `PAUSE` and `RESUME`, check that they do not repeat the r
 
         Expand **MMS PRELOAD** in the macro panel, enter the slot number (0 to 3) in **SLOT_NUM**, and click **SEND**. You can also run `MMS_PRELOAD SLOT_NUM=0` in the console to preload the first slot.
 
-        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-preload-macro.webp').default} width="65%" />
+        <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-preload-macro.webp').default} width="65%" />
 
     </TabItem>
 
@@ -150,7 +150,7 @@ For automatic loading, open `base/mms-motion.cfg` and check the `[mms autoload]`
 2. Run `MMS_BOWDEN_CALIBRATION` in the console. MMS measures the distance from Gate to Entry for each slot. If Entry is not configured, it uses Outlet instead.
 3. Wait for `mms bowden calibration finish` in the console and check the measurements for each slot. MMS skips slots that are not ready. It saves successful measurements per slot and keeps the previous values for slots where calibration failed. Clear any jams or fix sensor faults, then recalibrate.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-calibration.webp').default} width="75%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-calibration.webp').default} width="75%" />
 
 ### Test loading and unloading
 
@@ -213,7 +213,7 @@ The `mms.cfg` file supplied with MMS 0.1.0496 sets both runout detection and aut
 
 Run `MMS_STATUS` or `MMS_INFO` in the console. A value of `1` means selected or triggered. A value of `0` means unselected or inactive.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-sensor-status.webp').default} width="90%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-sensor-status.webp').default} width="90%" />
 
 | Field | What to check |
 | --- | --- |
@@ -266,7 +266,7 @@ To use firmware you compiled yourself, run `./flash.sh -f ~/klipper/out/klipper.
 
         The main unit uses an STM32G0B1.
 
-        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-main-mcu.webp').default} width="85%" />
+        <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-main-mcu.webp').default} width="85%" />
 
     </TabItem>
 
@@ -274,7 +274,7 @@ To use firmware you compiled yourself, run `./flash.sh -f ~/klipper/out/klipper.
 
         The Buffer uses an STM32F042. Flash space is limited. Disable the features shown in the image so the firmware fits in the available space.
 
-        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-buffer-mcu.webp').default} width="85%" />
+        <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-buffer-mcu.webp').default} width="85%" />
 
     </TabItem>
 
