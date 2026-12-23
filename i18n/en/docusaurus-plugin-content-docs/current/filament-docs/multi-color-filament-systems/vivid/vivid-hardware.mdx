@@ -23,19 +23,19 @@ Route the tubes smoothly with a bend radius of at least 60 mm. We recommend 100 
 1. Remove the retaining clips from the fittings. Connect ports T0 through T3 on the ViViD main unit to the matching ports on the Buffer.
 2. Push each PTFE tube all the way in, reinstall the clips, and check that each tube is secure.
 
-    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ptfe-inlets.webp').default} width="80%" />
+    <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-ptfe-inlets.webp').default} width="80%" />
 
-    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ptfe-routing.webp').default} width="80%" />
+    <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-ptfe-routing.webp').default} width="80%" />
 
 3. Connect the Buffer outlet to the toolhead with a PTFE tube. Reinstall the outlet clip to keep the tube from coming loose during repeated loading and unloading.
 
-    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-buffer-outlet.webp').default} width="80%" />
+    <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-buffer-outlet.webp').default} width="80%" />
 
 ### Voron 2.4 mounting option
 
 With the [modified filter housing](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/STL/Voron2.4), you can mount the Buffer at the chamber grille and place the ViViD main unit on top of the printer to simplify tube routing.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-voron-filter.webp').default} width="80%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-voron-filter.webp').default} width="80%" />
 
 ## Connect to the host
 
@@ -71,11 +71,11 @@ Turn off the power before wiring. Both connection orders below work the same way
 
 If your host has USB ports driven directly by the SoC, as on the BIGTREETECH Pi V1.2 or Pi 2, use the supplied USB hub adapter cable to improve communication stability over long cable runs.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-hub.webp').default} width="80%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-hub.webp').default} width="80%" />
 
 USB cables routed near stepper motors may lose communication when the motors run. You can fit a ferrite core to the USB cable. If the interference comes from a motor cable, we recommend fitting a ferrite core to that cable near the mainboard.
 
-<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-ferrite.webp').default} width="65%" />
+<ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-ferrite.webp').default} width="65%" />
 
 <ImageView src={require('./img/vivid-motor-cable-en.webp').default} width="65%" />
 
@@ -83,9 +83,9 @@ USB cables routed near stepper motors may lose communication when the motors run
 
 1. Check that all wiring is complete, then connect the ViViD main unit with a standard three-pin IEC power cord.
 
-    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-power.webp').default} width="60%" />
+    <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-power.webp').default} width="60%" />
 
 2. Set the power switch to `ON` by pressing the side marked `I`.
 3. The indicator glows light red if the software is not yet configured or Klipper is not connected. Continue to [install and configure MMS](./vivid-firmware.mdx).
 
-    <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-indicator.webp').default} width="65%" />
+    <ImageView src={require('@site/docs/filament-docs/multi-color-filament-systems/vivid/img/vivid-indicator.webp').default} width="65%" />
