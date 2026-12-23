@@ -1,0 +1,76 @@
+---
+sidebar_position: 2
+description: Select a Voron exhaust housing for the Universal Turbo Kit and wire the blower for manual or mainboard speed control.
+---
+
+# Universal Turbo Kit Hardware Installation
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Dimensions
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-1.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-2.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-3.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-4.webp').default} width="80%" />
+
+## Prepare the printed parts for Voron {/* #printed-parts */}
+
+Open the [Voron 2.4 and Trident model directory](<https://github.com/bigtreetech/Universal-Turbo-Kit/tree/master/3D%20Model/Voron2.4%26Trident>). Print the parts in `Stealthburner Parts` that match your toolhead. You will also need 1 BIGTREETECH KNOMI V2.0, 1 length of 15 mm CPAP hose, and 2 cable ties.
+
+Choose an exhaust housing based on whether you use an SFS V2.0 and a 60 mm exhaust fan.
+
+| Model | Additional parts required |
+| --- | --- |
+| `Voron-Exhaust-UTK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-UTK-without-fan` | None |
+| `Voron-Exhaust-UTK-SFS-with-fan` | SFS V2.0 and a 60 mm axial fan |
+| `Voron-Exhaust-UTK-with-fan` | 60 mm axial fan |
+
+For quieter operation, choose a fully enclosed housing without an exhaust fan. To maintain negative pressure in the chamber, use a 60 mm fan with sufficient airflow. This setup leaves the blower partially exposed and increases noise.
+
+The housings with SFS support are adapted from [a design by MichalKelnar_1267496](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files).
+
+## Wiring
+
+:::warning
+
+Turn off the power before wiring. Power the blower from a 24 V DC supply. The mainboard fan port provides the speed control signal and cannot power the blower.
+
+:::
+
+<Tabs groupId="universal-turbo-kit-control">
+
+    <TabItem value="board" label="Mainboard or Pi control" default>
+
+        1. Plug the brushless driver power cable into the adapter board.
+        2. Plug the 3-pin XH2.54 connector into the adapter board.
+        3. Cut the power and signal wires to fit the cable route and connect the ends to the adapter board.
+        4. Connect the 24 V DC supply as shown in the wiring diagram. Check the polarity.
+        5. Connect the signal wire to the fan control port on the mainboard or Pi. Verify that the signal voltage is within 3.3–24 V.
+
+        <ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-controller-wiring.webp').default} width="100%" />
+
+        <ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-signal-wiring.webp').default} width="100%" />
+
+        Check the wiring, then follow the [software configuration instructions](./universal-turbo-kit-firmware.mdx) to set up speed control.
+
+    </TabItem>
+
+    <TabItem value="manual" label="Manual control with a potentiometer">
+
+        1. With the power off, connect the 24 V DC supply.
+        2. Plug the 3-pin XH2.54 connector into the potentiometer.
+        3. Check the wiring, turn on the power, and turn the knob to adjust the speed. This method requires no printer firmware configuration.
+
+    </TabItem>
+
+</Tabs>

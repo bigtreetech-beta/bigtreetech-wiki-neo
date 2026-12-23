@@ -1,0 +1,523 @@
+[metadata]
+
+[[block]]
+key = "7c71431fb6430ea8"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 选择 Universal Turbo Kit 的 Voron 排气罩，按手动或主板调速方式连接鼓风机。
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Select a Voron exhaust housing for the Universal Turbo Kit and wire the blower for manual or mainboard speed control.
+---
+'''
+
+[[block]]
+key = "c692eba7183fb3d4"
+type = "heading"
+origin = '''
+# Universal Turbo Kit 硬件安装
+'''
+translate = '''
+# Universal Turbo Kit Hardware Installation
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "94a0be1da501bbe2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-dimensions-1.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-1.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "83da451122760a5c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-dimensions-2.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-2.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "dd99875304be98a9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-dimensions-3.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-3.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "ab70f54f9b2ac9da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-dimensions-4.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-dimensions-4.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "1ed9e819b979ac71"
+type = "heading"
+origin = '''
+## 准备 Voron 打印件 {/* #printed-parts */}
+'''
+translate = '''
+## Prepare the printed parts for Voron {/* #printed-parts */}
+'''
+
+[[block]]
+key = "826d28da8928259c"
+type = "paragraph"
+origin = '''
+打开 [Voron 2.4 和 Trident 模型目录](<https://github.com/bigtreetech/Universal-Turbo-Kit/tree/master/3D%20Model/Voron2.4%26Trident>)。按工具头配置准备 `Stealthburner Parts` 中的打印件，另备 1 个 BIGTREETECH KNOMI V2.0，1 根 15 mm CPAP 风管和 2 条扎带。
+'''
+translate = '''
+Open the [Voron 2.4 and Trident model directory](<https://github.com/bigtreetech/Universal-Turbo-Kit/tree/master/3D%20Model/Voron2.4%26Trident>). Print the parts in `Stealthburner Parts` that match your toolhead. You will also need 1 BIGTREETECH KNOMI V2.0, 1 length of 15 mm CPAP hose, and 2 cable ties.
+'''
+
+[[block]]
+key = "94f79305bf2700b8"
+type = "paragraph"
+origin = '''
+按是否使用 SFS V2.0 和 60 mm 排气风扇，选择一种排气罩。
+'''
+translate = '''
+Choose an exhaust housing based on whether you use an SFS V2.0 and a 60 mm exhaust fan.
+'''
+
+[[block]]
+key = "63c300ce68686688"
+type = "table"
+origin = '''
+| 模型 | 另需配件 |
+| --- | --- |
+| `Voron-Exhaust-UTK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-UTK-without-fan` | 无 |
+| `Voron-Exhaust-UTK-SFS-with-fan` | SFS V2.0 和 60 mm 轴流风扇 |
+| `Voron-Exhaust-UTK-with-fan` | 60 mm 轴流风扇 |
+'''
+translate = '''
+| Model | Additional parts required |
+| --- | --- |
+| `Voron-Exhaust-UTK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-UTK-without-fan` | None |
+| `Voron-Exhaust-UTK-SFS-with-fan` | SFS V2.0 and a 60 mm axial fan |
+| `Voron-Exhaust-UTK-with-fan` | 60 mm axial fan |
+'''
+
+[[block]]
+key = "5a5a17c4b78c75b7"
+type = "paragraph"
+origin = '''
+优先选择不带排气风扇的封闭式排气罩，可降低噪音。若需要保持打印腔负压，请选用风力足够的 60 mm 风扇。此时鼓风机没有完全封闭，噪音会增大。
+'''
+translate = '''
+For quieter operation, choose a fully enclosed housing without an exhaust fan. To maintain negative pressure in the chamber, use a 60 mm fan with sufficient airflow. This setup leaves the blower partially exposed and increases noise.
+'''
+
+[[block]]
+key = "eccb7e99819e2d8d"
+type = "paragraph"
+origin = '''
+带 SFS 的排气罩基于 [MichalKelnar_1267496 的设计](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files) 改编。
+'''
+translate = '''
+The housings with SFS support are adapted from [a design by MichalKelnar_1267496](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files).
+'''
+
+[[block]]
+key = "98dc4533c050d655"
+type = "heading"
+origin = '''
+## 接线
+'''
+translate = '''
+## Wiring
+'''
+
+[[block]]
+key = "34bd684b139244cf"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{34bd684b139244cf-96c7b30705260a3c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{34bd684b139244cf-96c7b30705260a3c}}
+
+:::
+'''
+
+[[block]]
+key = "34bd684b139244cf-96c7b30705260a3c"
+type = "paragraph"
+origin = '''
+先断电再接线。鼓风机由 24 V 直流电源供电。主板风扇接口提供调速信号，不能代替鼓风机电源。
+'''
+translate = '''
+Turn off the power before wiring. Power the blower from a 24 V DC supply. The mainboard fan port provides the speed control signal and cannot power the blower.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="universal-turbo-kit-control">
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0}}
+
+    {{e5dd04ca02ecd0df-0919a3034f0a6a68}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="universal-turbo-kit-control">
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0}}
+
+    {{e5dd04ca02ecd0df-0919a3034f0a6a68}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="board" label="主板或 Pi 控制" default>
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-c2d88eb806a77137}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-e4695314149e2bae}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-49dba32c2fa3ee3c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="board" label="Mainboard or Pi control" default>
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-c2d88eb806a77137}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-e4695314149e2bae}}
+
+    {{e5dd04ca02ecd0df-7a6643f89b2390a0-49dba32c2fa3ee3c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e"
+type = "list"
+composite = true
+origin = '''
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441}}
+'''
+translate = '''
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f}}
+{{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968-b2103181dadc0de9}}
+'''
+translate = '''
+1. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968-b2103181dadc0de9}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-03e4916002643968-b2103181dadc0de9"
+type = "paragraph"
+origin = '''
+将无刷驱动电源线插入转接板。
+'''
+translate = '''
+Plug the brushless driver power cable into the adapter board.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0-50643e1a7883eb0b}}
+'''
+translate = '''
+2. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0-50643e1a7883eb0b}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-ea5053c62fa8f6f0-50643e1a7883eb0b"
+type = "paragraph"
+origin = '''
+将 3 针 XH2.54 连接器插入转接板。
+'''
+translate = '''
+Plug the 3-pin XH2.54 connector into the adapter board.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692-fff02cf7414e61b9}}
+'''
+translate = '''
+3. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692-fff02cf7414e61b9}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-221c23b0711ac692-fff02cf7414e61b9"
+type = "paragraph"
+origin = '''
+按布线路径裁剪电源线和信号线，将线端接入转接板。
+'''
+translate = '''
+Cut the power and signal wires to fit the cable route and connect the ends to the adapter board.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f-51ef7d1c95e59cb5}}
+'''
+translate = '''
+4. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f-51ef7d1c95e59cb5}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-bcd329da77be202f-51ef7d1c95e59cb5"
+type = "paragraph"
+origin = '''
+对照接线图连接 24 V 直流电源，核对正负极。
+'''
+translate = '''
+Connect the 24 V DC supply as shown in the wiring diagram. Check the polarity.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441"
+type = "listItem"
+composite = true
+origin = '''
+5. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441-36c4aa4b4904b138}}
+'''
+translate = '''
+5. {{e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441-36c4aa4b4904b138}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-9819434d2fa8890e-56e3dc33d994e441-36c4aa4b4904b138"
+type = "paragraph"
+origin = '''
+将信号线接至主板或 Pi 的风扇控制接口，确认信号电压在 3.3–24 V 范围内。
+'''
+translate = '''
+Connect the signal wire to the fan control port on the mainboard or Pi. Verify that the signal voltage is within 3.3–24 V.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-c2d88eb806a77137"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-controller-wiring.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-controller-wiring.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-e4695314149e2bae"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/universal-turbo-kit-signal-wiring.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/universal-turbo-kit/img/universal-turbo-kit-signal-wiring.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-7a6643f89b2390a0-49dba32c2fa3ee3c"
+type = "paragraph"
+origin = '''
+确认接线后，按[软件配置](./universal-turbo-kit-firmware.mdx)设置调速参数。
+'''
+translate = '''
+Check the wiring, then follow the [software configuration instructions](./universal-turbo-kit-firmware.mdx) to set up speed control.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="manual" label="电位器手动调速">
+
+    {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="manual" label="Manual control with a potentiometer">
+
+    {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa"
+type = "list"
+composite = true
+origin = '''
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7}}
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de}}
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f}}
+'''
+translate = '''
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7}}
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de}}
+{{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7-91c760238c857d76}}
+'''
+translate = '''
+1. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7-91c760238c857d76}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-5a61685585c989e7-91c760238c857d76"
+type = "paragraph"
+origin = '''
+在电源关闭时接好 24 V 直流电源线。
+'''
+translate = '''
+With the power off, connect the 24 V DC supply.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de-cc33bf629c65ee21}}
+'''
+translate = '''
+2. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de-cc33bf629c65ee21}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-48a07add05c6e7de-cc33bf629c65ee21"
+type = "paragraph"
+origin = '''
+将 3 针 XH2.54 连接器插入电位器。
+'''
+translate = '''
+Plug the 3-pin XH2.54 connector into the potentiometer.
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f-acbf32e1de87a999}}
+'''
+translate = '''
+3. {{e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f-acbf32e1de87a999}}
+'''
+
+[[block]]
+key = "e5dd04ca02ecd0df-0919a3034f0a6a68-77edb7838f712cfa-851d806ce6a53f3f-acbf32e1de87a999"
+type = "paragraph"
+origin = '''
+核对接线后通电，转动旋钮调节转速。此方式无需设置打印机固件。
+'''
+translate = '''
+Check the wiring, turn on the power, and turn the knob to adjust the speed. This method requires no printer firmware configuration.
+'''

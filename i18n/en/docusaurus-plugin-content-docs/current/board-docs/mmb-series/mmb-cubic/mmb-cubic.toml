@@ -1,0 +1,199 @@
+[metadata]
+
+[[block]]
+key = "ce37acf08d9902a3"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: MMB Cubic V1.0 的供电范围，热床与加热棒负载，风扇和扩展接口。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Check the MMB Cubic V1.0 supply voltage range, heated bed and heater cartridge ratings, fan ports, and expansion connectors.
+---
+'''
+
+[[block]]
+key = "76c43eebcf37ce0f"
+type = "heading"
+origin = '''
+# MMB Cubic V1.0
+'''
+translate = '''
+# MMB Cubic V1.0
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "541dc1cc173192a9"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{541dc1cc173192a9-c84cc0da9de39b3c}}
+
+{{541dc1cc173192a9-9c3aaedc83e362c7}}
+
+{{541dc1cc173192a9-6c6da0846537ddfa}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{541dc1cc173192a9-c84cc0da9de39b3c}}
+
+{{541dc1cc173192a9-9c3aaedc83e362c7}}
+
+{{541dc1cc173192a9-6c6da0846537ddfa}}
+
+</div>
+'''
+
+[[block]]
+key = "541dc1cc173192a9-c84cc0da9de39b3c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-title.webp').default} width="40%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-title.webp').default} width="40%" class="right-image" />
+'''
+
+[[block]]
+key = "541dc1cc173192a9-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "541dc1cc173192a9-6c6da0846537ddfa"
+type = "paragraph"
+origin = '''
+BIGTREETECH MMB Cubic V1.0 为 MMB 系统扩展加热，测温，风扇和探针接口。使用 USB 或 CAN 与 Klipper 上位机通信。板上配有 BOOT 按键，可更换保险丝和热敏电阻输入保护电路。
+'''
+translate = '''
+BIGTREETECH MMB Cubic V1.0 adds heater, temperature sensor, fan, and probe connections to the MMB system. It communicates with the Klipper host over USB or CAN. The board includes a BOOT button, a replaceable fuse, and thermistor input protection.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "88dff7641c6e184f"
+type = "table"
+origin = '''
+| 项目 | 规格 |
+| --- | --- |
+| 尺寸 | 60 mm $\times$ 60 mm |
+| 主控 | RP2040，ARM Cortex-M0+，133 MHz |
+| 电源芯片 | LN5016，最大输出电流 1.5 A |
+| 主板输入 DCIN | DC 24–36 V |
+| 逻辑电压 | DC 3.3 V |
+| 热床 VBED | 输出电压跟随 DCIN，最大 10 A |
+| 加热棒 HE | 输出电压跟随 DCIN，24 V 时为 5 A，120 W |
+| 风扇 | 3 路两线数控风扇，合计 1 A，峰值 1.5 A |
+| 加热棒和风扇合计电流 | 最大 10 A，仍需遵守各接口的限制 |
+| 5 V 和 12 V 输出 | 各自峰值 1.5 A |
+| 测温 | TH0，TH1 和 TH2，默认接 NTC 100K |
+| 其他接口 | PROBE，RGB，CAN，USB Type-C |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Dimensions | 60 mm $\times$ 60 mm |
+| MCU | RP2040, ARM Cortex-M0+, 133 MHz |
+| Voltage regulator | LN5016, maximum output current of 1.5 A |
+| Board power input (DCIN) | 24–36 V DC |
+| Logic voltage | 3.3 V DC |
+| Heated bed (VBED) | Output voltage follows DCIN, 10 A maximum |
+| Heater cartridge (HE) | Output voltage follows DCIN, 5 A and 120 W at 24 V |
+| Fans | 3 speed-controlled two-wire fans, 1 A combined, 1.5 A peak |
+| Combined heater cartridge and fan current | 10 A maximum, subject to the individual port limits |
+| 5 V and 12 V outputs | 1.5 A peak each |
+| Temperature inputs | TH0, TH1, and TH2, configured for NTC 100K by default |
+| Other connectors | PROBE, RGB, CAN, USB Type-C |
+'''
+
+[[block]]
+key = "61ace5364d976039"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{61ace5364d976039-c55346996933ea61}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{61ace5364d976039-c55346996933ea61}}
+
+:::
+'''
+
+[[block]]
+key = "61ace5364d976039-c55346996933ea61"
+type = "paragraph"
+origin = '''
+VBED 和 HE 的输出电压均跟随主板输入电压。使用 36 V 输入时，不能接 24 V 热床或加热棒。接线前请分别核对负载额定电压和电流。
+'''
+translate = '''
+The output voltages of both VBED and HE follow the board's input voltage. With a 36 V supply, do not connect a 24 V heated bed or heater cartridge. Check the rated voltage and current of each load before wiring.
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

@@ -1,0 +1,47 @@
+---
+sidebar_position: 1
+description: MMB Cubic V1.0 的供电范围，热床与加热棒负载，风扇和扩展接口。
+---
+
+# MMB Cubic V1.0
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/mmb-cubic-title.webp').default} width="40%" class="right-image" />
+
+## 产品简介
+
+BIGTREETECH MMB Cubic V1.0 为 MMB 系统扩展加热，测温，风扇和探针接口。使用 USB 或 CAN 与 Klipper 上位机通信。板上配有 BOOT 按键，可更换保险丝和热敏电阻输入保护电路。
+
+</div>
+
+## 产品参数
+
+| 项目 | 规格 |
+| --- | --- |
+| 尺寸 | 60 mm $\times$ 60 mm |
+| 主控 | RP2040，ARM Cortex-M0+，133 MHz |
+| 电源芯片 | LN5016，最大输出电流 1.5 A |
+| 主板输入 DCIN | DC 24–36 V |
+| 逻辑电压 | DC 3.3 V |
+| 热床 VBED | 输出电压跟随 DCIN，最大 10 A |
+| 加热棒 HE | 输出电压跟随 DCIN，24 V 时为 5 A，120 W |
+| 风扇 | 3 路两线数控风扇，合计 1 A，峰值 1.5 A |
+| 加热棒和风扇合计电流 | 最大 10 A，仍需遵守各接口的限制 |
+| 5 V 和 12 V 输出 | 各自峰值 1.5 A |
+| 测温 | TH0，TH1 和 TH2，默认接 NTC 100K |
+| 其他接口 | PROBE，RGB，CAN，USB Type-C |
+
+:::danger
+
+VBED 和 HE 的输出电压均跟随主板输入电压。使用 36 V 输入时，不能接 24 V 热床或加热棒。接线前请分别核对负载额定电压和电流。
+
+:::
+
+<DocCardList />

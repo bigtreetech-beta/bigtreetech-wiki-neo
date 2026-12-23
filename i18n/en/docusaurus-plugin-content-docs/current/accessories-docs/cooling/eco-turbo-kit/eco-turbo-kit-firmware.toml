@@ -1,0 +1,403 @@
+[metadata]
+
+[[block]]
+key = "50ef58cd3ec05131"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 配置 Eco Turbo Kit 的 Klipper 或 Marlin 调速参数，并检查风扇启动和停转。
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Configure Eco Turbo Kit fan speed in Klipper or Marlin and check that the fan starts and stops.
+---
+'''
+
+[[block]]
+key = "47a6f9aa798b2ecc"
+type = "heading"
+origin = '''
+# Eco Turbo Kit 软件配置
+'''
+translate = '''
+# Eco Turbo Kit Software Configuration
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "a9f1115b405313d7"
+type = "paragraph"
+origin = '''
+请先核对[信号线和电源线](./eco-turbo-kit-hardware.mdx)。确认主板与驱动板共地，`FAN-` 没有直接接地。
+'''
+translate = '''
+Check the [signal and power wiring](./eco-turbo-kit-hardware.mdx) first. Make sure the mainboard and driver board share a common ground and that `FAN-` is not connected directly to ground.
+'''
+
+[[block]]
+key = "b581adf4f814c3d8"
+type = "heading"
+origin = '''
+## 按固件设置调速
+'''
+translate = '''
+## Configure fan speed in your firmware
+'''
+
+[[block]]
+key = "8807118ec0d140aa"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="eco-turbo-kit-firmware">
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264}}
+
+    {{8807118ec0d140aa-89b2776aa4616560}}
+
+    {{8807118ec0d140aa-434f8dfa455840e9}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="eco-turbo-kit-firmware">
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264}}
+
+    {{8807118ec0d140aa-89b2776aa4616560}}
+
+    {{8807118ec0d140aa-434f8dfa455840e9}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-f065416603e0cc81}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-a3e6b38c50264978}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-9c8a760dc968112e}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-7aac916c0d27bb2c}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="klipper" label="Klipper" default>
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-f065416603e0cc81}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-a3e6b38c50264978}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-9c8a760dc968112e}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-7aac916c0d27bb2c}}
+
+    {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-f065416603e0cc81"
+type = "paragraph"
+origin = '''
+对照主板引脚图，将 `<FAN_PIN>` 替换为信号线所接风扇端口的实际引脚。若 `printer.cfg` 已有 `[fan]`，请修改现有配置，避免重复定义。以下参数来自官方 [Eco_Turbo_Kit.cfg](https://github.com/bigtreetech/Eco-Turbo-Kit/blob/master/Firmware/Eco_Turbo_Kit.cfg)。
+'''
+translate = '''
+Refer to the mainboard pinout and replace `<FAN_PIN>` with the pin for the fan port connected to the signal wire. If `printer.cfg` already contains a `[fan]` section, edit that section to avoid duplicate definitions. The settings below come from the official [Eco_Turbo_Kit.cfg](https://github.com/bigtreetech/Eco-Turbo-Kit/blob/master/Firmware/Eco_Turbo_Kit.cfg).
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-a3e6b38c50264978"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[fan]
+pin: <FAN_PIN>
+max_power: 1
+shutdown_speed: 0
+cycle_time: 0.000033
+hardware_pwm: False
+kick_start_time: 0.100
+off_below: 0.15
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[fan]
+pin: <FAN_PIN>
+max_power: 1
+shutdown_speed: 0
+cycle_time: 0.000033
+hardware_pwm: False
+kick_start_time: 0.100
+off_below: 0.15
+```
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-9c8a760dc968112e"
+type = "paragraph"
+origin = '''
+示例使用约 30 kHz 的软件 PWM。请核对主控能否稳定输出该频率。若出现调度错误或调速异常，请先停机检查主控负载和 PWM 设置。
+'''
+translate = '''
+This example uses software PWM at approximately 30 kHz. Check that your MCU can sustain this frequency. If you encounter scheduling errors or erratic fan speeds, stop the printer and check the MCU load and PWM settings.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-7aac916c0d27bb2c"
+type = "paragraph"
+origin = '''
+保存配置并重启 Klipper。先以低速测试，再逐步提高转速，确认风扇能启动，调速和停止。
+'''
+translate = '''
+Save the configuration and restart Klipper. Start at low speed and gradually increase it. Check that the fan starts, responds to speed changes, and stops.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60"
+type = "list"
+composite = true
+origin = '''
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc}}
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3}}
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab}}
+'''
+translate = '''
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc}}
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3}}
+{{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc"
+type = "listItem"
+composite = true
+origin = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc-4d4cc79088c7f996}}
+'''
+translate = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc-4d4cc79088c7f996}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-f41f943418a9c4bc-4d4cc79088c7f996"
+type = "paragraph"
+origin = '''
+`max_power` 限制最大输出。需要重新标定时，将其设为 `1.0`，逐步提高控制台风速，记录实际转速不再增加时的百分比，除以 100 后填入此项。
+'''
+translate = '''
+`max_power` limits the maximum output. To recalibrate it, set it to `1.0` and gradually increase the fan speed in the console. Record the percentage at which the actual speed stops increasing. Divide that percentage by 100 and enter the result here.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3"
+type = "listItem"
+composite = true
+origin = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3-07f735ee71f152c6}}
+'''
+translate = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3-07f735ee71f152c6}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-e1f492bed8668fa3-07f735ee71f152c6"
+type = "paragraph"
+origin = '''
+`off_below` 控制低速停转阈值。驱动器在占空比低于 15% 时不转。`max_power` 为 1 时，阈值为 `0.15`。调整最大输出后请重新检查低速运行状态。
+'''
+translate = '''
+`off_below` sets the low-speed cutoff. The driver stops the fan below a 15% duty cycle. With `max_power` set to 1, the cutoff is `0.15`. Recheck low-speed operation after changing the maximum output.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab"
+type = "listItem"
+composite = true
+origin = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab-be178618f8acf46c}}
+'''
+translate = '''
+- {{8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab-be178618f8acf46c}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-e0eff9c7a6b70264-4efc2eacc4507d60-9eba4c622575a5ab-be178618f8acf46c"
+type = "paragraph"
+origin = '''
+如需实测阈值，先临时将 `off_below` 设为 `0.0`。让风扇转动后逐步降低设定速度，找到仍能稳定运转的最低指令百分比。将该百分比换算为小数，设为阈值或略高于该值，再验证能否从静止启动。
+'''
+translate = '''
+To measure the cutoff, temporarily set `off_below` to `0.0`. Start the fan and gradually reduce the speed until you find the lowest percentage at which it runs steadily. Convert that percentage to a decimal. Set the cutoff to that value or slightly higher, then check that the fan starts from a standstill.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="marlin" label="Marlin">
+
+    {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7"
+type = "list"
+composite = true
+origin = '''
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147}}
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905}}
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc}}
+'''
+translate = '''
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147}}
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905}}
+{{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147-4fd20e67bbc7ff4e}}
+'''
+translate = '''
+1. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147-4fd20e67bbc7ff4e}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-cf9bb0e5d3fa7147-4fd20e67bbc7ff4e"
+type = "paragraph"
+origin = '''
+启用 `FAN_SOFT_PWM`。
+'''
+translate = '''
+Enable `FAN_SOFT_PWM`.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905-6b33c8cc3774f449}}
+'''
+translate = '''
+2. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905-6b33c8cc3774f449}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-0d527a2b33ad9905-6b33c8cc3774f449"
+type = "paragraph"
+origin = '''
+将 `SOFT_PWM_SCALE` 设为 `5`。
+'''
+translate = '''
+Set `SOFT_PWM_SCALE` to `5`.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc-1d7c5e64f186c24d}}
+'''
+translate = '''
+3. {{8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc-1d7c5e64f186c24d}}
+'''
+
+[[block]]
+key = "8807118ec0d140aa-89b2776aa4616560-d2d7b1bcd957d9e7-5efeb7b5b1a398fc-1d7c5e64f186c24d"
+type = "paragraph"
+origin = '''
+重新编译并写入固件，通过风扇控制菜单验证调速和停转。
+'''
+translate = '''
+Recompile and flash the firmware. Use the fan control menu to check that you can change the fan speed and stop the fan.
+'''
+
+[[block]]
+key = "8807118ec0d140aa-434f8dfa455840e9"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="duet" label="Duet">
+
+    {{8807118ec0d140aa-434f8dfa455840e9-1a00b773e3a2178e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="duet" label="Duet">
+
+    {{8807118ec0d140aa-434f8dfa455840e9-1a00b773e3a2178e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "8807118ec0d140aa-434f8dfa455840e9-1a00b773e3a2178e"
+type = "paragraph"
+origin = '''
+先按 [Duet 风扇连接说明](https://docs.duet3d.com/en/User_manual/Connecting_hardware/Fans_connecting)核对所用主板的风扇输出接口，再连接套件的调速信号线。鼓风机仍由 24 V 电源供电。
+'''
+translate = '''
+Check the fan output on your board against the [Duet fan wiring guide](https://docs.duet3d.com/en/User_manual/Connecting_hardware/Fans_connecting) before connecting the kit's speed control wire. The blower still requires a 24 V power supply.
+'''

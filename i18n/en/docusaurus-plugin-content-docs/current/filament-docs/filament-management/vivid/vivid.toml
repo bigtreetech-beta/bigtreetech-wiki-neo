@@ -1,0 +1,533 @@
+[metadata]
+
+[[block]]
+key = "28a7c50773d09fdb"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 了解 BIGTREETECH ViViD 四槽供料系统的耗材路径，换料步骤和烘干设置。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Learn how filament travels through the four-slot BIGTREETECH ViViD system, how it changes filaments, and how to set up drying.
+---
+'''
+
+[[block]]
+key = "619ec2b2f714d223"
+type = "heading"
+origin = '''
+# BIGTREETECH ViViD
+'''
+translate = '''
+# BIGTREETECH ViViD
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "6bf6d71ba605fb34"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{6bf6d71ba605fb34-4c44a330242f80f7}}
+
+{{6bf6d71ba605fb34-9c3aaedc83e362c7}}
+
+{{6bf6d71ba605fb34-af1c3461f8267031}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{6bf6d71ba605fb34-4c44a330242f80f7}}
+
+{{6bf6d71ba605fb34-9c3aaedc83e362c7}}
+
+{{6bf6d71ba605fb34-af1c3461f8267031}}
+
+</div>
+'''
+
+[[block]]
+key = "6bf6d71ba605fb34-4c44a330242f80f7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-title.webp').default} width="40%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-title.webp').default} width="40%" class="right-image" />
+'''
+
+[[block]]
+key = "6bf6d71ba605fb34-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "6bf6d71ba605fb34-af1c3461f8267031"
+type = "paragraph"
+origin = '''
+BIGTREETECH ViViD 通过缓冲器（Buffer）将四个槽位的耗材送至同一个工具头。配合 Klipper 和 MMS，可进行多色打印，监测断料并在满足条件时自动续料。主机也可为耗材加热烘干。
+'''
+translate = '''
+BIGTREETECH ViViD feeds filament from four slots through a Buffer to a single toolhead. With Klipper and MMS, it supports multicolor printing, runout detection, and automatic spool switching when the required conditions are met. The main unit can also heat and dry filament.
+'''
+
+[[block]]
+key = "ba806baa0644738f"
+type = "heading"
+origin = '''
+## 首次使用
+'''
+translate = '''
+## Getting started
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb"
+type = "list"
+composite = true
+origin = '''
+{{0da1561a23f7d4eb-d01ec75407e0c930}}
+{{0da1561a23f7d4eb-1416894c1c1b22ff}}
+{{0da1561a23f7d4eb-05e82d90ad0d5d5b}}
+'''
+translate = '''
+{{0da1561a23f7d4eb-d01ec75407e0c930}}
+{{0da1561a23f7d4eb-1416894c1c1b22ff}}
+{{0da1561a23f7d4eb-05e82d90ad0d5d5b}}
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-d01ec75407e0c930"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0da1561a23f7d4eb-d01ec75407e0c930-936ce4ffa4a50bc1}}
+'''
+translate = '''
+1. {{0da1561a23f7d4eb-d01ec75407e0c930-936ce4ffa4a50bc1}}
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-d01ec75407e0c930-936ce4ffa4a50bc1"
+type = "paragraph"
+origin = '''
+按[硬件安装](./vivid-hardware.mdx)连接 PTFE 管，USB 线和电源。核对每根管路的槽位编号。
+'''
+translate = '''
+Follow the [hardware installation instructions](./vivid-hardware.mdx) to connect the PTFE tubes, USB cables, and power. Check the slot number for each tube.
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-1416894c1c1b22ff"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0da1561a23f7d4eb-1416894c1c1b22ff-4ec5c10a3dee7212}}
+'''
+translate = '''
+2. {{0da1561a23f7d4eb-1416894c1c1b22ff-4ec5c10a3dee7212}}
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-1416894c1c1b22ff-4ec5c10a3dee7212"
+type = "paragraph"
+origin = '''
+按[软件配置](./vivid-firmware.mdx)安装 MMS，确认主机和 Buffer 均已连接。根据实际工具头设置传感器，切刀，冲刷位置和擦嘴路径。
+'''
+translate = '''
+Follow the [software configuration instructions](./vivid-firmware.mdx) to install MMS and verify that both the main unit and the Buffer are connected. Configure the sensors, cutter, purge position, and nozzle wiping path for your toolhead.
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-05e82d90ad0d5d5b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0da1561a23f7d4eb-05e82d90ad0d5d5b-e52992bea9b077ad}}
+'''
+translate = '''
+3. {{0da1561a23f7d4eb-05e82d90ad0d5d5b-e52992bea9b077ad}}
+'''
+
+[[block]]
+key = "0da1561a23f7d4eb-05e82d90ad0d5d5b-e52992bea9b077ad"
+type = "paragraph"
+origin = '''
+依次预装耗材，完成送料距离校准。先验证单槽进退料，再测试换料和多色打印。
+'''
+translate = '''
+Preload the slots one at a time and calibrate the feed distance. Test loading and unloading in a single slot before trying filament changes and multicolor printing.
+'''
+
+[[block]]
+key = "493635cf22e80c48"
+type = "heading"
+origin = '''
+## 槽位和耗材路径
+'''
+translate = '''
+## Slots and filament path
+'''
+
+[[block]]
+key = "e0492bc0a3084496"
+type = "paragraph"
+origin = '''
+从左到右，T0 至 T3 对应 `SLOT0` 至 `SLOT3`。主机和 Buffer 两端的编号要一一对应。执行 `T0` 至 `T3` 会请求换料。若只需夹紧某个槽位的耗材，请使用选料功能。
+'''
+translate = '''
+From left to right, T0 through T3 correspond to `SLOT0` through `SLOT3`. Match the numbers at both ends of each tube between the main unit and the Buffer. Running a command from `T0` through `T3` requests a filament change. To grip the filament in a slot without changing filament, use the slot selection function.
+'''
+
+[[block]]
+key = "3ec424574fe2ad94"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-slots.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-slots.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "cdad0d84eac98606"
+type = "paragraph"
+origin = '''
+耗材从主机进料口进入 Buffer，通过出口后沿 PTFE 管到达工具头，最后由挤出机送入喷嘴。建议在挤出机齿轮前安装进料传感器（Entry Sensor），便于判断耗材是否到位。
+'''
+translate = '''
+Filament travels from the main unit's inlet into the Buffer, then through the outlet and PTFE tube to the toolhead. The extruder feeds it into the nozzle. We recommend installing an Entry sensor before the extruder gears to detect when filament arrives.
+'''
+
+[[block]]
+key = "724e3531b7f693c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-filament-path.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-filament-path.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "304466831508052c"
+type = "heading"
+origin = '''
+## 一次换料如何完成
+'''
+translate = '''
+## How a filament change works
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4"
+type = "list"
+composite = true
+origin = '''
+{{4db4b4c2f7abfab4-587e7b5c381a9b38}}
+{{4db4b4c2f7abfab4-ab90b0f326dfa4e3}}
+{{4db4b4c2f7abfab4-4e33ff25b645e2d0}}
+{{4db4b4c2f7abfab4-57570463ada55a18}}
+'''
+translate = '''
+{{4db4b4c2f7abfab4-587e7b5c381a9b38}}
+{{4db4b4c2f7abfab4-ab90b0f326dfa4e3}}
+{{4db4b4c2f7abfab4-4e33ff25b645e2d0}}
+{{4db4b4c2f7abfab4-57570463ada55a18}}
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-587e7b5c381a9b38"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4db4b4c2f7abfab4-587e7b5c381a9b38-34940b208bde71c4}}
+'''
+translate = '''
+1. {{4db4b4c2f7abfab4-587e7b5c381a9b38-34940b208bde71c4}}
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-587e7b5c381a9b38-34940b208bde71c4"
+type = "paragraph"
+origin = '''
+**退出原耗材**。若料路中已有耗材，MMS 会根据传感器状态和配置执行退料。满足温度条件时进行尖端成型。启用切刀时切断耗材，再将剩余耗材退回 Buffer 的 Gate 传感器前。
+'''
+translate = '''
+**Unload the current filament**. If filament is already in the path, MMS unloads it according to the sensor states and configuration. It forms the tip when temperature conditions allow. If the cutter is enabled, it cuts the filament. MMS then retracts the remaining filament to just before the Gate sensor on the Buffer.
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-ab90b0f326dfa4e3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4db4b4c2f7abfab4-ab90b0f326dfa4e3-5f4264fa0774ad2f}}
+'''
+translate = '''
+2. {{4db4b4c2f7abfab4-ab90b0f326dfa4e3-5f4264fa0774ad2f}}
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-ab90b0f326dfa4e3-5f4264fa0774ad2f"
+type = "paragraph"
+origin = '''
+**送入新耗材**。选择目标槽位并送料。装有 Entry 传感器时，可据此判断耗材是否到达挤出机。未安装时，系统依靠 Buffer 的传感器估算位置。
+'''
+translate = '''
+**Feed the new filament**. MMS selects the target slot and feeds the filament. If an Entry sensor is installed, it detects when the filament reaches the extruder. Otherwise, the system estimates the position from the Buffer sensors.
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-4e33ff25b645e2d0"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4db4b4c2f7abfab4-4e33ff25b645e2d0-70c94b125c48b79f}}
+'''
+translate = '''
+3. {{4db4b4c2f7abfab4-4e33ff25b645e2d0-70c94b125c48b79f}}
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-4e33ff25b645e2d0-70c94b125c48b79f"
+type = "paragraph"
+origin = '''
+**挤出机夹料**。挤出轮尝试夹住耗材，MMS 检查缓冲器信号。若夹料失败，系统按配置退料并重试。
+'''
+translate = '''
+**Grip the filament**. The extruder gears try to grip the filament while MMS checks the Buffer signals. If the attempt fails, MMS retracts the filament and retries according to the configuration.
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-57570463ada55a18"
+type = "listItem"
+composite = true
+origin = '''
+4. {{4db4b4c2f7abfab4-57570463ada55a18-c1231bc69721f81d}}
+'''
+translate = '''
+4. {{4db4b4c2f7abfab4-57570463ada55a18-c1231bc69721f81d}}
+'''
+
+[[block]]
+key = "4db4b4c2f7abfab4-57570463ada55a18-c1231bc69721f81d"
+type = "paragraph"
+origin = '''
+**冲刷和擦嘴**。启用相应功能后，工具头移动到设定位置，挤出残留材料，再沿擦嘴路径清理喷嘴。
+'''
+translate = '''
+**Purge and wipe the nozzle**. With these functions enabled, the toolhead moves to the configured position, extrudes the remaining material, and follows the wiping path to clean the nozzle.
+'''
+
+[[block]]
+key = "82832e1b2904b0c8"
+type = "heading"
+origin = '''
+## 耗材烘干
+'''
+translate = '''
+## Filament drying
+'''
+
+[[block]]
+key = "91231cbca7e24da5"
+type = "paragraph"
+origin = '''
+在 Mainsail 中设置 `ViViD Heater` 的目标温度，或使用 ViViD 版 KlipperScreen 的加热界面。
+'''
+translate = '''
+Set the target temperature for `ViViD Heater` in Mainsail or use the heating screen in KlipperScreen for ViViD.
+'''
+
+[[block]]
+key = "3e8d83284443000a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-heater.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-heater.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "a9d2dbd313b8d317"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-dryer.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-dryer.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "a0d6c9c79e89f52e"
+type = "paragraph"
+origin = '''
+下表为推荐温度和 ViViD 版 KlipperScreen 的默认烘干时间。
+'''
+translate = '''
+The table lists recommended temperatures and the default drying times in KlipperScreen for ViViD.
+'''
+
+[[block]]
+key = "9c872fe67bb4d860"
+type = "table"
+origin = '''
+| 耗材 | 烘干温度 | 时间 |
+| --- | --- | --- |
+| PLA | 45 $^\circ\mathrm{C}$ | 4 小时 |
+| PETG | 50 $^\circ\mathrm{C}$ | 4 小时 |
+| ABS | 55 $^\circ\mathrm{C}$ | 4 小时 |
+| ASA | 55 $^\circ\mathrm{C}$ | 4 小时 |
+'''
+translate = '''
+| Filament | Drying temperature | Time |
+| --- | --- | --- |
+| PLA | 45 $^\circ\mathrm{C}$ | 4 hours |
+| PETG | 50 $^\circ\mathrm{C}$ | 4 hours |
+| ABS | 55 $^\circ\mathrm{C}$ | 4 hours |
+| ASA | 55 $^\circ\mathrm{C}$ | 4 hours |
+'''
+
+[[block]]
+key = "e3c560e1a95772fc"
+type = "heading"
+origin = '''
+### 调节排风口
+'''
+translate = '''
+### Adjust the vent
+'''
+
+[[block]]
+key = "21be3821b2b8444c"
+type = "paragraph"
+origin = '''
+温湿度传感器位于仓内左右两侧隔板上。加热时若湿度较高，旋转排风口排出湿气。停止加热后关闭排风口，减少外部水汽进入。
+'''
+translate = '''
+The temperature and humidity sensors are on the left and right dividers inside the chamber. If humidity is high during heating, rotate the vent to release moisture. Close the vent after heating to limit moisture entering from outside.
+'''
+
+[[block]]
+key = "f2e48a72da7aada3"
+type = "paragraph"
+origin = '''
+打开状态：
+'''
+translate = '''
+Vent open
+'''
+
+[[block]]
+key = "e658beeeaf95e998"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-vent-open.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-open.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "061b1eb7dcd6fe40"
+type = "paragraph"
+origin = '''
+关闭状态：
+'''
+translate = '''
+Vent closed
+'''
+
+[[block]]
+key = "b3265acccfea4adf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-vent-closed.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-vent-closed.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "d8eeba22776a5efe"
+type = "heading"
+origin = '''
+### 待机烘干
+'''
+translate = '''
+### Drying while idle
+'''
+
+[[block]]
+key = "d5c22c7634bff7b9"
+type = "paragraph"
+origin = '''
+若待机时加热提前停止，请检查 Klipper 的 `[idle_timeout]`。需要连续烘干 4 小时时，可将该段的 `timeout` 设为 `14400` 秒。该设置影响整台打印机的待机行为，调整前请检查现有的关机和加热器关闭逻辑，避免重复定义配置段。
+'''
+translate = '''
+If heating stops early while the printer is idle, check Klipper's `[idle_timeout]` section. For 4 hours of uninterrupted drying, you can set `timeout` in that section to `14400` seconds. This setting affects the entire printer's idle behavior. Check the existing shutdown and heater control logic before making changes and avoid duplicate sections.
+'''
+
+[[block]]
+key = "a6d18bfdb7e0bd31"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/vivid-idle-timeout.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-idle-timeout.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

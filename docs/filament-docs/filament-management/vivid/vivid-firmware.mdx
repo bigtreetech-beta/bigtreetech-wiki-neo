@@ -1,0 +1,287 @@
+---
+sidebar_position: 3
+description: 在 Klipper 中配置 ViViD，校准四个槽位，使用 OrcaSlicer 进行多色打印并排查换料故障。
+---
+
+# BIGTREETECH ViViD 软件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+本页适用于 MMS 0.1.0496，源码见 [bigtreetech/BIGTREETECH_MMS](https://github.com/bigtreetech/BIGTREETECH_MMS)。开始前请完成[硬件安装](./vivid-hardware.mdx)，停止打印，备份打印机配置和自定义宏。
+
+## 安装或升级 MMS
+
+- 上位机需要 Python 3。Klipper 请使用 [938300f](https://github.com/Klipper3d/klipper/commit/938300f3c3cc25448c499a3a8ca5b47b7a6d4fa8) 或更新版本，打印机配置中需启用 `[pause_resume]`。
+- 上传时自动处理 G-code 需要 Moonraker 支持 [文件处理接口](https://github.com/Arksine/moonraker/commit/b8b28bc)。旧版 Moonraker 仍可执行普通换料和打印已处理的文件。
+- 如果所用的 Klipper 或 KlipperScreen 源码已集成 ViViD，请沿用该版本的更新方式，避免重复安装。
+
+通过 SSH 登录上位机，根据当前安装状态选择操作。
+
+<Tabs groupId="vivid-mms-install">
+
+    <TabItem value="install" label="首次安装" default>
+
+        ```bash
+        cd ~
+        git clone https://github.com/bigtreetech/BIGTREETECH_MMS.git
+        cd ~/BIGTREETECH_MMS
+        ./install.sh
+        ```
+
+        1. 根据提示选择 ViViD 和 Buffer 的串口。未识别到设备时，请按下节手动填写。
+        2. 根据实际安装情况选择切刀，进料传感器，冲刷和擦嘴功能。
+        3. 如需在触摸屏上操作 ViViD，按提示安装对应的 KlipperScreen 组件。按提示重启相关服务。
+
+    </TabItem>
+
+    <TabItem value="update" label="升级已有安装">
+
+        在原安装目录中执行以下命令。
+
+        ```bash
+        cd ~/BIGTREETECH_MMS
+        git pull origin master
+        ./install.sh -u
+        ```
+
+        脚本会备份旧配置，迁移支持的机型参数和槽位校准数据，并安装配套宏。升级后对照备份检查以下项目。
+
+        - 核对两台设备的串口，传感器引脚，运动坐标和续料开关。
+        - 保留新版 `MMS_LOAD_SLOT` 宏，它会调用原生命令完成装载。
+        - 若旧配置中仍有 `buffer_feed_margin` 或 `buffer_refill_timeout`，请移除这两个已停用的参数。
+        - 若曾用 `cutter_sensor` 引用切刀按钮，请将原按钮的引脚和适用的 ADC 参数迁移到 `[mms cut]` 中的 `cutter_sensor_pin` 及对应的模拟量设置，再移除旧的 `[gcode_button]` 定义，避免重复占用引脚。
+
+    </TabItem>
+
+</Tabs>
+
+可用 `./install.sh -g` 查看版本，`-h` 查看帮助，`-i` 安装，`-d` 卸载。脚本默认检查 GitHub 更新，使用 `-z` 可跳过检查。
+
+## 连接设备
+
+1. 检查 `printer.cfg` 及其引用的文件，确保只加载一次 MMS 入口。安装程序已添加时，无需重复填写。
+
+    ```klipper_cfg title="printer.cfg"
+    [include bigtreetech-mms/mms/mms.cfg]
+    ```
+
+2. 在上位机终端查看串口路径。
+
+    ```bash
+    ls /dev/serial/by-id/
+    ```
+
+3. 打开 `config/bigtreetech-mms/mms/mms.cfg`。将包含 `stm32g0b1xx_vivid` 的完整路径填入 `[mcu vivid]` 的 `serial`，将包含 `stm32f042x6_buffer` 的完整路径填入 `[mcu buffer]` 的 `serial`。自动识别正确时无需修改。
+4. 在 `[mms]` 中设置 `entry_sensor`。建议将传感器装在挤出机齿轮前约 5–15 mm 处，取消该项注释并填入实际引脚。若原有 `[filament_switch_sensor entry_sensor]` 使用同一引脚，请勿重复定义。未安装时请保留注释。
+5. 保存并重启 Klipper。在控制台执行 `MMS_STATUS`，确认两个设备均已连接。若出现 `unable to connect MCU`，请根据报错中的设备名称检查 USB 线和串口路径。
+
+## 设置工具头和换料位置
+
+下列文件均位于 `config/bigtreetech-mms/` 下。先让打印机归零，再通过 Mainsail 或 KlipperScreen 小步移动工具头，记录实际的 `(X, Y)` 坐标。
+
+:::warning
+
+示例坐标不能直接用于其他打印机。请检查整条移动路径，确保工具头不会撞到机架，切刀或打印件。核实坐标前请勿执行自动换料。
+
+:::
+
+### 切刀
+
+在 `base/mms-cut.cfg` 的 `[mms cut]` 中设置 `enable`。安装切刀时设为 `1`，未安装时设为 `0`。
+
+1. 将切刀刚要接触触发机构的位置填入 `cutter_init_point`。
+2. 将切刀完成切割的位置填入 `cutter_final_point`。Filametrix 通常沿 X 轴动作，A4T 通常沿 Y 轴动作。
+3. 保存并重启 Klipper。确认已归零且路径畅通后执行 `MMS_CUTTER_TEST`，检查切刀能否切断耗材并回到起点。
+
+### 冲刷和擦嘴
+
+打开 `base/mms-purge.cfg`。分别在 `[mms purge]` 和 `[mms brush]` 中用 `enable` 开启（`1`）或关闭（`0`）对应功能。
+
+| 配置段 | 参数 | 设置方法 |
+| --- | --- | --- |
+| `[mms purge]` | `tray_point` | 设置废料桶上方的停靠点。选在正常打印区域外且工具头可到达的位置。关闭冲刷后，换料仍需使用此坐标 |
+| `[mms purge]` | `axis_first` | 按机构选择先移动 X 轴，先移动 Y 轴或两轴同时移动，避开切刀 |
+| `[mms purge]` | `orphan_filament_length` | 设置切断后需要冲出的残料长度，单位为 mm |
+| `[mms purge]` | `purge_modifier` | 调整冲刷量的倍率 |
+| `[mms purge]` | `eject_point` | 仅在有弹射机构时设置冲刷后的弹射位置 |
+| `[mms brush]` | `wipe_points` | 按运动顺序填写刷子上的擦嘴坐标 |
+| `[mms brush]` | `wipe_times` | 设置往返擦拭次数 |
+
+### 打印和暂停宏
+
+在现有 `PRINT_START` 宏中，将 `MMS_CHECK_START` 放在加热，移动和重置打印状态之前。检查未通过时，请先处理控制台提示的未完成任务。
+
+如已自定义 `PAUSE` 和 `RESUME`，请检查是否与 MMS 重复执行回抽，补偿或清洁。需要暂停超时后关闭喷嘴并在恢复时回温，可将 `MMS_PAUSE_COOL` 合并到现有 `[idle_timeout]` 的暂停分支。具体写法见[暂停恢复与切刀保护示例](https://github.com/bigtreetech/BIGTREETECH_MMS/blob/master/docs/zh/mms_config.md)。每个配置段只保留一份。
+
+## 首次进料和校准
+
+### 预装耗材
+
+<Tabs groupId="vivid-preload">
+
+    <TabItem value="mainsail" label="Mainsail" default>
+
+        在宏面板展开 **MMS PRELOAD**，在 **SLOT_NUM** 中输入槽位编号（0 至 3），点击 **SEND**。也可以直接在控制台执行 `MMS_PRELOAD SLOT_NUM=0`，预装第一个槽位。
+
+        <ImageView src={require('./img/vivid-preload-macro.webp').default} width="65%" />
+
+    </TabItem>
+
+    <TabItem value="klipperscreen" label="KlipperScreen">
+
+        在 ViViD 页面选择目标槽位，点击 **Pre-Load**。若界面中没有 ViViD，请确认已安装配套的 KlipperScreen 组件并重启服务。
+
+    </TabItem>
+
+</Tabs>
+
+等选料电机转到位并开始送料后，将捋直的耗材垂直插入对应进料口。耗材触发 Buffer 的 Gate 传感器后，会自动回退一小段距离并待机。依次预装其余槽位。
+
+使用自动进料时，检查 `base/mms-motion.cfg` 中 `[mms autoload]` 的 `enable` 和 `hardware/mms-slot.cfg` 中对应槽位的 `autoload_enable`，两项都应设为 `1`。将耗材轻轻送到进料口触发开关，等电机对齐后再继续送入，避免耗材从侧面滑出。
+
+### 校准送料距离
+
+1. 确认打印机空闲，四个槽位的耗材均已预装，管路内没有残料阻塞。
+2. 在控制台执行 `MMS_BOWDEN_CALIBRATION`。MMS 将逐槽测量 Gate 到 Entry 的距离。未配置 Entry 时使用 Outlet。
+3. 等待控制台显示 `mms bowden calibration finish`，核对每个槽位的测量结果。未就绪的槽位会被跳过。测量成功后按槽位保存，失败的槽位保留原值。排除卡料或传感器故障后重新校准。
+
+<ImageView src={require('./img/vivid-calibration.webp').default} width="75%" />
+
+### 测试进退料
+
+下表以槽位 0 为例。先确认工具头已归零，切刀和停靠点已验证。需要挤出时，先将喷嘴加热至耗材适用的温度。
+
+| 操作 | 控制台命令 | ViViD 版 KlipperScreen |
+| --- | --- | --- |
+| 仅选中并夹紧耗材 | `MMS_SELECT_SLOT SLOT_NUM=0` | Select |
+| 将耗材送至挤出机 | `MMS_LOAD_SLOT SLOT_NUM=0` | Load |
+| 将当前耗材退至 Gate 前并释放选料器 | `MMS_EJECT_SLOT` | Eject |
+| 从槽位退出耗材以更换料盘 | `MMS_POP_SLOT SLOT_NUM=0` | 使用控制台 |
+| 手动向前送料 10 mm，负值为反向 | `MMS_MOVE_SLOT SLOT_NUM=0 DISTANCE=10` | 使用控制台 |
+
+旧版界面可能显示 **Extruder** 和 **Buffer**。若屏幕按钮与上表不同，请使用控制台命令。完成单槽测试后，再用 `T0` 至 `T3` 测试完整换料流程。
+
+## 断料检测和自动续料
+
+MMS 0.1.0496 随附的 `mms.cfg` 将断料检测和自动续料都设为 `0`（关闭）。升级后请核对这两项的实际值。需要关闭时请填 `0`，不要删除或注释对应的配置行。
+
+1. 打开 `mms/mms.cfg`，在已有的 `[mms]` 中设置以下两项。如只需断料暂停，请将第二项保留为 `0`。
+
+    ```klipper_cfg
+    filament_detection_enable: 1
+    endless_spool_enable: 1
+    ```
+
+2. 使用自动续料时，确认 `base/mms-purge.cfg` 中的 `[mms purge]` 和 `base/mms-motion.cfg` 中的 `[mms swap]` 均已设置 `enable: 1`。
+3. 在 `hardware/mms-slot.cfg` 中为各槽位设置 `endless_with_slot`。默认依次为 0 → 1 → 2 → 3 → 0。例如，槽位 0 的 `endless_with_slot: 1` 表示用槽位 1 续料。请预装与当前打印参数相容的备用耗材。
+4. 保存并重启 Klipper。若断料后打印暂停，先检查提示并清理指定料路中的残料，补充耗材后再恢复打印。
+
+## OrcaSlicer 多色打印
+
+1. 关闭切片软件的尖端成型功能，避免与 MMS 的动作重复而造成堵料。
+
+    <ImageView src={require('./img/vivid-ramming.webp').default} width="80%" />
+
+2. 添加多种耗材，启用多耗材打印。避免选用打印温度相差过大的材料，以免低温材料在喉管中提前熔化。
+
+    <ImageView src={require('./img/vivid-multi-material.webp').default} width="60%" />
+
+3. 开启擦拭塔（Wipe Tower），减少换色后的串色和漏料。
+
+    <ImageView src={require('./img/vivid-wipe-tower.webp').default} width="70%" />
+
+4. 若模型尚未分件，选择 **拆分到零件**，保留各部分的相对位置。
+
+    <ImageView src={require('./img/vivid-split.webp').default} width="80%" />
+
+5. 在 **工艺** 的 **对象** 选项卡中为每个零件指定耗材，核对材料顺序与槽位映射。
+
+    <ImageView src={require('./img/vivid-assign.webp').default} width="70%" />
+
+6. 检查切片预览。根据换色效果和外部冲刷机构调整冲刷量。调整后重新切片，再上传 G-code 进行试打。
+
+    <ImageView src={require('./img/vivid-flush.webp').default} width="80%" />
+
+## 故障排查
+
+### 查看传感器状态
+
+在控制台执行 `MMS_STATUS` 或 `MMS_INFO`。`1` 表示已选中或已触发，`0` 表示未选中或未触发。
+
+<ImageView src={require('./img/vivid-sensor-status.webp').default} width="90%" />
+
+| 字段 | 检查位置 |
+| --- | --- |
+| `selector` | 选料器是否夹紧该槽位 |
+| `inlet` | 主机进料口是否有耗材 |
+| `gate` | 耗材是否触发 Buffer 入口开关 |
+| `outlet` | Buffer 出口开关是否触发 |
+| `entry` | 耗材是否到达挤出机入口，仅在配置对应传感器后显示 |
+
+### 进料或退料失败
+
+- **送料时磨料**。先排除 PTFE 管弯折和接头阻力。若料路畅通，在 `base/mms-motion.cfg` 的 `[mms delivery]` 中适当降低 `speed_drive` 和 `accel_drive`。
+- **夹料失败（Charge）**。检查耗材能否顺利通过 Entry 传感器，管口与挤出轮之间有无台阶卡住耗材。
+- **退料失败（Eject）**。若仍显示 `entry=1`，检查切刀是否已切断耗材并回位，以及是否有残料压住传感器。
+- **换色后错层**。检查切刀和停靠路径是否超出行程或撞击结构件，再检查 XY 皮带是否跳齿，电机是否过热或失步。使用工具头切刀时不建议采用无传感器归零。
+
+### 暂停后无法恢复
+
+排除故障后，按控制台提示执行 `RESUME`。重新归零或释放电机后，原返回点会失效。需要放弃任务时，手动任务使用 `CLEAR_PAUSE`，打印任务使用 `CANCEL_PRINT`。
+
+:::warning
+
+若切刀尚未回位，请勿归零，调平，停车或擦嘴。取消任务不会清除切刀回程状态。检查机构并确认 XYZ 位置仍可信后，可在空闲状态执行 `MMS_SIMPLE_CUT` 完成回程。若位置已不可信，请先按机型维修流程确认工具头安全脱离切刀机构，再重启 Klipper 并归零。
+
+:::
+
+### 无法开启烘干
+
+检查床扇控制宏是否重写了 `SET_HEATER_TEMPERATURE`，导致只处理喷嘴和热床。若使用 `rename_existing: _SET_HEATER_TEMPERATURE`，请确保其他加热器的请求会传给原命令 `_SET_HEATER_TEMPERATURE HEATER={HEATER} TARGET={TARGET}`。保留原有的温度参数和床扇逻辑。
+
+## 更新主机和 Buffer 固件
+
+ViViD 和 Buffer 均预装 Katapult。仅需更新 MMS 时，无需重新烧录设备。请在打印机空闲且供电稳定时操作，烧录期间不要断电或拔出 USB 线。
+
+1. 在上位机进入 MMS 目录，启动官方烧录脚本。
+
+    ```bash
+    cd ~/BIGTREETECH_MMS
+    ./flash.sh
+    ```
+
+2. 对照串口路径选择包含 `vivid` 或 `buffer` 的目标设备。脚本会检查固件内容，默认写入对应的出厂固件。更新另一个设备时请重新运行脚本并核对设备编号。
+3. 烧录完成后重启 Klipper，检查两个 MCU 的连接状态。
+
+如需指定自编译固件，在同一目录执行 `./flash.sh -f ~/klipper/out/klipper.bin`。自编译固件可能缺少未连接上位机时的状态灯等预设功能。
+
+<Tabs groupId="vivid-mcu">
+
+    <TabItem value="vivid" label="ViViD" default>
+
+        主机使用 STM32G0B1。
+
+        <ImageView src={require('./img/vivid-main-mcu.webp').default} width="85%" />
+
+    </TabItem>
+
+    <TabItem value="buffer" label="Buffer">
+
+        Buffer 使用 STM32F042。闪存容量有限，请按图关闭部分功能，避免固件超出可用空间。
+
+        <ImageView src={require('./img/vivid-buffer-mcu.webp').default} width="85%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 自定义换料动作
+
+可在对应模块中通过 `custom_before` 和 `custom_after` 指定动作前后调用的宏。例如，在 `[mms charge]` 中设置 `custom_before: MMS_CHARGE_CUSTOM_BEFORE` 时，需同时定义同名宏。请先独立验证宏的运动范围，避免在宏内再次触发换料或恢复打印。
+
+使用 Blobifier 收集冲刷废料时，可参考 [Blobifier 配置示例](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/examples/blobifier)。旧版 MMS 未集成 Spoolman，升级后请先核实所用版本支持的料盘管理功能。

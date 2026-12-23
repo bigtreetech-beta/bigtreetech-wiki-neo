@@ -1,0 +1,183 @@
+---
+sidebar_position: 3
+description: 为 MMB Cubic V1.0 编译和写入 Klipper 固件，配置 USB 或 CAN 并核对引脚。
+---
+
+# MMB Cubic V1.0 固件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+先按[硬件说明](./mmb-cubic-hardware.mdx)核对供电和 CAN 接线。以下配置仅适用于 MMB Cubic V1.0，不能直接套用 MMB CAN 主板的固件。
+
+## 选择烧录方式
+
+| 使用场景 | Klipper 通信接口 | Bootloader offset |
+| --- | --- | --- |
+| USB 通信，直接写入 | USBSERIAL | No bootloader |
+| CAN 通信，直接写入 | CAN bus | No bootloader |
+| CAN 通信，通过 Katapult 更新 | CAN bus | 16KiB bootloader |
+
+:::warning
+
+直接写入 `No bootloader` 固件会覆盖 Katapult。首次安装 Katapult 后，需要重新写入 Klipper。已有 Katapult 且偏移量匹配时，可直接编译 Klipper 并通过 CAN 更新。
+
+:::
+
+## 配置 CAN 总线
+
+USB 通信可跳过本节。使用 CAN 时，连接 U2C 等 CAN 适配器，并核对两端的 120 $\Omega$ 终端电阻。上位机，Katapult 和 Klipper 的速率必须一致。
+
+使用 ifupdown 的系统可在 `/etc/network/interfaces.d/can0` 中配置以下参数。已有 `can0` 配置时请修改原条目。
+
+```ini
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ip link set $IFACE txqueuelen 1024
+```
+
+重启上位机后运行 `ip -details link show can0`，确认接口已启用，速率为 `1000000`，队列长度为 `1024`。其他网络管理方式请参考 [Klipper CAN 总线说明](https://www.klipper3d.org/CANBUS.html)。
+
+## 进入 USB 烧录模式
+
+直接写入固件或首次安装 Katapult 时，使用 RP2040 的 BOOTSEL 模式。
+
+1. 停止打印，确认加热器已关闭。在上位机执行 `sudo systemctl stop klipper`。
+2. 断开板卡电源和 USB。仅用 USB 供电时，短接 `USB_5V`。
+3. 按住 BOOT，通过 Type-C 数据线连接上位机，上电后松开 BOOT。
+4. 运行 `lsusb`，确认出现 `2e8a:0003`。如有多块板处于烧录模式，请先断开其他板。
+
+## 安装 Katapult（可选）
+
+仅在需要通过 CAN 更新固件时执行。若已下载 [Arksine/katapult](https://github.com/Arksine/katapult)，跳过克隆命令。
+
+```bash
+cd ~
+git clone https://github.com/Arksine/katapult.git
+cd ~/katapult
+make clean
+make menuconfig
+```
+
+通过 USB 首次安装 Katapult 时，按下表设置。无需额外编译部署程序。
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Flash chip | GENERIC_03H with CLKDIV 4 |
+| Build Katapult deployment application | Do not build |
+| Communication Interface | CAN bus |
+| CAN RX gpio number | 4 |
+| CAN TX gpio number | 5 |
+| CAN bus speed | 1000000 |
+
+按 `Q` 退出并按 `Y` 保存。确认目标板已进入 BOOTSEL 模式，再执行：
+
+```bash
+make
+make flash FLASH_DEVICE=2e8a:0003
+```
+
+`make flash` 会清除原应用程序的启动标记。板卡重启并进入 Katapult 后，即可通过 CAN 写入 Klipper。
+
+## 编译 Klipper
+
+在上位机执行以下命令。切换目标板后请重新核对配置。
+
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+
+启用 `Enable extra low-level configuration options`，按下表配置。
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | Raspberry Pi RP2040/RP235x |
+| Processor model | rp2040 |
+| Bootloader offset | 直接写入选 `No bootloader`，通过 Katapult 更新选 `16KiB bootloader` |
+| Flash chip | 使用 `No bootloader` 时选 `GENERIC_03H with CLKDIV 4` |
+| Communication interface | USB 选 `USBSERIAL`，CAN 选 `CAN bus` |
+| CAN RX / TX | RX `4`，TX `5`，仅 CAN 需要 |
+| CAN bus speed | `1000000`，仅 CAN 需要 |
+
+按 `Q` 退出并按 `Y` 保存。执行 `make` 后，根据所选的启动偏移量检查生成的固件文件。
+
+- 直接写入（`No bootloader`）生成 `~/klipper/out/klipper.uf2`。
+- 通过 Katapult 更新（`16KiB bootloader`）生成 `~/klipper/out/klipper.bin`。
+
+## 写入 Klipper
+
+<Tabs groupId="mmb-cubic-flash-method">
+
+    <TabItem value="usb" label="USB 直接写入" default>
+
+        确认已选 `No bootloader`，并且板卡处于 BOOTSEL 模式。
+
+        ```bash
+        cd ~/klipper
+        make flash FLASH_DEVICE=2e8a:0003
+        ```
+
+        若使用 USB 通信，后续更新可先停止 Klipper，再将 `make flash` 命令中的 `2e8a:0003` 替换为板卡当前的 `/dev/serial/by-id/` 完整路径。
+
+    </TabItem>
+
+    <TabItem value="katapult" label="通过 Katapult 更新">
+
+        确认固件偏移量为 16 KiB，板卡已供电并接入 CAN 总线。先停止 Klipper，再查询尚未分配节点 ID 的设备。
+
+        ```bash
+        sudo systemctl stop klipper
+        python3 ~/katapult/scripts/flashtool.py -i can0 -q
+        ```
+
+        首次安装后记录目标板的 UUID。若已有 Klipper 节点且查询不到，请核对原配置中的 UUID。确认目标板后，将下方 `<UUID>` 替换为实际值再运行。
+
+        ```bash
+        python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <UUID>
+        ```
+
+        等待写入和校验完成。若只能识别到 Katapult，请检查固件的启动偏移和 CAN 参数。
+
+    </TabItem>
+
+</Tabs>
+
+## 配置打印机
+
+1. 使用 CAN 时，断电后拔下烧录用的 USB 线，取下 USB 供电跳帽并恢复正常供电。使用 USB 通信时，保留数据线并按供电方式设置跳帽。
+2. USB 连接运行 `ls /dev/serial/by-id/`，记录对应板卡的完整路径。CAN 连接在 Klipper 停止时运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，确认目标板显示 `Application: Klipper` 并记录 UUID。
+3. 下载 [sample-bigtreetech-mmb-cubic.cfg](https://github.com/bigtreetech/MMB-Cubic/blob/master/sample-bigtreetech-mmb-cubic.cfg)，放入 `printer.cfg` 所在目录。先按下文调整文件，再在 `printer.cfg` 中引入。
+
+    ```klipper_cfg title="printer.cfg"
+    [include sample-bigtreetech-mmb-cubic.cfg]
+    ```
+
+在 `[mcu Cubic]` 中，USB 连接只保留 `serial:` 并填入实际路径。CAN 连接只保留 `canbus_uuid:` 并填入实际 UUID。删除或注释未接入的功能段，已在 `printer.cfg` 中定义的功能请合并到原配置，避免重复。
+
+### 核对加热和风扇引脚
+
+示例中的 `[extruder]` 和 `[heater_bed]` 只列出相关引脚。请与打印机原配置合并，保留正确的传感器类型，温度限制和控制参数。默认示例使用 TH0 测量热端温度，TH2 测量热床温度。热床传感器接 TH1 时需改为 `Cubic:gpio27`。
+
+示例中的风扇引脚在冒号后多了空格。请按实际使用的接口修正，保留以下写法。
+
+```klipper_cfg title="sample-bigtreetech-mmb-cubic.cfg"
+[fan_generic fan0]
+pin: Cubic:gpio8
+
+[fan_generic fan1]
+pin: Cubic:gpio7
+
+[fan_generic fan2]
+pin: Cubic:gpio6
+```
+
+保存后执行 `sudo systemctl start klipper`。确认 Klipper 就绪，先在室温下检查温度读数，再分别测试已连接的风扇和探针。读数异常时请保持加热器关闭，断电核对接线和传感器配置。

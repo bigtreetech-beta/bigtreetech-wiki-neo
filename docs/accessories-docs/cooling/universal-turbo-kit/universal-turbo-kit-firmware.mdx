@@ -1,0 +1,60 @@
+---
+sidebar_position: 3
+description: 配置 Universal Turbo Kit 的 Klipper 或 Marlin 调速参数，并检查风扇启动和停转。
+---
+
+# Universal Turbo Kit 软件配置
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+以下设置适用于[主板调速](./universal-turbo-kit-hardware.mdx)。使用电位器手动调速时无需修改打印机固件。
+
+## 按固件设置调速
+
+<Tabs groupId="universal-turbo-kit-firmware">
+
+    <TabItem value="klipper" label="Klipper" default>
+
+        对照主板引脚图，将 `<FAN_PIN>` 替换为信号线所接风扇端口的实际引脚。若 `printer.cfg` 已有 `[fan]`，请修改现有配置，避免重复定义。以下参数来自官方 [Universal-Turbo-Kit.cfg](https://github.com/bigtreetech/Universal-Turbo-Kit/blob/master/Firmware/Universal-Turbo-Kit.cfg)。
+
+        ```klipper_cfg title="printer.cfg"
+        [fan]
+        pin: <FAN_PIN>
+        max_power: 0.8
+        shutdown_speed: 0
+        cycle_time: 0.005
+        hardware_pwm: False
+        kick_start_time: 0.100
+        off_below: 0.1
+        ```
+
+        示例将最大输出限制为 80%，软件 PWM 周期为 0.005 秒。较短的周期会增加主控负载。若出现调度错误或调速异常，请先停机检查主控负载和 PWM 设置。
+
+        保存配置并重启 Klipper。先以低速测试，再逐步提高转速，确认风扇能启动，调速和停止。
+
+        - `max_power` 限制最大输出。需要重新标定时，将其设为 `1.0`，逐步提高控制台风速，记录实际转速不再增加时的百分比，除以 100 后填入此项。
+        - `off_below` 控制低速停转阈值。驱动器在占空比低于 8% 时不转。`max_power` 为 0.8 时，阈值为 `0.08 / 0.8 = 0.1`。调整最大输出后请重新检查低速运行状态。
+        - 如需实测阈值，先临时将 `off_below` 设为 `0.0`。让风扇转动后逐步降低设定速度，找到仍能稳定运转的最低指令百分比。将该百分比换算为小数，设为阈值或略高于该值，再验证能否从静止启动。
+
+    </TabItem>
+
+    <TabItem value="marlin" label="Marlin">
+
+        1. 启用 `FAN_SOFT_PWM`。
+        2. 将 `SOFT_PWM_SCALE` 设为 `5`。
+        3. 重新编译并写入固件，通过风扇控制菜单验证调速和停转。
+
+    </TabItem>
+
+    <TabItem value="duet" label="Duet">
+
+        先按 [Duet 风扇连接说明](https://docs.duet3d.com/en/User_manual/Connecting_hardware/Fans_connecting)核对所用主板的风扇输出接口，再连接套件的调速信号线。鼓风机仍由 24 V 电源供电。
+
+    </TabItem>
+
+</Tabs>

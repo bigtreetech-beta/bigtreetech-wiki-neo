@@ -1,0 +1,146 @@
+---
+sidebar_position: 1
+description: 使用 Belter 测量皮带挠度，估算张力并比较 CoreXY 打印机的两条皮带。
+---
+
+# Belter
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/belter-title.webp').default} width="40%" class="right-image" />
+
+## 产品简介
+
+Belter 通过数显深度计测量皮带挠度。将读数输入 [Belter Calculation Tool](https://belter.bttwiki.com/)，可估算单条皮带的张力，也可以比较 CoreXY 打印机上两条皮带的张力。调整后请重新测量。
+
+</div>
+
+## 产品参数
+
+| 项目 | 规格 |
+| --- | --- |
+| 支架 | 阳极氧化铝合金 |
+| 深度计单位 | 英寸或毫米 |
+| 电池 | 1 节 CR2032，3 V，随附 |
+
+<ImageView src={require('./img/belter-structure.webp').default} width="65%" />
+
+<ImageView src={require('./img/belter-dimensions.webp').default} width="65%" />
+
+## 准备打印件
+
+从 [PrintParts](https://github.com/bigtreetech/Belter-belt-tension-Tool/tree/master/PrintParts) 下载以下模型。
+
+- `ProbeTip` 用作测量探头，测量前请安装到位。
+- `Hand Held bracket` 和 `Plunger` 用于单手操作。
+- `BIQU Belter Zeroing tool` 用于校准。
+
+## 校准工具
+
+1. 打开 [Belter Calculation Tool](https://belter.bttwiki.com/)。
+
+    <ImageView src={require('./img/belter-calculator.webp').default} width="80%" />
+
+2. 将支架推向深度计，确认两者贴合。拧紧支架螺丝，确保支架没有松动。
+
+    <ImageView src={require('./img/belter-structure.webp').default} width="65%" />
+
+3. 将深度计归零。
+
+    <ImageView src={require('./img/belter-zero.webp').default} width="60%" />
+
+4. 装上校准件 `BIQU Belter Zeroing tool`。
+
+    <ImageView src={require('./img/belter-zeroing-tool.webp').default} width="60%" />
+
+5. 记下读数，填入 `Belter Calibration Reading`。
+
+    <ImageView src={require('./img/belter-calibration-reading.webp').default} width="80%" />
+
+6. 用卡尺测量皮带厚度。
+
+    <ImageView src={require('./img/belter-belt-thickness.webp').default} width="60%" />
+
+7. 将厚度填入 `Belt Thickness`。
+
+    <ImageView src={require('./img/belter-thickness-input.webp').default} width="80%" />
+
+8. 按皮带宽度选择对应规格。自定义皮带请选择 `Custom Range`，填入张力范围的下限和上限。
+
+    <ImageView src={require('./img/belter-tension-range.webp').default} width="80%" />
+
+    <ImageView src={require('./img/belter-custom-range.webp').default} width="80%" />
+
+## 测量和调整
+
+取下校准件，按图将 Belter 装在皮带上。保持测量方式和校准参数一致。工具会在输入读数后自动更新结果，估算值仅供调整时参考。
+
+<ImageView src={require('./img/belter-measurement.webp').default} width="70%" />
+
+<Tabs groupId="belter-measurement">
+
+    <TabItem value="compare" label="比较两条皮带" default>
+
+        1. 选择 `Compare Belts`。测量皮带 A，将读数填入 `Belt A Reading`。
+        2. 用相同方法测量皮带 B，将读数填入 `Belt B Reading`。
+        3. 查看 `Balance` 和 `Difference %`。差异不超过 10% 时，可视为两条皮带张力平衡。
+        4. 查看 `Tension Range`，确认两条皮带的张力都在建议范围内。若有一条超出范围，即使两条皮带已平衡，仍需调整并复测。
+
+        <ImageView src={require('./img/belter-compare-belts.webp').default} width="80%" />
+
+    </TabItem>
+
+    <TabItem value="single" label="测量单条皮带">
+
+        1. 选择 `Single Belt`，将读数填入 `Belter Reading`。
+        2. 查看估算张力是否在所选皮带宽度的建议范围内。若超出范围，调整后重新测量。
+
+        <ImageView src={require('./img/belter-single-belt.webp').default} width="80%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 校准计算模型（可选）
+
+工具已内置默认模型。只有需要根据自己的 Belter 和测量装置拟合参数时，才需要执行以下步骤。使用默认模型仍需先完成工具校准。
+
+1. 核对 `Belter Calibration Reading`，`Belt Thickness` 和 `Belt Width`，确保与测试条件一致。
+
+    <ImageView src={require('./img/belter-calibration-settings.webp').default} width="80%" />
+
+2. 准备 500 g 至 2000 g 的测试负载，每次增加 100 g，共 16 组。可用容量大于 2 L 的容器装水，用电子秤确认每组总质量。
+
+    <ImageView src={require('./img/belter-water-load.webp').default} width="55%" />
+
+3. 先将 500 g 负载悬挂在皮带上，等待装置稳定。
+
+    <ImageView src={require('./img/belter-weight-test.webp').default} width="55%" />
+
+4. 装上 Belter，将读数记入[校准表格](<https://github.com/bigtreetech/Belter-belt-tension-Tool/blob/master/Calculation%20Tool/BIQU_Belter_Calibration_Data.xlsx>)。每次测量后完全取下 Belter，再重新安装。同一负载共测 12 次。
+5. 依次增大负载，重复测量至 2000 g。表格会从每组中去掉一个最高值和一个最低值，计算剩余 10 次的平均值。可通过 `StDev` 查看重复性。
+
+    <ImageView src={require('./img/belter-test-data.webp').default} width="100%" />
+
+6. 按负载从小到大的顺序，复制 `Average (trimmed 10)` 行的全部 16 个平均值。选中行标题也可以，工具会自动忽略它。
+
+    <ImageView src={require('./img/belter-average.webp').default} width="100%" />
+
+7. 展开 `Fit Parameters from Test Data`，点击任意测试数据输入框并粘贴。工具会按 500 g 至 2000 g 的顺序填入数值。
+
+    <ImageView src={require('./img/belter-fit-parameters.webp').default} width="80%" />
+
+8. 核对拟合出的系数 `A` 和指数 `p`。工具按 `Tension = A / (dmax - d)^p` 估算张力，新参数自动应用于两种测量模式。
+
+    <ImageView src={require('./img/belter-fit-result.webp').default} width="80%" />
+
+## 社区致谢
+
+感谢参与 Belter 开发和测试的社区成员，特别感谢 @rongith 提供皮带挠度测量结果和测试数据，以及 @anokfireball 提出并分析非线性张力估算模型。

@@ -1,0 +1,974 @@
+[metadata]
+
+[[block]]
+key = "e271933d693eee13"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 连接 Eco Turbo Kit 的供电和调速信号，并在 Voron 2.4 上安装风管和排气罩。
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Connect power and the speed control signal to the Eco Turbo Kit and install the hose and exhaust housing on a Voron 2.4.
+---
+'''
+
+[[block]]
+key = "484aa15e9d31bde8"
+type = "heading"
+origin = '''
+# Eco Turbo Kit 硬件安装
+'''
+translate = '''
+# Eco Turbo Kit Hardware Installation
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "5d6e2894ffa2e9bd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-blower-dimensions.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-blower-dimensions.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "9c4fce1f3543b3b5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-board-dimensions.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-board-dimensions.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "ff1e0b0016a2a686"
+type = "heading"
+origin = '''
+## 驱动板接口
+'''
+translate = '''
+## Driver board connectors
+'''
+
+[[block]]
+key = "bb8d380309c0907a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-interfaces.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-interfaces.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "15c85e769a1a6502"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{15c85e769a1a6502-5d8b4c0c7550dc2f}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{15c85e769a1a6502-5d8b4c0c7550dc2f}}
+
+:::
+'''
+
+[[block]]
+key = "15c85e769a1a6502-5d8b4c0c7550dc2f"
+type = "paragraph"
+origin = '''
+断电后接线。鼓风机和主板使用同一电源时共地。使用独立电源时，请连接两个电源的直流负极，确保控制信号有共同的参考地。信号端子的 `FAN-` 不是 GND，严禁直接接地。
+'''
+translate = '''
+Turn off the power before wiring. The blower and mainboard share a common ground when powered by the same supply. If using separate supplies, connect their DC negative terminals together to provide a common ground for the control signal. The `FAN-` signal terminal is not GND. Never connect it directly to ground.
+'''
+
+[[block]]
+key = "b704ef083b226f5c"
+type = "heading"
+origin = '''
+### 控制信号与电源
+'''
+translate = '''
+### Control signal and power
+'''
+
+[[block]]
+key = "a50eeac9c96ad210"
+type = "paragraph"
+origin = '''
+将驱动板的风扇信号输入接到主板风扇接口，信号范围为 5–24 V。
+'''
+translate = '''
+Connect the fan signal input on the driver board to a fan port on the mainboard. The signal voltage range is 5–24 V.
+'''
+
+[[block]]
+key = "c3e3f00d0ddcadbd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-fan-input.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-fan-input.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "d9f527a4232948aa"
+type = "paragraph"
+origin = '''
+接好 DC 24 V 电源，确认正负极。
+'''
+translate = '''
+Connect the 24 V DC supply and verify the polarity.
+'''
+
+[[block]]
+key = "50251c4095596ac0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-power-input.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-power-input.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "4892c07821358d43"
+type = "heading"
+origin = '''
+### 烧录接口
+'''
+translate = '''
+### Programming header
+'''
+
+[[block]]
+key = "f4d0034cb373f822"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-programming.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-programming.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "b6e39403bb09ddf7"
+type = "heading"
+origin = '''
+### 驱动板散热风扇
+'''
+translate = '''
+### Driver board cooling fan
+'''
+
+[[block]]
+key = "7ce6bd042b15fd3f"
+type = "paragraph"
+origin = '''
+将随附的 24 V 散热风扇接到两针接口。输入 PWM 占空比低于 10% 时，散热风扇停转。占空比升至 10% 时，风扇以半速运行，半速和全速的切换点为 50%。
+'''
+translate = '''
+Connect the supplied 24 V cooling fan to the two-pin connector. The fan stops when the input PWM duty cycle falls below 10%. It starts at half speed when the duty cycle reaches 10%. The transition between half and full speed occurs at 50%.
+'''
+
+[[block]]
+key = "b74f66357f7e1ed4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cooling-fan.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cooling-fan.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "ed57a6cffada75f2"
+type = "heading"
+origin = '''
+### 涡轮风扇
+'''
+translate = '''
+### Turbo blower
+'''
+
+[[block]]
+key = "80958ca6c50702e9"
+type = "paragraph"
+origin = '''
+三针接口用于驱动板与鼓风机之间的连接。请勿用此接口将鼓风机直接接到打印机主板。
+'''
+translate = '''
+The three-pin connector connects the driver board to the blower. Do not use it to connect the blower directly to the printer mainboard.
+'''
+
+[[block]]
+key = "29ae59a3464bca98"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-blower.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-blower.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "1ed9e819b979ac71"
+type = "heading"
+origin = '''
+## 准备 Voron 打印件 {/* #printed-parts */}
+'''
+translate = '''
+## Prepare the printed parts for Voron {/* #printed-parts */}
+'''
+
+[[block]]
+key = "cab66c5169f9d7e0"
+type = "paragraph"
+origin = '''
+打开 [Voron 2.4 和 Trident 模型目录](<https://github.com/bigtreetech/Eco-Turbo-Kit/tree/master/3D%20Model/Voron%202.4%26Trident>)。按工具头配置准备 `Stealthburner Parts` 中的打印件，另备 1 个 BIGTREETECH KNOMI V2.0，1 根 15 mm CPAP 风管和 2 条扎带。
+'''
+translate = '''
+Open the [Voron 2.4 and Trident model directory](<https://github.com/bigtreetech/Eco-Turbo-Kit/tree/master/3D%20Model/Voron%202.4%26Trident>). Print the parts in `Stealthburner Parts` that match your toolhead. You will also need 1 BIGTREETECH KNOMI V2.0, 1 length of 15 mm CPAP hose, and 2 cable ties.
+'''
+
+[[block]]
+key = "94f79305bf2700b8"
+type = "paragraph"
+origin = '''
+按是否使用 SFS V2.0 和 60 mm 排气风扇，选择一种排气罩。
+'''
+translate = '''
+Choose an exhaust housing based on whether you use an SFS V2.0 and a 60 mm exhaust fan.
+'''
+
+[[block]]
+key = "565de8576a8cd319"
+type = "table"
+origin = '''
+| 模型 | 另需配件 |
+| --- | --- |
+| `Voron-Exhaust-ETK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-ETK-without-fan` | 无 |
+| `Voron-Exhaust-ETK-SFS-with-fan` | SFS V2.0 和 60 mm 轴流风扇 |
+| `Voron-Exhaust-ETK-with-fan` | 60 mm 轴流风扇 |
+'''
+translate = '''
+| Model | Additional parts required |
+| --- | --- |
+| `Voron-Exhaust-ETK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-ETK-without-fan` | None |
+| `Voron-Exhaust-ETK-SFS-with-fan` | SFS V2.0 and a 60 mm axial fan |
+| `Voron-Exhaust-ETK-with-fan` | 60 mm axial fan |
+'''
+
+[[block]]
+key = "5a5a17c4b78c75b7"
+type = "paragraph"
+origin = '''
+优先选择不带排气风扇的封闭式排气罩，可降低噪音。若需要保持打印腔负压，请选用风力足够的 60 mm 风扇。此时鼓风机没有完全封闭，噪音会增大。
+'''
+translate = '''
+For quieter operation, choose a fully enclosed housing without an exhaust fan. To maintain negative pressure in the chamber, use a 60 mm fan with sufficient airflow. This setup leaves the blower partially exposed and increases noise.
+'''
+
+[[block]]
+key = "eccb7e99819e2d8d"
+type = "paragraph"
+origin = '''
+带 SFS 的排气罩基于 [MichalKelnar_1267496 的设计](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files) 改编。
+'''
+translate = '''
+The housings with SFS support are adapted from [a design by MichalKelnar_1267496](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files).
+'''
+
+[[block]]
+key = "b76d6b066e85f17f"
+type = "heading"
+origin = '''
+## 在 Voron 2.4 上安装
+'''
+translate = '''
+## Install on a Voron 2.4
+'''
+
+[[block]]
+key = "4a6dd1fcda3c4ef3"
+type = "paragraph"
+origin = '''
+以下以带 SFS V2.0 和 6020 排气风扇的配置为例。不使用相应配件时跳过其安装和理线步骤。
+'''
+translate = '''
+This example uses an SFS V2.0 and a 6020 exhaust fan. Skip the installation and cable routing steps for any parts you are not using.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2"
+type = "list"
+composite = true
+origin = '''
+{{67ff36af2836d6b2-cd0c72e0d272ac92}}
+
+{{67ff36af2836d6b2-6295ecbf9e260438}}
+
+{{67ff36af2836d6b2-79417a4710062288}}
+
+{{67ff36af2836d6b2-60528ebfe3e11264}}
+
+{{67ff36af2836d6b2-df473dbebc563429}}
+
+{{67ff36af2836d6b2-1c2f63e17fb5352c}}
+
+{{67ff36af2836d6b2-f948874951c7e02d}}
+
+{{67ff36af2836d6b2-df99a295e6573801}}
+
+{{67ff36af2836d6b2-fcfd2094b22d23de}}
+
+{{67ff36af2836d6b2-6f765927836da1cf}}
+
+{{67ff36af2836d6b2-68dc451fba1edded}}
+
+{{67ff36af2836d6b2-59da3d674e3c6341}}
+
+{{67ff36af2836d6b2-e98873027cadfd64}}
+'''
+translate = '''
+{{67ff36af2836d6b2-cd0c72e0d272ac92}}
+
+{{67ff36af2836d6b2-6295ecbf9e260438}}
+
+{{67ff36af2836d6b2-79417a4710062288}}
+
+{{67ff36af2836d6b2-60528ebfe3e11264}}
+
+{{67ff36af2836d6b2-df473dbebc563429}}
+
+{{67ff36af2836d6b2-1c2f63e17fb5352c}}
+
+{{67ff36af2836d6b2-f948874951c7e02d}}
+
+{{67ff36af2836d6b2-df99a295e6573801}}
+
+{{67ff36af2836d6b2-fcfd2094b22d23de}}
+
+{{67ff36af2836d6b2-6f765927836da1cf}}
+
+{{67ff36af2836d6b2-68dc451fba1edded}}
+
+{{67ff36af2836d6b2-59da3d674e3c6341}}
+
+{{67ff36af2836d6b2-e98873027cadfd64}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-cd0c72e0d272ac92"
+type = "listItem"
+composite = true
+origin = '''
+1. {{67ff36af2836d6b2-cd0c72e0d272ac92-12acefb11cd00540}}
+
+    {{67ff36af2836d6b2-cd0c72e0d272ac92-878bccf5e37e8ae5}}
+
+    {{67ff36af2836d6b2-cd0c72e0d272ac92-5091e4da109eb131}}
+'''
+translate = '''
+1. {{67ff36af2836d6b2-cd0c72e0d272ac92-12acefb11cd00540}}
+
+    {{67ff36af2836d6b2-cd0c72e0d272ac92-878bccf5e37e8ae5}}
+
+    {{67ff36af2836d6b2-cd0c72e0d272ac92-5091e4da109eb131}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-cd0c72e0d272ac92-12acefb11cd00540"
+type = "paragraph"
+origin = '''
+在打印外壳上热熔安装 8 个 M3 嵌件，正面 2 个，另一面 6 个。使嵌件与外壳表面齐平。
+'''
+translate = '''
+Install 8 M3 heat-set inserts in the printed housing, 2 on the front and 6 on the opposite side. Make sure the inserts sit flush with the surface.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-cd0c72e0d272ac92-878bccf5e37e8ae5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-inserts-front.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-inserts-front.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-cd0c72e0d272ac92-5091e4da109eb131"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-inserts-back.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-inserts-back.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6295ecbf9e260438"
+type = "listItem"
+composite = true
+origin = '''
+2. {{67ff36af2836d6b2-6295ecbf9e260438-268266fc98e0e38e}}
+
+    {{67ff36af2836d6b2-6295ecbf9e260438-9f5c249b3622d401}}
+'''
+translate = '''
+2. {{67ff36af2836d6b2-6295ecbf9e260438-268266fc98e0e38e}}
+
+    {{67ff36af2836d6b2-6295ecbf9e260438-9f5c249b3622d401}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6295ecbf9e260438-268266fc98e0e38e"
+type = "paragraph"
+origin = '''
+将打印好的风管接头装到鼓风机上。
+'''
+translate = '''
+Fit the printed hose adapter to the blower.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6295ecbf9e260438-9f5c249b3622d401"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-hose-adapter.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-adapter.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-79417a4710062288"
+type = "listItem"
+composite = true
+origin = '''
+3. {{67ff36af2836d6b2-79417a4710062288-0adc2ab731ba1f1a}}
+
+    {{67ff36af2836d6b2-79417a4710062288-2bd2979b428b8207}}
+
+    {{67ff36af2836d6b2-79417a4710062288-b4659d5283757eb2}}
+'''
+translate = '''
+3. {{67ff36af2836d6b2-79417a4710062288-0adc2ab731ba1f1a}}
+
+    {{67ff36af2836d6b2-79417a4710062288-2bd2979b428b8207}}
+
+    {{67ff36af2836d6b2-79417a4710062288-b4659d5283757eb2}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-79417a4710062288-0adc2ab731ba1f1a"
+type = "paragraph"
+origin = '''
+将 SFS 线缆穿过预留孔，把 SFS 放入安装槽，用 3 颗 M3 $\times$ 6 螺丝固定。
+'''
+translate = '''
+Route the SFS cable through the opening. Seat the SFS in the mounting slot and secure it with 3 M3 $\times$ 6 screws.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-79417a4710062288-2bd2979b428b8207"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-sfs-cable.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-cable.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-79417a4710062288-b4659d5283757eb2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-sfs-mount.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-mount.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-60528ebfe3e11264"
+type = "listItem"
+composite = true
+origin = '''
+4. {{67ff36af2836d6b2-60528ebfe3e11264-90c5c2ce8e3f6df5}}
+
+    {{67ff36af2836d6b2-60528ebfe3e11264-ad2c1367833700bb}}
+'''
+translate = '''
+4. {{67ff36af2836d6b2-60528ebfe3e11264-90c5c2ce8e3f6df5}}
+
+    {{67ff36af2836d6b2-60528ebfe3e11264-ad2c1367833700bb}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-60528ebfe3e11264-90c5c2ce8e3f6df5"
+type = "paragraph"
+origin = '''
+用 3 颗 M3 $\times$ 8 螺丝将外壳固定在鼓风机组件上。
+'''
+translate = '''
+Attach the housing to the blower assembly with 3 M3 $\times$ 8 screws.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-60528ebfe3e11264-ad2c1367833700bb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-housing.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-housing.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df473dbebc563429"
+type = "listItem"
+composite = true
+origin = '''
+5. {{67ff36af2836d6b2-df473dbebc563429-87eba35fd6b11060}}
+
+    {{67ff36af2836d6b2-df473dbebc563429-fc3b065158b36a65}}
+'''
+translate = '''
+5. {{67ff36af2836d6b2-df473dbebc563429-87eba35fd6b11060}}
+
+    {{67ff36af2836d6b2-df473dbebc563429-fc3b065158b36a65}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df473dbebc563429-87eba35fd6b11060"
+type = "paragraph"
+origin = '''
+将 SFS 线缆卡入线夹。
+'''
+translate = '''
+Snap the SFS cable into the cable clip.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df473dbebc563429-fc3b065158b36a65"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cable-clip.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cable-clip.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-1c2f63e17fb5352c"
+type = "listItem"
+composite = true
+origin = '''
+6. {{67ff36af2836d6b2-1c2f63e17fb5352c-d16444dde2e2c2d2}}
+
+    {{67ff36af2836d6b2-1c2f63e17fb5352c-19a5ad85bb4c18c8}}
+'''
+translate = '''
+6. {{67ff36af2836d6b2-1c2f63e17fb5352c-d16444dde2e2c2d2}}
+
+    {{67ff36af2836d6b2-1c2f63e17fb5352c-19a5ad85bb4c18c8}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-1c2f63e17fb5352c-d16444dde2e2c2d2"
+type = "paragraph"
+origin = '''
+用 4 颗 M3 $\times$ 30 螺丝将 6020 排气风扇固定到外壳。
+'''
+translate = '''
+Secure the 6020 exhaust fan to the housing with 4 M3 $\times$ 30 screws.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-1c2f63e17fb5352c-19a5ad85bb4c18c8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-exhaust-fan.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-exhaust-fan.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-f948874951c7e02d"
+type = "listItem"
+composite = true
+origin = '''
+7. {{67ff36af2836d6b2-f948874951c7e02d-a7f974c891012f3c}}
+
+    {{67ff36af2836d6b2-f948874951c7e02d-9da419256ec907da}}
+
+    {{67ff36af2836d6b2-f948874951c7e02d-67b1132d611573b9}}
+'''
+translate = '''
+7. {{67ff36af2836d6b2-f948874951c7e02d-a7f974c891012f3c}}
+
+    {{67ff36af2836d6b2-f948874951c7e02d-9da419256ec907da}}
+
+    {{67ff36af2836d6b2-f948874951c7e02d-67b1132d611573b9}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-f948874951c7e02d-a7f974c891012f3c"
+type = "paragraph"
+origin = '''
+接好电源线和风扇线，通过图示线槽走线。
+'''
+translate = '''
+Connect the power and fan cables and route them through the channels shown.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-f948874951c7e02d-9da419256ec907da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cables.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cables.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-f948874951c7e02d-67b1132d611573b9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cable-slot.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cable-slot.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df99a295e6573801"
+type = "listItem"
+composite = true
+origin = '''
+8. {{67ff36af2836d6b2-df99a295e6573801-0ce6c85132b75d36}}
+
+    {{67ff36af2836d6b2-df99a295e6573801-1ff2ab9d4ad940bb}}
+'''
+translate = '''
+8. {{67ff36af2836d6b2-df99a295e6573801-0ce6c85132b75d36}}
+
+    {{67ff36af2836d6b2-df99a295e6573801-1ff2ab9d4ad940bb}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df99a295e6573801-0ce6c85132b75d36"
+type = "paragraph"
+origin = '''
+用 2 颗 M3 $\times$ 12 螺丝固定盖板。
+'''
+translate = '''
+Secure the cover with 2 M3 $\times$ 12 screws.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-df99a295e6573801-1ff2ab9d4ad940bb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cover.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cover.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-fcfd2094b22d23de"
+type = "listItem"
+composite = true
+origin = '''
+9. {{67ff36af2836d6b2-fcfd2094b22d23de-49599af73db805ce}}
+
+    {{67ff36af2836d6b2-fcfd2094b22d23de-c6ee88136803010f}}
+'''
+translate = '''
+9. {{67ff36af2836d6b2-fcfd2094b22d23de-49599af73db805ce}}
+
+    {{67ff36af2836d6b2-fcfd2094b22d23de-c6ee88136803010f}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-fcfd2094b22d23de-49599af73db805ce"
+type = "paragraph"
+origin = '''
+按图裁剪风管。
+'''
+translate = '''
+Cut the hose as shown.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-fcfd2094b22d23de-c6ee88136803010f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-hose-cut.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-cut.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6f765927836da1cf"
+type = "listItem"
+composite = true
+origin = '''
+10. {{67ff36af2836d6b2-6f765927836da1cf-a00a8cde6618c2a1}}
+
+    {{67ff36af2836d6b2-6f765927836da1cf-0dd2f1170a167432}}
+
+    {{67ff36af2836d6b2-6f765927836da1cf-0a53b74dc0cf25dd}}
+'''
+translate = '''
+10. {{67ff36af2836d6b2-6f765927836da1cf-a00a8cde6618c2a1}}
+
+    {{67ff36af2836d6b2-6f765927836da1cf-0dd2f1170a167432}}
+
+    {{67ff36af2836d6b2-6f765927836da1cf-0a53b74dc0cf25dd}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6f765927836da1cf-a00a8cde6618c2a1"
+type = "paragraph"
+origin = '''
+将 M5 弹片螺母装入型材槽，对准打印支架的孔距，用 2 颗 M5 $\times$ 10 螺丝固定支架。
+'''
+translate = '''
+Insert the M5 spring nuts into the extrusion slot. Align them with the holes in the printed bracket and secure the bracket with 2 M5 $\times$ 10 screws.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6f765927836da1cf-0dd2f1170a167432"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-t-nuts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-t-nuts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-6f765927836da1cf-0a53b74dc0cf25dd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-bracket.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-bracket.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-68dc451fba1edded"
+type = "listItem"
+composite = true
+origin = '''
+11. {{67ff36af2836d6b2-68dc451fba1edded-1441b681a822cdb2}}
+
+    {{67ff36af2836d6b2-68dc451fba1edded-14c69aeeee697c8d}}
+
+    {{67ff36af2836d6b2-68dc451fba1edded-0ee3dc302e34f3d8}}
+'''
+translate = '''
+11. {{67ff36af2836d6b2-68dc451fba1edded-1441b681a822cdb2}}
+
+    {{67ff36af2836d6b2-68dc451fba1edded-14c69aeeee697c8d}}
+
+    {{67ff36af2836d6b2-68dc451fba1edded-0ee3dc302e34f3d8}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-68dc451fba1edded-1441b681a822cdb2"
+type = "paragraph"
+origin = '''
+将风管穿过排气罩右起第二个孔，旋入打印好的风管接头。
+'''
+translate = '''
+Feed the hose through the second hole from the right in the exhaust housing and screw it into the printed hose adapter.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-68dc451fba1edded-14c69aeeee697c8d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-hose-routing.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-routing.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-68dc451fba1edded-0ee3dc302e34f3d8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-hose-connection.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-connection.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-59da3d674e3c6341"
+type = "listItem"
+composite = true
+origin = '''
+12. {{67ff36af2836d6b2-59da3d674e3c6341-f15b5d6a803f4ee8}}
+
+    {{67ff36af2836d6b2-59da3d674e3c6341-203579a71c6674c1}}
+
+    {{67ff36af2836d6b2-59da3d674e3c6341-51b3f1c59e964e2d}}
+'''
+translate = '''
+12. {{67ff36af2836d6b2-59da3d674e3c6341-f15b5d6a803f4ee8}}
+
+    {{67ff36af2836d6b2-59da3d674e3c6341-203579a71c6674c1}}
+
+    {{67ff36af2836d6b2-59da3d674e3c6341-51b3f1c59e964e2d}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-59da3d674e3c6341-f15b5d6a803f4ee8"
+type = "paragraph"
+origin = '''
+用 2 颗 M3 $\times$ 12 螺丝穿过排气罩和支架，固定外壳。
+'''
+translate = '''
+Secure the housing by passing 2 M3 $\times$ 12 screws through the exhaust housing and the bracket.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-59da3d674e3c6341-203579a71c6674c1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-cover-mount.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cover-mount.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-59da3d674e3c6341-51b3f1c59e964e2d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-bracket-mount.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-bracket-mount.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-e98873027cadfd64"
+type = "listItem"
+composite = true
+origin = '''
+13. {{67ff36af2836d6b2-e98873027cadfd64-485f6b7041b51abc}}
+
+    {{67ff36af2836d6b2-e98873027cadfd64-fa4166bf58e5389b}}
+'''
+translate = '''
+13. {{67ff36af2836d6b2-e98873027cadfd64-485f6b7041b51abc}}
+
+    {{67ff36af2836d6b2-e98873027cadfd64-fa4166bf58e5389b}}
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-e98873027cadfd64-485f6b7041b51abc"
+type = "paragraph"
+origin = '''
+插入 SFS 快接按钮并旋转 90 度。将 PTFE 管插入按钮，推到底，确认已在 SFS 内就位。
+'''
+translate = '''
+Insert the SFS quick-connect button and turn it 90 degrees. Push the PTFE tube all the way through the button and check that it is fully seated in the SFS.
+'''
+
+[[block]]
+key = "67ff36af2836d6b2-e98873027cadfd64-fa4166bf58e5389b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-sfs-tube.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-tube.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "017de60f877540e4"
+type = "heading"
+origin = '''
+### 检查安装
+'''
+translate = '''
+### Check the installation
+'''
+
+[[block]]
+key = "88fa6761f89d9de9"
+type = "paragraph"
+origin = '''
+对照机内和机外视图检查风管及固定位置，再按接线图核对线序。
+'''
+translate = '''
+Compare the hose routing and mounting points with the interior and exterior views. Then verify the wire order against the wiring diagram.
+'''
+
+[[block]]
+key = "336a0c095d054b95"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-interior.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-interior.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "1ab7c614a1664001"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-exterior.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-exterior.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "39291dae4bbc0727"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/eco-turbo-kit-wiring.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-wiring.webp').default} width="100%" />
+'''

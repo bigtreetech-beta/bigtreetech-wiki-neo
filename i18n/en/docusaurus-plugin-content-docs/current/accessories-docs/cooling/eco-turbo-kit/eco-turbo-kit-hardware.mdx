@@ -1,0 +1,143 @@
+---
+sidebar_position: 2
+description: Connect power and the speed control signal to the Eco Turbo Kit and install the hose and exhaust housing on a Voron 2.4.
+---
+
+# Eco Turbo Kit Hardware Installation
+
+## Dimensions
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-blower-dimensions.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-board-dimensions.webp').default} width="80%" />
+
+## Driver board connectors
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-interfaces.webp').default} width="100%" />
+
+:::danger
+
+Turn off the power before wiring. The blower and mainboard share a common ground when powered by the same supply. If using separate supplies, connect their DC negative terminals together to provide a common ground for the control signal. The `FAN-` signal terminal is not GND. Never connect it directly to ground.
+
+:::
+
+### Control signal and power
+
+Connect the fan signal input on the driver board to a fan port on the mainboard. The signal voltage range is 5–24 V.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-fan-input.webp').default} width="80%" />
+
+Connect the 24 V DC supply and verify the polarity.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-power-input.webp').default} width="80%" />
+
+### Programming header
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-programming.webp').default} width="80%" />
+
+### Driver board cooling fan
+
+Connect the supplied 24 V cooling fan to the two-pin connector. The fan stops when the input PWM duty cycle falls below 10%. It starts at half speed when the duty cycle reaches 10%. The transition between half and full speed occurs at 50%.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cooling-fan.webp').default} width="80%" />
+
+### Turbo blower
+
+The three-pin connector connects the driver board to the blower. Do not use it to connect the blower directly to the printer mainboard.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-blower.webp').default} width="80%" />
+
+## Prepare the printed parts for Voron {/* #printed-parts */}
+
+Open the [Voron 2.4 and Trident model directory](<https://github.com/bigtreetech/Eco-Turbo-Kit/tree/master/3D%20Model/Voron%202.4%26Trident>). Print the parts in `Stealthburner Parts` that match your toolhead. You will also need 1 BIGTREETECH KNOMI V2.0, 1 length of 15 mm CPAP hose, and 2 cable ties.
+
+Choose an exhaust housing based on whether you use an SFS V2.0 and a 60 mm exhaust fan.
+
+| Model | Additional parts required |
+| --- | --- |
+| `Voron-Exhaust-ETK-SFS-without-fan` | SFS V2.0 |
+| `Voron-Exhaust-ETK-without-fan` | None |
+| `Voron-Exhaust-ETK-SFS-with-fan` | SFS V2.0 and a 60 mm axial fan |
+| `Voron-Exhaust-ETK-with-fan` | 60 mm axial fan |
+
+For quieter operation, choose a fully enclosed housing without an exhaust fan. To maintain negative pressure in the chamber, use a 60 mm fan with sufficient airflow. This setup leaves the blower partially exposed and increases noise.
+
+The housings with SFS support are adapted from [a design by MichalKelnar_1267496](https://www.printables.com/model/668556-modified-voron-exhaust-filter/files).
+
+## Install on a Voron 2.4
+
+This example uses an SFS V2.0 and a 6020 exhaust fan. Skip the installation and cable routing steps for any parts you are not using.
+
+1. Install 8 M3 heat-set inserts in the printed housing, 2 on the front and 6 on the opposite side. Make sure the inserts sit flush with the surface.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-inserts-front.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-inserts-back.webp').default} width="80%" />
+
+2. Fit the printed hose adapter to the blower.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-adapter.webp').default} width="80%" />
+
+3. Route the SFS cable through the opening. Seat the SFS in the mounting slot and secure it with 3 M3 $\times$ 6 screws.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-cable.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-mount.webp').default} width="80%" />
+
+4. Attach the housing to the blower assembly with 3 M3 $\times$ 8 screws.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-housing.webp').default} width="80%" />
+
+5. Snap the SFS cable into the cable clip.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cable-clip.webp').default} width="80%" />
+
+6. Secure the 6020 exhaust fan to the housing with 4 M3 $\times$ 30 screws.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-exhaust-fan.webp').default} width="80%" />
+
+7. Connect the power and fan cables and route them through the channels shown.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cables.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cable-slot.webp').default} width="80%" />
+
+8. Secure the cover with 2 M3 $\times$ 12 screws.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cover.webp').default} width="80%" />
+
+9. Cut the hose as shown.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-cut.webp').default} width="80%" />
+
+10. Insert the M5 spring nuts into the extrusion slot. Align them with the holes in the printed bracket and secure the bracket with 2 M5 $\times$ 10 screws.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-t-nuts.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-bracket.webp').default} width="80%" />
+
+11. Feed the hose through the second hole from the right in the exhaust housing and screw it into the printed hose adapter.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-routing.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-hose-connection.webp').default} width="80%" />
+
+12. Secure the housing by passing 2 M3 $\times$ 12 screws through the exhaust housing and the bracket.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-cover-mount.webp').default} width="80%" />
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-bracket-mount.webp').default} width="80%" />
+
+13. Insert the SFS quick-connect button and turn it 90 degrees. Push the PTFE tube all the way through the button and check that it is fully seated in the SFS.
+
+    <ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-sfs-tube.webp').default} width="80%" />
+
+### Check the installation
+
+Compare the hose routing and mounting points with the interior and exterior views. Then verify the wire order against the wiring diagram.
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-interior.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-exterior.webp').default} width="80%" />
+
+<ImageView src={require('@site/docs/accessories-docs/cooling/eco-turbo-kit/img/eco-turbo-kit-wiring.webp').default} width="100%" />

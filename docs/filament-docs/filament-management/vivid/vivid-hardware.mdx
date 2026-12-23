@@ -1,0 +1,91 @@
+---
+sidebar_position: 2
+description: 连接 ViViD 主机，Buffer 和工具头之间的 PTFE 管，并选择 USB 接线顺序。
+---
+
+# BIGTREETECH ViViD 硬件安装
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 连接 PTFE 管
+
+:::warning
+
+管路应顺畅，弯曲半径至少为 60 mm，建议达到 100 mm 或更大。弯折过紧会增大送料阻力，导致换料失败或耗材折断。
+
+:::
+
+1. 取下接头卡扣。将 ViViD 主机上的 T0 至 T3 分别连接到 Buffer 上相同编号的接口。
+2. 将 PTFE 管插到底，装回卡扣，确认每根管子都已固定。
+
+    <ImageView src={require('./img/vivid-ptfe-inlets.webp').default} width="80%" />
+
+    <ImageView src={require('./img/vivid-ptfe-routing.webp').default} width="80%" />
+
+3. 用 PTFE 管连接 Buffer 出口和工具头。务必装回出口处的卡扣，避免管子在反复进退料时脱出。
+
+    <ImageView src={require('./img/vivid-buffer-outlet.webp').default} width="80%" />
+
+### Voron 2.4 安装选项
+
+使用[改装过滤背包](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/STL/Voron2.4)时，可将 Buffer 装在打印腔格栅口，将 ViViD 主机放在机箱顶部，以简化管路布置。
+
+<ImageView src={require('./img/vivid-voron-filter.webp').default} width="80%" />
+
+## 连接上位机
+
+断电后接线。以下两种连接顺序功能相同，按设备摆放位置选择其中一种。两台设备之间使用双头 MX3.0 线。
+
+<Tabs groupId="vivid-usb-order">
+
+    <TabItem value="vivid-first" label="先接 ViViD 主机" default>
+
+        1. 用随附的 USB 线连接上位机 USB 口和 ViViD 主机的 `Input`。
+        2. 用 MX3.0 线连接主机的 `Output` 和 Buffer 的 `Input`。
+
+        <ImageView src={require('./img/vivid-host-to-unit.webp').default} width="80%" />
+
+        <ImageView src={require('./img/vivid-unit-to-buffer.webp').default} width="80%" />
+
+    </TabItem>
+
+    <TabItem value="buffer-first" label="先接 Buffer">
+
+        1. 用随附的 USB 线连接上位机 USB 口和 Buffer 的 `Input`。
+        2. 用 MX3.0 线连接 Buffer 的 `Output` 和主机的 `Input`。
+
+        <ImageView src={require('./img/vivid-host-to-buffer.webp').default} width="80%" />
+
+        <ImageView src={require('./img/vivid-buffer-to-unit.webp').default} width="80%" />
+
+    </TabItem>
+
+</Tabs>
+
+### USB 集线器和磁环
+
+使用 BIGTREETECH Pi V1.2 或 Pi 2 等由 SoC 直接驱动 USB 接口的上位机时，请使用随附的 USB HUB 转接线，改善长距离通信的稳定性。
+
+<ImageView src={require('./img/vivid-hub.webp').default} width="80%" />
+
+若 USB 线从步进电机附近经过，电机工作时可能出现通信中断。可在 USB 线上加装磁环。若干扰来自电机线，建议在靠近主板的一端加装磁环。
+
+<ImageView src={require('./img/vivid-ferrite.webp').default} width="65%" />
+
+<ImageView src={require('./img/vivid-motor-cable.webp').default} width="65%" />
+
+## 接通交流电源
+
+1. 确认接线完成，用标准三孔品字尾电源线连接 ViViD 主机。
+
+    <ImageView src={require('./img/vivid-power.webp').default} width="60%" />
+
+2. 将电源开关拨到 `ON`，即按下标有 `I` 的一侧。
+3. 在尚未配置软件或尚未连接 Klipper 时，指示灯呈浅红色。继续[安装并配置 MMS](./vivid-firmware.mdx)。
+
+    <ImageView src={require('./img/vivid-indicator.webp').default} width="65%" />

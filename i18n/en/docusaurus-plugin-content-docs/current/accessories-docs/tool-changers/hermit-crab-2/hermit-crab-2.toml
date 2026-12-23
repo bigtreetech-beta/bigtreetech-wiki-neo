@@ -1,0 +1,213 @@
+[metadata]
+
+[[block]]
+key = "dd5fea309fb07adc"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 比较 Hermit Crab 2 和 Hermit Crab 2 CAN 的主控，接口，供电和固件支持。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Compare the MCUs, connectors, power requirements, and firmware support of Hermit Crab 2 and Hermit Crab 2 CAN.
+---
+'''
+
+[[block]]
+key = "6a2677723af5a869"
+type = "heading"
+origin = '''
+# Hermit Crab 2 系列
+'''
+translate = '''
+# Hermit Crab 2 Series
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "17e204cc93d60fe6"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{17e204cc93d60fe6-c8ad9805be37d7ac}}
+
+{{17e204cc93d60fe6-9c3aaedc83e362c7}}
+
+{{17e204cc93d60fe6-dba8b0495e3f4eb0}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{17e204cc93d60fe6-c8ad9805be37d7ac}}
+
+{{17e204cc93d60fe6-9c3aaedc83e362c7}}
+
+{{17e204cc93d60fe6-dba8b0495e3f4eb0}}
+
+</div>
+'''
+
+[[block]]
+key = "17e204cc93d60fe6-c8ad9805be37d7ac"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/hermit-crab-2-title.webp').default} width="40%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tool-changers/hermit-crab-2/img/hermit-crab-2-title.webp').default} width="40%" class="right-image" />
+'''
+
+[[block]]
+key = "17e204cc93d60fe6-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "17e204cc93d60fe6-dba8b0495e3f4eb0"
+type = "paragraph"
+origin = '''
+Hermit Crab 2 系列通过一块固定板和多块工具板快速更换打印头。标准版通过线缆连接打印机主板。CAN 版集成 RP2040 和 TMC2209，可通过 USB 或 CAN 连接 Klipper 上位机。
+'''
+translate = '''
+The Hermit Crab 2 series uses one fixed plate and multiple tool plates for quick printhead changes. The standard version connects to the printer mainboard by cable. The CAN version includes an RP2040 and a TMC2209 and connects to the Klipper host over USB or CAN.
+'''
+
+[[block]]
+key = "3a8c7e13cbb63d00"
+type = "heading"
+origin = '''
+## 选择版本
+'''
+translate = '''
+## Choose a version
+'''
+
+[[block]]
+key = "803ff76462afcf6e"
+type = "table"
+origin = '''
+| 项目 | Hermit Crab 2 | Hermit Crab 2 CAN |
+| --- | --- | --- |
+| 固件 | Klipper，Marlin，RRF | Klipper |
+| 材质 | 铝合金 | 铝合金 |
+| 输入电压 | DC 12–24 V | DC 12–24 V |
+| 主控 | 无 | RP2040，双核 ARM Cortex-M0+，133 MHz |
+| 逻辑电压 | — | 3.3 V |
+| 加热棒 HE0 | 最大 3 A | 最大 6 A |
+| 风扇接口 | FAN0 四线，FAN1 和 FAN2 两线 | FAN0 四线，FAN1 和 FAN2 两线 |
+| 风扇接口电流上限 | 0.75 A，峰值 0.9 A | 0.75 A，峰值 0.9 A |
+| 5 V 输出 | 最大 1 A | 最大 1 A |
+| 挤出电机 | E0 | E0，TMC2209，UART 模式 |
+| 板载加速度计 | 无 | LIS2DW |
+| 板载温度转换芯片 | 无 | MAX31865 |
+| 测温接口 | — | 1 路，可选 NTC 100K，PT100 或 PT1000 |
+| 扩展接口 | RGB，I2C，Probe | RGB，I2C，Probe，STOP，USB Type-C，CAN（XT30） |
+'''
+translate = '''
+| Item | Hermit Crab 2 | Hermit Crab 2 CAN |
+| --- | --- | --- |
+| Firmware | Klipper, Marlin, RRF | Klipper |
+| Material | Aluminum alloy | Aluminum alloy |
+| Input voltage | 12–24 V DC | 12–24 V DC |
+| MCU | None | RP2040, dual-core ARM Cortex-M0+, 133 MHz |
+| Logic voltage | — | 3.3 V |
+| Heater cartridge HE0 | 3 A maximum | 6 A maximum |
+| Fan ports | 4-wire FAN0, 2-wire FAN1 and FAN2 | 4-wire FAN0, 2-wire FAN1 and FAN2 |
+| Fan port current limit | 0.75 A, 0.9 A peak | 0.75 A, 0.9 A peak |
+| 5 V output | 1 A maximum | 1 A maximum |
+| Extruder motor | E0 | E0, TMC2209, UART mode |
+| Onboard accelerometer | None | LIS2DW |
+| Onboard temperature converter | None | MAX31865 |
+| Temperature sensor input | — | 1 input for NTC 100K, PT100, or PT1000 |
+| Expansion ports | RGB, I2C, Probe | RGB, I2C, Probe, STOP, USB Type-C, CAN (XT30) |
+'''
+
+[[block]]
+key = "bdb118d88afbacdb"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{bdb118d88afbacdb-6ca129b20ae7ceac}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{bdb118d88afbacdb-6ca129b20ae7ceac}}
+
+:::
+'''
+
+[[block]]
+key = "bdb118d88afbacdb-6ca129b20ae7ceac"
+type = "paragraph"
+origin = '''
+CAN 版加热棒，电机驱动和风扇的总电流必须小于 9 A。标准版加热棒上限为 3 A，不能按 CAN 版的 6 A 选型。
+'''
+translate = '''
+On the CAN version, the combined current of the heater cartridge, motor driver, and fans must stay below 9 A. The standard version has a 3 A heater limit. Do not use the CAN version's 6 A rating to select a heater for the standard version.
+'''
+
+[[block]]
+key = "68d426946f39fd2b"
+type = "paragraph"
+origin = '''
+CAN 版的 5 V 和 12 V 电路带电子保险丝，加热棒和风扇输出带保护电路。使用标准版时，直接按打印机主板配置接口，无需执行 CAN 版的烧录步骤。
+'''
+translate = '''
+The CAN version has electronic fuses on the 5 V and 12 V circuits and protection circuits on the heater and fan outputs. For the standard version, configure the ports on the printer mainboard and skip the CAN firmware flashing steps.
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

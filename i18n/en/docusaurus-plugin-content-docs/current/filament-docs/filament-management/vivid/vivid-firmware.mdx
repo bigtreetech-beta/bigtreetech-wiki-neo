@@ -1,0 +1,287 @@
+---
+sidebar_position: 3
+description: Configure ViViD in Klipper, calibrate all four slots, set up multicolor printing in OrcaSlicer, and troubleshoot filament changes.
+---
+
+# BIGTREETECH ViViD Software Configuration
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+This guide covers MMS 0.1.0496. The source code is available at [bigtreetech/BIGTREETECH_MMS](https://github.com/bigtreetech/BIGTREETECH_MMS). Before you begin, complete the [hardware installation](./vivid-hardware.mdx), stop printing, and back up your printer configuration and custom macros.
+
+## Install or update MMS
+
+- The host requires Python 3. Use Klipper [938300f](https://github.com/Klipper3d/klipper/commit/938300f3c3cc25448c499a3a8ca5b47b7a6d4fa8) or later and enable `[pause_resume]` in the printer configuration.
+- Automatic G-code processing during upload requires Moonraker with the [file processor API](https://github.com/Arksine/moonraker/commit/b8b28bc). Older versions of Moonraker still support regular tool changes and printing files that have already been processed.
+- If your Klipper or KlipperScreen source already includes ViViD, use its existing update procedure to avoid installing ViViD twice.
+
+Connect to the host over SSH and choose the procedure that matches your installation.
+
+<Tabs groupId="vivid-mms-install">
+
+    <TabItem value="install" label="First installation" default>
+
+        ```bash
+        cd ~
+        git clone https://github.com/bigtreetech/BIGTREETECH_MMS.git
+        cd ~/BIGTREETECH_MMS
+        ./install.sh
+        ```
+
+        1. Follow the prompts to select the serial ports for ViViD and the Buffer. If the installer does not detect a device, enter its path manually as described in the next section.
+        2. Select the cutter, entry sensor, purging, and nozzle wiping options that match your hardware.
+        3. To control ViViD from a touchscreen, install the corresponding KlipperScreen component when prompted. Restart the relevant services as prompted.
+
+    </TabItem>
+
+    <TabItem value="update" label="Update an existing installation">
+
+        Run the following commands in the original installation directory.
+
+        ```bash
+        cd ~/BIGTREETECH_MMS
+        git pull origin master
+        ./install.sh -u
+        ```
+
+        The script backs up the old configuration, migrates supported machine settings and slot calibration data, and installs the matching macros. After the update, compare the following items against your backup.
+
+        - Check the serial ports for both devices, sensor pins, motion coordinates, and automatic spool switching settings.
+        - Keep the new `MMS_LOAD_SLOT` macro. It calls the native command to load filament.
+        - If the old configuration still contains `buffer_feed_margin` or `buffer_refill_timeout`, remove these obsolete parameters.
+        - If you previously used `cutter_sensor` to reference a cutter button, open `[mms cut]` and move the button's pin assignment to `cutter_sensor_pin`. Transfer any applicable ADC parameters to the corresponding analog settings, then remove the old `[gcode_button]` definition to avoid assigning the pin twice.
+
+    </TabItem>
+
+</Tabs>
+
+Use `./install.sh -g` to check the version, `-h` for help, `-i` to install, or `-d` to uninstall. The script checks GitHub for updates by default. Use `-z` to skip this check.
+
+## Connect the devices
+
+1. Check `printer.cfg` and all included files to make sure the MMS entry point is loaded only once. Skip this entry if the installer already added it.
+
+    ```klipper_cfg title="printer.cfg"
+    [include bigtreetech-mms/mms/mms.cfg]
+    ```
+
+2. List the serial device paths in the host terminal.
+
+    ```bash
+    ls /dev/serial/by-id/
+    ```
+
+3. Open `config/bigtreetech-mms/mms/mms.cfg`. Copy the full path containing `stm32g0b1xx_vivid` into the `[mcu vivid]` section as the value of `serial`. Copy the full path containing `stm32f042x6_buffer` into the `[mcu buffer]` section as the value of `serial`. Leave the paths unchanged if the installer detected them correctly.
+4. In `[mms]`, configure `entry_sensor`. We recommend installing the sensor about 5–15 mm before the extruder gears. Uncomment the setting and enter the actual pin. If an existing `[filament_switch_sensor entry_sensor]` section uses the same pin, avoid assigning it twice. Leave the setting commented out if no sensor is installed.
+5. Save the configuration and restart Klipper. Run `MMS_STATUS` in the console to verify that both devices are connected. If you see `unable to connect MCU`, check the USB cable and serial path for the device named in the error.
+
+## Set toolhead and filament change positions
+
+All files below are relative to `config/bigtreetech-mms/`. Home the printer first. Use Mainsail or KlipperScreen to jog the toolhead in small increments and record the actual `(X, Y)` coordinates.
+
+:::warning
+
+Do not copy the example coordinates directly to another printer. Check the entire travel path for collisions with the frame, cutter, or printed part. Do not run an automatic filament change until you have verified the coordinates.
+
+:::
+
+### Cutter
+
+Open `base/mms-cut.cfg`. In `[mms cut]`, set `enable` to `1` if a cutter is installed or `0` if it is not.
+
+1. Enter the position just before the cutter contacts the trigger mechanism in `cutter_init_point`.
+2. Enter the position where the cutter finishes the cut in `cutter_final_point`. Filametrix typically moves along the X axis and A4T along the Y axis.
+3. Save the configuration and restart Klipper. After homing and checking that the path is clear, run `MMS_CUTTER_TEST`. Verify that the cutter cuts the filament and returns to its starting position.
+
+### Purging and nozzle wiping
+
+Open `base/mms-purge.cfg`. In each of the `[mms purge]` and `[mms brush]` sections, use `enable` to turn the corresponding function on (`1`) or off (`0`).
+
+| Section | Parameter | Setting |
+| --- | --- | --- |
+| `[mms purge]` | `tray_point` | Set a parking point above the waste bin, outside the normal print area but within the toolhead's reach. Filament changes still use this position when purging is disabled |
+| `[mms purge]` | `axis_first` | Choose whether to move X first, Y first, or both axes together to clear the cutter on your machine |
+| `[mms purge]` | `orphan_filament_length` | Set the length of residual filament to purge after cutting, in mm |
+| `[mms purge]` | `purge_modifier` | Set the purge volume multiplier |
+| `[mms purge]` | `eject_point` | Set the ejection position after purging only if the printer has an ejection mechanism |
+| `[mms brush]` | `wipe_points` | Enter the nozzle wiping coordinates on the brush in travel order |
+| `[mms brush]` | `wipe_times` | Set the number of back-and-forth wiping cycles |
+
+### Print and pause macros
+
+In your existing `PRINT_START` macro, call `MMS_CHECK_START` before heating, moving, or resetting the print state. If the check fails, resolve the unfinished task reported in the console first.
+
+If you have customized `PAUSE` and `RESUME`, check that they do not repeat the retraction, compensation, or cleaning steps that MMS performs. To turn off the nozzle heater when a pause times out and reheat on resume, add `MMS_PAUSE_COOL` to the pause branch of your existing `[idle_timeout]` section. See the [pause recovery and cutter protection examples](https://github.com/bigtreetech/BIGTREETECH_MMS/blob/master/docs/zh/mms_config.md). Keep only one definition of each section.
+
+## Initial loading and calibration
+
+### Preload filament
+
+<Tabs groupId="vivid-preload">
+
+    <TabItem value="mainsail" label="Mainsail" default>
+
+        Expand **MMS PRELOAD** in the macro panel, enter the slot number (0 to 3) in **SLOT_NUM**, and click **SEND**. You can also run `MMS_PRELOAD SLOT_NUM=0` in the console to preload the first slot.
+
+        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-preload-macro.webp').default} width="65%" />
+
+    </TabItem>
+
+    <TabItem value="klipperscreen" label="KlipperScreen">
+
+        On the ViViD screen, select the target slot and tap **Pre-Load**. If ViViD is missing, check that the matching KlipperScreen component is installed and restart the service.
+
+    </TabItem>
+
+</Tabs>
+
+Wait for the selector motor to align and the feed mechanism to start. Straighten the filament and insert it vertically into the corresponding inlet. Once the filament triggers the Gate sensor on the Buffer, it retracts slightly to the standby position. Preload the remaining slots one at a time.
+
+For automatic loading, open `base/mms-motion.cfg` and check the `[mms autoload]` section's `enable` setting. In `hardware/mms-slot.cfg`, check `autoload_enable` for the corresponding slot. Set both values to `1`. Gently insert the filament until it triggers the inlet switch. Wait for the motor to align before feeding it farther so it does not slip out sideways.
+
+### Calibrate the feed distance
+
+1. Make sure the printer is idle, all four slots are preloaded, and no residual filament is blocking the tubes.
+2. Run `MMS_BOWDEN_CALIBRATION` in the console. MMS measures the distance from Gate to Entry for each slot. If Entry is not configured, it uses Outlet instead.
+3. Wait for `mms bowden calibration finish` in the console and check the measurements for each slot. MMS skips slots that are not ready. It saves successful measurements per slot and keeps the previous values for slots where calibration failed. Clear any jams or fix sensor faults, then recalibrate.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-calibration.webp').default} width="75%" />
+
+### Test loading and unloading
+
+The examples below use slot 0. First, make sure the toolhead is homed and you have verified the cutter and parking position. Before extruding, heat the nozzle to a suitable temperature for the filament.
+
+| Action | Console command | KlipperScreen for ViViD |
+| --- | --- | --- |
+| Select and grip the filament without loading it | `MMS_SELECT_SLOT SLOT_NUM=0` | Select |
+| Feed the filament to the extruder | `MMS_LOAD_SLOT SLOT_NUM=0` | Load |
+| Retract the current filament to just before Gate and release the selector | `MMS_EJECT_SLOT` | Eject |
+| Unload the filament from the slot to change the spool | `MMS_POP_SLOT SLOT_NUM=0` | Use the console |
+| Manually feed 10 mm forward. Use a negative distance to reverse | `MMS_MOVE_SLOT SLOT_NUM=0 DISTANCE=10` | Use the console |
+
+Older interfaces may show **Extruder** and **Buffer**. If your buttons differ from those in the table, use the console commands. After testing one slot, use `T0` through `T3` to test the full filament change sequence.
+
+## Runout detection and automatic spool switching
+
+The `mms.cfg` file supplied with MMS 0.1.0496 sets both runout detection and automatic spool switching to `0` (off). Check both values after upgrading. To disable a feature, set it to `0`. Do not delete or comment out the setting.
+
+1. Open `mms/mms.cfg` and set the following two options in the existing `[mms]` section. To pause on runout without switching spools, leave the second option at `0`.
+
+    ```klipper_cfg
+    filament_detection_enable: 1
+    endless_spool_enable: 1
+    ```
+
+2. For automatic spool switching, open `base/mms-purge.cfg` and check the `[mms purge]` section. Then open `base/mms-motion.cfg` and check the `[mms swap]` section. Both sections must have `enable: 1`.
+3. In `hardware/mms-slot.cfg`, set `endless_with_slot` for each slot. The default sequence is 0 → 1 → 2 → 3 → 0. For example, setting slot 0 to `endless_with_slot: 1` makes slot 1 its backup. Preload backup filament compatible with the current print settings.
+4. Save the configuration and restart Klipper. If printing pauses after runout, check the message, clear any filament left in the indicated path, and replenish the filament before resuming.
+
+## Multicolor printing in OrcaSlicer
+
+1. Clear **Enable filament ramming** in the slicer to avoid repeating the MMS tip forming sequence and causing clogs.
+
+    <ImageView src={require('./img/vivid-ramming-en.webp').default} width="80%" />
+
+2. Add multiple filaments to enable multimaterial printing. Avoid materials with very different printing temperatures. The lower-temperature material may melt prematurely in the heat break.
+
+    <ImageView src={require('./img/vivid-multi-material-en.webp').default} width="60%" />
+
+3. Enable the wipe tower (**Prime tower**) to reduce color contamination and oozing after color changes.
+
+    <ImageView src={require('./img/vivid-wipe-tower-en.webp').default} width="70%" />
+
+4. If the model is still a single part, choose **Split** followed by **To Parts** to separate the parts while preserving their relative positions.
+
+    <ImageView src={require('./img/vivid-split-en.webp').default} width="80%" />
+
+5. Under **Process**, open the **Objects** tab and assign a filament to each part. Check that the filament order matches the slot mapping.
+
+    <ImageView src={require('./img/vivid-assign-en.webp').default} width="70%" />
+
+6. Check the sliced preview. Adjust the flushing volume based on the color change results and any external purging mechanism. Slice again after making changes, then upload the G-code for a test print.
+
+    <ImageView src={require('./img/vivid-flush-en.webp').default} width="80%" />
+
+## Troubleshooting
+
+### Check sensor states
+
+Run `MMS_STATUS` or `MMS_INFO` in the console. A value of `1` means selected or triggered. A value of `0` means unselected or inactive.
+
+<ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-sensor-status.webp').default} width="90%" />
+
+| Field | What to check |
+| --- | --- |
+| `selector` | Whether the selector is gripping the filament in this slot |
+| `inlet` | Whether filament is present at the main unit's inlet |
+| `gate` | Whether filament has triggered the Buffer inlet switch |
+| `outlet` | Whether the Buffer outlet switch is triggered |
+| `entry` | Whether filament has reached the extruder inlet. This field appears only when the sensor is configured |
+
+### Loading or unloading fails
+
+- **Filament grinding during feeding**. Check for kinks in the PTFE tubes and resistance at the fittings. If the path is clear, open `base/mms-motion.cfg` and gradually reduce the values in the `[mms delivery]` section for `speed_drive` and `accel_drive`.
+- **The extruder fails to grip the filament (Charge)**. Check that the filament passes freely through the Entry sensor and does not catch on a ledge between the tube and the extruder gears.
+- **Unloading fails (Eject)**. If the status still shows `entry=1`, check that the cutter has cut the filament and returned to its starting position. Check for residual filament pressing on the sensor.
+- **Layer shifts after a color change**. Check whether the cutting or parking path exceeds the travel limits or collides with the printer frame. Check for skipped teeth on the XY belts, overheated motors, or missed steps. Sensorless homing is not recommended with a toolhead cutter.
+
+### Unable to resume after a pause
+
+After clearing the fault, run `RESUME` as prompted in the console. Homing again or releasing the motors invalidates the original return position. To abandon a manual task, use `CLEAR_PAUSE`. To end a print job, use `CANCEL_PRINT`.
+
+:::warning
+
+If the cutter has not returned, do not home, level the bed, park the toolhead, or wipe the nozzle. Canceling the task does not clear the pending cutter return. Inspect the mechanism and verify that the XYZ position is still reliable. You can then run `MMS_SIMPLE_CUT` while the printer is idle to complete the return. If the position is unreliable, follow the service procedure for your printer to confirm that the toolhead is safely clear of the cutter mechanism before restarting Klipper and homing.
+
+:::
+
+### Filament drying will not start
+
+Check whether a bed fan macro overrides `SET_HEATER_TEMPERATURE` and handles only the nozzle and heated bed. If you use `rename_existing: _SET_HEATER_TEMPERATURE`, make sure the macro forwards requests for other heaters to the original command, `_SET_HEATER_TEMPERATURE HEATER={HEATER} TARGET={TARGET}`. Keep the existing temperature parameters and bed fan logic.
+
+## Update the main unit and Buffer firmware
+
+Both ViViD and the Buffer come with Katapult installed. You do not need to reflash the devices just to update MMS. Flash only while the printer is idle and the power supply is stable. Do not turn off the power or unplug USB during flashing.
+
+1. On the host, open the MMS directory and run the official flashing script.
+
+    ```bash
+    cd ~/BIGTREETECH_MMS
+    ./flash.sh
+    ```
+
+2. Select the target device by checking its serial path for `vivid` or `buffer`. The script verifies the firmware contents and flashes the corresponding factory firmware by default. To update the other device, run the script again and verify the device ID.
+3. After flashing, restart Klipper and check that both MCUs are connected.
+
+To use firmware you compiled yourself, run `./flash.sh -f ~/klipper/out/klipper.bin` from the same directory. Custom builds may omit factory features such as the status LED indication when the host is disconnected.
+
+<Tabs groupId="vivid-mcu">
+
+    <TabItem value="vivid" label="ViViD" default>
+
+        The main unit uses an STM32G0B1.
+
+        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-main-mcu.webp').default} width="85%" />
+
+    </TabItem>
+
+    <TabItem value="buffer" label="Buffer">
+
+        The Buffer uses an STM32F042. Flash space is limited. Disable the features shown in the image so the firmware fits in the available space.
+
+        <ImageView src={require('@site/docs/filament-docs/filament-management/vivid/img/vivid-buffer-mcu.webp').default} width="85%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Customize filament changes
+
+Use `custom_before` and `custom_after` in the relevant module to specify macros to run before and after an action. For example, if the `[mms charge]` section contains `custom_before: MMS_CHARGE_CUSTOM_BEFORE`, you must also define the named macro. Verify the macro's travel range separately first. Do not trigger another filament change or resume printing from inside the macro.
+
+If you use a Blobifier to collect purge waste, see the [Blobifier configuration example](https://github.com/bigtreetech/BIGTREETECH_ViViD/tree/master/examples/blobifier). Older versions of MMS did not integrate Spoolman. After upgrading, check which spool management features your version supports.

@@ -1,0 +1,477 @@
+[metadata]
+
+[[block]]
+key = "ee4cd2217f6f41d0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: 查看 MMB Cubic V1.0 引脚，选择风扇电压并连接加热器，温度传感器和探针。
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Check the MMB Cubic V1.0 pinout, select fan voltages, and connect heaters, temperature sensors, and a probe.
+---
+'''
+
+[[block]]
+key = "2c93bdf7b4123dfe"
+type = "heading"
+origin = '''
+# MMB Cubic V1.0 硬件安装
+'''
+translate = '''
+# MMB Cubic V1.0 Hardware Installation
+'''
+
+[[block]]
+key = "3f9e2a34cd9fa7dd"
+type = "heading"
+origin = '''
+## 外形尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "96322924c242633d"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{96322924c242633d-c53f22797a673eb0}}
+
+:::
+'''
+translate = '''
+:::info[STEP model]
+
+{{96322924c242633d-c53f22797a673eb0}}
+
+:::
+'''
+
+[[block]]
+key = "96322924c242633d-c53f22797a673eb0"
+type = "paragraph"
+origin = '''
+[MMB Cubic V1.0](<https://github.com/bigtreetech/MMB-Cubic/blob/master/3D/MMB%20Cubic%20V1.0.step>)
+'''
+translate = '''
+[MMB Cubic V1.0](<https://github.com/bigtreetech/MMB-Cubic/blob/master/3D/MMB%20Cubic%20V1.0.step>)
+'''
+
+[[block]]
+key = "1a91f267c4758862"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-dimensions.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-dimensions.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "e93fb7f8f74b7c81"
+type = "heading"
+origin = '''
+## 接口和引脚
+'''
+translate = '''
+## Connectors and pinout
+'''
+
+[[block]]
+key = "3438aa70be3e8953"
+type = "paragraph"
+origin = '''
+断开外部电源和 USB 后再接线或更换跳帽。按图核对 DCIN 正负极。
+'''
+translate = '''
+Disconnect external power and USB before wiring or changing jumpers. Check the DCIN polarity against the diagram.
+'''
+
+[[block]]
+key = "3bb8242238e4c7be"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-interfaces.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-interfaces.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "e4b26cc5830fb155"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-pinout.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-pinout.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "6522c5cce1a641ce"
+type = "heading"
+origin = '''
+## USB 供电
+'''
+translate = '''
+## USB power
+'''
+
+[[block]]
+key = "24b54baa7b8c2bcb"
+type = "paragraph"
+origin = '''
+仅通过 USB 给控制电路供电时，短接 `USB_5V`。接入 USB 后，3.3 V 指示灯亮起。改用外部电源前先断电并取下跳帽。
+'''
+translate = '''
+Fit the `USB_5V` jumper when powering the control circuit from USB alone. The 3.3 V LED lights up when you connect USB. Turn off the power and remove the jumper before switching to an external supply.
+'''
+
+[[block]]
+key = "67d76483098103da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-usb-power.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-usb-power.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "f8e5e2680a04bcfd"
+type = "heading"
+origin = '''
+## 加热棒和热床
+'''
+translate = '''
+## Heater cartridge and heated bed
+'''
+
+[[block]]
+key = "a75f5d0b203d2ab8"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{a75f5d0b203d2ab8-14aaf6b70683e906}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{a75f5d0b203d2ab8-14aaf6b70683e906}}
+
+:::
+'''
+
+[[block]]
+key = "a75f5d0b203d2ab8-14aaf6b70683e906"
+type = "paragraph"
+origin = '''
+`HE` 和 `VBED` 均直接使用 DCIN 电压。36 V 供电时不得连接 24 V 负载。断电接线，温度传感器安装和读数检查完成前请勿加热。
+'''
+translate = '''
+Both `HE` and `VBED` use the DCIN voltage directly. Do not connect 24 V loads to a board powered at 36 V. Disconnect power before wiring. Keep the heaters off until you have installed the temperature sensors and verified their readings.
+'''
+
+[[block]]
+key = "beb13f9d44e070d5"
+type = "list"
+composite = true
+origin = '''
+{{beb13f9d44e070d5-368d70884e8c9884}}
+
+{{beb13f9d44e070d5-e8eea51de613898d}}
+'''
+translate = '''
+{{beb13f9d44e070d5-368d70884e8c9884}}
+
+{{beb13f9d44e070d5-e8eea51de613898d}}
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-368d70884e8c9884"
+type = "listItem"
+composite = true
+origin = '''
+- {{beb13f9d44e070d5-368d70884e8c9884-c8bacd5093db5d5e}}
+
+    {{beb13f9d44e070d5-368d70884e8c9884-689cb877892e4151}}
+'''
+translate = '''
+- {{beb13f9d44e070d5-368d70884e8c9884-c8bacd5093db5d5e}}
+
+    {{beb13f9d44e070d5-368d70884e8c9884-689cb877892e4151}}
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-368d70884e8c9884-c8bacd5093db5d5e"
+type = "paragraph"
+origin = '''
+加热棒接 `HE`，控制引脚为 `gpio11`。24 V 时按 5 A，120 W 选型。
+'''
+translate = '''
+Connect the heater cartridge to `HE`. The control pin is `gpio11`. For a 24 V supply, use the 5 A, 120 W rating when selecting the heater.
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-368d70884e8c9884-689cb877892e4151"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-heater.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-heater.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-e8eea51de613898d"
+type = "listItem"
+composite = true
+origin = '''
+- {{beb13f9d44e070d5-e8eea51de613898d-3a217a169dfdecc9}}
+
+    {{beb13f9d44e070d5-e8eea51de613898d-9d806f8d8830deb0}}
+'''
+translate = '''
+- {{beb13f9d44e070d5-e8eea51de613898d-3a217a169dfdecc9}}
+
+    {{beb13f9d44e070d5-e8eea51de613898d-9d806f8d8830deb0}}
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-e8eea51de613898d-3a217a169dfdecc9"
+type = "paragraph"
+origin = '''
+热床接 `VBED`，控制引脚为 `gpio10`，最大电流 10 A。
+'''
+translate = '''
+Connect the heated bed to `VBED`. The control pin is `gpio10`. The maximum current is 10 A.
+'''
+
+[[block]]
+key = "beb13f9d44e070d5-e8eea51de613898d-9d806f8d8830deb0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-bed.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-bed.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "cf1f7136654c383e"
+type = "heading"
+origin = '''
+## 温度传感器
+'''
+translate = '''
+## Temperature sensors
+'''
+
+[[block]]
+key = "94744f26fe1ca3c5"
+type = "paragraph"
+origin = '''
+TH0，TH1 和 TH2 分别对应 `gpio26`，`gpio27` 和 `gpio28`。默认接 NTC 100K。用 PT1000 时，在图中红框标示的对应位置加装 4.12 $\mathrm{k}\Omega$ 电阻，并在 Klipper 中选择匹配的传感器类型。
+'''
+translate = '''
+TH0, TH1, and TH2 correspond to `gpio26`, `gpio27`, and `gpio28`, respectively. The default sensor is an NTC 100K. For a PT1000, install a 4.12 $\mathrm{k}\Omega$ resistor at the corresponding position outlined in red and select the matching sensor type in Klipper.
+'''
+
+[[block]]
+key = "f1a0a86a7cd83477"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-thermistors.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-thermistors.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "412c6572ef7e334c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-pt1000-resistors.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-pt1000-resistors.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "8a33e14f39f7ba2a"
+type = "heading"
+origin = '''
+## 风扇电压
+'''
+translate = '''
+## Fan voltage
+'''
+
+[[block]]
+key = "a1c720c2c8ff10f8"
+type = "paragraph"
+origin = '''
+每路风扇通过独立跳帽选择电压。按图示方向，左侧为 5 V，中间为 12 V，右侧为 DCIN。
+'''
+translate = '''
+Each fan port has its own voltage jumper. With the board oriented as shown, the left position selects 5 V, the center 12 V, and the right DCIN.
+'''
+
+[[block]]
+key = "a24f48753788abe7"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{a24f48753788abe7-01bedf8962aa970b}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{a24f48753788abe7-01bedf8962aa970b}}
+
+:::
+'''
+
+[[block]]
+key = "a24f48753788abe7-01bedf8962aa970b"
+type = "paragraph"
+origin = '''
+DCIN 档的输出电压与主板输入电压相同。主板以 36 V 供电时，DCIN 档输出 36 V，不能接 24 V 风扇。请先断电，核对风扇额定电压后再设置跳帽，选错电压可能烧毁风扇。
+'''
+translate = '''
+The DCIN setting supplies the same voltage as the board input. With a 36 V supply, the DCIN setting delivers 36 V. Do not connect a 24 V fan to this output. Disconnect power and check the fan's rated voltage before setting the jumper. The wrong voltage can burn out the fan.
+'''
+
+[[block]]
+key = "3390fa15812b0284"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-fan-voltage.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-fan-voltage.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "e2cf3f4a7254dabe"
+type = "table"
+origin = '''
+| 接口 | Klipper 引脚 |
+| --- | --- |
+| FAN0 | `Cubic:gpio8` |
+| FAN1 | `Cubic:gpio7` |
+| FAN2 | `Cubic:gpio6` |
+'''
+translate = '''
+| Port | Klipper pin |
+| --- | --- |
+| FAN0 | `Cubic:gpio8` |
+| FAN1 | `Cubic:gpio7` |
+| FAN2 | `Cubic:gpio6` |
+'''
+
+[[block]]
+key = "99c04563df79b095"
+type = "paragraph"
+origin = '''
+三路按合计 1 A，峰值 1.5 A 选型。24 V 时单路可达 1 A，三路不能同时按每路 1 A 使用。使用 5 V 或 12 V 时，三路合计也不得超过 1.5 A 的峰值限制。
+'''
+translate = '''
+Size the fans for a combined current of 1 A across all three ports, with a peak of 1.5 A. At 24 V, one port can supply up to 1 A. Do not draw 1 A from all three ports simultaneously. At 5 V or 12 V, the combined peak current must also stay within 1.5 A.
+'''
+
+[[block]]
+key = "d2ab8016438f056d"
+type = "heading"
+origin = '''
+## CAN 总线
+'''
+translate = '''
+## CAN bus
+'''
+
+[[block]]
+key = "4605b2d62c05bf8b"
+type = "paragraph"
+origin = '''
+将 CANH 与 CANH 相连，CANL 与 CANL 相连。仅当板子位于总线一端时短接 `CAN-120R`，整条总线只在两端各接一个 120 $\Omega$ 终端电阻。
+'''
+translate = '''
+Connect CANH to CANH and CANL to CANL. Fit the `CAN-120R` jumper only when the board is at one end of the bus. Install one 120 $\Omega$ termination resistor at each end and nowhere else on the bus.
+'''
+
+[[block]]
+key = "909519c3726ddb32"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-can.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-can.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "8c9a26eafa650869"
+type = "heading"
+origin = '''
+## RGB 和探针
+'''
+translate = '''
+## RGB and probe
+'''
+
+[[block]]
+key = "2c8bad7f8d8e3d34"
+type = "paragraph"
+origin = '''
+RGB 的信号引脚为 `gpio9`。按图核对 5 V，信号和 GND。
+'''
+translate = '''
+The RGB signal pin is `gpio9`. Verify the 5 V, signal, and GND connections against the diagram.
+'''
+
+[[block]]
+key = "b3de9aaf3820b2db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-rgb.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-rgb.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "0abc1285a9bd9514"
+type = "paragraph"
+origin = '''
+探针接口的舵机控制引脚为 `gpio13`，检测引脚为 `gpio12`。
+'''
+translate = '''
+The probe port uses `gpio13` for servo control and `gpio12` for the sensor input.
+'''
+
+[[block]]
+key = "3ef060666be69b8a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mmb-cubic-probe.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/mmb-series/mmb-cubic/img/mmb-cubic-probe.webp').default} width="80%" />
+'''
