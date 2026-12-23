@@ -1,0 +1,184 @@
+---
+sidebar_position: 1
+description: Install Panda Cooler A1, connect it to your printer, and configure the fan and nozzle lighting.
+---
+
+# Panda Cooler A1
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-title.webp').default} width="42%" class="right-image" />
+
+## Overview
+
+Panda Cooler A1 cools the extruder motor on the Bambu Lab A1 and A1 mini and can lower its temperature by 15–25 $^\circ\mathrm{C}$. Once paired with the printer, the fan starts when printing begins and stops when the printer is idle. The nozzle light can follow the fan lighting or stay white.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Housing | ABS |
+| Microcontroller | ESP32-C3-MINI-1-H4 |
+| Input voltage | 24 V DC |
+| Logic voltage | 3.3 V |
+| Maximum rated output current | 0.25 A |
+
+## Installation
+
+Check the parts against the diagram. Turn off the printer and let the nozzle cool before starting.
+
+<ImageView src={require('./img/panda-cooler-a1-parts.webp').default} width="85%" />
+
+### Install the Nozzle Light and Fan
+
+1. Stick the adhesive spacers over the two holes on the back of the nozzle light board, on the side without LEDs.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-spacers.webp').default} width="45%" />
+
+2. Remove the four screws securing the fan underneath the toolhead.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-remove-screws.webp').default} width="90%" />
+
+3. Face the LEDs toward the bed. Secure the board with M1.7 $\times$ 8 and M1.7 $\times$ 10 self-tapping screws in the positions shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-nozzle-light.webp').default} width="90%" />
+
+4. Clip the RGB fan module onto the bracket on the left side of the extruder.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-fan.webp').default} width="70%" />
+
+### Install and Wire the Controller
+
+1. Separate the housing from the controller board. Clip the board into the two slots on top of the toolhead.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-controller-open.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-controller-fit.webp').default} width="90%" />
+
+2. Insert the power connector into the USB port shown. Make sure all four pins are fully seated.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-power-pins.webp').default} width="90%" />
+
+3. Secure the housing to the base with M2.6 $\times$ 8 self-tapping screws.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-housing.webp').default} width="90%" />
+
+4. Secure the original Type-C cable with M2 $\times$ 25 self-tapping screws.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-clamp.webp').default} width="45%" />
+
+5. Plug the fan power cable into either of the two-pin ports shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-fan-power.webp').default} width="70%" />
+
+6. Check the connector positions, then plug the fan RGB cable into the matching three-pin port at the rear. Leave the nozzle light disconnected for now.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-fan-rgb.webp').default} width="70%" />
+
+7. Route the nozzle light cable through the channel in the cable cover.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-wire-guide.webp').default} width="70%" />
+
+8. Clip the cable cover onto the right bracket, then plug in the nozzle light.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-cooler-a1/img/panda-cooler-a1-guide-cover.webp').default} width="70%" />
+
+## First Connection {/* #first-connection */}
+
+After first power-up or a factory reset, a blue chasing light means the device is not bound to a printer.
+
+### Connect to Wi-Fi {/* #wifi-connect */}
+
+1. Connect your phone or computer to the `Panda_Cooler_A1_XXXXXXXXXX` hotspot. The default password is `987654321`.
+
+2. If the web UI does not open automatically, enter `http://192.168.254.1` in your browser.
+
+3. Select the interface language. The default is English. Click Next, wait for the scan to finish, and select the Wi-Fi network used by your printer.
+
+    <ImageView src={require('./img/panda-cooler-a1-language.webp').default} width="45%" />
+
+4. Enter the Wi-Fi password and click Connect. If the connection fails, check the network and password and try again. Once connected, select Bind Printer or cancel to stay on the Wi-Fi page.
+
+    <ImageView src={require('./img/panda-cooler-a1-connected.webp').default} width="90%" />
+
+### Bind the Printer {/* #printer-bind */}
+
+1. On the Printer page, scan for printers on the same local network and select yours. Check the automatically filled serial number and IP address.
+
+    <ImageView src={require('./img/panda-cooler-a1-printer.webp').default} width="45%" />
+
+2. Find the access code in the printer's network or LAN settings. The menu location varies by printer model and firmware version.
+
+3. Enter the access code in the web UI and click Bind.
+
+### Reopen the Web UI
+
+Find the device IP address on the Wi-Fi page. On the same network, open that address or `http://PandaCooler.local`. If you change the hostname, click Set Hostname and use the new name followed by `.local`.
+
+<ImageView src={require('./img/panda-cooler-a1-wifi.webp').default} width="45%" />
+
+On the AP page, you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router use the same subnet, change the hotspot to a different subnet. The device restarts when you confirm.
+
+## Lighting Controls
+
+Open the control panel, turn on the RGB lights, select an effect, and adjust the brightness. Brightness and speed both default to 50%. Some effects do not support speed adjustments or custom colors.
+
+<ImageView src={require('./img/panda-cooler-a1-control.webp').default} width="45%" />
+
+Enable Follow Printer Light to switch the RGB lights along with the printer light while the printer is bound and connected.
+
+Enable the warning override to flash red instead of the current effect when the printer reports an error. This requires a bound printer, a working network connection, and the RGB lights switched on.
+
+Choose Static, Breathing, Strobing, Wave, Marquee, Color Cycle, Rainbow, Warning Hot, or H2D Style. Color Cycle and Rainbow have fixed colors. Static has no speed setting.
+
+<ImageView src={require('./img/panda-cooler-a1-effects.webp').default} width="45%" />
+
+### High Temperature Warning
+
+The effect changes with printer temperature. Choose static or flashing lighting separately for the safe and hot states.
+
+<ImageView src={require('./img/panda-cooler-a1-temperature.webp').default} width="45%" />
+
+### H2D Style
+
+The lighting follows print status and progress. Click the help icon next to a color for details. Brightness is adjustable, but speed is fixed.
+
+<ImageView src={require('./img/panda-cooler-a1-progress.webp').default} width="45%" />
+
+### Nozzle Light
+
+Choose Follow Fan Light or Always White.
+
+<ImageView src={require('./img/panda-cooler-a1-nozzle-mode.webp').default} width="45%" />
+
+### Customize Colors
+
+Select Static and click the color field. Choose a preset or click a custom swatch to open the color picker. Select a color and confirm.
+
+<ImageView src={require('./img/panda-cooler-a1-preset.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-cooler-a1-picker.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-cooler-a1-custom.webp').default} width="45%" />
+
+## Firmware Updates and Reset
+
+1. Check the current firmware version on the Settings page. Open the desired version below, select the `.bin` file, and click Download raw file.
+
+    <ImageView src={require('./img/panda-cooler-a1-settings.webp').default} width="45%" />
+
+2. Select the downloaded `.bin` file on the Settings page. Wait for the update to finish. The device restarts automatically.
+
+    <ImageView src={require('./img/panda-cooler-a1-updating.webp').default} width="45%" />
+
+To reset the device, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect to Wi-Fi and bind the printer again.
+
+| Version | Changes |
+| --- | --- |
+| [V1.0.0](https://github.com/bigtreetech/PandaCoolerA1/tree/master/Firmware/v1.0.0) | Initial factory firmware. |
+
+## Technical Support
+
+Report issues or request features at [bigtreetech/PandaCoolerA1](https://github.com/bigtreetech/PandaCoolerA1/issues).

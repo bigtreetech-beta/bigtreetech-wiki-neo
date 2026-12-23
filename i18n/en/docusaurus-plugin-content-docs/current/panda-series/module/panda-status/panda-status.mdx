@@ -1,0 +1,346 @@
+---
+sidebar_position: 1
+description: Install the Panda Status light strip, bind your printer, and configure audio and printer status lighting.
+---
+
+# Panda Status
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## Overview
+
+Panda Status connects to your printer over Wi-Fi and displays print progress and status on an LED strip. Its built-in microphone lets the lights respond to sound levels. The board supports WS2812 series strips and has a firmware programming header.
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Microcontroller | ESP32-C3-MINI |
+| Board dimensions | 50 mm $\times$ 25 mm |
+| Type-C input | 5 V / 3 A |
+| Logic voltage | 3.3 V |
+| RGB output | PH2.0, 3 pins, 5 V / 1.5 A (peak) |
+| Standby | 5 V, 90 mA, 0.45 W |
+| Peak operation | 5 V, 540 mA, 2.73 W |
+
+## Installation
+
+Download and print the controller enclosure for your installation from [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/tree/master/Print_Files) or [MakerWorld](https://makerworld.com/en/models/1650182-panda-status-upper-shell#profileId-1744587).
+
+:::warning
+
+Move the bed into position first. Raise it for the P1S and for hidden wiring on P/X printers, or move it forward on the A1. Let the bed cool and disconnect power before disassembly and wiring.
+
+:::
+
+<Tabs groupId="panda-status-wiring">
+
+    <TabItem value="p1s" label="P1S" default>
+
+        1. Fit the board into the printed enclosure and snap the back cover shut.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-board.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case-fit.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case-cover.webp').default} width="90%" />
+
+        2. Remove the silicone plug from the filament tube opening. Feed the Type-C connector through the opening and plug it into the board.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-plug.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-cable.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-usb.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-connect.webp').default} width="90%" />
+
+        3. Compress the spring clip on the enclosure, push it into the printer until it engages, and slide it fully to the right. Connect the strip cable.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-spring.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-mount.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-lock.webp').default} width="90%" />
+
+        4. Secure the power cable and refit the plug. Leave the end where the cable passes through partially open.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-plug-fit.webp').default} width="90%" />
+
+        5. Follow the cable route shown and secure the strip cable at intervals with the supplied acetate tape.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-lead.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-route.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-tape.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-top.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-side.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-guide.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-bed.webp').default} width="90%" />
+
+        6. Clean the mounting area on the front of the bed with an alcohol wipe, then dry it with a clean cloth.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-clean.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-dry.webp').default} width="90%" />
+
+        7. Plug in the light strip, peel off the adhesive liner, and press the strip firmly against the front of the bed.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-strip.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-strip-cable.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-liner.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-align.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-attach.webp').default} width="90%" />
+
+        8. Route the cable under the bed as shown.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-underside.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        1. Fit the board into the printed enclosure and snap the back cover shut.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-case.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-board.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-cover.webp').default} width="70%" />
+
+        2. Cut a piece of the longer strip of double-sided tape, apply it to the back of the enclosure, and attach the enclosure to the rear of the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-tape.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-position.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-mount.webp').default} width="70%" />
+
+        3. Clean the mounting area on the front of the bed with an alcohol wipe, then dry it with a clean cloth.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-clean.webp').default} width="70%" />
+
+        4. Connect the strip cable, peel off the liner, and press the strip firmly against the front of the bed.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-strip.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-align.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-attach.webp').default} width="70%" />
+
+        5. Use acetate tape to secure the cable underneath the bed as shown.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-wire.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-tape-wire.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-fix.webp').default} width="70%" />
+
+        6. Connect the strip cable and Type-C power cable to the board.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-connect.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="px-hidden" label="P/X Series Hidden Wiring">
+
+        This method requires removing the rear panel and cable cover. Check that power is disconnected before proceeding.
+
+        1. Fit the board into the printed enclosure, close the back cover, and apply the supplied double-sided tape to the back.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-case.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-board.webp').default} width="45%" />
+
+        2. Remove the rear panel. Attach the enclosure to the waste chute as shown, with the Type-C port facing up.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-mount.webp').default} width="45%" />
+
+        3. Clean the front of the bed with an alcohol wipe. Dry it with a cloth and press the strip into place.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-clean.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-dry.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-attach.webp').default} width="90%" />
+
+        4. Route the control cable under the bed as shown, connect it to the strip, and secure it with acetate tape.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-wire.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-tape.webp').default} width="90%" />
+
+        5. Tape the control cable to the bed wiring harness, secure it in the clip shown, and connect it to the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-bundle.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-clip.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-connect.webp').default} width="45%" />
+
+        6. Remove the screw shown and open the cable cover.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-screw.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-cover.webp').default} width="90%" />
+
+        7. Feed the Type-C cable into the printer and connect it to the board. Secure it with acetate tape, fit it into the channel in the cable cover, and reinstall the cover.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-power.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-supply.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-usb.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-route.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-slot.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-wire-cover.webp').default} width="90%" />
+
+        8. Replace the original silicone plug with the supplied one. Route the cable out through the filament opening and reinstall the rear panel.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-plug.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-panel.webp').default} width="45%" />
+
+    </TabItem>
+
+</Tabs>
+
+The adhesive reaches its best hold after 24 hours. Check that the wiring clears the full travel of the bed, then power the controller from Panda Branch or a 5 V USB supply.
+
+### What if the Strip Does Not Sit Flush?
+
+Bed edge angles differ between the A1 and P/X series. On some P/X printers a leveling knob may interfere with the strip. Test the fit and check the knob position before applying the tape.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-bed-angle.webp').default} width="70%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-clearance.webp').default} width="70%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-surfaces.webp').default} width="45%" />
+
+One adhesive surface is usually enough. Attaching only the bottom may leave a gap at the front. Add a second layer of the supplied spare tape to fill the gap.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-bottom.webp').default} width="45%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-gap.webp').default} width="90%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-double-tape.webp').default} width="90%" />
+
+## First Connection {/* #first-connection */}
+
+After first power-up or a factory reset, a blue chasing light means the device is not bound to a printer.
+
+### Connect to Wi-Fi {/* #wifi-connect */}
+
+1. Connect your phone or computer to the `Panda_Status_XXXXXXXXXX` hotspot. The default password is `987654321`.
+
+2. If the web UI does not open automatically, enter the hotspot address in your browser. V1.0.0 defaults to `192.168.4.1`. After upgrading to V1.0.1, the address changes to `192.168.254.1` only after a factory reset.
+
+3. Select the interface language. The default is English. Click Next, wait for the scan to finish, and select the Wi-Fi network used by your printer.
+
+    <ImageView src={require('./img/panda-status-language.webp').default} width="45%" />
+
+4. Enter the Wi-Fi password and click Connect. If the connection fails, check the network and password and try again. Once connected, select Bind Printer or cancel to stay on the Wi-Fi page.
+
+    <ImageView src={require('./img/panda-status-connected.webp').default} width="45%" />
+
+### Bind the Printer {/* #printer-bind */}
+
+1. On the Printer page, scan for printers on the same local network and select yours. Check the automatically filled serial number and IP address.
+
+    <ImageView src={require('./img/panda-status-printer.webp').default} width="45%" />
+
+2. Find the access code in the printer's network or LAN settings. The menu location varies by printer model and firmware version.
+
+3. Enter the access code in the web UI and click Bind.
+
+### Reopen the Web UI
+
+Find the device IP address on the Wi-Fi page. On the same network, open that address or `http://PandaStatus.local`. If you change the hostname, click Set Hostname and use the new name followed by `.local`.
+
+<ImageView src={require('./img/panda-status-wifi.webp').default} width="45%" />
+
+On the AP page, you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router use the same subnet, change the hotspot to a different subnet. The device restarts when you confirm.
+
+<ImageView src={require('./img/panda-status-ap.webp').default} width="45%" />
+
+## Lighting Controls
+
+The following instructions apply to firmware V1.0.x. Starting with V2.0.0, you can customize lighting effects for different print states in H2D mode.
+
+Select Music or H2D on the control panel. Both modes default to 50% brightness and can be adjusted from 0% to 100%. Reset Settings restores the default brightness for both modes and the default colors for the three customizable printer states.
+
+<ImageView src={require('./img/panda-status-control.webp').default} width="45%" />
+
+### Music Mode
+
+This is the factory default. As sound levels rise, the lights change from blue through green, yellow, and orange to red.
+
+<ImageView src={require('./img/panda-status-music.webp').default} width="45%" />
+
+### H2D Mode
+
+Once the printer is bound, the strip shows the following states.
+
+<ImageView src={require('./img/panda-status-h2d.webp').default} width="45%" />
+
+| Printer state | Default lighting |
+| --- | --- |
+| Idle | Pulsing white |
+| Downloading a file | Yellow aurora |
+| Preparing to print | Flowing yellow and orange |
+| Printing | Solid white, with the lit length showing progress |
+| Print complete | Solid green, then the idle effect. V1.0.0 shows green for 30 seconds. V1.0.1 changes this to 15 minutes |
+| Paused | Pulsing white, with the lit length showing progress |
+| Error | Flashing red |
+
+Under Color, select Idle, Printing, or Error. Choose a preset or customize the color, then confirm. The example shows how to change the idle color.
+
+<ImageView src={require('./img/panda-status-idle-color.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-preset.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-confirm.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-custom.webp').default} width="45%" />
+
+## Firmware Updates and Reset
+
+1. Check the current firmware version on the Settings page. Open the desired version below, select the `.bin` file, and click Download raw file.
+
+    <ImageView src={require('./img/panda-status-settings.webp').default} width="45%" />
+
+2. Select the downloaded `.bin` file on the Settings page. Wait for the update to finish. The device restarts automatically.
+
+    <ImageView src={require('./img/panda-status-updating.webp').default} width="45%" />
+
+To reset the device, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect to Wi-Fi and bind the printer again.
+
+| Version | Changes |
+| --- | --- |
+| [V2.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v2.0.0) | Adds customizable lighting effects for each print state in H2D mode and support for Home Assistant. The download file is named `panda_status_v1.0.3.bin`. |
+| [V1.0.2](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.2) | Adds P2S binding and filters invalid characters. |
+| [V1.0.1](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.1) | Changes the default hotspot address and print completion lighting. Outside Music mode, the strip enters standby after more than 120 minutes of inactivity. Open or use the web UI or start a print to wake it. |
+| [V1.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.0) | Initial factory firmware. |
+
+## Technical Support
+
+Report issues or request features at [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/issues).

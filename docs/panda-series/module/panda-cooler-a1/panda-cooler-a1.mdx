@@ -1,0 +1,184 @@
+---
+sidebar_position: 1
+description: 安装 Panda Cooler A1，连接打印机并设置电机散热风扇和喷嘴照明。
+---
+
+# Panda Cooler A1
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-cooler-a1-title.webp').default} width="42%" class="right-image" />
+
+## 产品简介
+
+Panda Cooler A1 为 Bambu Lab A1 和 A1 mini 的挤出电机散热，可使电机温度降低 15–25 $^\circ\mathrm{C}$。绑定打印机后，风扇在打印开始时启动，待机时停止。喷嘴灯可跟随风扇灯效，也可保持白光常亮。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 外壳 | ABS |
+| 微控制器 | ESP32-C3-MINI-1-H4 |
+| 输入电压 | DC 24 V |
+| 逻辑电压 | 3.3 V |
+| 最大输出电流（额定） | 0.25 A |
+
+## 安装
+
+对照下图检查配件。关闭打印机电源，等喷嘴冷却后再操作。
+
+<ImageView src={require('./img/panda-cooler-a1-parts.webp').default} width="85%" />
+
+### 安装喷嘴灯和风扇
+
+1. 将背胶垫片贴在喷嘴灯板背面的两个孔位上。垫片应贴在没有灯珠的一面。
+
+    <ImageView src={require('./img/panda-cooler-a1-spacers.webp').default} width="45%" />
+
+2. 拆下打印头下方风扇的 4 颗原装固定螺丝。
+
+    <ImageView src={require('./img/panda-cooler-a1-remove-screws.webp').default} width="90%" />
+
+3. 将灯珠朝向热床，按照图示孔位分别用 M1.7 $\times$ 8 和 M1.7 $\times$ 10 自攻螺丝固定灯板。
+
+    <ImageView src={require('./img/panda-cooler-a1-nozzle-light.webp').default} width="90%" />
+
+4. 将 RGB 风扇模块扣到挤出头左侧的支架上。
+
+    <ImageView src={require('./img/panda-cooler-a1-fan.webp').default} width="70%" />
+
+### 安装控制板并接线
+
+1. 分开控制模块的外壳和控制板，将控制板扣入打印头上方的两个凹槽。
+
+    <ImageView src={require('./img/panda-cooler-a1-controller-open.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-cooler-a1-controller-fit.webp').default} width="90%" />
+
+2. 将取电接头插入图示 USB 接口，确认 4 个针脚都已插到底。
+
+    <ImageView src={require('./img/panda-cooler-a1-power-pins.webp').default} width="90%" />
+
+3. 用 M2.6 $\times$ 8 自攻螺丝将外壳固定到底座上。
+
+    <ImageView src={require('./img/panda-cooler-a1-housing.webp').default} width="90%" />
+
+4. 用 M2 $\times$ 25 自攻螺丝固定原装 Type-C 线缆。
+
+    <ImageView src={require('./img/panda-cooler-a1-clamp.webp').default} width="45%" />
+
+5. 将风扇电源插头接入图示任一 2 针接口。
+
+    <ImageView src={require('./img/panda-cooler-a1-fan-power.webp').default} width="70%" />
+
+6. 核对接口后，将风扇 RGB 插头接入后方对应的 3 针接口。先不要连接喷嘴灯。
+
+    <ImageView src={require('./img/panda-cooler-a1-fan-rgb.webp').default} width="70%" />
+
+7. 将喷嘴灯线束放入走线盖板的凹槽。
+
+    <ImageView src={require('./img/panda-cooler-a1-wire-guide.webp').default} width="70%" />
+
+8. 将走线盖板扣到右侧支架上，再接入喷嘴灯插头。
+
+    <ImageView src={require('./img/panda-cooler-a1-guide-cover.webp').default} width="70%" />
+
+## 首次连接 {/* #first-connection */}
+
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+
+### 连接 Wi-Fi {/* #wifi-connect */}
+
+1. 用手机或电脑连接设备热点 `Panda_Cooler_A1_XXXXXXXXXX`，默认密码为 `987654321`。
+
+2. 若未自动打开 Web UI，请在浏览器中输入 `http://192.168.254.1`。
+
+3. 选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+
+    <ImageView src={require('./img/panda-cooler-a1-language.webp').default} width="45%" />
+
+4. 输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+
+    <ImageView src={require('./img/panda-cooler-a1-connected.webp').default} width="90%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+1. 打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+
+    <ImageView src={require('./img/panda-cooler-a1-printer.webp').default} width="45%" />
+
+2. 在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+
+3. 将访问码填入 Web UI，点击绑定。
+
+### 再次访问 Web UI
+
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaCooler.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+
+<ImageView src={require('./img/panda-cooler-a1-wifi.webp').default} width="45%" />
+
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+
+## 灯光控制
+
+打开控制面板，开启 RGB 总开关，选择灯效并调节亮度。出厂默认亮度和速度均为 50%。部分模式不支持调速或自定义颜色。
+
+<ImageView src={require('./img/panda-cooler-a1-control.webp').default} width="45%" />
+
+开启跟随打印机灯光后，设备已绑定且网络正常时，RGB 灯会随打印机照明一起开关。
+
+启用警告后，打印机报错时，红色闪烁会覆盖当前灯效。此功能要求设备已绑定打印机，网络连接正常且 RGB 总开关已开启。
+
+可选恒亮，呼吸，闪烁，流水，跑马灯，七彩循环，幻彩，高温警告和 H2D 风格。七彩循环和幻彩不能自定义颜色，恒亮不能调速。
+
+<ImageView src={require('./img/panda-cooler-a1-effects.webp').default} width="45%" />
+
+### 高温警告
+
+根据打印机温度切换灯效。可分别为安全和高温状态选择恒亮或闪烁。
+
+<ImageView src={require('./img/panda-cooler-a1-temperature.webp').default} width="45%" />
+
+### H2D 风格
+
+灯光随打印状态和进度变化。点击颜色旁的提示按钮查看各状态的含义。可调亮度，不能自定义速度。
+
+<ImageView src={require('./img/panda-cooler-a1-progress.webp').default} width="45%" />
+
+### 喷嘴灯
+
+选择跟随风扇灯光或白灯常亮。
+
+<ImageView src={require('./img/panda-cooler-a1-nozzle-mode.webp').default} width="45%" />
+
+### 自定义颜色
+
+选择恒亮模式，点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+
+<ImageView src={require('./img/panda-cooler-a1-preset.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-cooler-a1-picker.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-cooler-a1-custom.webp').default} width="45%" />
+
+## 固件更新与重置
+
+1. 在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+
+    <ImageView src={require('./img/panda-cooler-a1-settings.webp').default} width="45%" />
+
+2. 在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+
+    <ImageView src={require('./img/panda-cooler-a1-updating.webp').default} width="45%" />
+
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.0.0](https://github.com/bigtreetech/PandaCoolerA1/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+
+## 技术支持
+
+如需反馈问题或提出功能建议，请前往 [bigtreetech/PandaCoolerA1](https://github.com/bigtreetech/PandaCoolerA1/issues)。

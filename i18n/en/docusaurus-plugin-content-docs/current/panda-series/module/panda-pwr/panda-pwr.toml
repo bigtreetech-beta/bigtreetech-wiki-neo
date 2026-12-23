@@ -1,0 +1,1397 @@
+[metadata]
+
+[[block]]
+key = "f41aa7f0cc03f94a"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 连接 Panda PWR，使用 Web UI 或 Panda Touch 控制电源，设置定时关机并更新固件。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Set up Panda PWR, control power from the web UI or Panda Touch, schedule shutdowns, and update firmware.
+---
+'''
+
+[[block]]
+key = "5851ad2b0e1818a5"
+type = "heading"
+origin = '''
+# Panda PWR
+'''
+translate = '''
+# Panda PWR
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "af898c65e868a943"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{af898c65e868a943-d11243d0d253d380}}
+
+{{af898c65e868a943-9c3aaedc83e362c7}}
+
+{{af898c65e868a943-51390073184d9c1a}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{af898c65e868a943-d11243d0d253d380}}
+
+{{af898c65e868a943-9c3aaedc83e362c7}}
+
+{{af898c65e868a943-51390073184d9c1a}}
+
+</div>
+'''
+
+[[block]]
+key = "af898c65e868a943-d11243d0d253d380"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-title.webp').default} width="42%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-title.webp').default} width="42%" class="right-image" />
+'''
+
+[[block]]
+key = "af898c65e868a943-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "af898c65e868a943-51390073184d9c1a"
+type = "paragraph"
+origin = '''
+Panda PWR 可在局域网内独立使用，也可与 Panda Touch 配对。你可以控制交流输出和 USB1，查看耗电量并设置关机倒计时。
+'''
+translate = '''
+Use Panda PWR on your local network or pair it with Panda Touch to control the AC output and USB1, check energy consumption, and set a shutdown timer.
+'''
+
+[[block]]
+key = "262a64e1eae376eb"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{262a64e1eae376eb-254cad48100d2920}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{262a64e1eae376eb-254cad48100d2920}}
+
+:::
+'''
+
+[[block]]
+key = "262a64e1eae376eb-254cad48100d2920"
+type = "paragraph"
+origin = '''
+请在干燥环境中使用和存放。连接 220 V 交流电源时，先将输入线接到 Panda PWR，再将插头插入电源插座。Type-C 仅用于输入，USB-A 仅用于输出。
+'''
+translate = '''
+Use and store the device in a dry place. When connecting to a 220 V AC supply, connect the input cable to Panda PWR before plugging it into the wall outlet. Type-C is input only. The USB-A ports are output only.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "a8cb2aa2ff120820"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 交流输入（IEC-C14） | AC 100–240 V |
+| 交流输出（IEC-C13） | AC 100–220 V |
+| 额定带载电流 | 9 A |
+| USB1 输出 | 5 V / 1.5 A，可控 |
+| USB2 输出 | 5 V / 1.5 A，常开 |
+| Type-C 输入 | 5 V |
+| Wi-Fi 模组 | ESP8684-MINI-1-H4 |
+| 存储 | 272 KB RAM，4 MB Flash |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 工作温度 | -10 $^\circ\mathrm{C}$ 至 60 $^\circ\mathrm{C}$ |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| AC input (IEC-C14) | AC 100–240 V |
+| AC output (IEC-C13) | AC 100–220 V |
+| Rated load current | 9 A |
+| USB1 output | 5 V / 1.5 A, switchable |
+| USB2 output | 5 V / 1.5 A, always on |
+| Type-C input | 5 V |
+| Wi-Fi module | ESP8684-MINI-1-H4 |
+| Memory | 272 KB RAM, 4 MB flash |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | -10 $^\circ\mathrm{C}$ to 60 $^\circ\mathrm{C}$ |
+'''
+
+[[block]]
+key = "6f1f9a92e55df19e"
+type = "heading"
+origin = '''
+## 包装清单
+'''
+translate = '''
+## Package Contents
+'''
+
+[[block]]
+key = "c38311d52d87a037"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-parts.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-pwr-parts.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "4a867694e49748b1"
+type = "heading"
+origin = '''
+## 接口和按键
+'''
+translate = '''
+## Ports and Button
+'''
+
+[[block]]
+key = "bc7dbd6b58d15238"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-ports.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-pwr-ports.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "fa5c3c16cab2174b"
+type = "table"
+origin = '''
+| 接口 | 用途 |
+| --- | --- |
+| USB1 | 可开关的 5 V 输出，适用于 USB 灯条等负载 |
+| USB2 | 常开 5 V 输出，可为 Panda Touch 供电 |
+| Type-C | 输入端口，用于固件更新和恢复出厂设置 |
+'''
+translate = '''
+| Port | Function |
+| --- | --- |
+| USB1 | Switchable 5 V output for loads such as a USB light strip |
+| USB2 | Always-on 5 V output for devices such as Panda Touch |
+| Type-C | Input port for firmware updates and factory reset |
+'''
+
+[[block]]
+key = "aa181e3273c58307"
+type = "paragraph"
+origin = '''
+双击 Bind 按键可开启 220 V 交流输出。长按约 3 秒进入绑定模式，长按约 8 秒直至红灯闪烁会恢复出厂设置。
+'''
+translate = '''
+Double-press Bind to enable the 220 V AC output. Hold it for about 3 seconds to enter pairing mode. Holding it for about 8 seconds until the red light flashes resets the device.
+'''
+
+[[block]]
+key = "e75e0e0d2ef70cba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-bind-button.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-bind-button.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "1b45f6916b591c5f"
+type = "table"
+origin = '''
+| 指示灯 | 状态 |
+| --- | --- |
+| 蓝色常亮 | 局域网独立模式 |
+| 蓝色呼吸 | 正在绑定 Panda IoT 设备 |
+| 绿色常亮 | 与 Panda IoT 设备通信正常 |
+| 绿色闪烁 | 与 Panda IoT 设备通信异常 |
+| 红色呼吸 | 正在恢复出厂设置 |
+'''
+translate = '''
+| Indicator | Status |
+| --- | --- |
+| Solid blue | Standalone LAN mode |
+| Pulsing blue | Pairing with a Panda IoT device |
+| Solid green | Communication with the Panda IoT device is working |
+| Flashing green | Communication error with the Panda IoT device |
+| Pulsing red | Factory reset in progress |
+'''
+
+[[block]]
+key = "e2ac8803c9fb2da5"
+type = "heading"
+origin = '''
+## 首次连接
+'''
+translate = '''
+## First Connection
+'''
+
+[[block]]
+key = "87021688672c3807"
+type = "list"
+composite = true
+origin = '''
+{{87021688672c3807-f9f11301994351b9}}
+
+{{87021688672c3807-bdd2e3352bb632b5}}
+
+{{87021688672c3807-7cadacbe07d4d2e4}}
+
+{{87021688672c3807-8bb10237dc76f9d9}}
+'''
+translate = '''
+{{87021688672c3807-f9f11301994351b9}}
+
+{{87021688672c3807-bdd2e3352bb632b5}}
+
+{{87021688672c3807-7cadacbe07d4d2e4}}
+
+{{87021688672c3807-8bb10237dc76f9d9}}
+'''
+
+[[block]]
+key = "87021688672c3807-f9f11301994351b9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{87021688672c3807-f9f11301994351b9-ae50ff83bf8d7c06}}
+
+    {{87021688672c3807-f9f11301994351b9-c701b529d1b1420a}}
+'''
+translate = '''
+1. {{87021688672c3807-f9f11301994351b9-ae50ff83bf8d7c06}}
+
+    {{87021688672c3807-f9f11301994351b9-c701b529d1b1420a}}
+'''
+
+[[block]]
+key = "87021688672c3807-f9f11301994351b9-ae50ff83bf8d7c06"
+type = "paragraph"
+origin = '''
+用手机或电脑连接热点 `PandaPWR_XXXXXX`。后缀是 6 个随机大写字母，初始密码为 `987654321`。
+'''
+translate = '''
+Connect your phone or computer to `PandaPWR_XXXXXX`. The suffix is six random uppercase letters. The initial password is `987654321`.
+'''
+
+[[block]]
+key = "87021688672c3807-f9f11301994351b9-c701b529d1b1420a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-hotspot.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-hotspot.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "87021688672c3807-bdd2e3352bb632b5"
+type = "listItem"
+composite = true
+origin = '''
+2. {{87021688672c3807-bdd2e3352bb632b5-9ec038df32a6cb0b}}
+
+    {{87021688672c3807-bdd2e3352bb632b5-dae946469ae20a8b}}
+'''
+translate = '''
+2. {{87021688672c3807-bdd2e3352bb632b5-9ec038df32a6cb0b}}
+
+    {{87021688672c3807-bdd2e3352bb632b5-dae946469ae20a8b}}
+'''
+
+[[block]]
+key = "87021688672c3807-bdd2e3352bb632b5-9ec038df32a6cb0b"
+type = "paragraph"
+origin = '''
+若未自动打开 Web UI，在浏览器中输入 `http://192.168.4.1`。
+'''
+translate = '''
+If the web UI does not open automatically, enter `http://192.168.4.1` in your browser.
+'''
+
+[[block]]
+key = "87021688672c3807-bdd2e3352bb632b5-dae946469ae20a8b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-welcome.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-welcome.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "87021688672c3807-7cadacbe07d4d2e4"
+type = "listItem"
+composite = true
+origin = '''
+3. {{87021688672c3807-7cadacbe07d4d2e4-d1968d863dd3b22c}}
+
+    {{87021688672c3807-7cadacbe07d4d2e4-e4826d2a74293caf}}
+'''
+translate = '''
+3. {{87021688672c3807-7cadacbe07d4d2e4-d1968d863dd3b22c}}
+
+    {{87021688672c3807-7cadacbe07d4d2e4-e4826d2a74293caf}}
+'''
+
+[[block]]
+key = "87021688672c3807-7cadacbe07d4d2e4-d1968d863dd3b22c"
+type = "paragraph"
+origin = '''
+选择 2.4 GHz Wi-Fi，输入密码，点击 Connect。连接后会自动进入控制页面。
+'''
+translate = '''
+Select your 2.4 GHz Wi-Fi network, enter its password, and click Connect. The control page opens once connected.
+'''
+
+[[block]]
+key = "87021688672c3807-7cadacbe07d4d2e4-e4826d2a74293caf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-wifi-setup.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-wifi-setup.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "87021688672c3807-8bb10237dc76f9d9"
+type = "listItem"
+composite = true
+origin = '''
+4. {{87021688672c3807-8bb10237dc76f9d9-54c4fb9f1940ca39}}
+
+    {{87021688672c3807-8bb10237dc76f9d9-8880db3010de3064}}
+
+    {{87021688672c3807-8bb10237dc76f9d9-d9c6ac3ae261a15d}}
+'''
+translate = '''
+4. {{87021688672c3807-8bb10237dc76f9d9-54c4fb9f1940ca39}}
+
+    {{87021688672c3807-8bb10237dc76f9d9-8880db3010de3064}}
+
+    {{87021688672c3807-8bb10237dc76f9d9-d9c6ac3ae261a15d}}
+'''
+
+[[block]]
+key = "87021688672c3807-8bb10237dc76f9d9-54c4fb9f1940ca39"
+type = "paragraph"
+origin = '''
+在 Wi-Fi & IP 页面记下分配给 Panda PWR 的 IP 地址。同一局域网内的设备可用该地址访问 Web UI，也可将网页添加到手机主屏幕。
+'''
+translate = '''
+On the Wi-Fi & IP page, note the IP address assigned to Panda PWR. Use this address to open the web UI from the same network. You can also add the page to your phone's home screen.
+'''
+
+[[block]]
+key = "87021688672c3807-8bb10237dc76f9d9-8880db3010de3064"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-ip-address.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-ip-address.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "87021688672c3807-8bb10237dc76f9d9-d9c6ac3ae261a15d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-shortcut.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-shortcut.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "c513bfa426db9867"
+type = "paragraph"
+origin = '''
+如需更换网络，在 Wi-Fi & IP 页面点击 Wi-Fi 配置。要区分多台 Panda PWR，可在 AP 页面修改热点名称和密码并确认。
+'''
+translate = '''
+To change networks, select Configure Wi-Fi on the Wi-Fi & IP page. To tell multiple units apart, change the hotspot name and password on the AP page and confirm.
+'''
+
+[[block]]
+key = "66c71e66dc9e34ef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-wifi.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-wifi.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "412fa44b60bdbe64"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-hotspot-settings.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-hotspot-settings.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "304955834486db56"
+type = "heading"
+origin = '''
+## 控制电源
+'''
+translate = '''
+## Control Power
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-pwr-mode">
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-pwr-mode">
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lan" label="局域网独立模式" default>
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-34f68d56f5ab9c31}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-59d79db0c04f1bdf}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-0effe02494881493}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-43d70b9c107baf92}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lan" label="Standalone LAN Mode" default>
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-34f68d56f5ab9c31}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-59d79db0c04f1bdf}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-0effe02494881493}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-43d70b9c107baf92}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-34f68d56f5ab9c31"
+type = "paragraph"
+origin = '''
+蓝灯常亮时，在同一局域网内用手机或电脑打开 Web UI。
+'''
+translate = '''
+When the indicator is solid blue, open the web UI on a phone or computer on the same network.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-59d79db0c04f1bdf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-standalone.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-standalone.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-0effe02494881493"
+type = "paragraph"
+origin = '''
+点击 Power 控制交流输出，点击 USB 1 单独控制 USB1。点击 Reset Usage 清零耗电量记录。
+'''
+translate = '''
+Click Power to switch the AC output and USB 1 to control USB1 independently. Click Reset Usage to clear the energy consumption reading.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-43d70b9c107baf92"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-controls.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-controls.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1"
+type = "list"
+composite = true
+origin = '''
+{{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503}}
+
+{{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e}}
+'''
+translate = '''
+{{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503}}
+
+{{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-18a4165158382e54}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-172bf89ea12b4671}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-f2140681bdcb8a21}}
+'''
+translate = '''
+1. {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-18a4165158382e54}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-172bf89ea12b4671}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-f2140681bdcb8a21}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-18a4165158382e54"
+type = "paragraph"
+origin = '''
+点击定时关机，输入倒计时时长并启动。
+'''
+translate = '''
+Select the shutdown timer, enter a duration, and start the countdown.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-172bf89ea12b4671"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-countdown.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-countdown.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-3aa39c752d67b503-f2140681bdcb8a21"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-timer.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-timer.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-b0e41a80f230b8ee}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fb2f532ad13f1f2a}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fd92530dd2cb984e}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-82477230a00cb66e}}
+'''
+translate = '''
+2. {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-b0e41a80f230b8ee}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fb2f532ad13f1f2a}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fd92530dd2cb984e}}
+
+    {{3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-82477230a00cb66e}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-b0e41a80f230b8ee"
+type = "paragraph"
+origin = '''
+倒计时期间可暂停或继续计时。要取消本次关机，点击停止。
+'''
+translate = '''
+Pause or resume the countdown as needed. Select Stop to cancel the scheduled shutdown.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fb2f532ad13f1f2a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-pause.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-pause.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-fd92530dd2cb984e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-resume.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-resume.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-0ec95c1ec676c968-61cae2a26c7d20e1-7ccec25eaaf8273e-82477230a00cb66e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-stop.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-stop.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="touch" label="Panda Touch">
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-3cf4489bbb893c2e}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-d9e11f2352736e9c}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-635d986f384bf797}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-1009ec73c11608f8}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-5df2dc4e6453a702}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-7a8e8cad6c1e7759}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-4a60319565ebd1cf}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="touch" label="Panda Touch">
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-3cf4489bbb893c2e}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-d9e11f2352736e9c}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-635d986f384bf797}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-1009ec73c11608f8}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-5df2dc4e6453a702}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-7a8e8cad6c1e7759}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-4a60319565ebd1cf}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876"
+type = "list"
+composite = true
+origin = '''
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883}}
+'''
+translate = '''
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-fa06a02f03aedf74}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-286d9186a1889c62}}
+'''
+translate = '''
+1. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-fa06a02f03aedf74}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-286d9186a1889c62}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-fa06a02f03aedf74"
+type = "paragraph"
+origin = '''
+在 Panda Touch 上打开 Panda PWR 页面。
+'''
+translate = '''
+Open the Panda PWR page on Panda Touch.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-64c7017276f3f442-286d9186a1889c62"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-touch-screen.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-touch-screen.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-2094c8e689d52c95}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-6b13c137a1bc6abb}}
+'''
+translate = '''
+2. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-2094c8e689d52c95}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-6b13c137a1bc6abb}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-2094c8e689d52c95"
+type = "paragraph"
+origin = '''
+长按 Panda PWR 的 Bind 按键约 3 秒，蓝灯开始呼吸时，将 Panda Touch 贴到 Panda PWR 外壳上。
+'''
+translate = '''
+Hold Bind on Panda PWR for about 3 seconds. When the blue light starts pulsing, place Panda Touch against the Panda PWR housing.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-826a346a85879dce-6b13c137a1bc6abb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-pair.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-pair.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-80c5059ec81b2f4d}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-0dae85eb8b4deebc}}
+'''
+translate = '''
+3. {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-80c5059ec81b2f4d}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-0dae85eb8b4deebc}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-80c5059ec81b2f4d"
+type = "paragraph"
+origin = '''
+确认页面已显示 Panda PWR 数据。绑定失败时，设备会返回局域网独立模式。
+'''
+translate = '''
+Check that Panda PWR data appears. If pairing fails, the device returns to standalone LAN mode.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-77aa4ad7fdae9876-d7d17e9dbeaee883-0dae85eb8b4deebc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-paired.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-paired.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-3cf4489bbb893c2e"
+type = "paragraph"
+origin = '''
+如果 Panda PWR 的 IP 地址改变，请再次将 Panda Touch 贴近 Panda PWR 以获取新地址。如需改绑其他设备，请先解除当前绑定。
+'''
+translate = '''
+If the IP address changes, bring Panda Touch close to Panda PWR again to obtain the new address. Unpair the current device before pairing another one.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-d9e11f2352736e9c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-unpair.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-unpair.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-635d986f384bf797"
+type = "paragraph"
+origin = '''
+**打印完成后自动关机**
+'''
+translate = '''
+**Auto power-off after printing**
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571"
+type = "list"
+composite = true
+origin = '''
+{{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66}}
+'''
+translate = '''
+{{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9}}
+
+{{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-b908ff8a9a53d79c}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-1f1c4ce968cc02f1}}
+'''
+translate = '''
+1. {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-b908ff8a9a53d79c}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-1f1c4ce968cc02f1}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-b908ff8a9a53d79c"
+type = "paragraph"
+origin = '''
+开启自动断电，设置倒计时时长。选择热床温度或喷嘴温度作为判断条件，并设置温度限值。
+'''
+translate = '''
+Enable Auto Power-off and set the countdown duration. Select either the bed or nozzle temperature and set its threshold.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-87a1098162b7b9c9-1f1c4ce968cc02f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-auto-off.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-auto-off.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b3cb346d276888d3}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b787cface093d837}}
+'''
+translate = '''
+2. {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b3cb346d276888d3}}
+
+    {{3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b787cface093d837}}
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b3cb346d276888d3"
+type = "paragraph"
+origin = '''
+打印完成后，当打印机在线且所选温度低于设定值时，倒计时开始。任一条件不满足时，倒计时暂停。两个条件重新满足后，倒计时继续。倒计时结束后，Panda PWR 切断打印机电源。
+'''
+translate = '''
+After printing finishes, the countdown starts when the printer is online and the selected temperature is below the threshold. It pauses if either condition is no longer met and resumes when both are met again. When the countdown ends, Panda PWR cuts power to the printer.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-b19097336985d571-689a0c9fad8cbb66-b787cface093d837"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-auto-off-timer.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-auto-off-timer.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-1009ec73c11608f8"
+type = "paragraph"
+origin = '''
+点击 RST Usage 可清零耗电量记录。
+'''
+translate = '''
+Select RST Usage to reset the energy consumption reading.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-5df2dc4e6453a702"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-clear-usage.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-clear-usage.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-7a8e8cad6c1e7759"
+type = "paragraph"
+origin = '''
+开启 USB1 跟随打印机灯光后，打印机灯亮时 USB1 输出 5 V，灯灭时停止输出。关闭跟随后，USB1 由手动控制。
+'''
+translate = '''
+Enable USB1 Follow Printer Light to supply 5 V through USB1 when the printer light is on and disable the output when it is off. Turn off this option to control USB1 manually.
+'''
+
+[[block]]
+key = "3c1f7633db9ea3b7-08c3596c2b676c72-4a60319565ebd1cf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-follow-light.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-follow-light.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory Reset
+'''
+
+[[block]]
+key = "9bfdc3f0c1ea1217"
+type = "paragraph"
+origin = '''
+在 Web UI 的 OTA 页面点击恢复出厂设置，或长按 Bind 按键约 8 秒，直到红灯闪烁。
+'''
+translate = '''
+Select Factory Reset on the OTA page of the web UI, or hold Bind for about 8 seconds until the red light flashes.
+'''
+
+[[block]]
+key = "4cbe1a6975075170"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-reset.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-reset.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "5d3e18549cc4f46a"
+type = "paragraph"
+origin = '''
+重置后的热点名称为 `Panda PWR_XXXXX`，后缀是 5 个随机大写字母。密码重置为 `9876543210`。
+'''
+translate = '''
+After the reset, the hotspot name is `Panda PWR_XXXXX` with five random uppercase letters. The password resets to `9876543210`.
+'''
+
+[[block]]
+key = "9ce6473c4bbe7a7c"
+type = "heading"
+origin = '''
+## 固件更新与恢复
+'''
+translate = '''
+## Firmware Updates and Recovery
+'''
+
+[[block]]
+key = "6690119343812a1c"
+type = "list"
+composite = true
+origin = '''
+{{6690119343812a1c-278518220659e8d2}}
+
+{{6690119343812a1c-a831754d977fda83}}
+'''
+translate = '''
+{{6690119343812a1c-278518220659e8d2}}
+
+{{6690119343812a1c-a831754d977fda83}}
+'''
+
+[[block]]
+key = "6690119343812a1c-278518220659e8d2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6690119343812a1c-278518220659e8d2-cedce633881b19e7}}
+'''
+translate = '''
+1. {{6690119343812a1c-278518220659e8d2-cedce633881b19e7}}
+'''
+
+[[block]]
+key = "6690119343812a1c-278518220659e8d2-cedce633881b19e7"
+type = "paragraph"
+origin = '''
+下载下表中所需的 `.bin` 文件。打开 GitHub 文件页后，点击 Download raw file。不要使用浏览器的链接另存为。
+'''
+translate = '''
+Open the desired `.bin` file below and click Download raw file on GitHub. Do not use the browser's Save Link As command.
+'''
+
+[[block]]
+key = "6690119343812a1c-a831754d977fda83"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6690119343812a1c-a831754d977fda83-44552d80867e265d}}
+
+    {{6690119343812a1c-a831754d977fda83-4d427092d22fcc9e}}
+
+    {{6690119343812a1c-a831754d977fda83-4fd984ebd3263a97}}
+'''
+translate = '''
+2. {{6690119343812a1c-a831754d977fda83-44552d80867e265d}}
+
+    {{6690119343812a1c-a831754d977fda83-4d427092d22fcc9e}}
+
+    {{6690119343812a1c-a831754d977fda83-4fd984ebd3263a97}}
+'''
+
+[[block]]
+key = "6690119343812a1c-a831754d977fda83-44552d80867e265d"
+type = "paragraph"
+origin = '''
+打开 Web UI 的 OTA 页面，选择下载的文件，等待更新完成。
+'''
+translate = '''
+On the OTA page of the web UI, select the downloaded file and wait for the update to finish.
+'''
+
+[[block]]
+key = "6690119343812a1c-a831754d977fda83-4d427092d22fcc9e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-update.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-update.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6690119343812a1c-a831754d977fda83-4fd984ebd3263a97"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-pwr-updated.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-updated.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "7dd920bf99eada7a"
+type = "table"
+origin = '''
+| 固件 | 更新内容 |
+| --- | --- |
+| [V1.0.0.1](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin) | 修复 Panda Touch 绑定和 Wi-Fi 扫描问题。新增 mDNS，支持 Panda Touch 在局域网内获取 IP 地址。调整 Wi-Fi 列表布局，Wi-Fi 密码最长支持 63 个字符。 |
+| [V1.0.0](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0/panda_pwr-v1.0.0.bin) | 初始出厂固件。 |
+'''
+translate = '''
+| Firmware | Changes |
+| --- | --- |
+| [V1.0.0.1](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin) | Fixes Panda Touch pairing and Wi-Fi scanning. Adds mDNS so Panda Touch can discover the IP address on the LAN. Updates the Wi-Fi list layout and supports Wi-Fi passwords up to 63 characters. |
+| [V1.0.0](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0/panda_pwr-v1.0.0.bin) | Initial factory firmware. |
+'''
+
+[[block]]
+key = "b019b5c71f254ac2"
+type = "paragraph"
+origin = '''
+如果设备无法启动且不能通过 OTA 更新，请使用[恢复工具](https://github.com/bigtreetech/PandaPWR/blob/master/Recovery_tool/Recovery_tool.rar)。
+'''
+translate = '''
+If the device cannot start and OTA updates are unavailable, use the [recovery tool](https://github.com/bigtreetech/PandaPWR/blob/master/Recovery_tool/Recovery_tool.rar).
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical Support
+'''
+
+[[block]]
+key = "96a04248a8d73731"
+type = "paragraph"
+origin = '''
+如需帮助，请联系 service001@biqu3d.com。功能建议可提交至 [bigtreetech/PandaPWR](https://github.com/bigtreetech/PandaPWR/issues)。
+'''
+translate = '''
+For assistance, contact service001@biqu3d.com. Submit feature requests to [bigtreetech/PandaPWR](https://github.com/bigtreetech/PandaPWR/issues).
+'''
+
+[[block]]
+key = "1dc0d28fec25f8a6"
+type = "heading"
+origin = '''
+## FCC 警告
+'''
+translate = '''
+## FCC Warning
+'''
+
+[[block]]
+key = "ce7ea2b319dcc988"
+type = "paragraph"
+origin = '''
+本设备遵从美国联邦通信委员会（FCC）规则第 15 部分的要求。其操作受制于两项条件：（1）本设备不得产生有害的干扰；（2）本设备必须承受包括可能引起非预期操作的干扰在内的所有干扰。任何未获得合规责任方明确批准的更改或修改，都有可能导致用户操作权限的丧失。
+'''
+translate = '''
+This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) this device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate the equipment.
+'''
+
+[[block]]
+key = "5b5f5c1d5b823a50"
+type = "paragraph"
+origin = '''
+注明：经测试，本设备符合 FCC 规则第 15 部分对 B 类数字设备所设定的限制。这些限制的目的是为住宅安装提供合理的防护措施，以防止有害干扰。本设备可产生和使用射频能量，并能辐射射频能量。若未按照说明安装和使用，可能会对无线电通信造成干扰。然而，不能确保在所有安装环境中都不会产生干扰。若本设备对无线或电视接收造成了有害干扰，用户可尝试以下一种或多种措施来解决干扰：
+'''
+translate = '''
+NOTE: This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation. This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:
+'''
+
+[[block]]
+key = "ff6fe45ac8819227"
+type = "list"
+composite = true
+origin = '''
+{{ff6fe45ac8819227-59f0d9c3aa6ffffa}}
+
+{{ff6fe45ac8819227-44e20bf7690e75b6}}
+
+{{ff6fe45ac8819227-ad4830ca097645b7}}
+
+{{ff6fe45ac8819227-2d01e17f2fc39da4}}
+'''
+translate = '''
+{{ff6fe45ac8819227-59f0d9c3aa6ffffa}}
+
+{{ff6fe45ac8819227-44e20bf7690e75b6}}
+
+{{ff6fe45ac8819227-ad4830ca097645b7}}
+
+{{ff6fe45ac8819227-2d01e17f2fc39da4}}
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-59f0d9c3aa6ffffa"
+type = "listItem"
+composite = true
+origin = '''
+- {{ff6fe45ac8819227-59f0d9c3aa6ffffa-490cd88874a6c134}}
+'''
+translate = '''
+- {{ff6fe45ac8819227-59f0d9c3aa6ffffa-490cd88874a6c134}}
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-59f0d9c3aa6ffffa-490cd88874a6c134"
+type = "paragraph"
+origin = '''
+调整或更换接收天线的位置。
+'''
+translate = '''
+Reorient or relocate the receiving antenna.
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-44e20bf7690e75b6"
+type = "listItem"
+composite = true
+origin = '''
+- {{ff6fe45ac8819227-44e20bf7690e75b6-04da572852e44eac}}
+'''
+translate = '''
+- {{ff6fe45ac8819227-44e20bf7690e75b6-04da572852e44eac}}
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-44e20bf7690e75b6-04da572852e44eac"
+type = "paragraph"
+origin = '''
+增大设备与接收器之间的距离。
+'''
+translate = '''
+Increase the separation between the equipment and receiver.
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-ad4830ca097645b7"
+type = "listItem"
+composite = true
+origin = '''
+- {{ff6fe45ac8819227-ad4830ca097645b7-7e48f610fe625bac}}
+'''
+translate = '''
+- {{ff6fe45ac8819227-ad4830ca097645b7-7e48f610fe625bac}}
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-ad4830ca097645b7-7e48f610fe625bac"
+type = "paragraph"
+origin = '''
+将设备连接至与接收器不同电路的插座。
+'''
+translate = '''
+Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-2d01e17f2fc39da4"
+type = "listItem"
+composite = true
+origin = '''
+- {{ff6fe45ac8819227-2d01e17f2fc39da4-ede80384e02fd4dd}}
+'''
+translate = '''
+- {{ff6fe45ac8819227-2d01e17f2fc39da4-ede80384e02fd4dd}}
+'''
+
+[[block]]
+key = "ff6fe45ac8819227-2d01e17f2fc39da4-ede80384e02fd4dd"
+type = "paragraph"
+origin = '''
+咨询销售商或资深无线电/电视技术人员。
+'''
+translate = '''
+Consult the dealer or an experienced radio/TV technician for help.
+'''
+
+[[block]]
+key = "6ec485ce98123604"
+type = "paragraph"
+origin = '''
+为符合 FCC 射频暴露指南，安装和使用本设备时，应确保发射器与人体之间至少保持 20 cm 的距离。务必仅使用随附的天线。
+'''
+translate = '''
+To maintain compliance with FCC's RF exposure guidelines, this equipment should be installed and operated with a minimum distance of 20 cm between the radiator and your body. Use only the supplied antenna.
+'''

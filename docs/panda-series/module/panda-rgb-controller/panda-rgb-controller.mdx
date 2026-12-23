@@ -1,0 +1,239 @@
+---
+sidebar_position: 1
+description: 查看 Panda RGB Controller 接口和接线方式，连接打印机并设置灯效。
+---
+
+# Panda RGB Controller
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-rgb-controller-title.webp').default} width="48%" class="right-image" />
+
+## 产品简介
+
+Panda RGB Controller 通过 Wi-Fi 控制外接 RGB 灯条，可根据打印机状态切换灯效。控制板提供多种灯条接口和固件烧录接口，随附灯条转接线。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 控制板尺寸 | 100 mm $\times$ 25 mm |
+| 微控制器 | ESP32-C3-MINI |
+| 电源输入 | DC 5.5 mm $\times$ 2.1 mm 接口，24 V / 3 A |
+| 逻辑电压 | 3.3 V |
+| 5 V RGB 输出 | PH2.0 3 针，峰值 1.5 A。XH2.54 3 针，峰值 2 A |
+| 24 V RGB 输出 | 两路 XH2.54 4 针，峰值 2 A |
+| 24 V 电源输出 | XH2.54 2 针，峰值 1.5 A |
+
+## 接口和线缆
+
+:::warning
+
+接线前请断电。先核对灯条电压和接口标识，切勿将 5 V 灯条接到 24 V 输出。
+
+:::
+
+<ImageView src={require('./img/panda-rgb-controller-diagram.webp').default} width="100%" />
+
+<ImageView src={require('./img/panda-rgb-controller-ports.webp').default} width="100%" />
+
+下文的线号对应图中的转接线。
+
+<ImageView src={require('./img/panda-rgb-controller-cables.webp').default} width="85%" />
+
+## 安装和接线
+
+根据控制板的安装位置选择方案。支架可同时安装 Panda Branch 和 Panda RGB Controller。
+
+<Tabs groupId="panda-rgb-controller-mount">
+
+    <TabItem value="station" label="Panda Station" default>
+
+        1. 下载并打印 [Panda Station 控制盒外壳](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Station%20RGB%20Controller%20Mounting%20Case.stp)。
+
+            <ImageView src={require('./img/panda-rgb-controller-station-case.webp').default} width="70%" />
+
+        2. 用随附的 HA M3 $\times$ 10 螺丝将控制板固定到支架上，再用 M3 $\times$ 6 螺丝将支架固定到外壳上。
+
+            <ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+
+        3. 拆下 [Panda Station](../panda-station/panda-station.mdx) 背部图示螺丝，用随附的 M3 $\times$ 15 螺丝固定控制盒。后两图分别为封箱版和 Naked Panda Station 的安装位置。
+
+            <ImageView src={require('./img/panda-rgb-controller-station-screws.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-station-install.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-naked-install.webp').default} width="90%" />
+
+        4. 用 5 号线将底部 RGB 灯条接到红色标记的接口。用 2 号线将内部照明灯条接到绿色标记的供电口。Naked Panda Station 需另购内部照明套件。
+
+            <ImageView src={require('./img/panda-rgb-controller-station-wiring.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="den" label="Panda Den">
+
+        1. 下载并打印 [Panda Den 安装板](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Den%20RGB%20Controller%20installation%20back%20panel.stl)。
+
+            <ImageView src={require('./img/panda-rgb-controller-den-plate.webp').default} width="70%" />
+
+        2. 用随附的 HA M3 $\times$ 10 螺丝将控制板固定到支架上，再用 M3 $\times$ 6 螺丝将支架固定到外壳上。
+
+            <ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-den-board.webp').default} width="90%" />
+
+        3. 拆下 [Panda Den](../panda-den/panda-den.mdx) 背部的金属封板，用 3 号线将 RGB 灯条接到控制板上红色标记的接口，装上打印的安装板。
+
+            <ImageView src={require('./img/panda-rgb-controller-den-cover.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-den-wiring.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-den-case.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-den-mount.webp').default} width="45%" />
+
+        4. 如需同时连接 Panda Station，用 5 号线连接底部 RGB 灯条，用 2 号线连接内部照明。
+
+            <ImageView src={require('./img/panda-rgb-controller-combined.webp').default} width="45%" />
+
+        5. 如已选配 Panda Perch PX 照明套件，用 4 号线连接灯条。
+
+            <ImageView src={require('./img/panda-rgb-controller-den-case.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="perch" label="Panda Perch PX / H2">
+
+        1. 下载并打印 [Panda Perch 控制盒外壳](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Perch%20H2D%20RGB%20Controller%20Case.stl)。
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-case.webp').default} width="45%" />
+
+        2. 用随附的螺丝将控制板固定到支架上，再将支架固定到外壳上。
+
+            <ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+
+        3. 将外壳卡入收纳架的六边形扩展孔。连接 [Panda Perch H2](../panda-perch-h2/panda-perch-h2.mdx) 灯条时使用 3 号线，确保接头上的箭头相对。连接 [Panda Perch PX](../panda-perch/panda-perch.mdx) 灯条时使用 4 号线。
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-clip.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-h2.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-px.webp').default} width="45%" />
+
+        4. 如需同时连接 Panda Station，请按下图接线。
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-station.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-rgb-controller-perch-wiring.webp').default} width="90%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 首次连接 {/* #first-connection */}
+
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+
+### 连接 Wi-Fi {/* #wifi-connect */}
+
+1. 用手机或电脑连接设备热点 `Panda_RGB_Controller_XXXXXXXXXX`，默认密码为 `987654321`。
+
+2. 若未自动打开 Web UI，请在浏览器中输入 `http://192.168.254.1`。
+
+3. 选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+
+    <ImageView src={require('./img/panda-rgb-controller-language.webp').default} width="45%" />
+
+4. 输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+
+    <ImageView src={require('./img/panda-rgb-controller-connected.webp').default} width="90%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+1. 打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+
+    <ImageView src={require('./img/panda-rgb-controller-printer.webp').default} width="45%" />
+
+2. 在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+
+3. 将访问码填入 Web UI，点击绑定。
+
+如果页面显示 Klipper 绑定选项，可扫描打印机或直接输入其 IP 地址进行绑定。
+
+### 再次访问 Web UI
+
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaRGBController.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+
+<ImageView src={require('./img/panda-rgb-controller-wifi.webp').default} width="45%" />
+
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+
+<ImageView src={require('./img/panda-rgb-controller-ap.webp').default} width="45%" />
+
+## 灯光控制
+
+打开控制面板，开启 RGB 总开关，选择灯效并调节亮度。部分模式还可调节速度或自定义颜色。
+
+<ImageView src={require('./img/panda-rgb-controller-control.webp').default} width="45%" />
+
+启用警告后，打印机报错时，红色闪烁会覆盖当前灯效。此功能要求设备已绑定打印机，网络连接正常且 RGB 总开关已开启。
+
+可选恒亮，呼吸，闪烁，七彩循环，高温警告和 H2D 风格。
+
+<ImageView src={require('./img/panda-rgb-controller-effects.webp').default} width="45%" />
+
+### 高温警告
+
+根据打印机温度切换灯效。可分别为安全和高温状态选择恒亮或闪烁。
+
+<ImageView src={require('./img/panda-rgb-controller-temperature.webp').default} width="45%" />
+
+### H2D 风格
+
+灯光随打印机状态变化。点击空闲状态的色块可更改空闲时的颜色。
+
+<ImageView src={require('./img/panda-rgb-controller-h2d.webp').default} width="45%" />
+
+### 自定义颜色
+
+选择恒亮模式，点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+
+<ImageView src={require('./img/panda-rgb-controller-picker.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-rgb-controller-custom.webp').default} width="45%" />
+
+## 固件更新与重置
+
+1. 在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+
+    <ImageView src={require('./img/panda-rgb-controller-settings.webp').default} width="45%" />
+
+2. 在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+
+    <ImageView src={require('./img/panda-rgb-controller-updating.webp').default} width="45%" />
+
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.0.2](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.2) | 官方未提供更新说明。 |
+| [V1.0.1](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.1) | 支持绑定 P2S。 |
+| [V1.0.0](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+
+## 技术支持
+
+如需帮助，请联系 service001@biqu3d.com。如需反馈问题或提出功能建议，请前往 [bigtreetech/PandaRGBController](https://github.com/bigtreetech/PandaRGBController/issues)。
