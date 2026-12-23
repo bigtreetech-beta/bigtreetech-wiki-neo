@@ -1,0 +1,346 @@
+---
+sidebar_position: 1
+description: 安装 Panda Status 灯条，连接打印机并设置音频律动和打印状态灯效。
+---
+
+# Panda Status
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+## 产品简介
+
+Panda Status 通过 Wi-Fi 连接打印机，用灯条显示打印进度和设备状态。内置麦克风可让灯光随声音强弱变化。控制板支持 WS2812 系列灯条，并预留了固件烧录接口。
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 微控制器 | ESP32-C3-MINI |
+| 控制板尺寸 | 50 mm $\times$ 25 mm |
+| Type-C 输入 | 5 V / 3 A |
+| 逻辑电压 | 3.3 V |
+| RGB 输出 | PH2.0 3 针，5 V / 1.5 A（峰值） |
+| 待机 | 5 V，90 mA，0.45 W |
+| 工作峰值 | 5 V，540 mA，2.73 W |
+
+## 安装
+
+从 [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/tree/master/Print_Files) 或 [MakerWorld](https://makerworld.com/zh/models/1650182-panda-status-upper-shell#profileId-1744587) 下载适用的控制板外壳模型并打印。
+
+:::warning
+
+先将热床移到便于操作的位置。P1S 和 P/X 系列隐藏式布线需要升高热床，A1 需要将热床前移。等热床冷却并断电后再拆装和接线。
+
+:::
+
+<Tabs groupId="panda-status-wiring">
+
+    <TabItem value="p1s" label="P1S" default>
+
+        1. 将控制板装入打印的外壳，扣紧后盖。
+
+            <ImageView src={require('./img/panda-status-p1s-case.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-board.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-p1s-case-fit.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-case-cover.webp').default} width="90%" />
+
+        2. 取下料管孔的硅胶塞。将供电线的 Type-C 接头穿过塞孔，接入控制板。
+
+            <ImageView src={require('./img/panda-status-p1s-plug.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-cable.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-usb.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-connect.webp').default} width="90%" />
+
+        3. 压缩外壳上的弹性卡扣，将外壳推入机内卡住，再向右推到底。插上灯条线。
+
+            <ImageView src={require('./img/panda-status-p1s-spring.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-mount.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-lock.webp').default} width="90%" />
+
+        4. 固定供电线，装回硅胶塞。走线的一端不用完全压入。
+
+            <ImageView src={require('./img/panda-status-p1s-plug-fit.webp').default} width="90%" />
+
+        5. 按图铺设灯条线，用随附的醋酸胶布分段固定。
+
+            <ImageView src={require('./img/panda-status-p1s-lead.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-route.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-tape.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-top.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-p1s-side.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-p1s-guide.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-bed.webp').default} width="90%" />
+
+        6. 先用酒精棉清洁热床正面的粘贴位置，再用干布擦干。
+
+            <ImageView src={require('./img/panda-status-p1s-clean.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-dry.webp').default} width="90%" />
+
+        7. 连接灯条，撕下双面胶离型膜，将灯条压紧在热床正面。
+
+            <ImageView src={require('./img/panda-status-p1s-strip.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-strip-cable.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-liner.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-align.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-attach.webp').default} width="90%" />
+
+        8. 按图整理热床底部的线缆。
+
+            <ImageView src={require('./img/panda-status-p1s-underside.webp').default} width="90%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        1. 将控制板装入打印的外壳，扣紧后盖。
+
+            <ImageView src={require('./img/panda-status-a1-case.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-board.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-cover.webp').default} width="70%" />
+
+        2. 剪取随附的长条双面胶，贴在控制盒背面，将控制盒固定在打印机背部。
+
+            <ImageView src={require('./img/panda-status-a1-tape.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-position.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-mount.webp').default} width="70%" />
+
+        3. 用酒精棉清洁热床正面的粘贴位置，再用干布擦干。
+
+            <ImageView src={require('./img/panda-status-a1-clean.webp').default} width="70%" />
+
+        4. 接好灯条线，撕下离型膜，将灯条压紧在热床正面。
+
+            <ImageView src={require('./img/panda-status-a1-strip.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-align.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-attach.webp').default} width="70%" />
+
+        5. 按图用醋酸胶布将线缆固定在热床底部。
+
+            <ImageView src={require('./img/panda-status-a1-wire.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-tape-wire.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-a1-fix.webp').default} width="70%" />
+
+        6. 将灯条线和 Type-C 供电线接到控制板。
+
+            <ImageView src={require('./img/panda-status-a1-connect.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="px-hidden" label="P/X 系列隐藏式布线">
+
+        这种方式需要拆下背板和走线盖。请确认已断电后再操作。
+
+        1. 将控制板装入打印的外壳，扣好后盖，在背面贴上随附的双面胶。
+
+            <ImageView src={require('./img/panda-status-a1-case.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-status-px-board.webp').default} width="45%" />
+
+        2. 拆下打印机背板，将控制盒贴到废料导管的图示位置，Type-C 接口朝上。
+
+            <ImageView src={require('./img/panda-status-px-mount.webp').default} width="45%" />
+
+        3. 用酒精棉清洁热床正面，用干布擦干后贴紧灯条。
+
+            <ImageView src={require('./img/panda-status-p1s-clean.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-dry.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-p1s-attach.webp').default} width="90%" />
+
+        4. 将灯条控制线从图示位置穿到热床下方，接入灯条并用醋酸胶布固定。
+
+            <ImageView src={require('./img/panda-status-px-wire.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-tape.webp').default} width="90%" />
+
+        5. 用醋酸胶布将控制线与热床线束固定在一起，卡入图示线夹，再将控制线接入控制盒。
+
+            <ImageView src={require('./img/panda-status-px-bundle.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-clip.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-connect.webp').default} width="45%" />
+
+        6. 拆下图示螺丝，打开走线盖。
+
+            <ImageView src={require('./img/panda-status-px-screw.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-cover.webp').default} width="90%" />
+
+        7. 将 Type-C 供电线穿入机内并接到控制板。用醋酸胶布固定线缆，将其卡入走线盖的线槽，装回走线盖。
+
+            <ImageView src={require('./img/panda-status-px-power.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-supply.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-px-usb.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-px-route.webp').default} width="45%" />
+
+            <ImageView src={require('./img/panda-status-px-slot.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-wire-cover.webp').default} width="90%" />
+
+        8. 用随附的硅胶塞替换原装塞子，将线缆从进料口引出，装回背板。
+
+            <ImageView src={require('./img/panda-status-px-plug.webp').default} width="90%" />
+
+            <ImageView src={require('./img/panda-status-px-panel.webp').default} width="45%" />
+
+    </TabItem>
+
+</Tabs>
+
+灯条粘贴 24 小时后粘合效果最佳。检查线缆不会干涉热床移动后，使用 Panda Branch 或 5 V USB 电源供电。
+
+### 灯条无法贴合怎么办？
+
+A1 和 P/X 系列热床的边缘角度不同。部分 P/X 系列打印机的调平旋钮也可能与灯条干涉。粘贴前先对齐灯条，检查旋钮位置。
+
+<ImageView src={require('./img/panda-status-bed-angle.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-status-clearance.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-status-surfaces.webp').default} width="45%" />
+
+通常只需粘贴一面。如果只贴底面，正面可能留有间隙。可叠加一层随附的备用双面胶填补间隙。
+
+<ImageView src={require('./img/panda-status-bottom.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-gap.webp').default} width="90%" />
+
+<ImageView src={require('./img/panda-status-double-tape.webp').default} width="90%" />
+
+## 首次连接 {/* #first-connection */}
+
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+
+### 连接 Wi-Fi {/* #wifi-connect */}
+
+1. 用手机或电脑连接设备热点 `Panda_Status_XXXXXXXXXX`，默认密码为 `987654321`。
+
+2. 若未自动打开 Web UI，请在浏览器中输入热点地址。V1.0.0 的默认地址为 `192.168.4.1`。升级至 V1.0.1 后，需恢复出厂设置才会切换到 `192.168.254.1`。
+
+3. 选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+
+    <ImageView src={require('./img/panda-status-language.webp').default} width="45%" />
+
+4. 输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+
+    <ImageView src={require('./img/panda-status-connected.webp').default} width="45%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+1. 打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+
+    <ImageView src={require('./img/panda-status-printer.webp').default} width="45%" />
+
+2. 在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+
+3. 将访问码填入 Web UI，点击绑定。
+
+### 再次访问 Web UI
+
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaStatus.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+
+<ImageView src={require('./img/panda-status-wifi.webp').default} width="45%" />
+
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+
+<ImageView src={require('./img/panda-status-ap.webp').default} width="45%" />
+
+## 灯光控制
+
+以下操作以 V1.0.x 固件为例。自 V2.0.0 起，H2D 模式支持为不同打印状态自定义灯效。
+
+在控制面板选择音频律动或 H2D 模式。两种模式的默认亮度均为 50%，可在 0% 到 100% 之间调节。点击重置设置会恢复两种模式的默认亮度和三种可调打印状态的默认颜色。
+
+<ImageView src={require('./img/panda-status-control.webp').default} width="45%" />
+
+### 音频律动
+
+这是出厂默认模式。随着声音增强，灯光依次从蓝色变为绿色，黄色，橙色和红色。
+
+<ImageView src={require('./img/panda-status-music.webp').default} width="45%" />
+
+### H2D 模式
+
+绑定打印机后，灯条按下表显示打印状态。
+
+<ImageView src={require('./img/panda-status-h2d.webp').default} width="45%" />
+
+| 打印机状态 | 默认灯效 |
+| --- | --- |
+| 空闲 | 白色呼吸 |
+| 下载文件 | 黄色极光 |
+| 打印前准备 | 黄橙色流光 |
+| 打印中 | 白色常亮，点亮长度表示打印进度 |
+| 打印完成 | 绿色常亮后恢复空闲灯效。V1.0.0 持续 30 秒，V1.0.1 改为 15 分钟 |
+| 暂停 | 白色呼吸，点亮长度表示打印进度 |
+| 报错 | 红色闪烁 |
+
+在颜色栏选择空闲，打印中或报错状态，点击预设色块或自定义颜色，然后确认。下图以修改空闲颜色为例。
+
+<ImageView src={require('./img/panda-status-idle-color.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-preset.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-confirm.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-status-custom.webp').default} width="45%" />
+
+## 固件更新与重置
+
+1. 在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+
+    <ImageView src={require('./img/panda-status-settings.webp').default} width="45%" />
+
+2. 在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+
+    <ImageView src={require('./img/panda-status-updating.webp').default} width="45%" />
+
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+
+| 版本 | 更新内容 |
+| --- | --- |
+| [V2.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v2.0.0) | 支持在 H2D 模式下为不同打印状态自定义灯效，并支持连接 Home Assistant。下载文件名为 `panda_status_v1.0.3.bin`。 |
+| [V1.0.2](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.2) | 支持绑定 P2S，新增非法字符过滤。 |
+| [V1.0.1](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.1) | 调整默认热点地址和打印完成灯效。非音频律动模式下，空闲超过 120 分钟后进入待机。访问或操作 Web UI，或开始打印即可唤醒。 |
+| [V1.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+
+## 技术支持
+
+如需反馈问题或提出功能建议，请前往 [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/issues)。

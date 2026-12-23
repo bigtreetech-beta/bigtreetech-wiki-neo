@@ -1,0 +1,223 @@
+---
+sidebar_position: 1
+description: 安装 Panda Jetpack V2，移装原装风扇，连接打印机并设置 RGB 灯效。
+---
+
+# Panda Jetpack V2
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-jetpack-v2-title.webp').default} width="42%" class="right-image" />
+
+## 产品简介
+
+Panda Jetpack V2 是适用于 Bambu Lab P1 和 X1 系列的轻量化打印头前盖。导风嘴从四角向喷嘴周围送风，改善桥接和悬垂结构的冷却效果，同时方便观察喷嘴。RGB 灯可指示打印状态。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 外壳 | 注塑成型，黑色或透明 |
+| 适用打印机 | P1P，P1S，X1C 和 X1E |
+| 兼容热端 | BIQU Panda Revo 和 Panda Revo DiamondBack |
+| 控制方式 | Web UI 和 BIQU App |
+
+## 安装
+
+:::warning
+
+先退料，关闭打印机电源，待工具头冷却后再拆装。拆卸中框时注意切刀刀刃。
+
+:::
+
+准备一把 H1.5 内六角扳手。下图演示同时安装 Panda Jetpack Back Shell 后壳升级件的过程。
+
+### 拆卸原装外壳
+
+1. 掀开工具头前盖，断开连接器并取下前盖。
+
+    <ImageView src={require('./img/panda-jetpack-v2-front-cover.webp').default} width="70%" />
+
+2. 按下气动接头的压环，拔出料管。
+
+    <ImageView src={require('./img/panda-jetpack-v2-ptfe.webp').default} width="70%" />
+
+3. 拧松切刀手柄螺丝，让手柄自然垂下。
+
+    <ImageView src={require('./img/panda-jetpack-v2-cutter-screw.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-cutter-arm.webp').default} width="70%" />
+
+4. 用 H1.5 内六角扳手拆下后盖和中框上的 8 颗螺丝。
+
+    <ImageView src={require('./img/panda-jetpack-v2-rear-screws.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-frame-screws.webp').default} width="70%" />
+
+5. 将工具头与中框分开，取下后盖，再小心取下中框。
+
+    <ImageView src={require('./img/panda-jetpack-v2-rear-cover.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-frame.webp').default} width="70%" />
+
+### 安装后壳和切刀
+
+1. 装入 Panda Jetpack Back Shell 的中框。
+
+    <ImageView src={require('./img/panda-jetpack-v2-new-frame.webp').default} width="45%" />
+
+2. 对齐上方卡扣，装上后盖。
+
+    <ImageView src={require('./img/panda-jetpack-v2-new-cover.webp').default} width="45%" />
+
+3. 确认后盖与中框扣合到位，依次装回并拧紧 8 颗螺丝。
+
+    <ImageView src={require('./img/panda-jetpack-v2-fasten-frame.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-fasten-cover.webp').default} width="45%" />
+
+4. 抬起切刀手柄，沿刀槽将切刀滑入挤出机，拧紧固定螺丝。
+
+    <ImageView src={require('./img/panda-jetpack-v2-cutter-install.webp').default} width="45%" />
+
+5. 将料管插回气动接头。
+
+    <ImageView src={require('./img/panda-jetpack-v2-tube-install.webp').default} width="45%" />
+
+### 移装风扇并安装前盖
+
+1. 从原装前盖中间推出风扇。
+
+    <ImageView src={require('./img/panda-jetpack-v2-fan-remove.webp').default} width="45%" />
+
+2. 对准孔位，将风扇推入 Panda Jetpack V2，再将风扇线接入前盖电路板上图示的接口。
+
+    <ImageView src={require('./img/panda-jetpack-v2-fan-fit.webp').default} width="45%" />
+
+3. 将前盖线缆接入工具头风扇接口，合上前盖。
+
+    <ImageView src={require('./img/panda-jetpack-v2-fan-connector.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-close-cover.webp').default} width="45%" />
+
+### 更换标志盖（可选）
+
+1. 在断电状态下，卸下控制板上的两颗螺丝并移开控制板。
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-screws.webp').default} width="70%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-board.webp').default} width="45%" />
+
+2. 用螺丝刀从背面顶出标志盖。
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-remove.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-off.webp').default} width="45%" />
+
+3. 对准槽位，按入标志盖。装回控制板并拧紧两颗螺丝。
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-align.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-jetpack-v2-logo-fit.webp').default} width="45%" />
+
+## 首次连接 {/* #first-connection */}
+
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+
+### 连接 Wi-Fi {/* #wifi-connect */}
+
+1. 用手机或电脑连接设备热点 `Panda_Jetpack_XXXXXXXXXX`，默认密码为 `987654321`。
+
+2. 若未自动打开 Web UI，请在浏览器中输入 `http://192.168.254.1`。
+
+3. 选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+
+    <ImageView src={require('./img/panda-jetpack-v2-language.webp').default} width="45%" />
+
+4. 输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+
+    <ImageView src={require('./img/panda-jetpack-v2-connected.webp').default} width="90%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+1. 打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+
+    <ImageView src={require('./img/panda-jetpack-v2-printer.webp').default} width="45%" />
+
+2. 在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+
+3. 将访问码填入 Web UI，点击绑定。
+
+### 再次访问 Web UI
+
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaJetpack.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+
+<ImageView src={require('./img/panda-jetpack-v2-wifi.webp').default} width="45%" />
+
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+
+<ImageView src={require('./img/panda-jetpack-v2-ap.webp').default} width="45%" />
+
+## 灯光控制
+
+打开控制面板，开启 RGB 总开关，选择灯效并调节亮度。部分模式还可调节速度或自定义颜色。
+
+<ImageView src={require('./img/panda-jetpack-v2-control.webp').default} width="45%" />
+
+开启跟随打印机灯光后，设备已绑定且网络正常时，RGB 灯会随打印机照明一起开关。
+
+启用警告后，打印机报错时，红色闪烁会覆盖当前灯效。此功能要求设备已绑定打印机，网络连接正常且 RGB 总开关已开启。
+
+可选恒亮，呼吸，闪烁，流水，跑马灯，七彩循环，幻彩，高温警告，风扇速度和 H2D 风格。
+
+<ImageView src={require('./img/panda-jetpack-v2-effects.webp').default} width="45%" />
+
+### 高温警告
+
+根据打印机温度切换灯效。可分别为安全和高温状态选择恒亮或闪烁。
+
+<ImageView src={require('./img/panda-jetpack-v2-temperature.webp').default} width="45%" />
+
+### 风扇速度
+
+颜色随风扇转速自动变化，不能手动选色。
+
+<ImageView src={require('./img/panda-jetpack-v2-fan-speed.webp').default} width="45%" />
+
+### H2D 风格
+
+灯光随打印状态变化。打印时可选择白色常亮或彩虹灯效。
+
+<ImageView src={require('./img/panda-jetpack-v2-progress.webp').default} width="45%" />
+
+### 自定义颜色
+
+选择恒亮模式，点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+
+<ImageView src={require('./img/panda-jetpack-v2-preset.webp').default} width="45%" />
+
+<ImageView src={require('./img/panda-jetpack-v2-picker.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-jetpack-v2-custom.webp').default} width="45%" />
+
+## 固件更新与重置
+
+1. 在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+
+    <ImageView src={require('./img/panda-jetpack-v2-settings.webp').default} width="45%" />
+
+2. 在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+
+    <ImageView src={require('./img/panda-jetpack-v2-updating.webp').default} width="45%" />
+
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.0.0](https://github.com/bigtreetech/PandaJetpackV2/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+
+## 技术支持
+
+如需反馈问题或提出功能建议，请前往 [bigtreetech/PandaJetpackV2](https://github.com/bigtreetech/PandaJetpackV2/issues)。

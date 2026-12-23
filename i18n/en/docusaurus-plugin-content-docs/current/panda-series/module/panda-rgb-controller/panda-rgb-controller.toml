@@ -1,0 +1,1651 @@
+[metadata]
+
+[[block]]
+key = "9830c66dd2bd1c60"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 查看 Panda RGB Controller 接口和接线方式，连接打印机并设置灯效。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Identify Panda RGB Controller ports, wire the light strips, bind your printer, and configure lighting.
+---
+'''
+
+[[block]]
+key = "64c070004e708082"
+type = "heading"
+origin = '''
+# Panda RGB Controller
+'''
+translate = '''
+# Panda RGB Controller
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "55dea3ebb5c1d711"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{55dea3ebb5c1d711-2f37b4a3aa1d2e7f}}
+
+{{55dea3ebb5c1d711-9c3aaedc83e362c7}}
+
+{{55dea3ebb5c1d711-27d9ec9f552f4bd4}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{55dea3ebb5c1d711-2f37b4a3aa1d2e7f}}
+
+{{55dea3ebb5c1d711-9c3aaedc83e362c7}}
+
+{{55dea3ebb5c1d711-27d9ec9f552f4bd4}}
+
+</div>
+'''
+
+[[block]]
+key = "55dea3ebb5c1d711-2f37b4a3aa1d2e7f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-title.webp').default} width="48%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-title.webp').default} width="48%" class="right-image" />
+'''
+
+[[block]]
+key = "55dea3ebb5c1d711-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "55dea3ebb5c1d711-27d9ec9f552f4bd4"
+type = "paragraph"
+origin = '''
+Panda RGB Controller 通过 Wi-Fi 控制外接 RGB 灯条，可根据打印机状态切换灯效。控制板提供多种灯条接口和固件烧录接口，随附灯条转接线。
+'''
+translate = '''
+Panda RGB Controller uses Wi-Fi to control external RGB strips and change lighting based on printer status. The board has several strip connectors and a firmware programming header. Strip adapter cables are included.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "93ca1c698732ba61"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 控制板尺寸 | 100 mm $\times$ 25 mm |
+| 微控制器 | ESP32-C3-MINI |
+| 电源输入 | DC 5.5 mm $\times$ 2.1 mm 接口，24 V / 3 A |
+| 逻辑电压 | 3.3 V |
+| 5 V RGB 输出 | PH2.0 3 针，峰值 1.5 A。XH2.54 3 针，峰值 2 A |
+| 24 V RGB 输出 | 两路 XH2.54 4 针，峰值 2 A |
+| 24 V 电源输出 | XH2.54 2 针，峰值 1.5 A |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Board dimensions | 100 mm $\times$ 25 mm |
+| Microcontroller | ESP32-C3-MINI |
+| Power input | 5.5 mm $\times$ 2.1 mm DC jack, 24 V / 3 A |
+| Logic voltage | 3.3 V |
+| 5 V RGB outputs | 3-pin PH2.0, 1.5 A peak. 3-pin XH2.54, 2 A peak |
+| 24 V RGB outputs | Two 4-pin XH2.54 ports, 2 A peak |
+| 24 V power output | 2-pin XH2.54, 1.5 A peak |
+'''
+
+[[block]]
+key = "2aa69cece1c2daf1"
+type = "heading"
+origin = '''
+## 接口和线缆
+'''
+translate = '''
+## Ports and Cables
+'''
+
+[[block]]
+key = "cb80976c1a90b8d2"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{cb80976c1a90b8d2-60afab017a8d8d37}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{cb80976c1a90b8d2-60afab017a8d8d37}}
+
+:::
+'''
+
+[[block]]
+key = "cb80976c1a90b8d2-60afab017a8d8d37"
+type = "paragraph"
+origin = '''
+接线前请断电。先核对灯条电压和接口标识，切勿将 5 V 灯条接到 24 V 输出。
+'''
+translate = '''
+Disconnect power before wiring. Check the strip voltage and port labels. Never connect a 5 V strip to a 24 V output.
+'''
+
+[[block]]
+key = "5881517010ce6c55"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-diagram.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-diagram.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "83c4d3a54c9f63b6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-ports.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-ports.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "b76848a53a9d0592"
+type = "paragraph"
+origin = '''
+下文的线号对应图中的转接线。
+'''
+translate = '''
+The cable numbers below match the adapter cables in this image.
+'''
+
+[[block]]
+key = "67010bd7119ffa80"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-cables.webp').default} width="85%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-cables.webp').default} width="85%" />
+'''
+
+[[block]]
+key = "15fb8cf54f1727fb"
+type = "heading"
+origin = '''
+## 安装和接线
+'''
+translate = '''
+## Installation and Wiring
+'''
+
+[[block]]
+key = "44301c8a977049c3"
+type = "paragraph"
+origin = '''
+根据控制板的安装位置选择方案。支架可同时安装 Panda Branch 和 Panda RGB Controller。
+'''
+translate = '''
+Choose where to mount the controller. The bracket can hold both Panda Branch and Panda RGB Controller.
+'''
+
+[[block]]
+key = "89c598e0761f6432"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-rgb-controller-mount">
+
+    {{89c598e0761f6432-9097654b2ea0ca42}}
+
+    {{89c598e0761f6432-b02de5d849c9baef}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-rgb-controller-mount">
+
+    {{89c598e0761f6432-9097654b2ea0ca42}}
+
+    {{89c598e0761f6432-b02de5d849c9baef}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="station" label="Panda Station" default>
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="station" label="Panda Station" default>
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f"
+type = "list"
+composite = true
+origin = '''
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910}}
+'''
+translate = '''
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1}}
+
+{{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac"
+type = "listItem"
+composite = true
+origin = '''
+1. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-d96284b75fb94106}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-53e37a0c4fcdd954}}
+'''
+translate = '''
+1. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-d96284b75fb94106}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-53e37a0c4fcdd954}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-d96284b75fb94106"
+type = "paragraph"
+origin = '''
+下载并打印 [Panda Station 控制盒外壳](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Station%20RGB%20Controller%20Mounting%20Case.stp)。
+'''
+translate = '''
+Download and print the [Panda Station controller enclosure](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Station%20RGB%20Controller%20Mounting%20Case.stp).
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ae588c87d157b7ac-53e37a0c4fcdd954"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-station-case.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-case.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611"
+type = "listItem"
+composite = true
+origin = '''
+2. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-e630c291f32b9864}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-b6a0509785d5e6f1}}
+'''
+translate = '''
+2. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-e630c291f32b9864}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-b6a0509785d5e6f1}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-e630c291f32b9864"
+type = "paragraph"
+origin = '''
+用随附的 HA M3 $\times$ 10 螺丝将控制板固定到支架上，再用 M3 $\times$ 6 螺丝将支架固定到外壳上。
+'''
+translate = '''
+Use the supplied HA M3 $\times$ 10 screws to secure the board to the bracket. Fasten the bracket to the enclosure with M3 $\times$ 6 screws.
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-0572cc13c9747ee7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-15c4c84dd3c80611-b6a0509785d5e6f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1"
+type = "listItem"
+composite = true
+origin = '''
+3. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-7548191a98e7e487}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-ccc58b84c6009721}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-68caf352b6d0037b}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-5657edf4a9dd591c}}
+'''
+translate = '''
+3. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-7548191a98e7e487}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-ccc58b84c6009721}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-68caf352b6d0037b}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-5657edf4a9dd591c}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-7548191a98e7e487"
+type = "paragraph"
+origin = '''
+拆下 [Panda Station](../panda-station/panda-station.mdx) 背部图示螺丝，用随附的 M3 $\times$ 15 螺丝固定控制盒。后两图分别为封箱版和 Naked Panda Station 的安装位置。
+'''
+translate = '''
+Remove the indicated screws from the back of [Panda Station](../panda-station/panda-station.mdx). Secure the enclosure with the supplied M3 $\times$ 15 screws. The last two images show the enclosed version and Naked Panda Station, respectively.
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-ccc58b84c6009721"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-station-screws.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-screws.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-68caf352b6d0037b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-station-install.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-install.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-00b6d0967456fbf1-5657edf4a9dd591c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-naked-install.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-naked-install.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910"
+type = "listItem"
+composite = true
+origin = '''
+4. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-2ca8e20b770e5ec7}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-d2a7f837b7822f8f}}
+'''
+translate = '''
+4. {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-2ca8e20b770e5ec7}}
+
+    {{89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-d2a7f837b7822f8f}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-2ca8e20b770e5ec7"
+type = "paragraph"
+origin = '''
+用 5 号线将底部 RGB 灯条接到红色标记的接口。用 2 号线将内部照明灯条接到绿色标记的供电口。Naked Panda Station 需另购内部照明套件。
+'''
+translate = '''
+Use cable 5 to connect the bottom RGB strip to the port marked in red. Use cable 2 to power the interior lighting from the port marked in green. Naked Panda Station requires a separate interior lighting kit.
+'''
+
+[[block]]
+key = "89c598e0761f6432-9097654b2ea0ca42-052b917bf37c724f-ec23f6274d360910-d2a7f837b7822f8f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-station-wiring.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-wiring.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="den" label="Panda Den">
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="den" label="Panda Den">
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef"
+type = "list"
+composite = true
+origin = '''
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e}}
+'''
+translate = '''
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7}}
+
+{{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-11d558e8e8f34c46}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-bb23764aca69e157}}
+'''
+translate = '''
+1. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-11d558e8e8f34c46}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-bb23764aca69e157}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-11d558e8e8f34c46"
+type = "paragraph"
+origin = '''
+下载并打印 [Panda Den 安装板](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Den%20RGB%20Controller%20installation%20back%20panel.stl)。
+'''
+translate = '''
+Download and print the [Panda Den mounting plate](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Den%20RGB%20Controller%20installation%20back%20panel.stl).
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-b8687b689e5accb8-bb23764aca69e157"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-plate.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-plate.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27"
+type = "listItem"
+composite = true
+origin = '''
+2. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-e630c291f32b9864}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-524bda9b8cefc4db}}
+'''
+translate = '''
+2. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-e630c291f32b9864}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-524bda9b8cefc4db}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-e630c291f32b9864"
+type = "paragraph"
+origin = '''
+用随附的 HA M3 $\times$ 10 螺丝将控制板固定到支架上，再用 M3 $\times$ 6 螺丝将支架固定到外壳上。
+'''
+translate = '''
+Use the supplied HA M3 $\times$ 10 screws to secure the board to the bracket. Fasten the bracket to the enclosure with M3 $\times$ 6 screws.
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-0572cc13c9747ee7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-af7f37d73c674b27-524bda9b8cefc4db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-board.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-board.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287"
+type = "listItem"
+composite = true
+origin = '''
+3. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-e6ecc49868862d40}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-0a51f818da52ec78}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-b2c9e44b1d304f3b}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-d6a98971431eac35}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-875bd972c916bb65}}
+'''
+translate = '''
+3. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-e6ecc49868862d40}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-0a51f818da52ec78}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-b2c9e44b1d304f3b}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-d6a98971431eac35}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-875bd972c916bb65}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-e6ecc49868862d40"
+type = "paragraph"
+origin = '''
+拆下 [Panda Den](../panda-den/panda-den.mdx) 背部的金属封板，用 3 号线将 RGB 灯条接到控制板上红色标记的接口，装上打印的安装板。
+'''
+translate = '''
+Remove the rear metal panel from [Panda Den](../panda-den/panda-den.mdx). Connect the RGB strip to the port marked in red using cable 3, then fit the printed mounting plate.
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-0a51f818da52ec78"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-cover.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-cover.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-b2c9e44b1d304f3b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-wiring.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-wiring.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-d6a98971431eac35"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-case.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-case.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4ec23e778f5ce287-875bd972c916bb65"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-mount.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-mount.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7"
+type = "listItem"
+composite = true
+origin = '''
+4. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-1efc41036b7216e1}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-4dcfb1f2004dbb19}}
+'''
+translate = '''
+4. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-1efc41036b7216e1}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-4dcfb1f2004dbb19}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-1efc41036b7216e1"
+type = "paragraph"
+origin = '''
+如需同时连接 Panda Station，用 5 号线连接底部 RGB 灯条，用 2 号线连接内部照明。
+'''
+translate = '''
+To connect Panda Station as well, use cable 5 for its bottom RGB strip and cable 2 for its interior lighting.
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-4347ab50f5e1cdd7-4dcfb1f2004dbb19"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-combined.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-combined.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e"
+type = "listItem"
+composite = true
+origin = '''
+5. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-840095513ac897e5}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-d6a98971431eac35}}
+'''
+translate = '''
+5. {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-840095513ac897e5}}
+
+    {{89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-d6a98971431eac35}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-840095513ac897e5"
+type = "paragraph"
+origin = '''
+如已选配 Panda Perch PX 照明套件，用 4 号线连接灯条。
+'''
+translate = '''
+If you have the optional Panda Perch PX lighting kit, connect its strip with cable 4.
+'''
+
+[[block]]
+key = "89c598e0761f6432-b02de5d849c9baef-2c5e7706b87ae5ef-86fe802a79238b4e-d6a98971431eac35"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-den-case.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-case.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="perch" label="Panda Perch PX / H2">
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="perch" label="Panda Perch PX / H2">
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a"
+type = "list"
+composite = true
+origin = '''
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f}}
+'''
+translate = '''
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec}}
+
+{{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-57e4460e42646f44}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-536354b407aa7d1f}}
+'''
+translate = '''
+1. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-57e4460e42646f44}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-536354b407aa7d1f}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-57e4460e42646f44"
+type = "paragraph"
+origin = '''
+下载并打印 [Panda Perch 控制盒外壳](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Perch%20H2D%20RGB%20Controller%20Case.stl)。
+'''
+translate = '''
+Download and print the [Panda Perch controller enclosure](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Perch%20H2D%20RGB%20Controller%20Case.stl).
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-517d9ce4339ac71b-536354b407aa7d1f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-case.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-case.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-7f01ff3425bd3a15}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-b6a0509785d5e6f1}}
+'''
+translate = '''
+2. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-7f01ff3425bd3a15}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-0572cc13c9747ee7}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-b6a0509785d5e6f1}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-7f01ff3425bd3a15"
+type = "paragraph"
+origin = '''
+用随附的螺丝将控制板固定到支架上，再将支架固定到外壳上。
+'''
+translate = '''
+Use the supplied screws to attach the board to the bracket, then secure the bracket to the enclosure.
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-0572cc13c9747ee7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-e596e4ef4f92a80c-b6a0509785d5e6f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec"
+type = "listItem"
+composite = true
+origin = '''
+3. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5939f3ff85acb4a3}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-65e5ddab146bf49d}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5443ada2a7cc60f0}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-acb78800463038b1}}
+'''
+translate = '''
+3. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5939f3ff85acb4a3}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-65e5ddab146bf49d}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5443ada2a7cc60f0}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-acb78800463038b1}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5939f3ff85acb4a3"
+type = "paragraph"
+origin = '''
+将外壳卡入收纳架的六边形扩展孔。连接 [Panda Perch H2](../panda-perch-h2/panda-perch-h2.mdx) 灯条时使用 3 号线，确保接头上的箭头相对。连接 [Panda Perch PX](../panda-perch/panda-perch.mdx) 灯条时使用 4 号线。
+'''
+translate = '''
+Clip the enclosure into the hexagonal mounting holes on the rack. Use cable 3 for the [Panda Perch H2](../panda-perch-h2/panda-perch-h2.mdx) strip with the connector arrows facing each other. Use cable 4 for the [Panda Perch PX](../panda-perch/panda-perch.mdx) strip.
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-65e5ddab146bf49d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-clip.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-clip.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-5443ada2a7cc60f0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-h2.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-h2.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-eb8a668d179d48ec-acb78800463038b1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-px.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-px.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f"
+type = "listItem"
+composite = true
+origin = '''
+4. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-cbf91f5d74675392}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-3b2fea4250e7da14}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-f4ed3c0152d9241f}}
+'''
+translate = '''
+4. {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-cbf91f5d74675392}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-3b2fea4250e7da14}}
+
+    {{89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-f4ed3c0152d9241f}}
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-cbf91f5d74675392"
+type = "paragraph"
+origin = '''
+如需同时连接 Panda Station，请按下图接线。
+'''
+translate = '''
+To connect Panda Station as well, follow the wiring diagrams below.
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-3b2fea4250e7da14"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-station.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-station.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "89c598e0761f6432-64c8a2f266f532ea-aea304451f0ead5a-7816c787b8e76b4f-f4ed3c0152d9241f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-perch-wiring.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-wiring.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "19cad420376b1602"
+type = "heading"
+origin = '''
+## 首次连接 {/* #first-connection */}
+'''
+translate = '''
+## First Connection {/* #first-connection */}
+'''
+
+[[block]]
+key = "4bb08773991a08db"
+type = "paragraph"
+origin = '''
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+'''
+translate = '''
+After first power-up or a factory reset, a blue chasing light means the device is not bound to a printer.
+'''
+
+[[block]]
+key = "58e2bd025eb4529c"
+type = "heading"
+origin = '''
+### 连接 Wi-Fi {/* #wifi-connect */}
+'''
+translate = '''
+### Connect to Wi-Fi {/* #wifi-connect */}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b"
+type = "list"
+composite = true
+origin = '''
+{{ca1cf96806d0a36b-146a17ea17e9f07b}}
+
+{{ca1cf96806d0a36b-40adbb57bfe801b3}}
+
+{{ca1cf96806d0a36b-f93138eb18a7eb00}}
+
+{{ca1cf96806d0a36b-8d0f69c88c20c96e}}
+'''
+translate = '''
+{{ca1cf96806d0a36b-146a17ea17e9f07b}}
+
+{{ca1cf96806d0a36b-40adbb57bfe801b3}}
+
+{{ca1cf96806d0a36b-f93138eb18a7eb00}}
+
+{{ca1cf96806d0a36b-8d0f69c88c20c96e}}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-146a17ea17e9f07b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ca1cf96806d0a36b-146a17ea17e9f07b-f0d99aed72c6e56a}}
+'''
+translate = '''
+1. {{ca1cf96806d0a36b-146a17ea17e9f07b-f0d99aed72c6e56a}}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-146a17ea17e9f07b-f0d99aed72c6e56a"
+type = "paragraph"
+origin = '''
+用手机或电脑连接设备热点 `Panda_RGB_Controller_XXXXXXXXXX`，默认密码为 `987654321`。
+'''
+translate = '''
+Connect your phone or computer to the `Panda_RGB_Controller_XXXXXXXXXX` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-40adbb57bfe801b3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ca1cf96806d0a36b-40adbb57bfe801b3-151bd6c1aac24c86}}
+'''
+translate = '''
+2. {{ca1cf96806d0a36b-40adbb57bfe801b3-151bd6c1aac24c86}}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-40adbb57bfe801b3-151bd6c1aac24c86"
+type = "paragraph"
+origin = '''
+若未自动打开 Web UI，请在浏览器中输入 `http://192.168.254.1`。
+'''
+translate = '''
+If the web UI does not open automatically, enter `http://192.168.254.1` in your browser.
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-f93138eb18a7eb00"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ca1cf96806d0a36b-f93138eb18a7eb00-2a15ab347bfc34ec}}
+
+    {{ca1cf96806d0a36b-f93138eb18a7eb00-7b2b4f8d36b6a95e}}
+'''
+translate = '''
+3. {{ca1cf96806d0a36b-f93138eb18a7eb00-2a15ab347bfc34ec}}
+
+    {{ca1cf96806d0a36b-f93138eb18a7eb00-7b2b4f8d36b6a95e}}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-f93138eb18a7eb00-2a15ab347bfc34ec"
+type = "paragraph"
+origin = '''
+选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+'''
+translate = '''
+Select the interface language. The default is English. Click Next, wait for the scan to finish, and select the Wi-Fi network used by your printer.
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-f93138eb18a7eb00-7b2b4f8d36b6a95e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-language.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-language.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-8d0f69c88c20c96e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ca1cf96806d0a36b-8d0f69c88c20c96e-1726e2bca254d0a2}}
+
+    {{ca1cf96806d0a36b-8d0f69c88c20c96e-e5af57c01d5d57be}}
+'''
+translate = '''
+4. {{ca1cf96806d0a36b-8d0f69c88c20c96e-1726e2bca254d0a2}}
+
+    {{ca1cf96806d0a36b-8d0f69c88c20c96e-e5af57c01d5d57be}}
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-8d0f69c88c20c96e-1726e2bca254d0a2"
+type = "paragraph"
+origin = '''
+输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+'''
+translate = '''
+Enter the Wi-Fi password and click Connect. If the connection fails, check the network and password and try again. Once connected, select Bind Printer or cancel to stay on the Wi-Fi page.
+'''
+
+[[block]]
+key = "ca1cf96806d0a36b-8d0f69c88c20c96e-e5af57c01d5d57be"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-connected.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-connected.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "0e7ac8c44b9480bb"
+type = "heading"
+origin = '''
+### 绑定打印机 {/* #printer-bind */}
+'''
+translate = '''
+### Bind the Printer {/* #printer-bind */}
+'''
+
+[[block]]
+key = "2107d86280118e64"
+type = "list"
+composite = true
+origin = '''
+{{2107d86280118e64-89c44a498e053908}}
+
+{{2107d86280118e64-367ad380b7b78ffc}}
+
+{{2107d86280118e64-59c0a7c1830c2834}}
+'''
+translate = '''
+{{2107d86280118e64-89c44a498e053908}}
+
+{{2107d86280118e64-367ad380b7b78ffc}}
+
+{{2107d86280118e64-59c0a7c1830c2834}}
+'''
+
+[[block]]
+key = "2107d86280118e64-89c44a498e053908"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2107d86280118e64-89c44a498e053908-6ec32be53e1a89f1}}
+
+    {{2107d86280118e64-89c44a498e053908-2f999546a5f477a2}}
+'''
+translate = '''
+1. {{2107d86280118e64-89c44a498e053908-6ec32be53e1a89f1}}
+
+    {{2107d86280118e64-89c44a498e053908-2f999546a5f477a2}}
+'''
+
+[[block]]
+key = "2107d86280118e64-89c44a498e053908-6ec32be53e1a89f1"
+type = "paragraph"
+origin = '''
+打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+'''
+translate = '''
+On the Printer page, scan for printers on the same local network and select yours. Check the automatically filled serial number and IP address.
+'''
+
+[[block]]
+key = "2107d86280118e64-89c44a498e053908-2f999546a5f477a2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-printer.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-printer.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "2107d86280118e64-367ad380b7b78ffc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2107d86280118e64-367ad380b7b78ffc-9699a236bca129fa}}
+'''
+translate = '''
+2. {{2107d86280118e64-367ad380b7b78ffc-9699a236bca129fa}}
+'''
+
+[[block]]
+key = "2107d86280118e64-367ad380b7b78ffc-9699a236bca129fa"
+type = "paragraph"
+origin = '''
+在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+'''
+translate = '''
+Find the access code in the printer's network or LAN settings. The menu location varies by printer model and firmware version.
+'''
+
+[[block]]
+key = "2107d86280118e64-59c0a7c1830c2834"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2107d86280118e64-59c0a7c1830c2834-292ad8aa7c1e8599}}
+'''
+translate = '''
+3. {{2107d86280118e64-59c0a7c1830c2834-292ad8aa7c1e8599}}
+'''
+
+[[block]]
+key = "2107d86280118e64-59c0a7c1830c2834-292ad8aa7c1e8599"
+type = "paragraph"
+origin = '''
+将访问码填入 Web UI，点击绑定。
+'''
+translate = '''
+Enter the access code in the web UI and click Bind.
+'''
+
+[[block]]
+key = "91688a971964c77a"
+type = "paragraph"
+origin = '''
+如果页面显示 Klipper 绑定选项，可扫描打印机或直接输入其 IP 地址进行绑定。
+'''
+translate = '''
+If the Klipper binding option is available, scan for the printer or enter its IP address to bind it.
+'''
+
+[[block]]
+key = "70f314bb71b07359"
+type = "heading"
+origin = '''
+### 再次访问 Web UI
+'''
+translate = '''
+### Reopen the Web UI
+'''
+
+[[block]]
+key = "9033eb1f65701d8d"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaRGBController.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+'''
+translate = '''
+Find the device IP address on the Wi-Fi page. On the same network, open that address or `http://PandaRGBController.local`. If you change the hostname, click Set Hostname and use the new name followed by `.local`.
+'''
+
+[[block]]
+key = "a5011fcd0185cb4e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-wifi.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-wifi.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e59f2ffcd671a6b6"
+type = "paragraph"
+origin = '''
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+'''
+translate = '''
+On the AP page, you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router use the same subnet, change the hotspot to a different subnet. The device restarts when you confirm.
+'''
+
+[[block]]
+key = "27e958e5c5598e45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-ap.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-ap.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "a87381f778c2487c"
+type = "heading"
+origin = '''
+## 灯光控制
+'''
+translate = '''
+## Lighting Controls
+'''
+
+[[block]]
+key = "8c080223d03c4450"
+type = "paragraph"
+origin = '''
+打开控制面板，开启 RGB 总开关，选择灯效并调节亮度。部分模式还可调节速度或自定义颜色。
+'''
+translate = '''
+Open the control panel, turn on the RGB lights, select an effect, and adjust the brightness. Some effects also support speed or color adjustments.
+'''
+
+[[block]]
+key = "472d59763d7aa3aa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-control.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-control.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "f62869b983668487"
+type = "paragraph"
+origin = '''
+启用警告后，打印机报错时，红色闪烁会覆盖当前灯效。此功能要求设备已绑定打印机，网络连接正常且 RGB 总开关已开启。
+'''
+translate = '''
+Enable the warning override to flash red instead of the current effect when the printer reports an error. This requires a bound printer, a working network connection, and the RGB lights switched on.
+'''
+
+[[block]]
+key = "22c62e20a3199f00"
+type = "paragraph"
+origin = '''
+可选恒亮，呼吸，闪烁，七彩循环，高温警告和 H2D 风格。
+'''
+translate = '''
+Choose Static, Breathing, Strobing, Color Cycle, Warning Hot, or H2D Style.
+'''
+
+[[block]]
+key = "4a1895318bd30c9b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-effects.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-effects.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "7bd262e8575dc7a8"
+type = "heading"
+origin = '''
+### 高温警告
+'''
+translate = '''
+### High Temperature Warning
+'''
+
+[[block]]
+key = "5bb01cfeca022103"
+type = "paragraph"
+origin = '''
+根据打印机温度切换灯效。可分别为安全和高温状态选择恒亮或闪烁。
+'''
+translate = '''
+The effect changes with printer temperature. Choose static or flashing lighting separately for the safe and hot states.
+'''
+
+[[block]]
+key = "175e3e393edf4ddb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-temperature.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-temperature.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "f91d09bc86cc6257"
+type = "heading"
+origin = '''
+### H2D 风格
+'''
+translate = '''
+### H2D Style
+'''
+
+[[block]]
+key = "936b78f2ed9d0820"
+type = "paragraph"
+origin = '''
+灯光随打印机状态变化。点击空闲状态的色块可更改空闲时的颜色。
+'''
+translate = '''
+Lighting follows printer status. Click the Idle swatch to change the idle color.
+'''
+
+[[block]]
+key = "4080c7cb069c5056"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-h2d.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-h2d.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "f48bca8ccc380075"
+type = "heading"
+origin = '''
+### 自定义颜色
+'''
+translate = '''
+### Customize Colors
+'''
+
+[[block]]
+key = "f24f5ab22b9c6b67"
+type = "paragraph"
+origin = '''
+选择恒亮模式，点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+'''
+translate = '''
+Select Static and click the color field. Choose a preset or click a custom swatch to open the color picker. Select a color and confirm.
+'''
+
+[[block]]
+key = "5c7e6f75f77e8328"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-picker.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-picker.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "cb4fff42500a40a1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-custom.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-custom.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e88d4ffe8742cba4"
+type = "heading"
+origin = '''
+## 固件更新与重置
+'''
+translate = '''
+## Firmware Updates and Reset
+'''
+
+[[block]]
+key = "b5b694d040303979"
+type = "list"
+composite = true
+origin = '''
+{{b5b694d040303979-97dd87ebf3ba72b9}}
+
+{{b5b694d040303979-0f9b0364fd8b40c1}}
+'''
+translate = '''
+{{b5b694d040303979-97dd87ebf3ba72b9}}
+
+{{b5b694d040303979-0f9b0364fd8b40c1}}
+'''
+
+[[block]]
+key = "b5b694d040303979-97dd87ebf3ba72b9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b5b694d040303979-97dd87ebf3ba72b9-27e0c4a5b4140e8b}}
+
+    {{b5b694d040303979-97dd87ebf3ba72b9-9915d365bb5958d7}}
+'''
+translate = '''
+1. {{b5b694d040303979-97dd87ebf3ba72b9-27e0c4a5b4140e8b}}
+
+    {{b5b694d040303979-97dd87ebf3ba72b9-9915d365bb5958d7}}
+'''
+
+[[block]]
+key = "b5b694d040303979-97dd87ebf3ba72b9-27e0c4a5b4140e8b"
+type = "paragraph"
+origin = '''
+在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+'''
+translate = '''
+Check the current firmware version on the Settings page. Open the desired version below, select the `.bin` file, and click Download raw file.
+'''
+
+[[block]]
+key = "b5b694d040303979-97dd87ebf3ba72b9-9915d365bb5958d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-settings.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-settings.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "b5b694d040303979-0f9b0364fd8b40c1"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b5b694d040303979-0f9b0364fd8b40c1-e262e0499663a292}}
+
+    {{b5b694d040303979-0f9b0364fd8b40c1-61a0e9dd476248d3}}
+'''
+translate = '''
+2. {{b5b694d040303979-0f9b0364fd8b40c1-e262e0499663a292}}
+
+    {{b5b694d040303979-0f9b0364fd8b40c1-61a0e9dd476248d3}}
+'''
+
+[[block]]
+key = "b5b694d040303979-0f9b0364fd8b40c1-e262e0499663a292"
+type = "paragraph"
+origin = '''
+在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+'''
+translate = '''
+Select the downloaded `.bin` file on the Settings page. Wait for the update to finish. The device restarts automatically.
+'''
+
+[[block]]
+key = "b5b694d040303979-0f9b0364fd8b40c1-61a0e9dd476248d3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-rgb-controller-updating.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-rgb-controller-updating.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "778f14d9c761f62f"
+type = "paragraph"
+origin = '''
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+'''
+translate = '''
+To reset the device, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect to Wi-Fi and bind the printer again.
+'''
+
+[[block]]
+key = "646237dab318c08d"
+type = "table"
+origin = '''
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.0.2](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.2) | 官方未提供更新说明。 |
+| [V1.0.1](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.1) | 支持绑定 P2S。 |
+| [V1.0.0](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+'''
+translate = '''
+| Version | Changes |
+| --- | --- |
+| [V1.0.2](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.2) | No release notes were provided. |
+| [V1.0.1](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.1) | Adds P2S binding. |
+| [V1.0.0](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.0) | Initial factory firmware. |
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical Support
+'''
+
+[[block]]
+key = "c56c261330604118"
+type = "paragraph"
+origin = '''
+如需帮助，请联系 service001@biqu3d.com。如需反馈问题或提出功能建议，请前往 [bigtreetech/PandaRGBController](https://github.com/bigtreetech/PandaRGBController/issues)。
+'''
+translate = '''
+For assistance, contact service001@biqu3d.com. Report issues or request features at [bigtreetech/PandaRGBController](https://github.com/bigtreetech/PandaRGBController/issues).
+'''

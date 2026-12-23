@@ -1,0 +1,2443 @@
+[metadata]
+
+[[block]]
+key = "31b8ef7ff739079d"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 安装 Panda Status 灯条，连接打印机并设置音频律动和打印状态灯效。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Install the Panda Status light strip, bind your printer, and configure audio and printer status lighting.
+---
+'''
+
+[[block]]
+key = "71f774b48a62b056"
+type = "heading"
+origin = '''
+# Panda Status
+'''
+translate = '''
+# Panda Status
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "8fd8bd6f1ee3ae53"
+type = "paragraph"
+origin = '''
+Panda Status 通过 Wi-Fi 连接打印机，用灯条显示打印进度和设备状态。内置麦克风可让灯光随声音强弱变化。控制板支持 WS2812 系列灯条，并预留了固件烧录接口。
+'''
+translate = '''
+Panda Status connects to your printer over Wi-Fi and displays print progress and status on an LED strip. Its built-in microphone lets the lights respond to sound levels. The board supports WS2812 series strips and has a firmware programming header.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "1687b434c8342af4"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 微控制器 | ESP32-C3-MINI |
+| 控制板尺寸 | 50 mm $\times$ 25 mm |
+| Type-C 输入 | 5 V / 3 A |
+| 逻辑电压 | 3.3 V |
+| RGB 输出 | PH2.0 3 针，5 V / 1.5 A（峰值） |
+| 待机 | 5 V，90 mA，0.45 W |
+| 工作峰值 | 5 V，540 mA，2.73 W |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Microcontroller | ESP32-C3-MINI |
+| Board dimensions | 50 mm $\times$ 25 mm |
+| Type-C input | 5 V / 3 A |
+| Logic voltage | 3.3 V |
+| RGB output | PH2.0, 3 pins, 5 V / 1.5 A (peak) |
+| Standby | 5 V, 90 mA, 0.45 W |
+| Peak operation | 5 V, 540 mA, 2.73 W |
+'''
+
+[[block]]
+key = "50ca82df59e0bc52"
+type = "heading"
+origin = '''
+## 安装
+'''
+translate = '''
+## Installation
+'''
+
+[[block]]
+key = "e737ad73aca14fb2"
+type = "paragraph"
+origin = '''
+从 [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/tree/master/Print_Files) 或 [MakerWorld](https://makerworld.com/zh/models/1650182-panda-status-upper-shell#profileId-1744587) 下载适用的控制板外壳模型并打印。
+'''
+translate = '''
+Download and print the controller enclosure for your installation from [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/tree/master/Print_Files) or [MakerWorld](https://makerworld.com/en/models/1650182-panda-status-upper-shell#profileId-1744587).
+'''
+
+[[block]]
+key = "6f752c0f7835a877"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{6f752c0f7835a877-7c66ddfb339f426e}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{6f752c0f7835a877-7c66ddfb339f426e}}
+
+:::
+'''
+
+[[block]]
+key = "6f752c0f7835a877-7c66ddfb339f426e"
+type = "paragraph"
+origin = '''
+先将热床移到便于操作的位置。P1S 和 P/X 系列隐藏式布线需要升高热床，A1 需要将热床前移。等热床冷却并断电后再拆装和接线。
+'''
+translate = '''
+Move the bed into position first. Raise it for the P1S and for hidden wiring on P/X printers, or move it forward on the A1. Let the bed cool and disconnect power before disassembly and wiring.
+'''
+
+[[block]]
+key = "6f776204907b5bf7"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-status-wiring">
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-status-wiring">
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="p1s" label="P1S" default>
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="p1s" label="P1S" default>
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4"
+type = "list"
+composite = true
+origin = '''
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208}}
+'''
+translate = '''
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871}}
+
+{{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-d3f064733868b10a}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-792c17cf95817b4f}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-188eb95beac18966}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-4cc09991afd3a041}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-02ef63eb145be8aa}}
+'''
+translate = '''
+1. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-d3f064733868b10a}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-792c17cf95817b4f}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-188eb95beac18966}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-4cc09991afd3a041}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-02ef63eb145be8aa}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-d3f064733868b10a"
+type = "paragraph"
+origin = '''
+将控制板装入打印的外壳，扣紧后盖。
+'''
+translate = '''
+Fit the board into the printed enclosure and snap the back cover shut.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-792c17cf95817b4f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-case.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-188eb95beac18966"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-board.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-board.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-4cc09991afd3a041"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-case-fit.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case-fit.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b7a9d1eeffe7d09a-02ef63eb145be8aa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-case-cover.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-case-cover.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-2d4dbc81218565fa}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-90a7c06c0a669671}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-6f40f19ba074d02c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-37e6983df94a2128}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-a3cd4e1db73f5503}}
+'''
+translate = '''
+2. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-2d4dbc81218565fa}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-90a7c06c0a669671}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-6f40f19ba074d02c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-37e6983df94a2128}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-a3cd4e1db73f5503}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-2d4dbc81218565fa"
+type = "paragraph"
+origin = '''
+取下料管孔的硅胶塞。将供电线的 Type-C 接头穿过塞孔，接入控制板。
+'''
+translate = '''
+Remove the silicone plug from the filament tube opening. Feed the Type-C connector through the opening and plug it into the board.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-90a7c06c0a669671"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-plug.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-plug.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-6f40f19ba074d02c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-cable.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-cable.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-37e6983df94a2128"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-usb.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-usb.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-982875b40d58201b-a3cd4e1db73f5503"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-connect.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-connect.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-89670aedf4c86731}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-a19174de1340a5f0}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-6580448dcda0bc21}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-5a739aa0002b1bd2}}
+'''
+translate = '''
+3. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-89670aedf4c86731}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-a19174de1340a5f0}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-6580448dcda0bc21}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-5a739aa0002b1bd2}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-89670aedf4c86731"
+type = "paragraph"
+origin = '''
+压缩外壳上的弹性卡扣，将外壳推入机内卡住，再向右推到底。插上灯条线。
+'''
+translate = '''
+Compress the spring clip on the enclosure, push it into the printer until it engages, and slide it fully to the right. Connect the strip cable.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-a19174de1340a5f0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-spring.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-spring.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-6580448dcda0bc21"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-mount.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-mount.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-ed1d164ad011c051-5a739aa0002b1bd2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-lock.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-lock.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-196000be74ee17fa}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-d8aaedf7fa2c975d}}
+'''
+translate = '''
+4. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-196000be74ee17fa}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-d8aaedf7fa2c975d}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-196000be74ee17fa"
+type = "paragraph"
+origin = '''
+固定供电线，装回硅胶塞。走线的一端不用完全压入。
+'''
+translate = '''
+Secure the power cable and refit the plug. Leave the end where the cable passes through partially open.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-08af87ba8fbb756e-d8aaedf7fa2c975d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-plug-fit.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-plug-fit.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69"
+type = "listItem"
+composite = true
+origin = '''
+5. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-e785c72c52cb8718}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-bfec41985038c2e5}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-09b1d4f1997470ec}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-68eb0f59ff01ed0c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-97f8490ea8f11b8b}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-99783e1db1f7cbf8}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-269641a7899ec7cf}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-c5cc98aa36abbb99}}
+'''
+translate = '''
+5. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-e785c72c52cb8718}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-bfec41985038c2e5}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-09b1d4f1997470ec}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-68eb0f59ff01ed0c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-97f8490ea8f11b8b}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-99783e1db1f7cbf8}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-269641a7899ec7cf}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-c5cc98aa36abbb99}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-e785c72c52cb8718"
+type = "paragraph"
+origin = '''
+按图铺设灯条线，用随附的醋酸胶布分段固定。
+'''
+translate = '''
+Follow the cable route shown and secure the strip cable at intervals with the supplied acetate tape.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-bfec41985038c2e5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-lead.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-lead.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-09b1d4f1997470ec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-route.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-route.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-68eb0f59ff01ed0c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-tape.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-tape.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-97f8490ea8f11b8b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-top.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-top.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-99783e1db1f7cbf8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-side.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-side.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-269641a7899ec7cf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-guide.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-guide.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-f54b55bd4f62da69-c5cc98aa36abbb99"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-bed.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-bed.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1"
+type = "listItem"
+composite = true
+origin = '''
+6. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-0dcbaeeac62c6df7}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-15cca54e14721264}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-bb33c167c79e056a}}
+'''
+translate = '''
+6. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-0dcbaeeac62c6df7}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-15cca54e14721264}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-bb33c167c79e056a}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-0dcbaeeac62c6df7"
+type = "paragraph"
+origin = '''
+先用酒精棉清洁热床正面的粘贴位置，再用干布擦干。
+'''
+translate = '''
+Clean the mounting area on the front of the bed with an alcohol wipe, then dry it with a clean cloth.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-15cca54e14721264"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-clean.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-clean.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-b1cb0b819d212aa1-bb33c167c79e056a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-dry.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-dry.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871"
+type = "listItem"
+composite = true
+origin = '''
+7. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-fbaaedb422bed23c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-a98f68dd8389c928}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d44abc44c7438a64}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-6c154ab59b2fc713}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d6d5a7f5d9ababd3}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-12e32d3e920069cc}}
+'''
+translate = '''
+7. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-fbaaedb422bed23c}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-a98f68dd8389c928}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d44abc44c7438a64}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-6c154ab59b2fc713}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d6d5a7f5d9ababd3}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-12e32d3e920069cc}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-fbaaedb422bed23c"
+type = "paragraph"
+origin = '''
+连接灯条，撕下双面胶离型膜，将灯条压紧在热床正面。
+'''
+translate = '''
+Plug in the light strip, peel off the adhesive liner, and press the strip firmly against the front of the bed.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-a98f68dd8389c928"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-strip.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-strip.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d44abc44c7438a64"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-strip-cable.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-strip-cable.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-6c154ab59b2fc713"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-liner.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-liner.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-d6d5a7f5d9ababd3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-align.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-align.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-4d6f6a4a1c6fa871-12e32d3e920069cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-attach.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-attach.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208"
+type = "listItem"
+composite = true
+origin = '''
+8. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-0f6e3c431917f9dc}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-db022a9712a6e918}}
+'''
+translate = '''
+8. {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-0f6e3c431917f9dc}}
+
+    {{6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-db022a9712a6e918}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-0f6e3c431917f9dc"
+type = "paragraph"
+origin = '''
+按图整理热床底部的线缆。
+'''
+translate = '''
+Route the cable under the bed as shown.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-0975cd81ab2b81c7-3a9f51895c6df2e4-924874a250466208-db022a9712a6e918"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-underside.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-underside.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1">
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1">
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1"
+type = "list"
+composite = true
+origin = '''
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193}}
+'''
+translate = '''
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6}}
+
+{{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-d3f064733868b10a}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-465c5dc905140891}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-cfefce1a1c659c1c}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-ee3c9b1b5620470b}}
+'''
+translate = '''
+1. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-d3f064733868b10a}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-465c5dc905140891}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-cfefce1a1c659c1c}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-ee3c9b1b5620470b}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-d3f064733868b10a"
+type = "paragraph"
+origin = '''
+将控制板装入打印的外壳，扣紧后盖。
+'''
+translate = '''
+Fit the board into the printed enclosure and snap the back cover shut.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-465c5dc905140891"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-case.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-case.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-cfefce1a1c659c1c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-board.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-board.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-251433be624e8865-ee3c9b1b5620470b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-cover.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-cover.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-d8c627490ccdb922}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-159658296a8851d8}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-dd68955c00b50a52}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-03db01963c5e852c}}
+'''
+translate = '''
+2. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-d8c627490ccdb922}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-159658296a8851d8}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-dd68955c00b50a52}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-03db01963c5e852c}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-d8c627490ccdb922"
+type = "paragraph"
+origin = '''
+剪取随附的长条双面胶，贴在控制盒背面，将控制盒固定在打印机背部。
+'''
+translate = '''
+Cut a piece of the longer strip of double-sided tape, apply it to the back of the enclosure, and attach the enclosure to the rear of the printer.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-159658296a8851d8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-tape.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-tape.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-dd68955c00b50a52"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-position.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-position.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-62d0d559941c5560-03db01963c5e852c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-mount.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-mount.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-9fafc59fb2adf9d9}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-b0fa99640063aa11}}
+'''
+translate = '''
+3. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-9fafc59fb2adf9d9}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-b0fa99640063aa11}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-9fafc59fb2adf9d9"
+type = "paragraph"
+origin = '''
+用酒精棉清洁热床正面的粘贴位置，再用干布擦干。
+'''
+translate = '''
+Clean the mounting area on the front of the bed with an alcohol wipe, then dry it with a clean cloth.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-0c5f4f21c71a82c1-b0fa99640063aa11"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-clean.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-clean.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-c49e9389e4aa81fc}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-39df87b2e9bae3b1}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-5a0f5f9a866ed932}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-cae11b3574028de4}}
+'''
+translate = '''
+4. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-c49e9389e4aa81fc}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-39df87b2e9bae3b1}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-5a0f5f9a866ed932}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-cae11b3574028de4}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-c49e9389e4aa81fc"
+type = "paragraph"
+origin = '''
+接好灯条线，撕下离型膜，将灯条压紧在热床正面。
+'''
+translate = '''
+Connect the strip cable, peel off the liner, and press the strip firmly against the front of the bed.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-39df87b2e9bae3b1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-strip.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-strip.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-5a0f5f9a866ed932"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-align.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-align.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-047821570932068d-cae11b3574028de4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-attach.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-attach.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6"
+type = "listItem"
+composite = true
+origin = '''
+5. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-edb7679c53d29c03}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-e3440aae5994f0d7}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-9f5e344150ab0c7c}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-2d1450e22bcf36ec}}
+'''
+translate = '''
+5. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-edb7679c53d29c03}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-e3440aae5994f0d7}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-9f5e344150ab0c7c}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-2d1450e22bcf36ec}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-edb7679c53d29c03"
+type = "paragraph"
+origin = '''
+按图用醋酸胶布将线缆固定在热床底部。
+'''
+translate = '''
+Use acetate tape to secure the cable underneath the bed as shown.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-e3440aae5994f0d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-wire.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-wire.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-9f5e344150ab0c7c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-tape-wire.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-tape-wire.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-1f507fd24251eaa6-2d1450e22bcf36ec"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-fix.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-fix.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193"
+type = "listItem"
+composite = true
+origin = '''
+6. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-86d08df1fb35bad2}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-a829dfc14be61878}}
+'''
+translate = '''
+6. {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-86d08df1fb35bad2}}
+
+    {{6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-a829dfc14be61878}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-86d08df1fb35bad2"
+type = "paragraph"
+origin = '''
+将灯条线和 Type-C 供电线接到控制板。
+'''
+translate = '''
+Connect the strip cable and Type-C power cable to the board.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-1b7abc9c787dc048-c207de7cb898d8e1-7a525209f2472193-a829dfc14be61878"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-connect.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-connect.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="px-hidden" label="P/X 系列隐藏式布线">
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-95b99c24533fefbc}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="px-hidden" label="P/X Series Hidden Wiring">
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-95b99c24533fefbc}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-95b99c24533fefbc"
+type = "paragraph"
+origin = '''
+这种方式需要拆下背板和走线盖。请确认已断电后再操作。
+'''
+translate = '''
+This method requires removing the rear panel and cable cover. Check that power is disconnected before proceeding.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad"
+type = "list"
+composite = true
+origin = '''
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba}}
+'''
+translate = '''
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38}}
+
+{{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-b75b7d98bf7bc347}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-465c5dc905140891}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-048cd87cbe7ba5e7}}
+'''
+translate = '''
+1. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-b75b7d98bf7bc347}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-465c5dc905140891}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-048cd87cbe7ba5e7}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-b75b7d98bf7bc347"
+type = "paragraph"
+origin = '''
+将控制板装入打印的外壳，扣好后盖，在背面贴上随附的双面胶。
+'''
+translate = '''
+Fit the board into the printed enclosure, close the back cover, and apply the supplied double-sided tape to the back.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-465c5dc905140891"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-a1-case.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-a1-case.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-c3319deb5fb7b355-048cd87cbe7ba5e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-board.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-board.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-6e6de7567dc0c632}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-e270f25ff9e33022}}
+'''
+translate = '''
+2. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-6e6de7567dc0c632}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-e270f25ff9e33022}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-6e6de7567dc0c632"
+type = "paragraph"
+origin = '''
+拆下打印机背板，将控制盒贴到废料导管的图示位置，Type-C 接口朝上。
+'''
+translate = '''
+Remove the rear panel. Attach the enclosure to the waste chute as shown, with the Type-C port facing up.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-9b120fc8af86150f-e270f25ff9e33022"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-mount.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-mount.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-ec565b679c8435a3}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-15cca54e14721264}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-bb33c167c79e056a}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-12e32d3e920069cc}}
+'''
+translate = '''
+3. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-ec565b679c8435a3}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-15cca54e14721264}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-bb33c167c79e056a}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-12e32d3e920069cc}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-ec565b679c8435a3"
+type = "paragraph"
+origin = '''
+用酒精棉清洁热床正面，用干布擦干后贴紧灯条。
+'''
+translate = '''
+Clean the front of the bed with an alcohol wipe. Dry it with a cloth and press the strip into place.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-15cca54e14721264"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-clean.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-clean.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-bb33c167c79e056a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-dry.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-dry.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-d90e60022fb89487-12e32d3e920069cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-p1s-attach.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-p1s-attach.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-309833734712c6c3}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-2bf5c1c453bb90d1}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-5288c7b307fee170}}
+'''
+translate = '''
+4. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-309833734712c6c3}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-2bf5c1c453bb90d1}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-5288c7b307fee170}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-309833734712c6c3"
+type = "paragraph"
+origin = '''
+将灯条控制线从图示位置穿到热床下方，接入灯条并用醋酸胶布固定。
+'''
+translate = '''
+Route the control cable under the bed as shown, connect it to the strip, and secure it with acetate tape.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-2bf5c1c453bb90d1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-wire.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-wire.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-85313f774b90382a-5288c7b307fee170"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-tape.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-tape.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b"
+type = "listItem"
+composite = true
+origin = '''
+5. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-ed428bb620e84793}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-2dde23fa67424231}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-62138530d419b7ac}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-42966ec145dfdbee}}
+'''
+translate = '''
+5. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-ed428bb620e84793}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-2dde23fa67424231}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-62138530d419b7ac}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-42966ec145dfdbee}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-ed428bb620e84793"
+type = "paragraph"
+origin = '''
+用醋酸胶布将控制线与热床线束固定在一起，卡入图示线夹，再将控制线接入控制盒。
+'''
+translate = '''
+Tape the control cable to the bed wiring harness, secure it in the clip shown, and connect it to the controller.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-2dde23fa67424231"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-bundle.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-bundle.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-62138530d419b7ac"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-clip.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-clip.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-6661d14f3fe8d46b-42966ec145dfdbee"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-connect.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-connect.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc"
+type = "listItem"
+composite = true
+origin = '''
+6. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-7bbb34bdbbdc3021}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-1b4f3ce3f24d3bba}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-578d9b21798b37e1}}
+'''
+translate = '''
+6. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-7bbb34bdbbdc3021}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-1b4f3ce3f24d3bba}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-578d9b21798b37e1}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-7bbb34bdbbdc3021"
+type = "paragraph"
+origin = '''
+拆下图示螺丝，打开走线盖。
+'''
+translate = '''
+Remove the screw shown and open the cable cover.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-1b4f3ce3f24d3bba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-screw.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-screw.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-3ed90bdb205e12dc-578d9b21798b37e1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-cover.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-cover.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38"
+type = "listItem"
+composite = true
+origin = '''
+7. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-c72c7fe390640e74}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-d177473bb9521826}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-b3922736336335de}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-4f87faedee6ddfc7}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-400b15132086bf54}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-5b08f3a945620ffd}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-52fcdf38367acfea}}
+'''
+translate = '''
+7. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-c72c7fe390640e74}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-d177473bb9521826}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-b3922736336335de}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-4f87faedee6ddfc7}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-400b15132086bf54}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-5b08f3a945620ffd}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-52fcdf38367acfea}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-c72c7fe390640e74"
+type = "paragraph"
+origin = '''
+将 Type-C 供电线穿入机内并接到控制板。用醋酸胶布固定线缆，将其卡入走线盖的线槽，装回走线盖。
+'''
+translate = '''
+Feed the Type-C cable into the printer and connect it to the board. Secure it with acetate tape, fit it into the channel in the cable cover, and reinstall the cover.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-d177473bb9521826"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-power.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-power.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-b3922736336335de"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-supply.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-supply.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-4f87faedee6ddfc7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-usb.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-usb.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-400b15132086bf54"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-route.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-route.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-5b08f3a945620ffd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-slot.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-slot.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-1f96b767c2503d38-52fcdf38367acfea"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-wire-cover.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-wire-cover.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba"
+type = "listItem"
+composite = true
+origin = '''
+8. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-8196297acba51769}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-e3ab296419ab24b7}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-024977ad10b401b9}}
+'''
+translate = '''
+8. {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-8196297acba51769}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-e3ab296419ab24b7}}
+
+    {{6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-024977ad10b401b9}}
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-8196297acba51769"
+type = "paragraph"
+origin = '''
+用随附的硅胶塞替换原装塞子，将线缆从进料口引出，装回背板。
+'''
+translate = '''
+Replace the original silicone plug with the supplied one. Route the cable out through the filament opening and reinstall the rear panel.
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-e3ab296419ab24b7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-plug.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-plug.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "6f776204907b5bf7-7a341bf86afd0d49-49afff9d9617fdad-206bb4697db63fba-024977ad10b401b9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-px-panel.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-px-panel.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "321ac88734440132"
+type = "paragraph"
+origin = '''
+灯条粘贴 24 小时后粘合效果最佳。检查线缆不会干涉热床移动后，使用 Panda Branch 或 5 V USB 电源供电。
+'''
+translate = '''
+The adhesive reaches its best hold after 24 hours. Check that the wiring clears the full travel of the bed, then power the controller from Panda Branch or a 5 V USB supply.
+'''
+
+[[block]]
+key = "3a765ad430f53609"
+type = "heading"
+origin = '''
+### 灯条无法贴合怎么办？
+'''
+translate = '''
+### What if the Strip Does Not Sit Flush?
+'''
+
+[[block]]
+key = "d3fde69fab32fab1"
+type = "paragraph"
+origin = '''
+A1 和 P/X 系列热床的边缘角度不同。部分 P/X 系列打印机的调平旋钮也可能与灯条干涉。粘贴前先对齐灯条，检查旋钮位置。
+'''
+translate = '''
+Bed edge angles differ between the A1 and P/X series. On some P/X printers a leveling knob may interfere with the strip. Test the fit and check the knob position before applying the tape.
+'''
+
+[[block]]
+key = "23eae01dccb885db"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-bed-angle.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-bed-angle.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "f6e3d9b1bfb0472c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-clearance.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-clearance.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "c93cffe5e58eecb6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-surfaces.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-surfaces.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "f816f1c9aa386d2b"
+type = "paragraph"
+origin = '''
+通常只需粘贴一面。如果只贴底面，正面可能留有间隙。可叠加一层随附的备用双面胶填补间隙。
+'''
+translate = '''
+One adhesive surface is usually enough. Attaching only the bottom may leave a gap at the front. Add a second layer of the supplied spare tape to fill the gap.
+'''
+
+[[block]]
+key = "de3e81899434f3e7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-bottom.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-bottom.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "bc1835d70587188e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-gap.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-gap.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "d9a56a7a7fd4fbff"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-double-tape.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-status/img/panda-status-double-tape.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "19cad420376b1602"
+type = "heading"
+origin = '''
+## 首次连接 {/* #first-connection */}
+'''
+translate = '''
+## First Connection {/* #first-connection */}
+'''
+
+[[block]]
+key = "4bb08773991a08db"
+type = "paragraph"
+origin = '''
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+'''
+translate = '''
+After first power-up or a factory reset, a blue chasing light means the device is not bound to a printer.
+'''
+
+[[block]]
+key = "58e2bd025eb4529c"
+type = "heading"
+origin = '''
+### 连接 Wi-Fi {/* #wifi-connect */}
+'''
+translate = '''
+### Connect to Wi-Fi {/* #wifi-connect */}
+'''
+
+[[block]]
+key = "46621e00f25cbd34"
+type = "list"
+composite = true
+origin = '''
+{{46621e00f25cbd34-968a9167aa362335}}
+
+{{46621e00f25cbd34-a56cb211a82d949c}}
+
+{{46621e00f25cbd34-ad57d77da9fd4783}}
+
+{{46621e00f25cbd34-5d88262dd98bb93c}}
+'''
+translate = '''
+{{46621e00f25cbd34-968a9167aa362335}}
+
+{{46621e00f25cbd34-a56cb211a82d949c}}
+
+{{46621e00f25cbd34-ad57d77da9fd4783}}
+
+{{46621e00f25cbd34-5d88262dd98bb93c}}
+'''
+
+[[block]]
+key = "46621e00f25cbd34-968a9167aa362335"
+type = "listItem"
+composite = true
+origin = '''
+1. {{46621e00f25cbd34-968a9167aa362335-2e9d870e80902da8}}
+'''
+translate = '''
+1. {{46621e00f25cbd34-968a9167aa362335-2e9d870e80902da8}}
+'''
+
+[[block]]
+key = "46621e00f25cbd34-968a9167aa362335-2e9d870e80902da8"
+type = "paragraph"
+origin = '''
+用手机或电脑连接设备热点 `Panda_Status_XXXXXXXXXX`，默认密码为 `987654321`。
+'''
+translate = '''
+Connect your phone or computer to the `Panda_Status_XXXXXXXXXX` hotspot. The default password is `987654321`.
+'''
+
+[[block]]
+key = "46621e00f25cbd34-a56cb211a82d949c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{46621e00f25cbd34-a56cb211a82d949c-bfba59fbd738daad}}
+'''
+translate = '''
+2. {{46621e00f25cbd34-a56cb211a82d949c-bfba59fbd738daad}}
+'''
+
+[[block]]
+key = "46621e00f25cbd34-a56cb211a82d949c-bfba59fbd738daad"
+type = "paragraph"
+origin = '''
+若未自动打开 Web UI，请在浏览器中输入热点地址。V1.0.0 的默认地址为 `192.168.4.1`。升级至 V1.0.1 后，需恢复出厂设置才会切换到 `192.168.254.1`。
+'''
+translate = '''
+If the web UI does not open automatically, enter the hotspot address in your browser. V1.0.0 defaults to `192.168.4.1`. After upgrading to V1.0.1, the address changes to `192.168.254.1` only after a factory reset.
+'''
+
+[[block]]
+key = "46621e00f25cbd34-ad57d77da9fd4783"
+type = "listItem"
+composite = true
+origin = '''
+3. {{46621e00f25cbd34-ad57d77da9fd4783-2a15ab347bfc34ec}}
+
+    {{46621e00f25cbd34-ad57d77da9fd4783-b881832bf0c0cb1f}}
+'''
+translate = '''
+3. {{46621e00f25cbd34-ad57d77da9fd4783-2a15ab347bfc34ec}}
+
+    {{46621e00f25cbd34-ad57d77da9fd4783-b881832bf0c0cb1f}}
+'''
+
+[[block]]
+key = "46621e00f25cbd34-ad57d77da9fd4783-2a15ab347bfc34ec"
+type = "paragraph"
+origin = '''
+选择界面语言，默认是英文。点击下一步，等待扫描完成，选择打印机所在的 Wi-Fi 网络。
+'''
+translate = '''
+Select the interface language. The default is English. Click Next, wait for the scan to finish, and select the Wi-Fi network used by your printer.
+'''
+
+[[block]]
+key = "46621e00f25cbd34-ad57d77da9fd4783-b881832bf0c0cb1f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-language.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-language.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "46621e00f25cbd34-5d88262dd98bb93c"
+type = "listItem"
+composite = true
+origin = '''
+4. {{46621e00f25cbd34-5d88262dd98bb93c-1726e2bca254d0a2}}
+
+    {{46621e00f25cbd34-5d88262dd98bb93c-63f8a438dd40acfc}}
+'''
+translate = '''
+4. {{46621e00f25cbd34-5d88262dd98bb93c-1726e2bca254d0a2}}
+
+    {{46621e00f25cbd34-5d88262dd98bb93c-63f8a438dd40acfc}}
+'''
+
+[[block]]
+key = "46621e00f25cbd34-5d88262dd98bb93c-1726e2bca254d0a2"
+type = "paragraph"
+origin = '''
+输入 Wi-Fi 密码并点击连接。连接失败时，请检查网络和密码后重试。连接成功后，点击绑定打印机，或点击取消留在 Wi-Fi 页面。
+'''
+translate = '''
+Enter the Wi-Fi password and click Connect. If the connection fails, check the network and password and try again. Once connected, select Bind Printer or cancel to stay on the Wi-Fi page.
+'''
+
+[[block]]
+key = "46621e00f25cbd34-5d88262dd98bb93c-63f8a438dd40acfc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-connected.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-connected.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "0e7ac8c44b9480bb"
+type = "heading"
+origin = '''
+### 绑定打印机 {/* #printer-bind */}
+'''
+translate = '''
+### Bind the Printer {/* #printer-bind */}
+'''
+
+[[block]]
+key = "586e66330db345f5"
+type = "list"
+composite = true
+origin = '''
+{{586e66330db345f5-66569df47464c0ec}}
+
+{{586e66330db345f5-367ad380b7b78ffc}}
+
+{{586e66330db345f5-59c0a7c1830c2834}}
+'''
+translate = '''
+{{586e66330db345f5-66569df47464c0ec}}
+
+{{586e66330db345f5-367ad380b7b78ffc}}
+
+{{586e66330db345f5-59c0a7c1830c2834}}
+'''
+
+[[block]]
+key = "586e66330db345f5-66569df47464c0ec"
+type = "listItem"
+composite = true
+origin = '''
+1. {{586e66330db345f5-66569df47464c0ec-6ec32be53e1a89f1}}
+
+    {{586e66330db345f5-66569df47464c0ec-aae63039e33af9aa}}
+'''
+translate = '''
+1. {{586e66330db345f5-66569df47464c0ec-6ec32be53e1a89f1}}
+
+    {{586e66330db345f5-66569df47464c0ec-aae63039e33af9aa}}
+'''
+
+[[block]]
+key = "586e66330db345f5-66569df47464c0ec-6ec32be53e1a89f1"
+type = "paragraph"
+origin = '''
+打开打印机页面，点击扫描并选择同一局域网内的打印机。确认自动填入的序列号和 IP 地址。
+'''
+translate = '''
+On the Printer page, scan for printers on the same local network and select yours. Check the automatically filled serial number and IP address.
+'''
+
+[[block]]
+key = "586e66330db345f5-66569df47464c0ec-aae63039e33af9aa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-printer.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-printer.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "586e66330db345f5-367ad380b7b78ffc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{586e66330db345f5-367ad380b7b78ffc-9699a236bca129fa}}
+'''
+translate = '''
+2. {{586e66330db345f5-367ad380b7b78ffc-9699a236bca129fa}}
+'''
+
+[[block]]
+key = "586e66330db345f5-367ad380b7b78ffc-9699a236bca129fa"
+type = "paragraph"
+origin = '''
+在打印机的网络或局域网设置中查看访问码。具体菜单位置因机型和固件版本而异。
+'''
+translate = '''
+Find the access code in the printer's network or LAN settings. The menu location varies by printer model and firmware version.
+'''
+
+[[block]]
+key = "586e66330db345f5-59c0a7c1830c2834"
+type = "listItem"
+composite = true
+origin = '''
+3. {{586e66330db345f5-59c0a7c1830c2834-292ad8aa7c1e8599}}
+'''
+translate = '''
+3. {{586e66330db345f5-59c0a7c1830c2834-292ad8aa7c1e8599}}
+'''
+
+[[block]]
+key = "586e66330db345f5-59c0a7c1830c2834-292ad8aa7c1e8599"
+type = "paragraph"
+origin = '''
+将访问码填入 Web UI，点击绑定。
+'''
+translate = '''
+Enter the access code in the web UI and click Bind.
+'''
+
+[[block]]
+key = "70f314bb71b07359"
+type = "heading"
+origin = '''
+### 再次访问 Web UI
+'''
+translate = '''
+### Reopen the Web UI
+'''
+
+[[block]]
+key = "1c2019f5ec66e32a"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面查看设备的 IP 地址。在同一局域网内，可通过该 IP 地址或 `http://PandaStatus.local` 打开 Web UI。修改主机名后，点击设置主机名，改用新的主机名加 `.local` 访问。
+'''
+translate = '''
+Find the device IP address on the Wi-Fi page. On the same network, open that address or `http://PandaStatus.local`. If you change the hostname, click Set Hostname and use the new name followed by `.local`.
+'''
+
+[[block]]
+key = "b564a4b9e8d8bdfd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-wifi.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-wifi.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e59f2ffcd671a6b6"
+type = "paragraph"
+origin = '''
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后设备会重启。
+'''
+translate = '''
+On the AP page, you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router use the same subnet, change the hotspot to a different subnet. The device restarts when you confirm.
+'''
+
+[[block]]
+key = "fca9a4114fccb821"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-ap.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-ap.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "a87381f778c2487c"
+type = "heading"
+origin = '''
+## 灯光控制
+'''
+translate = '''
+## Lighting Controls
+'''
+
+[[block]]
+key = "59a8cde37689abf2"
+type = "paragraph"
+origin = '''
+以下操作以 V1.0.x 固件为例。自 V2.0.0 起，H2D 模式支持为不同打印状态自定义灯效。
+'''
+translate = '''
+The following instructions apply to firmware V1.0.x. Starting with V2.0.0, you can customize lighting effects for different print states in H2D mode.
+'''
+
+[[block]]
+key = "96ab89ee3a7c69ff"
+type = "paragraph"
+origin = '''
+在控制面板选择音频律动或 H2D 模式。两种模式的默认亮度均为 50%，可在 0% 到 100% 之间调节。点击重置设置会恢复两种模式的默认亮度和三种可调打印状态的默认颜色。
+'''
+translate = '''
+Select Music or H2D on the control panel. Both modes default to 50% brightness and can be adjusted from 0% to 100%. Reset Settings restores the default brightness for both modes and the default colors for the three customizable printer states.
+'''
+
+[[block]]
+key = "ce9ded68f907c8fb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-control.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-control.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "f22d4d1752bbe5a5"
+type = "heading"
+origin = '''
+### 音频律动
+'''
+translate = '''
+### Music Mode
+'''
+
+[[block]]
+key = "4ca1d95c5e2aa44b"
+type = "paragraph"
+origin = '''
+这是出厂默认模式。随着声音增强，灯光依次从蓝色变为绿色，黄色，橙色和红色。
+'''
+translate = '''
+This is the factory default. As sound levels rise, the lights change from blue through green, yellow, and orange to red.
+'''
+
+[[block]]
+key = "c0d68f5f6b236ffc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-music.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-music.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "fc133b2199aaa896"
+type = "heading"
+origin = '''
+### H2D 模式
+'''
+translate = '''
+### H2D Mode
+'''
+
+[[block]]
+key = "a453f3dc42daf4c0"
+type = "paragraph"
+origin = '''
+绑定打印机后，灯条按下表显示打印状态。
+'''
+translate = '''
+Once the printer is bound, the strip shows the following states.
+'''
+
+[[block]]
+key = "19321501ebfb4749"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-h2d.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-h2d.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "a1444948caac040b"
+type = "table"
+origin = '''
+| 打印机状态 | 默认灯效 |
+| --- | --- |
+| 空闲 | 白色呼吸 |
+| 下载文件 | 黄色极光 |
+| 打印前准备 | 黄橙色流光 |
+| 打印中 | 白色常亮，点亮长度表示打印进度 |
+| 打印完成 | 绿色常亮后恢复空闲灯效。V1.0.0 持续 30 秒，V1.0.1 改为 15 分钟 |
+| 暂停 | 白色呼吸，点亮长度表示打印进度 |
+| 报错 | 红色闪烁 |
+'''
+translate = '''
+| Printer state | Default lighting |
+| --- | --- |
+| Idle | Pulsing white |
+| Downloading a file | Yellow aurora |
+| Preparing to print | Flowing yellow and orange |
+| Printing | Solid white, with the lit length showing progress |
+| Print complete | Solid green, then the idle effect. V1.0.0 shows green for 30 seconds. V1.0.1 changes this to 15 minutes |
+| Paused | Pulsing white, with the lit length showing progress |
+| Error | Flashing red |
+'''
+
+[[block]]
+key = "466e1008383585f8"
+type = "paragraph"
+origin = '''
+在颜色栏选择空闲，打印中或报错状态，点击预设色块或自定义颜色，然后确认。下图以修改空闲颜色为例。
+'''
+translate = '''
+Under Color, select Idle, Printing, or Error. Choose a preset or customize the color, then confirm. The example shows how to change the idle color.
+'''
+
+[[block]]
+key = "5956ff52f4460e61"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-idle-color.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-idle-color.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "42eac3a16cef68fb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-preset.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-preset.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "807bef2d46803977"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-confirm.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-confirm.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "cae6c45e2dab2174"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-custom.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-custom.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e88d4ffe8742cba4"
+type = "heading"
+origin = '''
+## 固件更新与重置
+'''
+translate = '''
+## Firmware Updates and Reset
+'''
+
+[[block]]
+key = "a47de98b1efff21d"
+type = "list"
+composite = true
+origin = '''
+{{a47de98b1efff21d-c788d818f5a96887}}
+
+{{a47de98b1efff21d-b0f2aa861e32f907}}
+'''
+translate = '''
+{{a47de98b1efff21d-c788d818f5a96887}}
+
+{{a47de98b1efff21d-b0f2aa861e32f907}}
+'''
+
+[[block]]
+key = "a47de98b1efff21d-c788d818f5a96887"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a47de98b1efff21d-c788d818f5a96887-27e0c4a5b4140e8b}}
+
+    {{a47de98b1efff21d-c788d818f5a96887-20c513195d80b76a}}
+'''
+translate = '''
+1. {{a47de98b1efff21d-c788d818f5a96887-27e0c4a5b4140e8b}}
+
+    {{a47de98b1efff21d-c788d818f5a96887-20c513195d80b76a}}
+'''
+
+[[block]]
+key = "a47de98b1efff21d-c788d818f5a96887-27e0c4a5b4140e8b"
+type = "paragraph"
+origin = '''
+在设置页面查看当前固件版本。选择下表中对应的版本，打开 `.bin` 文件并点击 Download raw file 下载。
+'''
+translate = '''
+Check the current firmware version on the Settings page. Open the desired version below, select the `.bin` file, and click Download raw file.
+'''
+
+[[block]]
+key = "a47de98b1efff21d-c788d818f5a96887-20c513195d80b76a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-settings.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-settings.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "a47de98b1efff21d-b0f2aa861e32f907"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a47de98b1efff21d-b0f2aa861e32f907-e262e0499663a292}}
+
+    {{a47de98b1efff21d-b0f2aa861e32f907-f494f4ea3c58aeb5}}
+'''
+translate = '''
+2. {{a47de98b1efff21d-b0f2aa861e32f907-e262e0499663a292}}
+
+    {{a47de98b1efff21d-b0f2aa861e32f907-f494f4ea3c58aeb5}}
+'''
+
+[[block]]
+key = "a47de98b1efff21d-b0f2aa861e32f907-e262e0499663a292"
+type = "paragraph"
+origin = '''
+在设置页面选择下载的 `.bin` 文件，等待更新完成。设备会自动重启。
+'''
+translate = '''
+Select the downloaded `.bin` file on the Settings page. Wait for the update to finish. The device restarts automatically.
+'''
+
+[[block]]
+key = "a47de98b1efff21d-b0f2aa861e32f907-f494f4ea3c58aeb5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-status-updating.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-status-updating.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "778f14d9c761f62f"
+type = "paragraph"
+origin = '''
+如需恢复出厂设置，请在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+'''
+translate = '''
+To reset the device, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect to Wi-Fi and bind the printer again.
+'''
+
+[[block]]
+key = "43796f7f0e231282"
+type = "table"
+origin = '''
+| 版本 | 更新内容 |
+| --- | --- |
+| [V2.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v2.0.0) | 支持在 H2D 模式下为不同打印状态自定义灯效，并支持连接 Home Assistant。下载文件名为 `panda_status_v1.0.3.bin`。 |
+| [V1.0.2](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.2) | 支持绑定 P2S，新增非法字符过滤。 |
+| [V1.0.1](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.1) | 调整默认热点地址和打印完成灯效。非音频律动模式下，空闲超过 120 分钟后进入待机。访问或操作 Web UI，或开始打印即可唤醒。 |
+| [V1.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.0) | 初始出厂固件。 |
+'''
+translate = '''
+| Version | Changes |
+| --- | --- |
+| [V2.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v2.0.0) | Adds customizable lighting effects for each print state in H2D mode and support for Home Assistant. The download file is named `panda_status_v1.0.3.bin`. |
+| [V1.0.2](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.2) | Adds P2S binding and filters invalid characters. |
+| [V1.0.1](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.1) | Changes the default hotspot address and print completion lighting. Outside Music mode, the strip enters standby after more than 120 minutes of inactivity. Open or use the web UI or start a print to wake it. |
+| [V1.0.0](https://github.com/bigtreetech/Panda_Status/tree/master/Firmware/v1.0.0) | Initial factory firmware. |
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical Support
+'''
+
+[[block]]
+key = "c2df407dc7693b5c"
+type = "paragraph"
+origin = '''
+如需反馈问题或提出功能建议，请前往 [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/issues)。
+'''
+translate = '''
+Report issues or request features at [bigtreetech/Panda_Status](https://github.com/bigtreetech/Panda_Status/issues).
+'''

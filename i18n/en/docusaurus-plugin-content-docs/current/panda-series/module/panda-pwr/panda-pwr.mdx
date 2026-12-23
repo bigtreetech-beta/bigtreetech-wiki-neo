@@ -1,0 +1,211 @@
+---
+sidebar_position: 1
+description: Set up Panda PWR, control power from the web UI or Panda Touch, schedule shutdowns, and update firmware.
+---
+
+# Panda PWR
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-title.webp').default} width="42%" class="right-image" />
+
+## Overview
+
+Use Panda PWR on your local network or pair it with Panda Touch to control the AC output and USB1, check energy consumption, and set a shutdown timer.
+
+</div>
+
+:::warning
+
+Use and store the device in a dry place. When connecting to a 220 V AC supply, connect the input cable to Panda PWR before plugging it into the wall outlet. Type-C is input only. The USB-A ports are output only.
+
+:::
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| AC input (IEC-C14) | AC 100–240 V |
+| AC output (IEC-C13) | AC 100–220 V |
+| Rated load current | 9 A |
+| USB1 output | 5 V / 1.5 A, switchable |
+| USB2 output | 5 V / 1.5 A, always on |
+| Type-C input | 5 V |
+| Wi-Fi module | ESP8684-MINI-1-H4 |
+| Memory | 272 KB RAM, 4 MB flash |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | -10 $^\circ\mathrm{C}$ to 60 $^\circ\mathrm{C}$ |
+
+## Package Contents
+
+<ImageView src={require('./img/panda-pwr-parts.webp').default} width="70%" />
+
+## Ports and Button
+
+<ImageView src={require('./img/panda-pwr-ports.webp').default} width="90%" />
+
+| Port | Function |
+| --- | --- |
+| USB1 | Switchable 5 V output for loads such as a USB light strip |
+| USB2 | Always-on 5 V output for devices such as Panda Touch |
+| Type-C | Input port for firmware updates and factory reset |
+
+Double-press Bind to enable the 220 V AC output. Hold it for about 3 seconds to enter pairing mode. Holding it for about 8 seconds until the red light flashes resets the device.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-bind-button.webp').default} width="90%" />
+
+| Indicator | Status |
+| --- | --- |
+| Solid blue | Standalone LAN mode |
+| Pulsing blue | Pairing with a Panda IoT device |
+| Solid green | Communication with the Panda IoT device is working |
+| Flashing green | Communication error with the Panda IoT device |
+| Pulsing red | Factory reset in progress |
+
+## First Connection
+
+1. Connect your phone or computer to `PandaPWR_XXXXXX`. The suffix is six random uppercase letters. The initial password is `987654321`.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-hotspot.webp').default} width="45%" />
+
+2. If the web UI does not open automatically, enter `http://192.168.4.1` in your browser.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-welcome.webp').default} width="45%" />
+
+3. Select your 2.4 GHz Wi-Fi network, enter its password, and click Connect. The control page opens once connected.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-wifi-setup.webp').default} width="45%" />
+
+4. On the Wi-Fi & IP page, note the IP address assigned to Panda PWR. Use this address to open the web UI from the same network. You can also add the page to your phone's home screen.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-ip-address.webp').default} width="45%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-shortcut.webp').default} width="45%" />
+
+To change networks, select Configure Wi-Fi on the Wi-Fi & IP page. To tell multiple units apart, change the hotspot name and password on the AP page and confirm.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-wifi.webp').default} width="70%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-hotspot-settings.webp').default} width="45%" />
+
+## Control Power
+
+<Tabs groupId="panda-pwr-mode">
+
+    <TabItem value="lan" label="Standalone LAN Mode" default>
+
+        When the indicator is solid blue, open the web UI on a phone or computer on the same network.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-standalone.webp').default} width="70%" />
+
+        Click Power to switch the AC output and USB 1 to control USB1 independently. Click Reset Usage to clear the energy consumption reading.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-controls.webp').default} width="70%" />
+
+        1. Select the shutdown timer, enter a duration, and start the countdown.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-countdown.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-timer.webp').default} width="90%" />
+
+        2. Pause or resume the countdown as needed. Select Stop to cancel the scheduled shutdown.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-pause.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-resume.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-stop.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="touch" label="Panda Touch">
+
+        1. Open the Panda PWR page on Panda Touch.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-touch-screen.webp').default} width="90%" />
+
+        2. Hold Bind on Panda PWR for about 3 seconds. When the blue light starts pulsing, place Panda Touch against the Panda PWR housing.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-pair.webp').default} width="90%" />
+
+        3. Check that Panda PWR data appears. If pairing fails, the device returns to standalone LAN mode.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-paired.webp').default} width="90%" />
+
+        If the IP address changes, bring Panda Touch close to Panda PWR again to obtain the new address. Unpair the current device before pairing another one.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-unpair.webp').default} width="90%" />
+
+        **Auto power-off after printing**
+
+        1. Enable Auto Power-off and set the countdown duration. Select either the bed or nozzle temperature and set its threshold.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-auto-off.webp').default} width="90%" />
+
+        2. After printing finishes, the countdown starts when the printer is online and the selected temperature is below the threshold. It pauses if either condition is no longer met and resumes when both are met again. When the countdown ends, Panda PWR cuts power to the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-auto-off-timer.webp').default} width="90%" />
+
+        Select RST Usage to reset the energy consumption reading.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-clear-usage.webp').default} width="90%" />
+
+        Enable USB1 Follow Printer Light to supply 5 V through USB1 when the printer light is on and disable the output when it is off. Turn off this option to control USB1 manually.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-follow-light.webp').default} width="90%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Factory Reset
+
+Select Factory Reset on the OTA page of the web UI, or hold Bind for about 8 seconds until the red light flashes.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-reset.webp').default} width="70%" />
+
+After the reset, the hotspot name is `Panda PWR_XXXXX` with five random uppercase letters. The password resets to `9876543210`.
+
+## Firmware Updates and Recovery
+
+1. Open the desired `.bin` file below and click Download raw file on GitHub. Do not use the browser's Save Link As command.
+
+2. On the OTA page of the web UI, select the downloaded file and wait for the update to finish.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-update.webp').default} width="90%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-pwr/img/panda-pwr-updated.webp').default} width="90%" />
+
+| Firmware | Changes |
+| --- | --- |
+| [V1.0.0.1](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin) | Fixes Panda Touch pairing and Wi-Fi scanning. Adds mDNS so Panda Touch can discover the IP address on the LAN. Updates the Wi-Fi list layout and supports Wi-Fi passwords up to 63 characters. |
+| [V1.0.0](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0/panda_pwr-v1.0.0.bin) | Initial factory firmware. |
+
+If the device cannot start and OTA updates are unavailable, use the [recovery tool](https://github.com/bigtreetech/PandaPWR/blob/master/Recovery_tool/Recovery_tool.rar).
+
+## Technical Support
+
+For assistance, contact service001@biqu3d.com. Submit feature requests to [bigtreetech/PandaPWR](https://github.com/bigtreetech/PandaPWR/issues).
+
+## FCC Warning
+
+This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) this device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate the equipment.
+
+NOTE: This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation. This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:
+
+- Reorient or relocate the receiving antenna.
+
+- Increase the separation between the equipment and receiver.
+
+- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
+
+- Consult the dealer or an experienced radio/TV technician for help.
+
+To maintain compliance with FCC's RF exposure guidelines, this equipment should be installed and operated with a minimum distance of 20 cm between the radiator and your body. Use only the supplied antenna.

@@ -1,0 +1,211 @@
+---
+sidebar_position: 1
+description: 连接 Panda PWR，使用 Web UI 或 Panda Touch 控制电源，设置定时关机并更新固件。
+---
+
+# Panda PWR
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-pwr-title.webp').default} width="42%" class="right-image" />
+
+## 产品简介
+
+Panda PWR 可在局域网内独立使用，也可与 Panda Touch 配对。你可以控制交流输出和 USB1，查看耗电量并设置关机倒计时。
+
+</div>
+
+:::warning
+
+请在干燥环境中使用和存放。连接 220 V 交流电源时，先将输入线接到 Panda PWR，再将插头插入电源插座。Type-C 仅用于输入，USB-A 仅用于输出。
+
+:::
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 交流输入（IEC-C14） | AC 100–240 V |
+| 交流输出（IEC-C13） | AC 100–220 V |
+| 额定带载电流 | 9 A |
+| USB1 输出 | 5 V / 1.5 A，可控 |
+| USB2 输出 | 5 V / 1.5 A，常开 |
+| Type-C 输入 | 5 V |
+| Wi-Fi 模组 | ESP8684-MINI-1-H4 |
+| 存储 | 272 KB RAM，4 MB Flash |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 工作温度 | -10 $^\circ\mathrm{C}$ 至 60 $^\circ\mathrm{C}$ |
+
+## 包装清单
+
+<ImageView src={require('./img/panda-pwr-parts.webp').default} width="70%" />
+
+## 接口和按键
+
+<ImageView src={require('./img/panda-pwr-ports.webp').default} width="90%" />
+
+| 接口 | 用途 |
+| --- | --- |
+| USB1 | 可开关的 5 V 输出，适用于 USB 灯条等负载 |
+| USB2 | 常开 5 V 输出，可为 Panda Touch 供电 |
+| Type-C | 输入端口，用于固件更新和恢复出厂设置 |
+
+双击 Bind 按键可开启 220 V 交流输出。长按约 3 秒进入绑定模式，长按约 8 秒直至红灯闪烁会恢复出厂设置。
+
+<ImageView src={require('./img/panda-pwr-bind-button.webp').default} width="90%" />
+
+| 指示灯 | 状态 |
+| --- | --- |
+| 蓝色常亮 | 局域网独立模式 |
+| 蓝色呼吸 | 正在绑定 Panda IoT 设备 |
+| 绿色常亮 | 与 Panda IoT 设备通信正常 |
+| 绿色闪烁 | 与 Panda IoT 设备通信异常 |
+| 红色呼吸 | 正在恢复出厂设置 |
+
+## 首次连接
+
+1. 用手机或电脑连接热点 `PandaPWR_XXXXXX`。后缀是 6 个随机大写字母，初始密码为 `987654321`。
+
+    <ImageView src={require('./img/panda-pwr-hotspot.webp').default} width="45%" />
+
+2. 若未自动打开 Web UI，在浏览器中输入 `http://192.168.4.1`。
+
+    <ImageView src={require('./img/panda-pwr-welcome.webp').default} width="45%" />
+
+3. 选择 2.4 GHz Wi-Fi，输入密码，点击 Connect。连接后会自动进入控制页面。
+
+    <ImageView src={require('./img/panda-pwr-wifi-setup.webp').default} width="45%" />
+
+4. 在 Wi-Fi & IP 页面记下分配给 Panda PWR 的 IP 地址。同一局域网内的设备可用该地址访问 Web UI，也可将网页添加到手机主屏幕。
+
+    <ImageView src={require('./img/panda-pwr-ip-address.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-pwr-shortcut.webp').default} width="45%" />
+
+如需更换网络，在 Wi-Fi & IP 页面点击 Wi-Fi 配置。要区分多台 Panda PWR，可在 AP 页面修改热点名称和密码并确认。
+
+<ImageView src={require('./img/panda-pwr-wifi.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-pwr-hotspot-settings.webp').default} width="45%" />
+
+## 控制电源
+
+<Tabs groupId="panda-pwr-mode">
+
+    <TabItem value="lan" label="局域网独立模式" default>
+
+        蓝灯常亮时，在同一局域网内用手机或电脑打开 Web UI。
+
+        <ImageView src={require('./img/panda-pwr-standalone.webp').default} width="70%" />
+
+        点击 Power 控制交流输出，点击 USB 1 单独控制 USB1。点击 Reset Usage 清零耗电量记录。
+
+        <ImageView src={require('./img/panda-pwr-controls.webp').default} width="70%" />
+
+        1. 点击定时关机，输入倒计时时长并启动。
+
+            <ImageView src={require('./img/panda-pwr-countdown.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-pwr-timer.webp').default} width="90%" />
+
+        2. 倒计时期间可暂停或继续计时。要取消本次关机，点击停止。
+
+            <ImageView src={require('./img/panda-pwr-pause.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-pwr-resume.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-pwr-stop.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="touch" label="Panda Touch">
+
+        1. 在 Panda Touch 上打开 Panda PWR 页面。
+
+            <ImageView src={require('./img/panda-pwr-touch-screen.webp').default} width="90%" />
+
+        2. 长按 Panda PWR 的 Bind 按键约 3 秒，蓝灯开始呼吸时，将 Panda Touch 贴到 Panda PWR 外壳上。
+
+            <ImageView src={require('./img/panda-pwr-pair.webp').default} width="90%" />
+
+        3. 确认页面已显示 Panda PWR 数据。绑定失败时，设备会返回局域网独立模式。
+
+            <ImageView src={require('./img/panda-pwr-paired.webp').default} width="90%" />
+
+        如果 Panda PWR 的 IP 地址改变，请再次将 Panda Touch 贴近 Panda PWR 以获取新地址。如需改绑其他设备，请先解除当前绑定。
+
+        <ImageView src={require('./img/panda-pwr-unpair.webp').default} width="90%" />
+
+        **打印完成后自动关机**
+
+        1. 开启自动断电，设置倒计时时长。选择热床温度或喷嘴温度作为判断条件，并设置温度限值。
+
+            <ImageView src={require('./img/panda-pwr-auto-off.webp').default} width="90%" />
+
+        2. 打印完成后，当打印机在线且所选温度低于设定值时，倒计时开始。任一条件不满足时，倒计时暂停。两个条件重新满足后，倒计时继续。倒计时结束后，Panda PWR 切断打印机电源。
+
+            <ImageView src={require('./img/panda-pwr-auto-off-timer.webp').default} width="90%" />
+
+        点击 RST Usage 可清零耗电量记录。
+
+        <ImageView src={require('./img/panda-pwr-clear-usage.webp').default} width="90%" />
+
+        开启 USB1 跟随打印机灯光后，打印机灯亮时 USB1 输出 5 V，灯灭时停止输出。关闭跟随后，USB1 由手动控制。
+
+        <ImageView src={require('./img/panda-pwr-follow-light.webp').default} width="90%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 恢复出厂设置
+
+在 Web UI 的 OTA 页面点击恢复出厂设置，或长按 Bind 按键约 8 秒，直到红灯闪烁。
+
+<ImageView src={require('./img/panda-pwr-reset.webp').default} width="70%" />
+
+重置后的热点名称为 `Panda PWR_XXXXX`，后缀是 5 个随机大写字母。密码重置为 `9876543210`。
+
+## 固件更新与恢复
+
+1. 下载下表中所需的 `.bin` 文件。打开 GitHub 文件页后，点击 Download raw file。不要使用浏览器的链接另存为。
+
+2. 打开 Web UI 的 OTA 页面，选择下载的文件，等待更新完成。
+
+    <ImageView src={require('./img/panda-pwr-update.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-pwr-updated.webp').default} width="90%" />
+
+| 固件 | 更新内容 |
+| --- | --- |
+| [V1.0.0.1](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin) | 修复 Panda Touch 绑定和 Wi-Fi 扫描问题。新增 mDNS，支持 Panda Touch 在局域网内获取 IP 地址。调整 Wi-Fi 列表布局，Wi-Fi 密码最长支持 63 个字符。 |
+| [V1.0.0](https://github.com/bigtreetech/PandaPWR/blob/master/Firmware/1.0.0/panda_pwr-v1.0.0.bin) | 初始出厂固件。 |
+
+如果设备无法启动且不能通过 OTA 更新，请使用[恢复工具](https://github.com/bigtreetech/PandaPWR/blob/master/Recovery_tool/Recovery_tool.rar)。
+
+## 技术支持
+
+如需帮助，请联系 service001@biqu3d.com。功能建议可提交至 [bigtreetech/PandaPWR](https://github.com/bigtreetech/PandaPWR/issues)。
+
+## FCC 警告
+
+本设备遵从美国联邦通信委员会（FCC）规则第 15 部分的要求。其操作受制于两项条件：（1）本设备不得产生有害的干扰；（2）本设备必须承受包括可能引起非预期操作的干扰在内的所有干扰。任何未获得合规责任方明确批准的更改或修改，都有可能导致用户操作权限的丧失。
+
+注明：经测试，本设备符合 FCC 规则第 15 部分对 B 类数字设备所设定的限制。这些限制的目的是为住宅安装提供合理的防护措施，以防止有害干扰。本设备可产生和使用射频能量，并能辐射射频能量。若未按照说明安装和使用，可能会对无线电通信造成干扰。然而，不能确保在所有安装环境中都不会产生干扰。若本设备对无线或电视接收造成了有害干扰，用户可尝试以下一种或多种措施来解决干扰：
+
+- 调整或更换接收天线的位置。
+
+- 增大设备与接收器之间的距离。
+
+- 将设备连接至与接收器不同电路的插座。
+
+- 咨询销售商或资深无线电/电视技术人员。
+
+为符合 FCC 射频暴露指南，安装和使用本设备时，应确保发射器与人体之间至少保持 20 cm 的距离。务必仅使用随附的天线。

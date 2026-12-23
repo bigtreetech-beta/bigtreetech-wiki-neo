@@ -1,0 +1,239 @@
+---
+sidebar_position: 1
+description: Identify Panda RGB Controller ports, wire the light strips, bind your printer, and configure lighting.
+---
+
+# Panda RGB Controller
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-title.webp').default} width="48%" class="right-image" />
+
+## Overview
+
+Panda RGB Controller uses Wi-Fi to control external RGB strips and change lighting based on printer status. The board has several strip connectors and a firmware programming header. Strip adapter cables are included.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Board dimensions | 100 mm $\times$ 25 mm |
+| Microcontroller | ESP32-C3-MINI |
+| Power input | 5.5 mm $\times$ 2.1 mm DC jack, 24 V / 3 A |
+| Logic voltage | 3.3 V |
+| 5 V RGB outputs | 3-pin PH2.0, 1.5 A peak. 3-pin XH2.54, 2 A peak |
+| 24 V RGB outputs | Two 4-pin XH2.54 ports, 2 A peak |
+| 24 V power output | 2-pin XH2.54, 1.5 A peak |
+
+## Ports and Cables
+
+:::warning
+
+Disconnect power before wiring. Check the strip voltage and port labels. Never connect a 5 V strip to a 24 V output.
+
+:::
+
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-diagram.webp').default} width="100%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-ports.webp').default} width="100%" />
+
+The cable numbers below match the adapter cables in this image.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-cables.webp').default} width="85%" />
+
+## Installation and Wiring
+
+Choose where to mount the controller. The bracket can hold both Panda Branch and Panda RGB Controller.
+
+<Tabs groupId="panda-rgb-controller-mount">
+
+    <TabItem value="station" label="Panda Station" default>
+
+        1. Download and print the [Panda Station controller enclosure](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Station%20RGB%20Controller%20Mounting%20Case.stp).
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-case.webp').default} width="70%" />
+
+        2. Use the supplied HA M3 $\times$ 10 screws to secure the board to the bracket. Fasten the bracket to the enclosure with M3 $\times$ 6 screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+
+        3. Remove the indicated screws from the back of [Panda Station](../panda-station/panda-station.mdx). Secure the enclosure with the supplied M3 $\times$ 15 screws. The last two images show the enclosed version and Naked Panda Station, respectively.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-screws.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-install.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-naked-install.webp').default} width="90%" />
+
+        4. Use cable 5 to connect the bottom RGB strip to the port marked in red. Use cable 2 to power the interior lighting from the port marked in green. Naked Panda Station requires a separate interior lighting kit.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-station-wiring.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="den" label="Panda Den">
+
+        1. Download and print the [Panda Den mounting plate](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Den%20RGB%20Controller%20installation%20back%20panel.stl).
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-plate.webp').default} width="70%" />
+
+        2. Use the supplied HA M3 $\times$ 10 screws to secure the board to the bracket. Fasten the bracket to the enclosure with M3 $\times$ 6 screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-board.webp').default} width="90%" />
+
+        3. Remove the rear metal panel from [Panda Den](../panda-den/panda-den.mdx). Connect the RGB strip to the port marked in red using cable 3, then fit the printed mounting plate.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-cover.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-wiring.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-case.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-mount.webp').default} width="45%" />
+
+        4. To connect Panda Station as well, use cable 5 for its bottom RGB strip and cable 2 for its interior lighting.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-combined.webp').default} width="45%" />
+
+        5. If you have the optional Panda Perch PX lighting kit, connect its strip with cable 4.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-den-case.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="perch" label="Panda Perch PX / H2">
+
+        1. Download and print the [Panda Perch controller enclosure](https://github.com/bigtreetech/PandaRGBController/blob/master/Print_Files/Panda%20Perch%20H2D%20RGB%20Controller%20Case.stl).
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-case.webp').default} width="45%" />
+
+        2. Use the supplied screws to attach the board to the bracket, then secure the bracket to the enclosure.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-bracket.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-enclosure.webp').default} width="90%" />
+
+        3. Clip the enclosure into the hexagonal mounting holes on the rack. Use cable 3 for the [Panda Perch H2](../panda-perch-h2/panda-perch-h2.mdx) strip with the connector arrows facing each other. Use cable 4 for the [Panda Perch PX](../panda-perch/panda-perch.mdx) strip.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-clip.webp').default} width="70%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-h2.webp').default} width="90%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-px.webp').default} width="45%" />
+
+        4. To connect Panda Station as well, follow the wiring diagrams below.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-station.webp').default} width="45%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-rgb-controller/img/panda-rgb-controller-perch-wiring.webp').default} width="90%" />
+
+    </TabItem>
+
+</Tabs>
+
+## First Connection {/* #first-connection */}
+
+After first power-up or a factory reset, a blue chasing light means the device is not bound to a printer.
+
+### Connect to Wi-Fi {/* #wifi-connect */}
+
+1. Connect your phone or computer to the `Panda_RGB_Controller_XXXXXXXXXX` hotspot. The default password is `987654321`.
+
+2. If the web UI does not open automatically, enter `http://192.168.254.1` in your browser.
+
+3. Select the interface language. The default is English. Click Next, wait for the scan to finish, and select the Wi-Fi network used by your printer.
+
+    <ImageView src={require('./img/panda-rgb-controller-language.webp').default} width="45%" />
+
+4. Enter the Wi-Fi password and click Connect. If the connection fails, check the network and password and try again. Once connected, select Bind Printer or cancel to stay on the Wi-Fi page.
+
+    <ImageView src={require('./img/panda-rgb-controller-connected.webp').default} width="90%" />
+
+### Bind the Printer {/* #printer-bind */}
+
+1. On the Printer page, scan for printers on the same local network and select yours. Check the automatically filled serial number and IP address.
+
+    <ImageView src={require('./img/panda-rgb-controller-printer.webp').default} width="45%" />
+
+2. Find the access code in the printer's network or LAN settings. The menu location varies by printer model and firmware version.
+
+3. Enter the access code in the web UI and click Bind.
+
+If the Klipper binding option is available, scan for the printer or enter its IP address to bind it.
+
+### Reopen the Web UI
+
+Find the device IP address on the Wi-Fi page. On the same network, open that address or `http://PandaRGBController.local`. If you change the hostname, click Set Hostname and use the new name followed by `.local`.
+
+<ImageView src={require('./img/panda-rgb-controller-wifi.webp').default} width="45%" />
+
+On the AP page, you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router use the same subnet, change the hotspot to a different subnet. The device restarts when you confirm.
+
+<ImageView src={require('./img/panda-rgb-controller-ap.webp').default} width="45%" />
+
+## Lighting Controls
+
+Open the control panel, turn on the RGB lights, select an effect, and adjust the brightness. Some effects also support speed or color adjustments.
+
+<ImageView src={require('./img/panda-rgb-controller-control.webp').default} width="45%" />
+
+Enable the warning override to flash red instead of the current effect when the printer reports an error. This requires a bound printer, a working network connection, and the RGB lights switched on.
+
+Choose Static, Breathing, Strobing, Color Cycle, Warning Hot, or H2D Style.
+
+<ImageView src={require('./img/panda-rgb-controller-effects.webp').default} width="45%" />
+
+### High Temperature Warning
+
+The effect changes with printer temperature. Choose static or flashing lighting separately for the safe and hot states.
+
+<ImageView src={require('./img/panda-rgb-controller-temperature.webp').default} width="45%" />
+
+### H2D Style
+
+Lighting follows printer status. Click the Idle swatch to change the idle color.
+
+<ImageView src={require('./img/panda-rgb-controller-h2d.webp').default} width="45%" />
+
+### Customize Colors
+
+Select Static and click the color field. Choose a preset or click a custom swatch to open the color picker. Select a color and confirm.
+
+<ImageView src={require('./img/panda-rgb-controller-picker.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-rgb-controller-custom.webp').default} width="45%" />
+
+## Firmware Updates and Reset
+
+1. Check the current firmware version on the Settings page. Open the desired version below, select the `.bin` file, and click Download raw file.
+
+    <ImageView src={require('./img/panda-rgb-controller-settings.webp').default} width="45%" />
+
+2. Select the downloaded `.bin` file on the Settings page. Wait for the update to finish. The device restarts automatically.
+
+    <ImageView src={require('./img/panda-rgb-controller-updating.webp').default} width="45%" />
+
+To reset the device, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect to Wi-Fi and bind the printer again.
+
+| Version | Changes |
+| --- | --- |
+| [V1.0.2](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.2) | No release notes were provided. |
+| [V1.0.1](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.1) | Adds P2S binding. |
+| [V1.0.0](https://github.com/bigtreetech/PandaRGBController/tree/master/Firmware/v1.0.0) | Initial factory firmware. |
+
+## Technical Support
+
+For assistance, contact service001@biqu3d.com. Report issues or request features at [bigtreetech/PandaRGBController](https://github.com/bigtreetech/PandaRGBController/issues).
