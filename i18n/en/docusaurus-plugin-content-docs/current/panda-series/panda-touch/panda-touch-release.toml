@@ -272,6 +272,137 @@ If the display shows `OTA is not finished yet`, follow step 3 to upload the matc
 '''
 
 [[block]]
+key = "77dc137cab6fd6af"
+type = "heading"
+origin = '''
+### 更换主页的熊猫图片 {/* #custom-home-image */}
+'''
+translate = '''
+### Changing the Panda Image on the Home Screen {/* #custom-home-image */}
+'''
+
+[[block]]
+key = "d67def795bad8879"
+type = "paragraph"
+origin = '''
+如果只想更换图片，无需重刷 `.bin` 固件。请在打印结束后操作，并保持设备供电和网络连接稳定。
+'''
+translate = '''
+To change the image alone, you do not need to reinstall the `.bin` firmware. Wait for printing to finish and keep the device powered on with a stable network connection.
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e"
+type = "list"
+composite = true
+origin = '''
+{{5d5eb1c64b58bd3e-c772d4cdceb3ca33}}
+{{5d5eb1c64b58bd3e-159e34319944fc24}}
+{{5d5eb1c64b58bd3e-5638c134d58826ca}}
+{{5d5eb1c64b58bd3e-ccc213949ae0574b}}
+'''
+translate = '''
+{{5d5eb1c64b58bd3e-c772d4cdceb3ca33}}
+{{5d5eb1c64b58bd3e-159e34319944fc24}}
+{{5d5eb1c64b58bd3e-5638c134d58826ca}}
+{{5d5eb1c64b58bd3e-ccc213949ae0574b}}
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-c772d4cdceb3ca33"
+type = "listItem"
+composite = true
+origin = '''
+1. {{5d5eb1c64b58bd3e-c772d4cdceb3ca33-5b98136c71cb7f8a}}
+'''
+translate = '''
+1. {{5d5eb1c64b58bd3e-c772d4cdceb3ca33-5b98136c71cb7f8a}}
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-c772d4cdceb3ca33-5b98136c71cb7f8a"
+type = "paragraph"
+origin = '''
+打开 [Panda Touch IMG 生成器](https://ptimgtool.bttwiki.com/)，确认页面标注的固件版本与设备一致。
+'''
+translate = '''
+Open the [Panda Touch IMG generator](https://ptimgtool.bttwiki.com/) and check that the firmware version shown matches your device.
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-159e34319944fc24"
+type = "listItem"
+composite = true
+origin = '''
+2. {{5d5eb1c64b58bd3e-159e34319944fc24-25977b26bc614f22}}
+'''
+translate = '''
+2. {{5d5eb1c64b58bd3e-159e34319944fc24-25977b26bc614f22}}
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-159e34319944fc24-25977b26bc614f22"
+type = "paragraph"
+origin = '''
+选择一张 32 位 PNG 图片，宽度不超过 280 像素，高度不超过 306 像素。需要自定义界面文字时，请同时选择与固件匹配的 [YML 语言文件](https://github.com/bigtreetech/PandaTouch/tree/master/Translation)。未提供 YML 文件时，生成器将使用默认语言包。
+'''
+translate = '''
+Choose a 32-bit PNG up to 280 pixels wide and 306 pixels high. To customize the interface text, also select a [YML language file](https://github.com/bigtreetech/PandaTouch/tree/master/Translation) for your firmware version. If you omit the YML file, the generator uses the default language pack.
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-5638c134d58826ca"
+type = "listItem"
+composite = true
+origin = '''
+3. {{5d5eb1c64b58bd3e-5638c134d58826ca-0f4b6d6b61c8b18c}}
+'''
+translate = '''
+3. {{5d5eb1c64b58bd3e-5638c134d58826ca-0f4b6d6b61c8b18c}}
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-5638c134d58826ca-0f4b6d6b61c8b18c"
+type = "paragraph"
+origin = '''
+检查预览，点击 `生成`，保存生成的 `.img` 文件。
+'''
+translate = '''
+Check the preview, click `Generate`, and save the generated `.img` file.
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-ccc213949ae0574b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{5d5eb1c64b58bd3e-ccc213949ae0574b-ab7d96af5e4c13cf}}
+'''
+translate = '''
+4. {{5d5eb1c64b58bd3e-ccc213949ae0574b-ab7d96af5e4c13cf}}
+'''
+
+[[block]]
+key = "5d5eb1c64b58bd3e-ccc213949ae0574b-ab7d96af5e4c13cf"
+type = "paragraph"
+origin = '''
+在同一局域网内，用浏览器打开 Panda Touch 的 IP 地址。点击 `Update File`，再点击 `Choose File`，选择刚生成的 `.img` 文件。等待设备自动重启后，检查主页图片和界面语言。
+'''
+translate = '''
+On the same LAN, open the IP address of Panda Touch in a browser. Click `Update File`, then `Choose File`, and select the `.img` file you just generated. Wait for the device to restart automatically, then check the home screen image and interface language.
+'''
+
+[[block]]
+key = "d669d7811456301a"
+type = "paragraph"
+origin = '''
+每次生成 IMG 文件时都要重新选择自定义图片，否则生成器会使用默认熊猫图片。要恢复原版界面，请通过 `Update File` 上传与当前固件版本匹配的官方语言 `.img` 文件。
+'''
+translate = '''
+Select your custom image each time you generate an IMG file. Otherwise, the generator uses the default panda image. To restore the original interface, use `Update File` to upload the official language `.img` file for your current firmware version.
+'''
+
+[[block]]
 key = "68c8845911407dd1"
 type = "heading"
 origin = '''

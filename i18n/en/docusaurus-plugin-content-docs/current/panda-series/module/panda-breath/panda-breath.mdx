@@ -23,28 +23,30 @@ import TabItem from '@theme/TabItem';
 
 :::warning
 
-This firmware adds some important new features as well as bug fixes. Without installing it, there is the possibility that your Panda Breath may turn off after 30s of heating each time you try to use it as a result of the integrated software safety monitor being overly sensitive on one of the thermistor inputs. This firmware adds a small self-calibration feature on the very first startup which helps to identify the specific characteristics of your Panda Breath.
+This firmware adds some important new features as well as bug fixes. Without this update, Panda Breath may stop heating 30 s into each heating cycle because the thermal protection logic is too sensitive to readings from one of the thermistors. The new firmware adds self-calibration during the first heating cycle to help compensate for this sensitivity.
 
 :::
 
+Firmware 04.00.00.02 supports pairing with the BIQU Hub App. It does not support the web UI, Home Assistant, or binding to a Klipper printer. Check which features you need before upgrading.
+
+</div>
+
 - **Product Link**: [Buy Here](https://biqu.equipment/products/biqu-panda-breath-v1-1-2?_pos=1&_sid=be3a2fd30&_ss=r)
 - **Print files are available on**: [GitHub bigtreetech/Panda_Breath](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)
-- **GitHub：** https://github.com/bigtreetech/Panda_Breath
+- **GitHub**: [Panda Breath](https://github.com/bigtreetech/Panda_Breath)
 
 ## Revision Log
 
-| Version | Date           | Revision            |
+| Version | Date | Revision |
 | :----- | :------------- | :------------------ |
-| v1.00  | December 12th, 2025 | Initial Version            |
-| v1.10  | May 30, 2026 | Refined product size for P2S compatibility |
+| v1.00 | December 12th, 2025 | Initial Version |
+| v1.10 | May 30, 2026 | Refined product size for P2S compatibility |
 
 ## Introduction
 
-- The BIQU Panda Breath is a chamber heater and filter for Bambu Lab printers. It uses a 300W PTC heater to warm the chamber, which helps prevent warping, strengthens layer adhesion in engineering materials (ABS, ASA, PC, PA...), and improves first-layer adhesion for all filaments.
+- The BIQU Panda Breath is a chamber heater and filter for Bambu Lab printers. It uses a 300 W PTC heater to warm the chamber, which helps prevent warping, strengthens layer adhesion in engineering materials (ABS, ASA, PC, PA...), and improves first-layer adhesion for all filaments.
 
 - Its dual HEPA and carbon filters remove fine particles and VOCs from the air during printing, reducing odors and improving air quality.
-
-</div>
 
 ## Key Features
 
@@ -56,9 +58,9 @@ This firmware adds some important new features as well as bug fixes. Without ins
 
 - Automatic Start/Stop: Intelligently manages chamber heating and air filtration by monitoring the print bed's temperature in real time.
 
-- High-Temperature Capability: Reaches up to 60$^\circ\mathrm{C}$ chamber temperature, ideal for engineering-grade filaments.
+- High-Temperature Capability: Reaches up to 60 $^\circ\mathrm{C}$ chamber temperature, ideal for engineering-grade filaments.
 
-- Wireless Control: Onboard ESP32 WiFi module enables remote operation.
+- Wireless Control: Onboard ESP32 Wi-Fi module enables remote operation.
 
 - Rapid Heating: High-power PTC heater ensures fast temperature ramp-up.
 
@@ -68,27 +70,27 @@ This firmware adds some important new features as well as bug fixes. Without ins
 
 ## Technical Specifications
 
-| Product Name       | Panda Breath V1.0                                                                                                                                                                        | Panda Breath V1.1                                 |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Compatibility         | Compatible with P1S, P1P, X1C, and A1 (A1 requires Panda Shelter). Supports Klipper printers (Snapmaker U1, Voron, and more). Currently requires manual heating control; automatic operation coming soon via firmware update.* | Supports all Panda Breath V1.0 compatible models （+ Added P2S compatibility） |
-| Product Dimensions (mm)     | 175.5x74.93x273                                                                                                                                                                          | 175.5x44.00x278                                   |
-| Main Controller           | ESP32-C3-MINI                                                                                                                                                                            |                                                   |
-| Power Input       | AC 110 V–220 V                                                                                                                                                                              |                                                   |
-| PTC Heater Power   | 300 W                                                                                                                                                                                     |                                                   |
-| Fans  | 2pcs 75x75x30 mm, 7.8 W rated, 5000 RPM, 19.2 CFM max airflow                                                                                                                             |                                                   |
-| Standby Power       | 0.45 W                                                                                                                                                                                    |
-| Operating Power       | 350 W                                                                                                                                                                                     |                                                   |
-| Logic Voltage       | 3.3 V                                                                                                                                                                                     |                                                   |
-| Power Cable Length       | 1.1 m                                                                                                                                                                                     |                                                   |
-| PTC Temperature Limit       | 105 $^\circ\mathrm{C}$                                                                                                                                                                                     |                                                   |
-| Maximum Chamber Temperature | 60 $^\circ\mathrm{C}$                                                                                                                                                                                      |                                                   |
-| Minimum Operating Ambient Temperature   | 15 $^\circ\mathrm{C}$                                                                                                                                                                                      |                                                   |
+| Product Name | Panda Breath V1.0 | Panda Breath V1.1 |
+| --- | --- | --- |
+| Compatibility | Compatible with P1S, P1P, X1C, and A1 (A1 requires Panda Shelter). Supports Klipper printers (Snapmaker U1, Voron, and more). With the initial firmware, you must start heating manually. Support for starting and stopping heating automatically with Klipper is planned for a later firmware update. | Supports all Panda Breath V1.0 compatible models (plus P2S) |
+| Product Dimensions (mm) | 175.5 $\times$ 74.93 $\times$ 273 | 175.5 $\times$ 44.00 $\times$ 278 |
+| Main Controller | ESP32-C3-MINI |  |
+| Power Input | AC 110–220 V |  |
+| PTC Heater Power | 300 W |  |
+| Fans | 2 pcs 75 $\times$ 75 $\times$ 30 mm, 7.8 W rated, 5000 RPM, 19.2 CFM max airflow |  |
+| Standby Power | 0.45 W |  |
+| Operating Power | 350 W |  |
+| Logic Voltage | 3.3 V |  |
+| Power Cable Length | 1.1 m |  |
+| PTC Temperature Limit | 105 $^\circ\mathrm{C}$ |  |
+| Maximum Chamber Temperature | 60 $^\circ\mathrm{C}$ |  |
+| Minimum Operating Ambient Temperature | 15 $^\circ\mathrm{C}$ |  |
 
 ## Dimensions
 
-<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/product-size-v1.0.webp').default} alt="" width="300"  />
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/product-size-v1.0.webp').default} alt="" width="45%" />
 
-<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/product-size-v1.1.webp').default} alt="" width="200"  />
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/product-size-v1.1.webp').default} alt="" width="30%" />
 
 ## Installation Guide
 
@@ -136,7 +138,7 @@ This firmware adds some important new features as well as bug fixes. Without ins
 
     :::
 
-4. Fasten Panda Breath using the included M3x8 self-tapping screws.
+4. Fasten Panda Breath using the included M3 $\times$ 8 self-tapping screws.
 
     :::tip
 
@@ -214,7 +216,7 @@ Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currentl
 
     :::tip
 
-    If your X1 has factory-installed threaded posts on the right side (early batches), use the included M3x8 machine screws directly—no printed insert needed.
+    If your X1 has factory-installed threaded posts on the right side (early batches), use the included M3 $\times$ 8 machine screws directly—no printed insert needed.
 
     :::
 
@@ -238,7 +240,7 @@ Remaining Steps: Follow P Series Steps 5–8 for cable management and power conn
 
 ### Installation Steps for Snapmaker U1
 
-1. Take the two pre-printed clamp blocks, insert an M3x14 self-tapping screw into each hole on the left mounting bracket. Do not tighten the screws completely at this stage; leave them loose for adjustment.
+1. Take the two pre-printed clamp blocks, insert an M3 $\times$ 14 self-tapping screw into each hole on the left mounting bracket. Do not tighten the screws completely at this stage; leave them loose for adjustment.
 
     :::tip
 
@@ -281,6 +283,8 @@ Installation is now complete.
 <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/button02.webp').default} alt="" width="35%"  />
 
 ## Initial Connection
+
+The network setup and control instructions below apply to V1.0.x firmware. For firmware 04.00.00.02, pair the device in the BIQU Hub App.
 
 After the first power-on, the Panda Breath defaults to Auto Mode, and the green indicator on the button turns on. Note: Auto Mode requires the Panda Breath to be paired with a printer.
 
@@ -401,7 +405,7 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
 <ImageView src={require('./img/wifi-ap.webp').default} alt="" width="35%"  />
 
-1. AP Page Selection: When you tap the icon, it will turn red to indicate that you are on the AP page.
+1. Tap the AP icon at the bottom to open the AP hotspot settings. The icon turns red when selected.
 
 2. AP Hotspot Switch
 
@@ -459,9 +463,9 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
     1. Target chamber temperature.
 
-    2. Filter fan activation temperature (when the printer's heated bed temperature exceeds this value, Panda Breath automatically turns on the filter fan).
+    2. Filter fan activation temperature. When the printer's bed temperature setpoint exceeds this threshold, Panda Breath automatically turns on the filter fan.
 
-    3. Chamber heating activation temperature（when the printer's heated bed temperature exceeds this value, Panda Breath automatically starts heating and filtration.）
+    3. Chamber heating activation temperature. When the printer's bed temperature setpoint exceeds this threshold, Panda Breath automatically starts heating and filtration.
 
 - Forced On Mode
 
@@ -477,15 +481,39 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
     2. Quick parameter setting buttons:
 
-        - PLA : Target temperature 55$^\circ\mathrm{C}$, drying time 12 hours.
+        - PLA: Target temperature 55 $^\circ\mathrm{C}$, drying time 12 hours.
 
-        - PETG：Target temperature 60$^\circ\mathrm{C}$, drying time 12 hours.
+        - PETG: Target temperature 60 $^\circ\mathrm{C}$, drying time 12 hours.
 
         - Custom: Manually adjusted values will be saved as custom settings.
 
     3. Start/Stop drying
 
+### Connect to Home Assistant
+
+V1.0.4 and V1.0.5 support Home Assistant via MQTT.
+
+1. Open the HA page in the web UI. Enter the IP address and port of your MQTT broker. The default port is `1883`.
+
+2. If the broker requires authentication, enter the username and password. Otherwise, leave both fields blank.
+
+3. Click Bind.
+
+<ImageView src={require('./img/panda-breath-home-assistant.webp').default} width="40%" />
+
 ## Firmware History
+
+### [04.00.00.02](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/04.00.00.02)
+
+- Adds BIQU Hub App pairing, improves Wi-Fi connectivity, and fixes an issue with the filter fan activation temperature. This version does not support the web UI, Home Assistant, or binding to a Klipper printer.
+
+### [V1.0.5](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5)
+
+- Adds support for binding to P3C in addition to the features in V1.0.4.
+
+### [V1.0.4](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.4)
+
+- Adds Home Assistant support.
 
 ### [V1.0.3](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.3)
 
@@ -501,7 +529,7 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
 ## Feature Requests
 
-If you'd like to see certain features in the upcoming firmware release, please submit a feature request on the official GitHub repository. [Feature Requests.](https://github.com/bigtreetech/Panda-Breath/issues)
+If you'd like to see certain features in the upcoming firmware release, please submit a feature request on the official GitHub repository. [Feature Requests.](https://github.com/bigtreetech/Panda_Breath/issues)
 
 ## Important Notice
 

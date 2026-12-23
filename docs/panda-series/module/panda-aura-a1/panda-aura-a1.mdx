@@ -1,0 +1,324 @@
+---
+sidebar_position: 1
+description: 对照四款 Panda Aura 的配件和规格，安装灯板或灯带，连接打印机并设置灯光和声音。
+---
+
+# Panda Aura A1
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-aura-a1-title.webp').default} width="35%" class="right-image" />
+
+## 产品简介
+
+Panda Aura 通过 Wi-Fi 读取打印机状态，用灯光和声音提示打印进度，打印完成和故障。它不控制打印机。四款产品使用相同的控制盒。
+
+</div>
+
+## 选择型号
+
+| 型号 | 打印机 | 灯板 | RGBW 灯带 | 电流 |
+| --- | --- | --- | --- | --- |
+| A1 | A1 | 60 颗灯珠 | 无 | 0.53 A |
+| A1 Plus | A1 | 60 颗灯珠 | 20 颗灯珠 | 0.69 A |
+| A1 RGBW | A1 | 无 | 20 颗灯珠 | 0.13 A |
+| A1 mini | A1 mini | 42 颗灯珠 | 无 | 0.46 A |
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 主控 | ESP32-C3FH4，32 位单核 RISC-V，最高 160 MHz |
+| 存储 | 384 KB ROM，400 KB SRAM，4 MB Flash |
+| 输入电压 | 24 V |
+| 逻辑电压 | 3.3 V |
+| 电源接口 | MX3.0 4 针和 2 针 |
+| 灯板材质 | 亚克力 |
+| 扬声器 | 3 W，支持 MP3 |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 工作温度 | 0 $^\circ\mathrm{C}$ 至 50 $^\circ\mathrm{C}$ |
+| 储存温度 | -20 $^\circ\mathrm{C}$ 至 70 $^\circ\mathrm{C}$ |
+
+### 尺寸
+
+| 型号 | 灯板尺寸 | 包装尺寸 |
+| --- | --- | --- |
+| A1 和 A1 Plus | 384 $\times$ 380 $\times$ 8 mm | 427 $\times$ 406 $\times$ 37 mm |
+| A1 mini | 314 $\times$ 199 $\times$ 8 mm | 416 $\times$ 230 $\times$ 37 mm |
+| A1 RGBW | 无灯板 | 190 $\times$ 78 $\times$ 50 mm |
+
+<ImageView src={require('./img/panda-aura-a1-dimensions-panel.webp').default} width="75%" />
+
+<ImageView src={require('./img/panda-aura-a1-dimensions-controller.webp').default} width="75%" />
+
+## 安装
+
+:::warning
+
+安装和接线前，请关闭打印机并断开电源。拔插接头时握住端子，切勿拉扯线材。
+
+:::
+
+按型号检查配件并完成安装。A1 Plus 需同时安装灯板和灯带，可在 Web UI 中分别控制两者。
+
+<Tabs groupId="panda-aura-a1-model" queryString="model">
+
+    <TabItem value="a1" label="A1" default>
+
+        <ImageView src={require('./img/panda-aura-a1-a1-parts.webp').default} width="80%" />
+
+        1. 拆下打印机底部图示的 3 颗螺丝。
+
+            <ImageView src={require('./img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+
+        2. 把打印机放在灯板上，左右居中，将两侧立柱向后靠紧限位块。
+
+            <ImageView src={require('./img/panda-aura-a1-position.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-align.webp').default} width="75%" />
+
+        3. 从底部拧入随附的 3 颗自攻螺丝，固定灯板。
+
+            <ImageView src={require('./img/panda-aura-a1-fasten.webp').default} width="75%" />
+
+        4. 将灯板线插入控制盒底部的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="a1-plus" label="A1 Plus">
+
+        <ImageView src={require('./img/panda-aura-a1-a1-plus-parts.webp').default} width="80%" />
+
+        1. 拆下打印机底部图示的 3 颗螺丝。
+
+            <ImageView src={require('./img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+
+        2. 把打印机放在灯板上，左右居中，将两侧立柱向后靠紧限位块。
+
+            <ImageView src={require('./img/panda-aura-a1-position.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-align.webp').default} width="75%" />
+
+        3. 从底部拧入随附的 3 颗自攻螺丝，固定灯板。
+
+            <ImageView src={require('./img/panda-aura-a1-fasten.webp').default} width="75%" />
+
+        4. 将灯板线插入控制盒底部的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+
+        5. 撕下灯带背胶的离型膜，将灯带贴紧 X 轴下方，出线端朝右。
+
+            <ImageView src={require('./img/panda-aura-a1-strip.webp').default} width="75%" />
+
+        6. 在灯带末端和 X 轴框架背面各贴一个线扣，固定线材。
+
+            <ImageView src={require('./img/panda-aura-a1-clip.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+
+        7. 将灯带插头接入控制盒后方的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-strip-port.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="rgbw" label="A1 RGBW">
+
+        <ImageView src={require('./img/panda-aura-a1-rgbw-parts.webp').default} width="80%" />
+
+        1. 撕下灯带背胶的离型膜，将灯带贴紧 X 轴下方，出线端朝右。
+
+            <ImageView src={require('./img/panda-aura-a1-strip.webp').default} width="75%" />
+
+        2. 在灯带末端和 X 轴框架背面各贴一个线扣，固定线材。
+
+            <ImageView src={require('./img/panda-aura-a1-clip.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+
+        3. 将灯带插头接入控制盒后方的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-strip-port.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="mini" label="A1 mini">
+
+        <ImageView src={require('./img/panda-aura-a1-mini-parts.webp').default} width="80%" />
+
+        1. 拆下打印机底部图示的 4 颗螺丝。
+
+            <ImageView src={require('./img/panda-aura-a1-mini-remove-screws.webp').default} width="75%" />
+
+        2. 把打印机放在灯板上，将灯板四边与机身对齐。
+
+            <ImageView src={require('./img/panda-aura-a1-mini-align.webp').default} width="75%" />
+
+        3. 从底部拧入随附的 4 颗 M3 $\times$ 18 自攻螺丝。
+
+            <ImageView src={require('./img/panda-aura-a1-mini-fasten.webp').default} width="75%" />
+
+        4. 将灯板线插入控制盒底部的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-mini-panel-cable.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+### 固定控制盒并供电
+
+先将接好线的控制盒放到合适位置，确认线缆不会妨碍打印机运动，再贴上磁吸片，吸附固定控制盒。下图依次为 A1 和 A1 mini。
+
+<ImageView src={require('./img/panda-aura-a1-mount.webp').default} width="75%" />
+
+<ImageView src={require('./img/panda-aura-a1-mini-mount.webp').default} width="75%" />
+
+<Tabs groupId="panda-aura-a1-power">
+
+    <TabItem value="printer" label="打印机供电" default>
+
+        1. 对准卡扣，将电源线和转接线接好，再把 2 针插头插入控制盒背面的接口。
+
+            <ImageView src={require('./img/panda-aura-a1-latch.webp').default} width="55%" />
+
+            <ImageView src={require('./img/panda-aura-a1-adapter.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-power-port.webp').default} width="55%" />
+
+        2. 将转接线的 MX3.0 4 针插头接入打印机的空闲电源端口。A1 的端口位于背面，A1 mini 的端口位于侧面。
+
+            <ImageView src={require('./img/panda-aura-a1-printer-power.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-aura-a1-mini-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="branch-plus" label="Panda Branch Plus">
+
+        如打印机没有空闲端口，可将电源线的 MX3.0 2 针插头直接接到另购的 [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx)。
+
+        <ImageView src={require('./img/panda-aura-a1-branch-plus.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 首次连接 {/* #first-connection */}
+
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+
+### 连接 Wi-Fi {/* #wifi-connect */}
+
+1. 在手机或电脑上连接 `Panda_Aura_A1_XXXXXXXXXX` 热点。部分设备显示为 `Panda_Aura_XXXXXXXXXX`。默认密码为 `987654321`。若未自动打开 Web UI，请在浏览器中访问 `http://192.168.254.1`。
+
+    <ImageView src={require('./img/panda-aura-a1-hotspot.webp').default} width="42%" />
+
+2. 选择语言，点击下一步。扫描完成后，选择打印机所在的 2.4 GHz Wi-Fi 网络，输入密码并点击连接。
+
+    <ImageView src={require('./img/panda-aura-a1-language.webp').default} width="42%" />
+
+    <ImageView src={require('./img/panda-aura-a1-wifi.webp').default} width="42%" />
+
+3. 连接成功后，点击绑定打印机。若连接失败，请检查网络和密码后重试。
+
+    <ImageView src={require('./img/panda-aura-a1-wifi-connected.webp').default} width="42%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+1. 在打印机页面点击扫描，选择同一局域网内的打印机，核对自动填入的序列号和 IP 地址。
+
+    <ImageView src={require('./img/panda-aura-a1-select-printer.webp').default} width="42%" />
+
+2. 在打印机的网络或局域网设置中查看访问码。菜单位置因机型和固件版本而异。
+
+    <ImageView src={require('./img/panda-aura-a1-printer-settings.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-aura-a1-printer-network.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-aura-a1-access-code.webp').default} width="65%" />
+
+3. 在 Web UI 中输入访问码并点击绑定。
+
+    <ImageView src={require('./img/panda-aura-a1-bind.webp').default} width="42%" />
+
+    <ImageView src={require('./img/panda-aura-a1-bound.webp').default} width="42%" />
+
+### 再次访问 Web UI
+
+在 Wi-Fi 页面查看控制盒的 IP 地址和主机名。同一局域网内可用该 IP 地址或主机名加 `.local` 访问。更改主机名后，点击设置主机名。
+
+<ImageView src={require('./img/panda-aura-a1-network.webp').default} width="42%" />
+
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后控制盒会重启。
+
+<ImageView src={require('./img/panda-aura-a1-ap.webp').default} width="42%" />
+
+## 灯光和声音
+
+可通过 Web UI 设置灯光和声音，也可通过 Home Assistant 控制灯效和设置场景联动。
+
+A1 Plus 和 A1 RGBW 的控制面板提供照明组件选项。A1 Plus 可分别选择灯板和灯带，独立设置灯效和颜色。
+
+<ImageView src={require('./img/panda-aura-a1-component.webp').default} width="48%" />
+
+打开 RGB 开关，选择灯效并调节亮度和速度。启用灯光跟随后，灯效随打印机照明一起开关。启用报错警告后，打印机报错时红色闪烁会覆盖当前灯效。
+
+<ImageView src={require('./img/panda-aura-a1-controls.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-effects.webp').default} width="42%" />
+
+高温警告模式可分别为安全和高温状态设置恒亮或闪烁。H2D 风格模式下，灯光随打印状态变化。
+
+<ImageView src={require('./img/panda-aura-a1-temperature.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-progress.webp').default} width="42%" />
+
+如需自定义颜色，选择恒亮模式并点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+
+<ImageView src={require('./img/panda-aura-a1-presets.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-picker.webp').default} width="42%" />
+
+打开音效开关，选择音效并调节音量。开启预览模式后，选择模拟状态即可试听打印完成或报错等状态的提示音。
+
+<ImageView src={require('./img/panda-aura-a1-sound.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-preview.webp').default} width="42%" />
+
+## 固件更新与重置
+
+:::warning
+
+请按型号选择固件。A1 Plus 和 A1 RGBW 共用 `panda_aura_a1_plus.bin`。下方 V1.0.0 目录仅提供 A1 和 A1 mini 的固件。请勿将这两个文件用于 Plus 或 RGBW。
+
+:::
+
+在[出厂固件 V1.0.0](https://github.com/bigtreetech/PandaAura/tree/master/Firmware/v1.0.0) 目录中，A1 使用 `panda_aura_a1_v1.0.0.bin`，A1 mini 使用 `panda_aura_a1mini_v1.0.0.bin`。打开对应文件后点击 Download raw file。
+
+在设置页面按文件类型选择更新入口。
+
+- **固件更新** 选择与型号匹配的 `.bin` 文件，等待设备自动重启。
+- **Sound IMG 更新** 如需更新音效资源，请先核对 Sound IMG 版本，再选择匹配的 `.img` 文件。V1.0.0 的音效文件为 [panda_aura_v1.0.0.img](https://github.com/bigtreetech/PandaAura/blob/master/Firmware/v1.0.0/panda_aura_v1.0.0.img)。
+
+若手机弹出的配网页面无法上传文件，请在浏览器中打开 Web UI。
+
+<ImageView src={require('./img/panda-aura-a1-settings.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-update.webp').default} width="42%" />
+
+如需重置，在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+
+## 技术支持
+
+如需获取对应型号的固件或咨询安装问题，请联系 support01@bigtree-tech.com。功能建议可提交至 [bigtreetech/PandaAura](https://github.com/bigtreetech/PandaAura/issues)。

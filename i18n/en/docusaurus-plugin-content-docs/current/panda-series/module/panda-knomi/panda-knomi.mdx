@@ -1,0 +1,482 @@
+---
+sidebar_position: 1
+description: Install Panda Knomi, pair it with your printer, customize status animations, and update firmware.
+---
+
+# Panda Knomi
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-title.webp').default} width="35%" class="right-image" />
+
+## Overview
+
+Panda Knomi displays print status animations. Mount it on the toolhead or gantry of a Bambu Lab A1 series printer, or on the body of a P1 or X1 series printer.
+
+The display reads printer status over 2.4 GHz Wi-Fi and does not control the printer. Use firmware and theme files for this model only.
+
+</div>
+
+:::warning
+
+If your unit shipped with V1.0.1 or V1.0.2, follow the instructions for older firmware under [OTA update](#ota) to install V1.0.4 before configuration. Keep the hostname to 15 characters or fewer until you update. If a longer name prevents startup, [recover the firmware over USB](#flash_download_tool-type-c).
+
+:::
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Processor | ESP32, dual-core 32-bit Xtensa LX6, up to 240 MHz |
+| Memory | 8 MB PSRAM (4 MB RAM and 4 MB Himem), 16 MB flash |
+| Input voltage | 5–24 V |
+| Logic voltage | 3.3 V |
+| Rated power | 0.65 W |
+| Display | 1.28 in, 240 $\times$ 240 pixels, GC9A01 driver, full viewing angle |
+| Display dimensions | 34.6 $\times$ 37.9 $\times$ 3.5 mm |
+| Active area | 32.4 $\times$ 32.4 mm |
+| Backlight | 400 cd/m², lifetime over 20,000 hours |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Device operating temperature | -20 $^\circ\mathrm{C}$ to 70 $^\circ\mathrm{C}$ |
+| Plastic housing operating temperature | -30 $^\circ\mathrm{C}$ to 130 $^\circ\mathrm{C}$ |
+| Storage temperature | -30 $^\circ\mathrm{C}$ to 80 $^\circ\mathrm{C}$ |
+
+## Dimensions and connectors
+
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-dimensions.webp').default} width="70%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-ports.webp').default} width="70%" />
+
+## Installation and power
+
+:::warning
+
+Turn off the printer and let the toolhead cool before installation or removal. Align the connector latches and never reverse a plug.
+
+:::
+
+Download and print the mounts and cable guides for your printer from [bigtreetech/PandaKnomi](https://github.com/bigtreetech/PandaKnomi/tree/master/Print_Files).
+
+The resin housing is fragile and has an operating range of 0 $^\circ\mathrm{C}$ to 40 $^\circ\mathrm{C}$. It may soften above 40 $^\circ\mathrm{C}$. Avoid heated enclosures. Align the clips carefully and press gently.
+
+<Tabs groupId="panda-knomi-mount">
+
+    <TabItem value="toolhead" label="A1 series toolhead" default>
+
+        1. Remove the protective film and place the display in the housing recess.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-film.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-display.webp').default} width="75%" />
+
+        2. For a plastic housing, align the rear cover with the latch at arrow A and press in direction B until it clicks. For a resin housing, align the retaining cap and turn it clockwise. The images show plastic first, then resin.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-plastic-cover.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-resin-cover.webp').default} width="75%" />
+
+        3. Press the sides of the toolhead cover to release it. Remove the cover and the rotating wheel.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-remove-cover.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-wheel.webp').default} width="75%" />
+
+        4. Thread the cable through the opening shown and connect it to the power socket on the back of the display. Hook the housing in at the top and press gently to secure it.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-route.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-power-cable.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-attach.webp').default} width="75%" />
+
+        5. Fit the printed cable clip so the cable clears the moving toolhead. With AMS lite, use the organizer to guide the PTFE tubes and cables. Leave the cable ties loose enough to prevent strain.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-clip.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-organizer.webp').default} width="75%" />
+
+        To remove the unit, squeeze both ends of the housing and lift it off. To open the plastic rear cover, press the printed opener into the blue slot shown.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-remove.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-opener.webp').default} width="75%" />
+
+        Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="gantry" label="A1 gantry">
+
+        1. Print the A1 gantry housing and remove the screen film. Feed the power cable through the base and connect it to the display.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-power.webp').default} width="75%" />
+
+        2. Seat the display in the base and route the cable along the groove. Align the cover and press evenly until all clips engage.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-route.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-cover.webp').default} width="75%" />
+
+        3. Remove the front cover of the motor mount. Align the cable channels on the housing and printer. Engage the lower left clip first, then the others.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-motor.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-clip.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-installed.webp').default} width="75%" />
+
+        Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="mini-gantry" label="A1 mini gantry">
+
+        1. Print the A1 mini gantry housing and remove the screen film. Connect the power cable and seat the display in the base.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-power.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-base.webp').default} width="75%" />
+
+        2. Turn the base over and tuck the cable into the groove. Align the cover and press evenly until all clips engage.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-route.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-cover.webp').default} width="75%" />
+
+        3. Remove the motor mount cover. Align the cable channels and snap the housing into place.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-motor.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-clip.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-installed.webp').default} width="75%" />
+
+        Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1 series">
+
+        1. Print the P1 housing, remove the film, and seat the display in the base. Align the retaining cap and press evenly to secure it.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-base.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-cover.webp').default} width="75%" />
+
+        2. For internal USB power, plug the cable into the printer's USB port. Secure it with the clips along the top channel and feed it out through the opening shown.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-power.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-route.webp').default} width="75%" />
+
+        3. Clip the cable into the base and connect it to the USB-C port on the display. Snap the base into the printer opening. Alternatively, use the rear AMS port to supply the display's power socket.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-plug.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-mount.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1 series">
+
+        1. Print the X1 base, cap, and panel. Remove the film, place the display in the base, and press the aligned cap down evenly.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-base.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-cap.webp').default} width="75%" />
+
+        2. Fit the assembly into the panel. Plug in the power cable and tuck it into the groove.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-panel.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-plug.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-route.webp').default} width="75%" />
+
+        3. Align the panel opening with the printer screen. Hook the top in first, then press the bottom into place. Connect power to the free rear AMS port.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-mount.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+If the AMS or another accessory occupies the power port, use [Panda Branch](../panda-branch/panda-branch.md) to split one 4-pin port into four. After connecting Panda Knomi, set the Panda Branch USB current limit to 2 A. Keep the total load within the printer power supply rating.
+
+## First connection {/* #first-connection */}
+
+1. Power on the display and scan its QR code to join the hotspot, or select `Panda_Knomi_xxxxxxxxxxxx` in your phone's Wi-Fi settings. The default password is `987654321`.
+
+    <ImageView src={require('./img/panda-knomi-hotspot.webp').default} width="48%" />
+
+2. Tap the Wi-Fi sign-in notification. If the web UI does not open within 10–20 seconds, go to `http://192.168.254.1` in a browser. Firmware before V1.0.4.1 defaults to `http://192.168.4.1`.
+
+3. Choose a language and click Next. Connect to the printer's 2.4 GHz Wi-Fi network. Scan again if it is missing.
+
+    <ImageView src={require('./img/panda-knomi-language.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-knomi-wifi.webp').default} width="45%" />
+
+4. Once connected, click Bind Printer.
+
+    <ImageView src={require('./img/panda-knomi-connected.webp').default} width="45%" />
+
+### Bind the printer {/* #printer-bind */}
+
+Find the access code in the printer's network or LAN settings. The location depends on the model and firmware. If the code is blank in cloud mode, check whether the printer is linked to an account. Link it using Bambu Handy or Bambu Studio, or enable LAN Only Mode if appropriate.
+
+Select your printer series to locate the access code. For manual entry, you also need the serial number and IP address.
+
+<Tabs groupId="panda-knomi-printer">
+
+    <TabItem value="a1" label="A1 series" default>
+
+        <ImageView src={require('./img/panda-knomi-a1-settings.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-serial.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-network.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-code.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1 series">
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-settings.webp').default} width="75%" />
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-serial.webp').default} width="75%" />
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-code.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1 series">
+
+        <ImageView src={require('./img/panda-knomi-x1-serial.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-x1-code.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+On the Printer page in the web UI, scan for the printer or enter its details manually.
+
+<Tabs groupId="panda-knomi-binding">
+
+    <TabItem value="scan" label="Scan" default>
+
+        1. Click Scan on the Printer page. A scan takes about 30 seconds, plus up to 20 seconds per additional printer. Each scan can identify up to 20 printers.
+
+            <ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+
+        2. Select the printer, check the serial number and IP address, enter the access code, and click Bind. If the printer is missing, rescan or enter its details manually.
+
+            <ImageView src={require('./img/panda-knomi-bound.webp').default} width="45%" />
+
+    </TabItem>
+
+    <TabItem value="manual" label="Manual entry">
+
+        1. Use the images above for your model to find the serial number, IP address, and access code.
+
+        2. Enter all three values on the Printer page in the web UI and click Bind.
+
+            <ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+
+    </TabItem>
+
+</Tabs>
+
+If the invalid IP message persists, try controlling the printer in Bambu Handy or Bambu Studio. Check the network if the printer is offline or unresponsive. If the printer responds, power-cycle Panda Knomi. Contact support if the problem persists.
+
+### Reopen the web UI
+
+Note the device IP address on the Wi-Fi & IP page. On the same network, use this address or the default hostname `http://pandaknomi.local`. If the hostname fails with a VPN enabled, use the IP address.
+
+<ImageView src={require('./img/panda-knomi-network.webp').default} width="45%" />
+
+Use 8–32 letters, digits, or hyphens for the hostname, starting with a letter. On V1.0.2 or earlier, use 8–15 characters. Click Set Hostname and restart the device to apply the change.
+
+<ImageView src={require('./img/panda-knomi-hostname.webp').default} width="45%" />
+
+Use the AP page to turn off the hotspot or change its name and password. First note the device IP address and switch to the same LAN to avoid losing the connection. The hotspot reopens if the device cannot connect to the configured Wi-Fi network.
+
+<ImageView src={require('./img/panda-knomi-ap.webp').default} width="45%" />
+
+If binding fails because the hotspot and router share a subnet, move the hotspot IP to another subnet and restart the display. Panda Knomi supports this setting from V1.0.4.
+
+## Themes and print progress {/* #theme-settings */}
+
+On the Theme page, show the percentage only, show the GIF only, or alternate between them every 10 seconds.
+
+<ImageView src={require('./img/panda-knomi-theme.webp').default} width="50%" />
+
+Select a color swatch to change colors globally or by state. Clear the setting to restore the original colors. Enable preview and click the preview button to check the animation on the display. Turn preview off or leave the Theme page to exit.
+
+<ImageView src={require('./img/panda-knomi-picker.webp').default} width="45%" />
+
+On static screens, the built-in screen saver plays every 15 seconds by default for 2 seconds. The screen saver animation cannot be customized.
+
+### Replace a GIF
+
+| Limit | Requirement |
+| --- | --- |
+| Resolution | Up to 240 $\times$ 240 pixels |
+| Single GIF | Up to 1.5 MB (1536 KB) |
+| All GIFs | Up to 3 MB (3072 KB) |
+
+Check the free space and the original GIF size on the Theme page. Their sum and the single-file limit both apply to the replacement. Resize oversized images proportionally so the longer side is at most 240 pixels.
+
+For dynamic recoloring, use a transparent GIF with matching first and last frames to avoid overlapping images when it loops.
+
+Choose the GIF for the state you want to change and upload it. If the Wi-Fi sign-in window cannot upload GIFs, IMG files, or firmware, open the web UI in a browser.
+
+### Status animations
+
+After pairing, the display changes animations with the printer status. Click a file size to preview the factory GIF. Available states vary by firmware version.
+
+| State | New theme | Original theme |
+| --- | --- | --- |
+| Idle | [36.77 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/standby.gif) | [63.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_idle_standby.gif) |
+| Nozzle heating | [116.35 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_heating.gif) | [135.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_heating.gif) |
+| Bed heating | [62.58 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_heating.gif) | [128.55 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_heating.gif) |
+| Bed leveling | [57.11 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_leveling.gif) | [111.28 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_leveling.gif) |
+| Homing | [90.86 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/homing.gif) | [142.75 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_homing.gif) |
+| Nozzle cleaning | [70.99 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_cleaning.gif) | [164.02 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_cleaning.gif) |
+| Flow calibration | [29.49 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibrating_flow.gif) | [1023.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_calibrating_flow.gif) |
+| XY resonance calibration | [47.01 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/xy_mesh_mode_sweep.gif) | [78.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_xy_mesh_mode_sweep.gif) |
+| Filament position check | [150.71 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_check_location.gif) | [225.30 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_check_location.gif) |
+| Cutting filament | [12.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_cut.gif) | [54.09 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_cut.gif) |
+| Retracting filament | [87.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_pull_back_cur.gif) | [139.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_pull_back_cur.gif) |
+| Loading filament | [105.27 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_push_new.gif) | [164.94 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_push_new.gif) |
+| Purging filament | [16.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_purge_old.gif) | [52.98 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_purge_old.gif) |
+| Print complete | [92.65 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing_ok.gif) | [22.37 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing_ok.gif) |
+| Printing | [145.67 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing.gif) | [157.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing.gif) |
+| Printer error | [124.50 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/print_error.gif) | — |
+| Build plate identification | [151.36 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/plate_type.gif) | — |
+| Printing calibration lines | [42.40 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibration_lines.gif) | — |
+| Chamber cooling | [5.68 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/chamber_cooling.gif) | — |
+| Nozzle offset | [72.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_offset.gif) | — |
+| Foreign object detection on the build plate | [235.62 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/surface_foreign.gif) | — |
+
+### Back up and import IMG themes
+
+1. On the Theme page, click Export IMG to save the current theme.
+
+    <ImageView src={require('./img/panda-knomi-export.webp').default} width="45%" />
+
+IMG files exported by V1.0.2 and earlier contain GIFs only. From V1.0.3, they also include custom colors.
+
+2. Open a theme for this model in the [IMG folder](https://github.com/bigtreetech/PandaKnomi/tree/master/IMG) and click Download raw file.
+
+3. Select the `.img` file on the Settings page. Wait for the update and automatic restart.
+
+    <ImageView src={require('./img/panda-knomi-import.webp').default} width="45%" />
+
+To share a theme, name it `panda_knomi_diy_<theme_name>_<author_name>_YYYY_MM_DD.img` using your theme name, author name, and date. Fork the product repository, upload the file to the IMG folder, commit it, and open a pull request.
+
+## Factory reset
+
+A reset clears the language and network settings, hostname, hotspot name and password, printer pairing, and print progress preferences. It also resets the theme colors.
+
+A reset keeps your custom GIFs. To restore the original animations, download the [factory theme](https://github.com/bigtreetech/PandaKnomi/blob/master/IMG/panda_knomi_factory.img) and import the IMG file on the Settings page.
+
+<Tabs groupId="panda-knomi-reset">
+
+    <TabItem value="web" label="Web UI" default>
+
+        1. Open Settings and click Factory Reset.
+
+            <ImageView src={require('./img/panda-knomi-reset.webp').default} width="45%" />
+
+        2. Click Yes and wait for the device to restart.
+
+            <ImageView src={require('./img/panda-knomi-reset-confirm.webp').default} width="45%" />
+
+    </TabItem>
+
+    <TabItem value="boot" label="Boot button">
+
+        With the device powered on, hold Boot for 5 seconds. The device resets and restarts.
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-boot.webp').default} width="65%" />
+
+    </TabItem>
+
+</Tabs>
+
+## Firmware updates
+
+### OTA update {/* #ota */}
+
+1. Check the firmware version on the Settings page and download the appropriate application firmware.
+
+    - **Older firmware (V1.0.1 or V1.0.2)** Open [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin) and click Download raw file to get V1.0.4. Complete the steps below before using the standard update instructions for a later version.
+    - **Standard update** Download the versioned application firmware from [Releases](https://github.com/bigtreetech/PandaKnomi/releases), for example `panda_knomi_v1.1.5.bin`.
+
+2. Open the web UI over the [local network or device hotspot](#first-connection). Go to Settings, click `Select .bin File`, and select the application firmware.
+
+    <ImageView src={require('./img/panda-knomi-ota.webp').default} width="45%" />
+
+3. Keep the device powered on until it restarts automatically. To update the theme, import the IMG file from the same release separately.
+
+### USB firmware recovery {/* #flash_download_tool-type-c */}
+
+Use this method only if OTA updates fail. This example uses Windows and V1.1.5. Flashing the IMG file overwrites the current theme.
+
+1. Download the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) and the [files listed below](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5). If the CH340 driver is missing, install [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html).
+
+2. Disconnect power. Hold Boot while connecting the device to your computer with a USB Type-C data cable. Find the new COM port under Ports in Device Manager.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-flash-boot.webp').default} width="65%" />
+
+3. Run the tool. Set ChipType to ESP32, WorkMode to Develop, and LoadMode to UART. Click OK.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-flash-tool.webp').default} width="60%" />
+
+4. Select each file, enter its address, and check the box on the left of each row.
+
+| File | Flash address |
+| --- | --- |
+| `panda_knomi_bootloader.bin` | `0x1000` |
+| `panda_knomi_partitions.bin` | `0x8000` |
+| `panda_knomi_v1.1.5.bin` | `0x10000` |
+| `panda_knomi_v1.1.5.img` | `0x910000` |
+
+5. Select the COM port, set the baud rate to `460800`, and click START. Once flashing finishes, power the device off and back on.
+
+### Firmware history {/* #firmware_history */}
+
+| Version | Changes |
+| --- | --- |
+| [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5) | Improves nozzle heating animations on dual-nozzle X2D and H2D printers and adds a new GIF style. |
+| [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0) | Adds 18-byte A2L serial number support and new animations. Fixes Wi-Fi and IMG export issues. The print completion animation plays for 30 minutes or until the status changes. |
+| [V1.0.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.0.5) | Improves HMS error display and web UI stability. Adds theme and progress color options. |
+| [V1.0.4.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4.1) | Changes the default hotspot IP from `192.168.4.1` to `192.168.254.1`. |
+| [V1.0.4](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4) | Adds a configurable hotspot IP and fixes MQTT conflicts between devices and incorrect animations after power loss recovery. |
+| [V1.0.3.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3.1) | Improves warnings about GIF resolution and size limits. |
+| [V1.0.3](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3) | Fixes startup failures with hostnames longer than 15 characters and saves colors in GIFs. |
+| [V1.0.2](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.2) | Fixes web UI access and rebinding issues. Limits total GIF size and displays usage. |
+| V1.0.1 | Fixes Wi-Fi connection issues and improves printer reconnection. |
+| V1.0.0 | Initial release. |
+
+## Technical support
+
+For help, email `support01@bigtree-tech.com`. Submit feature requests through [GitHub Issues](https://github.com/bigtreetech/PandaKnomi/issues).

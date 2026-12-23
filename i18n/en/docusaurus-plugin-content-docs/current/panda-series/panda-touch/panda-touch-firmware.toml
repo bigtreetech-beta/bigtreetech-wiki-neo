@@ -1245,6 +1245,42 @@ Once you have completed the four required fields, tap `Confirm` to connect to th
 '''
 
 [[block]]
+key = "09e4182200c0fed0"
+type = "heading"
+origin = '''
+### 连接故障排除 {/* #connection-troubleshooting */}
+'''
+translate = '''
+### Connection Troubleshooting {/* #connection-troubleshooting */}
+'''
+
+[[block]]
+key = "8e17d78b93c52ced"
+type = "paragraph"
+origin = '''
+如果 Panda Touch 无法连接打印机，请根据屏幕提示检查。已添加打印机时，在打印机列表中点击该打印机旁的 `编辑`，更正信息后点击 `确认`。
+'''
+translate = '''
+If Panda Touch cannot connect to the printer, check the message on the screen. If you have already added the printer, tap `Edit` next to it in the printer list, correct the details, and tap `Confirm`.
+'''
+
+[[block]]
+key = "5c9e4f38b46e36c6"
+type = "table"
+origin = '''
+| 屏幕提示 | 检查方法 |
+| --- | --- |
+| 检查网络，IP 地址或 SN | 确认打印机已开机，且与 Panda Touch 位于同一局域网。避免使用隔离设备的访客网络。核对打印机当前的 IP 地址和完整序列号。 |
+| 检查访问码 | 在打印机的网络设置中查看当前访问码，重新填入 Panda Touch 的 `配对码`。如果刷新过访问码或切换过仅局域网模式，请重新核对。 |
+'''
+translate = '''
+| Message | What to check |
+| --- | --- |
+| Check the network, IP address, or SN | Make sure the printer is on and connected to the same LAN as Panda Touch. Avoid guest networks that isolate devices. Verify the printer's current IP address and full serial number. |
+| Check the access code | Find the current access code in the printer's network settings and enter it in `Access Code` on Panda Touch. Check it again if you refreshed the code or switched LAN Only Mode on or off. |
+'''
+
+[[block]]
 key = "39348861c4b42ede"
 type = "heading"
 origin = '''
@@ -2745,6 +2781,101 @@ origin = '''
 '''
 translate = '''
 You still need a connection to the printer. If the drive is removed or the cache is unavailable, Panda Touch can still read the printer's memory card over the network. If caching fails, check the USB drive.
+'''
+
+[[block]]
+key = "c51e809bed11955b"
+type = "heading"
+origin = '''
+### 文件排序和重新打印 {/* #reprinting */}
+'''
+translate = '''
+### Sorting Files and Reprinting {/* #reprinting */}
+'''
+
+[[block]]
+key = "e491a8ac5c6aee9b"
+type = "paragraph"
+origin = '''
+在文件页面选择打印机存储卡或 U 盘，点击文件夹进入相应目录。在列表模式下，点击名称或日期列的标题可排序，再次点击可反向排序。
+'''
+translate = '''
+In the file browser, select the printer's memory card or the USB drive and tap a folder to open it. In list view, tap the name or date column heading to sort files. Tap it again to reverse the order.
+'''
+
+[[block]]
+key = "b24efe12cbac0f27"
+type = "paragraph"
+origin = '''
+重新打印前，请确认打印板已清空，并核对当前打印机和文件名。
+'''
+translate = '''
+Before reprinting, clear the build plate and check the selected printer and file name.
+'''
+
+[[block]]
+key = "658a0e794392c7bd"
+type = "list"
+composite = true
+origin = '''
+{{658a0e794392c7bd-b4034947c15622da}}
+{{658a0e794392c7bd-840dde19ba4383d0}}
+'''
+translate = '''
+{{658a0e794392c7bd-b4034947c15622da}}
+{{658a0e794392c7bd-840dde19ba4383d0}}
+'''
+
+[[block]]
+key = "658a0e794392c7bd-b4034947c15622da"
+type = "listItem"
+composite = true
+origin = '''
+- {{658a0e794392c7bd-b4034947c15622da-bae9dee342dd17ea}}
+'''
+translate = '''
+- {{658a0e794392c7bd-b4034947c15622da-bae9dee342dd17ea}}
+'''
+
+[[block]]
+key = "658a0e794392c7bd-b4034947c15622da-bae9dee342dd17ea"
+type = "paragraph"
+origin = '''
+**从主页重新打印** 打印结束后，点击 `重新打印` 并确认。即使打印机属于某个组，也只会在当前打印机上重新打印。
+'''
+translate = '''
+**From the home screen** After the print ends, tap `Reprint` and confirm. Only the selected printer will reprint the file, even if it belongs to a group.
+'''
+
+[[block]]
+key = "658a0e794392c7bd-840dde19ba4383d0"
+type = "listItem"
+composite = true
+origin = '''
+- {{658a0e794392c7bd-840dde19ba4383d0-56e40821ec8d5691}}
+'''
+translate = '''
+- {{658a0e794392c7bd-840dde19ba4383d0-56e40821ec8d5691}}
+'''
+
+[[block]]
+key = "658a0e794392c7bd-840dde19ba4383d0-56e40821ec8d5691"
+type = "paragraph"
+origin = '''
+**从打印历史重新打印** 仅限云模式。在文件页面打开 `打印历史`，选择要重新打印的任务并确认。
+'''
+translate = '''
+**From print history** This option requires cloud mode. Open `Print history` in the file browser, select the job, and confirm.
+'''
+
+[[block]]
+key = "b32271d09e7d4429"
+type = "paragraph"
+origin = '''
+如果从主页重新打印时找不到文件，请检查文件是否仍在打印机存储卡的默认目录中。在 `设置 → 通用` 中将打印机默认目录设为文件所在的 `Cache` 或根目录（`Root`）。此设置与 U 盘缩略图缓存无关。
+'''
+translate = '''
+If the home screen cannot find the file, check that it is still in the default directory on the printer's memory card. In `Settings → General`, set `Printer-Default-Directory` to `Cache` or `Root` to match the file location. This setting is independent of thumbnail caching on the USB drive.
 '''
 
 [[block]]
@@ -6123,4 +6254,140 @@ origin = '''
 '''
 translate = '''
 This sets the maximum time to wait before sending the job to the next printer in the group. For example, with a 2-minute delay, Panda Touch ends the wait early if the current printer enters the nozzle cleaning stage. Otherwise, it proceeds to the next printer when the 2 minutes have elapsed.
+'''
+
+[[block]]
+key = "0fb033182c34d8b0"
+type = "heading"
+origin = '''
+## 连接 Panda PWR {/* #connecting-with-panda-pwr */}
+'''
+translate = '''
+## Connecting with Panda PWR {/* #connecting-with-panda-pwr */}
+'''
+
+[[block]]
+key = "f552d0c214b5c458"
+type = "paragraph"
+origin = '''
+以下步骤适用于 [Panda PWR](../module/panda-pwr/panda-pwr.mdx)。
+'''
+translate = '''
+These steps apply to [Panda PWR](../module/panda-pwr/panda-pwr.mdx).
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4"
+type = "list"
+composite = true
+origin = '''
+{{9f43ebd06f04e0d4-96c48041d2a51ee5}}
+{{9f43ebd06f04e0d4-a06f75879dde6f41}}
+{{9f43ebd06f04e0d4-e08f60f17da1ce72}}
+'''
+translate = '''
+{{9f43ebd06f04e0d4-96c48041d2a51ee5}}
+{{9f43ebd06f04e0d4-a06f75879dde6f41}}
+{{9f43ebd06f04e0d4-e08f60f17da1ce72}}
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-96c48041d2a51ee5"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9f43ebd06f04e0d4-96c48041d2a51ee5-dd89aca2c44accf6}}
+'''
+translate = '''
+1. {{9f43ebd06f04e0d4-96c48041d2a51ee5-dd89aca2c44accf6}}
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-96c48041d2a51ee5-dd89aca2c44accf6"
+type = "paragraph"
+origin = '''
+在 Panda Touch 上选择要控制的打印机，打开 Panda PWR 页面。如果页面已隐藏，请在 `设置 → 通用` 中开启 `Panda PWR`。
+'''
+translate = '''
+On Panda Touch, select the printer you want to control and open the Panda PWR page. If the page is hidden, enable `Panda PWR` in `Settings → General`.
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-a06f75879dde6f41"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9f43ebd06f04e0d4-a06f75879dde6f41-d4beec6eb338e204}}
+'''
+translate = '''
+2. {{9f43ebd06f04e0d4-a06f75879dde6f41-d4beec6eb338e204}}
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-a06f75879dde6f41-d4beec6eb338e204"
+type = "paragraph"
+origin = '''
+长按 Panda PWR 的 `Bind` 按键约 3 秒，蓝灯闪烁后，将 Panda Touch 贴近 Panda PWR 外壳。
+'''
+translate = '''
+Hold the `Bind` button on Panda PWR for about 3 seconds. When the blue light starts flashing, place Panda Touch against the Panda PWR casing.
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-e08f60f17da1ce72"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9f43ebd06f04e0d4-e08f60f17da1ce72-9ba417a05e9a0188}}
+'''
+translate = '''
+3. {{9f43ebd06f04e0d4-e08f60f17da1ce72-9ba417a05e9a0188}}
+'''
+
+[[block]]
+key = "9f43ebd06f04e0d4-e08f60f17da1ce72-9ba417a05e9a0188"
+type = "paragraph"
+origin = '''
+在 Panda Touch 上确认绑定。页面显示电压和功率等数据后，即可控制电源。若要改绑其他打印机，请先解除原有绑定。
+'''
+translate = '''
+Confirm pairing on Panda Touch. Once voltage and power readings appear, you can control the power supply. Unpair Panda PWR before pairing it with a different printer.
+'''
+
+[[block]]
+key = "35d4f83a99404da5"
+type = "table"
+origin = '''
+| 功能 | 操作 |
+| --- | --- |
+| 打印后自动断电 | 开启自动断电，设置倒计时并核对温度条件。打印完成后，打印机在线且温度满足条件时开始倒计时。条件不满足时暂停，恢复后继续。倒计时结束后，Panda PWR 切断打印机电源。 |
+| 清零用电量 | 点击 `RST Usage` 并确认，清零已记录的用电量。 |
+| USB1 跟随打印机灯光 | 开启后，打印机灯亮时 USB1 输出 5 V，灯灭时停止输出。关闭跟随后可手动控制 USB1。 |
+'''
+translate = '''
+| Feature | How to use it |
+| --- | --- |
+| Automatic power-off after printing | Enable automatic power-off, set the countdown, and check the temperature condition. After printing, the countdown starts when the printer is online and the temperature condition is met. It pauses if either condition is no longer met and resumes when both are met again. Panda PWR cuts power to the printer when the countdown ends. |
+| Reset energy usage | Tap `RST Usage` and confirm to clear the recorded energy usage. |
+| USB1 follows the printer light | When enabled, USB1 supplies 5 V while the printer light is on and stops supplying power when the light turns off. Disable this option to control USB1 manually. |
+'''
+
+[[block]]
+key = "c0bda299602c66e0"
+type = "heading"
+origin = '''
+## 查看温度和湿度 {/* #panda-sense */}
+'''
+translate = '''
+## Viewing Temperature and Humidity {/* #panda-sense */}
+'''
+
+[[block]]
+key = "06ad0a565bd1cf95"
+type = "paragraph"
+origin = '''
+连接 [Panda Sense](./panda-touch-extra/panda-sense/panda-sense.mdx) 后，可在 Panda Touch 主页或温度与轴移动页面查看温度和湿度。
+'''
+translate = '''
+After connecting [Panda Sense](./panda-touch-extra/panda-sense/panda-sense.mdx), you can view temperature and humidity on the Panda Touch home screen or the temperature and axis movement page.
 '''
