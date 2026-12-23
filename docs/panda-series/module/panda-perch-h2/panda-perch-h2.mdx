@@ -1,0 +1,135 @@
+---
+sidebar_position: 1
+description: 组装 Panda Perch H2，安装可选的 AMS HT 吊篮和 RGB 灯条，了解顶盖检测及激光安全要求。
+---
+
+# Panda Perch H2
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-perch-h2-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Perch H2 是适用于 Bambu Lab H2D，H2S 和 H2C 的 AMS 收纳架。顶部可放置最多 2 台 AMS 或 AMS 2 Pro，也可放置最多 6 台 AMS HT。两侧选配吊篮可额外放置最多 4 台 AMS HT。
+
+</div>
+
+:::danger
+
+本指南仅适用于 3D 打印。拆下原厂防护顶盖或安装检测磁铁后，禁止使用激光功能。磁铁不能替代防护顶盖。使用激光前，请恢复原厂防护装置，确认安全联锁正常，并遵守 [Bambu Lab 激光安全说明](https://wiki.bambulab.com/en/h2/laser-safety-document)。
+
+:::
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 材质 | 6061 铝合金和钢 |
+| 适用打印机 | Bambu Lab H2D，H2S 和 H2C |
+| 多色打印系统 | AMS，AMS 2 Pro 和 AMS HT |
+
+<ImageView src={require('./img/panda-perch-h2-dimensions.webp').default} width="90%" />
+
+两侧六边形孔位可安装收纳配件。选配的 RGB 灯光套件支持通过 Web UI 和 BQ App 控制灯效。打印件可从 [bigtreetech/PandaPerchH2D](https://github.com/bigtreetech/PandaPerchH2D/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/zh/models/1802706-panda-perch-printable-collection#profileId-1922491) 下载。
+
+## 安装视频
+
+<iframe
+    title="Panda Perch H2 组装教程"
+    src="https://player.bilibili.com/player.html?isOutside=true&aid=115773326496076&bvid=BV1tNBLBUE13&cid=34950417303&p=1&autoplay=0"
+    width="560"
+    height="315"
+    style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+/>
+
+[在哔哩哔哩观看](https://www.bilibili.com/video/BV1tNBLBUE13/)
+
+## 组装主体
+
+配件清单如下。
+
+<ImageView src={require('./img/panda-perch-h2-parts.webp').default} width="90%" />
+
+1. 带产品名称丝印的是右侧板。用 CM3 $\times$ 4 螺丝将左右侧板与背板和前方底条连接，暂时不要拧紧。
+
+    <ImageView src={require('./img/panda-perch-h2-frame.webp').default} width="90%" />
+
+2. 将顶板凸起的一面朝上，用 CM3 $\times$ 4 螺丝固定到框架上。
+
+    <ImageView src={require('./img/panda-perch-h2-top-panel.webp').default} width="90%" />
+
+3. 安装底部的 3 根固定条。长条装在后方，另外 2 根分装在左右两侧，折边朝上且朝内。装好后拧紧主体上的所有螺丝。
+
+    <ImageView src={require('./img/panda-perch-h2-bottom-rails.webp').default} width="90%" />
+
+4. 用 CM3 $\times$ 4 螺丝将 AMS 支撑条固定到顶板凸起的横条上，再用 KM3 $\times$ 15 螺丝从上往下固定。用 CM3 $\times$ 4 螺丝将两端的加强条固定到 AMS 支撑条上。
+
+    <ImageView src={require('./img/panda-perch-h2-supports.webp').default} width="90%" />
+
+## 组装 AMS HT 吊篮（可选）
+
+最多可安装 2 套吊篮，共 4 个。只安装 1 套时，建议左右各装 1 个。
+
+1. 将连接杆固定在吊篮上。朝向打印机机身的一侧用吸盘螺丝，另一侧用普通 CM4 $\times$ 6 螺丝。
+
+    <ImageView src={require('./img/panda-perch-h2-basket-rods.webp').default} width="90%" />
+
+2. 用 CM4 $\times$ 6 螺丝将吊篮组件固定在主体两侧。
+
+    <ImageView src={require('./img/panda-perch-h2-attach-baskets.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-perch-h2-baskets.webp').default} width="90%" />
+
+## 安装到打印机
+
+:::warning
+
+以下步骤仅适用于非激光作业。安装检测磁铁会影响开盖检测，即使未装顶盖，打印机也可能显示顶盖已关闭。
+
+:::
+
+1. 如需使用吊篮，先将吊篮装到收纳架上。取下打印机顶盖，将收纳架放在打印机顶部。
+
+    <ImageView src={require('./img/panda-perch-h2-place-frame.webp').default} width="90%" />
+
+2. 安装吊篮时，撕下圆形引磁片的背胶离型纸和表面保护膜，将引磁片贴在吸盘螺丝与机身接触的位置。吸盘螺丝接触侧面可视窗时，无需粘贴引磁片。
+
+    <ImageView src={require('./img/panda-perch-h2-contact-points.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-perch-h2-magnetic-discs.webp').default} width="90%" />
+
+3. 包装内的 2 块 R6 $\times$ 4 磁铁用于顶盖检测。按图将磁铁吸附在顶盖检测位置。H2D 激光版前后各有 1 个检测点，进行上述 3D 打印安装时每处各用 1 块磁铁。
+
+    <ImageView src={require('./img/panda-perch-h2-detection.webp').default} width="90%" />
+
+## 安装 RGB 灯条（可选）
+
+1. 下载并打印灯条支撑条和卡扣，建议使用 ABS 等耐高温耗材。
+
+    <ImageView src={require('./img/panda-perch-h2-led-parts.webp').default} width="90%" />
+
+2. 用随附的 CM3 $\times$ 4 螺丝将支撑条固定到前方横梁上。
+
+    <ImageView src={require('./img/panda-perch-h2-led-support.webp').default} width="90%" />
+
+3. 将灯条供电接头从背部预留孔穿出，沿底部边缘粘贴灯条。
+
+    <ImageView src={require('./img/panda-perch-h2-led-cable.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-perch-h2-led-strip.webp').default} width="90%" />
+
+4. 仅沿灯条上的裁剪标记剪去多余部分，再用卡扣分段固定灯条。
+
+    <ImageView src={require('./img/panda-perch-h2-trim-strip.webp').default} width="90%" />
+
+    <ImageView src={require('./img/panda-perch-h2-led-clips.webp').default} width="90%" />
+
+5. 连接 [Panda RGB Controller](../panda-rgb-controller/panda-rgb-controller.md)。
+
+## 重要声明
+
+未按说明操作或安装不当可能导致产品损坏并使保修失效。BIQU 不承担因误用或错误安装造成的损坏或损失。

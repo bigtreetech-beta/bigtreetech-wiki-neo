@@ -1,0 +1,106 @@
+---
+sidebar_position: 1
+description: Check individual Panda Hub Plus output ratings and install the enclosure and bracket for your printer.
+---
+
+# Panda Hub Plus
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-hub-plus/img/panda-hub-plus-title.webp').default} width="38%" class="right-image" />
+
+## Overview
+
+Panda Hub Plus powers up to seven devices at once. Use a 5 V / 5 A adapter or the `5V-OUT 5` Type-C port (5 V / 5 A) on [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx). On P1 series printers, you can install the hub inside the chamber.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Compatible printers | Bambu Lab A1, P1, and X1 series |
+| Board dimensions | 160 $\times$ 20 mm |
+| Package dimensions | 256 $\times$ 124.5 $\times$ 63 mm |
+| Power input | One Type-C port, 5 V DC / 5 A |
+| Power outputs | Seven 5 V Type-C ports |
+
+## Ports and Power
+
+<ImageView src={require('./img/panda-hub-plus-ports.webp').default} width="100%" />
+
+| Ports | Output per Port | Peak per Port |
+| --- | --- | --- |
+| VOUT1 to VOUT4 | 1.4 A | 1.5 A |
+| VOUT5 to VOUT7 | 2.8 A | 3 A |
+
+All devices share the 5 V / 5 A input. The ports cannot all deliver their peak current at the same time.
+
+## Installation
+
+Download and print the enclosure and bracket for your printer from [bigtreetech/PandaHubPlus](https://github.com/bigtreetech/PandaHubPlus/tree/master/Print_Files).
+
+<Tabs groupId="panda-hub-plus-printer">
+
+    <TabItem value="mini" label="A1 mini" default>
+
+        1. Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+
+            <ImageView src={require('./img/panda-hub-plus-mini-enclosure.webp').default} width="90%" />
+
+        2. Secure the bracket in the position shown with two KM3 $\times$ 20 machine screws.
+
+            <ImageView src={require('./img/panda-hub-plus-mini-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        1. Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+
+            <ImageView src={require('./img/panda-hub-plus-a1-enclosure.webp').default} width="90%" />
+
+        2. Mount the bracket on the Z-axis column using either the printed part or two KM3 $\times$ 20 machine screws.
+
+            <ImageView src={require('./img/panda-hub-plus-a1-clip.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-hub-plus-a1-screws.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1">
+
+        1. Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+
+            <ImageView src={require('./img/panda-hub-plus-x1-enclosure.webp').default} width="90%" />
+
+        2. Secure the bracket to the rear right of the printer with two M3 $\times$ 20 machine screws.
+
+            <ImageView src={require('./img/panda-hub-plus-x1-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1">
+
+        1. Remove the print supports from the area marked in red on the lower enclosure.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-hub-plus/img/panda-hub-plus-p1-supports.webp').default} width="90%" />
+
+        2. Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+
+            <ImageView src={require('./img/panda-hub-plus-p1-enclosure.webp').default} width="90%" />
+
+        3. Secure the bracket in the position shown with one M3 $\times$ 20 machine screw.
+
+            <ImageView src={require('./img/panda-hub-plus-p1-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>

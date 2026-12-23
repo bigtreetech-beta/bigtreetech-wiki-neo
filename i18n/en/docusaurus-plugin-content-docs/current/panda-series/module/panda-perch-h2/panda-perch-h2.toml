@@ -1,0 +1,944 @@
+[metadata]
+
+[[block]]
+key = "8d793ab7cdc2ae24"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 组装 Panda Perch H2，安装可选的 AMS HT 吊篮和 RGB 灯条，了解顶盖检测及激光安全要求。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Assemble Panda Perch H2, fit the optional AMS HT baskets and RGB strip, and check the top cover and laser safety requirements.
+---
+'''
+
+[[block]]
+key = "b53606a06453ffbe"
+type = "heading"
+origin = '''
+# Panda Perch H2
+'''
+translate = '''
+# Panda Perch H2
+'''
+
+[[block]]
+key = "e4e5ec0f035cee7d"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{e4e5ec0f035cee7d-0cd124c1fbcebd06}}
+
+{{e4e5ec0f035cee7d-9c3aaedc83e362c7}}
+
+{{e4e5ec0f035cee7d-1522c6d774451267}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{e4e5ec0f035cee7d-0cd124c1fbcebd06}}
+
+{{e4e5ec0f035cee7d-9c3aaedc83e362c7}}
+
+{{e4e5ec0f035cee7d-1522c6d774451267}}
+
+</div>
+'''
+
+[[block]]
+key = "e4e5ec0f035cee7d-0cd124c1fbcebd06"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "e4e5ec0f035cee7d-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "e4e5ec0f035cee7d-1522c6d774451267"
+type = "paragraph"
+origin = '''
+Panda Perch H2 是适用于 Bambu Lab H2D，H2S 和 H2C 的 AMS 收纳架。顶部可放置最多 2 台 AMS 或 AMS 2 Pro，也可放置最多 6 台 AMS HT。两侧选配吊篮可额外放置最多 4 台 AMS HT。
+'''
+translate = '''
+Panda Perch H2 is an AMS rack for the Bambu Lab H2D, H2S, and H2C. The top holds up to two AMS or AMS 2 Pro units, or up to six AMS HT units. Optional side baskets hold up to four additional AMS HT units.
+'''
+
+[[block]]
+key = "f80bf335fa613721"
+type = "admonition"
+composite = true
+origin = '''
+:::danger
+
+{{f80bf335fa613721-3b5d4e661706c772}}
+
+:::
+'''
+translate = '''
+:::danger
+
+{{f80bf335fa613721-3b5d4e661706c772}}
+
+:::
+'''
+
+[[block]]
+key = "f80bf335fa613721-3b5d4e661706c772"
+type = "paragraph"
+origin = '''
+本指南仅适用于 3D 打印。拆下原厂防护顶盖或安装检测磁铁后，禁止使用激光功能。磁铁不能替代防护顶盖。使用激光前，请恢复原厂防护装置，确认安全联锁正常，并遵守 [Bambu Lab 激光安全说明](https://wiki.bambulab.com/en/h2/laser-safety-document)。
+'''
+translate = '''
+This guide is for 3D printing only. Never operate the laser with the original protective top cover removed or the sensor magnets installed. Magnets cannot replace the protective cover. Before using the laser, restore the original protective equipment, verify that the safety interlocks work, and follow the [Bambu Lab laser safety instructions](https://wiki.bambulab.com/en/h2/laser-safety-document).
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "194f7a08886f27c6"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 材质 | 6061 铝合金和钢 |
+| 适用打印机 | Bambu Lab H2D，H2S 和 H2C |
+| 多色打印系统 | AMS，AMS 2 Pro 和 AMS HT |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Materials | 6061 aluminum alloy and steel |
+| Compatible printers | Bambu Lab H2D, H2S, and H2C |
+| Multicolor systems | AMS, AMS 2 Pro, and AMS HT |
+'''
+
+[[block]]
+key = "8a5c3e90273563dd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-dimensions.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-dimensions.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "327b864a1dea819a"
+type = "paragraph"
+origin = '''
+两侧六边形孔位可安装收纳配件。选配的 RGB 灯光套件支持通过 Web UI 和 BQ App 控制灯效。打印件可从 [bigtreetech/PandaPerchH2D](https://github.com/bigtreetech/PandaPerchH2D/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/zh/models/1802706-panda-perch-printable-collection#profileId-1922491) 下载。
+'''
+translate = '''
+The hexagonal holes on both sides accept storage accessories. Control the optional RGB lighting through the web UI or BQ App. Download printable parts from [bigtreetech/PandaPerchH2D](https://github.com/bigtreetech/PandaPerchH2D/tree/master/Print_Files) / [MakerWorld](https://makerworld.com/en/models/1802706-panda-perch-printable-collection#profileId-1922491).
+'''
+
+[[block]]
+key = "a85ee2aef2a0136e"
+type = "heading"
+origin = '''
+## 安装视频
+'''
+translate = '''
+## Installation Video
+'''
+
+[[block]]
+key = "ec3a5aacd6bc4fe2"
+type = "mdxJsxFlowElement"
+origin = '''
+<iframe
+    title="Panda Perch H2 组装教程"
+    src="https://player.bilibili.com/player.html?isOutside=true&aid=115773326496076&bvid=BV1tNBLBUE13&cid=34950417303&p=1&autoplay=0"
+    width="560"
+    height="315"
+    style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+/>
+'''
+translate = '''
+<iframe
+    title="Panda Perch H2 Assembly Guide"
+    src="https://www.youtube.com/embed/YFnMoOV6fd0"
+    width="560"
+    height="315"
+    style={{maxWidth: '100%', height: 'auto', aspectRatio: '16 / 9', border: 0}}
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+/>
+'''
+
+[[block]]
+key = "87720769e55b2823"
+type = "paragraph"
+origin = '''
+[在哔哩哔哩观看](https://www.bilibili.com/video/BV1tNBLBUE13/)
+'''
+translate = '''
+[Watch on YouTube](https://www.youtube.com/watch?v=YFnMoOV6fd0)
+'''
+
+[[block]]
+key = "dc94de948601166c"
+type = "heading"
+origin = '''
+## 组装主体
+'''
+translate = '''
+## Assemble the Frame
+'''
+
+[[block]]
+key = "5158b9a0fbdb3d76"
+type = "paragraph"
+origin = '''
+配件清单如下。
+'''
+translate = '''
+Check the parts against the list below.
+'''
+
+[[block]]
+key = "f2871b7f305bafb7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-parts.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-parts.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "529865ded89f5021"
+type = "list"
+composite = true
+origin = '''
+{{529865ded89f5021-f2293a078021d807}}
+
+{{529865ded89f5021-049f22a4ee9c99be}}
+
+{{529865ded89f5021-566113ad8e91eb6d}}
+
+{{529865ded89f5021-cda814ed65c09bde}}
+'''
+translate = '''
+{{529865ded89f5021-f2293a078021d807}}
+
+{{529865ded89f5021-049f22a4ee9c99be}}
+
+{{529865ded89f5021-566113ad8e91eb6d}}
+
+{{529865ded89f5021-cda814ed65c09bde}}
+'''
+
+[[block]]
+key = "529865ded89f5021-f2293a078021d807"
+type = "listItem"
+composite = true
+origin = '''
+1. {{529865ded89f5021-f2293a078021d807-259c5cc3dda66669}}
+
+    {{529865ded89f5021-f2293a078021d807-2ed53650f9a8e470}}
+'''
+translate = '''
+1. {{529865ded89f5021-f2293a078021d807-259c5cc3dda66669}}
+
+    {{529865ded89f5021-f2293a078021d807-2ed53650f9a8e470}}
+'''
+
+[[block]]
+key = "529865ded89f5021-f2293a078021d807-259c5cc3dda66669"
+type = "paragraph"
+origin = '''
+带产品名称丝印的是右侧板。用 CM3 $\times$ 4 螺丝将左右侧板与背板和前方底条连接，暂时不要拧紧。
+'''
+translate = '''
+The right panel bears the product name. Loosely attach the side panels to the back panel and front bottom bar with CM3 $\times$ 4 screws.
+'''
+
+[[block]]
+key = "529865ded89f5021-f2293a078021d807-2ed53650f9a8e470"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-frame.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-frame.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "529865ded89f5021-049f22a4ee9c99be"
+type = "listItem"
+composite = true
+origin = '''
+2. {{529865ded89f5021-049f22a4ee9c99be-dbf3b9e1992927d1}}
+
+    {{529865ded89f5021-049f22a4ee9c99be-50a5dcf1a8ead06a}}
+'''
+translate = '''
+2. {{529865ded89f5021-049f22a4ee9c99be-dbf3b9e1992927d1}}
+
+    {{529865ded89f5021-049f22a4ee9c99be-50a5dcf1a8ead06a}}
+'''
+
+[[block]]
+key = "529865ded89f5021-049f22a4ee9c99be-dbf3b9e1992927d1"
+type = "paragraph"
+origin = '''
+将顶板凸起的一面朝上，用 CM3 $\times$ 4 螺丝固定到框架上。
+'''
+translate = '''
+Position the top panel with the raised side up and secure it to the frame with CM3 $\times$ 4 screws.
+'''
+
+[[block]]
+key = "529865ded89f5021-049f22a4ee9c99be-50a5dcf1a8ead06a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-top-panel.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-top-panel.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "529865ded89f5021-566113ad8e91eb6d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{529865ded89f5021-566113ad8e91eb6d-6d02b80e49e148fd}}
+
+    {{529865ded89f5021-566113ad8e91eb6d-08f02fb1c81d4f4b}}
+'''
+translate = '''
+3. {{529865ded89f5021-566113ad8e91eb6d-6d02b80e49e148fd}}
+
+    {{529865ded89f5021-566113ad8e91eb6d-08f02fb1c81d4f4b}}
+'''
+
+[[block]]
+key = "529865ded89f5021-566113ad8e91eb6d-6d02b80e49e148fd"
+type = "paragraph"
+origin = '''
+安装底部的 3 根固定条。长条装在后方，另外 2 根分装在左右两侧，折边朝上且朝内。装好后拧紧主体上的所有螺丝。
+'''
+translate = '''
+Fit the three bottom rails. Place the long rail at the back and the other two on the left and right, with the folded edges facing up and inward. Tighten all screws on the frame.
+'''
+
+[[block]]
+key = "529865ded89f5021-566113ad8e91eb6d-08f02fb1c81d4f4b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-bottom-rails.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-bottom-rails.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "529865ded89f5021-cda814ed65c09bde"
+type = "listItem"
+composite = true
+origin = '''
+4. {{529865ded89f5021-cda814ed65c09bde-c93405e15a43f176}}
+
+    {{529865ded89f5021-cda814ed65c09bde-23b51961cb9ecbcf}}
+'''
+translate = '''
+4. {{529865ded89f5021-cda814ed65c09bde-c93405e15a43f176}}
+
+    {{529865ded89f5021-cda814ed65c09bde-23b51961cb9ecbcf}}
+'''
+
+[[block]]
+key = "529865ded89f5021-cda814ed65c09bde-c93405e15a43f176"
+type = "paragraph"
+origin = '''
+用 CM3 $\times$ 4 螺丝将 AMS 支撑条固定到顶板凸起的横条上，再用 KM3 $\times$ 15 螺丝从上往下固定。用 CM3 $\times$ 4 螺丝将两端的加强条固定到 AMS 支撑条上。
+'''
+translate = '''
+Attach the AMS support bars to the raised crossbars on the top panel with CM3 $\times$ 4 screws. Drive the KM3 $\times$ 15 screws down from above. Secure the reinforcement bars at both ends to the AMS support bars with CM3 $\times$ 4 screws.
+'''
+
+[[block]]
+key = "529865ded89f5021-cda814ed65c09bde-23b51961cb9ecbcf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-supports.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-supports.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "31838d7b658e3729"
+type = "heading"
+origin = '''
+## 组装 AMS HT 吊篮（可选）
+'''
+translate = '''
+## Assemble the Optional AMS HT Baskets
+'''
+
+[[block]]
+key = "89529b774fceec57"
+type = "paragraph"
+origin = '''
+最多可安装 2 套吊篮，共 4 个。只安装 1 套时，建议左右各装 1 个。
+'''
+translate = '''
+The rack supports up to two sets of baskets, four baskets in total. If using one set, we recommend one basket on each side.
+'''
+
+[[block]]
+key = "88665564341e446e"
+type = "list"
+composite = true
+origin = '''
+{{88665564341e446e-5059fc65fdfd7bc2}}
+
+{{88665564341e446e-2727419368b1ab35}}
+'''
+translate = '''
+{{88665564341e446e-5059fc65fdfd7bc2}}
+
+{{88665564341e446e-2727419368b1ab35}}
+'''
+
+[[block]]
+key = "88665564341e446e-5059fc65fdfd7bc2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{88665564341e446e-5059fc65fdfd7bc2-584b32d24e32798d}}
+
+    {{88665564341e446e-5059fc65fdfd7bc2-cb2f13103ff9c2fd}}
+'''
+translate = '''
+1. {{88665564341e446e-5059fc65fdfd7bc2-584b32d24e32798d}}
+
+    {{88665564341e446e-5059fc65fdfd7bc2-cb2f13103ff9c2fd}}
+'''
+
+[[block]]
+key = "88665564341e446e-5059fc65fdfd7bc2-584b32d24e32798d"
+type = "paragraph"
+origin = '''
+将连接杆固定在吊篮上。朝向打印机机身的一侧用吸盘螺丝，另一侧用普通 CM4 $\times$ 6 螺丝。
+'''
+translate = '''
+Attach the connecting rods to each basket. Use the suction cup screws on the side facing the printer and regular CM4 $\times$ 6 screws on the opposite side.
+'''
+
+[[block]]
+key = "88665564341e446e-5059fc65fdfd7bc2-cb2f13103ff9c2fd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-basket-rods.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-basket-rods.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "88665564341e446e-2727419368b1ab35"
+type = "listItem"
+composite = true
+origin = '''
+2. {{88665564341e446e-2727419368b1ab35-4f39854f2caeed70}}
+
+    {{88665564341e446e-2727419368b1ab35-1a5c9a1822d7d10e}}
+
+    {{88665564341e446e-2727419368b1ab35-f59b0b032ef94e7a}}
+'''
+translate = '''
+2. {{88665564341e446e-2727419368b1ab35-4f39854f2caeed70}}
+
+    {{88665564341e446e-2727419368b1ab35-1a5c9a1822d7d10e}}
+
+    {{88665564341e446e-2727419368b1ab35-f59b0b032ef94e7a}}
+'''
+
+[[block]]
+key = "88665564341e446e-2727419368b1ab35-4f39854f2caeed70"
+type = "paragraph"
+origin = '''
+用 CM4 $\times$ 6 螺丝将吊篮组件固定在主体两侧。
+'''
+translate = '''
+Secure the basket assemblies to the sides of the frame with CM4 $\times$ 6 screws.
+'''
+
+[[block]]
+key = "88665564341e446e-2727419368b1ab35-1a5c9a1822d7d10e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-attach-baskets.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-attach-baskets.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "88665564341e446e-2727419368b1ab35-f59b0b032ef94e7a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-baskets.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-baskets.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "4af754b8df4486e2"
+type = "heading"
+origin = '''
+## 安装到打印机
+'''
+translate = '''
+## Mount the Rack on the Printer
+'''
+
+[[block]]
+key = "1e3e26525f43e84a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1e3e26525f43e84a-850f73df390bd6d7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1e3e26525f43e84a-850f73df390bd6d7}}
+
+:::
+'''
+
+[[block]]
+key = "1e3e26525f43e84a-850f73df390bd6d7"
+type = "paragraph"
+origin = '''
+以下步骤仅适用于非激光作业。安装检测磁铁会影响开盖检测，即使未装顶盖，打印机也可能显示顶盖已关闭。
+'''
+translate = '''
+These steps are for non-laser use only. The sensor magnets affect cover detection. The printer may report that the cover is closed even when it is absent.
+'''
+
+[[block]]
+key = "ea15545ee7e4a602"
+type = "list"
+composite = true
+origin = '''
+{{ea15545ee7e4a602-08149c2cb3a0bab3}}
+
+{{ea15545ee7e4a602-7667ce9f8a867bfe}}
+
+{{ea15545ee7e4a602-3bc099faf79817ce}}
+'''
+translate = '''
+{{ea15545ee7e4a602-08149c2cb3a0bab3}}
+
+{{ea15545ee7e4a602-7667ce9f8a867bfe}}
+
+{{ea15545ee7e4a602-3bc099faf79817ce}}
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-08149c2cb3a0bab3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ea15545ee7e4a602-08149c2cb3a0bab3-336736a26b3fe18e}}
+
+    {{ea15545ee7e4a602-08149c2cb3a0bab3-55a012ada7f71006}}
+'''
+translate = '''
+1. {{ea15545ee7e4a602-08149c2cb3a0bab3-336736a26b3fe18e}}
+
+    {{ea15545ee7e4a602-08149c2cb3a0bab3-55a012ada7f71006}}
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-08149c2cb3a0bab3-336736a26b3fe18e"
+type = "paragraph"
+origin = '''
+如需使用吊篮，先将吊篮装到收纳架上。取下打印机顶盖，将收纳架放在打印机顶部。
+'''
+translate = '''
+If using baskets, attach them to the rack first. Remove the printer's top cover and place the rack on top of the printer.
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-08149c2cb3a0bab3-55a012ada7f71006"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-place-frame.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-place-frame.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-7667ce9f8a867bfe"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ea15545ee7e4a602-7667ce9f8a867bfe-cbf586b2528e4f55}}
+
+    {{ea15545ee7e4a602-7667ce9f8a867bfe-7d6f14cbbc5cec7f}}
+
+    {{ea15545ee7e4a602-7667ce9f8a867bfe-5ee79d3f5458f87e}}
+'''
+translate = '''
+2. {{ea15545ee7e4a602-7667ce9f8a867bfe-cbf586b2528e4f55}}
+
+    {{ea15545ee7e4a602-7667ce9f8a867bfe-7d6f14cbbc5cec7f}}
+
+    {{ea15545ee7e4a602-7667ce9f8a867bfe-5ee79d3f5458f87e}}
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-7667ce9f8a867bfe-cbf586b2528e4f55"
+type = "paragraph"
+origin = '''
+安装吊篮时，撕下圆形引磁片的背胶离型纸和表面保护膜，将引磁片贴在吸盘螺丝与机身接触的位置。吸盘螺丝接触侧面可视窗时，无需粘贴引磁片。
+'''
+translate = '''
+For the baskets, peel the backing and protective film off the round metal discs. Stick the discs where the suction cup screws contact the printer body. Skip the discs where the screws contact a side window.
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-7667ce9f8a867bfe-7d6f14cbbc5cec7f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-contact-points.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-contact-points.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-7667ce9f8a867bfe-5ee79d3f5458f87e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-magnetic-discs.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-magnetic-discs.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-3bc099faf79817ce"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ea15545ee7e4a602-3bc099faf79817ce-b5b1b6b88a52963c}}
+
+    {{ea15545ee7e4a602-3bc099faf79817ce-35ab6c8d21858575}}
+'''
+translate = '''
+3. {{ea15545ee7e4a602-3bc099faf79817ce-b5b1b6b88a52963c}}
+
+    {{ea15545ee7e4a602-3bc099faf79817ce-35ab6c8d21858575}}
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-3bc099faf79817ce-b5b1b6b88a52963c"
+type = "paragraph"
+origin = '''
+包装内的 2 块 R6 $\times$ 4 磁铁用于顶盖检测。按图将磁铁吸附在顶盖检测位置。H2D 激光版前后各有 1 个检测点，进行上述 3D 打印安装时每处各用 1 块磁铁。
+'''
+translate = '''
+The two supplied R6 $\times$ 4 magnets are for top cover detection. Fit the magnets at the cover detection points as shown. The H2D Laser Edition has one point at the front and one at the rear. For this 3D printing setup, use one magnet at each point.
+'''
+
+[[block]]
+key = "ea15545ee7e4a602-3bc099faf79817ce-35ab6c8d21858575"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-detection.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-detection.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "163a6c93e8109b50"
+type = "heading"
+origin = '''
+## 安装 RGB 灯条（可选）
+'''
+translate = '''
+## Install the Optional RGB Strip
+'''
+
+[[block]]
+key = "160197fc4296ab69"
+type = "list"
+composite = true
+origin = '''
+{{160197fc4296ab69-9c8b91afd32aa290}}
+
+{{160197fc4296ab69-d3f07d02c94964ec}}
+
+{{160197fc4296ab69-94249542682ed031}}
+
+{{160197fc4296ab69-25848ae89a60663d}}
+
+{{160197fc4296ab69-666232f18d48643a}}
+'''
+translate = '''
+{{160197fc4296ab69-9c8b91afd32aa290}}
+
+{{160197fc4296ab69-d3f07d02c94964ec}}
+
+{{160197fc4296ab69-94249542682ed031}}
+
+{{160197fc4296ab69-25848ae89a60663d}}
+
+{{160197fc4296ab69-666232f18d48643a}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-9c8b91afd32aa290"
+type = "listItem"
+composite = true
+origin = '''
+1. {{160197fc4296ab69-9c8b91afd32aa290-087992e760d6494e}}
+
+    {{160197fc4296ab69-9c8b91afd32aa290-941e74f76bddf4fa}}
+'''
+translate = '''
+1. {{160197fc4296ab69-9c8b91afd32aa290-087992e760d6494e}}
+
+    {{160197fc4296ab69-9c8b91afd32aa290-941e74f76bddf4fa}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-9c8b91afd32aa290-087992e760d6494e"
+type = "paragraph"
+origin = '''
+下载并打印灯条支撑条和卡扣，建议使用 ABS 等耐高温耗材。
+'''
+translate = '''
+Download and print the strip support and clips. We recommend a heat-resistant filament such as ABS.
+'''
+
+[[block]]
+key = "160197fc4296ab69-9c8b91afd32aa290-941e74f76bddf4fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-led-parts.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-led-parts.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-d3f07d02c94964ec"
+type = "listItem"
+composite = true
+origin = '''
+2. {{160197fc4296ab69-d3f07d02c94964ec-68f4e0c12a7fea12}}
+
+    {{160197fc4296ab69-d3f07d02c94964ec-6bb5cd453f3875d7}}
+'''
+translate = '''
+2. {{160197fc4296ab69-d3f07d02c94964ec-68f4e0c12a7fea12}}
+
+    {{160197fc4296ab69-d3f07d02c94964ec-6bb5cd453f3875d7}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-d3f07d02c94964ec-68f4e0c12a7fea12"
+type = "paragraph"
+origin = '''
+用随附的 CM3 $\times$ 4 螺丝将支撑条固定到前方横梁上。
+'''
+translate = '''
+Attach the support to the front crossbar with the supplied CM3 $\times$ 4 screws.
+'''
+
+[[block]]
+key = "160197fc4296ab69-d3f07d02c94964ec-6bb5cd453f3875d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-led-support.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-led-support.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-94249542682ed031"
+type = "listItem"
+composite = true
+origin = '''
+3. {{160197fc4296ab69-94249542682ed031-ebfb32aeefe398a0}}
+
+    {{160197fc4296ab69-94249542682ed031-50a78e29203cd07f}}
+
+    {{160197fc4296ab69-94249542682ed031-d52ab1c1ce25700c}}
+'''
+translate = '''
+3. {{160197fc4296ab69-94249542682ed031-ebfb32aeefe398a0}}
+
+    {{160197fc4296ab69-94249542682ed031-50a78e29203cd07f}}
+
+    {{160197fc4296ab69-94249542682ed031-d52ab1c1ce25700c}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-94249542682ed031-ebfb32aeefe398a0"
+type = "paragraph"
+origin = '''
+将灯条供电接头从背部预留孔穿出，沿底部边缘粘贴灯条。
+'''
+translate = '''
+Feed the strip's power connector through the rear opening and stick the strip along the bottom edge.
+'''
+
+[[block]]
+key = "160197fc4296ab69-94249542682ed031-50a78e29203cd07f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-led-cable.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-led-cable.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-94249542682ed031-d52ab1c1ce25700c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-led-strip.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-led-strip.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-25848ae89a60663d"
+type = "listItem"
+composite = true
+origin = '''
+4. {{160197fc4296ab69-25848ae89a60663d-ff07be536180d8f4}}
+
+    {{160197fc4296ab69-25848ae89a60663d-cc457fc52c7bb66f}}
+
+    {{160197fc4296ab69-25848ae89a60663d-5c95f6fda8807065}}
+'''
+translate = '''
+4. {{160197fc4296ab69-25848ae89a60663d-ff07be536180d8f4}}
+
+    {{160197fc4296ab69-25848ae89a60663d-cc457fc52c7bb66f}}
+
+    {{160197fc4296ab69-25848ae89a60663d-5c95f6fda8807065}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-25848ae89a60663d-ff07be536180d8f4"
+type = "paragraph"
+origin = '''
+仅沿灯条上的裁剪标记剪去多余部分，再用卡扣分段固定灯条。
+'''
+translate = '''
+Cut the strip only at the marked cutting points. Secure it with clips at intervals.
+'''
+
+[[block]]
+key = "160197fc4296ab69-25848ae89a60663d-cc457fc52c7bb66f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-trim-strip.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-trim-strip.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-25848ae89a60663d-5c95f6fda8807065"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-perch-h2-led-clips.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-perch-h2/img/panda-perch-h2-led-clips.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "160197fc4296ab69-666232f18d48643a"
+type = "listItem"
+composite = true
+origin = '''
+5. {{160197fc4296ab69-666232f18d48643a-1c6a94da5183abbd}}
+'''
+translate = '''
+5. {{160197fc4296ab69-666232f18d48643a-1c6a94da5183abbd}}
+'''
+
+[[block]]
+key = "160197fc4296ab69-666232f18d48643a-1c6a94da5183abbd"
+type = "paragraph"
+origin = '''
+连接 [Panda RGB Controller](../panda-rgb-controller/panda-rgb-controller.md)。
+'''
+translate = '''
+Connect the [Panda RGB Controller](https://global.bttwiki.com/Panda_RGB_Controller.html).
+'''
+
+[[block]]
+key = "0822fe247de4d558"
+type = "heading"
+origin = '''
+## 重要声明
+'''
+translate = '''
+## Important Notice
+'''
+
+[[block]]
+key = "5423928bc0645c0e"
+type = "paragraph"
+origin = '''
+未按说明操作或安装不当可能导致产品损坏并使保修失效。BIQU 不承担因误用或错误安装造成的损坏或损失。
+'''
+translate = '''
+Failure to follow these instructions or incorrect installation may damage the product and void the warranty. BIQU accepts no liability for damage or loss caused by misuse or incorrect installation.
+'''

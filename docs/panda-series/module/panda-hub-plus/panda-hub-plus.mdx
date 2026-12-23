@@ -1,0 +1,106 @@
+---
+sidebar_position: 1
+description: 查看 Panda Hub Plus 各接口的输出电流，按打印机型号安装外壳和支架。
+---
+
+# Panda Hub Plus
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-hub-plus-title.webp').default} width="38%" class="right-image" />
+
+## 产品简介
+
+Panda Hub Plus 可同时为最多 7 台设备供电。可使用 5 V / 5 A 适配器，也可连接 [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx) 的 `5V-OUT 5` 接口（5 V / 5 A）。P1 系列可将设备装在机舱内。
+
+</div>
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 适用机型 | Bambu Lab A1，P1 和 X1 系列 |
+| 主板尺寸 | 160 $\times$ 20 mm |
+| 包装尺寸 | 256 $\times$ 124.5 $\times$ 63 mm |
+| 电源输入 | 1 个 Type-C 接口，DC 5 V / 5 A |
+| 电源输出 | 7 个 5 V Type-C 接口 |
+
+## 接口与供电
+
+<ImageView src={require('./img/panda-hub-plus-ports.webp').default} width="100%" />
+
+| 接口 | 单口输出电流 | 单口峰值电流 |
+| --- | --- | --- |
+| VOUT1 至 VOUT4 | 1.4 A | 1.5 A |
+| VOUT5 至 VOUT7 | 2.8 A | 3 A |
+
+多台设备共用 5 V / 5 A 输入，各接口不能同时按峰值供电。
+
+## 安装
+
+从 [bigtreetech/PandaHubPlus](https://github.com/bigtreetech/PandaHubPlus/tree/master/Print_Files) 下载并打印对应机型的外壳和支架。
+
+<Tabs groupId="panda-hub-plus-printer">
+
+    <TabItem value="mini" label="A1 mini" default>
+
+        1. 将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+
+            <ImageView src={require('./img/panda-hub-plus-mini-enclosure.webp').default} width="90%" />
+
+        2. 用 2 颗 KM3 $\times$ 20 机牙螺丝将支架固定在图示位置。
+
+            <ImageView src={require('./img/panda-hub-plus-mini-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="a1" label="A1">
+
+        1. 将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+
+            <ImageView src={require('./img/panda-hub-plus-a1-enclosure.webp').default} width="90%" />
+
+        2. 在 Z 轴上安装支架。可直接用打印件固定，也可用 2 颗 KM3 $\times$ 20 机牙螺丝固定。
+
+            <ImageView src={require('./img/panda-hub-plus-a1-clip.webp').default} width="70%" />
+
+            <ImageView src={require('./img/panda-hub-plus-a1-screws.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1">
+
+        1. 将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+
+            <ImageView src={require('./img/panda-hub-plus-x1-enclosure.webp').default} width="90%" />
+
+        2. 用 2 颗 M3 $\times$ 20 机牙螺丝将支架固定在打印机右后方。
+
+            <ImageView src={require('./img/panda-hub-plus-x1-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1">
+
+        1. 先拆除下壳底部红色区域的打印支撑。
+
+            <ImageView src={require('./img/panda-hub-plus-p1-supports.webp').default} width="90%" />
+
+        2. 将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+
+            <ImageView src={require('./img/panda-hub-plus-p1-enclosure.webp').default} width="90%" />
+
+        3. 用 1 颗 M3 $\times$ 20 机牙螺丝将支架固定在图示位置。
+
+            <ImageView src={require('./img/panda-hub-plus-p1-bracket.webp').default} width="70%" />
+
+    </TabItem>
+
+</Tabs>

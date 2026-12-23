@@ -1,0 +1,714 @@
+[metadata]
+
+[[block]]
+key = "322985569b4f2103"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 查看 Panda Hub Plus 各接口的输出电流，按打印机型号安装外壳和支架。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Check individual Panda Hub Plus output ratings and install the enclosure and bracket for your printer.
+---
+'''
+
+[[block]]
+key = "312beb1a772f47f4"
+type = "heading"
+origin = '''
+# Panda Hub Plus
+'''
+translate = '''
+# Panda Hub Plus
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "19646d702e0264f5"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{19646d702e0264f5-09a5f35096b22f13}}
+
+{{19646d702e0264f5-9c3aaedc83e362c7}}
+
+{{19646d702e0264f5-31e950a524bc1b10}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{19646d702e0264f5-09a5f35096b22f13}}
+
+{{19646d702e0264f5-9c3aaedc83e362c7}}
+
+{{19646d702e0264f5-31e950a524bc1b10}}
+
+</div>
+'''
+
+[[block]]
+key = "19646d702e0264f5-09a5f35096b22f13"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-title.webp').default} width="38%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-hub-plus/img/panda-hub-plus-title.webp').default} width="38%" class="right-image" />
+'''
+
+[[block]]
+key = "19646d702e0264f5-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "19646d702e0264f5-31e950a524bc1b10"
+type = "paragraph"
+origin = '''
+Panda Hub Plus 可同时为最多 7 台设备供电。可使用 5 V / 5 A 适配器，也可连接 [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx) 的 `5V-OUT 5` 接口（5 V / 5 A）。P1 系列可将设备装在机舱内。
+'''
+translate = '''
+Panda Hub Plus powers up to seven devices at once. Use a 5 V / 5 A adapter or the `5V-OUT 5` Type-C port (5 V / 5 A) on [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx). On P1 series printers, you can install the hub inside the chamber.
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "99fb51bf06408d9a"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 适用机型 | Bambu Lab A1，P1 和 X1 系列 |
+| 主板尺寸 | 160 $\times$ 20 mm |
+| 包装尺寸 | 256 $\times$ 124.5 $\times$ 63 mm |
+| 电源输入 | 1 个 Type-C 接口，DC 5 V / 5 A |
+| 电源输出 | 7 个 5 V Type-C 接口 |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Compatible printers | Bambu Lab A1, P1, and X1 series |
+| Board dimensions | 160 $\times$ 20 mm |
+| Package dimensions | 256 $\times$ 124.5 $\times$ 63 mm |
+| Power input | One Type-C port, 5 V DC / 5 A |
+| Power outputs | Seven 5 V Type-C ports |
+'''
+
+[[block]]
+key = "28dde0b356bbe45f"
+type = "heading"
+origin = '''
+## 接口与供电
+'''
+translate = '''
+## Ports and Power
+'''
+
+[[block]]
+key = "2ec7b8fad91db6aa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-ports.webp').default} width="100%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-ports.webp').default} width="100%" />
+'''
+
+[[block]]
+key = "c1f75204831ac7ee"
+type = "table"
+origin = '''
+| 接口 | 单口输出电流 | 单口峰值电流 |
+| --- | --- | --- |
+| VOUT1 至 VOUT4 | 1.4 A | 1.5 A |
+| VOUT5 至 VOUT7 | 2.8 A | 3 A |
+'''
+translate = '''
+| Ports | Output per Port | Peak per Port |
+| --- | --- | --- |
+| VOUT1 to VOUT4 | 1.4 A | 1.5 A |
+| VOUT5 to VOUT7 | 2.8 A | 3 A |
+'''
+
+[[block]]
+key = "abdff132ead931e3"
+type = "paragraph"
+origin = '''
+多台设备共用 5 V / 5 A 输入，各接口不能同时按峰值供电。
+'''
+translate = '''
+All devices share the 5 V / 5 A input. The ports cannot all deliver their peak current at the same time.
+'''
+
+[[block]]
+key = "50ca82df59e0bc52"
+type = "heading"
+origin = '''
+## 安装
+'''
+translate = '''
+## Installation
+'''
+
+[[block]]
+key = "e465f6f6d0a6fc8d"
+type = "paragraph"
+origin = '''
+从 [bigtreetech/PandaHubPlus](https://github.com/bigtreetech/PandaHubPlus/tree/master/Print_Files) 下载并打印对应机型的外壳和支架。
+'''
+translate = '''
+Download and print the enclosure and bracket for your printer from [bigtreetech/PandaHubPlus](https://github.com/bigtreetech/PandaHubPlus/tree/master/Print_Files).
+'''
+
+[[block]]
+key = "3f56c167ef31be60"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-hub-plus-printer">
+
+    {{3f56c167ef31be60-ca073091c315c33a}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6}}
+
+    {{3f56c167ef31be60-8a464883f3610162}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-hub-plus-printer">
+
+    {{3f56c167ef31be60-ca073091c315c33a}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6}}
+
+    {{3f56c167ef31be60-8a464883f3610162}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="mini" label="A1 mini" default>
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="mini" label="A1 mini" default>
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51"
+type = "list"
+composite = true
+origin = '''
+{{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66}}
+
+{{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa}}
+'''
+translate = '''
+{{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66}}
+
+{{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-77f4607226408c9a}}
+'''
+translate = '''
+1. {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-77f4607226408c9a}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-71d1f6c620d313d9"
+type = "paragraph"
+origin = '''
+将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+'''
+translate = '''
+Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-97c265d51147cb66-77f4607226408c9a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-mini-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-mini-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-7ccbc91118fb6ec7}}
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-d0bb2e3b0ca56152}}
+'''
+translate = '''
+2. {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-7ccbc91118fb6ec7}}
+
+    {{3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-d0bb2e3b0ca56152}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-7ccbc91118fb6ec7"
+type = "paragraph"
+origin = '''
+用 2 颗 KM3 $\times$ 20 机牙螺丝将支架固定在图示位置。
+'''
+translate = '''
+Secure the bracket in the position shown with two KM3 $\times$ 20 machine screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-ca073091c315c33a-21644cf2d9dbca51-d12642d3977afaaa-d0bb2e3b0ca56152"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-mini-bracket.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-mini-bracket.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1">
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1">
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4"
+type = "list"
+composite = true
+origin = '''
+{{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d}}
+
+{{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac}}
+'''
+translate = '''
+{{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d}}
+
+{{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-146935cff3089ef9}}
+'''
+translate = '''
+1. {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-146935cff3089ef9}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-71d1f6c620d313d9"
+type = "paragraph"
+origin = '''
+将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+'''
+translate = '''
+Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-a1c53eb068c8df4d-146935cff3089ef9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-a1-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-a1-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-e9b40d799d1d3200}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-4ee0c06322756ac0}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-419874da01a560ac}}
+'''
+translate = '''
+2. {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-e9b40d799d1d3200}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-4ee0c06322756ac0}}
+
+    {{3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-419874da01a560ac}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-e9b40d799d1d3200"
+type = "paragraph"
+origin = '''
+在 Z 轴上安装支架。可直接用打印件固定，也可用 2 颗 KM3 $\times$ 20 机牙螺丝固定。
+'''
+translate = '''
+Mount the bracket on the Z-axis column using either the printed part or two KM3 $\times$ 20 machine screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-4ee0c06322756ac0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-a1-clip.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-a1-clip.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-45a144537aa1ba35-6f2808427603e0c4-adbbb8a617e413ac-419874da01a560ac"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-a1-screws.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-a1-screws.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="x1" label="X1">
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="x1" label="X1">
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834"
+type = "list"
+composite = true
+origin = '''
+{{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301}}
+
+{{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed}}
+'''
+translate = '''
+{{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301}}
+
+{{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-c0e27c460640e06b}}
+'''
+translate = '''
+1. {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-c0e27c460640e06b}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-71d1f6c620d313d9"
+type = "paragraph"
+origin = '''
+将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+'''
+translate = '''
+Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-56f71985ff6d2301-c0e27c460640e06b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-x1-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-x1-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-20fd29cc9952c53f}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-eebe28d7145e4293}}
+'''
+translate = '''
+2. {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-20fd29cc9952c53f}}
+
+    {{3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-eebe28d7145e4293}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-20fd29cc9952c53f"
+type = "paragraph"
+origin = '''
+用 2 颗 M3 $\times$ 20 机牙螺丝将支架固定在打印机右后方。
+'''
+translate = '''
+Secure the bracket to the rear right of the printer with two M3 $\times$ 20 machine screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-4ec1662719ce16a6-77e3f7331ec5d834-e2581a943acf38ed-eebe28d7145e4293"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-x1-bracket.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-x1-bracket.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="p1" label="P1">
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="p1" label="P1">
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e"
+type = "list"
+composite = true
+origin = '''
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe}}
+
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892}}
+
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e}}
+'''
+translate = '''
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe}}
+
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892}}
+
+{{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-9fdf97ad6a58b3ef}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-1ede2b6dd792807d}}
+'''
+translate = '''
+1. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-9fdf97ad6a58b3ef}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-1ede2b6dd792807d}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-9fdf97ad6a58b3ef"
+type = "paragraph"
+origin = '''
+先拆除下壳底部红色区域的打印支撑。
+'''
+translate = '''
+Remove the print supports from the area marked in red on the lower enclosure.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-94cf6f3bce1f85fe-1ede2b6dd792807d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-p1-supports.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-hub-plus/img/panda-hub-plus-p1-supports.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-55f85693673bc29e}}
+'''
+translate = '''
+2. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-71d1f6c620d313d9}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-55f85693673bc29e}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-71d1f6c620d313d9"
+type = "paragraph"
+origin = '''
+将电路板放入上下壳之间，用 KM3 $\times$ 14 自攻螺丝固定。
+'''
+translate = '''
+Place the board between the two printed enclosure halves and secure them with KM3 $\times$ 14 self-tapping screws.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-a933684417e64892-55f85693673bc29e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-p1-enclosure.webp').default} width="90%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-p1-enclosure.webp').default} width="90%" />
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-f53904d7e4960dc1}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-7f5339f8c712821b}}
+'''
+translate = '''
+3. {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-f53904d7e4960dc1}}
+
+    {{3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-7f5339f8c712821b}}
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-f53904d7e4960dc1"
+type = "paragraph"
+origin = '''
+用 1 颗 M3 $\times$ 20 机牙螺丝将支架固定在图示位置。
+'''
+translate = '''
+Secure the bracket in the position shown with one M3 $\times$ 20 machine screw.
+'''
+
+[[block]]
+key = "3f56c167ef31be60-8a464883f3610162-c68d79bd1339aa9e-5f7aead4b5d1257e-7f5339f8c712821b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-hub-plus-p1-bracket.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-hub-plus-p1-bracket.webp').default} width="70%" />
+'''
