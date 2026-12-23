@@ -31,6 +31,17 @@ Wait until printing has finished. Keep Panda Touch connected to a stable power s
 
 If the display shows `OTA is not finished yet`, follow step 3 to upload the matching `.img` file. If the page does not open after a restart, check the current IP address on the display.
 
+### Changing the Panda Image on the Home Screen {/* #custom-home-image */}
+
+To change the image alone, you do not need to reinstall the `.bin` firmware. Wait for printing to finish and keep the device powered on with a stable network connection.
+
+1. Open the [Panda Touch IMG generator](https://ptimgtool.bttwiki.com/) and check that the firmware version shown matches your device.
+2. Choose a 32-bit PNG up to 280 pixels wide and 306 pixels high. To customize the interface text, also select a [YML language file](https://github.com/bigtreetech/PandaTouch/tree/master/Translation) for your firmware version. If you omit the YML file, the generator uses the default language pack.
+3. Check the preview, click `Generate`, and save the generated `.img` file.
+4. On the same LAN, open the IP address of Panda Touch in a browser. Click `Update File`, then `Choose File`, and select the `.img` file you just generated. Wait for the device to restart automatically, then check the home screen image and interface language.
+
+Select your custom image each time you generate an IMG file. Otherwise, the generator uses the default panda image. To restore the original interface, use `Update File` to upload the official language `.img` file for your current firmware version.
+
 ## Version History
 
 ### [V1.0.8.1](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1)

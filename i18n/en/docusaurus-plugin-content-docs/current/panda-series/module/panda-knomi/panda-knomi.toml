@@ -1,0 +1,3241 @@
+[metadata]
+
+[[block]]
+key = "bbe3f65efc8cde5b"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 安装 Panda Knomi，绑定打印机，自定义状态动画并更新固件。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Install Panda Knomi, pair it with your printer, customize status animations, and update firmware.
+---
+'''
+
+[[block]]
+key = "ac0550b7b13bb945"
+type = "heading"
+origin = '''
+# Panda Knomi
+'''
+translate = '''
+# Panda Knomi
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "201863e705290e52"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{201863e705290e52-f6b0662b386101f5}}
+
+{{201863e705290e52-9c3aaedc83e362c7}}
+
+{{201863e705290e52-f8ffac0d278a724d}}
+
+{{201863e705290e52-8d719cc64da99f85}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{201863e705290e52-f6b0662b386101f5}}
+
+{{201863e705290e52-9c3aaedc83e362c7}}
+
+{{201863e705290e52-f8ffac0d278a724d}}
+
+{{201863e705290e52-8d719cc64da99f85}}
+
+</div>
+'''
+
+[[block]]
+key = "201863e705290e52-f6b0662b386101f5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-title.webp').default} width="35%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-title.webp').default} width="35%" class="right-image" />
+'''
+
+[[block]]
+key = "201863e705290e52-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "201863e705290e52-f8ffac0d278a724d"
+type = "paragraph"
+origin = '''
+Panda Knomi 通过动画显示打印状态。可安装在 Bambu Lab A1 系列工具头或龙门架上，也可安装在 P1 和 X1 系列的机身上。
+'''
+translate = '''
+Panda Knomi displays print status animations. Mount it on the toolhead or gantry of a Bambu Lab A1 series printer, or on the body of a P1 or X1 series printer.
+'''
+
+[[block]]
+key = "201863e705290e52-8d719cc64da99f85"
+type = "paragraph"
+origin = '''
+设备仅通过 2.4 GHz Wi-Fi 读取打印机状态，不控制打印机。请使用与本型号匹配的固件和主题文件。
+'''
+translate = '''
+The display reads printer status over 2.4 GHz Wi-Fi and does not control the printer. Use firmware and theme files for this model only.
+'''
+
+[[block]]
+key = "1b8928fe766f0420"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1b8928fe766f0420-e19032dbf6f4dc7c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1b8928fe766f0420-e19032dbf6f4dc7c}}
+
+:::
+'''
+
+[[block]]
+key = "1b8928fe766f0420-e19032dbf6f4dc7c"
+type = "paragraph"
+origin = '''
+若出厂固件为 V1.0.1 或 V1.0.2，请先按 [OTA 更新](#ota)中的旧版升级步骤安装 V1.0.4，再配置设备。升级前请勿将主机名设为超过 15 个字符。如果设备因此无法启动，请[通过 USB 恢复固件](#flash_download_tool-type-c)。
+'''
+translate = '''
+If your unit shipped with V1.0.1 or V1.0.2, follow the instructions for older firmware under [OTA update](#ota) to install V1.0.4 before configuration. Keep the hostname to 15 characters or fewer until you update. If a longer name prevents startup, [recover the firmware over USB](#flash_download_tool-type-c).
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "03510975de0eda8f"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 处理器 | ESP32，Xtensa 双核 32 位 LX6，最高 240 MHz |
+| 存储 | 8 MB PSRAM（4 MB RAM 和 4 MB Himem），16 MB Flash |
+| 输入电压 | 5–24 V |
+| 逻辑电压 | 3.3 V |
+| 额定功率 | 0.65 W |
+| 屏幕 | 1.28 英寸，240 $\times$ 240 像素，GC9A01 驱动，全视角 |
+| 屏幕外形尺寸 | 34.6 $\times$ 37.9 $\times$ 3.5 mm |
+| 显示区域 | 32.4 $\times$ 32.4 mm |
+| 背光 | 400 cd/m²，寿命大于 20000 小时 |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 设备工作温度 | -20 $^\circ\mathrm{C}$ 至 70 $^\circ\mathrm{C}$ |
+| 塑料外壳工作温度 | -30 $^\circ\mathrm{C}$ 至 130 $^\circ\mathrm{C}$ |
+| 储存温度 | -30 $^\circ\mathrm{C}$ 至 80 $^\circ\mathrm{C}$ |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| Processor | ESP32, dual-core 32-bit Xtensa LX6, up to 240 MHz |
+| Memory | 8 MB PSRAM (4 MB RAM and 4 MB Himem), 16 MB flash |
+| Input voltage | 5–24 V |
+| Logic voltage | 3.3 V |
+| Rated power | 0.65 W |
+| Display | 1.28 in, 240 $\times$ 240 pixels, GC9A01 driver, full viewing angle |
+| Display dimensions | 34.6 $\times$ 37.9 $\times$ 3.5 mm |
+| Active area | 32.4 $\times$ 32.4 mm |
+| Backlight | 400 cd/m², lifetime over 20,000 hours |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Device operating temperature | -20 $^\circ\mathrm{C}$ to 70 $^\circ\mathrm{C}$ |
+| Plastic housing operating temperature | -30 $^\circ\mathrm{C}$ to 130 $^\circ\mathrm{C}$ |
+| Storage temperature | -30 $^\circ\mathrm{C}$ to 80 $^\circ\mathrm{C}$ |
+'''
+
+[[block]]
+key = "95d5646ccdc46657"
+type = "heading"
+origin = '''
+## 尺寸和接口
+'''
+translate = '''
+## Dimensions and connectors
+'''
+
+[[block]]
+key = "acebaa908108dc88"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-dimensions.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-dimensions.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "95b5ec33e6a7ea16"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-ports.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-ports.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "ffc7adf57b2415b6"
+type = "heading"
+origin = '''
+## 安装和供电
+'''
+translate = '''
+## Installation and power
+'''
+
+[[block]]
+key = "9f9b112fcb9dcbab"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{9f9b112fcb9dcbab-168fc28d56a7740f}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{9f9b112fcb9dcbab-168fc28d56a7740f}}
+
+:::
+'''
+
+[[block]]
+key = "9f9b112fcb9dcbab-168fc28d56a7740f"
+type = "paragraph"
+origin = '''
+请先关闭打印机电源，等待工具头冷却后再安装或拆卸。接线时对准插头卡扣，切勿反接。
+'''
+translate = '''
+Turn off the printer and let the toolhead cool before installation or removal. Align the connector latches and never reverse a plug.
+'''
+
+[[block]]
+key = "b66dcfa3766ddffd"
+type = "paragraph"
+origin = '''
+从 [bigtreetech/PandaKnomi](https://github.com/bigtreetech/PandaKnomi/tree/master/Print_Files) 下载并打印对应机型的支架和理线件。
+'''
+translate = '''
+Download and print the mounts and cable guides for your printer from [bigtreetech/PandaKnomi](https://github.com/bigtreetech/PandaKnomi/tree/master/Print_Files).
+'''
+
+[[block]]
+key = "168f828153f49eb7"
+type = "paragraph"
+origin = '''
+光固化树脂外壳易碎，工作温度为 0 $^\circ\mathrm{C}$ 至 40 $^\circ\mathrm{C}$。超过 40 $^\circ\mathrm{C}$ 时有软化风险，不建议在高温封箱中使用。安装时请对准卡扣并轻按。
+'''
+translate = '''
+The resin housing is fragile and has an operating range of 0 $^\circ\mathrm{C}$ to 40 $^\circ\mathrm{C}$. It may soften above 40 $^\circ\mathrm{C}$. Avoid heated enclosures. Align the clips carefully and press gently.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-knomi-mount">
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-knomi-mount">
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="toolhead" label="A1 系列工具头" default>
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-898d38c74b43699c}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-162fed9788b6b419}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-ed84ca5e8a5d351d}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-87c193c7e7419529}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="toolhead" label="A1 series toolhead" default>
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-898d38c74b43699c}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-162fed9788b6b419}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-ed84ca5e8a5d351d}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-87c193c7e7419529}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6"
+type = "list"
+composite = true
+origin = '''
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df}}
+'''
+translate = '''
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2}}
+
+{{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-3bf9e0abdccec3e7}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-6a70082f63f15283}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-903197f617000ec9}}
+'''
+translate = '''
+1. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-3bf9e0abdccec3e7}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-6a70082f63f15283}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-903197f617000ec9}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-3bf9e0abdccec3e7"
+type = "paragraph"
+origin = '''
+揭下保护膜，将屏幕放入外壳卡槽。
+'''
+translate = '''
+Remove the protective film and place the display in the housing recess.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-6a70082f63f15283"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-film.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-film.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-c7a7f7fef9afd826-903197f617000ec9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-display.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-display.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-35d50c0e56b2e0f4}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-a878fdbbe8f0f3b5}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-1e5e50ae6679f2e4}}
+'''
+translate = '''
+2. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-35d50c0e56b2e0f4}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-a878fdbbe8f0f3b5}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-1e5e50ae6679f2e4}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-35d50c0e56b2e0f4"
+type = "paragraph"
+origin = '''
+塑料外壳按箭头 A 对齐后盖卡扣，沿箭头 B 方向轻按至卡紧。树脂外壳对齐压盖后顺时针旋转固定。下图依次为两种外壳。
+'''
+translate = '''
+For a plastic housing, align the rear cover with the latch at arrow A and press in direction B until it clicks. For a resin housing, align the retaining cap and turn it clockwise. The images show plastic first, then resin.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-a878fdbbe8f0f3b5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-plastic-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-plastic-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-432a50f787e8958b-1e5e50ae6679f2e4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-resin-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-resin-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-7824d71032ac7b57}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-d02eb4db55b310dc}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-b14f7bb1e3b84e07}}
+'''
+translate = '''
+3. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-7824d71032ac7b57}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-d02eb4db55b310dc}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-b14f7bb1e3b84e07}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-7824d71032ac7b57"
+type = "paragraph"
+origin = '''
+从侧面按压工具头前盖，解锁后取下前盖，再取下旋转轮。
+'''
+translate = '''
+Press the sides of the toolhead cover to release it. Remove the cover and the rotating wheel.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-d02eb4db55b310dc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-remove-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-remove-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-89b8d6ac23e444e2-b14f7bb1e3b84e07"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-wheel.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-wheel.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2"
+type = "listItem"
+composite = true
+origin = '''
+4. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-8452bfb54d1cf011}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-fd2c770c09b04b00}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-e83d05fd6da0f32b}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-70fe2a6deda3da03}}
+'''
+translate = '''
+4. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-8452bfb54d1cf011}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-fd2c770c09b04b00}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-e83d05fd6da0f32b}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-70fe2a6deda3da03}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-8452bfb54d1cf011"
+type = "paragraph"
+origin = '''
+将电源线穿过图示孔位，插入屏幕背面的电源接口。从顶部扣入外壳，轻按固定。
+'''
+translate = '''
+Thread the cable through the opening shown and connect it to the power socket on the back of the display. Hook the housing in at the top and press gently to secure it.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-fd2c770c09b04b00"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-e83d05fd6da0f32b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-power-cable.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-power-cable.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-6f27e8e2cba2dbe2-70fe2a6deda3da03"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-attach.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-attach.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df"
+type = "listItem"
+composite = true
+origin = '''
+5. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-d46a562e8d2c71c6}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-df74d0517196352c}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-c022cd393183cd0e}}
+'''
+translate = '''
+5. {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-d46a562e8d2c71c6}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-df74d0517196352c}}
+
+    {{0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-c022cd393183cd0e}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-d46a562e8d2c71c6"
+type = "paragraph"
+origin = '''
+装上打印的夹线器，避免线缆干涉工具头运动。使用 AMS lite 时可用集线器整理 PTFE 管和线缆。扎带不要扎得过紧。
+'''
+translate = '''
+Fit the printed cable clip so the cable clears the moving toolhead. With AMS lite, use the organizer to guide the PTFE tubes and cables. Leave the cable ties loose enough to prevent strain.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-df74d0517196352c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-f8f24f81ebf612e6-a9cab82ac9a4d2df-c022cd393183cd0e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-organizer.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-organizer.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-898d38c74b43699c"
+type = "paragraph"
+origin = '''
+拆卸时捏住外壳两端向上取下。要打开塑料后盖，请用打印的开盖器顶住图中蓝色槽口。
+'''
+translate = '''
+To remove the unit, squeeze both ends of the housing and lift it off. To open the plastic rear cover, press the printed opener into the blue slot shown.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-162fed9788b6b419"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-remove.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-remove.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-ed84ca5e8a5d351d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-opener.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-opener.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-e0ae763a8b979403"
+type = "paragraph"
+origin = '''
+将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+'''
+translate = '''
+Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-6722577963fea1ce-87c193c7e7419529"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="gantry" label="A1 龙门架">
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-87c193c7e7419529}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="gantry" label="A1 gantry">
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-87c193c7e7419529}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36"
+type = "list"
+composite = true
+origin = '''
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b}}
+
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194}}
+
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c}}
+'''
+translate = '''
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b}}
+
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194}}
+
+{{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-773d5729aa83ff4f}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-c593bdf175c72872}}
+'''
+translate = '''
+1. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-773d5729aa83ff4f}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-c593bdf175c72872}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-773d5729aa83ff4f"
+type = "paragraph"
+origin = '''
+打印 A1 龙门架外壳，揭下屏幕保护膜。将电源线穿过底座孔位，插入屏幕电源接口。
+'''
+translate = '''
+Print the A1 gantry housing and remove the screen film. Feed the power cable through the base and connect it to the display.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-913ec11077246e4b-c593bdf175c72872"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-c204641c467a0b00}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-660ca6d7b19e2025}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-6431875e4624aed9}}
+'''
+translate = '''
+2. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-c204641c467a0b00}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-660ca6d7b19e2025}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-6431875e4624aed9}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-c204641c467a0b00"
+type = "paragraph"
+origin = '''
+将屏幕放入底座，沿线槽走线。对齐上盖，均匀按压直至四周卡紧。
+'''
+translate = '''
+Seat the display in the base and route the cable along the groove. Align the cover and press evenly until all clips engage.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-660ca6d7b19e2025"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-9e00f6a7c0308194-6431875e4624aed9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-de6a253c4f728512}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-4049008141481187}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-195bbbd487b5c535}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-74df86b87d8da2c4}}
+'''
+translate = '''
+3. {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-de6a253c4f728512}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-4049008141481187}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-195bbbd487b5c535}}
+
+    {{0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-74df86b87d8da2c4}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-de6a253c4f728512"
+type = "paragraph"
+origin = '''
+拆下电机安装座前盖，对齐外壳与打印机的线槽。先扣住左下角，再固定其余卡扣。
+'''
+translate = '''
+Remove the front cover of the motor mount. Align the cable channels on the housing and printer. Engage the lower left clip first, then the others.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-4049008141481187"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-motor.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-motor.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-195bbbd487b5c535"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-5f1ef9225a5cbc36-492881a6ca12202c-74df86b87d8da2c4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-gantry-installed.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-gantry-installed.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-e0ae763a8b979403"
+type = "paragraph"
+origin = '''
+将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+'''
+translate = '''
+Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-43a16c54d311bb20-87c193c7e7419529"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="mini-gantry" label="A1 mini 龙门架">
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-87c193c7e7419529}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="mini-gantry" label="A1 mini gantry">
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-e0ae763a8b979403}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-87c193c7e7419529}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb"
+type = "list"
+composite = true
+origin = '''
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e}}
+
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc}}
+
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e}}
+'''
+translate = '''
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e}}
+
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc}}
+
+{{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-480e8b285f0fd60e}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-8b7eb3eefef68081}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-e26ae43be54a055c}}
+'''
+translate = '''
+1. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-480e8b285f0fd60e}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-8b7eb3eefef68081}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-e26ae43be54a055c}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-480e8b285f0fd60e"
+type = "paragraph"
+origin = '''
+打印 A1 mini 龙门架外壳，揭下屏幕保护膜。插入电源线并将屏幕放入底座。
+'''
+translate = '''
+Print the A1 mini gantry housing and remove the screen film. Connect the power cable and seat the display in the base.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-8b7eb3eefef68081"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-7b308f0fe1fb400e-e26ae43be54a055c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-base.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-base.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-bebbb28a2e7509ad}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-dd52d60f90cd1c11}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-8acbff336084f060}}
+'''
+translate = '''
+2. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-bebbb28a2e7509ad}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-dd52d60f90cd1c11}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-8acbff336084f060}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-bebbb28a2e7509ad"
+type = "paragraph"
+origin = '''
+翻到背面，将电源线嵌入线槽。对齐上盖，均匀按压直至四周卡紧。
+'''
+translate = '''
+Turn the base over and tuck the cable into the groove. Align the cover and press evenly until all clips engage.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-dd52d60f90cd1c11"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-93e12025dffa6dbc-8acbff336084f060"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-03a891bbb55f535e}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-421a4de3d2da6b34}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-85aa418817dea9fd}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-98f45f5641d19722}}
+'''
+translate = '''
+3. {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-03a891bbb55f535e}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-421a4de3d2da6b34}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-85aa418817dea9fd}}
+
+    {{0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-98f45f5641d19722}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-03a891bbb55f535e"
+type = "paragraph"
+origin = '''
+拆下电机安装座前盖，对齐外壳与打印机的线槽，卡入固定。
+'''
+translate = '''
+Remove the motor mount cover. Align the cable channels and snap the housing into place.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-421a4de3d2da6b34"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-motor.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-motor.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-85aa418817dea9fd"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-da55411754078fdb-f4815855130c222e-98f45f5641d19722"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-mini-installed.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-mini-installed.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-e0ae763a8b979403"
+type = "paragraph"
+origin = '''
+将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+'''
+translate = '''
+Connect the cable to an unused 4-pin power port on the back of the A1 or the side of the A1 mini. If all ports are in use, see the Panda Branch instructions below.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-419522e547ea9240-87c193c7e7419529"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-a1-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="p1" label="P1 系列">
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="p1" label="P1 series">
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6"
+type = "list"
+composite = true
+origin = '''
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7}}
+
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710}}
+
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5}}
+'''
+translate = '''
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7}}
+
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710}}
+
+{{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-7ca92f0a0b6a4691}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-d4a4899dd195ff27}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-f7392f599d8d5048}}
+'''
+translate = '''
+1. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-7ca92f0a0b6a4691}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-d4a4899dd195ff27}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-f7392f599d8d5048}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-7ca92f0a0b6a4691"
+type = "paragraph"
+origin = '''
+打印 P1 外壳，揭下保护膜，将屏幕放入底座。对齐压盖，均匀按压固定。
+'''
+translate = '''
+Print the P1 housing, remove the film, and seat the display in the base. Align the retaining cap and press evenly to secure it.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-d4a4899dd195ff27"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-base.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-base.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-c9973067ff51c3a7-f7392f599d8d5048"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-cover.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-cover.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-1b3be324976dcd20}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-860f11f6c0d4017a}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-48c312b0e91bd80c}}
+'''
+translate = '''
+2. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-1b3be324976dcd20}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-860f11f6c0d4017a}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-48c312b0e91bd80c}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-1b3be324976dcd20"
+type = "paragraph"
+origin = '''
+使用机内 USB 供电时，将 USB 线接到机内端口，沿顶部通道用卡扣固定，从图示孔位穿出。
+'''
+translate = '''
+For internal USB power, plug the cable into the printer's USB port. Secure it with the clips along the top channel and feed it out through the opening shown.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-860f11f6c0d4017a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-3c805bc786198710-48c312b0e91bd80c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-69fecf24c80cf1e9}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-656273cc27b1810e}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-226507e87290b0ed}}
+'''
+translate = '''
+3. {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-69fecf24c80cf1e9}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-656273cc27b1810e}}
+
+    {{0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-226507e87290b0ed}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-69fecf24c80cf1e9"
+type = "paragraph"
+origin = '''
+把线卡入底座，接入屏幕背面的 USB-C 口。将底座卡扣扣入机身孔位。也可通过机身后部的 AMS 端口向屏幕电源插座供电。
+'''
+translate = '''
+Clip the cable into the base and connect it to the USB-C port on the display. Snap the base into the printer opening. Alternatively, use the rear AMS port to supply the display's power socket.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-656273cc27b1810e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-plug.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-plug.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1697f3aa6df93fdd-b1d802d80542b0b6-77d2139fec16b6c5-226507e87290b0ed"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-mount.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-mount.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="x1" label="X1 系列">
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="x1" label="X1 series">
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b"
+type = "list"
+composite = true
+origin = '''
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2}}
+
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709}}
+
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42}}
+'''
+translate = '''
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2}}
+
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709}}
+
+{{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-f78657e1187cf599}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-00d3d614c3bcc212}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-514e9309d99b72b5}}
+'''
+translate = '''
+1. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-f78657e1187cf599}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-00d3d614c3bcc212}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-514e9309d99b72b5}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-f78657e1187cf599"
+type = "paragraph"
+origin = '''
+打印 X1 底座，压盖和面板。揭下保护膜，把屏幕放入底座，对齐压盖并均匀按紧。
+'''
+translate = '''
+Print the X1 base, cap, and panel. Remove the film, place the display in the base, and press the aligned cap down evenly.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-00d3d614c3bcc212"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-base.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-base.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-4afc04834d622bc2-514e9309d99b72b5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-cap.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-cap.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-ae30e85283e91ded}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-6b077da47ab21053}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-8c1634c12cadb4f9}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-1b085463dc6ede59}}
+'''
+translate = '''
+2. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-ae30e85283e91ded}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-6b077da47ab21053}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-8c1634c12cadb4f9}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-1b085463dc6ede59}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-ae30e85283e91ded"
+type = "paragraph"
+origin = '''
+将组件嵌入面板，插好电源线并卡入线槽。
+'''
+translate = '''
+Fit the assembly into the panel. Plug in the power cable and tuck it into the groove.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-6b077da47ab21053"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-panel.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-panel.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-8c1634c12cadb4f9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-plug.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-plug.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-fe3c4c4fa6d4e709-1b085463dc6ede59"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-route.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-route.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-a7cafc60913b488a}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-5b3722119ae1d98e}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-ddd2f63c3c79184f}}
+'''
+translate = '''
+3. {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-a7cafc60913b488a}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-5b3722119ae1d98e}}
+
+    {{0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-ddd2f63c3c79184f}}
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-a7cafc60913b488a"
+type = "paragraph"
+origin = '''
+将面板开口对准打印机屏幕，先扣上方再按紧下方。将电源线接入机身后部空闲的 AMS 端口。
+'''
+translate = '''
+Align the panel opening with the printer screen. Hook the top in first, then press the bottom into place. Connect power to the free rear AMS port.
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-5b3722119ae1d98e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-mount.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-mount.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "0c8d2bc03a46ea7d-1de6303690736554-adcff598607cb59b-e8cb3c574b617c42-ddd2f63c3c79184f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-x1-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "43621d356f2f6e9c"
+type = "paragraph"
+origin = '''
+若电源端口已被 AMS 等设备占用，可使用 [Panda Branch](../panda-branch/panda-branch.md) 将一个 4 针端口扩展为四个。接入 Panda Knomi 后，将 Panda Branch 的 USB 限流开关设为 2 A，确保总负载不超过打印机电源的额定值。
+'''
+translate = '''
+If the AMS or another accessory occupies the power port, use [Panda Branch](../panda-branch/panda-branch.md) to split one 4-pin port into four. After connecting Panda Knomi, set the Panda Branch USB current limit to 2 A. Keep the total load within the printer power supply rating.
+'''
+
+[[block]]
+key = "19cad420376b1602"
+type = "heading"
+origin = '''
+## 首次连接 {/* #first-connection */}
+'''
+translate = '''
+## First connection {/* #first-connection */}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125"
+type = "list"
+composite = true
+origin = '''
+{{e86a7ef28bc1a125-ea09ec7a47dca977}}
+
+{{e86a7ef28bc1a125-d06eb1a2b7b429b8}}
+
+{{e86a7ef28bc1a125-243e90f818ef67d2}}
+
+{{e86a7ef28bc1a125-1fbad5db89530ef4}}
+'''
+translate = '''
+{{e86a7ef28bc1a125-ea09ec7a47dca977}}
+
+{{e86a7ef28bc1a125-d06eb1a2b7b429b8}}
+
+{{e86a7ef28bc1a125-243e90f818ef67d2}}
+
+{{e86a7ef28bc1a125-1fbad5db89530ef4}}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-ea09ec7a47dca977"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e86a7ef28bc1a125-ea09ec7a47dca977-1d800043db679fa2}}
+
+    {{e86a7ef28bc1a125-ea09ec7a47dca977-7cb41f20e804860c}}
+'''
+translate = '''
+1. {{e86a7ef28bc1a125-ea09ec7a47dca977-1d800043db679fa2}}
+
+    {{e86a7ef28bc1a125-ea09ec7a47dca977-7cb41f20e804860c}}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-ea09ec7a47dca977-1d800043db679fa2"
+type = "paragraph"
+origin = '''
+通电后扫描屏幕上的二维码连接热点，或在手机的 Wi-Fi 设置中选择 `Panda_Knomi_xxxxxxxxxxxx`，默认密码为 `987654321`。
+'''
+translate = '''
+Power on the display and scan its QR code to join the hotspot, or select `Panda_Knomi_xxxxxxxxxxxx` in your phone's Wi-Fi settings. The default password is `987654321`.
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-ea09ec7a47dca977-7cb41f20e804860c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-hotspot.webp').default} width="48%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-hotspot.webp').default} width="48%" />
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-d06eb1a2b7b429b8"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e86a7ef28bc1a125-d06eb1a2b7b429b8-86fe0c7e4e39d0b5}}
+'''
+translate = '''
+2. {{e86a7ef28bc1a125-d06eb1a2b7b429b8-86fe0c7e4e39d0b5}}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-d06eb1a2b7b429b8-86fe0c7e4e39d0b5"
+type = "paragraph"
+origin = '''
+点击手机的登录提示。如果等待 10–20 秒后仍未打开 Web UI，请在浏览器中访问 `http://192.168.254.1`。V1.0.4.1 之前的固件默认地址为 `http://192.168.4.1`。
+'''
+translate = '''
+Tap the Wi-Fi sign-in notification. If the web UI does not open within 10–20 seconds, go to `http://192.168.254.1` in a browser. Firmware before V1.0.4.1 defaults to `http://192.168.4.1`.
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-243e90f818ef67d2"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e86a7ef28bc1a125-243e90f818ef67d2-8ccc8bc906c9b574}}
+
+    {{e86a7ef28bc1a125-243e90f818ef67d2-ee4e34a4ed2f9b50}}
+
+    {{e86a7ef28bc1a125-243e90f818ef67d2-d8214217bee5e72e}}
+'''
+translate = '''
+3. {{e86a7ef28bc1a125-243e90f818ef67d2-8ccc8bc906c9b574}}
+
+    {{e86a7ef28bc1a125-243e90f818ef67d2-ee4e34a4ed2f9b50}}
+
+    {{e86a7ef28bc1a125-243e90f818ef67d2-d8214217bee5e72e}}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-243e90f818ef67d2-8ccc8bc906c9b574"
+type = "paragraph"
+origin = '''
+选择语言，点击下一步。选择打印机所在的 2.4 GHz Wi-Fi 网络并连接。如未找到网络，请重新扫描。
+'''
+translate = '''
+Choose a language and click Next. Connect to the printer's 2.4 GHz Wi-Fi network. Scan again if it is missing.
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-243e90f818ef67d2-ee4e34a4ed2f9b50"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-language.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-language.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-243e90f818ef67d2-d8214217bee5e72e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-wifi.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-wifi.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-1fbad5db89530ef4"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e86a7ef28bc1a125-1fbad5db89530ef4-75e6ac2f800052c0}}
+
+    {{e86a7ef28bc1a125-1fbad5db89530ef4-f246d8e6cd102080}}
+'''
+translate = '''
+4. {{e86a7ef28bc1a125-1fbad5db89530ef4-75e6ac2f800052c0}}
+
+    {{e86a7ef28bc1a125-1fbad5db89530ef4-f246d8e6cd102080}}
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-1fbad5db89530ef4-75e6ac2f800052c0"
+type = "paragraph"
+origin = '''
+连接成功后点击绑定打印机。
+'''
+translate = '''
+Once connected, click Bind Printer.
+'''
+
+[[block]]
+key = "e86a7ef28bc1a125-1fbad5db89530ef4-f246d8e6cd102080"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-connected.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-connected.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "0e7ac8c44b9480bb"
+type = "heading"
+origin = '''
+### 绑定打印机 {/* #printer-bind */}
+'''
+translate = '''
+### Bind the printer {/* #printer-bind */}
+'''
+
+[[block]]
+key = "5d508ab6c1183d0b"
+type = "paragraph"
+origin = '''
+在打印机的网络或局域网设置中查看访问码，具体位置因机型和固件版本而异。如果访问码为空，请检查云模式下的打印机是否已绑定账号。可通过 Bambu Handy 或 Bambu Studio 绑定账号，或按需启用仅局域网模式。
+'''
+translate = '''
+Find the access code in the printer's network or LAN settings. The location depends on the model and firmware. If the code is blank in cloud mode, check whether the printer is linked to an account. Link it using Bambu Handy or Bambu Studio, or enable LAN Only Mode if appropriate.
+'''
+
+[[block]]
+key = "bf49da2b42164330"
+type = "paragraph"
+origin = '''
+按机型查看访问码的位置。手动绑定时，还需要打印机的序列号和 IP 地址。
+'''
+translate = '''
+Select your printer series to locate the access code. For manual entry, you also need the serial number and IP address.
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-knomi-printer">
+
+    {{02a6688d8bdbaa22-322d38f2ba734084}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16}}
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-knomi-printer">
+
+    {{02a6688d8bdbaa22-322d38f2ba734084}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16}}
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-322d38f2ba734084"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1 系列" default>
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-7b9a01c24b3d6180}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-838d7ad357973b72}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-105be8c7c0948370}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-2d43eea34a008d3d}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1 series" default>
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-7b9a01c24b3d6180}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-838d7ad357973b72}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-105be8c7c0948370}}
+
+    {{02a6688d8bdbaa22-322d38f2ba734084-2d43eea34a008d3d}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-322d38f2ba734084-7b9a01c24b3d6180"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-settings.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-a1-settings.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-322d38f2ba734084-838d7ad357973b72"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-serial.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-a1-serial.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-322d38f2ba734084-105be8c7c0948370"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-network.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-a1-network.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-322d38f2ba734084-2d43eea34a008d3d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-a1-code.webp').default} width="70%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-a1-code.webp').default} width="70%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-a4c9b32bea1a3c16"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="p1" label="P1 系列">
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-7ebffa2aa956f629}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-9b1cf64a9c7587b3}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-b902097381de0cb5}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="p1" label="P1 series">
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-7ebffa2aa956f629}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-9b1cf64a9c7587b3}}
+
+    {{02a6688d8bdbaa22-a4c9b32bea1a3c16-b902097381de0cb5}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-a4c9b32bea1a3c16-7ebffa2aa956f629"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-settings.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-settings.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-a4c9b32bea1a3c16-9b1cf64a9c7587b3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-serial.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-serial.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-a4c9b32bea1a3c16-b902097381de0cb5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-p1-code.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-p1-code.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-67a15e51c0ad22af"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="x1" label="X1 系列">
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af-9f9960c7fb44b06e}}
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af-337fd019110fadb9}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="x1" label="X1 series">
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af-9f9960c7fb44b06e}}
+
+    {{02a6688d8bdbaa22-67a15e51c0ad22af-337fd019110fadb9}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-67a15e51c0ad22af-9f9960c7fb44b06e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-serial.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-x1-serial.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "02a6688d8bdbaa22-67a15e51c0ad22af-337fd019110fadb9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-x1-code.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-x1-code.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "8a0ef25003660321"
+type = "paragraph"
+origin = '''
+在 Web UI 的打印机页面选择扫描或手动输入。
+'''
+translate = '''
+On the Printer page in the web UI, scan for the printer or enter its details manually.
+'''
+
+[[block]]
+key = "25e93d5950ec83d0"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-knomi-binding">
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa}}
+
+    {{25e93d5950ec83d0-fa796c1b2780432c}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-knomi-binding">
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa}}
+
+    {{25e93d5950ec83d0-fa796c1b2780432c}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="scan" label="自动扫描" default>
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="scan" label="Scan" default>
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0"
+type = "list"
+composite = true
+origin = '''
+{{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8}}
+
+{{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547}}
+'''
+translate = '''
+{{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8}}
+
+{{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-ca8cdf58dbc5e766}}
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-8204a6edd043f3cc}}
+'''
+translate = '''
+1. {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-ca8cdf58dbc5e766}}
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-8204a6edd043f3cc}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-ca8cdf58dbc5e766"
+type = "paragraph"
+origin = '''
+在打印机页面点击扫描。扫描约需 30 秒，每增加一台打印机最多再需 20 秒。一次最多识别 20 台。
+'''
+translate = '''
+Click Scan on the Printer page. A scan takes about 30 seconds, plus up to 20 seconds per additional printer. Each scan can identify up to 20 printers.
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-d73009ab0ad257b8-8204a6edd043f3cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547"
+type = "listItem"
+composite = true
+origin = '''
+2. {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-8a8ee8764a10da0b}}
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-7d6c9103590df473}}
+'''
+translate = '''
+2. {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-8a8ee8764a10da0b}}
+
+    {{25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-7d6c9103590df473}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-8a8ee8764a10da0b"
+type = "paragraph"
+origin = '''
+选择打印机，核对自动填入的序列号和 IP 地址，输入访问码并点击绑定。未找到时可重新扫描或手动输入。
+'''
+translate = '''
+Select the printer, check the serial number and IP address, enter the access code, and click Bind. If the printer is missing, rescan or enter its details manually.
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-198fa1a3bac462fa-5bf2a6b9bddda3c0-c0c851656da07547-7d6c9103590df473"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-bound.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-bound.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="manual" label="手动输入">
+
+    {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="manual" label="Manual entry">
+
+    {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed"
+type = "list"
+composite = true
+origin = '''
+{{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8}}
+
+{{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617}}
+'''
+translate = '''
+{{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8}}
+
+{{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8-e3e144786961c21a}}
+'''
+translate = '''
+1. {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8-e3e144786961c21a}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-583200dad25595b8-e3e144786961c21a"
+type = "paragraph"
+origin = '''
+按上方对应机型的图示，查看打印机的序列号，IP 地址和访问码。
+'''
+translate = '''
+Use the images above for your model to find the serial number, IP address, and access code.
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617"
+type = "listItem"
+composite = true
+origin = '''
+2. {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-89071f59039d2ba4}}
+
+    {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-8204a6edd043f3cc}}
+'''
+translate = '''
+2. {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-89071f59039d2ba4}}
+
+    {{25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-8204a6edd043f3cc}}
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-89071f59039d2ba4"
+type = "paragraph"
+origin = '''
+在 Web UI 的打印机页面填入三项信息，点击绑定。
+'''
+translate = '''
+Enter all three values on the Printer page in the web UI and click Bind.
+'''
+
+[[block]]
+key = "25e93d5950ec83d0-fa796c1b2780432c-e1c7d62c0180f3ed-ae3c859b5bd96617-8204a6edd043f3cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "7bb70a6c64b6077f"
+type = "paragraph"
+origin = '''
+如果一直显示 `无效的 IP，自动修正中`，请用 Bambu Handy 或 Bambu Studio 测试打印机。若打印机离线或无响应，请检查网络。若打印机响应正常，请将 Panda Knomi 断电重启。仍无法连接时请联系技术支持。
+'''
+translate = '''
+If the invalid IP message persists, try controlling the printer in Bambu Handy or Bambu Studio. Check the network if the printer is offline or unresponsive. If the printer responds, power-cycle Panda Knomi. Contact support if the problem persists.
+'''
+
+[[block]]
+key = "70f314bb71b07359"
+type = "heading"
+origin = '''
+### 再次访问 Web UI
+'''
+translate = '''
+### Reopen the web UI
+'''
+
+[[block]]
+key = "2cffee266ce6b2f5"
+type = "paragraph"
+origin = '''
+在 Wi-Fi & IP 页面记下设备的 IP 地址。在同一局域网内，使用该地址或默认主机名 `http://pandaknomi.local` 访问。若开启 VPN 后主机名不可用，请使用 IP 地址。
+'''
+translate = '''
+Note the device IP address on the Wi-Fi & IP page. On the same network, use this address or the default hostname `http://pandaknomi.local`. If the hostname fails with a VPN enabled, use the IP address.
+'''
+
+[[block]]
+key = "29ec9ca853009d45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-network.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-network.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "a97db9598418d5f2"
+type = "paragraph"
+origin = '''
+自定义主机名须以字母开头，只能包含字母，数字和连字符，长度为 8–32 个字符。V1.0.2 及之前版本请限制在 8–15 个字符。点击设置主机名并重启设备后生效。
+'''
+translate = '''
+Use 8–32 letters, digits, or hyphens for the hostname, starting with a letter. On V1.0.2 or earlier, use 8–15 characters. Click Set Hostname and restart the device to apply the change.
+'''
+
+[[block]]
+key = "45532bf728491b64"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-hostname.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-hostname.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "ad17f4ab61a10bce"
+type = "paragraph"
+origin = '''
+在 AP 页面可关闭热点或修改热点名称和密码。请先记下设备 IP 并切换到同一局域网，以免操作中断。设备无法连接已配置的 Wi-Fi 时会重新开启热点。
+'''
+translate = '''
+Use the AP page to turn off the hotspot or change its name and password. First note the device IP address and switch to the same LAN to avoid losing the connection. The hotspot reopens if the device cannot connect to the configured Wi-Fi network.
+'''
+
+[[block]]
+key = "b1fb17a804ff393c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-ap.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-ap.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "353819b458b4380d"
+type = "paragraph"
+origin = '''
+若热点与路由器使用同一网段导致绑定失败，请将热点 IP 改到其他网段并重启设备。初代从 V1.0.4 起支持修改热点 IP。
+'''
+translate = '''
+If binding fails because the hotspot and router share a subnet, move the hotspot IP to another subnet and restart the display. Panda Knomi supports this setting from V1.0.4.
+'''
+
+[[block]]
+key = "d9dfd801d3660f64"
+type = "heading"
+origin = '''
+## 主题与打印进度 {/* #theme-settings */}
+'''
+translate = '''
+## Themes and print progress {/* #theme-settings */}
+'''
+
+[[block]]
+key = "98c88cae8a0f82c5"
+type = "paragraph"
+origin = '''
+在主题页面选择仅显示百分比，仅显示 GIF，或每 10 秒在两者之间切换。
+'''
+translate = '''
+On the Theme page, show the percentage only, show the GIF only, or alternate between them every 10 seconds.
+'''
+
+[[block]]
+key = "c6257ea3de67de87"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-theme.webp').default} width="50%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-theme.webp').default} width="50%" />
+'''
+
+[[block]]
+key = "173c987afdc2f9ac"
+type = "paragraph"
+origin = '''
+点击色块选择颜色。可统一设置或按状态单独调整。点击清除可恢复原色。打开预览开关并点击预览按钮，在屏幕上查看效果。关闭开关或离开主题页面即可退出预览。
+'''
+translate = '''
+Select a color swatch to change colors globally or by state. Clear the setting to restore the original colors. Enable preview and click the preview button to check the animation on the display. Turn preview off or leave the Theme page to exit.
+'''
+
+[[block]]
+key = "a0a2fd5e34af60c6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-picker.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-picker.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "3ca529109ee0646f"
+type = "paragraph"
+origin = '''
+显示静态画面时，默认每隔 15 秒播放一次内置屏保，持续 2 秒。屏保动画不能自定义。
+'''
+translate = '''
+On static screens, the built-in screen saver plays every 15 seconds by default for 2 seconds. The screen saver animation cannot be customized.
+'''
+
+[[block]]
+key = "7310eae4eca8b0c8"
+type = "heading"
+origin = '''
+### 更换单个 GIF
+'''
+translate = '''
+### Replace a GIF
+'''
+
+[[block]]
+key = "469f7181179fd003"
+type = "table"
+origin = '''
+| 限制 | 要求 |
+| --- | --- |
+| 分辨率 | 不超过 240 $\times$ 240 像素 |
+| 单个 GIF | 最大 1.5 MB（1536 KB） |
+| 全部 GIF | 最大 3 MB（3072 KB） |
+'''
+translate = '''
+| Limit | Requirement |
+| --- | --- |
+| Resolution | Up to 240 $\times$ 240 pixels |
+| Single GIF | Up to 1.5 MB (1536 KB) |
+| All GIFs | Up to 3 MB (3072 KB) |
+'''
+
+[[block]]
+key = "78a89e8410466972"
+type = "paragraph"
+origin = '''
+在主题页面查看剩余空间和原 GIF 的大小。新文件不能超过两者之和，同时还要满足单个文件的上限。若图片过大，请按原比例缩放，使长边不超过 240 像素。
+'''
+translate = '''
+Check the free space and the original GIF size on the Theme page. Their sum and the single-file limit both apply to the replacement. Resize oversized images proportionally so the longer side is at most 240 pixels.
+'''
+
+[[block]]
+key = "12618e93f9dd3be4"
+type = "paragraph"
+origin = '''
+要动态修改颜色，请使用透明背景的 GIF，并让首尾两帧内容一致，避免循环时画面重叠。
+'''
+translate = '''
+For dynamic recoloring, use a transparent GIF with matching first and last frames to avoid overlapping images when it loops.
+'''
+
+[[block]]
+key = "58428152758bfc31"
+type = "paragraph"
+origin = '''
+在对应状态下选择要替换的 GIF 并上传。若手机配网页面无法上传 GIF，IMG 或固件，请用浏览器打开 Web UI。
+'''
+translate = '''
+Choose the GIF for the state you want to change and upload it. If the Wi-Fi sign-in window cannot upload GIFs, IMG files, or firmware, open the web UI in a browser.
+'''
+
+[[block]]
+key = "4a3bb3089c017409"
+type = "heading"
+origin = '''
+### 状态动画
+'''
+translate = '''
+### Status animations
+'''
+
+[[block]]
+key = "954a18f703d855cc"
+type = "paragraph"
+origin = '''
+绑定后，屏幕会随打印状态切换动画。点击文件大小可预览对应的出厂 GIF。可用状态因固件版本而异。
+'''
+translate = '''
+After pairing, the display changes animations with the printer status. Click a file size to preview the factory GIF. Available states vary by firmware version.
+'''
+
+[[block]]
+key = "ace89eea13ea103d"
+type = "table"
+origin = '''
+| 状态 | 新版主题 | 旧版主题 |
+| --- | --- | --- |
+| 待机状态 | [36.77 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/standby.gif) | [63.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_idle_standby.gif) |
+| 喷嘴加热 | [116.35 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_heating.gif) | [135.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_heating.gif) |
+| 热床加热 | [62.58 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_heating.gif) | [128.55 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_heating.gif) |
+| 调平 | [57.11 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_leveling.gif) | [111.28 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_leveling.gif) |
+| 归零 | [90.86 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/homing.gif) | [142.75 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_homing.gif) |
+| 清洁喷嘴 | [70.99 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_cleaning.gif) | [164.02 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_cleaning.gif) |
+| 流量校准 | [29.49 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibrating_flow.gif) | [1023.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_calibrating_flow.gif) |
+| XY 轴共振补偿 | [47.01 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/xy_mesh_mode_sweep.gif) | [78.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_xy_mesh_mode_sweep.gif) |
+| 耗材位置检查 | [150.71 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_check_location.gif) | [225.30 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_check_location.gif) |
+| 切割耗材 | [12.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_cut.gif) | [54.09 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_cut.gif) |
+| 回抽耗材 | [87.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_pull_back_cur.gif) | [139.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_pull_back_cur.gif) |
+| 推入新耗材 | [105.27 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_push_new.gif) | [164.94 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_push_new.gif) |
+| 挤出旧耗材 | [16.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_purge_old.gif) | [52.98 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_purge_old.gif) |
+| 打印成功 | [92.65 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing_ok.gif) | [22.37 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing_ok.gif) |
+| 正在打印 | [145.67 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing.gif) | [157.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing.gif) |
+| 打印机报错 | [124.50 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/print_error.gif) | — |
+| 识别打印板类型 | [151.36 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/plate_type.gif) | — |
+| 打印校准线 | [42.40 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibration_lines.gif) | — |
+| 等待腔室冷却 | [5.68 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/chamber_cooling.gif) | — |
+| 喷嘴偏移 | [72.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_offset.gif) | — |
+| 检测打印板异物 | [235.62 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/surface_foreign.gif) | — |
+'''
+translate = '''
+| State | New theme | Original theme |
+| --- | --- | --- |
+| Idle | [36.77 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/standby.gif) | [63.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_idle_standby.gif) |
+| Nozzle heating | [116.35 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_heating.gif) | [135.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_heating.gif) |
+| Bed heating | [62.58 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_heating.gif) | [128.55 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_heating.gif) |
+| Bed leveling | [57.11 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_leveling.gif) | [111.28 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_leveling.gif) |
+| Homing | [90.86 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/homing.gif) | [142.75 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_homing.gif) |
+| Nozzle cleaning | [70.99 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_cleaning.gif) | [164.02 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_cleaning.gif) |
+| Flow calibration | [29.49 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibrating_flow.gif) | [1023.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_calibrating_flow.gif) |
+| XY resonance calibration | [47.01 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/xy_mesh_mode_sweep.gif) | [78.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_xy_mesh_mode_sweep.gif) |
+| Filament position check | [150.71 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_check_location.gif) | [225.30 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_check_location.gif) |
+| Cutting filament | [12.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_cut.gif) | [54.09 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_cut.gif) |
+| Retracting filament | [87.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_pull_back_cur.gif) | [139.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_pull_back_cur.gif) |
+| Loading filament | [105.27 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_push_new.gif) | [164.94 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_push_new.gif) |
+| Purging filament | [16.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_purge_old.gif) | [52.98 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_purge_old.gif) |
+| Print complete | [92.65 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing_ok.gif) | [22.37 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing_ok.gif) |
+| Printing | [145.67 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing.gif) | [157.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing.gif) |
+| Printer error | [124.50 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/print_error.gif) | — |
+| Build plate identification | [151.36 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/plate_type.gif) | — |
+| Printing calibration lines | [42.40 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibration_lines.gif) | — |
+| Chamber cooling | [5.68 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/chamber_cooling.gif) | — |
+| Nozzle offset | [72.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_offset.gif) | — |
+| Foreign object detection on the build plate | [235.62 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/surface_foreign.gif) | — |
+'''
+
+[[block]]
+key = "7abb59c0c2e184ba"
+type = "heading"
+origin = '''
+### 备份和导入 IMG 主题
+'''
+translate = '''
+### Back up and import IMG themes
+'''
+
+[[block]]
+key = "983f9d9e5fd1c6d8"
+type = "list"
+composite = true
+origin = '''
+{{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8}}
+'''
+translate = '''
+{{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8}}
+'''
+
+[[block]]
+key = "983f9d9e5fd1c6d8-983f9d9e5fd1c6d8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-d5272c9890577ef5}}
+
+    {{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-b1d9d537ac14a32a}}
+'''
+translate = '''
+1. {{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-d5272c9890577ef5}}
+
+    {{983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-b1d9d537ac14a32a}}
+'''
+
+[[block]]
+key = "983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-d5272c9890577ef5"
+type = "paragraph"
+origin = '''
+在主题页面点击导出 IMG，保存当前主题。
+'''
+translate = '''
+On the Theme page, click Export IMG to save the current theme.
+'''
+
+[[block]]
+key = "983f9d9e5fd1c6d8-983f9d9e5fd1c6d8-b1d9d537ac14a32a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-export.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-export.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "6a19e7d44be869b6"
+type = "paragraph"
+origin = '''
+V1.0.2 及之前版本导出的 IMG 仅包含 GIF。V1.0.3 起，IMG 也包含自定义颜色。
+'''
+translate = '''
+IMG files exported by V1.0.2 and earlier contain GIFs only. From V1.0.3, they also include custom colors.
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6"
+type = "list"
+composite = true
+origin = '''
+{{c4f3cb2020171ae6-5c6db56a7801839b}}
+
+{{c4f3cb2020171ae6-1c171b1d7f4ec813}}
+'''
+translate = '''
+{{c4f3cb2020171ae6-5c6db56a7801839b}}
+
+{{c4f3cb2020171ae6-1c171b1d7f4ec813}}
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6-5c6db56a7801839b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{c4f3cb2020171ae6-5c6db56a7801839b-13d59fddafba072b}}
+'''
+translate = '''
+2. {{c4f3cb2020171ae6-5c6db56a7801839b-13d59fddafba072b}}
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6-5c6db56a7801839b-13d59fddafba072b"
+type = "paragraph"
+origin = '''
+在 [IMG 目录](https://github.com/bigtreetech/PandaKnomi/tree/master/IMG) 打开本型号的主题文件，点击 Download raw file。
+'''
+translate = '''
+Open a theme for this model in the [IMG folder](https://github.com/bigtreetech/PandaKnomi/tree/master/IMG) and click Download raw file.
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6-1c171b1d7f4ec813"
+type = "listItem"
+composite = true
+origin = '''
+3. {{c4f3cb2020171ae6-1c171b1d7f4ec813-3d16de92746b1caf}}
+
+    {{c4f3cb2020171ae6-1c171b1d7f4ec813-d4571d4bd88de3fa}}
+'''
+translate = '''
+3. {{c4f3cb2020171ae6-1c171b1d7f4ec813-3d16de92746b1caf}}
+
+    {{c4f3cb2020171ae6-1c171b1d7f4ec813-d4571d4bd88de3fa}}
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6-1c171b1d7f4ec813-3d16de92746b1caf"
+type = "paragraph"
+origin = '''
+在设置页面选择 `.img` 文件，等待更新完成并自动重启。
+'''
+translate = '''
+Select the `.img` file on the Settings page. Wait for the update and automatic restart.
+'''
+
+[[block]]
+key = "c4f3cb2020171ae6-1c171b1d7f4ec813-d4571d4bd88de3fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-import.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-import.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "1cf7b3f01c5271a5"
+type = "paragraph"
+origin = '''
+分享主题时，按 `panda_knomi_diy_<theme_name>_<author_name>_YYYY_MM_DD.img` 命名，填入主题名，作者名和日期。Fork 产品仓库，将文件上传至 IMG 目录，提交后发起 Pull Request。
+'''
+translate = '''
+To share a theme, name it `panda_knomi_diy_<theme_name>_<author_name>_YYYY_MM_DD.img` using your theme name, author name, and date. Fork the product repository, upload the file to the IMG folder, commit it, and open a pull request.
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory reset
+'''
+
+[[block]]
+key = "8fa2d84057bd68db"
+type = "paragraph"
+origin = '''
+重置会清除语言和网络设置，主机名，热点名称和密码，打印机绑定及打印进度显示偏好。主题配色也会重置。
+'''
+translate = '''
+A reset clears the language and network settings, hostname, hotspot name and password, printer pairing, and print progress preferences. It also resets the theme colors.
+'''
+
+[[block]]
+key = "dfc69f4d44a22c1d"
+type = "paragraph"
+origin = '''
+重置后仍会保留自定义 GIF。要恢复出厂动画，请下载[出厂主题](https://github.com/bigtreetech/PandaKnomi/blob/master/IMG/panda_knomi_factory.img)，在设置页面导入该 IMG 文件。
+'''
+translate = '''
+A reset keeps your custom GIFs. To restore the original animations, download the [factory theme](https://github.com/bigtreetech/PandaKnomi/blob/master/IMG/panda_knomi_factory.img) and import the IMG file on the Settings page.
+'''
+
+[[block]]
+key = "06bb11b624fc62e4"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-knomi-reset">
+
+    {{06bb11b624fc62e4-8702acff1688bad5}}
+
+    {{06bb11b624fc62e4-0cae78c27284907a}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-knomi-reset">
+
+    {{06bb11b624fc62e4-8702acff1688bad5}}
+
+    {{06bb11b624fc62e4-0cae78c27284907a}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="web" label="Web UI" default>
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="web" label="Web UI" default>
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1"
+type = "list"
+composite = true
+origin = '''
+{{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb}}
+
+{{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c}}
+'''
+translate = '''
+{{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb}}
+
+{{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c}}
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb"
+type = "listItem"
+composite = true
+origin = '''
+1. {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-bec1dad144113d8c}}
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-783e74133942bacb}}
+'''
+translate = '''
+1. {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-bec1dad144113d8c}}
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-783e74133942bacb}}
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-bec1dad144113d8c"
+type = "paragraph"
+origin = '''
+打开设置，点击恢复出厂设置。
+'''
+translate = '''
+Open Settings and click Factory Reset.
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-85ed3ca7d0f5c4cb-783e74133942bacb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-reset.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-reset.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-1d4230c9d433b28a}}
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-bdf485c586676e14}}
+'''
+translate = '''
+2. {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-1d4230c9d433b28a}}
+
+    {{06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-bdf485c586676e14}}
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-1d4230c9d433b28a"
+type = "paragraph"
+origin = '''
+点击是，等待设备重启。
+'''
+translate = '''
+Click Yes and wait for the device to restart.
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-8702acff1688bad5-182eddcaded710f1-2e32a1bbb8c8716c-bdf485c586676e14"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-reset-confirm.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-reset-confirm.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-0cae78c27284907a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="boot" label="Boot 按键">
+
+    {{06bb11b624fc62e4-0cae78c27284907a-b32e95178db01892}}
+
+    {{06bb11b624fc62e4-0cae78c27284907a-bd10c03470661273}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="boot" label="Boot button">
+
+    {{06bb11b624fc62e4-0cae78c27284907a-b32e95178db01892}}
+
+    {{06bb11b624fc62e4-0cae78c27284907a-bd10c03470661273}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-0cae78c27284907a-b32e95178db01892"
+type = "paragraph"
+origin = '''
+在设备通电时，长按 Boot 按键 5 秒，设备会恢复出厂设置并重启。
+'''
+translate = '''
+With the device powered on, hold Boot for 5 seconds. The device resets and restarts.
+'''
+
+[[block]]
+key = "06bb11b624fc62e4-0cae78c27284907a-bd10c03470661273"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-boot.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-boot.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "c7373143d946389e"
+type = "heading"
+origin = '''
+## 固件更新
+'''
+translate = '''
+## Firmware updates
+'''
+
+[[block]]
+key = "2032ba58e3424297"
+type = "heading"
+origin = '''
+### OTA 更新 {/* #ota */}
+'''
+translate = '''
+### OTA update {/* #ota */}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9"
+type = "list"
+composite = true
+origin = '''
+{{21087bb0307f9bd9-16b8fbdcd5115f08}}
+
+{{21087bb0307f9bd9-7b283bf227d3f408}}
+
+{{21087bb0307f9bd9-0d4a486431a24fcd}}
+'''
+translate = '''
+{{21087bb0307f9bd9-16b8fbdcd5115f08}}
+
+{{21087bb0307f9bd9-7b283bf227d3f408}}
+
+{{21087bb0307f9bd9-0d4a486431a24fcd}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08"
+type = "listItem"
+composite = true
+origin = '''
+1. {{21087bb0307f9bd9-16b8fbdcd5115f08-0f6f2800040c7cd6}}
+
+    {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932}}
+'''
+translate = '''
+1. {{21087bb0307f9bd9-16b8fbdcd5115f08-0f6f2800040c7cd6}}
+
+    {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-0f6f2800040c7cd6"
+type = "paragraph"
+origin = '''
+在设置页面查看当前固件版本，按版本下载应用固件。
+'''
+translate = '''
+Check the firmware version on the Settings page and download the appropriate application firmware.
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932"
+type = "list"
+composite = true
+origin = '''
+{{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf}}
+{{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4}}
+'''
+translate = '''
+{{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf}}
+{{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf"
+type = "listItem"
+composite = true
+origin = '''
+- {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf-e87851d2278f5f22}}
+'''
+translate = '''
+- {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf-e87851d2278f5f22}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-0ee95fc157337ddf-e87851d2278f5f22"
+type = "paragraph"
+origin = '''
+**旧版升级（V1.0.1 或 V1.0.2）** 先打开 [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin)，点击 Download raw file 下载 V1.0.4。按下方步骤完成升级后，如需继续更新，请按常规升级步骤操作。
+'''
+translate = '''
+**Older firmware (V1.0.1 or V1.0.2)** Open [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin) and click Download raw file to get V1.0.4. Complete the steps below before using the standard update instructions for a later version.
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4"
+type = "listItem"
+composite = true
+origin = '''
+- {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4-b7b08317f9be0e25}}
+'''
+translate = '''
+- {{21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4-b7b08317f9be0e25}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-16b8fbdcd5115f08-8db6da09a39fc932-66c6a5450752b0f4-b7b08317f9be0e25"
+type = "paragraph"
+origin = '''
+**常规升级** 在[固件发布页](https://github.com/bigtreetech/PandaKnomi/releases)下载带版本号的应用固件，例如 `panda_knomi_v1.1.5.bin`。
+'''
+translate = '''
+**Standard update** Download the versioned application firmware from [Releases](https://github.com/bigtreetech/PandaKnomi/releases), for example `panda_knomi_v1.1.5.bin`.
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-7b283bf227d3f408"
+type = "listItem"
+composite = true
+origin = '''
+2. {{21087bb0307f9bd9-7b283bf227d3f408-3dcac3bc39150f50}}
+
+    {{21087bb0307f9bd9-7b283bf227d3f408-0108d834d549e4cb}}
+'''
+translate = '''
+2. {{21087bb0307f9bd9-7b283bf227d3f408-3dcac3bc39150f50}}
+
+    {{21087bb0307f9bd9-7b283bf227d3f408-0108d834d549e4cb}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-7b283bf227d3f408-3dcac3bc39150f50"
+type = "paragraph"
+origin = '''
+通过[局域网或设备热点](#first-connection)打开 Web UI，在设置页面点击 `选择 .bin 文件`，选择下载的应用固件。
+'''
+translate = '''
+Open the web UI over the [local network or device hotspot](#first-connection). Go to Settings, click `Select .bin File`, and select the application firmware.
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-7b283bf227d3f408-0108d834d549e4cb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-ota.webp').default} width="45%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-knomi-ota.webp').default} width="45%" />
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-0d4a486431a24fcd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{21087bb0307f9bd9-0d4a486431a24fcd-08b84bfbb5c56328}}
+'''
+translate = '''
+3. {{21087bb0307f9bd9-0d4a486431a24fcd-08b84bfbb5c56328}}
+'''
+
+[[block]]
+key = "21087bb0307f9bd9-0d4a486431a24fcd-08b84bfbb5c56328"
+type = "paragraph"
+origin = '''
+保持供电，等待设备自动重启。如需更新主题，请另行导入同一版本的 IMG 文件。
+'''
+translate = '''
+Keep the device powered on until it restarts automatically. To update the theme, import the IMG file from the same release separately.
+'''
+
+[[block]]
+key = "f9037ccdcf56842e"
+type = "heading"
+origin = '''
+### 通过 USB 恢复固件 {/* #flash_download_tool-type-c */}
+'''
+translate = '''
+### USB firmware recovery {/* #flash_download_tool-type-c */}
+'''
+
+[[block]]
+key = "e7d5402b1e3f0e96"
+type = "paragraph"
+origin = '''
+仅在无法通过 OTA 更新时使用此方法。以下以 Windows 和 V1.1.5 为例，刷写 IMG 会覆盖当前主题。
+'''
+translate = '''
+Use this method only if OTA updates fail. This example uses Windows and V1.1.5. Flashing the IMG file overwrites the current theme.
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c"
+type = "list"
+composite = true
+origin = '''
+{{9f4f819c1b8ef25c-8524fbeaeb684d3b}}
+
+{{9f4f819c1b8ef25c-11421a6bb9edc935}}
+
+{{9f4f819c1b8ef25c-f69bba4c8580bbf2}}
+
+{{9f4f819c1b8ef25c-491fa8593a41f38f}}
+'''
+translate = '''
+{{9f4f819c1b8ef25c-8524fbeaeb684d3b}}
+
+{{9f4f819c1b8ef25c-11421a6bb9edc935}}
+
+{{9f4f819c1b8ef25c-f69bba4c8580bbf2}}
+
+{{9f4f819c1b8ef25c-491fa8593a41f38f}}
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-8524fbeaeb684d3b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9f4f819c1b8ef25c-8524fbeaeb684d3b-18bf50574962c5e3}}
+'''
+translate = '''
+1. {{9f4f819c1b8ef25c-8524fbeaeb684d3b-18bf50574962c5e3}}
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-8524fbeaeb684d3b-18bf50574962c5e3"
+type = "paragraph"
+origin = '''
+下载乐鑫 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)和[下表所列文件](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5)。若电脑未安装 CH340 驱动，请先安装 [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html)。
+'''
+translate = '''
+Download the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) and the [files listed below](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5). If the CH340 driver is missing, install [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html).
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-11421a6bb9edc935"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9f4f819c1b8ef25c-11421a6bb9edc935-380fb7b6c56d6d67}}
+
+    {{9f4f819c1b8ef25c-11421a6bb9edc935-196877d4aefd6180}}
+'''
+translate = '''
+2. {{9f4f819c1b8ef25c-11421a6bb9edc935-380fb7b6c56d6d67}}
+
+    {{9f4f819c1b8ef25c-11421a6bb9edc935-196877d4aefd6180}}
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-11421a6bb9edc935-380fb7b6c56d6d67"
+type = "paragraph"
+origin = '''
+断开设备电源。按住 Boot 按键，用 USB Type-C 数据线将设备连接到电脑。在设备管理器的端口列表中找到新增的 COM 端口。
+'''
+translate = '''
+Disconnect power. Hold Boot while connecting the device to your computer with a USB Type-C data cable. Find the new COM port under Ports in Device Manager.
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-11421a6bb9edc935-196877d4aefd6180"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-flash-boot.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-flash-boot.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-f69bba4c8580bbf2"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9f4f819c1b8ef25c-f69bba4c8580bbf2-d9ea809a507b9ebb}}
+
+    {{9f4f819c1b8ef25c-f69bba4c8580bbf2-6815ee3d8cf1e676}}
+'''
+translate = '''
+3. {{9f4f819c1b8ef25c-f69bba4c8580bbf2-d9ea809a507b9ebb}}
+
+    {{9f4f819c1b8ef25c-f69bba4c8580bbf2-6815ee3d8cf1e676}}
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-f69bba4c8580bbf2-d9ea809a507b9ebb"
+type = "paragraph"
+origin = '''
+运行下载工具，将 ChipType 设为 ESP32，WorkMode 设为 Develop，LoadMode 设为 UART，点击 OK。
+'''
+translate = '''
+Run the tool. Set ChipType to ESP32, WorkMode to Develop, and LoadMode to UART. Click OK.
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-f69bba4c8580bbf2-6815ee3d8cf1e676"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-knomi-flash-tool.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-knomi/img/panda-knomi-flash-tool.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-491fa8593a41f38f"
+type = "listItem"
+composite = true
+origin = '''
+4. {{9f4f819c1b8ef25c-491fa8593a41f38f-fc188c6d3a5ec303}}
+'''
+translate = '''
+4. {{9f4f819c1b8ef25c-491fa8593a41f38f-fc188c6d3a5ec303}}
+'''
+
+[[block]]
+key = "9f4f819c1b8ef25c-491fa8593a41f38f-fc188c6d3a5ec303"
+type = "paragraph"
+origin = '''
+按表格逐行选择文件并填写地址，勾选每行左侧的复选框。
+'''
+translate = '''
+Select each file, enter its address, and check the box on the left of each row.
+'''
+
+[[block]]
+key = "089e5a807c6819ef"
+type = "table"
+origin = '''
+| 文件 | 烧录地址 |
+| --- | --- |
+| `panda_knomi_bootloader.bin` | `0x1000` |
+| `panda_knomi_partitions.bin` | `0x8000` |
+| `panda_knomi_v1.1.5.bin` | `0x10000` |
+| `panda_knomi_v1.1.5.img` | `0x910000` |
+'''
+translate = '''
+| File | Flash address |
+| --- | --- |
+| `panda_knomi_bootloader.bin` | `0x1000` |
+| `panda_knomi_partitions.bin` | `0x8000` |
+| `panda_knomi_v1.1.5.bin` | `0x10000` |
+| `panda_knomi_v1.1.5.img` | `0x910000` |
+'''
+
+[[block]]
+key = "4e2f42ac38201802"
+type = "list"
+composite = true
+origin = '''
+{{4e2f42ac38201802-4e2f42ac38201802}}
+'''
+translate = '''
+{{4e2f42ac38201802-4e2f42ac38201802}}
+'''
+
+[[block]]
+key = "4e2f42ac38201802-4e2f42ac38201802"
+type = "listItem"
+composite = true
+origin = '''
+5. {{4e2f42ac38201802-4e2f42ac38201802-d31a7dc46dd67365}}
+'''
+translate = '''
+5. {{4e2f42ac38201802-4e2f42ac38201802-d31a7dc46dd67365}}
+'''
+
+[[block]]
+key = "4e2f42ac38201802-4e2f42ac38201802-d31a7dc46dd67365"
+type = "paragraph"
+origin = '''
+选择设备的 COM 端口，将波特率设为 `460800`，点击 START。烧录完成后，断电再重新上电。
+'''
+translate = '''
+Select the COM port, set the baud rate to `460800`, and click START. Once flashing finishes, power the device off and back on.
+'''
+
+[[block]]
+key = "f202b7424e6c197b"
+type = "heading"
+origin = '''
+### 固件历史记录 {/* #firmware_history */}
+'''
+translate = '''
+### Firmware history {/* #firmware_history */}
+'''
+
+[[block]]
+key = "d37d72a134ca3b0d"
+type = "table"
+origin = '''
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5) | 优化 X2D 和 H2D 双喷嘴加热动画，新增 GIF 风格。 |
+| [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0) | 支持 A2L 的 18 字节序列号，新增状态动画，修复 Wi-Fi 连接和 IMG 导出问题。打印完成动画持续播放 30 分钟，状态变化时提前结束。 |
+| [V1.0.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.0.5) | 改进 HMS 报错显示和 Web UI 稳定性，新增主题和进度颜色选项。 |
+| [V1.0.4.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4.1) | 将默认热点 IP 从 `192.168.4.1` 改为 `192.168.254.1`。 |
+| [V1.0.4](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4) | 支持修改热点 IP，修复多台设备的 MQTT 连接冲突和断电续打后动画异常。 |
+| [V1.0.3.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3.1) | 改进 GIF 分辨率和大小超限提示。 |
+| [V1.0.3](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3) | 修复主机名超过 15 个字符时无法启动的问题，支持随 GIF 保存配色。 |
+| [V1.0.2](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.2) | 修复 Web UI 访问和重新绑定问题，限制 GIF 总大小并显示占用空间。 |
+| V1.0.1 | 修复 Wi-Fi 连接问题，改进打印机重连逻辑。 |
+| V1.0.0 | 首次发布。 |
+'''
+translate = '''
+| Version | Changes |
+| --- | --- |
+| [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5) | Improves nozzle heating animations on dual-nozzle X2D and H2D printers and adds a new GIF style. |
+| [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0) | Adds 18-byte A2L serial number support and new animations. Fixes Wi-Fi and IMG export issues. The print completion animation plays for 30 minutes or until the status changes. |
+| [V1.0.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.0.5) | Improves HMS error display and web UI stability. Adds theme and progress color options. |
+| [V1.0.4.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4.1) | Changes the default hotspot IP from `192.168.4.1` to `192.168.254.1`. |
+| [V1.0.4](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4) | Adds a configurable hotspot IP and fixes MQTT conflicts between devices and incorrect animations after power loss recovery. |
+| [V1.0.3.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3.1) | Improves warnings about GIF resolution and size limits. |
+| [V1.0.3](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3) | Fixes startup failures with hostnames longer than 15 characters and saves colors in GIFs. |
+| [V1.0.2](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.2) | Fixes web UI access and rebinding issues. Limits total GIF size and displays usage. |
+| V1.0.1 | Fixes Wi-Fi connection issues and improves printer reconnection. |
+| V1.0.0 | Initial release. |
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical support
+'''
+
+[[block]]
+key = "a0c2596b9d739a69"
+type = "paragraph"
+origin = '''
+如需帮助，请联系 `support01@bigtree-tech.com`。功能建议可提交至 [GitHub Issues](https://github.com/bigtreetech/PandaKnomi/issues)。
+'''
+translate = '''
+For help, email `support01@bigtree-tech.com`. Submit feature requests through [GitHub Issues](https://github.com/bigtreetech/PandaKnomi/issues).
+'''

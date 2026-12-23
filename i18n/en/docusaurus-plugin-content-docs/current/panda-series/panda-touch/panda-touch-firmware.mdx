@@ -127,6 +127,15 @@ Keep the access code and full serial number private. Hide them and the IP addres
 
     Once you have completed the four required fields, tap `Confirm` to connect to the printer. The title bar on Panda Touch shows the connection status. If `Confirm` is still grayed out, check for empty fields and make sure the serial number is complete.
 
+### Connection Troubleshooting {/* #connection-troubleshooting */}
+
+If Panda Touch cannot connect to the printer, check the message on the screen. If you have already added the printer, tap `Edit` next to it in the printer list, correct the details, and tap `Confirm`.
+
+| Message | What to check |
+| --- | --- |
+| Check the network, IP address, or SN | Make sure the printer is on and connected to the same LAN as Panda Touch. Avoid guest networks that isolate devices. Verify the printer's current IP address and full serial number. |
+| Check the access code | Find the current access code in the printer's network settings and enter it in `Access Code` on Panda Touch. Check it again if you refreshed the code or switched LAN Only Mode on or off. |
+
 ## Cloud Mode Features
 
 If your P1P or P1S is not set to `LAN Only` mode, sign in to your Bambu Lab account to use the following functions in cloud mode.
@@ -314,6 +323,17 @@ Starting with V1.0.8.1, Panda Touch can cache thumbnails, plate numbers, and fil
 - You still need a connection to the printer. If the drive is removed or the cache is unavailable, Panda Touch can still read the printer's memory card over the network. If caching fails, check the USB drive.
 
 :::
+
+### Sorting Files and Reprinting {/* #reprinting */}
+
+In the file browser, select the printer's memory card or the USB drive and tap a folder to open it. In list view, tap the name or date column heading to sort files. Tap it again to reverse the order.
+
+Before reprinting, clear the build plate and check the selected printer and file name.
+
+- **From the home screen** After the print ends, tap `Reprint` and confirm. Only the selected printer will reprint the file, even if it belongs to a group.
+- **From print history** This option requires cloud mode. Open `Print history` in the file browser, select the job, and confirm.
+
+If the home screen cannot find the file, check that it is still in the default directory on the printer's memory card. In `Settings → General`, set `Printer-Default-Directory` to `Cache` or `Root` to match the file location. This setting is independent of thumbnail caching on the USB drive.
 
 ## Filament Control {/* #consumables-control */}
 
@@ -656,3 +676,21 @@ Tap the settings icon on the left and open the `General` tab. Tap `Multi printin
 />
 
 This sets the maximum time to wait before sending the job to the next printer in the group. For example, with a 2-minute delay, Panda Touch ends the wait early if the current printer enters the nozzle cleaning stage. Otherwise, it proceeds to the next printer when the 2 minutes have elapsed.
+
+## Connecting with Panda PWR {/* #connecting-with-panda-pwr */}
+
+These steps apply to [Panda PWR](../module/panda-pwr/panda-pwr.mdx).
+
+1. On Panda Touch, select the printer you want to control and open the Panda PWR page. If the page is hidden, enable `Panda PWR` in `Settings → General`.
+2. Hold the `Bind` button on Panda PWR for about 3 seconds. When the blue light starts flashing, place Panda Touch against the Panda PWR casing.
+3. Confirm pairing on Panda Touch. Once voltage and power readings appear, you can control the power supply. Unpair Panda PWR before pairing it with a different printer.
+
+| Feature | How to use it |
+| --- | --- |
+| Automatic power-off after printing | Enable automatic power-off, set the countdown, and check the temperature condition. After printing, the countdown starts when the printer is online and the temperature condition is met. It pauses if either condition is no longer met and resumes when both are met again. Panda PWR cuts power to the printer when the countdown ends. |
+| Reset energy usage | Tap `RST Usage` and confirm to clear the recorded energy usage. |
+| USB1 follows the printer light | When enabled, USB1 supplies 5 V while the printer light is on and stops supplying power when the light turns off. Disable this option to control USB1 manually. |
+
+## Viewing Temperature and Humidity {/* #panda-sense */}
+
+After connecting [Panda Sense](./panda-touch-extra/panda-sense/panda-sense.mdx), you can view temperature and humidity on the Panda Touch home screen or the temperature and axis movement page.

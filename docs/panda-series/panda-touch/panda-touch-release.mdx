@@ -31,6 +31,17 @@ description: 下载并升级 Panda Touch 固件，查看各版本的新增功能
 
 如果屏幕显示 `OTA is not finished yet`，请按第 3 步上传配套的 `.img` 文件。若重启后网页无法打开，请核对屏幕当前显示的 IP 地址。
 
+### 更换主页的熊猫图片 {/* #custom-home-image */}
+
+如果只想更换图片，无需重刷 `.bin` 固件。请在打印结束后操作，并保持设备供电和网络连接稳定。
+
+1. 打开 [Panda Touch IMG 生成器](https://ptimgtool.bttwiki.com/)，确认页面标注的固件版本与设备一致。
+2. 选择一张 32 位 PNG 图片，宽度不超过 280 像素，高度不超过 306 像素。需要自定义界面文字时，请同时选择与固件匹配的 [YML 语言文件](https://github.com/bigtreetech/PandaTouch/tree/master/Translation)。未提供 YML 文件时，生成器将使用默认语言包。
+3. 检查预览，点击 `生成`，保存生成的 `.img` 文件。
+4. 在同一局域网内，用浏览器打开 Panda Touch 的 IP 地址。点击 `Update File`，再点击 `Choose File`，选择刚生成的 `.img` 文件。等待设备自动重启后，检查主页图片和界面语言。
+
+每次生成 IMG 文件时都要重新选择自定义图片，否则生成器会使用默认熊猫图片。要恢复原版界面，请通过 `Update File` 上传与当前固件版本匹配的官方语言 `.img` 文件。
+
 ## 版本记录
 
 ### [V1.0.8.1](https://github.com/bigtreetech/PandaTouch/releases/tag/release%2Fv1.0.8.1)

@@ -1,0 +1,324 @@
+---
+sidebar_position: 1
+description: Compare the four Panda Aura models, install the light panel or strip, connect your printer, and configure lighting and sound.
+---
+
+# Panda Aura A1
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-title.webp').default} width="35%" class="right-image" />
+
+## Overview
+
+Panda Aura reads printer status over Wi-Fi and uses lights and sounds to indicate print progress, completion, and errors. It does not control the printer. All four models use the same controller.
+
+</div>
+
+## Choose your model
+
+| Model | Printer | Light panel | RGBW strip | Current |
+| --- | --- | --- | --- | --- |
+| A1 | A1 | 60 LEDs | None | 0.53 A |
+| A1 Plus | A1 | 60 LEDs | 20 LEDs | 0.69 A |
+| A1 RGBW | A1 | None | 20 LEDs | 0.13 A |
+| A1 mini | A1 mini | 42 LEDs | None | 0.46 A |
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| MCU | ESP32-C3FH4, 32-bit single-core RISC-V, up to 160 MHz |
+| Memory | 384 KB ROM, 400 KB SRAM, 4 MB flash |
+| Input voltage | 24 V |
+| Logic voltage | 3.3 V |
+| Power connectors | 4-pin and 2-pin MX3.0 |
+| Panel material | Acrylic |
+| Speaker | 3 W, supports MP3 |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | 0 $^\circ\mathrm{C}$ to 50 $^\circ\mathrm{C}$ |
+| Storage temperature | -20 $^\circ\mathrm{C}$ to 70 $^\circ\mathrm{C}$ |
+
+### Dimensions
+
+| Model | Panel dimensions | Package dimensions |
+| --- | --- | --- |
+| A1 and A1 Plus | 384 $\times$ 380 $\times$ 8 mm | 427 $\times$ 406 $\times$ 37 mm |
+| A1 mini | 314 $\times$ 199 $\times$ 8 mm | 416 $\times$ 230 $\times$ 37 mm |
+| A1 RGBW | No panel | 190 $\times$ 78 $\times$ 50 mm |
+
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-dimensions-panel.webp').default} width="75%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-dimensions-controller.webp').default} width="75%" />
+
+## Installation
+
+:::warning
+
+Turn off and unplug the printer before installation and wiring. Hold each connector by its housing. Do not pull on the wires.
+
+:::
+
+Select your model to check the parts and follow the installation steps. For A1 Plus, install both the panel and the strip. You can control them separately in the web UI.
+
+<Tabs groupId="panda-aura-a1-model" queryString="model">
+
+    <TabItem value="a1" label="A1" default>
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-a1-parts.webp').default} width="80%" />
+
+        1. Remove the three screws shown on the underside of the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+
+        2. Center the printer on the panel and slide it back until both uprights touch the stops.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-position.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-align.webp').default} width="75%" />
+
+        3. Secure the panel from below with the three supplied self-tapping screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-fasten.webp').default} width="75%" />
+
+        4. Plug the panel cable into the bottom of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="a1-plus" label="A1 Plus">
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-a1-plus-parts.webp').default} width="80%" />
+
+        1. Remove the three screws shown on the underside of the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+
+        2. Center the printer on the panel and slide it back until both uprights touch the stops.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-position.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-align.webp').default} width="75%" />
+
+        3. Secure the panel from below with the three supplied self-tapping screws.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-fasten.webp').default} width="75%" />
+
+        4. Plug the panel cable into the bottom of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+
+        5. Peel off the backing and press the strip onto the underside of the X-axis beam with the cable exiting to the right.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip.webp').default} width="75%" />
+
+        6. Secure the cable with one clip at the end of the strip and another behind the X-axis frame.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-clip.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+
+        7. Connect the strip to the port on the back of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip-port.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="rgbw" label="A1 RGBW">
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rgbw-parts.webp').default} width="80%" />
+
+        1. Peel off the backing and press the strip onto the underside of the X-axis beam with the cable exiting to the right.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip.webp').default} width="75%" />
+
+        2. Secure the cable with one clip at the end of the strip and another behind the X-axis frame.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-clip.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+
+        3. Connect the strip to the port on the back of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip-port.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="mini" label="A1 mini">
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-parts.webp').default} width="80%" />
+
+        1. Remove the four screws shown underneath the printer.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-remove-screws.webp').default} width="75%" />
+
+        2. Place the printer on the panel and align all four edges with the printer base.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-align.webp').default} width="75%" />
+
+        3. Install the four supplied M3 $\times$ 18 self-tapping screws from below.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-fasten.webp').default} width="75%" />
+
+        4. Plug the panel cable into the bottom of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-panel-cable.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+### Mount and power the controller
+
+Position the wired controller and check that the cables clear the moving parts. Attach the magnetic plate and secure the controller to it. The images show the A1 followed by the A1 mini.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mount.webp').default} width="75%" />
+
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-mount.webp').default} width="75%" />
+
+<Tabs groupId="panda-aura-a1-power">
+
+    <TabItem value="printer" label="Printer" default>
+
+        1. Align the latches and connect the power cable to the adapter. Plug the 2-pin connector into the back of the controller.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-latch.webp').default} width="55%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-adapter.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-power-port.webp').default} width="55%" />
+
+        2. Connect the 4-pin MX3.0 plug to a free power port on the back of the A1 or the side of the A1 mini.
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-printer-power.webp').default} width="75%" />
+
+            <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="branch-plus" label="Panda Branch Plus">
+
+        If the printer has no free port, connect the 2-pin MX3.0 plug directly to a [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx) (sold separately).
+
+        <ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-branch-plus.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+## First Connection {/* #first-connection */}
+
+After first power-up or a factory reset, a blue chasing light indicates that the controller is not bound to a printer.
+
+### Connect to Wi-Fi {/* #wifi-connect */}
+
+1. On your phone or computer, connect to `Panda_Aura_A1_XXXXXXXXXX`. Some devices use `Panda_Aura_XXXXXXXXXX`. The default password is `987654321`. If the web UI does not open automatically, go to `http://192.168.254.1` in a browser.
+
+    <ImageView src={require('./img/panda-aura-a1-hotspot.webp').default} width="42%" />
+
+2. Select a language and click Next. When the scan finishes, select the same 2.4 GHz Wi-Fi network as the printer, enter the password, and click Connect.
+
+    <ImageView src={require('./img/panda-aura-a1-language.webp').default} width="42%" />
+
+    <ImageView src={require('./img/panda-aura-a1-wifi.webp').default} width="42%" />
+
+3. After connecting, select Bind Printer. If the connection fails, check the network and password and try again.
+
+    <ImageView src={require('./img/panda-aura-a1-wifi-connected.webp').default} width="42%" />
+
+### Bind the printer {/* #printer-bind */}
+
+1. On the Printer page, click Scan, select the printer on your local network, and verify the serial number and IP address.
+
+    <ImageView src={require('./img/panda-aura-a1-select-printer.webp').default} width="42%" />
+
+2. Find the access code in the printer's network or LAN settings. Menu locations vary by model and firmware version.
+
+    <ImageView src={require('./img/panda-aura-a1-printer-settings.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-aura-a1-printer-network.webp').default} width="65%" />
+
+    <ImageView src={require('./img/panda-aura-a1-access-code.webp').default} width="65%" />
+
+3. Enter the access code in the web UI and click Bind.
+
+    <ImageView src={require('./img/panda-aura-a1-bind.webp').default} width="42%" />
+
+    <ImageView src={require('./img/panda-aura-a1-bound.webp').default} width="42%" />
+
+### Reopen the web UI
+
+Check the IP address and hostname on the Wi-Fi page. On the same network, enter the IP address or append `.local` to the hostname. After editing the hostname, click Set Hostname.
+
+<ImageView src={require('./img/panda-aura-a1-network.webp').default} width="42%" />
+
+On the AP page you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router share a subnet, put the hotspot on a different subnet. The controller restarts after you confirm.
+
+<ImageView src={require('./img/panda-aura-a1-ap.webp').default} width="42%" />
+
+## Lighting and sound
+
+Use the web UI to configure lighting and sound. You can also control lighting effects and set up automations in Home Assistant.
+
+The A1 Plus and A1 RGBW control panels include a lighting component selector. On the A1 Plus, select the panel or strip to set its effects and colors independently.
+
+<ImageView src={require('./img/panda-aura-a1-component.webp').default} width="48%" />
+
+Turn on RGB, select an effect, and adjust brightness and speed. Enable light synchronization to switch the lights on and off with the printer light. With error alerts enabled, red flashing overrides the current effect when a printer error occurs.
+
+<ImageView src={require('./img/panda-aura-a1-controls.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-effects.webp').default} width="42%" />
+
+In high temperature warning mode, choose steady or flashing light separately for normal and high temperatures. In H2D style mode, lighting follows the print status.
+
+<ImageView src={require('./img/panda-aura-a1-temperature.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-progress.webp').default} width="42%" />
+
+To customize a color, select Static and click the color field. Choose a preset or click a custom swatch to open the color picker. Select a color and confirm.
+
+<ImageView src={require('./img/panda-aura-a1-presets.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-picker.webp').default} width="42%" />
+
+Turn on sound, choose an effect, and adjust the volume. In preview mode, select a simulated state to hear the alert for events such as print completion or a printer error.
+
+<ImageView src={require('./img/panda-aura-a1-sound.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-preview.webp').default} width="42%" />
+
+## Firmware updates and reset
+
+:::warning
+
+Choose firmware for your model. A1 Plus and A1 RGBW share `panda_aura_a1_plus.bin`. The V1.0.0 folder below only provides firmware for A1 and A1 mini. Do not install either file on the Plus or RGBW.
+
+:::
+
+In the [V1.0.0 factory firmware folder](https://github.com/bigtreetech/PandaAura/tree/master/Firmware/v1.0.0), use `panda_aura_a1_v1.0.0.bin` for the A1 or `panda_aura_a1mini_v1.0.0.bin` for the A1 mini. Open the file and click Download raw file.
+
+On the Settings page, choose the update option that matches the file type.
+
+- **Firmware update** Select the `.bin` file for your model and wait for the device to restart automatically.
+- **Sound IMG update** To update the sound files, check the Sound IMG version and select the matching `.img` file. The V1.0.0 sound file is [panda_aura_v1.0.0.img](https://github.com/bigtreetech/PandaAura/blob/master/Firmware/v1.0.0/panda_aura_v1.0.0.img).
+
+If the Wi-Fi sign-in window on your phone cannot upload files, open the web UI in a browser.
+
+<ImageView src={require('./img/panda-aura-a1-settings.webp').default} width="42%" />
+
+<ImageView src={require('./img/panda-aura-a1-update.webp').default} width="42%" />
+
+To reset the controller, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect and bind the printer.
+
+## Technical support
+
+For firmware for your model or installation help, contact support01@bigtree-tech.com. Submit feature requests to [bigtreetech/PandaAura](https://github.com/bigtreetech/PandaAura/issues).

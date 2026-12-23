@@ -1,0 +1,482 @@
+---
+sidebar_position: 1
+description: 安装 Panda Knomi，绑定打印机，自定义状态动画并更新固件。
+---
+
+# Panda Knomi
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
+
+<div class="div-table">
+
+<ImageView src={require('./img/panda-knomi-title.webp').default} width="35%" class="right-image" />
+
+## 产品简介
+
+Panda Knomi 通过动画显示打印状态。可安装在 Bambu Lab A1 系列工具头或龙门架上，也可安装在 P1 和 X1 系列的机身上。
+
+设备仅通过 2.4 GHz Wi-Fi 读取打印机状态，不控制打印机。请使用与本型号匹配的固件和主题文件。
+
+</div>
+
+:::warning
+
+若出厂固件为 V1.0.1 或 V1.0.2，请先按 [OTA 更新](#ota)中的旧版升级步骤安装 V1.0.4，再配置设备。升级前请勿将主机名设为超过 15 个字符。如果设备因此无法启动，请[通过 USB 恢复固件](#flash_download_tool-type-c)。
+
+:::
+
+## 产品参数
+
+| 项目 | 参数 |
+| --- | --- |
+| 处理器 | ESP32，Xtensa 双核 32 位 LX6，最高 240 MHz |
+| 存储 | 8 MB PSRAM（4 MB RAM 和 4 MB Himem），16 MB Flash |
+| 输入电压 | 5–24 V |
+| 逻辑电压 | 3.3 V |
+| 额定功率 | 0.65 W |
+| 屏幕 | 1.28 英寸，240 $\times$ 240 像素，GC9A01 驱动，全视角 |
+| 屏幕外形尺寸 | 34.6 $\times$ 37.9 $\times$ 3.5 mm |
+| 显示区域 | 32.4 $\times$ 32.4 mm |
+| 背光 | 400 cd/m²，寿命大于 20000 小时 |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 设备工作温度 | -20 $^\circ\mathrm{C}$ 至 70 $^\circ\mathrm{C}$ |
+| 塑料外壳工作温度 | -30 $^\circ\mathrm{C}$ 至 130 $^\circ\mathrm{C}$ |
+| 储存温度 | -30 $^\circ\mathrm{C}$ 至 80 $^\circ\mathrm{C}$ |
+
+## 尺寸和接口
+
+<ImageView src={require('./img/panda-knomi-dimensions.webp').default} width="70%" />
+
+<ImageView src={require('./img/panda-knomi-ports.webp').default} width="70%" />
+
+## 安装和供电
+
+:::warning
+
+请先关闭打印机电源，等待工具头冷却后再安装或拆卸。接线时对准插头卡扣，切勿反接。
+
+:::
+
+从 [bigtreetech/PandaKnomi](https://github.com/bigtreetech/PandaKnomi/tree/master/Print_Files) 下载并打印对应机型的支架和理线件。
+
+光固化树脂外壳易碎，工作温度为 0 $^\circ\mathrm{C}$ 至 40 $^\circ\mathrm{C}$。超过 40 $^\circ\mathrm{C}$ 时有软化风险，不建议在高温封箱中使用。安装时请对准卡扣并轻按。
+
+<Tabs groupId="panda-knomi-mount">
+
+    <TabItem value="toolhead" label="A1 系列工具头" default>
+
+        1. 揭下保护膜，将屏幕放入外壳卡槽。
+
+            <ImageView src={require('./img/panda-knomi-film.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-display.webp').default} width="75%" />
+
+        2. 塑料外壳按箭头 A 对齐后盖卡扣，沿箭头 B 方向轻按至卡紧。树脂外壳对齐压盖后顺时针旋转固定。下图依次为两种外壳。
+
+            <ImageView src={require('./img/panda-knomi-plastic-cover.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-resin-cover.webp').default} width="75%" />
+
+        3. 从侧面按压工具头前盖，解锁后取下前盖，再取下旋转轮。
+
+            <ImageView src={require('./img/panda-knomi-remove-cover.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-wheel.webp').default} width="75%" />
+
+        4. 将电源线穿过图示孔位，插入屏幕背面的电源接口。从顶部扣入外壳，轻按固定。
+
+            <ImageView src={require('./img/panda-knomi-route.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-power-cable.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-attach.webp').default} width="75%" />
+
+        5. 装上打印的夹线器，避免线缆干涉工具头运动。使用 AMS lite 时可用集线器整理 PTFE 管和线缆。扎带不要扎得过紧。
+
+            <ImageView src={require('./img/panda-knomi-clip.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-organizer.webp').default} width="75%" />
+
+        拆卸时捏住外壳两端向上取下。要打开塑料后盖，请用打印的开盖器顶住图中蓝色槽口。
+
+        <ImageView src={require('./img/panda-knomi-remove.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-opener.webp').default} width="75%" />
+
+        将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+
+        <ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="gantry" label="A1 龙门架">
+
+        1. 打印 A1 龙门架外壳，揭下屏幕保护膜。将电源线穿过底座孔位，插入屏幕电源接口。
+
+            <ImageView src={require('./img/panda-knomi-gantry-power.webp').default} width="75%" />
+
+        2. 将屏幕放入底座，沿线槽走线。对齐上盖，均匀按压直至四周卡紧。
+
+            <ImageView src={require('./img/panda-knomi-gantry-route.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-gantry-cover.webp').default} width="75%" />
+
+        3. 拆下电机安装座前盖，对齐外壳与打印机的线槽。先扣住左下角，再固定其余卡扣。
+
+            <ImageView src={require('./img/panda-knomi-gantry-motor.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-gantry-clip.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-gantry-installed.webp').default} width="75%" />
+
+        将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+
+        <ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="mini-gantry" label="A1 mini 龙门架">
+
+        1. 打印 A1 mini 龙门架外壳，揭下屏幕保护膜。插入电源线并将屏幕放入底座。
+
+            <ImageView src={require('./img/panda-knomi-mini-power.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-mini-base.webp').default} width="75%" />
+
+        2. 翻到背面，将电源线嵌入线槽。对齐上盖，均匀按压直至四周卡紧。
+
+            <ImageView src={require('./img/panda-knomi-mini-route.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-mini-cover.webp').default} width="75%" />
+
+        3. 拆下电机安装座前盖，对齐外壳与打印机的线槽，卡入固定。
+
+            <ImageView src={require('./img/panda-knomi-mini-motor.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-mini-clip.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-mini-installed.webp').default} width="75%" />
+
+        将电源线接入 A1 背面或 A1 mini 侧面的空闲 4 针电源端口。如无空闲端口，请参阅下方的 Panda Branch 供电说明。
+
+        <ImageView src={require('./img/panda-knomi-a1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1 系列">
+
+        1. 打印 P1 外壳，揭下保护膜，将屏幕放入底座。对齐压盖，均匀按压固定。
+
+            <ImageView src={require('./img/panda-knomi-p1-base.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-p1-cover.webp').default} width="75%" />
+
+        2. 使用机内 USB 供电时，将 USB 线接到机内端口，沿顶部通道用卡扣固定，从图示孔位穿出。
+
+            <ImageView src={require('./img/panda-knomi-p1-power.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-p1-route.webp').default} width="75%" />
+
+        3. 把线卡入底座，接入屏幕背面的 USB-C 口。将底座卡扣扣入机身孔位。也可通过机身后部的 AMS 端口向屏幕电源插座供电。
+
+            <ImageView src={require('./img/panda-knomi-p1-plug.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-p1-mount.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1 系列">
+
+        1. 打印 X1 底座，压盖和面板。揭下保护膜，把屏幕放入底座，对齐压盖并均匀按紧。
+
+            <ImageView src={require('./img/panda-knomi-x1-base.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-x1-cap.webp').default} width="75%" />
+
+        2. 将组件嵌入面板，插好电源线并卡入线槽。
+
+            <ImageView src={require('./img/panda-knomi-x1-panel.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-x1-plug.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-x1-route.webp').default} width="75%" />
+
+        3. 将面板开口对准打印机屏幕，先扣上方再按紧下方。将电源线接入机身后部空闲的 AMS 端口。
+
+            <ImageView src={require('./img/panda-knomi-x1-mount.webp').default} width="75%" />
+
+            <ImageView src={require('./img/panda-knomi-x1-power.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+若电源端口已被 AMS 等设备占用，可使用 [Panda Branch](../panda-branch/panda-branch.md) 将一个 4 针端口扩展为四个。接入 Panda Knomi 后，将 Panda Branch 的 USB 限流开关设为 2 A，确保总负载不超过打印机电源的额定值。
+
+## 首次连接 {/* #first-connection */}
+
+1. 通电后扫描屏幕上的二维码连接热点，或在手机的 Wi-Fi 设置中选择 `Panda_Knomi_xxxxxxxxxxxx`，默认密码为 `987654321`。
+
+    <ImageView src={require('./img/panda-knomi-hotspot.webp').default} width="48%" />
+
+2. 点击手机的登录提示。如果等待 10–20 秒后仍未打开 Web UI，请在浏览器中访问 `http://192.168.254.1`。V1.0.4.1 之前的固件默认地址为 `http://192.168.4.1`。
+
+3. 选择语言，点击下一步。选择打印机所在的 2.4 GHz Wi-Fi 网络并连接。如未找到网络，请重新扫描。
+
+    <ImageView src={require('./img/panda-knomi-language.webp').default} width="45%" />
+
+    <ImageView src={require('./img/panda-knomi-wifi.webp').default} width="45%" />
+
+4. 连接成功后点击绑定打印机。
+
+    <ImageView src={require('./img/panda-knomi-connected.webp').default} width="45%" />
+
+### 绑定打印机 {/* #printer-bind */}
+
+在打印机的网络或局域网设置中查看访问码，具体位置因机型和固件版本而异。如果访问码为空，请检查云模式下的打印机是否已绑定账号。可通过 Bambu Handy 或 Bambu Studio 绑定账号，或按需启用仅局域网模式。
+
+按机型查看访问码的位置。手动绑定时，还需要打印机的序列号和 IP 地址。
+
+<Tabs groupId="panda-knomi-printer">
+
+    <TabItem value="a1" label="A1 系列" default>
+
+        <ImageView src={require('./img/panda-knomi-a1-settings.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-serial.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-network.webp').default} width="70%" />
+
+        <ImageView src={require('./img/panda-knomi-a1-code.webp').default} width="70%" />
+
+    </TabItem>
+
+    <TabItem value="p1" label="P1 系列">
+
+        <ImageView src={require('./img/panda-knomi-p1-settings.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-p1-serial.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-p1-code.webp').default} width="75%" />
+
+    </TabItem>
+
+    <TabItem value="x1" label="X1 系列">
+
+        <ImageView src={require('./img/panda-knomi-x1-serial.webp').default} width="75%" />
+
+        <ImageView src={require('./img/panda-knomi-x1-code.webp').default} width="75%" />
+
+    </TabItem>
+
+</Tabs>
+
+在 Web UI 的打印机页面选择扫描或手动输入。
+
+<Tabs groupId="panda-knomi-binding">
+
+    <TabItem value="scan" label="自动扫描" default>
+
+        1. 在打印机页面点击扫描。扫描约需 30 秒，每增加一台打印机最多再需 20 秒。一次最多识别 20 台。
+
+            <ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+
+        2. 选择打印机，核对自动填入的序列号和 IP 地址，输入访问码并点击绑定。未找到时可重新扫描或手动输入。
+
+            <ImageView src={require('./img/panda-knomi-bound.webp').default} width="45%" />
+
+    </TabItem>
+
+    <TabItem value="manual" label="手动输入">
+
+        1. 按上方对应机型的图示，查看打印机的序列号，IP 地址和访问码。
+
+        2. 在 Web UI 的打印机页面填入三项信息，点击绑定。
+
+            <ImageView src={require('./img/panda-knomi-scan.webp').default} width="45%" />
+
+    </TabItem>
+
+</Tabs>
+
+如果一直显示 `无效的 IP，自动修正中`，请用 Bambu Handy 或 Bambu Studio 测试打印机。若打印机离线或无响应，请检查网络。若打印机响应正常，请将 Panda Knomi 断电重启。仍无法连接时请联系技术支持。
+
+### 再次访问 Web UI
+
+在 Wi-Fi & IP 页面记下设备的 IP 地址。在同一局域网内，使用该地址或默认主机名 `http://pandaknomi.local` 访问。若开启 VPN 后主机名不可用，请使用 IP 地址。
+
+<ImageView src={require('./img/panda-knomi-network.webp').default} width="45%" />
+
+自定义主机名须以字母开头，只能包含字母，数字和连字符，长度为 8–32 个字符。V1.0.2 及之前版本请限制在 8–15 个字符。点击设置主机名并重启设备后生效。
+
+<ImageView src={require('./img/panda-knomi-hostname.webp').default} width="45%" />
+
+在 AP 页面可关闭热点或修改热点名称和密码。请先记下设备 IP 并切换到同一局域网，以免操作中断。设备无法连接已配置的 Wi-Fi 时会重新开启热点。
+
+<ImageView src={require('./img/panda-knomi-ap.webp').default} width="45%" />
+
+若热点与路由器使用同一网段导致绑定失败，请将热点 IP 改到其他网段并重启设备。初代从 V1.0.4 起支持修改热点 IP。
+
+## 主题与打印进度 {/* #theme-settings */}
+
+在主题页面选择仅显示百分比，仅显示 GIF，或每 10 秒在两者之间切换。
+
+<ImageView src={require('./img/panda-knomi-theme.webp').default} width="50%" />
+
+点击色块选择颜色。可统一设置或按状态单独调整。点击清除可恢复原色。打开预览开关并点击预览按钮，在屏幕上查看效果。关闭开关或离开主题页面即可退出预览。
+
+<ImageView src={require('./img/panda-knomi-picker.webp').default} width="45%" />
+
+显示静态画面时，默认每隔 15 秒播放一次内置屏保，持续 2 秒。屏保动画不能自定义。
+
+### 更换单个 GIF
+
+| 限制 | 要求 |
+| --- | --- |
+| 分辨率 | 不超过 240 $\times$ 240 像素 |
+| 单个 GIF | 最大 1.5 MB（1536 KB） |
+| 全部 GIF | 最大 3 MB（3072 KB） |
+
+在主题页面查看剩余空间和原 GIF 的大小。新文件不能超过两者之和，同时还要满足单个文件的上限。若图片过大，请按原比例缩放，使长边不超过 240 像素。
+
+要动态修改颜色，请使用透明背景的 GIF，并让首尾两帧内容一致，避免循环时画面重叠。
+
+在对应状态下选择要替换的 GIF 并上传。若手机配网页面无法上传 GIF，IMG 或固件，请用浏览器打开 Web UI。
+
+### 状态动画
+
+绑定后，屏幕会随打印状态切换动画。点击文件大小可预览对应的出厂 GIF。可用状态因固件版本而异。
+
+| 状态 | 新版主题 | 旧版主题 |
+| --- | --- | --- |
+| 待机状态 | [36.77 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/standby.gif) | [63.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_idle_standby.gif) |
+| 喷嘴加热 | [116.35 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_heating.gif) | [135.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_heating.gif) |
+| 热床加热 | [62.58 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_heating.gif) | [128.55 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_heating.gif) |
+| 调平 | [57.11 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/bed_leveling.gif) | [111.28 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_bed_leveling.gif) |
+| 归零 | [90.86 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/homing.gif) | [142.75 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_homing.gif) |
+| 清洁喷嘴 | [70.99 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_cleaning.gif) | [164.02 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_nozzle_cleaning.gif) |
+| 流量校准 | [29.49 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibrating_flow.gif) | [1023.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_calibrating_flow.gif) |
+| XY 轴共振补偿 | [47.01 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/xy_mesh_mode_sweep.gif) | [78.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_xy_mesh_mode_sweep.gif) |
+| 耗材位置检查 | [150.71 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_check_location.gif) | [225.30 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_check_location.gif) |
+| 切割耗材 | [12.45 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_cut.gif) | [54.09 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_cut.gif) |
+| 回抽耗材 | [87.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_pull_back_cur.gif) | [139.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_pull_back_cur.gif) |
+| 推入新耗材 | [105.27 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_push_new.gif) | [164.94 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_push_new.gif) |
+| 挤出旧耗材 | [16.61 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/filament_purge_old.gif) | [52.98 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_filament_purge_old.gif) |
+| 打印成功 | [92.65 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing_ok.gif) | [22.37 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing_ok.gif) |
+| 正在打印 | [145.67 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/printing.gif) | [157.41 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/Old/gif_printing.gif) |
+| 打印机报错 | [124.50 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/print_error.gif) | — |
+| 识别打印板类型 | [151.36 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/plate_type.gif) | — |
+| 打印校准线 | [42.40 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/calibration_lines.gif) | — |
+| 等待腔室冷却 | [5.68 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/chamber_cooling.gif) | — |
+| 喷嘴偏移 | [72.70 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/nozzle_offset.gif) | — |
+| 检测打印板异物 | [235.62 KB](https://github.com/bigtreetech/PandaKnomi/blob/master/Factory_GIF/New/surface_foreign.gif) | — |
+
+### 备份和导入 IMG 主题
+
+1. 在主题页面点击导出 IMG，保存当前主题。
+
+    <ImageView src={require('./img/panda-knomi-export.webp').default} width="45%" />
+
+V1.0.2 及之前版本导出的 IMG 仅包含 GIF。V1.0.3 起，IMG 也包含自定义颜色。
+
+2. 在 [IMG 目录](https://github.com/bigtreetech/PandaKnomi/tree/master/IMG) 打开本型号的主题文件，点击 Download raw file。
+
+3. 在设置页面选择 `.img` 文件，等待更新完成并自动重启。
+
+    <ImageView src={require('./img/panda-knomi-import.webp').default} width="45%" />
+
+分享主题时，按 `panda_knomi_diy_<theme_name>_<author_name>_YYYY_MM_DD.img` 命名，填入主题名，作者名和日期。Fork 产品仓库，将文件上传至 IMG 目录，提交后发起 Pull Request。
+
+## 恢复出厂设置
+
+重置会清除语言和网络设置，主机名，热点名称和密码，打印机绑定及打印进度显示偏好。主题配色也会重置。
+
+重置后仍会保留自定义 GIF。要恢复出厂动画，请下载[出厂主题](https://github.com/bigtreetech/PandaKnomi/blob/master/IMG/panda_knomi_factory.img)，在设置页面导入该 IMG 文件。
+
+<Tabs groupId="panda-knomi-reset">
+
+    <TabItem value="web" label="Web UI" default>
+
+        1. 打开设置，点击恢复出厂设置。
+
+            <ImageView src={require('./img/panda-knomi-reset.webp').default} width="45%" />
+
+        2. 点击是，等待设备重启。
+
+            <ImageView src={require('./img/panda-knomi-reset-confirm.webp').default} width="45%" />
+
+    </TabItem>
+
+    <TabItem value="boot" label="Boot 按键">
+
+        在设备通电时，长按 Boot 按键 5 秒，设备会恢复出厂设置并重启。
+
+        <ImageView src={require('./img/panda-knomi-boot.webp').default} width="65%" />
+
+    </TabItem>
+
+</Tabs>
+
+## 固件更新
+
+### OTA 更新 {/* #ota */}
+
+1. 在设置页面查看当前固件版本，按版本下载应用固件。
+
+    - **旧版升级（V1.0.1 或 V1.0.2）** 先打开 [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin)，点击 Download raw file 下载 V1.0.4。按下方步骤完成升级后，如需继续更新，请按常规升级步骤操作。
+    - **常规升级** 在[固件发布页](https://github.com/bigtreetech/PandaKnomi/releases)下载带版本号的应用固件，例如 `panda_knomi_v1.1.5.bin`。
+
+2. 通过[局域网或设备热点](#first-connection)打开 Web UI，在设置页面点击 `选择 .bin 文件`，选择下载的应用固件。
+
+    <ImageView src={require('./img/panda-knomi-ota.webp').default} width="45%" />
+
+3. 保持供电，等待设备自动重启。如需更新主题，请另行导入同一版本的 IMG 文件。
+
+### 通过 USB 恢复固件 {/* #flash_download_tool-type-c */}
+
+仅在无法通过 OTA 更新时使用此方法。以下以 Windows 和 V1.1.5 为例，刷写 IMG 会覆盖当前主题。
+
+1. 下载乐鑫 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)和[下表所列文件](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5)。若电脑未安装 CH340 驱动，请先安装 [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html)。
+
+2. 断开设备电源。按住 Boot 按键，用 USB Type-C 数据线将设备连接到电脑。在设备管理器的端口列表中找到新增的 COM 端口。
+
+    <ImageView src={require('./img/panda-knomi-flash-boot.webp').default} width="65%" />
+
+3. 运行下载工具，将 ChipType 设为 ESP32，WorkMode 设为 Develop，LoadMode 设为 UART，点击 OK。
+
+    <ImageView src={require('./img/panda-knomi-flash-tool.webp').default} width="60%" />
+
+4. 按表格逐行选择文件并填写地址，勾选每行左侧的复选框。
+
+| 文件 | 烧录地址 |
+| --- | --- |
+| `panda_knomi_bootloader.bin` | `0x1000` |
+| `panda_knomi_partitions.bin` | `0x8000` |
+| `panda_knomi_v1.1.5.bin` | `0x10000` |
+| `panda_knomi_v1.1.5.img` | `0x910000` |
+
+5. 选择设备的 COM 端口，将波特率设为 `460800`，点击 START。烧录完成后，断电再重新上电。
+
+### 固件历史记录 {/* #firmware_history */}
+
+| 版本 | 更新内容 |
+| --- | --- |
+| [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5) | 优化 X2D 和 H2D 双喷嘴加热动画，新增 GIF 风格。 |
+| [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0) | 支持 A2L 的 18 字节序列号，新增状态动画，修复 Wi-Fi 连接和 IMG 导出问题。打印完成动画持续播放 30 分钟，状态变化时提前结束。 |
+| [V1.0.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.0.5) | 改进 HMS 报错显示和 Web UI 稳定性，新增主题和进度颜色选项。 |
+| [V1.0.4.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4.1) | 将默认热点 IP 从 `192.168.4.1` 改为 `192.168.254.1`。 |
+| [V1.0.4](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.4) | 支持修改热点 IP，修复多台设备的 MQTT 连接冲突和断电续打后动画异常。 |
+| [V1.0.3.1](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3.1) | 改进 GIF 分辨率和大小超限提示。 |
+| [V1.0.3](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.3) | 修复主机名超过 15 个字符时无法启动的问题，支持随 GIF 保存配色。 |
+| [V1.0.2](https://github.com/bigtreetech/PandaKnomi/tree/master/Firmware/v1.0.2) | 修复 Web UI 访问和重新绑定问题，限制 GIF 总大小并显示占用空间。 |
+| V1.0.1 | 修复 Wi-Fi 连接问题，改进打印机重连逻辑。 |
+| V1.0.0 | 首次发布。 |
+
+## 技术支持
+
+如需帮助，请联系 `support01@bigtree-tech.com`。功能建议可提交至 [GitHub Issues](https://github.com/bigtreetech/PandaKnomi/issues)。

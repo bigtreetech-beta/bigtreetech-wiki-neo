@@ -1,0 +1,2214 @@
+[metadata]
+
+[[block]]
+key = "a43b03c4a52905f0"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: 对照四款 Panda Aura 的配件和规格，安装灯板或灯带，连接打印机并设置灯光和声音。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Compare the four Panda Aura models, install the light panel or strip, connect your printer, and configure lighting and sound.
+---
+'''
+
+[[block]]
+key = "208d2d17a7c932fe"
+type = "heading"
+origin = '''
+# Panda Aura A1
+'''
+translate = '''
+# Panda Aura A1
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "160e2c82fbaef13c"
+type = "mdxjsEsm"
+origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "10e0fe4b822661c2"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{10e0fe4b822661c2-4bb805fc844cc891}}
+
+{{10e0fe4b822661c2-9c3aaedc83e362c7}}
+
+{{10e0fe4b822661c2-f17049aa2b65dd41}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{10e0fe4b822661c2-4bb805fc844cc891}}
+
+{{10e0fe4b822661c2-9c3aaedc83e362c7}}
+
+{{10e0fe4b822661c2-f17049aa2b65dd41}}
+
+</div>
+'''
+
+[[block]]
+key = "10e0fe4b822661c2-4bb805fc844cc891"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-title.webp').default} width="35%" class="right-image" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-title.webp').default} width="35%" class="right-image" />
+'''
+
+[[block]]
+key = "10e0fe4b822661c2-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Overview
+'''
+
+[[block]]
+key = "10e0fe4b822661c2-f17049aa2b65dd41"
+type = "paragraph"
+origin = '''
+Panda Aura 通过 Wi-Fi 读取打印机状态，用灯光和声音提示打印进度，打印完成和故障。它不控制打印机。四款产品使用相同的控制盒。
+'''
+translate = '''
+Panda Aura reads printer status over Wi-Fi and uses lights and sounds to indicate print progress, completion, and errors. It does not control the printer. All four models use the same controller.
+'''
+
+[[block]]
+key = "457569f222858587"
+type = "heading"
+origin = '''
+## 选择型号
+'''
+translate = '''
+## Choose your model
+'''
+
+[[block]]
+key = "874c37b61a2d6091"
+type = "table"
+origin = '''
+| 型号 | 打印机 | 灯板 | RGBW 灯带 | 电流 |
+| --- | --- | --- | --- | --- |
+| A1 | A1 | 60 颗灯珠 | 无 | 0.53 A |
+| A1 Plus | A1 | 60 颗灯珠 | 20 颗灯珠 | 0.69 A |
+| A1 RGBW | A1 | 无 | 20 颗灯珠 | 0.13 A |
+| A1 mini | A1 mini | 42 颗灯珠 | 无 | 0.46 A |
+'''
+translate = '''
+| Model | Printer | Light panel | RGBW strip | Current |
+| --- | --- | --- | --- | --- |
+| A1 | A1 | 60 LEDs | None | 0.53 A |
+| A1 Plus | A1 | 60 LEDs | 20 LEDs | 0.69 A |
+| A1 RGBW | A1 | None | 20 LEDs | 0.13 A |
+| A1 mini | A1 mini | 42 LEDs | None | 0.46 A |
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "f9d42473e469b401"
+type = "table"
+origin = '''
+| 项目 | 参数 |
+| --- | --- |
+| 主控 | ESP32-C3FH4，32 位单核 RISC-V，最高 160 MHz |
+| 存储 | 384 KB ROM，400 KB SRAM，4 MB Flash |
+| 输入电压 | 24 V |
+| 逻辑电压 | 3.3 V |
+| 电源接口 | MX3.0 4 针和 2 针 |
+| 灯板材质 | 亚克力 |
+| 扬声器 | 3 W，支持 MP3 |
+| 无线连接 | 2.4 GHz Wi-Fi（IEEE 802.11 b/g/n） |
+| 工作温度 | 0 $^\circ\mathrm{C}$ 至 50 $^\circ\mathrm{C}$ |
+| 储存温度 | -20 $^\circ\mathrm{C}$ 至 70 $^\circ\mathrm{C}$ |
+'''
+translate = '''
+| Item | Specification |
+| --- | --- |
+| MCU | ESP32-C3FH4, 32-bit single-core RISC-V, up to 160 MHz |
+| Memory | 384 KB ROM, 400 KB SRAM, 4 MB flash |
+| Input voltage | 24 V |
+| Logic voltage | 3.3 V |
+| Power connectors | 4-pin and 2-pin MX3.0 |
+| Panel material | Acrylic |
+| Speaker | 3 W, supports MP3 |
+| Wireless | 2.4 GHz Wi-Fi (IEEE 802.11 b/g/n) |
+| Operating temperature | 0 $^\circ\mathrm{C}$ to 50 $^\circ\mathrm{C}$ |
+| Storage temperature | -20 $^\circ\mathrm{C}$ to 70 $^\circ\mathrm{C}$ |
+'''
+
+[[block]]
+key = "294017e270a26a29"
+type = "heading"
+origin = '''
+### 尺寸
+'''
+translate = '''
+### Dimensions
+'''
+
+[[block]]
+key = "7d43f05d16f07fac"
+type = "table"
+origin = '''
+| 型号 | 灯板尺寸 | 包装尺寸 |
+| --- | --- | --- |
+| A1 和 A1 Plus | 384 $\times$ 380 $\times$ 8 mm | 427 $\times$ 406 $\times$ 37 mm |
+| A1 mini | 314 $\times$ 199 $\times$ 8 mm | 416 $\times$ 230 $\times$ 37 mm |
+| A1 RGBW | 无灯板 | 190 $\times$ 78 $\times$ 50 mm |
+'''
+translate = '''
+| Model | Panel dimensions | Package dimensions |
+| --- | --- | --- |
+| A1 and A1 Plus | 384 $\times$ 380 $\times$ 8 mm | 427 $\times$ 406 $\times$ 37 mm |
+| A1 mini | 314 $\times$ 199 $\times$ 8 mm | 416 $\times$ 230 $\times$ 37 mm |
+| A1 RGBW | No panel | 190 $\times$ 78 $\times$ 50 mm |
+'''
+
+[[block]]
+key = "744a3c6acb565c79"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-dimensions-panel.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-dimensions-panel.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "b8e6d514512cc566"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-dimensions-controller.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-dimensions-controller.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "50ca82df59e0bc52"
+type = "heading"
+origin = '''
+## 安装
+'''
+translate = '''
+## Installation
+'''
+
+[[block]]
+key = "d64bee06e1a286e9"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{d64bee06e1a286e9-c95614b6bb3c9ab2}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{d64bee06e1a286e9-c95614b6bb3c9ab2}}
+
+:::
+'''
+
+[[block]]
+key = "d64bee06e1a286e9-c95614b6bb3c9ab2"
+type = "paragraph"
+origin = '''
+安装和接线前，请关闭打印机并断开电源。拔插接头时握住端子，切勿拉扯线材。
+'''
+translate = '''
+Turn off and unplug the printer before installation and wiring. Hold each connector by its housing. Do not pull on the wires.
+'''
+
+[[block]]
+key = "c0b95086ee950aa0"
+type = "paragraph"
+origin = '''
+按型号检查配件并完成安装。A1 Plus 需同时安装灯板和灯带，可在 Web UI 中分别控制两者。
+'''
+translate = '''
+Select your model to check the parts and follow the installation steps. For A1 Plus, install both the panel and the strip. You can control them separately in the web UI.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-aura-a1-model" queryString="model">
+
+    {{49cf793d7d5781e3-58f6592668bbe169}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-aura-a1-model" queryString="model">
+
+    {{49cf793d7d5781e3-58f6592668bbe169}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1" label="A1" default>
+
+    {{49cf793d7d5781e3-58f6592668bbe169-1f235f73cc9496e6}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1" label="A1" default>
+
+    {{49cf793d7d5781e3-58f6592668bbe169-1f235f73cc9496e6}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-1f235f73cc9496e6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-a1-parts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-a1-parts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346"
+type = "list"
+composite = true
+origin = '''
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8}}
+'''
+translate = '''
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48}}
+
+{{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a"
+type = "listItem"
+composite = true
+origin = '''
+1. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-9f1bc2c814b52255}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-3fbcc013d787f3a8}}
+'''
+translate = '''
+1. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-9f1bc2c814b52255}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-3fbcc013d787f3a8}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-9f1bc2c814b52255"
+type = "paragraph"
+origin = '''
+拆下打印机底部图示的 3 颗螺丝。
+'''
+translate = '''
+Remove the three screws shown on the underside of the printer.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-d8ed6bbaa043265a-3fbcc013d787f3a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0"
+type = "listItem"
+composite = true
+origin = '''
+2. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-34f22bf2f9374972}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-f48b6fd1a1becde9}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-59313fabea2a7b70}}
+'''
+translate = '''
+2. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-34f22bf2f9374972}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-f48b6fd1a1becde9}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-59313fabea2a7b70}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-34f22bf2f9374972"
+type = "paragraph"
+origin = '''
+把打印机放在灯板上，左右居中，将两侧立柱向后靠紧限位块。
+'''
+translate = '''
+Center the printer on the panel and slide it back until both uprights touch the stops.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-f48b6fd1a1becde9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-position.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-position.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-314e4fceb28cfad0-59313fabea2a7b70"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-align.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-align.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48"
+type = "listItem"
+composite = true
+origin = '''
+3. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-c762e7a92c1a67a8}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-23446cf71bcc5704}}
+'''
+translate = '''
+3. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-c762e7a92c1a67a8}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-23446cf71bcc5704}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-c762e7a92c1a67a8"
+type = "paragraph"
+origin = '''
+从底部拧入随附的 3 颗自攻螺丝，固定灯板。
+'''
+translate = '''
+Secure the panel from below with the three supplied self-tapping screws.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-3d0c9ee5de071e48-23446cf71bcc5704"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-fasten.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-fasten.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8"
+type = "listItem"
+composite = true
+origin = '''
+4. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-cc102a820b098600}}
+'''
+translate = '''
+4. {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-cc102a820b098600}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-db7a57524f348d01"
+type = "paragraph"
+origin = '''
+将灯板线插入控制盒底部的接口。
+'''
+translate = '''
+Plug the panel cable into the bottom of the controller.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-58f6592668bbe169-642e5222f21b0346-2d8dba891e31fbe8-cc102a820b098600"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="a1-plus" label="A1 Plus">
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-c59266f3d2c16952}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="a1-plus" label="A1 Plus">
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-c59266f3d2c16952}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-c59266f3d2c16952"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-a1-plus-parts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-a1-plus-parts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834"
+type = "list"
+composite = true
+origin = '''
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f}}
+'''
+translate = '''
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61}}
+
+{{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a"
+type = "listItem"
+composite = true
+origin = '''
+1. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-9f1bc2c814b52255}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-3fbcc013d787f3a8}}
+'''
+translate = '''
+1. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-9f1bc2c814b52255}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-3fbcc013d787f3a8}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-9f1bc2c814b52255"
+type = "paragraph"
+origin = '''
+拆下打印机底部图示的 3 颗螺丝。
+'''
+translate = '''
+Remove the three screws shown on the underside of the printer.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-d8ed6bbaa043265a-3fbcc013d787f3a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-remove-screws.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0"
+type = "listItem"
+composite = true
+origin = '''
+2. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-34f22bf2f9374972}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-f48b6fd1a1becde9}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-59313fabea2a7b70}}
+'''
+translate = '''
+2. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-34f22bf2f9374972}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-f48b6fd1a1becde9}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-59313fabea2a7b70}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-34f22bf2f9374972"
+type = "paragraph"
+origin = '''
+把打印机放在灯板上，左右居中，将两侧立柱向后靠紧限位块。
+'''
+translate = '''
+Center the printer on the panel and slide it back until both uprights touch the stops.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-f48b6fd1a1becde9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-position.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-position.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-314e4fceb28cfad0-59313fabea2a7b70"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-align.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-align.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48"
+type = "listItem"
+composite = true
+origin = '''
+3. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-c762e7a92c1a67a8}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-23446cf71bcc5704}}
+'''
+translate = '''
+3. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-c762e7a92c1a67a8}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-23446cf71bcc5704}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-c762e7a92c1a67a8"
+type = "paragraph"
+origin = '''
+从底部拧入随附的 3 颗自攻螺丝，固定灯板。
+'''
+translate = '''
+Secure the panel from below with the three supplied self-tapping screws.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-3d0c9ee5de071e48-23446cf71bcc5704"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-fasten.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-fasten.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8"
+type = "listItem"
+composite = true
+origin = '''
+4. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-cc102a820b098600}}
+'''
+translate = '''
+4. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-cc102a820b098600}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-db7a57524f348d01"
+type = "paragraph"
+origin = '''
+将灯板线插入控制盒底部的接口。
+'''
+translate = '''
+Plug the panel cable into the bottom of the controller.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-2d8dba891e31fbe8-cc102a820b098600"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-panel-cable.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d"
+type = "listItem"
+composite = true
+origin = '''
+5. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-839fd280d63d3475}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-89207ac801a20069}}
+'''
+translate = '''
+5. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-839fd280d63d3475}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-89207ac801a20069}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-839fd280d63d3475"
+type = "paragraph"
+origin = '''
+撕下灯带背胶的离型膜，将灯带贴紧 X 轴下方，出线端朝右。
+'''
+translate = '''
+Peel off the backing and press the strip onto the underside of the X-axis beam with the cable exiting to the right.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-8aeca6d745bc105d-89207ac801a20069"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-strip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61"
+type = "listItem"
+composite = true
+origin = '''
+6. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-ece3787aa1b64d03}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-7e95d8aba4474bb2}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-d4ae61c1654824da}}
+'''
+translate = '''
+6. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-ece3787aa1b64d03}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-7e95d8aba4474bb2}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-d4ae61c1654824da}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-ece3787aa1b64d03"
+type = "paragraph"
+origin = '''
+在灯带末端和 X 轴框架背面各贴一个线扣，固定线材。
+'''
+translate = '''
+Secure the cable with one clip at the end of the strip and another behind the X-axis frame.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-7e95d8aba4474bb2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-c58eb77c960e4a61-d4ae61c1654824da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f"
+type = "listItem"
+composite = true
+origin = '''
+7. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-14d5bae71925e7b1}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-6865f9a5141835e5}}
+'''
+translate = '''
+7. {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-14d5bae71925e7b1}}
+
+    {{49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-6865f9a5141835e5}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-14d5bae71925e7b1"
+type = "paragraph"
+origin = '''
+将灯带插头接入控制盒后方的接口。
+'''
+translate = '''
+Connect the strip to the port on the back of the controller.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-23a7e3e67004593d-9258967dba028834-eb555665f3e29e6f-6865f9a5141835e5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-strip-port.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip-port.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="rgbw" label="A1 RGBW">
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-6406a3aee1ea8005}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="rgbw" label="A1 RGBW">
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-6406a3aee1ea8005}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-6406a3aee1ea8005"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-rgbw-parts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rgbw-parts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37"
+type = "list"
+composite = true
+origin = '''
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718}}
+
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c}}
+
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e}}
+'''
+translate = '''
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718}}
+
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c}}
+
+{{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718"
+type = "listItem"
+composite = true
+origin = '''
+1. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-839fd280d63d3475}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-89207ac801a20069}}
+'''
+translate = '''
+1. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-839fd280d63d3475}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-89207ac801a20069}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-839fd280d63d3475"
+type = "paragraph"
+origin = '''
+撕下灯带背胶的离型膜，将灯带贴紧 X 轴下方，出线端朝右。
+'''
+translate = '''
+Peel off the backing and press the strip onto the underside of the X-axis beam with the cable exiting to the right.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-292410cbbbbed718-89207ac801a20069"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-strip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-ece3787aa1b64d03}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-7e95d8aba4474bb2}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-d4ae61c1654824da}}
+'''
+translate = '''
+2. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-ece3787aa1b64d03}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-7e95d8aba4474bb2}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-d4ae61c1654824da}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-ece3787aa1b64d03"
+type = "paragraph"
+origin = '''
+在灯带末端和 X 轴框架背面各贴一个线扣，固定线材。
+'''
+translate = '''
+Secure the cable with one clip at the end of the strip and another behind the X-axis frame.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-7e95d8aba4474bb2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-35347d2e6bcade5c-d4ae61c1654824da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-rear-clip.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-14d5bae71925e7b1}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-6865f9a5141835e5}}
+'''
+translate = '''
+3. {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-14d5bae71925e7b1}}
+
+    {{49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-6865f9a5141835e5}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-14d5bae71925e7b1"
+type = "paragraph"
+origin = '''
+将灯带插头接入控制盒后方的接口。
+'''
+translate = '''
+Connect the strip to the port on the back of the controller.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-5063e86ad5b5eaab-ae5a18272e24df37-bbc6018a331d3d2e-6865f9a5141835e5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-strip-port.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-strip-port.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="mini" label="A1 mini">
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-2a5050ae7326207b}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="mini" label="A1 mini">
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-2a5050ae7326207b}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-2a5050ae7326207b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-parts.webp').default} width="80%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-parts.webp').default} width="80%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488"
+type = "list"
+composite = true
+origin = '''
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351}}
+'''
+translate = '''
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251}}
+
+{{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd"
+type = "listItem"
+composite = true
+origin = '''
+1. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-963e1c60f1012027}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-e8c9d6e32ca9a0b9}}
+'''
+translate = '''
+1. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-963e1c60f1012027}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-e8c9d6e32ca9a0b9}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-963e1c60f1012027"
+type = "paragraph"
+origin = '''
+拆下打印机底部图示的 4 颗螺丝。
+'''
+translate = '''
+Remove the four screws shown underneath the printer.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb01ade7fbe09bd-e8c9d6e32ca9a0b9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-remove-screws.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-remove-screws.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252"
+type = "listItem"
+composite = true
+origin = '''
+2. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-8abe2a4c7f95bd33}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-ff93e61d9a6b6887}}
+'''
+translate = '''
+2. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-8abe2a4c7f95bd33}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-ff93e61d9a6b6887}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-8abe2a4c7f95bd33"
+type = "paragraph"
+origin = '''
+把打印机放在灯板上，将灯板四边与机身对齐。
+'''
+translate = '''
+Place the printer on the panel and align all four edges with the printer base.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-47841593d8ae9252-ff93e61d9a6b6887"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-align.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-align.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251"
+type = "listItem"
+composite = true
+origin = '''
+3. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-865150eedf48c6ba}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-bc113af3b81ae900}}
+'''
+translate = '''
+3. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-865150eedf48c6ba}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-bc113af3b81ae900}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-865150eedf48c6ba"
+type = "paragraph"
+origin = '''
+从底部拧入随附的 4 颗 M3 $\times$ 18 自攻螺丝。
+'''
+translate = '''
+Install the four supplied M3 $\times$ 18 self-tapping screws from below.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-8eb679780b25c251-bc113af3b81ae900"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-fasten.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-fasten.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351"
+type = "listItem"
+composite = true
+origin = '''
+4. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-24a74ac50cd8dd7c}}
+'''
+translate = '''
+4. {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-db7a57524f348d01}}
+
+    {{49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-24a74ac50cd8dd7c}}
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-db7a57524f348d01"
+type = "paragraph"
+origin = '''
+将灯板线插入控制盒底部的接口。
+'''
+translate = '''
+Plug the panel cable into the bottom of the controller.
+'''
+
+[[block]]
+key = "49cf793d7d5781e3-ba0b73da575b0ed6-732ac172f8443488-0a47b9c294b15351-24a74ac50cd8dd7c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-panel-cable.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-panel-cable.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "a2211744a493d2fe"
+type = "heading"
+origin = '''
+### 固定控制盒并供电
+'''
+translate = '''
+### Mount and power the controller
+'''
+
+[[block]]
+key = "2bb011c47a730618"
+type = "paragraph"
+origin = '''
+先将接好线的控制盒放到合适位置，确认线缆不会妨碍打印机运动，再贴上磁吸片，吸附固定控制盒。下图依次为 A1 和 A1 mini。
+'''
+translate = '''
+Position the wired controller and check that the cables clear the moving parts. Attach the magnetic plate and secure the controller to it. The images show the A1 followed by the A1 mini.
+'''
+
+[[block]]
+key = "28036570ddbf9a62"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mount.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mount.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "4a1b542a61972f5c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-mount.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-mount.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "074fea43170cf522"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-aura-a1-power">
+
+    {{074fea43170cf522-7031509b15c3240f}}
+
+    {{074fea43170cf522-ede51a157c47636d}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-aura-a1-power">
+
+    {{074fea43170cf522-7031509b15c3240f}}
+
+    {{074fea43170cf522-ede51a157c47636d}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="printer" label="打印机供电" default>
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="printer" label="Printer" default>
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35"
+type = "list"
+composite = true
+origin = '''
+{{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178}}
+
+{{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268}}
+'''
+translate = '''
+{{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178}}
+
+{{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268}}
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178"
+type = "listItem"
+composite = true
+origin = '''
+1. {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-530f63ef02449514}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-9853fd754b4e15ee}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-a15ed0fd7ab0227d}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-933339a61e02d95f}}
+'''
+translate = '''
+1. {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-530f63ef02449514}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-9853fd754b4e15ee}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-a15ed0fd7ab0227d}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-933339a61e02d95f}}
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-530f63ef02449514"
+type = "paragraph"
+origin = '''
+对准卡扣，将电源线和转接线接好，再把 2 针插头插入控制盒背面的接口。
+'''
+translate = '''
+Align the latches and connect the power cable to the adapter. Plug the 2-pin connector into the back of the controller.
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-9853fd754b4e15ee"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-latch.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-latch.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-a15ed0fd7ab0227d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-adapter.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-adapter.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-46dfa7a18ce70178-933339a61e02d95f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-power-port.webp').default} width="55%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-power-port.webp').default} width="55%" />
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268"
+type = "listItem"
+composite = true
+origin = '''
+2. {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-93d2530556494097}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-1146af2a7fa91fef}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-b80976ad4bd1caf0}}
+'''
+translate = '''
+2. {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-93d2530556494097}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-1146af2a7fa91fef}}
+
+    {{074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-b80976ad4bd1caf0}}
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-93d2530556494097"
+type = "paragraph"
+origin = '''
+将转接线的 MX3.0 4 针插头接入打印机的空闲电源端口。A1 的端口位于背面，A1 mini 的端口位于侧面。
+'''
+translate = '''
+Connect the 4-pin MX3.0 plug to a free power port on the back of the A1 or the side of the A1 mini.
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-1146af2a7fa91fef"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-printer-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-printer-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "074fea43170cf522-7031509b15c3240f-09b7e6c64bf05e35-20d43f1305246268-b80976ad4bd1caf0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-mini-power.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-mini-power.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "074fea43170cf522-ede51a157c47636d"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="branch-plus" label="Panda Branch Plus">
+
+    {{074fea43170cf522-ede51a157c47636d-0b8a5b15b53e68fb}}
+
+    {{074fea43170cf522-ede51a157c47636d-b25d5f9733c3a64b}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="branch-plus" label="Panda Branch Plus">
+
+    {{074fea43170cf522-ede51a157c47636d-0b8a5b15b53e68fb}}
+
+    {{074fea43170cf522-ede51a157c47636d-b25d5f9733c3a64b}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "074fea43170cf522-ede51a157c47636d-0b8a5b15b53e68fb"
+type = "paragraph"
+origin = '''
+如打印机没有空闲端口，可将电源线的 MX3.0 2 针插头直接接到另购的 [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx)。
+'''
+translate = '''
+If the printer has no free port, connect the 2-pin MX3.0 plug directly to a [Panda Branch Plus](../panda-branch-plus/panda-branch-plus.mdx) (sold separately).
+'''
+
+[[block]]
+key = "074fea43170cf522-ede51a157c47636d-b25d5f9733c3a64b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-branch-plus.webp').default} width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-aura-a1/img/panda-aura-a1-branch-plus.webp').default} width="75%" />
+'''
+
+[[block]]
+key = "19cad420376b1602"
+type = "heading"
+origin = '''
+## 首次连接 {/* #first-connection */}
+'''
+translate = '''
+## First Connection {/* #first-connection */}
+'''
+
+[[block]]
+key = "4bb08773991a08db"
+type = "paragraph"
+origin = '''
+首次通电或恢复出厂设置后，蓝色跑马灯表示设备尚未绑定打印机。
+'''
+translate = '''
+After first power-up or a factory reset, a blue chasing light indicates that the controller is not bound to a printer.
+'''
+
+[[block]]
+key = "58e2bd025eb4529c"
+type = "heading"
+origin = '''
+### 连接 Wi-Fi {/* #wifi-connect */}
+'''
+translate = '''
+### Connect to Wi-Fi {/* #wifi-connect */}
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c"
+type = "list"
+composite = true
+origin = '''
+{{e945d4b8ed4ccf7c-c6603153e2059257}}
+
+{{e945d4b8ed4ccf7c-f63cc1aae0dc1819}}
+
+{{e945d4b8ed4ccf7c-77eb3716a4a635db}}
+'''
+translate = '''
+{{e945d4b8ed4ccf7c-c6603153e2059257}}
+
+{{e945d4b8ed4ccf7c-f63cc1aae0dc1819}}
+
+{{e945d4b8ed4ccf7c-77eb3716a4a635db}}
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-c6603153e2059257"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e945d4b8ed4ccf7c-c6603153e2059257-cf0a9147572e9c15}}
+
+    {{e945d4b8ed4ccf7c-c6603153e2059257-cf8f548ef6ac5566}}
+'''
+translate = '''
+1. {{e945d4b8ed4ccf7c-c6603153e2059257-cf0a9147572e9c15}}
+
+    {{e945d4b8ed4ccf7c-c6603153e2059257-cf8f548ef6ac5566}}
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-c6603153e2059257-cf0a9147572e9c15"
+type = "paragraph"
+origin = '''
+在手机或电脑上连接 `Panda_Aura_A1_XXXXXXXXXX` 热点。部分设备显示为 `Panda_Aura_XXXXXXXXXX`。默认密码为 `987654321`。若未自动打开 Web UI，请在浏览器中访问 `http://192.168.254.1`。
+'''
+translate = '''
+On your phone or computer, connect to `Panda_Aura_A1_XXXXXXXXXX`. Some devices use `Panda_Aura_XXXXXXXXXX`. The default password is `987654321`. If the web UI does not open automatically, go to `http://192.168.254.1` in a browser.
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-c6603153e2059257-cf8f548ef6ac5566"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-hotspot.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-hotspot.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-f63cc1aae0dc1819"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-12151ad54a043fc9}}
+
+    {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-65ce7f5cdd0c6059}}
+
+    {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-f42cd0f74fc5679c}}
+'''
+translate = '''
+2. {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-12151ad54a043fc9}}
+
+    {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-65ce7f5cdd0c6059}}
+
+    {{e945d4b8ed4ccf7c-f63cc1aae0dc1819-f42cd0f74fc5679c}}
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-f63cc1aae0dc1819-12151ad54a043fc9"
+type = "paragraph"
+origin = '''
+选择语言，点击下一步。扫描完成后，选择打印机所在的 2.4 GHz Wi-Fi 网络，输入密码并点击连接。
+'''
+translate = '''
+Select a language and click Next. When the scan finishes, select the same 2.4 GHz Wi-Fi network as the printer, enter the password, and click Connect.
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-f63cc1aae0dc1819-65ce7f5cdd0c6059"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-language.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-language.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-f63cc1aae0dc1819-f42cd0f74fc5679c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-wifi.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-wifi.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-77eb3716a4a635db"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e945d4b8ed4ccf7c-77eb3716a4a635db-bf861e57e47eb931}}
+
+    {{e945d4b8ed4ccf7c-77eb3716a4a635db-4d55a846f288cde5}}
+'''
+translate = '''
+3. {{e945d4b8ed4ccf7c-77eb3716a4a635db-bf861e57e47eb931}}
+
+    {{e945d4b8ed4ccf7c-77eb3716a4a635db-4d55a846f288cde5}}
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-77eb3716a4a635db-bf861e57e47eb931"
+type = "paragraph"
+origin = '''
+连接成功后，点击绑定打印机。若连接失败，请检查网络和密码后重试。
+'''
+translate = '''
+After connecting, select Bind Printer. If the connection fails, check the network and password and try again.
+'''
+
+[[block]]
+key = "e945d4b8ed4ccf7c-77eb3716a4a635db-4d55a846f288cde5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-wifi-connected.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-wifi-connected.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "0e7ac8c44b9480bb"
+type = "heading"
+origin = '''
+### 绑定打印机 {/* #printer-bind */}
+'''
+translate = '''
+### Bind the printer {/* #printer-bind */}
+'''
+
+[[block]]
+key = "96a113ecc8eca029"
+type = "list"
+composite = true
+origin = '''
+{{96a113ecc8eca029-be02220799c2b06b}}
+
+{{96a113ecc8eca029-21cec73f069df93a}}
+
+{{96a113ecc8eca029-f95cbbbad722b0c5}}
+'''
+translate = '''
+{{96a113ecc8eca029-be02220799c2b06b}}
+
+{{96a113ecc8eca029-21cec73f069df93a}}
+
+{{96a113ecc8eca029-f95cbbbad722b0c5}}
+'''
+
+[[block]]
+key = "96a113ecc8eca029-be02220799c2b06b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{96a113ecc8eca029-be02220799c2b06b-5c42bf8fc0f00d1e}}
+
+    {{96a113ecc8eca029-be02220799c2b06b-203b44f5e9528b08}}
+'''
+translate = '''
+1. {{96a113ecc8eca029-be02220799c2b06b-5c42bf8fc0f00d1e}}
+
+    {{96a113ecc8eca029-be02220799c2b06b-203b44f5e9528b08}}
+'''
+
+[[block]]
+key = "96a113ecc8eca029-be02220799c2b06b-5c42bf8fc0f00d1e"
+type = "paragraph"
+origin = '''
+在打印机页面点击扫描，选择同一局域网内的打印机，核对自动填入的序列号和 IP 地址。
+'''
+translate = '''
+On the Printer page, click Scan, select the printer on your local network, and verify the serial number and IP address.
+'''
+
+[[block]]
+key = "96a113ecc8eca029-be02220799c2b06b-203b44f5e9528b08"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-select-printer.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-select-printer.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "96a113ecc8eca029-21cec73f069df93a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{96a113ecc8eca029-21cec73f069df93a-7a8a75f933c223e1}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-e7145b4449301b10}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-e2a348b8a2ba7498}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-0ebc420f7e657d36}}
+'''
+translate = '''
+2. {{96a113ecc8eca029-21cec73f069df93a-7a8a75f933c223e1}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-e7145b4449301b10}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-e2a348b8a2ba7498}}
+
+    {{96a113ecc8eca029-21cec73f069df93a-0ebc420f7e657d36}}
+'''
+
+[[block]]
+key = "96a113ecc8eca029-21cec73f069df93a-7a8a75f933c223e1"
+type = "paragraph"
+origin = '''
+在打印机的网络或局域网设置中查看访问码。菜单位置因机型和固件版本而异。
+'''
+translate = '''
+Find the access code in the printer's network or LAN settings. Menu locations vary by model and firmware version.
+'''
+
+[[block]]
+key = "96a113ecc8eca029-21cec73f069df93a-e7145b4449301b10"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-printer-settings.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-printer-settings.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "96a113ecc8eca029-21cec73f069df93a-e2a348b8a2ba7498"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-printer-network.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-printer-network.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "96a113ecc8eca029-21cec73f069df93a-0ebc420f7e657d36"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-access-code.webp').default} width="65%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-access-code.webp').default} width="65%" />
+'''
+
+[[block]]
+key = "96a113ecc8eca029-f95cbbbad722b0c5"
+type = "listItem"
+composite = true
+origin = '''
+3. {{96a113ecc8eca029-f95cbbbad722b0c5-c95de6e594ac7ac3}}
+
+    {{96a113ecc8eca029-f95cbbbad722b0c5-78b4b8e052723233}}
+
+    {{96a113ecc8eca029-f95cbbbad722b0c5-1224516f0b581266}}
+'''
+translate = '''
+3. {{96a113ecc8eca029-f95cbbbad722b0c5-c95de6e594ac7ac3}}
+
+    {{96a113ecc8eca029-f95cbbbad722b0c5-78b4b8e052723233}}
+
+    {{96a113ecc8eca029-f95cbbbad722b0c5-1224516f0b581266}}
+'''
+
+[[block]]
+key = "96a113ecc8eca029-f95cbbbad722b0c5-c95de6e594ac7ac3"
+type = "paragraph"
+origin = '''
+在 Web UI 中输入访问码并点击绑定。
+'''
+translate = '''
+Enter the access code in the web UI and click Bind.
+'''
+
+[[block]]
+key = "96a113ecc8eca029-f95cbbbad722b0c5-78b4b8e052723233"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-bind.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-bind.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "96a113ecc8eca029-f95cbbbad722b0c5-1224516f0b581266"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-bound.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-bound.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "70f314bb71b07359"
+type = "heading"
+origin = '''
+### 再次访问 Web UI
+'''
+translate = '''
+### Reopen the web UI
+'''
+
+[[block]]
+key = "716aa10798eba965"
+type = "paragraph"
+origin = '''
+在 Wi-Fi 页面查看控制盒的 IP 地址和主机名。同一局域网内可用该 IP 地址或主机名加 `.local` 访问。更改主机名后，点击设置主机名。
+'''
+translate = '''
+Check the IP address and hostname on the Wi-Fi page. On the same network, enter the IP address or append `.local` to the hostname. After editing the hostname, click Set Hostname.
+'''
+
+[[block]]
+key = "fac2fade77b0d050"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-network.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-network.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "77ce3542cba48919"
+type = "paragraph"
+origin = '''
+在 AP 页面可开关热点，修改名称，密码和 IP 地址。如果热点和路由器使用同一网段导致绑定失败，请将热点改到不同网段。确认后控制盒会重启。
+'''
+translate = '''
+On the AP page you can turn the hotspot on or off and change its name, password, and IP address. If binding fails because the hotspot and router share a subnet, put the hotspot on a different subnet. The controller restarts after you confirm.
+'''
+
+[[block]]
+key = "29e61fda0e912183"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-ap.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-ap.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "a1f1843841007a09"
+type = "heading"
+origin = '''
+## 灯光和声音
+'''
+translate = '''
+## Lighting and sound
+'''
+
+[[block]]
+key = "acf5cd6cdc2d17b0"
+type = "paragraph"
+origin = '''
+可通过 Web UI 设置灯光和声音，也可通过 Home Assistant 控制灯效和设置场景联动。
+'''
+translate = '''
+Use the web UI to configure lighting and sound. You can also control lighting effects and set up automations in Home Assistant.
+'''
+
+[[block]]
+key = "3155d2183d88cdfa"
+type = "paragraph"
+origin = '''
+A1 Plus 和 A1 RGBW 的控制面板提供照明组件选项。A1 Plus 可分别选择灯板和灯带，独立设置灯效和颜色。
+'''
+translate = '''
+The A1 Plus and A1 RGBW control panels include a lighting component selector. On the A1 Plus, select the panel or strip to set its effects and colors independently.
+'''
+
+[[block]]
+key = "7b98c985e160c75e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-component.webp').default} width="48%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-component.webp').default} width="48%" />
+'''
+
+[[block]]
+key = "44d3cf518e0cc2b8"
+type = "paragraph"
+origin = '''
+打开 RGB 开关，选择灯效并调节亮度和速度。启用灯光跟随后，灯效随打印机照明一起开关。启用报错警告后，打印机报错时红色闪烁会覆盖当前灯效。
+'''
+translate = '''
+Turn on RGB, select an effect, and adjust brightness and speed. Enable light synchronization to switch the lights on and off with the printer light. With error alerts enabled, red flashing overrides the current effect when a printer error occurs.
+'''
+
+[[block]]
+key = "875b24b2350d941d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-controls.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-controls.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "ab9dd57b31a1df74"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-effects.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-effects.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "eceef12b6704857d"
+type = "paragraph"
+origin = '''
+高温警告模式可分别为安全和高温状态设置恒亮或闪烁。H2D 风格模式下，灯光随打印状态变化。
+'''
+translate = '''
+In high temperature warning mode, choose steady or flashing light separately for normal and high temperatures. In H2D style mode, lighting follows the print status.
+'''
+
+[[block]]
+key = "b86d7c2ea31e234c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-temperature.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-temperature.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "80f203da5dd7eb85"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-progress.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-progress.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "b01b8b724598df31"
+type = "paragraph"
+origin = '''
+如需自定义颜色，选择恒亮模式并点击颜色框。选择预设色块，或点击自定义色块打开取色盘，选好颜色后点击确认。
+'''
+translate = '''
+To customize a color, select Static and click the color field. Choose a preset or click a custom swatch to open the color picker. Select a color and confirm.
+'''
+
+[[block]]
+key = "43aa5455ce1f0053"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-presets.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-presets.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "b90f2e8f040d4563"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-picker.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-picker.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "c7536c76605428fc"
+type = "paragraph"
+origin = '''
+打开音效开关，选择音效并调节音量。开启预览模式后，选择模拟状态即可试听打印完成或报错等状态的提示音。
+'''
+translate = '''
+Turn on sound, choose an effect, and adjust the volume. In preview mode, select a simulated state to hear the alert for events such as print completion or a printer error.
+'''
+
+[[block]]
+key = "a61d09240fd496a8"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-sound.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-sound.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "41ec785cb45b7d18"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-preview.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-preview.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "e88d4ffe8742cba4"
+type = "heading"
+origin = '''
+## 固件更新与重置
+'''
+translate = '''
+## Firmware updates and reset
+'''
+
+[[block]]
+key = "b33600864ad6a0e6"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{b33600864ad6a0e6-c167af4bbdcd2d2f}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{b33600864ad6a0e6-c167af4bbdcd2d2f}}
+
+:::
+'''
+
+[[block]]
+key = "b33600864ad6a0e6-c167af4bbdcd2d2f"
+type = "paragraph"
+origin = '''
+请按型号选择固件。A1 Plus 和 A1 RGBW 共用 `panda_aura_a1_plus.bin`。下方 V1.0.0 目录仅提供 A1 和 A1 mini 的固件。请勿将这两个文件用于 Plus 或 RGBW。
+'''
+translate = '''
+Choose firmware for your model. A1 Plus and A1 RGBW share `panda_aura_a1_plus.bin`. The V1.0.0 folder below only provides firmware for A1 and A1 mini. Do not install either file on the Plus or RGBW.
+'''
+
+[[block]]
+key = "b6850a192f094e5b"
+type = "paragraph"
+origin = '''
+在[出厂固件 V1.0.0](https://github.com/bigtreetech/PandaAura/tree/master/Firmware/v1.0.0) 目录中，A1 使用 `panda_aura_a1_v1.0.0.bin`，A1 mini 使用 `panda_aura_a1mini_v1.0.0.bin`。打开对应文件后点击 Download raw file。
+'''
+translate = '''
+In the [V1.0.0 factory firmware folder](https://github.com/bigtreetech/PandaAura/tree/master/Firmware/v1.0.0), use `panda_aura_a1_v1.0.0.bin` for the A1 or `panda_aura_a1mini_v1.0.0.bin` for the A1 mini. Open the file and click Download raw file.
+'''
+
+[[block]]
+key = "b38d571e70ffaeff"
+type = "paragraph"
+origin = '''
+在设置页面按文件类型选择更新入口。
+'''
+translate = '''
+On the Settings page, choose the update option that matches the file type.
+'''
+
+[[block]]
+key = "7e8736cf40e7d113"
+type = "list"
+composite = true
+origin = '''
+{{7e8736cf40e7d113-c7e6663ff26f2e1e}}
+{{7e8736cf40e7d113-98a3de76496013f4}}
+'''
+translate = '''
+{{7e8736cf40e7d113-c7e6663ff26f2e1e}}
+{{7e8736cf40e7d113-98a3de76496013f4}}
+'''
+
+[[block]]
+key = "7e8736cf40e7d113-c7e6663ff26f2e1e"
+type = "listItem"
+composite = true
+origin = '''
+- {{7e8736cf40e7d113-c7e6663ff26f2e1e-f72090e55a7de393}}
+'''
+translate = '''
+- {{7e8736cf40e7d113-c7e6663ff26f2e1e-f72090e55a7de393}}
+'''
+
+[[block]]
+key = "7e8736cf40e7d113-c7e6663ff26f2e1e-f72090e55a7de393"
+type = "paragraph"
+origin = '''
+**固件更新** 选择与型号匹配的 `.bin` 文件，等待设备自动重启。
+'''
+translate = '''
+**Firmware update** Select the `.bin` file for your model and wait for the device to restart automatically.
+'''
+
+[[block]]
+key = "7e8736cf40e7d113-98a3de76496013f4"
+type = "listItem"
+composite = true
+origin = '''
+- {{7e8736cf40e7d113-98a3de76496013f4-222009a129f771ad}}
+'''
+translate = '''
+- {{7e8736cf40e7d113-98a3de76496013f4-222009a129f771ad}}
+'''
+
+[[block]]
+key = "7e8736cf40e7d113-98a3de76496013f4-222009a129f771ad"
+type = "paragraph"
+origin = '''
+**Sound IMG 更新** 如需更新音效资源，请先核对 Sound IMG 版本，再选择匹配的 `.img` 文件。V1.0.0 的音效文件为 [panda_aura_v1.0.0.img](https://github.com/bigtreetech/PandaAura/blob/master/Firmware/v1.0.0/panda_aura_v1.0.0.img)。
+'''
+translate = '''
+**Sound IMG update** To update the sound files, check the Sound IMG version and select the matching `.img` file. The V1.0.0 sound file is [panda_aura_v1.0.0.img](https://github.com/bigtreetech/PandaAura/blob/master/Firmware/v1.0.0/panda_aura_v1.0.0.img).
+'''
+
+[[block]]
+key = "7a55e0369166b913"
+type = "paragraph"
+origin = '''
+若手机弹出的配网页面无法上传文件，请在浏览器中打开 Web UI。
+'''
+translate = '''
+If the Wi-Fi sign-in window on your phone cannot upload files, open the web UI in a browser.
+'''
+
+[[block]]
+key = "b678de8f2e671c71"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-settings.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-settings.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "ba3d2cd7a7eaec20"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-aura-a1-update.webp').default} width="42%" />
+'''
+translate = '''
+<ImageView src={require('./img/panda-aura-a1-update.webp').default} width="42%" />
+'''
+
+[[block]]
+key = "405c54311f3901f0"
+type = "paragraph"
+origin = '''
+如需重置，在设置页面选择恢复出厂设置并确认，然后按[首次连接](#first-connection)重新配网和绑定打印机。
+'''
+translate = '''
+To reset the controller, select Factory Reset in Settings and confirm. Follow [First Connection](#first-connection) to reconnect and bind the printer.
+'''
+
+[[block]]
+key = "fb21342689f11866"
+type = "heading"
+origin = '''
+## 技术支持
+'''
+translate = '''
+## Technical support
+'''
+
+[[block]]
+key = "e1e39a601ca11c8b"
+type = "paragraph"
+origin = '''
+如需获取对应型号的固件或咨询安装问题，请联系 support01@bigtree-tech.com。功能建议可提交至 [bigtreetech/PandaAura](https://github.com/bigtreetech/PandaAura/issues)。
+'''
+translate = '''
+For firmware for your model or installation help, contact support01@bigtree-tech.com. Submit feature requests to [bigtreetech/PandaAura](https://github.com/bigtreetech/PandaAura/issues).
+'''
