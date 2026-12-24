@@ -1,0 +1,830 @@
+[metadata]
+
+[[block]]
+key = "158a21d31bc0ad84"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TFT35 SPI V2.1 接口与 CB1 系统配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TFT35 SPI V2.1 interfaces and CB1 setup
+---
+'''
+
+[[block]]
+key = "b52bd77eb2528e50"
+type = "heading"
+origin = '''
+# TFT35 SPI
+'''
+translate = '''
+# TFT35 SPI
+'''
+
+[[block]]
+key = "9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Profile
+'''
+
+[[block]]
+key = "8ef738feb23df3d8"
+type = "paragraph"
+origin = '''
+TFT35 SPI V2.1 是一款 3.5 英寸的 3D 打印机触摸显示屏。
+'''
+translate = '''
+TFT35 SPI V2.1 is a 3.5-inch touchscreen for 3D printers.
+'''
+
+[[block]]
+key = "d5ba3f750a338518"
+type = "heading"
+origin = '''
+## 功能亮点
+'''
+translate = '''
+## Features
+'''
+
+[[block]]
+key = "7cb5586fc3c10fba"
+type = "list"
+composite = true
+origin = '''
+{{7cb5586fc3c10fba-a4fe1beb46581ef1}}
+{{7cb5586fc3c10fba-48221c699bc53c3b}}
+'''
+translate = '''
+{{7cb5586fc3c10fba-a4fe1beb46581ef1}}
+{{7cb5586fc3c10fba-48221c699bc53c3b}}
+'''
+
+[[block]]
+key = "7cb5586fc3c10fba-a4fe1beb46581ef1"
+type = "listItem"
+composite = true
+origin = '''
+- {{7cb5586fc3c10fba-a4fe1beb46581ef1-0e438d6ea07fda95}}
+'''
+translate = '''
+- {{7cb5586fc3c10fba-a4fe1beb46581ef1-0e438d6ea07fda95}}
+'''
+
+[[block]]
+key = "7cb5586fc3c10fba-a4fe1beb46581ef1-0e438d6ea07fda95"
+type = "paragraph"
+origin = '''
+通过 SPI 传输显示数据，通过 I²C 传输触摸数据。
+'''
+translate = '''
+The display uses SPI for image data and I²C for touch input.
+'''
+
+[[block]]
+key = "7cb5586fc3c10fba-48221c699bc53c3b"
+type = "listItem"
+composite = true
+origin = '''
+- {{7cb5586fc3c10fba-48221c699bc53c3b-8a237bd42a0f577f}}
+'''
+translate = '''
+- {{7cb5586fc3c10fba-48221c699bc53c3b-8a237bd42a0f577f}}
+'''
+
+[[block]]
+key = "7cb5586fc3c10fba-48221c699bc53c3b-8a237bd42a0f577f"
+type = "paragraph"
+origin = '''
+可通过 FPC 排线或 XH2.54 端子连接主板。
+'''
+translate = '''
+Connect the display to the mainboard with an FPC cable or via the XH2.54 connector.
+'''
+
+[[block]]
+key = "20ac03f5e23f1bd8"
+type = "heading"
+origin = '''
+## 规格
+'''
+translate = '''
+## <span id="规格" style={{scrollMarginTop: "inherit"}} />Specifications
+'''
+
+[[block]]
+key = "3b6c09ab935213c9"
+type = "table"
+origin = '''
+| 参数 | TFT35 SPI |
+| --- | --- |
+| 外形尺寸 | $98 \times 56$ mm |
+| 安装尺寸 | $98 \times 56$ mm，详见[尺寸图](#尺寸) |
+| 输入电压 | 5 V DC |
+| 逻辑电压 | 3.3 V DC |
+| 屏幕尺寸 | 3.5 英寸 |
+| 分辨率 | $480 \times 320$ |
+| SPI 显示驱动芯片 | ILI9488 |
+| 触摸驱动芯片 | NS2009 |
+'''
+translate = '''
+| Parameter | TFT35 SPI |
+| --- | --- |
+| Overall dimensions | $98 \times 56$ mm |
+| Mounting dimensions | $98 \times 56$ mm. See the [drawing](#dimensions). |
+| Input voltage | 5 V DC |
+| Logic voltage | 3.3 V DC |
+| Screen size | 3.5 inches |
+| Resolution | $480 \times 320$ |
+| SPI display driver | ILI9488 |
+| Touch controller | NS2009 |
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## <span id="尺寸" style={{scrollMarginTop: "inherit"}} />Dimensions
+'''
+
+[[block]]
+key = "88ac8dbed2f6ab3e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-dimensions.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-dimensions.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## <span id="接口示意图" style={{scrollMarginTop: "inherit"}} />Interface Diagram
+'''
+
+[[block]]
+key = "44cdfc30ea8280d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-interface.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-interface.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "cfc3cb5a9447c340"
+type = "heading"
+origin = '''
+## 引脚定义 {/* #pinout */}
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "7880a1fc025be1c5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-pinout.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-pinout.webp').default} width="50%"/>
+'''
+
+[[block]]
+key = "bd4f70fdb5377533"
+type = "heading"
+origin = '''
+## 软件安装
+'''
+translate = '''
+## <span id="软件安装" style={{scrollMarginTop: "inherit"}} />Software Installation
+'''
+
+[[block]]
+key = "9a2f9865ccac09eb"
+type = "paragraph"
+origin = '''
+以下以 CB1 为例说明如何启用 TFT35 SPI。CB1 系统镜像 V2.2.0 及更早版本不支持该显示屏，请使用 V2.2.1 或更新版本。
+'''
+translate = '''
+The steps below use CB1 as an example. Use CB1 OS image V2.2.1 or later. V2.2.0 and earlier versions do not support TFT35 SPI.
+'''
+
+[[block]]
+key = "89a7f38ff1750827"
+type = "paragraph"
+origin = '''
+从 [CB1 发布页](https://github.com/bigtreetech/CB1/releases) 下载系统镜像并写入 SD 卡。
+'''
+translate = '''
+Download the OS image from the [CB1 releases page](https://github.com/bigtreetech/CB1/releases) and write it to the SD card.
+'''
+
+[[block]]
+key = "c6cdc195f4d817ff"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-cb1-release.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-cb1-release.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "1cf6ed992d6e64f5"
+type = "paragraph"
+origin = '''
+打开 SD 卡上名为 `BOOT` 的 FAT32 分区。根据镜像版本，在分区根目录打开相应文件。
+'''
+translate = '''
+Open the FAT32 partition labeled `BOOT` on the SD card. Open the file for your image version in the root of that partition.
+'''
+
+[[block]]
+key = "5d8e27dcc3ed21de"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-boot-partition.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-boot-partition.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0b63fb5c7e911ca3"
+type = "table"
+origin = '''
+| CB1 系统镜像 | 文件 | 启用屏幕 |
+| --- | --- | --- |
+| V2.2.1 | `BoardEnv.txt` | 使用 `overlays=tft35_spi25` 将 SPI 时钟降至 25 MHz，避免默认的 50 MHz 导致显示异常 |
+| V2.2.1 之后仍使用 `BoardEnv.txt` 的镜像 | `BoardEnv.txt` | 使用 `overlays=tft35_spi` |
+| V3.0.0 和 V3.1.0 | `armbianEnv.txt` | 使用 `overlays=tft35_spi` |
+'''
+translate = '''
+| CB1 OS image | File | How to enable the display |
+| --- | --- | --- |
+| V2.2.1 | `BoardEnv.txt` | Use `overlays=tft35_spi25` to reduce the SPI clock to 25 MHz and avoid display issues at the default 50 MHz. |
+| Images after V2.2.1 that still use `BoardEnv.txt` | `BoardEnv.txt` | Use `overlays=tft35_spi`. |
+| V3.0.0 and V3.1.0 | `armbianEnv.txt` | Use `overlays=tft35_spi`. |
+'''
+
+[[block]]
+key = "faed64e8b537ddf8"
+type = "paragraph"
+origin = '''
+如果配置行以 `#` 开头，删除行首的 `#`。只保留一行生效的 `overlays`。在 V3.1.0 中，将其中的 `hdmi` 替换为 `tft35_spi`，保留其他需要的选项，用空格分隔。保存后安全弹出系统卡，断电装回，再开机检查显示和触摸。
+'''
+translate = '''
+If the setting is commented out with `#`, remove the leading `#`. Keep only one active `overlays` line. On V3.1.0, replace `hdmi` with `tft35_spi` and keep the other options you need, separated by spaces. Save the file and safely eject the card. Reinsert it with the power off, then power on and check the display and touch input.
+'''
+
+[[block]]
+key = "84abf3243e889e5c"
+type = "paragraph"
+origin = '''
+下图以使用 `BoardEnv.txt` 的旧版镜像为例。
+'''
+translate = '''
+The example below shows an older image that uses `BoardEnv.txt`.
+'''
+
+[[block]]
+key = "a99e7f696ee59fc3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-boardenv.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-boardenv.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "2d1e0c74d29631e2"
+type = "heading"
+origin = '''
+## 旋转屏幕
+'''
+translate = '''
+## Rotate the display
+'''
+
+[[block]]
+key = "10bae10ae276a4c9"
+type = "paragraph"
+origin = '''
+如果画面与触摸方向不一致，先按版本检查旋转设置，保存并重启。方向正确但触点仍有偏移时，再考虑校准。
+'''
+translate = '''
+If the display and touch input have different orientations, check the rotation settings for your image first. Save and reboot. Calibrate only if the orientation is correct but touches are still offset.
+'''
+
+[[block]]
+key = "fd07b16941de55db"
+type = "list"
+composite = true
+origin = '''
+{{fd07b16941de55db-94b973bbc2e1b2e8}}
+
+{{fd07b16941de55db-c8bb086410589fdc}}
+{{fd07b16941de55db-c4926c4af0b2e1ab}}
+'''
+translate = '''
+{{fd07b16941de55db-94b973bbc2e1b2e8}}
+
+{{fd07b16941de55db-c8bb086410589fdc}}
+{{fd07b16941de55db-c4926c4af0b2e1ab}}
+'''
+
+[[block]]
+key = "fd07b16941de55db-94b973bbc2e1b2e8"
+type = "listItem"
+composite = true
+origin = '''
+- {{fd07b16941de55db-94b973bbc2e1b2e8-0dbf054f4176fdab}}
+
+    {{fd07b16941de55db-94b973bbc2e1b2e8-3213efa528cf6b38}}
+'''
+translate = '''
+- {{fd07b16941de55db-94b973bbc2e1b2e8-0dbf054f4176fdab}}
+
+    {{fd07b16941de55db-94b973bbc2e1b2e8-3213efa528cf6b38}}
+'''
+
+[[block]]
+key = "fd07b16941de55db-94b973bbc2e1b2e8-0dbf054f4176fdab"
+type = "paragraph"
+origin = '''
+[CB1 V3.1.0](https://github.com/bigtreetech/CB1/releases/tag/V3.1.0) 在 `armbianEnv.txt` 中找到 `#param_fbtft_spi_rotate=0`，删除行首的 `#`，将角度设为 `0`，`90`，`180` 或 `270`。触摸方向会同步调整。以下示例将屏幕旋转 90 度。
+'''
+translate = '''
+For [CB1 V3.1.0](https://github.com/bigtreetech/CB1/releases/tag/V3.1.0), find `#param_fbtft_spi_rotate=0` in `armbianEnv.txt`. Remove the leading `#` and set the angle to `0`, `90`, `180` or `270`. Touch input rotates with the display. This example rotates the screen 90 degrees.
+'''
+
+[[block]]
+key = "fd07b16941de55db-94b973bbc2e1b2e8-3213efa528cf6b38"
+type = "code"
+origin = '''
+```ini title="armbianEnv.txt"
+param_fbtft_spi_rotate=90
+```
+'''
+translate = '''
+```ini title="armbianEnv.txt"
+param_fbtft_spi_rotate=90
+```
+'''
+
+[[block]]
+key = "fd07b16941de55db-c8bb086410589fdc"
+type = "listItem"
+composite = true
+origin = '''
+- {{fd07b16941de55db-c8bb086410589fdc-2401e0336d0bf437}}
+'''
+translate = '''
+- {{fd07b16941de55db-c8bb086410589fdc-2401e0336d0bf437}}
+'''
+
+[[block]]
+key = "fd07b16941de55db-c8bb086410589fdc-2401e0336d0bf437"
+type = "paragraph"
+origin = '''
+CB1 V3.0.0 在 `armbianEnv.txt` 中设置 `param_tft35_spi_rotate`。在 `system.cfg` 中将 `ks_src` 设为 `"TFT35"`，按文件注释设置匹配的 `ks_angle`。
+'''
+translate = '''
+On CB1 V3.0.0, set `param_tft35_spi_rotate` in `armbianEnv.txt`. In `system.cfg`, set `ks_src` to `"TFT35"` and use the file comments to select the matching `ks_angle`.
+'''
+
+[[block]]
+key = "fd07b16941de55db-c4926c4af0b2e1ab"
+type = "listItem"
+composite = true
+origin = '''
+- {{fd07b16941de55db-c4926c4af0b2e1ab-8cfde0f8e8278b6f}}
+'''
+translate = '''
+- {{fd07b16941de55db-c4926c4af0b2e1ab-8cfde0f8e8278b6f}}
+'''
+
+[[block]]
+key = "fd07b16941de55db-c4926c4af0b2e1ab-8cfde0f8e8278b6f"
+type = "paragraph"
+origin = '''
+CB1 V2.3.4 在 `BoardEnv.txt` 中设置 `param_tft35_spi_rotate`。触摸方向未同步时，再按 `system.cfg` 的注释调整 `ks_angle`。
+'''
+translate = '''
+On CB1 V2.3.4, set `param_tft35_spi_rotate` in `BoardEnv.txt`. If touch input does not rotate with the display, adjust `ks_angle` as described in the comments in `system.cfg`.
+'''
+
+[[block]]
+key = "cb3050ac1c36a0fe"
+type = "heading"
+origin = '''
+## 校准触摸位置（X11）
+'''
+translate = '''
+## Calibrate touch input on X11
+'''
+
+[[block]]
+key = "9af3c3709725f3d4"
+type = "paragraph"
+origin = '''
+以下方法适用于使用 Xorg 和 libinput 的 TFT35 SPI 电阻屏。以单屏横向显示，分辨率为 $480 \times 320$，显示编号为 `:0` 为例。使用 Wayland 时，请勿套用下面的 Xorg 配置。
+'''
+translate = '''
+This method applies to the TFT35 SPI resistive touchscreen running Xorg with libinput. The example uses one landscape display at $480 \times 320$ with display number `:0`. Do not use these Xorg settings on Wayland.
+'''
+
+[[block]]
+key = "16311cca8afdb2eb"
+type = "heading"
+origin = '''
+### 读取触点坐标
+'''
+translate = '''
+### Record touch coordinates
+'''
+
+[[block]]
+key = "d56c9073ef3959f3"
+type = "list"
+composite = true
+origin = '''
+{{d56c9073ef3959f3-0537781e5ec0c8fc}}
+
+{{d56c9073ef3959f3-ceefdb07be5d67c3}}
+
+{{d56c9073ef3959f3-4e5bafbcb9f386fd}}
+'''
+translate = '''
+{{d56c9073ef3959f3-0537781e5ec0c8fc}}
+
+{{d56c9073ef3959f3-ceefdb07be5d67c3}}
+
+{{d56c9073ef3959f3-4e5bafbcb9f386fd}}
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-0537781e5ec0c8fc"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d56c9073ef3959f3-0537781e5ec0c8fc-16b94ad416eef8e3}}
+
+    {{d56c9073ef3959f3-0537781e5ec0c8fc-90ac0d8e9eb5cadb}}
+
+    {{d56c9073ef3959f3-0537781e5ec0c8fc-311c5d5955e5bf65}}
+'''
+translate = '''
+1. {{d56c9073ef3959f3-0537781e5ec0c8fc-16b94ad416eef8e3}}
+
+    {{d56c9073ef3959f3-0537781e5ec0c8fc-90ac0d8e9eb5cadb}}
+
+    {{d56c9073ef3959f3-0537781e5ec0c8fc-311c5d5955e5bf65}}
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-0537781e5ec0c8fc-16b94ad416eef8e3"
+type = "paragraph"
+origin = '''
+保持 KlipperScreen 或桌面运行，以启动该图形会话的用户登录终端。安装工具并列出触摸设备。
+'''
+translate = '''
+Leave KlipperScreen or the desktop running. Sign in to a terminal as the user who started the graphical session. Install the tools and list the touch devices.
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-0537781e5ec0c8fc-90ac0d8e9eb5cadb"
+type = "code"
+origin = '''
+```bash
+sudo apt update
+sudo apt install xinput xinput-calibrator
+DISPLAY=:0 xinput_calibrator --list
+```
+'''
+translate = '''
+```bash
+sudo apt update
+sudo apt install xinput xinput-calibrator
+DISPLAY=:0 xinput_calibrator --list
+```
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-0537781e5ec0c8fc-311c5d5955e5bf65"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-touch-id.webp').default} width="55%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-touch-id.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-ceefdb07be5d67c3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d56c9073ef3959f3-ceefdb07be5d67c3-ca40a29c27800c84}}
+
+    {{d56c9073ef3959f3-ceefdb07be5d67c3-aa673694fdf86e7d}}
+
+    {{d56c9073ef3959f3-ceefdb07be5d67c3-6bd12a86a1482e39}}
+'''
+translate = '''
+2. {{d56c9073ef3959f3-ceefdb07be5d67c3-ca40a29c27800c84}}
+
+    {{d56c9073ef3959f3-ceefdb07be5d67c3-aa673694fdf86e7d}}
+
+    {{d56c9073ef3959f3-ceefdb07be5d67c3-6bd12a86a1482e39}}
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-ceefdb07be5d67c3-ca40a29c27800c84"
+type = "paragraph"
+origin = '''
+找到对应的触摸设备，例如 `ns2009` 或 `TSC2007 Touchscreen`。将以下命令中的 `6` 换成实际 ID，记录 `libinput Calibration Matrix` 和 `Coordinate Transformation Matrix` 的原始值。
+'''
+translate = '''
+Find your touchscreen, for example `ns2009` or `TSC2007 Touchscreen`. Replace `6` in the command below with its actual ID. Record the original values of `libinput Calibration Matrix` and `Coordinate Transformation Matrix`.
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-ceefdb07be5d67c3-aa673694fdf86e7d"
+type = "code"
+origin = '''
+```bash
+DISPLAY=:0 xinput list-props 6
+```
+'''
+translate = '''
+```bash
+DISPLAY=:0 xinput list-props 6
+```
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-ceefdb07be5d67c3-6bd12a86a1482e39"
+type = "paragraph"
+origin = '''
+如果缺少任一属性，请先核对设备和驱动。以下计算要求屏幕未旋转，两个矩阵均为单位矩阵（`1 0 0 0 1 0 0 0 1`）。若已设置旋转或校准，先备份配置并恢复默认设置，避免重复校正。
+'''
+translate = '''
+If either property is missing, check the device and driver first. The calculation below assumes no screen rotation and the identity matrix (`1 0 0 0 1 0 0 0 1`) for both properties. If you already configured rotation or calibration, back up your settings and restore the defaults to avoid applying corrections twice.
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-4e5bafbcb9f386fd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d56c9073ef3959f3-4e5bafbcb9f386fd-7ada547fa6b31f8b}}
+
+    {{d56c9073ef3959f3-4e5bafbcb9f386fd-cf8785e34f0e630c}}
+
+    {{d56c9073ef3959f3-4e5bafbcb9f386fd-d228f446b7006544}}
+'''
+translate = '''
+3. {{d56c9073ef3959f3-4e5bafbcb9f386fd-7ada547fa6b31f8b}}
+
+    {{d56c9073ef3959f3-4e5bafbcb9f386fd-cf8785e34f0e630c}}
+
+    {{d56c9073ef3959f3-4e5bafbcb9f386fd-d228f446b7006544}}
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-4e5bafbcb9f386fd-7ada547fa6b31f8b"
+type = "paragraph"
+origin = '''
+启动校准，依次点击四个十字的中心。记下输出中 `click 0` 和 `click 3` 的 X 和 Y 坐标。
+'''
+translate = '''
+Start calibration and tap the center of each of the four crosses in order. Record the X and Y coordinates for `click 0` and `click 3` in the output.
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-4e5bafbcb9f386fd-cf8785e34f0e630c"
+type = "code"
+origin = '''
+```bash
+DISPLAY=:0 xinput_calibrator -v --device 6
+```
+'''
+translate = '''
+```bash
+DISPLAY=:0 xinput_calibrator -v --device 6
+```
+'''
+
+[[block]]
+key = "d56c9073ef3959f3-4e5bafbcb9f386fd-d228f446b7006544"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft35-spi-touch-points.webp').default} width="95%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT35-SPI/img/tft35-spi-touch-points.webp').default} width="95%"/>
+'''
+
+[[block]]
+key = "eb51714aba276951"
+type = "heading"
+origin = '''
+### 计算并测试校准矩阵
+'''
+translate = '''
+### Calculate and test the calibration matrix
+'''
+
+[[block]]
+key = "0a4afbe89a0e51c8"
+type = "paragraph"
+origin = '''
+不要直接使用 `xinput_calibrator` 输出的 `MinX` 等参数。将下例中的四个数字依次替换为实测的 X0，Y0，X3 和 Y3。此计算适用于十字中心距屏幕边缘为对应边长 1/8 的校准界面。
+'''
+translate = '''
+Do not use the `MinX` and other values from `xinput_calibrator` directly. Replace the four numbers below with your measured X0, Y0, X3 and Y3, in that order. This calculation assumes the crosses are inset by 1/8 of the screen width and height from their respective edges.
+'''
+
+[[block]]
+key = "ddc1a8f409a53d82"
+type = "code"
+origin = '''
+```bash
+python3 - 61 35 417 281 <<'PY'
+import sys
+x0, y0, x3, y3 = map(float, sys.argv[1:])
+if not (0 <= x0 < x3 < 480 and 0 <= y0 < y3 < 320):
+    sys.exit("Check the display orientation and touch coordinates.")
+a = 360 / (x3 - x0)
+e = 240 / (y3 - y0)
+c = (60 - a * x0) / 480
+f = (40 - e * y0) / 320
+print(f"{a:.6f} 0 {c:.6f} 0 {e:.6f} {f:.6f} 0 0 1")
+PY
+```
+'''
+translate = '''
+```bash
+python3 - 61 35 417 281 <<'PY'
+import sys
+x0, y0, x3, y3 = map(float, sys.argv[1:])
+if not (0 <= x0 < x3 < 480 and 0 <= y0 < y3 < 320):
+    sys.exit("Check the display orientation and touch coordinates.")
+a = 360 / (x3 - x0)
+e = 240 / (y3 - y0)
+c = (60 - a * x0) / 480
+f = (40 - e * y0) / 320
+print(f"{a:.6f} 0 {c:.6f} 0 {e:.6f} {f:.6f} 0 0 1")
+PY
+```
+'''
+
+[[block]]
+key = "89ea282446ce5206"
+type = "paragraph"
+origin = '''
+将下面的设备 ID 和后面九个数值换成自己的结果。此命令只修改当前会话。
+'''
+translate = '''
+Replace the device ID and the nine numbers after the property name with your own values. This command affects only the current session.
+'''
+
+[[block]]
+key = "f6ba6bc1cf480386"
+type = "code"
+origin = '''
+```bash
+DISPLAY=:0 xinput set-prop 6 "libinput Calibration Matrix" 1.011236 0 -0.003511 0 0.975610 0.018293 0 0 1
+```
+'''
+translate = '''
+```bash
+DISPLAY=:0 xinput set-prop 6 "libinput Calibration Matrix" 1.011236 0 -0.003511 0 0.975610 0.018293 0 0 1
+```
+'''
+
+[[block]]
+key = "690781882ee4e65e"
+type = "paragraph"
+origin = '''
+测试屏幕中心和四角。如果偏移变大，执行以下命令恢复单位矩阵，重新核对方向和坐标。
+'''
+translate = '''
+Test the center and all four corners of the screen. If the offset increases, restore the identity matrix with the following command and check the orientation and coordinates again.
+'''
+
+[[block]]
+key = "f31462032d72845e"
+type = "code"
+origin = '''
+```bash
+DISPLAY=:0 xinput set-prop 6 "libinput Calibration Matrix" 1 0 0 0 1 0 0 0 1
+```
+'''
+translate = '''
+```bash
+DISPLAY=:0 xinput set-prop 6 "libinput Calibration Matrix" 1 0 0 0 1 0 0 0 1
+```
+'''
+
+[[block]]
+key = "5642f17dc55fe53a"
+type = "heading"
+origin = '''
+### 保存或撤销校准
+'''
+translate = '''
+### Save or undo the calibration
+'''
+
+[[block]]
+key = "4a9f625639e345bd"
+type = "paragraph"
+origin = '''
+临时测试准确后，创建仅匹配该触摸屏的配置文件。如果同名文件已存在，请先备份。
+'''
+translate = '''
+Once the temporary settings work, create a configuration file that matches only this touchscreen. Back up any existing file with the same name first.
+'''
+
+[[block]]
+key = "99e7fee2eb2e375c"
+type = "code"
+origin = '''
+```bash
+sudo mkdir -p /etc/X11/xorg.conf.d
+sudo nano /etc/X11/xorg.conf.d/99-tft35-spi.conf
+```
+'''
+translate = '''
+```bash
+sudo mkdir -p /etc/X11/xorg.conf.d
+sudo nano /etc/X11/xorg.conf.d/99-tft35-spi.conf
+```
+'''
+
+[[block]]
+key = "0f78742172db0862"
+type = "paragraph"
+origin = '''
+将 `MatchProduct` 替换为实际设备名称，将 `CalibrationMatrix` 替换为测试通过的九个数值。
+'''
+translate = '''
+Set `MatchProduct` to the actual device name and `CalibrationMatrix` to the nine values you tested.
+'''
+
+[[block]]
+key = "ef237e581d0617e8"
+type = "code"
+origin = '''
+```text title="99-tft35-spi.conf"
+Section "InputClass"
+    Identifier "TFT35 SPI"
+    MatchProduct "TSC2007 Touchscreen"
+    MatchIsTouchscreen "on"
+    Option "CalibrationMatrix" "1.011236 0 -0.003511 0 0.975610 0.018293 0 0 1"
+EndSection
+```
+'''
+translate = '''
+```text title="99-tft35-spi.conf"
+Section "InputClass"
+    Identifier "TFT35 SPI"
+    MatchProduct "TSC2007 Touchscreen"
+    MatchIsTouchscreen "on"
+    Option "CalibrationMatrix" "1.011236 0 -0.003511 0 0.975610 0.018293 0 0 1"
+EndSection
+```
+'''
+
+[[block]]
+key = "7608634ce2e0c4cf"
+type = "paragraph"
+origin = '''
+保存后在打印机空闲时重启系统。重新查询设备 ID，用 `xinput list-props` 检查矩阵并测试触摸。要撤销校准，通过 SSH 将新增文件的后缀改为 `.disabled` 或恢复备份，然后重启。
+'''
+translate = '''
+Save the file and reboot when the printer is idle. Look up the device ID again, check the matrix with `xinput list-props` and test the touchscreen. To undo the calibration, connect over SSH and change the new file's extension to `.disabled` or restore your backup, then reboot.
+'''

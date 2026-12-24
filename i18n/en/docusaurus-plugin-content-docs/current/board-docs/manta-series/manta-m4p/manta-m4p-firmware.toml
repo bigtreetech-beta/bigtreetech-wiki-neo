@@ -37,86 +37,113 @@ translate = '''
 '''
 
 [[block]]
-key = "28a7270acaaeecc4"
+key = "24bce905230215c5"
 type = "list"
 composite = true
 origin = '''
-{{28a7270acaaeecc4-77c0cd52891965ee}}
-{{28a7270acaaeecc4-eb3d75bb783cd393}}
+{{24bce905230215c5-3f8a94b836fc89a8}}
+{{24bce905230215c5-1b0979ea72682c5b}}
+{{24bce905230215c5-717e1b41290194d9}}
 '''
 translate = '''
-{{28a7270acaaeecc4-77c0cd52891965ee}}
-{{28a7270acaaeecc4-eb3d75bb783cd393}}
+{{24bce905230215c5-3f8a94b836fc89a8}}
+{{24bce905230215c5-1b0979ea72682c5b}}
+{{24bce905230215c5-717e1b41290194d9}}
 '''
 
 [[block]]
-key = "28a7270acaaeecc4-77c0cd52891965ee"
+key = "24bce905230215c5-3f8a94b836fc89a8"
 type = "listItem"
 composite = true
 origin = '''
-1. {{28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08}}
+1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 translate = '''
-1. {{28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08}}
+1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 
 [[block]]
-key = "28a7270acaaeecc4-77c0cd52891965ee-0289399fdf840a08"
+key = "24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1"
 type = "paragraph"
 origin = '''
-安装核心板，按型号写入系统。请参阅 [Raspberry Pi CM4 / CM5 系统写入](../manta-core-image-rpi.md) 或 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md)。
+断电安装核心板。使用 CM4 时，按 [CM4 系统写入与外设配置](../manta-core-image-rpi.md) 写入系统并启用 SSH。使用 CB1 时，按 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md) 操作。
 '''
 translate = '''
-Install the compute module and follow the imaging instructions for your model. See [Raspberry Pi CM4 / CM5 imaging](../manta-core-image-rpi.md) or [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
+Turn off the power before installing the compute module. For a CM4, follow [CM4 imaging and peripheral setup](../manta-core-image-rpi.md) to write the image and enable SSH. For a CB1, follow [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 '''
 
 [[block]]
-key = "28a7270acaaeecc4-eb3d75bb783cd393"
+key = "24bce905230215c5-1b0979ea72682c5b"
 type = "listItem"
 composite = true
 origin = '''
-2. {{28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa}}
+2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 translate = '''
-2. {{28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa}}
+2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 
 [[block]]
-key = "28a7270acaaeecc4-eb3d75bb783cd393-399348c0e7d01afa"
+key = "24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684"
 type = "paragraph"
 origin = '''
-在上位机安装 Klipper，查看主板上的 MCU 丝印，按芯片型号选择固件。
+通过 SSH 登录上位机。若系统未预装所需组件，可参考 [Klipper 安装指南](https://www.klipper3d.org/Installation.html)，用 [KIAUH](https://github.com/dw-0/kiauh) 的 `Install` 菜单依次安装 Klipper，Moonraker 和一个网页界面（Mainsail 或 Fluidd）。单台打印机只需一个 Klipper 实例和一个 Moonraker 实例。跳过已安装的组件。
 '''
 translate = '''
-Install Klipper on the host and check the MCU marking on the board.
+Connect to the host over SSH. If any components are missing, see the [Klipper installation guide](https://www.klipper3d.org/Installation.html). In the [KIAUH](https://github.com/dw-0/kiauh) `Install` menu, install Klipper, then Moonraker, then one web interface (Mainsail or Fluidd). For one printer, install one instance each of Klipper and Moonraker. Skip any components already installed.
 '''
 
 [[block]]
-key = "7c6b77e36672c6c4"
+key = "24bce905230215c5-717e1b41290194d9"
+type = "listItem"
+composite = true
+origin = '''
+3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
+
+    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+'''
+translate = '''
+3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
+
+    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+'''
+
+[[block]]
+key = "24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56"
+type = "paragraph"
+origin = '''
+查看主板上的 MCU 丝印，按芯片型号选择固件。
+'''
+translate = '''
+Check the marking on the mainboard MCU and select the firmware for that chip.
+'''
+
+[[block]]
+key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4"
 type = "list"
 composite = true
 origin = '''
-{{7c6b77e36672c6c4-07982e4908242a8b}}
-{{7c6b77e36672c6c4-c1ff6816c5d4bcba}}
+{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
+{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
 '''
 translate = '''
-{{7c6b77e36672c6c4-07982e4908242a8b}}
-{{7c6b77e36672c6c4-c1ff6816c5d4bcba}}
+{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
+{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
 '''
 
 [[block]]
-key = "7c6b77e36672c6c4-07982e4908242a8b"
+key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b"
 type = "listItem"
 composite = true
 origin = '''
-- {{7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
+- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
 '''
 translate = '''
-- {{7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
+- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
 '''
 
 [[block]]
-key = "7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2"
+key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2"
 type = "paragraph"
 origin = '''
 **STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
@@ -126,18 +153,18 @@ translate = '''
 '''
 
 [[block]]
-key = "7c6b77e36672c6c4-c1ff6816c5d4bcba"
+key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba"
 type = "listItem"
 composite = true
 origin = '''
-- {{7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
+- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
 '''
 translate = '''
-- {{7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
+- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
 '''
 
 [[block]]
-key = "7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798"
+key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798"
 type = "paragraph"
 origin = '''
 **STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
@@ -211,33 +238,181 @@ translate = '''
 '''
 
 [[block]]
-key = "f3f7811efd262816"
-type = "paragraph"
+key = "ac0fdf684f3dea80"
+type = "list"
+composite = true
 origin = '''
-先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+{{ac0fdf684f3dea80-8ff1581279013e92}}
+{{ac0fdf684f3dea80-f8e7d1254bbca78e}}
+{{ac0fdf684f3dea80-0fef71e4c42762c4}}
+{{ac0fdf684f3dea80-7a295a3ff3816769}}
+
+{{ac0fdf684f3dea80-82e6f20c03231919}}
 '''
 translate = '''
-Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+{{ac0fdf684f3dea80-8ff1581279013e92}}
+{{ac0fdf684f3dea80-f8e7d1254bbca78e}}
+{{ac0fdf684f3dea80-0fef71e4c42762c4}}
+{{ac0fdf684f3dea80-7a295a3ff3816769}}
+
+{{ac0fdf684f3dea80-82e6f20c03231919}}
 '''
 
 [[block]]
-key = "7fd542b8a19381ed"
-type = "paragraph"
+key = "ac0fdf684f3dea80-8ff1581279013e92"
+type = "listItem"
+composite = true
 origin = '''
-[generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
+1. {{ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610}}
 '''
 translate = '''
-[generic-bigtreetech-manta-m4p.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)
+1. {{ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610}}
 '''
 
 [[block]]
-key = "572bb62cfbee4155"
+key = "ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610"
 type = "paragraph"
 origin = '''
-[generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
+在浏览器中打开上位机的 Mainsail 或 Fluidd 界面，进入配置文件列表。已有 `printer.cfg` 时，先下载备份。
 '''
 translate = '''
-[generic-bigtreetech-manta-m4p-voron0.cfg](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)
+Open Mainsail or Fluidd in a browser and go to the configuration files. If you already have a `printer.cfg`, download a backup first.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-f8e7d1254bbca78e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
+
+    {{ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809}}
+'''
+translate = '''
+2. {{ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
+
+    {{ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809}}
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce"
+type = "paragraph"
+origin = '''
+首次配置时，下载[通用配置](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)或 [Voron 0 配置](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)，上传到配置目录并命名为 `printer.cfg`。已有可用配置时，只合并所需设置。
+'''
+translate = '''
+For a new installation, download the [generic configuration](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg) or the [Voron 0 configuration](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg). Upload it to the configuration directory and name it `printer.cfg`. If you already have a working configuration, merge only the settings you need.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809"
+type = "paragraph"
+origin = '''
+如果原配置中有 `[include mainsail.cfg]` 或 `[include fluidd.cfg]`，请在新配置中保留对应的引用，并确认引用的文件仍在配置目录中。
+'''
+translate = '''
+If the original configuration includes `[include mainsail.cfg]` or `[include fluidd.cfg]`, keep that line in the new configuration and check that the referenced file is still in the configuration directory.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-0fef71e4c42762c4"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb}}
+'''
+translate = '''
+3. {{ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb}}
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb"
+type = "paragraph"
+origin = '''
+将上一步查到的 USB 路径填入 `[mcu]` 的 `serial:`。按实际接线核对引脚，设置各轴行程和温度传感器类型。
+'''
+translate = '''
+Set `serial:` in `[mcu]` to the USB path you found above. Check the pins against your wiring and set the axis travel limits and temperature sensor types for your printer.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-7a295a3ff3816769"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54}}
+
+    {{ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948}}
+
+    {{ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679}}
+'''
+translate = '''
+4. {{ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54}}
+
+    {{ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948}}
+
+    {{ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679}}
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54"
+type = "paragraph"
+origin = '''
+使用 Voron 0 配置时，还需补齐下表中的四项。删除所用参数行开头的 `#`。每个电机只启用一行 `run_current`，按电机型号设置运行电流有效值（A RMS）。
+'''
+translate = '''
+If you use the Voron 0 configuration, complete the four settings below. Remove the leading `#` from each line you use. Enable only one `run_current` line per motor and set the RMS current in amps for that motor model.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948"
+type = "table"
+origin = '''
+| 配置段 | 参数 | 对应硬件 |
+| --- | --- | --- |
+| `[tmc2209 stepper_z]` | `run_current` | Z 轴电机 |
+| `[tmc2209 extruder]` | `run_current` | 挤出机电机 |
+| `[extruder]` | `sensor_type` | 热端温度传感器型号 |
+| `[heater_bed]` | `sensor_type` | 热床温度传感器型号 |
+'''
+translate = '''
+| Section | Setting | Hardware |
+| --- | --- | --- |
+| `[tmc2209 stepper_z]` | `run_current` | Z-axis motor |
+| `[tmc2209 extruder]` | `run_current` | Extruder motor |
+| `[extruder]` | `sensor_type` | Hotend temperature sensor model |
+| `[heater_bed]` | `sensor_type` | Bed temperature sensor model |
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679"
+type = "paragraph"
+origin = '''
+按挤出机电机的步距角检查 `[extruder]` 中的 `full_steps_per_rotation`。1.8 度电机使用默认值 `200`，可保留注释。0.9 度电机需删除该行开头的 `#`，并改为 `full_steps_per_rotation: 400`。
+'''
+translate = '''
+Check `full_steps_per_rotation` in `[extruder]` against the step angle of the extruder motor. For a 1.8-degree motor, you can leave the line commented out to use the default of `200`. For a 0.9-degree motor, remove the leading `#` and change the line to `full_steps_per_rotation: 400`.
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-82e6f20c03231919"
+type = "listItem"
+composite = true
+origin = '''
+5. {{ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05}}
+'''
+translate = '''
+5. {{ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05}}
+'''
+
+[[block]]
+key = "ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05"
+type = "paragraph"
+origin = '''
+保存后执行 `RESTART`。确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+'''
+translate = '''
+Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
 '''
 
 [[block]]

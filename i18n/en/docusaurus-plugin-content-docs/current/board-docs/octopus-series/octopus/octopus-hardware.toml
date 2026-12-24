@@ -390,6 +390,74 @@ translate = '''
 '''
 
 [[block]]
+key = "9d3b276470a6cc83"
+type = "heading"
+origin = '''
+### 独立驱动细分表
+'''
+translate = '''
+### Standalone driver microstepping table
+'''
+
+[[block]]
+key = "08bdfe6cfdaaccc9"
+type = "paragraph"
+origin = '''
+仅在 STEP/DIR 独立模式下使用下表。先关闭主板和电机电源，断开 USB 供电。对照上方 STEP/DIR 图，按丝印读取三列跳线，`H` 表示将中间引脚接到 3.3 V，`L` 表示接到 0 V。不要将 3.3 V 与 0 V 短接。
+'''
+translate = '''
+Use this table only for standalone STEP/DIR drivers. Switch off the board and motor supplies and disconnect USB power. Read the three jumper columns in the order shown in the STEP/DIR diagram above. For `H`, connect the center pin to 3.3 V. For `L`, connect it to 0 V. Never short 3.3 V to 0 V.
+'''
+
+[[block]]
+key = "c231b050031eb5c0"
+type = "table"
+origin = '''
+| MS3/2 | MS2/1 | MS1/0 | A4988 | DRV8825 | LV8729 | BIGTREETECH ST820 V1.0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| L | L | L | 整步 | 整步 | 整步 | 整步 |
+| L | L | H | 1/2 | 1/2 | 1/2 | 1/2 |
+| L | H | L | 1/4 | 1/4 | 1/4 | 1/4 |
+| L | H | H | 1/8 | 1/8 | 1/8 | 1/8 |
+| H | L | L | — | 1/16 | 1/16 | 1/16 |
+| H | L | H | — | 1/32 | 1/32 | 1/32 |
+| H | H | L | — | 1/32 | 1/64 | 1/128 |
+| H | H | H | 1/16 | 1/32 | 1/128 | 1/256 |
+'''
+translate = '''
+| MS3/2 | MS2/1 | MS1/0 | A4988 | DRV8825 | LV8729 | BIGTREETECH ST820 V1.0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| L | L | L | Full step | Full step | Full step | Full step |
+| L | L | H | 1/2 | 1/2 | 1/2 | 1/2 |
+| L | H | L | 1/4 | 1/4 | 1/4 | 1/4 |
+| L | H | H | 1/8 | 1/8 | 1/8 | 1/8 |
+| H | L | L | — | 1/16 | 1/16 | 1/16 |
+| H | L | H | — | 1/32 | 1/32 | 1/32 |
+| H | H | L | — | 1/32 | 1/64 | 1/128 |
+| H | H | H | 1/16 | 1/32 | 1/128 | 1/256 |
+'''
+
+[[block]]
+key = "9fb01f6b1acd859f"
+type = "paragraph"
+origin = '''
+表中 `—` 表示驱动芯片的数据手册未列出该组合。驱动模块的引脚名称可能不同，先对照模块引脚图确认顺序。例如，A4988 使用 1/16 细分时三列均接高电平，在 Klipper 对应电机的配置段中设置 `microsteps: 16`。
+'''
+translate = '''
+A dash (`—`) marks a combination that the chip datasheet does not list. Pin labels vary by module, so check the order against the module pinout. For example, to use an A4988 at 1/16 microstepping, set all three columns high and set `microsteps: 16` in the corresponding motor section in Klipper.
+'''
+
+[[block]]
+key = "23b8dff9b050b896"
+type = "paragraph"
+origin = '''
+细分跳线不设置电流。调节电流前，请核对[驱动模块资料](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver)中的采样电阻和参考电压公式。
+'''
+translate = '''
+Microstep jumpers do not set the motor current. Before adjusting the current, check the sense resistor and reference voltage formula in the [driver module documentation](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver).
+'''
+
+[[block]]
 key = "00cb30c4121be4fa"
 type = "heading"
 origin = '''

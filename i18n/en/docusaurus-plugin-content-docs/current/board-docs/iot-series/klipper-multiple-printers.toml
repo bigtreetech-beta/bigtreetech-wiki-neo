@@ -1,0 +1,743 @@
+[metadata]
+
+[[block]]
+key = "392407b6a1a9e125"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 20
+description: 使用 KIAUH 在一台 CB1 上安装多个 Klipper 和 Moonraker 实例，并为每台打印机分配独立的端口和配置文件。
+---
+'''
+translate = '''
+---
+sidebar_position: 20
+description: Use KIAUH to install multiple Klipper and Moonraker instances on a CB1 and assign each printer its own port and configuration directory.
+---
+'''
+
+[[block]]
+key = "efb20364955a36fd"
+type = "heading"
+origin = '''
+# 用一台上位机控制多台打印机
+'''
+translate = '''
+# Control multiple printers from one host
+'''
+
+[[block]]
+key = "a3275b0339e4c8a6"
+type = "paragraph"
+origin = '''
+以一台 CB1 通过 USB 连接两台打印机为例。每台打印机使用独立的 Klipper 实例，Moonraker 端口和配置目录。两台打印机共用 CB1 的 IP 地址和一个 Mainsail 或 Fluidd 界面。
+'''
+translate = '''
+This example connects two printers to a single CB1 over USB. Each printer has its own Klipper instance, Moonraker port and configuration directory. Both printers share the CB1 IP address and one Mainsail or Fluidd interface.
+'''
+
+[[block]]
+key = "3c3add49fd43be5e"
+type = "heading"
+origin = '''
+## 准备上位机
+'''
+translate = '''
+## Prepare the host
+'''
+
+[[block]]
+key = "74e7f4162faf3679"
+type = "list"
+composite = true
+origin = '''
+{{74e7f4162faf3679-b0bbd73ce3180de3}}
+{{74e7f4162faf3679-a328819c6cc1fe19}}
+{{74e7f4162faf3679-c3355131de887abf}}
+'''
+translate = '''
+{{74e7f4162faf3679-b0bbd73ce3180de3}}
+{{74e7f4162faf3679-a328819c6cc1fe19}}
+{{74e7f4162faf3679-c3355131de887abf}}
+'''
+
+[[block]]
+key = "74e7f4162faf3679-b0bbd73ce3180de3"
+type = "listItem"
+composite = true
+origin = '''
+- {{74e7f4162faf3679-b0bbd73ce3180de3-bc0e4419a526b391}}
+'''
+translate = '''
+- {{74e7f4162faf3679-b0bbd73ce3180de3-bc0e4419a526b391}}
+'''
+
+[[block]]
+key = "74e7f4162faf3679-b0bbd73ce3180de3-bc0e4419a526b391"
+type = "paragraph"
+origin = '''
+全新安装时，按 [CB1 软件配置](/board-docs/iot-series/iot-cb1/iot-cb1-firmware.md) 写入 minimal 镜像，连接网络并通过 SSH 登录普通用户账号。
+'''
+translate = '''
+For a fresh installation, follow [CB1 software setup](/board-docs/iot-series/iot-cb1/iot-cb1-firmware.md) to write the minimal image, connect to the network and sign in over SSH with a regular user account.
+'''
+
+[[block]]
+key = "74e7f4162faf3679-a328819c6cc1fe19"
+type = "listItem"
+composite = true
+origin = '''
+- {{74e7f4162faf3679-a328819c6cc1fe19-2777dc044e904624}}
+'''
+translate = '''
+- {{74e7f4162faf3679-a328819c6cc1fe19-2777dc044e904624}}
+'''
+
+[[block]]
+key = "74e7f4162faf3679-a328819c6cc1fe19-2777dc044e904624"
+type = "paragraph"
+origin = '''
+已有可用的 Klipper 系统时，先备份各台打印机的配置和宏。保留已有实例，只添加缺少的实例。不要重新写入系统卡。
+'''
+translate = '''
+If Klipper is already working, back up each printer's configuration and macros. Keep existing instances and add only the ones you need. Do not overwrite the system card.
+'''
+
+[[block]]
+key = "74e7f4162faf3679-c3355131de887abf"
+type = "listItem"
+composite = true
+origin = '''
+- {{74e7f4162faf3679-c3355131de887abf-e3cbf6d7fc1f26aa}}
+'''
+translate = '''
+- {{74e7f4162faf3679-c3355131de887abf-e3cbf6d7fc1f26aa}}
+'''
+
+[[block]]
+key = "74e7f4162faf3679-c3355131de887abf-e3cbf6d7fc1f26aa"
+type = "paragraph"
+origin = '''
+确认各台打印机的主板已烧录与上位机兼容的 Klipper USB 固件。首次连接时，逐台核对主板与打印机的对应关系。
+'''
+translate = '''
+Make sure each printer board runs Klipper USB firmware compatible with the host. When connecting the boards for the first time, identify which board belongs to each printer, one at a time.
+'''
+
+[[block]]
+key = "f18ad78c59aba785"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{f18ad78c59aba785-25f7b69190c92b3c}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{f18ad78c59aba785-25f7b69190c92b3c}}
+
+:::
+'''
+
+[[block]]
+key = "f18ad78c59aba785-25f7b69190c92b3c"
+type = "paragraph"
+origin = '''
+重启上位机会中断它控制的所有打印任务。安装或更新服务前，请先确认所有打印机均已空闲并关闭加热器。
+'''
+translate = '''
+Rebooting the host interrupts every print it controls. Before installing or updating services, make sure all printers are idle and their heaters are off.
+'''
+
+[[block]]
+key = "1894b384900bd9fe"
+type = "heading"
+origin = '''
+## 安装 Klipper 和 Moonraker
+'''
+translate = '''
+## Install Klipper and Moonraker
+'''
+
+[[block]]
+key = "8d60dafbd89288e1"
+type = "paragraph"
+origin = '''
+首次使用 [dw-0/kiauh](https://github.com/dw-0/kiauh) 时，执行以下命令。已安装 KIAUH 时，只需执行最后一行。
+'''
+translate = '''
+To use [dw-0/kiauh](https://github.com/dw-0/kiauh) for the first time, run the commands below. If KIAUH is already installed, run only the last line.
+'''
+
+[[block]]
+key = "5dac40fd89854d50"
+type = "code"
+origin = '''
+```bash
+sudo apt update
+sudo apt install git
+cd ~
+git clone https://github.com/dw-0/kiauh.git
+~/kiauh/kiauh.sh
+```
+'''
+translate = '''
+```bash
+sudo apt update
+sudo apt install git
+cd ~
+git clone https://github.com/dw-0/kiauh.git
+~/kiauh/kiauh.sh
+```
+'''
+
+[[block]]
+key = "4434ce926067fef8"
+type = "list"
+composite = true
+origin = '''
+{{4434ce926067fef8-fd06b61174a6feb3}}
+{{4434ce926067fef8-f7a1f81534091c5c}}
+{{4434ce926067fef8-98a7a912ba1606d8}}
+{{4434ce926067fef8-cd8d8843cca3d831}}
+'''
+translate = '''
+{{4434ce926067fef8-fd06b61174a6feb3}}
+{{4434ce926067fef8-f7a1f81534091c5c}}
+{{4434ce926067fef8-98a7a912ba1606d8}}
+{{4434ce926067fef8-cd8d8843cca3d831}}
+'''
+
+[[block]]
+key = "4434ce926067fef8-fd06b61174a6feb3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{4434ce926067fef8-fd06b61174a6feb3-22abdcc7d0db1069}}
+'''
+translate = '''
+1. {{4434ce926067fef8-fd06b61174a6feb3-22abdcc7d0db1069}}
+'''
+
+[[block]]
+key = "4434ce926067fef8-fd06b61174a6feb3-22abdcc7d0db1069"
+type = "paragraph"
+origin = '''
+在 KIAUH 主菜单选择 `Install`，再选择 `Klipper`。全新安装两台时，实例数输入 `2`。已安装一台且提示输入新增数量时，输入 `1`。
+'''
+translate = '''
+From the KIAUH main menu, choose `Install`, then `Klipper`. For two printers on a fresh installation, enter `2` for the instance count. If you already have one instance and the prompt asks how many to add, enter `1`.
+'''
+
+[[block]]
+key = "4434ce926067fef8-f7a1f81534091c5c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{4434ce926067fef8-f7a1f81534091c5c-a698acbbde242a03}}
+'''
+translate = '''
+2. {{4434ce926067fef8-f7a1f81534091c5c-a698acbbde242a03}}
+'''
+
+[[block]]
+key = "4434ce926067fef8-f7a1f81534091c5c-a698acbbde242a03"
+type = "paragraph"
+origin = '''
+按提示确认实例名称。以下以 `p1` 和 `p2` 为例。如果安装时修改了用户组，退出 SSH 并重新登录。
+'''
+translate = '''
+Confirm the instance names when prompted. The examples use `p1` and `p2`. If the installer changed your group memberships, log out of SSH and sign in again.
+'''
+
+[[block]]
+key = "4434ce926067fef8-98a7a912ba1606d8"
+type = "listItem"
+composite = true
+origin = '''
+3. {{4434ce926067fef8-98a7a912ba1606d8-fcfeb00f90feab58}}
+'''
+translate = '''
+3. {{4434ce926067fef8-98a7a912ba1606d8-fcfeb00f90feab58}}
+'''
+
+[[block]]
+key = "4434ce926067fef8-98a7a912ba1606d8-fcfeb00f90feab58"
+type = "paragraph"
+origin = '''
+选择 `Moonraker`，为每个 Klipper 实例安装对应的 Moonraker。记下安装结果中各实例的地址和端口。
+'''
+translate = '''
+Select `Moonraker` and install one Moonraker instance per Klipper instance. Record the address and port shown for each instance after installation.
+'''
+
+[[block]]
+key = "4434ce926067fef8-cd8d8843cca3d831"
+type = "listItem"
+composite = true
+origin = '''
+4. {{4434ce926067fef8-cd8d8843cca3d831-32d8daea4c622ef0}}
+'''
+translate = '''
+4. {{4434ce926067fef8-cd8d8843cca3d831-32d8daea4c622ef0}}
+'''
+
+[[block]]
+key = "4434ce926067fef8-cd8d8843cca3d831-32d8daea4c622ef0"
+type = "paragraph"
+origin = '''
+安装 Mainsail 或 Fluidd，按提示配置网页端。已安装时无需重复安装。
+'''
+translate = '''
+Install Mainsail or Fluidd and follow the prompts to configure the web interface. Skip this step if the interface is already installed.
+'''
+
+[[block]]
+key = "332cfb4a0e18eb4d"
+type = "heading"
+origin = '''
+## 核对端口和配置目录
+'''
+translate = '''
+## Check ports and configuration directories
+'''
+
+[[block]]
+key = "25fc56762ac179f0"
+type = "paragraph"
+origin = '''
+在各实例的 `config/moonraker.conf` 中查看 `[server]` 下的 `port` 和 `klippy_uds_address`。端口不能重复，套接字路径必须指向同一台打印机的 Klipper 实例。
+'''
+translate = '''
+In each instance's `config/moonraker.conf`, check `port` and `klippy_uds_address` under `[server]`. Each port must be unique. The socket path must point to the Klipper instance for the same printer.
+'''
+
+[[block]]
+key = "4245c18c5b94287e"
+type = "paragraph"
+origin = '''
+以下是 KIAUH 多实例目录和端口的示例。请使用实际安装结果。
+'''
+translate = '''
+The KIAUH directories and ports below are examples. Use the values from your installation.
+'''
+
+[[block]]
+key = "f491fb1d158c1cf4"
+type = "table"
+origin = '''
+| 打印机 | 数据目录 | Moonraker 端口 | Klipper 套接字 |
+| --- | --- | --- | --- |
+| p1 | `~/printer_p1_data` | `7125` | `~/printer_p1_data/comms/klippy.sock` |
+| p2 | `~/printer_p2_data` | `7126` | `~/printer_p2_data/comms/klippy.sock` |
+'''
+translate = '''
+| Printer | Data directory | Moonraker port | Klipper socket |
+| --- | --- | --- | --- |
+| p1 | `~/printer_p1_data` | `7125` | `~/printer_p1_data/comms/klippy.sock` |
+| p2 | `~/printer_p2_data` | `7126` | `~/printer_p2_data/comms/klippy.sock` |
+'''
+
+[[block]]
+key = "959c3ee95e5b6d11"
+type = "heading"
+origin = '''
+## 将主板分配给打印机
+'''
+translate = '''
+## Assign each board to a printer
+'''
+
+[[block]]
+key = "702d920ef912bf80"
+type = "list"
+composite = true
+origin = '''
+{{702d920ef912bf80-3df90325b174803a}}
+
+{{702d920ef912bf80-55f22439a36a984c}}
+{{702d920ef912bf80-b3b127bbbec4a75d}}
+{{702d920ef912bf80-9b83426423408f7f}}
+{{702d920ef912bf80-1cf75500d1b88f88}}
+'''
+translate = '''
+{{702d920ef912bf80-3df90325b174803a}}
+
+{{702d920ef912bf80-55f22439a36a984c}}
+{{702d920ef912bf80-b3b127bbbec4a75d}}
+{{702d920ef912bf80-9b83426423408f7f}}
+{{702d920ef912bf80-1cf75500d1b88f88}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-3df90325b174803a"
+type = "listItem"
+composite = true
+origin = '''
+1. {{702d920ef912bf80-3df90325b174803a-a4458ada8c62c680}}
+
+    {{702d920ef912bf80-3df90325b174803a-c6ce21093c8e87f6}}
+'''
+translate = '''
+1. {{702d920ef912bf80-3df90325b174803a-a4458ada8c62c680}}
+
+    {{702d920ef912bf80-3df90325b174803a-c6ce21093c8e87f6}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-3df90325b174803a-a4458ada8c62c680"
+type = "paragraph"
+origin = '''
+先连接第一台主板，执行以下命令，记录新增的设备路径。再接入下一台，重复检查。如果接线需要断电，请先正常关闭系统并断电。
+'''
+translate = '''
+Connect the first board, run the following command and record the new device path. Connect the next board and repeat. If the wiring requires the power to be off, shut down the system and disconnect power first.
+'''
+
+[[block]]
+key = "702d920ef912bf80-3df90325b174803a-c6ce21093c8e87f6"
+type = "code"
+origin = '''
+```bash
+ls -l /dev/serial/by-id/
+```
+'''
+translate = '''
+```bash
+ls -l /dev/serial/by-id/
+```
+'''
+
+[[block]]
+key = "702d920ef912bf80-55f22439a36a984c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{702d920ef912bf80-55f22439a36a984c-d39610bd82d1fe5a}}
+'''
+translate = '''
+2. {{702d920ef912bf80-55f22439a36a984c-d39610bd82d1fe5a}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-55f22439a36a984c-d39610bd82d1fe5a"
+type = "paragraph"
+origin = '''
+在浏览器中打开 CB1 的 IP 地址。以 Mainsail 为例，在界面设置的打印机列表中添加两台打印机。主机地址均填写 CB1 的局域网 IP，端口分别填写对应的 Moonraker 端口。
+'''
+translate = '''
+Open the CB1 IP address in a browser. In Mainsail, for example, add both printers to the printer list in the interface settings. Use the CB1 LAN IP address for both hosts and enter the corresponding Moonraker port for each printer.
+'''
+
+[[block]]
+key = "702d920ef912bf80-b3b127bbbec4a75d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{702d920ef912bf80-b3b127bbbec4a75d-ed8e2f113891c874}}
+'''
+translate = '''
+3. {{702d920ef912bf80-b3b127bbbec4a75d-ed8e2f113891c874}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-b3b127bbbec4a75d-ed8e2f113891c874"
+type = "paragraph"
+origin = '''
+切换到第一台打印机，在配置文件列表中打开或上传该机的 `printer.cfg`。将 `[mcu]` 的 `serial:` 设为第一台主板的完整设备路径。不要把同一路径分配给两台打印机。
+'''
+translate = '''
+Switch to the first printer. In the configuration file list, open or upload its `printer.cfg`. Set `serial:` under `[mcu]` to the full device path of the first board. Never assign the same path to both printers.
+'''
+
+[[block]]
+key = "702d920ef912bf80-9b83426423408f7f"
+type = "listItem"
+composite = true
+origin = '''
+4. {{702d920ef912bf80-9b83426423408f7f-921ccd09e00385ef}}
+'''
+translate = '''
+4. {{702d920ef912bf80-9b83426423408f7f-921ccd09e00385ef}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-9b83426423408f7f-921ccd09e00385ef"
+type = "paragraph"
+origin = '''
+检查 `[include mainsail.cfg]` 等引用的文件是否在当前实例的配置目录中。确认 `[virtual_sdcard]` 的 `path:` 指向当前实例的 `gcodes` 目录。
+'''
+translate = '''
+Check that files referenced by directives such as `[include mainsail.cfg]` exist in this instance's configuration directory. Make sure `path:` under `[virtual_sdcard]` points to this instance's `gcodes` directory.
+'''
+
+[[block]]
+key = "702d920ef912bf80-1cf75500d1b88f88"
+type = "listItem"
+composite = true
+origin = '''
+5. {{702d920ef912bf80-1cf75500d1b88f88-d9a8e5dc921bf637}}
+'''
+translate = '''
+5. {{702d920ef912bf80-1cf75500d1b88f88-d9a8e5dc921bf637}}
+'''
+
+[[block]]
+key = "702d920ef912bf80-1cf75500d1b88f88-d9a8e5dc921bf637"
+type = "paragraph"
+origin = '''
+保存配置并执行 `RESTART`。切换到第二台打印机，用第二台的配置和设备路径重复以上设置。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Switch to the second printer and repeat with its configuration and device path.
+'''
+
+[[block]]
+key = "fb3edacaf510fe3e"
+type = "paragraph"
+origin = '''
+如果两块主板的 USB 标识相同，使用 `ls -l /dev/serial/by-path/` 按 USB 端口区分。固定各主板接入的 USB 端口，换线或换端口后重新核对路径。
+'''
+translate = '''
+If the boards have identical USB IDs, use `ls -l /dev/serial/by-path/` to distinguish them by USB port. Keep each board on the same port. Check the paths again if you change the cables or ports.
+'''
+
+[[block]]
+key = "39376dfb43074974"
+type = "heading"
+origin = '''
+### 上传的文件出现在另一台打印机上
+'''
+translate = '''
+### Uploaded files appear on the other printer
+'''
+
+[[block]]
+key = "67cf96814380ee8f"
+type = "paragraph"
+origin = '''
+检查两台打印机是否共用了同一目录。如果只读的 `mainsail.cfg` 使用默认路径，在 `printer.cfg` 的 `[include mainsail.cfg]` 之后覆盖该设置。已有 `[virtual_sdcard]` 时，直接修改原配置段。
+'''
+translate = '''
+Check whether both printers use the same directory. If the read-only `mainsail.cfg` uses the default path, override it after `[include mainsail.cfg]` in `printer.cfg`. If `[virtual_sdcard]` already exists there, edit the existing section.
+'''
+
+[[block]]
+key = "e442ab6244ba0c9a"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[virtual_sdcard]
+path: ~/printer_p1_data/gcodes
+on_error_gcode: CANCEL_PRINT
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[virtual_sdcard]
+path: ~/printer_p1_data/gcodes
+on_error_gcode: CANCEL_PRINT
+```
+'''
+
+[[block]]
+key = "28fa33ea026c4417"
+type = "paragraph"
+origin = '''
+上例适用于使用 Mainsail 默认取消打印宏的 p1。配置 p2 时将路径改成 `~/printer_p2_data/gcodes`。重新启动对应的 Klipper 实例后，分别上传一个文件，确认各自的文件列表正确。
+'''
+translate = '''
+This example is for p1 with the default Mainsail print cancellation macro. For p2, change the path to `~/printer_p2_data/gcodes`. Restart the corresponding Klipper instance, upload a file to each printer and check both file lists.
+'''
+
+[[block]]
+key = "84b9d3983becc2fe"
+type = "heading"
+origin = '''
+## 验证连接
+'''
+translate = '''
+## Verify the connections
+'''
+
+[[block]]
+key = "6215479b9d0c0b95"
+type = "paragraph"
+origin = '''
+逐台切换打印机，确认 Klipper 就绪且温度读数正常。对于装有机械限位开关的打印机，在控制台执行以下命令，手动按住该机的一个限位开关后再执行一次。
+'''
+translate = '''
+Switch to each printer and check that Klipper is ready and the temperature readings are normal. On a printer with mechanical endstops, run the following command in the console. Hold down one endstop on that printer and run it again.
+'''
+
+[[block]]
+key = "94e8bfa10f45ea78"
+type = "code"
+origin = '''
+```gcode
+QUERY_ENDSTOPS
+```
+'''
+translate = '''
+```gcode
+QUERY_ENDSTOPS
+```
+'''
+
+[[block]]
+key = "bc54ccd9821c3056"
+type = "paragraph"
+origin = '''
+只有对应打印机的限位状态应发生变化。如果控制界面与实物不对应，先检查 Moonraker 端口，套接字和主板路径，确认无误后再归零或加热。
+'''
+translate = '''
+Only the corresponding printer's endstop state should change. If the interface controls the wrong printer, check the Moonraker ports, sockets and board paths before homing or heating.
+'''
+
+[[block]]
+key = "4102e384495803ef"
+type = "heading"
+origin = '''
+## 在 KlipperScreen 上切换打印机
+'''
+translate = '''
+## Switch printers in KlipperScreen
+'''
+
+[[block]]
+key = "c7719da0761f65d5"
+type = "paragraph"
+origin = '''
+使用本机触摸屏时，可通过 KIAUH 安装 KlipperScreen。用运行 KlipperScreen 的账号编辑配置文件。两台打印机共用一份 `KlipperScreen.conf`。
+'''
+translate = '''
+For a local touchscreen, you can install KlipperScreen with KIAUH. Edit the configuration as the user who runs KlipperScreen. Both printers share one `KlipperScreen.conf` file.
+'''
+
+[[block]]
+key = "b973b524182bc147"
+type = "list"
+composite = true
+origin = '''
+{{b973b524182bc147-61284d3eaf7588e2}}
+{{b973b524182bc147-8d86a8e8f113d50d}}
+{{b973b524182bc147-7989e1b46d12ed16}}
+'''
+translate = '''
+{{b973b524182bc147-61284d3eaf7588e2}}
+{{b973b524182bc147-8d86a8e8f113d50d}}
+{{b973b524182bc147-7989e1b46d12ed16}}
+'''
+
+[[block]]
+key = "b973b524182bc147-61284d3eaf7588e2"
+type = "listItem"
+composite = true
+origin = '''
+- {{b973b524182bc147-61284d3eaf7588e2-6fa132ff973c14b9}}
+'''
+translate = '''
+- {{b973b524182bc147-61284d3eaf7588e2-6fa132ff973c14b9}}
+'''
+
+[[block]]
+key = "b973b524182bc147-61284d3eaf7588e2-6fa132ff973c14b9"
+type = "paragraph"
+origin = '''
+启动时若用 `-c` 指定了已有文件，编辑该文件。
+'''
+translate = '''
+If KlipperScreen starts with `-c` pointing to an existing file, edit that file.
+'''
+
+[[block]]
+key = "b973b524182bc147-8d86a8e8f113d50d"
+type = "listItem"
+composite = true
+origin = '''
+- {{b973b524182bc147-8d86a8e8f113d50d-ff3ed97fdeb2fabd}}
+'''
+translate = '''
+- {{b973b524182bc147-8d86a8e8f113d50d-ff3ed97fdeb2fabd}}
+'''
+
+[[block]]
+key = "b973b524182bc147-8d86a8e8f113d50d-ff3ed97fdeb2fabd"
+type = "paragraph"
+origin = '''
+否则依次检查 `~/printer_data/config/KlipperScreen.conf`，`~/.config/KlipperScreen/KlipperScreen.conf` 和 KlipperScreen 安装目录下的 `KlipperScreen.conf`，编辑第一个找到的文件。
+'''
+translate = '''
+Otherwise, check `~/printer_data/config/KlipperScreen.conf`, then `~/.config/KlipperScreen/KlipperScreen.conf`, then `KlipperScreen.conf` in the KlipperScreen installation directory. Edit the first file you find.
+'''
+
+[[block]]
+key = "b973b524182bc147-7989e1b46d12ed16"
+type = "listItem"
+composite = true
+origin = '''
+- {{b973b524182bc147-7989e1b46d12ed16-5a4496c52a1f0556}}
+'''
+translate = '''
+- {{b973b524182bc147-7989e1b46d12ed16-5a4496c52a1f0556}}
+'''
+
+[[block]]
+key = "b973b524182bc147-7989e1b46d12ed16-5a4496c52a1f0556"
+type = "paragraph"
+origin = '''
+若都不存在，执行 `mkdir -p ~/.config/KlipperScreen`，再新建 `~/.config/KlipperScreen/KlipperScreen.conf`。
+'''
+translate = '''
+If none exists, run `mkdir -p ~/.config/KlipperScreen` and create `~/.config/KlipperScreen/KlipperScreen.conf`.
+'''
+
+[[block]]
+key = "db1f07de0160be68"
+type = "paragraph"
+origin = '''
+为每台打印机添加一个独立的配置段，端口号填写对应的 Moonraker 端口。下面的 `127.0.0.1` 仅适用于 KlipperScreen 和 Moonraker 运行在同一台上位机上的情况。
+'''
+translate = '''
+Add a separate section for each printer and enter its Moonraker port. Use `127.0.0.1` as shown below only if KlipperScreen and Moonraker run on the same host.
+'''
+
+[[block]]
+key = "f6a1ffea1e9cdd33"
+type = "code"
+origin = '''
+```ini title="KlipperScreen.conf"
+[printer p1]
+moonraker_host: 127.0.0.1
+moonraker_port: 7125
+
+[printer p2]
+moonraker_host: 127.0.0.1
+moonraker_port: 7126
+```
+'''
+translate = '''
+```ini title="KlipperScreen.conf"
+[printer p1]
+moonraker_host: 127.0.0.1
+moonraker_port: 7125
+
+[printer p2]
+moonraker_host: 127.0.0.1
+moonraker_port: 7126
+```
+'''
+
+[[block]]
+key = "86fe3c118504782f"
+type = "paragraph"
+origin = '''
+保存后重启 KlipperScreen，在打印机列表中分别连接两台打印机。
+'''
+translate = '''
+Save and restart KlipperScreen. Connect to each printer from the printer list.
+'''

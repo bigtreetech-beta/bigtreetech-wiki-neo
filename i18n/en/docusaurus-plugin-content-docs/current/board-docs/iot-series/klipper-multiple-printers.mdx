@@ -1,0 +1,107 @@
+---
+sidebar_position: 20
+description: Use KIAUH to install multiple Klipper and Moonraker instances on a CB1 and assign each printer its own port and configuration directory.
+---
+
+# Control multiple printers from one host
+
+This example connects two printers to a single CB1 over USB. Each printer has its own Klipper instance, Moonraker port and configuration directory. Both printers share the CB1 IP address and one Mainsail or Fluidd interface.
+
+## Prepare the host
+
+- For a fresh installation, follow [CB1 software setup](/board-docs/iot-series/iot-cb1/iot-cb1-firmware.md) to write the minimal image, connect to the network and sign in over SSH with a regular user account.
+- If Klipper is already working, back up each printer's configuration and macros. Keep existing instances and add only the ones you need. Do not overwrite the system card.
+- Make sure each printer board runs Klipper USB firmware compatible with the host. When connecting the boards for the first time, identify which board belongs to each printer, one at a time.
+
+:::warning
+
+Rebooting the host interrupts every print it controls. Before installing or updating services, make sure all printers are idle and their heaters are off.
+
+:::
+
+## Install Klipper and Moonraker
+
+To use [dw-0/kiauh](https://github.com/dw-0/kiauh) for the first time, run the commands below. If KIAUH is already installed, run only the last line.
+
+```bash
+sudo apt update
+sudo apt install git
+cd ~
+git clone https://github.com/dw-0/kiauh.git
+~/kiauh/kiauh.sh
+```
+
+1. From the KIAUH main menu, choose `Install`, then `Klipper`. For two printers on a fresh installation, enter `2` for the instance count. If you already have one instance and the prompt asks how many to add, enter `1`.
+2. Confirm the instance names when prompted. The examples use `p1` and `p2`. If the installer changed your group memberships, log out of SSH and sign in again.
+3. Select `Moonraker` and install one Moonraker instance per Klipper instance. Record the address and port shown for each instance after installation.
+4. Install Mainsail or Fluidd and follow the prompts to configure the web interface. Skip this step if the interface is already installed.
+
+## Check ports and configuration directories
+
+In each instance's `config/moonraker.conf`, check `port` and `klippy_uds_address` under `[server]`. Each port must be unique. The socket path must point to the Klipper instance for the same printer.
+
+The KIAUH directories and ports below are examples. Use the values from your installation.
+
+| Printer | Data directory | Moonraker port | Klipper socket |
+| --- | --- | --- | --- |
+| p1 | `~/printer_p1_data` | `7125` | `~/printer_p1_data/comms/klippy.sock` |
+| p2 | `~/printer_p2_data` | `7126` | `~/printer_p2_data/comms/klippy.sock` |
+
+## Assign each board to a printer
+
+1. Connect the first board, run the following command and record the new device path. Connect the next board and repeat. If the wiring requires the power to be off, shut down the system and disconnect power first.
+
+    ```bash
+    ls -l /dev/serial/by-id/
+    ```
+
+2. Open the CB1 IP address in a browser. In Mainsail, for example, add both printers to the printer list in the interface settings. Use the CB1 LAN IP address for both hosts and enter the corresponding Moonraker port for each printer.
+3. Switch to the first printer. In the configuration file list, open or upload its `printer.cfg`. Set `serial:` under `[mcu]` to the full device path of the first board. Never assign the same path to both printers.
+4. Check that files referenced by directives such as `[include mainsail.cfg]` exist in this instance's configuration directory. Make sure `path:` under `[virtual_sdcard]` points to this instance's `gcodes` directory.
+5. Save the configuration and run `RESTART`. Switch to the second printer and repeat with its configuration and device path.
+
+If the boards have identical USB IDs, use `ls -l /dev/serial/by-path/` to distinguish them by USB port. Keep each board on the same port. Check the paths again if you change the cables or ports.
+
+### Uploaded files appear on the other printer
+
+Check whether both printers use the same directory. If the read-only `mainsail.cfg` uses the default path, override it after `[include mainsail.cfg]` in `printer.cfg`. If `[virtual_sdcard]` already exists there, edit the existing section.
+
+```klipper_cfg title="printer.cfg"
+[virtual_sdcard]
+path: ~/printer_p1_data/gcodes
+on_error_gcode: CANCEL_PRINT
+```
+
+This example is for p1 with the default Mainsail print cancellation macro. For p2, change the path to `~/printer_p2_data/gcodes`. Restart the corresponding Klipper instance, upload a file to each printer and check both file lists.
+
+## Verify the connections
+
+Switch to each printer and check that Klipper is ready and the temperature readings are normal. On a printer with mechanical endstops, run the following command in the console. Hold down one endstop on that printer and run it again.
+
+```gcode
+QUERY_ENDSTOPS
+```
+
+Only the corresponding printer's endstop state should change. If the interface controls the wrong printer, check the Moonraker ports, sockets and board paths before homing or heating.
+
+## Switch printers in KlipperScreen
+
+For a local touchscreen, you can install KlipperScreen with KIAUH. Edit the configuration as the user who runs KlipperScreen. Both printers share one `KlipperScreen.conf` file.
+
+- If KlipperScreen starts with `-c` pointing to an existing file, edit that file.
+- Otherwise, check `~/printer_data/config/KlipperScreen.conf`, then `~/.config/KlipperScreen/KlipperScreen.conf`, then `KlipperScreen.conf` in the KlipperScreen installation directory. Edit the first file you find.
+- If none exists, run `mkdir -p ~/.config/KlipperScreen` and create `~/.config/KlipperScreen/KlipperScreen.conf`.
+
+Add a separate section for each printer and enter its Moonraker port. Use `127.0.0.1` as shown below only if KlipperScreen and Moonraker run on the same host.
+
+```ini title="KlipperScreen.conf"
+[printer p1]
+moonraker_host: 127.0.0.1
+moonraker_port: 7125
+
+[printer p2]
+moonraker_host: 127.0.0.1
+moonraker_port: 7126
+```
+
+Save and restart KlipperScreen. Connect to each printer from the printer list.

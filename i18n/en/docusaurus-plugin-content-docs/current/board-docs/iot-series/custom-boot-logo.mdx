@@ -1,0 +1,130 @@
+---
+sidebar_position: 21
+description: Replace and restore the boot logo on BIGTREETECH Pi and CB devices using the method for your OS version.
+---
+
+# Customize the boot logo
+
+Choose a method based on your OS image version. These steps change the image shown at startup. They leave the KlipperScreen interface unchanged.
+
+| Device and OS | Method |
+| --- | --- |
+| First-generation BIGTREETECH Pi or CB1 running a version before V3.0.0 | Replace `bootsplash.armbian` |
+| First-generation BIGTREETECH Pi or CB1 running V3.0.0 or later | Replace the Plymouth theme images |
+| BIGTREETECH Pi 2 or CB2 | Replace the Plymouth theme images |
+
+Back up important data on your system card or eMMC first. The examples use BIGTREETECH OS images. If the files or theme are missing, check the image version before you proceed. Do not create files with the same names to override the system settings.
+
+## Replace the Plymouth theme images
+
+### Check the theme and files
+
+Minimal images may not include Plymouth. Connect to the host over SSH and run the following commands in the same terminal. If the command is missing or the active theme is not `armbian`, skip this section.
+
+```bash
+/usr/sbin/plymouth-set-default-theme
+```
+
+Check the `[boot-up]` setting in the theme file and list the original images.
+
+```bash
+theme=/usr/share/plymouth/themes/armbian
+sed -n '/^\[boot-up\]/,/^\[/p' "$theme/armbian.plymouth" | grep '^UseFirmwareBackground='
+ls -l "$theme"/bgrt-fallback.png "$theme"/watermark.png
+```
+
+Make sure both images exist. Use the command output to choose which file to replace. If neither setting appears, check your theme configuration before continuing.
+
+| Boot setting | Image to replace |
+| --- | --- |
+| `UseFirmwareBackground=false` | Replace `watermark.png`. Plymouth does not display `bgrt-fallback.png` in this mode. |
+| `UseFirmwareBackground=true` | If the firmware supplies no logo, replace `bgrt-fallback.png` to change the main image. To change the logo at the bottom of the example below, replace `watermark.png`. |
+
+The example below shows the older theme. The position of `watermark.png` may differ in newer themes.
+
+<ImageView src={require('@site/docs/board-docs/iot-series/img/boot-logo-plymouth.webp').default} width="75%"/>
+
+Use a PNG with the same dimensions as the original. In the official theme, `bgrt-fallback.png` is $256 \times 256$ pixels and `watermark.png` is $360 \times 40$ pixels. Keep the `throbber-*.png` animation frames.
+
+### Back up and replace the images
+
+1. Back up the original images. Record the directory printed by the last command. You will need it to restore the images.
+
+    ```bash
+    backup=$(mktemp -d "$HOME/boot-logo.XXXXXX")
+    cp "$theme"/bgrt-fallback.png "$theme"/watermark.png "$backup/"
+    ls -l "$backup"
+    echo "$backup"
+    ```
+
+2. Make sure both images are backed up. Give the new image the same filename as the one you want to replace and upload it to your home directory via SFTP. This example replaces `watermark.png`. To replace the main image in the older theme, change the filename in the first line to `bgrt-fallback.png`.
+
+    ```bash
+    logo=watermark.png
+    sudo install -m 644 "$HOME/$logo" "$theme/$logo"
+    ```
+
+3. Update the boot image. If this command fails, check the available disk space and theme files before rebooting.
+
+    ```bash
+    sudo /usr/sbin/plymouth-set-default-theme -R armbian
+    ```
+
+4. After the update succeeds, check the `bootlogo` setting in `/boot/armbianEnv.txt`. If it already reads `bootlogo=true`, skip this step. If the file is missing or the image does not support this option, do not create the file or add the setting.
+
+    If the setting reads `bootlogo=false`, back up the file to the directory you recorded earlier. Open the original file, change that line to `bootlogo=true` and save it. Keep only one active `bootlogo` line.
+
+    ```bash
+    cp -i /boot/armbianEnv.txt "$backup/" && sudo nano /boot/armbianEnv.txt
+    ```
+
+5. When the printer is idle, run `sudo reboot` and check the image during startup.
+
+### Restore the original images
+
+After signing in again, replace the example backup directory below with the actual path you recorded.
+
+```bash
+backup="$HOME/boot-logo.XXXXXX"
+theme=/usr/share/plymouth/themes/armbian
+sudo install -m 644 "$backup/bgrt-fallback.png" "$theme/bgrt-fallback.png"
+sudo install -m 644 "$backup/watermark.png" "$theme/watermark.png"
+sudo /usr/sbin/plymouth-set-default-theme -R armbian
+```
+
+If you changed `bootlogo`, you can use the backup to restore its original value. Reboot after the update succeeds. System upgrades may restore the original images, so keep copies of your custom images to reapply them later.
+
+## Replace bootsplash.armbian on older systems
+
+These steps apply only to older systems that use `/usr/lib/firmware/bootsplash.armbian`.
+
+1. On an x86-64 Linux computer, install Git and ImageMagick and download [bigtreetech/armbian-bootlogo](https://github.com/bigtreetech/armbian-bootlogo). The following example uses Debian or Ubuntu.
+
+    ```bash
+    sudo apt install git imagemagick
+    git clone https://github.com/bigtreetech/armbian-bootlogo.git
+    cd armbian-bootlogo
+    ```
+
+2. Replace `logo.png` in the directory with your own PNG and keep `spinner.gif`. Run the packaging script in that directory.
+
+    ```bash
+    chmod +x bootsplash-packer
+    bash create-bootsplash.sh
+    ls -lh bootsplash.armbian
+    ```
+
+3. Check that the script reported no errors and that `bootsplash.armbian` has a nonzero size and a modification time matching this run. Upload the file to your home directory on the host via SFTP. Sign in to the host over SSH and back up the original file. If the backup already exists, choose another name and record the path.
+
+    ```bash
+    cp -i /usr/lib/firmware/bootsplash.armbian ~/bootsplash.armbian.original
+    ```
+
+4. Check the backup, replace the original file and update the boot image.
+
+    ```bash
+    sudo install -m 644 ~/bootsplash.armbian /usr/lib/firmware/bootsplash.armbian
+    sudo update-initramfs -u
+    ```
+
+5. Once the update succeeds and the printer is idle, run `sudo reboot` to check the result. To restore the original logo, repeat step 4 using `~/bootsplash.armbian.original` as the source, then reboot after the boot image is updated.

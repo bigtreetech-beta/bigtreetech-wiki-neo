@@ -47,13 +47,13 @@ Check that your board revision supports the compute module. Use a microSD card f
 '''
 
 [[block]]
-key = "c0e12d8cba6b6c2a"
+key = "675c586f3049e280"
 type = "paragraph"
 origin = '''
-在电脑上安装 [Raspberry Pi Imager](https://www.raspberrypi.com/software/)，准备与核心板兼容的[系统镜像](https://www.raspberrypi.com/software/operating-systems/)。使用 eMMC 时还需安装 [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32)（Windows）。
+在电脑上安装 [Raspberry Pi Imager](https://www.raspberrypi.com/software/)，准备与核心板兼容的[系统镜像](https://www.raspberrypi.com/software/operating-systems/)。
 '''
 translate = '''
-Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer and choose a compatible [operating system image](https://www.raspberrypi.com/software/operating-systems/). For eMMC on Windows, also install [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32).
+Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer and choose a compatible [operating system image](https://www.raspberrypi.com/software/operating-systems/).
 '''
 
 [[block]]
@@ -126,33 +126,98 @@ translate = '''
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f"
+key = "d6dfc13cae91d48d"
+type = "paragraph"
+origin = '''
+连接主板前，选择以下一种方式准备电脑。
+'''
+translate = '''
+Before connecting the board, choose one of the following methods to prepare your computer.
+'''
+
+[[block]]
+key = "9d37b214ef4afad5"
 type = "list"
 composite = true
 origin = '''
-{{6bf26fa68fc8ff6f-2c5ff5747be0f5e6}}
-{{6bf26fa68fc8ff6f-5d1cd40687f5dcc0}}
-{{6bf26fa68fc8ff6f-3367599687aa4d05}}
+{{9d37b214ef4afad5-2ec09df362a72d8c}}
+{{9d37b214ef4afad5-a4bfbc42a363bc77}}
 '''
 translate = '''
-{{6bf26fa68fc8ff6f-2c5ff5747be0f5e6}}
-{{6bf26fa68fc8ff6f-5d1cd40687f5dcc0}}
-{{6bf26fa68fc8ff6f-3367599687aa4d05}}
+{{9d37b214ef4afad5-2ec09df362a72d8c}}
+{{9d37b214ef4afad5-a4bfbc42a363bc77}}
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-2c5ff5747be0f5e6"
+key = "9d37b214ef4afad5-2ec09df362a72d8c"
 type = "listItem"
 composite = true
 origin = '''
-1. {{6bf26fa68fc8ff6f-2c5ff5747be0f5e6-9e2509cd655ccf94}}
+- {{9d37b214ef4afad5-2ec09df362a72d8c-cae567595d44a6cf}}
 '''
 translate = '''
-1. {{6bf26fa68fc8ff6f-2c5ff5747be0f5e6-9e2509cd655ccf94}}
+- {{9d37b214ef4afad5-2ec09df362a72d8c-cae567595d44a6cf}}
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-2c5ff5747be0f5e6-9e2509cd655ccf94"
+key = "9d37b214ef4afad5-2ec09df362a72d8c-cae567595d44a6cf"
+type = "paragraph"
+origin = '''
+**Imager 内置支持**：在 Raspberry Pi Imager 中按 `Ctrl + Alt + S`（Windows 或 Linux）或 `Cmd + Option + S`（macOS）。在 `Advanced Features` 中启用 `Enable Rpiboot/Fastboot Support`，点击 `Apply`。
+'''
+translate = '''
+**Built-in Imager support**: In Raspberry Pi Imager, press `Ctrl + Alt + S` on Windows or Linux, or `Cmd + Option + S` on macOS. Under `Advanced Features`, turn on `Enable Rpiboot/Fastboot Support` and click `Apply`.
+'''
+
+[[block]]
+key = "9d37b214ef4afad5-a4bfbc42a363bc77"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d37b214ef4afad5-a4bfbc42a363bc77-2c1f64ba2b39c37b}}
+'''
+translate = '''
+- {{9d37b214ef4afad5-a4bfbc42a363bc77-2c1f64ba2b39c37b}}
+'''
+
+[[block]]
+key = "9d37b214ef4afad5-a4bfbc42a363bc77-2c1f64ba2b39c37b"
+type = "paragraph"
+origin = '''
+**独立工具**：如果 Imager 没有该选项，可在 Windows 上安装 [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32)。在 Linux 或 macOS 上，按 [usbboot 构建说明](https://github.com/raspberrypi/usbboot#building) 安装 `rpiboot`。
+'''
+translate = '''
+**Standalone tool**: If Imager does not offer this option, install [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32) on Windows. On Linux or macOS, follow the [usbboot build instructions](https://github.com/raspberrypi/usbboot#building) to install `rpiboot`.
+'''
+
+[[block]]
+key = "1e6a376a8aedf329"
+type = "list"
+composite = true
+origin = '''
+{{1e6a376a8aedf329-2c5ff5747be0f5e6}}
+{{1e6a376a8aedf329-5d1cd40687f5dcc0}}
+{{1e6a376a8aedf329-fe9628b6f3ddade1}}
+'''
+translate = '''
+{{1e6a376a8aedf329-2c5ff5747be0f5e6}}
+{{1e6a376a8aedf329-5d1cd40687f5dcc0}}
+{{1e6a376a8aedf329-fe9628b6f3ddade1}}
+'''
+
+[[block]]
+key = "1e6a376a8aedf329-2c5ff5747be0f5e6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1e6a376a8aedf329-2c5ff5747be0f5e6-9e2509cd655ccf94}}
+'''
+translate = '''
+1. {{1e6a376a8aedf329-2c5ff5747be0f5e6-9e2509cd655ccf94}}
+'''
+
+[[block]]
+key = "1e6a376a8aedf329-2c5ff5747be0f5e6-9e2509cd655ccf94"
 type = "paragraph"
 origin = '''
 主板断电后，将拨码开关 3（`BOOT` 或 `RPIBOOT`）和 4（`USBOTG`）拨到 `ON`。
@@ -162,18 +227,18 @@ With power disconnected, set switches 3 (`BOOT` or `RPIBOOT`) and 4 (`USBOTG`) t
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-5d1cd40687f5dcc0"
+key = "1e6a376a8aedf329-5d1cd40687f5dcc0"
 type = "listItem"
 composite = true
 origin = '''
-2. {{6bf26fa68fc8ff6f-5d1cd40687f5dcc0-19345b219d56885a}}
+2. {{1e6a376a8aedf329-5d1cd40687f5dcc0-19345b219d56885a}}
 '''
 translate = '''
-2. {{6bf26fa68fc8ff6f-5d1cd40687f5dcc0-19345b219d56885a}}
+2. {{1e6a376a8aedf329-5d1cd40687f5dcc0-19345b219d56885a}}
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-5d1cd40687f5dcc0-19345b219d56885a"
+key = "1e6a376a8aedf329-5d1cd40687f5dcc0-19345b219d56885a"
 type = "paragraph"
 origin = '''
 用 USB Type-C 数据线连接主板和电脑，按主板供电要求接通电源。
@@ -183,24 +248,24 @@ Connect the board to your computer with a USB Type-C data cable and power it acc
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-3367599687aa4d05"
+key = "1e6a376a8aedf329-fe9628b6f3ddade1"
 type = "listItem"
 composite = true
 origin = '''
-3. {{6bf26fa68fc8ff6f-3367599687aa4d05-b0aab2dc4f6eb90c}}
+3. {{1e6a376a8aedf329-fe9628b6f3ddade1-174cfc9876b1971c}}
 '''
 translate = '''
-3. {{6bf26fa68fc8ff6f-3367599687aa4d05-b0aab2dc4f6eb90c}}
+3. {{1e6a376a8aedf329-fe9628b6f3ddade1-174cfc9876b1971c}}
 '''
 
 [[block]]
-key = "6bf26fa68fc8ff6f-3367599687aa4d05-b0aab2dc4f6eb90c"
+key = "1e6a376a8aedf329-fe9628b6f3ddade1-174cfc9876b1971c"
 type = "paragraph"
 origin = '''
-运行 `rpiboot`，等待电脑识别出 eMMC 存储设备。
+使用内置支持时，等待 Imager 识别核心板。使用独立工具时，在 Windows 上启动 `rpiboot - Mass Storage Gadget`，在 Linux 上执行 `sudo rpiboot`，或在 macOS 上执行 `rpiboot -d mass-storage-gadget64`，等待电脑识别出 eMMC 存储设备。
 '''
 translate = '''
-Run `rpiboot` and wait for the eMMC drive to appear on your computer.
+If you enabled built-in support, wait for Imager to detect the compute module. If you use the standalone tool, launch `rpiboot - Mass Storage Gadget` on Windows, run `sudo rpiboot` on Linux, or run `rpiboot -d mass-storage-gadget64` on macOS. Wait for the eMMC drive to appear on your computer.
 '''
 
 [[block]]
@@ -214,45 +279,45 @@ translate = '''
 '''
 
 [[block]]
-key = "42e752aa154ac872"
+key = "01b2e72fe0ba22ec"
 type = "list"
 composite = true
 origin = '''
-{{42e752aa154ac872-52a611e35a2e915c}}
+{{01b2e72fe0ba22ec-52a611e35a2e915c}}
 
-{{42e752aa154ac872-6903be02c0c23fd6}}
+{{01b2e72fe0ba22ec-6903be02c0c23fd6}}
 
-{{42e752aa154ac872-6e37889b352a3a84}}
+{{01b2e72fe0ba22ec-a2e08f83993e68a0}}
 
-{{42e752aa154ac872-007c5db589c439a5}}
+{{01b2e72fe0ba22ec-007c5db589c439a5}}
 '''
 translate = '''
-{{42e752aa154ac872-52a611e35a2e915c}}
+{{01b2e72fe0ba22ec-52a611e35a2e915c}}
 
-{{42e752aa154ac872-6903be02c0c23fd6}}
+{{01b2e72fe0ba22ec-6903be02c0c23fd6}}
 
-{{42e752aa154ac872-6e37889b352a3a84}}
+{{01b2e72fe0ba22ec-a2e08f83993e68a0}}
 
-{{42e752aa154ac872-007c5db589c439a5}}
+{{01b2e72fe0ba22ec-007c5db589c439a5}}
 '''
 
 [[block]]
-key = "42e752aa154ac872-52a611e35a2e915c"
+key = "01b2e72fe0ba22ec-52a611e35a2e915c"
 type = "listItem"
 composite = true
 origin = '''
-1. {{42e752aa154ac872-52a611e35a2e915c-00c7c5bcdc138300}}
+1. {{01b2e72fe0ba22ec-52a611e35a2e915c-00c7c5bcdc138300}}
 
-   {{42e752aa154ac872-52a611e35a2e915c-ab6c70a58c7fdba1}}
+   {{01b2e72fe0ba22ec-52a611e35a2e915c-ab6c70a58c7fdba1}}
 '''
 translate = '''
-1. {{42e752aa154ac872-52a611e35a2e915c-00c7c5bcdc138300}}
+1. {{01b2e72fe0ba22ec-52a611e35a2e915c-00c7c5bcdc138300}}
 
-   {{42e752aa154ac872-52a611e35a2e915c-ab6c70a58c7fdba1}}
+   {{01b2e72fe0ba22ec-52a611e35a2e915c-ab6c70a58c7fdba1}}
 '''
 
 [[block]]
-key = "42e752aa154ac872-52a611e35a2e915c-00c7c5bcdc138300"
+key = "01b2e72fe0ba22ec-52a611e35a2e915c-00c7c5bcdc138300"
 type = "paragraph"
 origin = '''
 打开 Raspberry Pi Imager，选择操作系统。
@@ -262,7 +327,7 @@ Open Raspberry Pi Imager and choose the operating system.
 '''
 
 [[block]]
-key = "42e752aa154ac872-52a611e35a2e915c-ab6c70a58c7fdba1"
+key = "01b2e72fe0ba22ec-52a611e35a2e915c-ab6c70a58c7fdba1"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/cm-flash-1.png').default} width="65%"/>
@@ -272,22 +337,22 @@ translate = '''
 '''
 
 [[block]]
-key = "42e752aa154ac872-6903be02c0c23fd6"
+key = "01b2e72fe0ba22ec-6903be02c0c23fd6"
 type = "listItem"
 composite = true
 origin = '''
-2. {{42e752aa154ac872-6903be02c0c23fd6-f82c3a7a8a89fca6}}
+2. {{01b2e72fe0ba22ec-6903be02c0c23fd6-f82c3a7a8a89fca6}}
 
-   {{42e752aa154ac872-6903be02c0c23fd6-c7b4e37132449c40}}
+   {{01b2e72fe0ba22ec-6903be02c0c23fd6-c7b4e37132449c40}}
 '''
 translate = '''
-2. {{42e752aa154ac872-6903be02c0c23fd6-f82c3a7a8a89fca6}}
+2. {{01b2e72fe0ba22ec-6903be02c0c23fd6-f82c3a7a8a89fca6}}
 
-   {{42e752aa154ac872-6903be02c0c23fd6-c7b4e37132449c40}}
+   {{01b2e72fe0ba22ec-6903be02c0c23fd6-c7b4e37132449c40}}
 '''
 
 [[block]]
-key = "42e752aa154ac872-6903be02c0c23fd6-f82c3a7a8a89fca6"
+key = "01b2e72fe0ba22ec-6903be02c0c23fd6-f82c3a7a8a89fca6"
 type = "paragraph"
 origin = '''
 如已下载镜像，选择 `Use custom`，打开本地镜像文件。
@@ -297,7 +362,7 @@ If you downloaded an image, select `Use custom` and open the local image file.
 '''
 
 [[block]]
-key = "42e752aa154ac872-6903be02c0c23fd6-c7b4e37132449c40"
+key = "01b2e72fe0ba22ec-6903be02c0c23fd6-c7b4e37132449c40"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/cm-flash-2.png').default} width="65%"/>
@@ -307,32 +372,32 @@ translate = '''
 '''
 
 [[block]]
-key = "42e752aa154ac872-6e37889b352a3a84"
+key = "01b2e72fe0ba22ec-a2e08f83993e68a0"
 type = "listItem"
 composite = true
 origin = '''
-3. {{42e752aa154ac872-6e37889b352a3a84-a4d52da4c057c035}}
+3. {{01b2e72fe0ba22ec-a2e08f83993e68a0-e168d3827ad6f4c1}}
 
-   {{42e752aa154ac872-6e37889b352a3a84-7974a42f30a35ee4}}
+   {{01b2e72fe0ba22ec-a2e08f83993e68a0-7974a42f30a35ee4}}
 '''
 translate = '''
-3. {{42e752aa154ac872-6e37889b352a3a84-a4d52da4c057c035}}
+3. {{01b2e72fe0ba22ec-a2e08f83993e68a0-e168d3827ad6f4c1}}
 
-   {{42e752aa154ac872-6e37889b352a3a84-7974a42f30a35ee4}}
+   {{01b2e72fe0ba22ec-a2e08f83993e68a0-7974a42f30a35ee4}}
 '''
 
 [[block]]
-key = "42e752aa154ac872-6e37889b352a3a84-a4d52da4c057c035"
+key = "01b2e72fe0ba22ec-a2e08f83993e68a0-e168d3827ad6f4c1"
 type = "paragraph"
 origin = '''
-选择刚才连接的 microSD 卡或 eMMC，确认后开始写入。
+选择刚才连接的 microSD 卡或 eMMC。使用 Raspberry Pi OS 时，在写入前设置主机名，用户名和密码，启用 SSH 并选择登录方式。使用 Wi-Fi 时，填写网络名称和密码。自定义镜像若不支持这些选项，请按镜像说明配置网络和 SSH。核对目标盘后开始写入。
 '''
 translate = '''
-Select the microSD card or eMMC drive you connected, confirm the target and start writing.
+Select the microSD card or eMMC you connected. For Raspberry Pi OS, set the hostname, username and password, enable SSH and select an authentication method before writing the image. For Wi-Fi, enter the network name and password. If a custom image lacks these options, follow its instructions to configure networking and SSH. Check the target drive before you start writing.
 '''
 
 [[block]]
-key = "42e752aa154ac872-6e37889b352a3a84-7974a42f30a35ee4"
+key = "01b2e72fe0ba22ec-a2e08f83993e68a0-7974a42f30a35ee4"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/cm-flash-3.png').default} width="65%"/>
@@ -342,22 +407,22 @@ translate = '''
 '''
 
 [[block]]
-key = "42e752aa154ac872-007c5db589c439a5"
+key = "01b2e72fe0ba22ec-007c5db589c439a5"
 type = "listItem"
 composite = true
 origin = '''
-4. {{42e752aa154ac872-007c5db589c439a5-66404b42be4117a4}}
+4. {{01b2e72fe0ba22ec-007c5db589c439a5-66404b42be4117a4}}
 
-   {{42e752aa154ac872-007c5db589c439a5-f28b4d85f49e65ab}}
+   {{01b2e72fe0ba22ec-007c5db589c439a5-f28b4d85f49e65ab}}
 '''
 translate = '''
-4. {{42e752aa154ac872-007c5db589c439a5-66404b42be4117a4}}
+4. {{01b2e72fe0ba22ec-007c5db589c439a5-66404b42be4117a4}}
 
-   {{42e752aa154ac872-007c5db589c439a5-f28b4d85f49e65ab}}
+   {{01b2e72fe0ba22ec-007c5db589c439a5-f28b4d85f49e65ab}}
 '''
 
 [[block]]
-key = "42e752aa154ac872-007c5db589c439a5-66404b42be4117a4"
+key = "01b2e72fe0ba22ec-007c5db589c439a5-66404b42be4117a4"
 type = "paragraph"
 origin = '''
 等待写入和校验完成，安全弹出设备。
@@ -367,7 +432,7 @@ Wait for writing and verification to finish, then safely eject the drive.
 '''
 
 [[block]]
-key = "42e752aa154ac872-007c5db589c439a5-f28b4d85f49e65ab"
+key = "01b2e72fe0ba22ec-007c5db589c439a5-f28b4d85f49e65ab"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/cm-flash-4.png').default} width="65%"/>
@@ -442,13 +507,57 @@ translate = '''
 '''
 
 [[block]]
-key = "f9c1eb8b3995c1b1"
+key = "003c9609a6048420"
 type = "paragraph"
 origin = '''
-重新上电，等待系统启动。
+重新上电，等待系统启动。使用有线网络时，将网线接到主板的网口。
 '''
 translate = '''
-Power on the board and wait for the operating system to start.
+Power on the board and wait for the system to start. For a wired connection, plug the Ethernet cable into the board.
+'''
+
+[[block]]
+key = "9db47a054a595e58"
+type = "heading"
+origin = '''
+### 通过 SSH 登录
+'''
+translate = '''
+### Connect over SSH
+'''
+
+[[block]]
+key = "3566515a8a63cf2a"
+type = "paragraph"
+origin = '''
+在路由器的设备列表中找到核心板的 IP 地址。从同一局域网的电脑打开终端，使用写入镜像时设置的用户名和实际 IP 地址登录。例如，用户名为 `maker`，IP 地址为 `192.168.1.50` 时，执行以下命令。
+'''
+translate = '''
+Find the compute module's IP address in your router's device list. Open a terminal on a computer on the same local network. Use the username you set when writing the image and the module's actual IP address. For example, if the username is `maker` and the address is `192.168.1.50`, run this command.
+'''
+
+[[block]]
+key = "1c05bcdb080053db"
+type = "code"
+origin = '''
+```bash
+ssh maker@192.168.1.50
+```
+'''
+translate = '''
+```bash
+ssh maker@192.168.1.50
+```
+'''
+
+[[block]]
+key = "ff324bc53f74b1db"
+type = "paragraph"
+origin = '''
+首次连接时核对主机指纹，按所选方式使用密码或密钥登录。若连接被拒绝，请检查 SSH 是否已启用。
+'''
+translate = '''
+Verify the host fingerprint on the first connection, then sign in with your password or key. If the connection is refused, check that SSH is enabled.
 '''
 
 [[block]]
