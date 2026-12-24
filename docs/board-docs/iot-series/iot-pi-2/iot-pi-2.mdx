@@ -1,12 +1,14 @@
 ---
 sidebar_position: 1
-description: 搭载 RK3566 的单板计算机
+description: Pi 2 和 Pi 2 Lite 单板计算机
 ---
 
 # BIGTREETECH Pi 2
 
 {/* import lib start */}
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
@@ -17,9 +19,29 @@ import DocCardList from '@theme/DocCardList';
 
 ## 产品简介
 
-BIGTREETECH Pi 2 是基于 RK3566 的单板计算机，可从 microSD 卡或板载 eMMC 启动。使用 Klipper 镜像时，可通过 USB 或外接 CAN 适配器连接打印机主板。
+BIGTREETECH Pi 2 是基于 RK3566 的单板计算机。使用 Klipper 镜像时，可通过 USB 或外接 CAN 适配器连接打印机主板。
 
 </div>
+
+## 选择版本
+
+请按包装或订单上的型号选择版本。
+
+<Tabs groupId="pi2-board" queryString="board">
+
+    <TabItem value="standard" label="Pi 2" default>
+
+        Pi 2 标准配置为 2 GB LPDDR4 内存和 32 GB eMMC 5.1，可从 eMMC 或 microSD 卡启动。
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        Pi 2 Lite 没有板载 eMMC。请将系统写入 microSD 卡，插入板背面的卡槽。系统运行期间请勿拔卡。
+
+    </TabItem>
+
+</Tabs>
 
 ## 硬件规格
 
@@ -27,7 +49,6 @@ BIGTREETECH Pi 2 是基于 RK3566 的单板计算机，可从 microSD 卡或板�
 | --- | --- |
 | 处理器 | 四核 Cortex-A55，最高 1.8 GHz |
 | GPU / NPU | Mali-G52 / 0.8 TOPS |
-| 标准配置 | 2 GB LPDDR4，32 GB eMMC 5.1 |
 | 外形尺寸 | 93.8 mm $\times$ 56 mm |
 | 安装孔距 | 58.2 mm $\times$ 49.4 mm |
 | 供电 | USB-C 5 V / 2 A 或接线端子 DC 12–24 V |

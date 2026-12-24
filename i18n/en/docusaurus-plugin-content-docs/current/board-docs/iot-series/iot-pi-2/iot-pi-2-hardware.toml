@@ -1,18 +1,18 @@
 [metadata]
 
 [[block]]
-key = "0007d06ebcdb24c4"
+key = "04923d1a6b0e5b3b"
 type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
-description: 供电，启动开关和扩展接口
+description: Pi 2 和 Pi 2 Lite 的供电与启动开关
 ---
 '''
 translate = '''
 ---
 sidebar_position: 2
-description: Power, boot switches and expansion ports
+description: Pi 2 and Pi 2 Lite power and boot switches
 ---
 '''
 
@@ -86,6 +86,16 @@ origin = '''
 '''
 translate = '''
 ## Connector layout
+'''
+
+[[block]]
+key = "98a4332be195bd6b"
+type = "paragraph"
+origin = '''
+下图为 Pi 2 标准版。Pi 2 Lite 保留了 EMMC-EN 开关，但没有板载 eMMC。
+'''
+translate = '''
+The diagrams show the standard Pi 2. Pi 2 Lite has an EMMC-EN switch but no onboard eMMC.
 '''
 
 [[block]]
@@ -178,17 +188,77 @@ translate = '''
 '''
 
 [[block]]
-key = "38d960ca22391f35"
+key = "5e5f6b05fb68573d"
 type = "paragraph"
 origin = '''
-断电后切换开关。正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+切换开关或插拔 microSD 卡前，请先关机并断电。
 '''
 translate = '''
-Power off before changing switches. For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+Shut down and disconnect power before changing switch positions or inserting or removing a microSD card.
 '''
 
 [[block]]
-key = "8d6f256492dd9ac4"
+key = "d20039bc77200840"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{d20039bc77200840-b801017da7d7218a}}
+
+    {{d20039bc77200840-8c15672514753794}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{d20039bc77200840-b801017da7d7218a}}
+
+    {{d20039bc77200840-8c15672514753794}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "d20039bc77200840-b801017da7d7218a"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{d20039bc77200840-b801017da7d7218a-d5a1ba7dc98d45a0}}
+
+    {{d20039bc77200840-b801017da7d7218a-8d6f256492dd9ac4}}
+
+    {{d20039bc77200840-b801017da7d7218a-424e8c8d5f37adfb}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{d20039bc77200840-b801017da7d7218a-d5a1ba7dc98d45a0}}
+
+    {{d20039bc77200840-b801017da7d7218a-8d6f256492dd9ac4}}
+
+    {{d20039bc77200840-b801017da7d7218a-424e8c8d5f37adfb}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d20039bc77200840-b801017da7d7218a-d5a1ba7dc98d45a0"
+type = "paragraph"
+origin = '''
+正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+'''
+translate = '''
+For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+'''
+
+[[block]]
+key = "d20039bc77200840-b801017da7d7218a-8d6f256492dd9ac4"
 type = "table"
 origin = '''
 | 开关 | OFF | ON |
@@ -204,13 +274,42 @@ translate = '''
 '''
 
 [[block]]
-key = "424e8c8d5f37adfb"
+key = "d20039bc77200840-b801017da7d7218a-424e8c8d5f37adfb"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+'''
+
+[[block]]
+key = "d20039bc77200840-8c15672514753794"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{d20039bc77200840-8c15672514753794-1d0cff3e4aa75d31}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{d20039bc77200840-8c15672514753794-1d0cff3e4aa75d31}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "d20039bc77200840-8c15672514753794-1d0cff3e4aa75d31"
+type = "paragraph"
+origin = '''
+将系统卡插入板背面的 microSD 卡槽。正常使用 USB 外设时，将 OTG KEY 拨到 OFF。无需调整 EMMC-EN。
+'''
+translate = '''
+Insert the system card into the microSD slot on the back of the board. Set OTG KEY to OFF to use USB peripherals. Leave EMMC-EN as it is.
 '''
 
 [[block]]

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: Power, boot switches and expansion ports
+description: Pi 2 and Pi 2 Lite power and boot switches
 ---
 
 # BIGTREETECH Pi 2 Hardware
@@ -17,6 +17,8 @@ import TabItem from '@theme/TabItem';
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-dimensions.webp').default} width="85%"/>
 
 ## Connector layout
+
+The diagrams show the standard Pi 2. Pi 2 Lite has an EMMC-EN switch but no onboard eMMC.
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-top.webp').default} width="100%"/>
 
@@ -36,14 +38,30 @@ The M.2 slot does not support hot swapping. Shut down and disconnect power befor
 
 ## Boot and USB modes
 
-Power off before changing switches. For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+Shut down and disconnect power before changing switch positions or inserting or removing a microSD card.
 
-| Switch | OFF | ON |
-| --- | --- | --- |
-| EMMC-EN | Allow eMMC access | Disable eMMC boot |
-| OTG KEY | Normal USB host operation | USB-C connects to a computer. Black USB 2.0 ports are unavailable. |
+<Tabs groupId="pi2-board" queryString="board">
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+    <TabItem value="standard" label="Pi 2" default>
+
+        For normal boot from eMMC, remove the microSD card and set both switches to OFF.
+
+        | Switch | OFF | ON |
+        | --- | --- | --- |
+        | EMMC-EN | Allow eMMC access | Disable eMMC boot |
+        | OTG KEY | Normal USB host operation | USB-C connects to a computer. Black USB 2.0 ports are unavailable. |
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        Insert the system card into the microSD slot on the back of the board. Set OTG KEY to OFF to use USB peripherals. Leave EMMC-EN as it is.
+
+    </TabItem>
+
+</Tabs>
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-otg.webp').default} width="70%"/>
 

@@ -1,18 +1,18 @@
 [metadata]
 
 [[block]]
-key = "ac3e19ef57d2611b"
+key = "933a8773c06a3de4"
 type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
-description: 搭载 RK3566 的单板计算机
+description: Pi 2 和 Pi 2 Lite 单板计算机
 ---
 '''
 translate = '''
 ---
 sidebar_position: 1
-description: RK3566 single-board computer
+description: Pi 2 and Pi 2 Lite single-board computers
 ---
 '''
 
@@ -37,12 +37,16 @@ translate = '''
 '''
 
 [[block]]
-key = "1f260d6e36f000dc"
+key = "15528e6d9ac9f11b"
 type = "mdxjsEsm"
 origin = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 translate = '''
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 '''
 
@@ -57,34 +61,34 @@ translate = '''
 '''
 
 [[block]]
-key = "0f13d4665e5521da"
+key = "7fe7450f2a683e75"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <div className="div-table">
 
-{{0f13d4665e5521da-0654e35508cfbfa1}}
+{{7fe7450f2a683e75-0654e35508cfbfa1}}
 
-{{0f13d4665e5521da-9c3aaedc83e362c7}}
+{{7fe7450f2a683e75-9c3aaedc83e362c7}}
 
-{{0f13d4665e5521da-079d3bc362b53530}}
+{{7fe7450f2a683e75-1427c70badddfd91}}
 
 </div>
 '''
 translate = '''
 <div className="div-table">
 
-{{0f13d4665e5521da-0654e35508cfbfa1}}
+{{7fe7450f2a683e75-0654e35508cfbfa1}}
 
-{{0f13d4665e5521da-9c3aaedc83e362c7}}
+{{7fe7450f2a683e75-9c3aaedc83e362c7}}
 
-{{0f13d4665e5521da-079d3bc362b53530}}
+{{7fe7450f2a683e75-1427c70badddfd91}}
 
 </div>
 '''
 
 [[block]]
-key = "0f13d4665e5521da-0654e35508cfbfa1"
+key = "7fe7450f2a683e75-0654e35508cfbfa1"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-title.webp').default} width="40%" class="right-image"/>
@@ -94,7 +98,7 @@ translate = '''
 '''
 
 [[block]]
-key = "0f13d4665e5521da-9c3aaedc83e362c7"
+key = "7fe7450f2a683e75-9c3aaedc83e362c7"
 type = "heading"
 origin = '''
 ## 产品简介
@@ -104,13 +108,114 @@ translate = '''
 '''
 
 [[block]]
-key = "0f13d4665e5521da-079d3bc362b53530"
+key = "7fe7450f2a683e75-1427c70badddfd91"
 type = "paragraph"
 origin = '''
-BIGTREETECH Pi 2 是基于 RK3566 的单板计算机，可从 microSD 卡或板载 eMMC 启动。使用 Klipper 镜像时，可通过 USB 或外接 CAN 适配器连接打印机主板。
+BIGTREETECH Pi 2 是基于 RK3566 的单板计算机。使用 Klipper 镜像时，可通过 USB 或外接 CAN 适配器连接打印机主板。
 '''
 translate = '''
-BIGTREETECH Pi 2 is an RK3566 single-board computer that boots from microSD or onboard eMMC. With a Klipper image, it can connect to the printer controller over USB or an external CAN adapter.
+BIGTREETECH Pi 2 is an RK3566 single-board computer. With a Klipper image, it can connect to the printer controller over USB or an external CAN adapter.
+'''
+
+[[block]]
+key = "3a8c7e13cbb63d00"
+type = "heading"
+origin = '''
+## 选择版本
+'''
+translate = '''
+## Select your model
+'''
+
+[[block]]
+key = "e1e371264d468c0a"
+type = "paragraph"
+origin = '''
+请按包装或订单上的型号选择版本。
+'''
+translate = '''
+Select the model shown on the packaging or in your order.
+'''
+
+[[block]]
+key = "57edd5422919a438"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{57edd5422919a438-fb9f46eeffb9b37c}}
+
+    {{57edd5422919a438-b7525e6253653ca7}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{57edd5422919a438-fb9f46eeffb9b37c}}
+
+    {{57edd5422919a438-b7525e6253653ca7}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "57edd5422919a438-fb9f46eeffb9b37c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{57edd5422919a438-fb9f46eeffb9b37c-9bfab56a25d75a5a}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{57edd5422919a438-fb9f46eeffb9b37c-9bfab56a25d75a5a}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "57edd5422919a438-fb9f46eeffb9b37c-9bfab56a25d75a5a"
+type = "paragraph"
+origin = '''
+Pi 2 标准配置为 2 GB LPDDR4 内存和 32 GB eMMC 5.1，可从 eMMC 或 microSD 卡启动。
+'''
+translate = '''
+The standard Pi 2 comes with 2 GB of LPDDR4 memory and 32 GB of eMMC 5.1 storage. It can boot from eMMC or a microSD card.
+'''
+
+[[block]]
+key = "57edd5422919a438-b7525e6253653ca7"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{57edd5422919a438-b7525e6253653ca7-59039f6530910572}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{57edd5422919a438-b7525e6253653ca7-59039f6530910572}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "57edd5422919a438-b7525e6253653ca7-59039f6530910572"
+type = "paragraph"
+origin = '''
+Pi 2 Lite 没有板载 eMMC。请将系统写入 microSD 卡，插入板背面的卡槽。系统运行期间请勿拔卡。
+'''
+translate = '''
+Pi 2 Lite has no onboard eMMC. Write the OS image to a microSD card and insert it into the slot on the back of the board. Keep the card inserted while the system is running.
 '''
 
 [[block]]
@@ -124,14 +229,13 @@ translate = '''
 '''
 
 [[block]]
-key = "78c500a6342fa184"
+key = "2f1410afbceae0d1"
 type = "table"
 origin = '''
 | 项目 | 规格 |
 | --- | --- |
 | 处理器 | 四核 Cortex-A55，最高 1.8 GHz |
 | GPU / NPU | Mali-G52 / 0.8 TOPS |
-| 标准配置 | 2 GB LPDDR4，32 GB eMMC 5.1 |
 | 外形尺寸 | 93.8 mm $\times$ 56 mm |
 | 安装孔距 | 58.2 mm $\times$ 49.4 mm |
 | 供电 | USB-C 5 V / 2 A 或接线端子 DC 12–24 V |
@@ -146,7 +250,6 @@ translate = '''
 | --- | --- |
 | CPU | Quad-core Cortex-A55, up to 1.8 GHz |
 | GPU / NPU | Mali-G52 / 0.8 TOPS |
-| Standard configuration | 2 GB LPDDR4, 32 GB eMMC 5.1 |
 | Dimensions | 93.8 mm $\times$ 56 mm |
 | Mounting hole spacing | 58.2 mm $\times$ 49.4 mm |
 | Power | USB-C 5 V / 2 A or 12–24 V DC at the terminal |

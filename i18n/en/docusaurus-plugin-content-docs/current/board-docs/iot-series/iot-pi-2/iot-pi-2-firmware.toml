@@ -1,18 +1,18 @@
 [metadata]
 
 [[block]]
-key = "57326618e57ff84d"
+key = "8615dacbed8e1f23"
 type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
-description: 写入 microSD 卡或 eMMC 并配置外设
+description: Pi 2 和 Pi 2 Lite 系统安装与配置
 ---
 '''
 translate = '''
 ---
 sidebar_position: 3
-description: Install the OS on microSD or eMMC and set up peripherals
+description: OS installation and setup for Pi 2 and Pi 2 Lite
 ---
 '''
 
@@ -79,32 +79,32 @@ Pi 2 and CB2 share the same [OS images](https://github.com/bigtreetech/CB2/relea
 '''
 
 [[block]]
-key = "1063daadebcb003a"
+key = "80e53fb559fe1e31"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{1063daadebcb003a-ae0b71192bb3fcec}}
+{{80e53fb559fe1e31-2e76c86a18613fe2}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{1063daadebcb003a-ae0b71192bb3fcec}}
+{{80e53fb559fe1e31-2e76c86a18613fe2}}
 
 :::
 '''
 
 [[block]]
-key = "1063daadebcb003a-ae0b71192bb3fcec"
+key = "80e53fb559fe1e31-2e76c86a18613fe2"
 type = "paragraph"
 origin = '''
-写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。无需为临时从卡启动而擦除 eMMC。
+写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。
 '''
 translate = '''
-Writing an image overwrites the target drive. Back up your configuration and data, then check the drive name and capacity. You do not need to erase eMMC to boot temporarily from a card.
+Writing an image overwrites the target drive. Back up your configuration and data, then check the drive name and capacity.
 '''
 
 [[block]]
@@ -118,79 +118,135 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db"
+key = "751238f37bb6f4e5"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c}}
+
+    {{751238f37bb6f4e5-5732016627100829}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c}}
+
+    {{751238f37bb6f4e5-5732016627100829}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-407ee6b61d20e37c"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c-8f8a866fdd53b870}}
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c-8f8a866fdd53b870}}
+
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-407ee6b61d20e37c-8f8a866fdd53b870"
+type = "paragraph"
+origin = '''
+如需临时从卡启动，无需擦除 eMMC。
+'''
+translate = '''
+You do not need to erase eMMC to boot temporarily from a card.
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="pi2-install">
 
-    {{b640583a5832e5db-0174c9637c4eed5a}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3}}
 
-    {{b640583a5832e5db-4f797587845d6736}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736}}
 
-    {{b640583a5832e5db-9ac2431a67247063}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063}}
 
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="pi2-install">
 
-    {{b640583a5832e5db-0174c9637c4eed5a}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3}}
 
-    {{b640583a5832e5db-4f797587845d6736}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736}}
 
-    {{b640583a5832e5db-9ac2431a67247063}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063}}
 
 </Tabs>
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="sd" label="microSD" default>
 
-    {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="sd" label="microSD" default>
 
-    {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76"
 type = "list"
 composite = true
 origin = '''
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6}}
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea}}
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825}}
 '''
 translate = '''
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6}}
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea}}
-{{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6"
 type = "listItem"
 composite = true
 origin = '''
-1. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6-46524fca8ec7beb1}}
 '''
 translate = '''
-1. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6-46524fca8ec7beb1}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-7736515309b669a6-46524fca8ec7beb1"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-7736515309b669a6-46524fca8ec7beb1"
 type = "paragraph"
 origin = '''
 用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
@@ -200,128 +256,128 @@ Connect the card to a computer with a reader. In [balenaEtcher](https://etcher.b
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562"
 type = "listItem"
 composite = true
 origin = '''
-2. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562-37cefc4f78d6669e}}
 '''
 translate = '''
-2. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562-37cefc4f78d6669e}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-ca2b7774b050d7ea-e3caaf8e8a803664"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-04cf5dfb191a6562-37cefc4f78d6669e"
 type = "paragraph"
 origin = '''
-点击 `Flash!`。校验完成后安全弹出卡，在 Pi 2 断电时插卡。
+点击 `Flash!`。校验完成后，如需预设 Wi-Fi，请先按下文说明修改 BOOT 分区的 `system.cfg`。
 '''
 translate = '''
-Select `Flash!`. After verification, safely eject the card and insert it into the unpowered Pi 2.
+Select `Flash!`. After verification, you can set up Wi-Fi by editing `system.cfg` on the BOOT partition as described below.
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825"
 type = "listItem"
 composite = true
 origin = '''
-3. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3}}
+3. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825-84b0a53c6940fd48}}
 '''
 translate = '''
-3. {{b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3}}
+3. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825-84b0a53c6940fd48}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-0174c9637c4eed5a-638c5c926078e19e-4e6d29e1fe649145-0c8a47457e3fbfb3"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9524aa89138e56d3-d308be387af73a76-69a24be738d02825-84b0a53c6940fd48"
 type = "paragraph"
 origin = '''
-将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON，再上电。
+安全弹出卡，断电后插卡，将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON。设置完成后上电。
 '''
 translate = '''
-Set OTG KEY to OFF. If eMMC already contains an OS and you want to boot only from the card, set EMMC-EN to ON before powering up.
+Safely eject the card. With the board powered off, insert the card and set OTG KEY to OFF. If eMMC already contains an OS and you want to boot only from the card, set EMMC-EN to ON. Power on the board.
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="windows" label="Windows 写入 eMMC">
 
-    {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e}}
 
-    {{b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-8b9e083c5d26979f}}
 
-    {{b640583a5832e5db-4f797587845d6736-b33973221e731e82}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-b33973221e731e82}}
 
-    {{b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-bc4413f0a5c027d2}}
 
-    {{b640583a5832e5db-4f797587845d6736-36ed914722a920e7}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-36ed914722a920e7}}
 
-    {{b640583a5832e5db-4f797587845d6736-48da15777e874151}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-48da15777e874151}}
 
-    {{b640583a5832e5db-4f797587845d6736-726c8fce6749a18b}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-726c8fce6749a18b}}
 
-    {{b640583a5832e5db-4f797587845d6736-40ea0795c20ad403}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-40ea0795c20ad403}}
 
-    {{b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3a032b7c0c60a409}}
 
-    {{b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3fd0255bd48b830e}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="windows" label="Write eMMC from Windows">
 
-    {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e}}
 
-    {{b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-8b9e083c5d26979f}}
 
-    {{b640583a5832e5db-4f797587845d6736-b33973221e731e82}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-b33973221e731e82}}
 
-    {{b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-bc4413f0a5c027d2}}
 
-    {{b640583a5832e5db-4f797587845d6736-36ed914722a920e7}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-36ed914722a920e7}}
 
-    {{b640583a5832e5db-4f797587845d6736-48da15777e874151}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-48da15777e874151}}
 
-    {{b640583a5832e5db-4f797587845d6736-726c8fce6749a18b}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-726c8fce6749a18b}}
 
-    {{b640583a5832e5db-4f797587845d6736-40ea0795c20ad403}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-40ea0795c20ad403}}
 
-    {{b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3a032b7c0c60a409}}
 
-    {{b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3fd0255bd48b830e}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e"
 type = "list"
 composite = true
 origin = '''
-{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
-{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
 '''
 translate = '''
-{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
-{{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae"
 type = "listItem"
 composite = true
 origin = '''
-1. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
 '''
 translate = '''
-1. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-d66a27c915d72eae-f4f08897bc48015c"
 type = "paragraph"
 origin = '''
 关机断电，取出 microSD 卡。将 OTG KEY 拨到 ON，EMMC-EN 拨到 OFF。
@@ -331,18 +387,18 @@ Shut down, disconnect power and remove the microSD card. Set OTG KEY to ON and E
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8"
 type = "listItem"
 composite = true
 origin = '''
-2. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
 '''
 translate = '''
-2. {{b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-a20f2c30fd3c2e9e-4244175323012ad8-4b95f5e887434417"
 type = "paragraph"
 origin = '''
 按住 Recovery，用 USB-C 数据线连接电脑，识别设备后松开按键。
@@ -352,7 +408,7 @@ Hold Recovery and connect a USB-C data cable to the computer. Release the button
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-8b9e083c5d26979f"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-8b9e083c5d26979f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-flash-switches.webp').default} width="80%"/>
@@ -362,7 +418,7 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-b33973221e731e82"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-b33973221e731e82"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-recovery.webp').default} width="80%"/>
@@ -372,7 +428,7 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-bc4413f0a5c027d2"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-bc4413f0a5c027d2"
 type = "paragraph"
 origin = '''
 若电脑识别出 UMS 存储设备，可直接用 balenaEtcher 写入 eMMC。确认目标容量，忽略系统要求格式化其他分区的提示。
@@ -382,7 +438,7 @@ If the computer detects a UMS storage device, use balenaEtcher to write the eMMC
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-36ed914722a920e7"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-36ed914722a920e7"
 type = "paragraph"
 origin = '''
 若识别为 Rockusb 设备，下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。未识别时先用包内的驱动工具安装驱动，再按住 Recovery 重新连接。
@@ -392,7 +448,7 @@ For a Rockusb device, download and extract [RKDevTool](https://github.com/bigtre
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-48da15777e874151"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-48da15777e874151"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-driver.webp').default} width="75%"/>
@@ -402,7 +458,7 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-726c8fce6749a18b"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-726c8fce6749a18b"
 type = "paragraph"
 origin = '''
 打开 RKDevTool，确认显示 `LOADER` 或 `MASKROM`。将镜像解压为 `.img`，保留工具包的 Loader 和地址设置，在 System 行选择镜像，勾选 `Write by Address`，点击 `Run`。等待 `Download image OK`。
@@ -412,7 +468,7 @@ Open RKDevTool and check for `LOADER` or `MASKROM`. Extract the image to `.img`.
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-40ea0795c20ad403"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-40ea0795c20ad403"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
@@ -422,7 +478,7 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-3a032b7c0c60a409"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3a032b7c0c60a409"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-loader.webp').default} width="85%"/>
@@ -432,7 +488,7 @@ translate = '''
 '''
 
 [[block]]
-key = "b640583a5832e5db-4f797587845d6736-3fd0255bd48b830e"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-4f797587845d6736-3fd0255bd48b830e"
 type = "paragraph"
 origin = '''
 完成后安全断开 USB，将 OTG KEY 拨回 OFF，保持 EMMC-EN 为 OFF，再上电。
@@ -442,56 +498,56 @@ When writing finishes, safely disconnect USB. Set OTG KEY back to OFF, leave EMM
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="transfer" label="从 microSD 转到 eMMC">
 
-    {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="transfer" label="Transfer from microSD to eMMC">
 
-    {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a}}
+    {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a"
 type = "list"
 composite = true
 origin = '''
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
 '''
 translate = '''
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
-{{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5}}
+{{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2"
 type = "listItem"
 composite = true
 origin = '''
-1. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
 '''
 translate = '''
-1. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
+1. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-f19a636a152c5bc2-e28c5901c637b29b"
 type = "paragraph"
 origin = '''
 先写好 microSD 卡。断电后插卡，将 EMMC-EN 和 OTG KEY 均拨到 OFF。
@@ -501,18 +557,18 @@ Prepare a bootable microSD card. Insert it with power off and set EMMC-EN and OT
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff"
 type = "listItem"
 composite = true
 origin = '''
-2. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
 '''
 translate = '''
-2. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
+2. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-759ddc0c79ac5fff-13495528ffc13d55"
 type = "paragraph"
 origin = '''
 登录后用 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` 检查根文件系统确实位于卡上，且 eMMC 可见。无法区分时停止操作。
@@ -522,18 +578,18 @@ After login, run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`. Confirm that the root fi
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e"
 type = "listItem"
 composite = true
 origin = '''
-3. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
+3. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
 '''
 translate = '''
-3. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
+3. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-cf9d9656a239ae6e-9d6fd15395944aaa"
 type = "paragraph"
 origin = '''
 运行 `sudo armbian-install`。旧系统若只提供 `sudo nand-sata-install`，使用该命令。选择 `Boot from eMMC - system on eMMC`，核对目标后确认写入。
@@ -543,18 +599,18 @@ Run `sudo armbian-install`. On older images that only provide `sudo nand-sata-in
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5"
 type = "listItem"
 composite = true
 origin = '''
-4. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
+4. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
 '''
 translate = '''
-4. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
+4. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-0c06e5242cf316c5-ee41cd6060e43b6e"
 type = "paragraph"
 origin = '''
 若提示选择文件系统，选择 `ext4`。等待写入完成，按提示关机。
@@ -564,24 +620,135 @@ If prompted for a filesystem, select `ext4`. Wait for the write to finish and sh
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a"
 type = "listItem"
 composite = true
 origin = '''
-5. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
+5. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
 '''
 translate = '''
-5. {{b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
+5. {{751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01}}
 '''
 
 [[block]]
-key = "b640583a5832e5db-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01"
+key = "751238f37bb6f4e5-407ee6b61d20e37c-7a0effa23b3cae76-9ac2431a67247063-ce7d0ae594ec7d2a-d86e65511ab49a5a-cfbe2a07a4d1cf01"
 type = "paragraph"
 origin = '''
 断电后取出 microSD 卡，再上电。运行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`，确认根文件系统 `/` 位于 eMMC 上。
 '''
 translate = '''
 Disconnect power, remove the microSD card and power up again. Run `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` and confirm that the root filesystem `/` is on eMMC.
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{751238f37bb6f4e5-5732016627100829-efc5593eb7590570}}
+
+    {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{751238f37bb6f4e5-5732016627100829-efc5593eb7590570}}
+
+    {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-efc5593eb7590570"
+type = "paragraph"
+origin = '''
+Pi 2 Lite 没有板载 eMMC，无需调整 EMMC-EN。
+'''
+translate = '''
+Pi 2 Lite has no onboard eMMC. Leave EMMC-EN as it is.
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f"
+type = "list"
+composite = true
+origin = '''
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6}}
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562}}
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f}}
+'''
+translate = '''
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6}}
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562}}
+{{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f}}
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6-46524fca8ec7beb1}}
+'''
+translate = '''
+1. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6-46524fca8ec7beb1}}
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-7736515309b669a6-46524fca8ec7beb1"
+type = "paragraph"
+origin = '''
+用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
+'''
+translate = '''
+Connect the card to a computer with a reader. In [balenaEtcher](https://etcher.balena.io/), select the downloaded image and target card.
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562"
+type = "listItem"
+composite = true
+origin = '''
+2. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562-37cefc4f78d6669e}}
+'''
+translate = '''
+2. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562-37cefc4f78d6669e}}
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-04cf5dfb191a6562-37cefc4f78d6669e"
+type = "paragraph"
+origin = '''
+点击 `Flash!`。校验完成后，如需预设 Wi-Fi，请先按下文说明修改 BOOT 分区的 `system.cfg`。
+'''
+translate = '''
+Select `Flash!`. After verification, you can set up Wi-Fi by editing `system.cfg` on the BOOT partition as described below.
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f-38838f71c43c87fa}}
+'''
+translate = '''
+3. {{751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f-38838f71c43c87fa}}
+'''
+
+[[block]]
+key = "751238f37bb6f4e5-5732016627100829-87f8089e5215c24f-a2ab93e15826966f-38838f71c43c87fa"
+type = "paragraph"
+origin = '''
+安全弹出卡。断电后将卡插入板背面的 microSD 卡槽，将 OTG KEY 拨到 OFF，再上电启动。系统运行期间请勿拔卡。
+'''
+translate = '''
+Safely eject the card. With the board powered off, insert the card into the microSD slot on the back and set OTG KEY to OFF. Power on the board. Keep the card inserted while the system is running.
 '''
 
 [[block]]
@@ -595,7 +762,53 @@ translate = '''
 '''
 
 [[block]]
-key = "4b31ccdf78659a8f"
+key = "726911927ab3288d"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9}}
+
+    {{726911927ab3288d-c2ec98c31a21d988}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="pi2-board" queryString="board">
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9}}
+
+    {{726911927ab3288d-c2ec98c31a21d988}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "726911927ab3288d-1a780ff3c5bfd6d9"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9-4b31ccdf78659a8f}}
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9-ca51f166027c83cf}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="standard" label="Pi 2" default>
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9-4b31ccdf78659a8f}}
+
+    {{726911927ab3288d-1a780ff3c5bfd6d9-ca51f166027c83cf}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "726911927ab3288d-1a780ff3c5bfd6d9-4b31ccdf78659a8f"
 type = "paragraph"
 origin = '''
 仅在需要清空板载存储时操作。先备份，拔掉其他可移动存储设备。按 Windows 接线步骤连接，确认 RKDevTool 显示目标板为 `LOADER` 后，才可选择 `EraseAll`。此操作会删除 eMMC 全部数据。`MASKROM` 本身不能证明 eMMC 为空。
@@ -605,13 +818,42 @@ Use this only to clear onboard storage. Back up your data and disconnect other r
 '''
 
 [[block]]
-key = "ca51f166027c83cf"
+key = "726911927ab3288d-1a780ff3c5bfd6d9-ca51f166027c83cf"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/iot-pi-2-erase.webp').default} width="100%"/>
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pi-2/img/iot-pi-2-erase.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "726911927ab3288d-c2ec98c31a21d988"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{726911927ab3288d-c2ec98c31a21d988-24cb8441890fd22f}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="lite" label="Pi 2 Lite">
+
+    {{726911927ab3288d-c2ec98c31a21d988-24cb8441890fd22f}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "726911927ab3288d-c2ec98c31a21d988-24cb8441890fd22f"
+type = "paragraph"
+origin = '''
+Pi 2 Lite 没有可擦除的 eMMC。如需重装系统，请备份数据后重新写入 microSD 卡。
+'''
+translate = '''
+Pi 2 Lite has no eMMC to erase. To reinstall the OS, back up your data and rewrite the microSD card.
 '''
 
 [[block]]

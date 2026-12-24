@@ -1,9 +1,16 @@
 ---
 sidebar_position: 2
-description: CB2 硬件
+description: CB2 和 CB2 Lite 的引脚与启动方式
 ---
 
 # CB2 硬件
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
 
 ## 尺寸图
 
@@ -220,11 +227,25 @@ description: CB2 硬件
 
 ### SW1 按键说明
 
-SW1 按住会将 eMMC 信号线与 GND 短路，禁止主控与 eMMC 通信。
+<Tabs groupId="cb2-board" queryString="board">
 
-<ImageView src={require('./img/cb2-interface-1.webp').default} width="80%"/>
+    <TabItem value="standard" label="CB2" default>
 
-<ImageView src={require('./img/cb2-interface-2.webp').default} width="80%"/>
+        按住 SW1 会将 eMMC 信号线与 GND 短路，禁止主控与 eMMC 通信。
+
+        <ImageView src={require('./img/cb2-interface-1.webp').default} width="80%"/>
+
+        <ImageView src={require('./img/cb2-interface-2.webp').default} width="80%"/>
+
+    </TabItem>
+
+    <TabItem value="lite" label="CB2 Lite">
+
+        CB2 Lite 没有板载 eMMC，从 microSD 卡启动时无需按住 SW1。请在断电后将系统卡插入底板上供核心板使用的卡槽。
+
+    </TabItem>
+
+</Tabs>
 
 ### GPIO (40 针) {/* #40-pin-gpio */}
 

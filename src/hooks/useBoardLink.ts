@@ -2,11 +2,13 @@ import { useMemo } from 'react';
 import { useLocation } from '@docusaurus/router';
 import { useQueryString } from '@docusaurus/theme-common';
 
-// Only these hardware/firmware pairs share the same board tab values.
+// Valid board selections shared by each product and its hardware and firmware pages.
 const boardVersions = new Map([
     ['skr-mini-e3', ['v3-0', 'v3-0-1']],
     ['octopus-pro', ['v1-0', 'v1-1']],
     ['kraken', ['v1-0', 'v1-1']],
+    ['iot-cb2', ['standard', 'lite']],
+    ['iot-pi-2', ['standard', 'lite']],
     ['iot-pad7', ['cb1', 'cm4']],
 ]);
 

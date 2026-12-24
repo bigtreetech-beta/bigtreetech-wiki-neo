@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: 供电，启动开关和扩展接口
+description: Pi 2 和 Pi 2 Lite 的供电与启动开关
 ---
 
 # BIGTREETECH Pi 2 硬件功能
@@ -17,6 +17,8 @@ import TabItem from '@theme/TabItem';
 <ImageView src={require('./img/iot-pi-2-dimensions.webp').default} width="85%"/>
 
 ## 接口位置
+
+下图为 Pi 2 标准版。Pi 2 Lite 保留了 EMMC-EN 开关，但没有板载 eMMC。
 
 <ImageView src={require('./img/iot-pi-2-top.webp').default} width="100%"/>
 
@@ -36,14 +38,30 @@ M.2 接口不支持热插拔。安装或拆卸固态硬盘前，先关机并断�
 
 ## 启动与 USB 模式
 
-断电后切换开关。正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+切换开关或插拔 microSD 卡前，请先关机并断电。
 
-| 开关 | OFF | ON |
-| --- | --- | --- |
-| EMMC-EN | 允许访问 eMMC | 禁用 eMMC 启动 |
-| OTG KEY | 正常使用 USB 外设 | USB-C 连接电脑，黑色 USB 2.0 接口不可用 |
+<Tabs groupId="pi2-board" queryString="board">
 
-<ImageView src={require('./img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+    <TabItem value="standard" label="Pi 2" default>
+
+        正常从 eMMC 启动时，取出 microSD 卡，将两个开关都拨到 OFF。
+
+        | 开关 | OFF | ON |
+        | --- | --- | --- |
+        | EMMC-EN | 允许访问 eMMC | 禁用 eMMC 启动 |
+        | OTG KEY | 正常使用 USB 外设 | USB-C 连接电脑，黑色 USB 2.0 接口不可用 |
+
+        <ImageView src={require('./img/iot-pi-2-emmc-enable.webp').default} width="55%"/>
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        将系统卡插入板背面的 microSD 卡槽。正常使用 USB 外设时，将 OTG KEY 拨到 OFF。无需调整 EMMC-EN。
+
+    </TabItem>
+
+</Tabs>
 
 <ImageView src={require('./img/iot-pi-2-otg.webp').default} width="70%"/>
 
