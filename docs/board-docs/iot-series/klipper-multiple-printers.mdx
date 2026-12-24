@@ -1,0 +1,107 @@
+---
+sidebar_position: 20
+description: 使用 KIAUH 在一台 CB1 上安装多个 Klipper 和 Moonraker 实例，并为每台打印机分配独立的端口和配置文件。
+---
+
+# 用一台上位机控制多台打印机
+
+以一台 CB1 通过 USB 连接两台打印机为例。每台打印机使用独立的 Klipper 实例，Moonraker 端口和配置目录。两台打印机共用 CB1 的 IP 地址和一个 Mainsail 或 Fluidd 界面。
+
+## 准备上位机
+
+- 全新安装时，按 [CB1 软件配置](/board-docs/iot-series/iot-cb1/iot-cb1-firmware.md) 写入 minimal 镜像，连接网络并通过 SSH 登录普通用户账号。
+- 已有可用的 Klipper 系统时，先备份各台打印机的配置和宏。保留已有实例，只添加缺少的实例。不要重新写入系统卡。
+- 确认各台打印机的主板已烧录与上位机兼容的 Klipper USB 固件。首次连接时，逐台核对主板与打印机的对应关系。
+
+:::warning
+
+重启上位机会中断它控制的所有打印任务。安装或更新服务前，请先确认所有打印机均已空闲并关闭加热器。
+
+:::
+
+## 安装 Klipper 和 Moonraker
+
+首次使用 [dw-0/kiauh](https://github.com/dw-0/kiauh) 时，执行以下命令。已安装 KIAUH 时，只需执行最后一行。
+
+```bash
+sudo apt update
+sudo apt install git
+cd ~
+git clone https://github.com/dw-0/kiauh.git
+~/kiauh/kiauh.sh
+```
+
+1. 在 KIAUH 主菜单选择 `Install`，再选择 `Klipper`。全新安装两台时，实例数输入 `2`。已安装一台且提示输入新增数量时，输入 `1`。
+2. 按提示确认实例名称。以下以 `p1` 和 `p2` 为例。如果安装时修改了用户组，退出 SSH 并重新登录。
+3. 选择 `Moonraker`，为每个 Klipper 实例安装对应的 Moonraker。记下安装结果中各实例的地址和端口。
+4. 安装 Mainsail 或 Fluidd，按提示配置网页端。已安装时无需重复安装。
+
+## 核对端口和配置目录
+
+在各实例的 `config/moonraker.conf` 中查看 `[server]` 下的 `port` 和 `klippy_uds_address`。端口不能重复，套接字路径必须指向同一台打印机的 Klipper 实例。
+
+以下是 KIAUH 多实例目录和端口的示例。请使用实际安装结果。
+
+| 打印机 | 数据目录 | Moonraker 端口 | Klipper 套接字 |
+| --- | --- | --- | --- |
+| p1 | `~/printer_p1_data` | `7125` | `~/printer_p1_data/comms/klippy.sock` |
+| p2 | `~/printer_p2_data` | `7126` | `~/printer_p2_data/comms/klippy.sock` |
+
+## 将主板分配给打印机
+
+1. 先连接第一台主板，执行以下命令，记录新增的设备路径。再接入下一台，重复检查。如果接线需要断电，请先正常关闭系统并断电。
+
+    ```bash
+    ls -l /dev/serial/by-id/
+    ```
+
+2. 在浏览器中打开 CB1 的 IP 地址。以 Mainsail 为例，在界面设置的打印机列表中添加两台打印机。主机地址均填写 CB1 的局域网 IP，端口分别填写对应的 Moonraker 端口。
+3. 切换到第一台打印机，在配置文件列表中打开或上传该机的 `printer.cfg`。将 `[mcu]` 的 `serial:` 设为第一台主板的完整设备路径。不要把同一路径分配给两台打印机。
+4. 检查 `[include mainsail.cfg]` 等引用的文件是否在当前实例的配置目录中。确认 `[virtual_sdcard]` 的 `path:` 指向当前实例的 `gcodes` 目录。
+5. 保存配置并执行 `RESTART`。切换到第二台打印机，用第二台的配置和设备路径重复以上设置。
+
+如果两块主板的 USB 标识相同，使用 `ls -l /dev/serial/by-path/` 按 USB 端口区分。固定各主板接入的 USB 端口，换线或换端口后重新核对路径。
+
+### 上传的文件出现在另一台打印机上
+
+检查两台打印机是否共用了同一目录。如果只读的 `mainsail.cfg` 使用默认路径，在 `printer.cfg` 的 `[include mainsail.cfg]` 之后覆盖该设置。已有 `[virtual_sdcard]` 时，直接修改原配置段。
+
+```klipper_cfg title="printer.cfg"
+[virtual_sdcard]
+path: ~/printer_p1_data/gcodes
+on_error_gcode: CANCEL_PRINT
+```
+
+上例适用于使用 Mainsail 默认取消打印宏的 p1。配置 p2 时将路径改成 `~/printer_p2_data/gcodes`。重新启动对应的 Klipper 实例后，分别上传一个文件，确认各自的文件列表正确。
+
+## 验证连接
+
+逐台切换打印机，确认 Klipper 就绪且温度读数正常。对于装有机械限位开关的打印机，在控制台执行以下命令，手动按住该机的一个限位开关后再执行一次。
+
+```gcode
+QUERY_ENDSTOPS
+```
+
+只有对应打印机的限位状态应发生变化。如果控制界面与实物不对应，先检查 Moonraker 端口，套接字和主板路径，确认无误后再归零或加热。
+
+## 在 KlipperScreen 上切换打印机
+
+使用本机触摸屏时，可通过 KIAUH 安装 KlipperScreen。用运行 KlipperScreen 的账号编辑配置文件。两台打印机共用一份 `KlipperScreen.conf`。
+
+- 启动时若用 `-c` 指定了已有文件，编辑该文件。
+- 否则依次检查 `~/printer_data/config/KlipperScreen.conf`，`~/.config/KlipperScreen/KlipperScreen.conf` 和 KlipperScreen 安装目录下的 `KlipperScreen.conf`，编辑第一个找到的文件。
+- 若都不存在，执行 `mkdir -p ~/.config/KlipperScreen`，再新建 `~/.config/KlipperScreen/KlipperScreen.conf`。
+
+为每台打印机添加一个独立的配置段，端口号填写对应的 Moonraker 端口。下面的 `127.0.0.1` 仅适用于 KlipperScreen 和 Moonraker 运行在同一台上位机上的情况。
+
+```ini title="KlipperScreen.conf"
+[printer p1]
+moonraker_host: 127.0.0.1
+moonraker_port: 7125
+
+[printer p2]
+moonraker_host: 127.0.0.1
+moonraker_port: 7126
+```
+
+保存后重启 KlipperScreen，在打印机列表中分别连接两台打印机。

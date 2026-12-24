@@ -9,7 +9,7 @@ description: Write an operating system to a Raspberry Pi compute module on a Man
 
 Check that your board revision supports the compute module. Use a microSD card for a Lite module or write directly to onboard storage for an eMMC module. This installs the host operating system. Flash the mainboard MCU separately.
 
-Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer and choose a compatible [operating system image](https://www.raspberrypi.com/software/operating-systems/). For eMMC on Windows, also install [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32).
+Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer and choose a compatible [operating system image](https://www.raspberrypi.com/software/operating-systems/).
 
 :::warning
 
@@ -25,9 +25,14 @@ Connect the microSD card to your computer with a card reader.
 
 ### eMMC module
 
+Before connecting the board, choose one of the following methods to prepare your computer.
+
+- **Built-in Imager support**: In Raspberry Pi Imager, press `Ctrl + Alt + S` on Windows or Linux, or `Cmd + Option + S` on macOS. Under `Advanced Features`, turn on `Enable Rpiboot/Fastboot Support` and click `Apply`.
+- **Standalone tool**: If Imager does not offer this option, install [rpiboot](https://github.com/raspberrypi/usbboot/tree/master/win32) on Windows. On Linux or macOS, follow the [usbboot build instructions](https://github.com/raspberrypi/usbboot#building) to install `rpiboot`.
+
 1. With power disconnected, set switches 3 (`BOOT` or `RPIBOOT`) and 4 (`USBOTG`) to `ON`.
 2. Connect the board to your computer with a USB Type-C data cable and power it according to its specifications.
-3. Run `rpiboot` and wait for the eMMC drive to appear on your computer.
+3. If you enabled built-in support, wait for Imager to detect the compute module. If you use the standalone tool, launch `rpiboot - Mass Storage Gadget` on Windows, run `sudo rpiboot` on Linux, or run `rpiboot -d mass-storage-gadget64` on macOS. Wait for the eMMC drive to appear on your computer.
 
 ## Write the operating system
 
@@ -39,7 +44,7 @@ Connect the microSD card to your computer with a card reader.
 
    <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-2.png').default} width="65%"/>
 
-3. Select the microSD card or eMMC drive you connected, confirm the target and start writing.
+3. Select the microSD card or eMMC you connected. For Raspberry Pi OS, set the hostname, username and password, enable SSH and select an authentication method before writing the image. For Wi-Fi, enter the network name and password. If a custom image lacks these options, follow its instructions to configure networking and SSH. Check the target drive before you start writing.
 
    <ImageView src={require('@site/docs/board-docs/manta-series/img/cm-flash-3.png').default} width="65%"/>
 
@@ -52,7 +57,17 @@ Connect the microSD card to your computer with a card reader.
 - **Lite**: With power disconnected, insert the system card into `SOC-Card`. The `MCU-Card` slot is for mainboard MCU updates only.
 - **eMMC**: Disconnect board power and USB, then return switches 3 and 4 to `OFF`.
 
-Power on the board and wait for the operating system to start.
+Power on the board and wait for the system to start. For a wired connection, plug the Ethernet cable into the board.
+
+### Connect over SSH
+
+Find the compute module's IP address in your router's device list. Open a terminal on a computer on the same local network. Use the username you set when writing the image and the module's actual IP address. For example, if the username is `maker` and the address is `192.168.1.50`, run this command.
+
+```bash
+ssh maker@192.168.1.50
+```
+
+Verify the host fingerprint on the first connection, then sign in with your password or key. If the connection is refused, check that SSH is enabled.
 
 ## CM4 Peripheral Setup
 

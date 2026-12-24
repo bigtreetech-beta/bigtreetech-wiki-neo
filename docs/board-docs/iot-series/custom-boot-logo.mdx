@@ -1,0 +1,130 @@
+---
+sidebar_position: 21
+description: 在 BIGTREETECH Pi 和 CB 系列上按系统版本替换开机图案，备份原图并恢复默认显示。
+---
+
+# 自定义开机图案
+
+先按系统镜像版本选择方法。下列操作更改系统启动时显示的图案，不会更改 KlipperScreen 的界面。
+
+| 设备与系统 | 使用的方法 |
+| --- | --- |
+| BIGTREETECH Pi 第一代或 CB1，系统版本低于 V3.0.0 | 替换 `bootsplash.armbian` |
+| BIGTREETECH Pi 第一代或 CB1，系统版本为 V3.0.0 及以上 | 更换 Plymouth 主题图片 |
+| BIGTREETECH Pi 2 或 CB2 | 更换 Plymouth 主题图片 |
+
+操作前备份系统卡或 eMMC 中的重要数据。以下步骤以 BIGTREETECH 提供的系统镜像为例。若找不到对应文件或主题，请先核对镜像版本，不要直接创建同名文件覆盖系统设置。
+
+## 更换 Plymouth 主题图片
+
+### 确认主题和文件
+
+minimal 镜像可能未安装 Plymouth。通过 SSH 登录上位机，在同一个终端中执行以下命令。如果找不到命令或当前主题不是 `armbian`，请跳过本节。
+
+```bash
+/usr/sbin/plymouth-set-default-theme
+```
+
+检查主题文件中 `[boot-up]` 段的设置和原图。
+
+```bash
+theme=/usr/share/plymouth/themes/armbian
+sed -n '/^\[boot-up\]/,/^\[/p' "$theme/armbian.plymouth" | grep '^UseFirmwareBackground='
+ls -l "$theme"/bgrt-fallback.png "$theme"/watermark.png
+```
+
+确认两张原图都存在，按命令输出选择要替换的文件。若未显示以下任一设置，请先核对主题配置。
+
+| 启动设置 | 要替换的图片 |
+| --- | --- |
+| `UseFirmwareBackground=false` | 替换 `watermark.png`。此时不显示 `bgrt-fallback.png` |
+| `UseFirmwareBackground=true` | 如果设备没有提供固件图案，替换 `bgrt-fallback.png` 可更换主图。要更换下图底部的标志，替换 `watermark.png` |
+
+下图为旧版主题示例。新版主题中 `watermark.png` 的位置可能不同。
+
+<ImageView src={require('./img/boot-logo-plymouth.webp').default} width="75%"/>
+
+使用与原图尺寸一致的 PNG。官方主题中的 `bgrt-fallback.png` 为 $256 \times 256$ 像素，`watermark.png` 为 $360 \times 40$ 像素。保留加载动画文件 `throbber-*.png`。
+
+### 备份并替换
+
+1. 先备份原图。记下最后一行输出的备份目录，恢复时需要使用。
+
+    ```bash
+    backup=$(mktemp -d "$HOME/boot-logo.XXXXXX")
+    cp "$theme"/bgrt-fallback.png "$theme"/watermark.png "$backup/"
+    ls -l "$backup"
+    echo "$backup"
+    ```
+
+2. 确认两张原图都已备份。将新图片命名为要替换的文件名，通过 SFTP 上传到当前用户的主目录。以下以 `watermark.png` 为例。若要更换旧版主图，将第一行的文件名改为 `bgrt-fallback.png`。
+
+    ```bash
+    logo=watermark.png
+    sudo install -m 644 "$HOME/$logo" "$theme/$logo"
+    ```
+
+3. 更新启动镜像。若命令报错，先检查磁盘空间和主题文件，不要直接重启。
+
+    ```bash
+    sudo /usr/sbin/plymouth-set-default-theme -R armbian
+    ```
+
+4. 更新成功后，检查 `/boot/armbianEnv.txt` 中的 `bootlogo` 设置。若已设为 `bootlogo=true`，跳过此步。若文件不存在或镜像不支持该选项，请勿自行创建文件或添加参数。
+
+    若为 `bootlogo=false`，先将配置文件备份到前面记录的目录，再打开原文件，将该行改为 `bootlogo=true` 并保存。只保留一行生效的 `bootlogo` 设置。
+
+    ```bash
+    cp -i /boot/armbianEnv.txt "$backup/" && sudo nano /boot/armbianEnv.txt
+    ```
+
+5. 确认打印机空闲后，执行 `sudo reboot`，观察启动时的图案。
+
+### 恢复原图
+
+重新登录后，先将下例中的备份目录替换为之前记录的实际路径。
+
+```bash
+backup="$HOME/boot-logo.XXXXXX"
+theme=/usr/share/plymouth/themes/armbian
+sudo install -m 644 "$backup/bgrt-fallback.png" "$theme/bgrt-fallback.png"
+sudo install -m 644 "$backup/watermark.png" "$theme/watermark.png"
+sudo /usr/sbin/plymouth-set-default-theme -R armbian
+```
+
+若之前改过 `bootlogo`，可对照备份将该参数恢复为原值。更新成功后重启。系统升级可能还原主题图片，请另外保留自定义图片，方便升级后重新应用。
+
+## 替换旧版 bootsplash.armbian
+
+以下步骤仅适用于使用 `/usr/lib/firmware/bootsplash.armbian` 的旧版系统。
+
+1. 在 x86-64 Linux 电脑上安装 Git 和 ImageMagick，下载 [bigtreetech/armbian-bootlogo](https://github.com/bigtreetech/armbian-bootlogo)。以下以 Debian 或 Ubuntu 为例。
+
+    ```bash
+    sudo apt install git imagemagick
+    git clone https://github.com/bigtreetech/armbian-bootlogo.git
+    cd armbian-bootlogo
+    ```
+
+2. 用自己的 PNG 图片替换目录中的 `logo.png`，保留 `spinner.gif`。在该目录运行打包脚本。
+
+    ```bash
+    chmod +x bootsplash-packer
+    bash create-bootsplash.sh
+    ls -lh bootsplash.armbian
+    ```
+
+3. 确认打包过程没有报错，且 `bootsplash.armbian` 的修改时间与本次打包时间一致，文件大小不为零。通过 SFTP 将该文件上传到上位机的用户主目录。随后通过 SSH 登录上位机，备份原文件。备份文件已存在时，请另选文件名并记下路径。
+
+    ```bash
+    cp -i /usr/lib/firmware/bootsplash.armbian ~/bootsplash.armbian.original
+    ```
+
+4. 检查备份后替换原文件并更新启动镜像。
+
+    ```bash
+    sudo install -m 644 ~/bootsplash.armbian /usr/lib/firmware/bootsplash.armbian
+    sudo update-initramfs -u
+    ```
+
+5. 更新成功且打印机空闲后，执行 `sudo reboot` 验证。要恢复原图，在第 4 步改用备份文件 `~/bootsplash.armbian.original`，重新更新启动镜像并重启。

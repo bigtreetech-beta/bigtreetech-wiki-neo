@@ -72,6 +72,25 @@ Microstep pins share SPI signals. If you combine standalone and SPI drivers, che
     </TabItem>
 </Tabs>
 
+### Standalone driver microstepping table
+
+Use this table only for standalone STEP/DIR drivers. Switch off the board and motor supplies and disconnect USB power. Read the three jumper columns in the order shown in the STEP/DIR diagram above. For `H`, connect the center pin to 3.3 V. For `L`, connect it to 0 V. Never short 3.3 V to 0 V.
+
+| MS3/2 | MS2/1 | MS1/0 | A4988 | DRV8825 | LV8729 | BIGTREETECH ST820 V1.0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| L | L | L | Full step | Full step | Full step | Full step |
+| L | L | H | 1/2 | 1/2 | 1/2 | 1/2 |
+| L | H | L | 1/4 | 1/4 | 1/4 | 1/4 |
+| L | H | H | 1/8 | 1/8 | 1/8 | 1/8 |
+| H | L | L | — | 1/16 | 1/16 | 1/16 |
+| H | L | H | — | 1/32 | 1/32 | 1/32 |
+| H | H | L | — | 1/32 | 1/64 | 1/128 |
+| H | H | H | 1/16 | 1/32 | 1/128 | 1/256 |
+
+A dash (`—`) marks a combination that the chip datasheet does not list. Pin labels vary by module, so check the order against the module pinout. For example, to use an A4988 at 1/16 microstepping, set all three columns high and set `microsteps: 16` in the corresponding motor section in Klipper.
+
+Microstep jumpers do not set the motor current. Before adjusting the current, check the sense resistor and reference voltage formula in the [driver module documentation](https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver).
+
 ### Sensorless homing
 
 For sensorless homing with a StallGuard driver, fit the DIAG jumper and disconnect the mechanical switch on that axis. Remove the jumper for a mechanical endstop.
