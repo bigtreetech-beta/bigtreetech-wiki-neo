@@ -7,7 +7,7 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
-import Translate, {translate} from '@docusaurus/Translate';
+import Translate from '@docusaurus/Translate';
 
 function HomepageHeader() {
     const { siteConfig } = useDocusaurusContext();
@@ -17,7 +17,6 @@ function HomepageHeader() {
                 <Heading as="h1" className="hero__title">
                     {siteConfig.title}
                 </Heading>
-                <p className="hero__subtitle"><Translate>Wiki 迁移中...</Translate></p>
                 <div className={styles.buttons}>
                     <Link
                         className="button button--secondary button--lg"
@@ -38,11 +37,6 @@ export default function Home(): ReactNode {
             description="BIGTREETECH WiKi">
             <HomepageHeader />
             <main>
-                <br />
-                <div className="text--center padding-horiz--md">
-
-                </div>
-
                 <HomepageFeatures />
             </main>
         </Layout>
