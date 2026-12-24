@@ -10,17 +10,23 @@ description: EBB PRO R1 Hardware
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
+import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
+
 {/* import lib end */}
 
 ## Machine Dimensions
 
-:::info[STEP File]
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
+    fileName="ebb-pro-r1-release.zip"
+/>
 
-EBB PRO R1 STEP [ebb-pro-r1-release.zip](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip)
-
-EBB PRO R1 Backplate Template [ebb-pro-r1-backplate-template.STEP](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP)
-
-:::
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
+    fileName="ebb-pro-r1-backplate-template.STEP"
+/>
 
 <ImageView
     src={require('@site/docs/board-docs/ebb-series/ebb-pro-r1/img/ebb-pro-r1-asm-1.webp').default}
@@ -31,14 +37,13 @@ EBB PRO R1 Backplate Template [ebb-pro-r1-backplate-template.STEP](https://githu
     width="45%"
 />
 
-
 ## Pinout
 
-:::info[Schematic]
+<SchematicCard 
+    fileName="ebb-pro-r1-schematic-release.pdf"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
 
-EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf)
-
-:::
+/>
 
 <ImageView
     src={require('@site/docs/board-docs/ebb-series/ebb-pro-r1/img/ebb-pro-r1-pinout-release.webp').default}
