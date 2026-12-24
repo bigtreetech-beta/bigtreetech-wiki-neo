@@ -190,6 +190,9 @@ importers:
       '@mdx-js/react':
         specifier: ^3.0.0
         version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+      '@neko_vecter/component-cards':
+        specifier: ^0.1.3
+        version: 0.1.3(@types/react@19.3.0)(react@19.3.0)
       '@neko_vecter/meow-comment-ui':
         specifier: ^1.0.6
         version: 1.0.6(@tiptap/pm@3.35.1)
@@ -1808,6 +1811,11 @@ packages:
 
   '@napi-rs/wasm-runtime@1.0.7':
     resolution: {integrity: sha512-SeDnOO0Tk7Okiq6DbXmmBODgOAb9dp9gjlphokTUxmt8U3liIP1ZsozBahH69j/RJv+Rfs6IwUKHTgQYJ/HBAw==}
+
+  '@neko_vecter/component-cards@0.1.3':
+    resolution: {integrity: sha512-fSP+aABaZzCPnBLZdy+xQhYKvhQL2HBpoh+xlaFvuz2/P/9BGVOO7v5Nlmi09klG6ZqFJ44LIvDNS1hXEKXuWA==}
+    peerDependencies:
+      react: '>=18.0.0'
 
   '@neko_vecter/i18n-toolkit@1.0.2':
     resolution: {integrity: sha512-uqK6/g0emOBpUgUA0twAmavI4cTDl8VvpSU8pNSMHMB1MObfHnjPB9QfXvRW8QBXWtwQZBR1yM4M1j+Dp7J+Bw==}
@@ -4278,6 +4286,15 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   lunr-languages@1.22.0:
     resolution: {integrity: sha512-zNog8491aJ5Fl4WGe+aiMcc851d7d5s31nuDjfR0qv5zoVFSBB8/nq/WLMP9Xrtx+UeLX7jDvKFEmus4V5aKZA==}
@@ -8956,6 +8973,13 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
+  '@neko_vecter/component-cards@0.1.3(@types/react@19.3.0)(react@19.3.0)':
+    dependencies:
+      lucide-react: 1.96.0(@types/react@19.3.0)(react@19.3.0)
+      react: 19.3.0
+    transitivePeerDependencies:
+      - '@types/react'
+
   '@neko_vecter/i18n-toolkit@1.0.2(supports-color@8.1.1)':
     dependencies:
       '@iarna/toml': 3.0.0
@@ -11608,6 +11632,12 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide-react@1.96.0(@types/react@19.3.0)(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+    optionalDependencies:
+      '@types/react': 19.3.0
 
   lunr-languages@1.22.0: {}
 
