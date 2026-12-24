@@ -1,12 +1,14 @@
 ---
 sidebar_position: 1
-description: RK3566 single-board computer
+description: Pi 2 and Pi 2 Lite single-board computers
 ---
 
 # BIGTREETECH Pi 2
 
 {/* import lib start */}
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
@@ -17,9 +19,29 @@ import DocCardList from '@theme/DocCardList';
 
 ## Overview
 
-BIGTREETECH Pi 2 is an RK3566 single-board computer that boots from microSD or onboard eMMC. With a Klipper image, it can connect to the printer controller over USB or an external CAN adapter.
+BIGTREETECH Pi 2 is an RK3566 single-board computer. With a Klipper image, it can connect to the printer controller over USB or an external CAN adapter.
 
 </div>
+
+## Select your model
+
+Select the model shown on the packaging or in your order.
+
+<Tabs groupId="pi2-board" queryString="board">
+
+    <TabItem value="standard" label="Pi 2" default>
+
+        The standard Pi 2 comes with 2 GB of LPDDR4 memory and 32 GB of eMMC 5.1 storage. It can boot from eMMC or a microSD card.
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        Pi 2 Lite has no onboard eMMC. Write the OS image to a microSD card and insert it into the slot on the back of the board. Keep the card inserted while the system is running.
+
+    </TabItem>
+
+</Tabs>
 
 ## Specifications
 
@@ -27,7 +49,6 @@ BIGTREETECH Pi 2 is an RK3566 single-board computer that boots from microSD or o
 | --- | --- |
 | CPU | Quad-core Cortex-A55, up to 1.8 GHz |
 | GPU / NPU | Mali-G52 / 0.8 TOPS |
-| Standard configuration | 2 GB LPDDR4, 32 GB eMMC 5.1 |
 | Dimensions | 93.8 mm $\times$ 56 mm |
 | Mounting hole spacing | 58.2 mm $\times$ 49.4 mm |
 | Power | USB-C 5 V / 2 A or 12–24 V DC at the terminal |

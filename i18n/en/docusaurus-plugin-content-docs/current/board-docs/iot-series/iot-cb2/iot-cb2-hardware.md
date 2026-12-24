@@ -1,9 +1,16 @@
 ---
 sidebar_position: 2
-description: CB2 Hardware
+description: CB2 and CB2 Lite pinout and boot options
 ---
 
 # CB2 Hardware
+
+{/* import lib start */}
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+{/* import lib end */}
 
 ## Size
 
@@ -220,11 +227,25 @@ description: CB2 Hardware
 
 ### SW1 Button Description
 
-Pressing and holding SW1 shorts the eMMC signal line to GND, preventing communication between the controller and the eMMC.
+<Tabs groupId="cb2-board" queryString="board">
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-1.webp').default} width="80%"/>
+    <TabItem value="standard" label="CB2" default>
 
-<ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-2.webp').default} width="80%"/>
+        Pressing and holding SW1 shorts the eMMC signal line to GND, preventing communication between the controller and the eMMC.
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-1.webp').default} width="80%"/>
+
+        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-interface-2.webp').default} width="80%"/>
+
+    </TabItem>
+
+    <TabItem value="lite" label="CB2 Lite">
+
+        CB2 Lite has no onboard eMMC. You do not need to hold SW1 to boot from microSD. With the carrier board powered off, insert the system card into the slot for the compute module.
+
+    </TabItem>
+
+</Tabs>
 
 ### GPIO (40-pin) {/* #40-pin-gpio */}
 

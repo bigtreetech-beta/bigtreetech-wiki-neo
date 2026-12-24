@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-description: CB2 软件配置
+description: CB2 和 CB2 Lite 系统安装与配置
 ---
 
 # CB2 软件配置
@@ -30,8 +30,14 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-<Tabs groupId="cb2-emmc-sd">
-    <TabItem value="cb2-sd" label="使用 microSD 卡" default>
+<Tabs groupId="cb2-board" queryString="board">
+
+    <TabItem value="standard" label="CB2" default>
+
+        从 eMMC 启动前请取出 microSD 卡。如需改用 microSD 卡，请先确认启动顺序并备份 eMMC 数据。
+
+        使用 microSD 卡时，按以下步骤操作。若要写入 eMMC 或从 NVMe 启动，请展开对应说明。
+
         1. 下载 [balenaEtcher](https://etcher.balena.io/)。
 
         2. 用读卡器将 microSD 卡连接到电脑。
@@ -44,239 +50,289 @@ import TabItem from '@theme/TabItem';
 
             <ImageView src={require('./img/cb2-etcher-flash.webp').default} width="60%"/>
 
-        5. 等待写入和校验完成，安全弹出卡。
+        5. 写入并校验后，如需预设 Wi-Fi，请按下文说明修改 BOOT 分区的 `system.cfg`。
 
             <ImageView src={require('./img/cb2-etcher-complete.webp').default} width="60%"/>
+
+        6. 从电脑安全弹出卡。将底板断电，把卡插入供核心板使用的 microSD 卡槽，再上电启动。
+
+        <details>
+            <summary>写入 eMMC</summary>
+
+            :::info
+
+            通过 Windows 电脑或已启动的 microSD 卡写入 eMMC，任选一种方法。
+
+            :::
+
+            <Tabs groupId="emmc-write" queryString="emmc-method">
+                <TabItem value="emmc-windows" label="电脑 (Windows) 烧录" default>
+
+                    :::note
+
+                    设备中不要插入 microSD 卡。
+
+                    :::
+
+                    1. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
+
+                        <ImageView src={require('./img/cb2-emmc-boot-switches.webp').default} width="60%"/>
+
+                    2. 将设备的 USB OTG 连接到电脑上
+
+                        :::note
+
+                        为了避免出现电脑 USB 供电不足导致的问题，最好使用带有外部供电的 USB-Hub，或者先使用外部的电源给设备供电
+
+                        :::
+
+                    3. 已安装 V3.0.1 或更新版本的 eMMC 通常会显示为 UMS (USB 存储设备)，可直接修改启动分区，写入镜像或格式化。
+
+                    4. 根据电脑实际识别的模式选择下方步骤。
+                    <Tabs groupId="device-mode" queryString="device-mode">
+                        <TabItem value="ums-mode" label="UMS" default>
+                            在 balenaEtcher 中选择系统镜像，核对目标为 eMMC 后写入。
+                        </TabItem>
+                        <TabItem value="loader-mode" label="LOADER">
+                            1. 下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。
+
+                            2. 安装驱动
+
+                                1. 在 "设备管理器" 中，如果发现"未知设备"意味着电脑缺少驱动
+
+                                    <ImageView src={require('./img/cb2-unknown-usb-device.webp').default} width="60%"/>
+
+                                2. 打开下载的 RKDevTool 中的 DriverAssitant 工具，先点击 "驱动卸载"，再点击 "驱动安装"，这样可以保证安装的驱动为最新版本的。
+
+                                    <ImageView src={require('./img/cb2-rockusb-driver-install.webp').default} width="60%"/>
+
+                                3. 等待安装完成后，重新拔插一下 Type-C 线，"设备管理器" 会识别出 "Rockusb Device"，意味着驱动已经安装成功
+
+                                    <ImageView src={require('./img/cb2-rockusb-device.webp').default} width="60%"/>
+
+                            3. 打开 RKDevTool
+
+                                <ImageView src={require('./img/cb2-rkdevtool.webp').default} width="60%"/>
+
+                                :::info
+
+                                软件中的参数默认如图所示，正常情况下仅需要设置 .img 系统实际的路径即可。如果您软件中的参数与图中不一致，请手动修改为一致。
+
+                                :::
+
+                                <ImageView src={require('./img/cb2-rkdevtool-flash.webp').default} width="60%"/>
+
+                                1. 找到下载的工具所在的路径
+
+                                2. 打开 RKDevTool 工具
+
+                                3. 确认软件识别到 `LOADER` 或 `MASKROM` 设备。
+
+                                4. 选择要烧录的系统（系统镜像需要提前解压为.img 文件，此工具不支持直接烧录压缩后的.xz 文件）
+
+                                5. 勾选"Write by Address"
+
+                                6. 点击"Run"，开始烧录系统
+
+                                7. `Download image OK` 意味着系统已经烧录成功
+                        </TabItem>
+                    </Tabs>
+
+                    5. 保存并安全弹出设备。断电后将 `nRPIBOOT` 和 `USB_OTG` 拨回 `OFF`，再上电启动。
+                </TabItem>
+                <TabItem value="emmc-micro-sd" label="microSD 卡烧录">
+                    1. 先将系统烧录到 microSD 卡中，然后将 microSD 卡插到主板的卡槽，然后等待系统启动。
+
+                    2. 通过以太网，Wi-Fi 或 USB 转 UART 登录终端。使用 minimal 镜像时，首次启动按提示创建普通用户并用该账号登录。以下默认账号仅适用于 Klipper 镜像。
+
+                        ```shell title="biqu 普通用户"
+                        Login: biqu
+                        Password: biqu
+                        ```
+
+                    3. 运行 `sudo armbian-install`。旧版镜像如仅提供 `sudo nand-sata-install`，请使用该命令。确认目标为 eMMC 后选择 `Boot from eMMC - system on eMMC`，再选择 `OK`。
+
+                        <ImageView src={require('./img/cb2-emmc-install-target.webp').default} width="60%"/>
+
+                    4. 选择 `Yes`，开始擦除并烧录系统到 eMMC
+
+                        <ImageView src={require('./img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
+
+                    5. 选择文件系统为 `1 ext4`，然后选择 `OK`
+
+                        <ImageView src={require('./img/cb2-emmc-ext4.webp').default} width="60%"/>
+
+                    6. 等待烧录完成
+
+                        <ImageView src={require('./img/cb2-emmc-install-progress.webp').default} width="60%"/>
+
+                    7. 烧录完成后会弹窗提示是否关机，选择 `Power off` 关机
+
+                        <ImageView src={require('./img/cb2-emmc-power-off.webp').default} width="60%"/>
+
+                    8. 关机后断电，然后拔出 microSD 卡，重新再通电即可从 eMMC 启动
+                </TabItem>
+            </Tabs>
+
+        </details>
+
+        <details>
+            <summary>通过 eMMC 引导 NVMe 启动</summary>
+
+            :::info
+
+            需要 V3.0.2 及其之后版本的系统才支持 NVMe 启动。
+
+            RK3566 先从 eMMC 加载 U-Boot，再从 NVMe 加载系统。安装或移除 NVMe 前先断电。
+
+            :::
+
+            1. 先从 microSD 卡启动系统。
+
+            2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
+
+                ```bash
+                findmnt -n -o SOURCE /
+                lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+                cat /sys/block/mmcblk1/device/type
+                ```
+
+                最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
+
+                ```shell
+                sudo mkfs /dev/mmcblk1
+                ```
+
+                如出现确认提示，重新核对设备名后再确认。
+
+                <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
+
+            3. 将 U-Boot 安装到 eMMC。
+
+                ```shell
+                sudo armbian-install
+                ```
+
+                在弹窗中选择 `Install/Update the bootloader on eMMC (/dev/mmcblk1)`
+
+            4. 写入完成后关闭系统
+
+                ```shell
+                sudo poweroff
+                ```
+
+            5. 按 Windows 写入 eMMC 的步骤连接电脑。此时 U-Boot 应将 NVMe 映射为 USB 存储设备。
+
+            6. 核对目标盘为 NVMe 后，用 balenaEtcher 写入系统镜像。写入完成后安全弹出，断电并将两个拨码开关拨回 `OFF`。
+
+        </details>
+
     </TabItem>
-    <TabItem value="cb2-emmc" label="使用 eMMC">
 
-        :::info
+    <TabItem value="lite" label="CB2 Lite">
 
-        通过 Windows 电脑或已启动的 microSD 卡写入 eMMC，任选一种方法。
+        CB2 Lite 没有板载 eMMC。请使用 microSD 卡启动。标准版通过 eMMC 引导 NVMe 的步骤不适用于此型号。
+
+        1. 下载 [balenaEtcher](https://etcher.balena.io/)。
+
+        2. 用读卡器将 microSD 卡连接到电脑。
+
+        3. 选择已下载的系统镜像。
+
+            <ImageView src={require('./img/cb2-etcher-select-image.webp').default} width="60%"/>
+
+        4. 确认目标为 microSD 卡，点击 `Flash!`。
+
+            <ImageView src={require('./img/cb2-etcher-flash.webp').default} width="60%"/>
+
+        5. 写入并校验后，如需预设 Wi-Fi，请按下文说明修改 BOOT 分区的 `system.cfg`。
+
+            <ImageView src={require('./img/cb2-etcher-complete.webp').default} width="60%"/>
+
+        6. 从电脑安全弹出卡。将底板断电，把卡插入供核心板使用的 microSD 卡槽，再上电启动。
+
+        系统运行期间请勿拔卡。
+
+    </TabItem>
+
+</Tabs>
+
+### 擦除 eMMC {/* #擦除emmc */}
+
+<Tabs groupId="cb2-board" queryString="board">
+
+    <TabItem value="standard" label="CB2" default>
+
+        :::warning[数据丢失风险]
+
+        仅在需要移除原有 eMMC 系统时执行。先备份数据。若使用 NVMe 启动，请保留 eMMC 中的 U-Boot。格式化不等同于安全擦除。
 
         :::
 
         <Tabs groupId="emmc-write" queryString="emmc-method">
-            <TabItem value="emmc-windows" label="电脑 (Windows) 烧录" default>
+            <TabItem value="emmc-windows" label="使用电脑擦除 (Windows)" default>
+                1. 断电并移除 microSD 卡，将 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`，通过 USB OTG 连接电脑。
 
-                :::note
-
-                设备中不要插入 microSD 卡。
-
-                :::
-
-                1. 断电后，将底板的 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`。下图以 Pad5 V2 为例。
-
-                    <ImageView src={require('./img/cb2-emmc-boot-switches.webp').default} width="60%"/>
-
-                2. 将设备的 USB OTG 连接到电脑上
-
-                    :::note
-
-                    为了避免出现电脑 USB 供电不足导致的问题，最好使用带有外部供电的 USB-Hub，或者先使用外部的电源给设备供电
-
-                    :::
-
-                3. 已安装 V3.0.1 或更新版本的 eMMC 通常会显示为 UMS (USB 存储设备)，可直接修改启动分区，写入镜像或格式化。
-
-                4. 根据电脑实际识别的模式选择下方步骤。
+                2. 根据电脑实际识别的模式选择下方步骤。
                 <Tabs groupId="device-mode" queryString="device-mode">
-                    <TabItem value="ums-mode" label="UMS" default>
-                        在 balenaEtcher 中选择系统镜像，核对目标为 eMMC 后写入。
+                    <TabItem value="ums-mode" label="UMS (Windows)" default>
+                        在 [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) 中核对 UMS 设备的容量，确认目标为 eMMC 后再格式化。
+
                     </TabItem>
                     <TabItem value="loader-mode" label="LOADER">
-                        1. 下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。
+                        1. 按写入 eMMC 的说明安装 RKDevTool 和驱动。
 
-                        2. 安装驱动
+                        2. 使用 `RKDevTool` 软件擦除数据
 
-                            1. 在 "设备管理器" 中，如果发现"未知设备"意味着电脑缺少驱动
-
-                                <ImageView src={require('./img/cb2-unknown-usb-device.webp').default} width="60%"/>
-
-                            2. 打开下载的 RKDevTool 中的 DriverAssitant 工具，先点击 "驱动卸载"，再点击 "驱动安装"，这样可以保证安装的驱动为最新版本的。
-
-                                <ImageView src={require('./img/cb2-rockusb-driver-install.webp').default} width="60%"/>
-
-                            3. 等待安装完成后，重新拔插一下 Type-C 线，"设备管理器" 会识别出 "Rockusb Device"，意味着驱动已经安装成功
-
-                                <ImageView src={require('./img/cb2-rockusb-device.webp').default} width="60%"/>
-
-                        3. 打开 RKDevTool
-
-                            <ImageView src={require('./img/cb2-rkdevtool.webp').default} width="60%"/>
-
-                            :::info
-
-                            软件中的参数默认如图所示，正常情况下仅需要设置 .img 系统实际的路径即可。如果您软件中的参数与图中不一致，请手动修改为一致。
-
-                            :::
-
-                            <ImageView src={require('./img/cb2-rkdevtool-flash.webp').default} width="60%"/>
+                            <ImageView src={require('./img/cb2-rkdevtool-erase.webp').default} width="60%"/>
 
                             1. 找到下载的工具所在的路径
 
                             2. 打开 RKDevTool 工具
 
-                            3. 确认软件识别到 `LOADER` 或 `MASKROM` 设备。
+                            3. 确认显示 `LOADER`。若显示 `MASKROM`，请停止并检查启动模式，不能据此判断 eMMC 为空。
 
-                            4. 选择要烧录的系统（系统镜像需要提前解压为.img 文件，此工具不支持直接烧录压缩后的.xz 文件）
+                            4. 点击 `Advanced Function`
 
-                            5. 勾选"Write by Address"
+                            5. 点击 `EraseAll` 开始擦除 eMMC 中的数据
 
-                            6. 点击"Run"，开始烧录系统
-
-                            7. `Download image OK` 意味着系统已经烧录成功
+                            6. `Erasing sectors success` 擦除完成
                     </TabItem>
                 </Tabs>
 
-                5. 保存并安全弹出设备。断电后将 `nRPIBOOT` 和 `USB_OTG` 拨回 `OFF`，再上电启动。
+                3. 完成后断电，将两个拨码开关拨回 `OFF`。
             </TabItem>
-            <TabItem value="emmc-micro-sd" label="microSD 卡烧录">
-                1. 先将系统烧录到 microSD 卡中，然后将 microSD 卡插到主板的卡槽，然后等待系统启动。
+            <TabItem value="emmc-micro-sd" label="从 microSD 卡启动系统后擦除">
+                1. 从 microSD 卡启动系统并登录终端。
 
-                2. 通过以太网，Wi-Fi 或 USB 转 UART 登录终端。使用 minimal 镜像时，首次启动按提示创建普通用户并用该账号登录。以下默认账号仅适用于 Klipper 镜像。
+                2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
 
-                    ```shell title="biqu 普通用户"
-                    Login: biqu
-                    Password: biqu
+                    ```bash
+                    findmnt -n -o SOURCE /
+                    lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+                    cat /sys/block/mmcblk1/device/type
                     ```
 
-                3. 运行 `sudo armbian-install`。旧版镜像如仅提供 `sudo nand-sata-install`，请使用该命令。确认目标为 eMMC 后选择 `Boot from eMMC - system on eMMC`，再选择 `OK`。
+                    最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
 
-                    <ImageView src={require('./img/cb2-emmc-install-target.webp').default} width="60%"/>
+                    ```shell
+                    sudo mkfs /dev/mmcblk1
+                    ```
 
-                4. 选择 `Yes`，开始擦除并烧录系统到 eMMC
+                    如出现确认提示，重新核对设备名后再确认。
 
-                    <ImageView src={require('./img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
-
-                5. 选择文件系统为 `1 ext4`，然后选择 `OK`
-
-                    <ImageView src={require('./img/cb2-emmc-ext4.webp').default} width="60%"/>
-
-                6. 等待烧录完成
-
-                    <ImageView src={require('./img/cb2-emmc-install-progress.webp').default} width="60%"/>
-
-                7. 烧录完成后会弹窗提示是否关机，选择 `Power off` 关机
-
-                    <ImageView src={require('./img/cb2-emmc-power-off.webp').default} width="60%"/>
-
-                8. 关机后断电，然后拔出 microSD 卡，重新再通电即可从 eMMC 启动
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="cb2-nvme" label="使用 NVMe">
-
-        :::info
-
-        需要 V3.0.2 及其之后版本的系统才支持 NVMe 启动。
-
-        RK3566 先从 eMMC 加载 U-Boot，再从 NVMe 加载系统。安装或移除 NVMe 前先断电。
-
-        :::
-
-        1. 先从 microSD 卡启动系统。
-
-        2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
-
-            ```bash
-            findmnt -n -o SOURCE /
-            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-            cat /sys/block/mmcblk1/device/type
-            ```
-
-            最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
-
-            ```shell
-            sudo mkfs /dev/mmcblk1
-            ```
-
-            如出现确认提示，重新核对设备名后再确认。
-
-            <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
-
-        3. 将 U-Boot 安装到 eMMC。
-
-            ```shell
-            sudo armbian-install
-            ```
-
-            在弹窗中选择 `Install/Update the bootloader on eMMC (/dev/mmcblk1)`
-
-        4. 写入完成后关闭系统
-
-            ```shell
-            sudo poweroff
-            ```
-
-        5. 按 Windows 写入 eMMC 的步骤连接电脑。此时 U-Boot 应将 NVMe 映射为 USB 存储设备。
-
-        6. 核对目标盘为 NVMe 后，用 balenaEtcher 写入系统镜像。写入完成后安全弹出，断电并将两个拨码开关拨回 `OFF`。
-    </TabItem>
-</Tabs>
-
-### 擦除 eMMC {/* #擦除emmc */}
-
-:::warning[数据丢失风险]
-
-仅在需要移除原有 eMMC 系统时执行。先备份数据。若使用 NVMe 启动，请保留 eMMC 中的 U-Boot。格式化不等同于安全擦除。
-
-:::
-
-<Tabs groupId="emmc-write" queryString="emmc-method">
-    <TabItem value="emmc-windows" label="使用电脑擦除 (Windows)" default>
-        1. 断电并移除 microSD 卡，将 `nRPIBOOT` 和 `USB_OTG` 拨到 `ON`，通过 USB OTG 连接电脑。
-
-        2. 根据电脑实际识别的模式选择下方步骤。
-        <Tabs groupId="device-mode" queryString="device-mode">
-            <TabItem value="ums-mode" label="UMS (Windows)" default>
-                在 [SD Card Formatter](https://www.sdcard.org/downloads/formatter/) 中核对 UMS 设备的容量，确认目标为 eMMC 后再格式化。
-
-            </TabItem>
-            <TabItem value="loader-mode" label="LOADER">
-                1. 按写入 eMMC 的说明安装 RKDevTool 和驱动。
-
-                2. 使用 `RKDevTool` 软件擦除数据
-
-                    <ImageView src={require('./img/cb2-rkdevtool-erase.webp').default} width="60%"/>
-
-                    1. 找到下载的工具所在的路径
-
-                    2. 打开 RKDevTool 工具
-
-                    3. 确认显示 `LOADER`。若显示 `MASKROM`，请停止并检查启动模式，不能据此判断 eMMC 为空。
-
-                    4. 点击 `Advanced Function`
-
-                    5. 点击 `EraseAll` 开始擦除 eMMC 中的数据
-
-                    6. `Erasing sectors success` 擦除完成
+                    <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
             </TabItem>
         </Tabs>
 
-        3. 完成后断电，将两个拨码开关拨回 `OFF`。
     </TabItem>
-    <TabItem value="emmc-micro-sd" label="从 microSD 卡启动系统后擦除">
-        1. 从 microSD 卡启动系统并登录终端。
 
-        2. 核对 eMMC 设备名。格式化会破坏原有数据。先备份，确认系统从 microSD 卡运行，且目标盘及其分区均未挂载。
+    <TabItem value="lite" label="CB2 Lite">
 
-            ```bash
-            findmnt -n -o SOURCE /
-            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-            cat /sys/block/mmcblk1/device/type
-            ```
+        CB2 Lite 没有可擦除的 eMMC。如需重装系统，请备份数据后重新写入 microSD 卡。
 
-            最后一条命令应返回 `MMC`。若返回 `SD`，请停止操作。只有确认 `/dev/mmcblk1` 是目标 eMMC 时才执行下方示例。若无法识别目标或设备正在使用，请停止操作。
-
-            ```shell
-            sudo mkfs /dev/mmcblk1
-            ```
-
-            如出现确认提示，重新核对设备名后再确认。
-
-            <ImageView src={require('./img/cb2-emmc-format.webp').default} width="60%"/>
     </TabItem>
+
 </Tabs>
 
 ## 系统配置
@@ -488,4 +544,3 @@ aplay -D plughw:0,0 /xxx/xxxx.wav
 ### 接口使用
 
 - PCIe M.2 接口不支持热插拔，需要预先插上固态硬盘才能识别到设备。
-- 从 eMMC 启动时先移除 microSD 卡。若计划改用 microSD 卡，请先确认启动顺序并备份 eMMC 数据。

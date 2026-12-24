@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-description: CB2 Firmware
+description: OS installation and setup for CB2 and CB2 Lite
 ---
 
 # CB2 Firmware
@@ -30,8 +30,14 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
 :::
 
-<Tabs groupId="cb2-emmc-sd">
-    <TabItem value="cb2-sd" label="Using microSD Card" default>
+<Tabs groupId="cb2-board" queryString="board">
+
+    <TabItem value="standard" label="CB2" default>
+
+        Remove the microSD card before booting from eMMC. To switch to microSD, check boot priority and back up your eMMC data first.
+
+        Follow the steps below to boot from microSD. To write to eMMC or boot from NVMe, expand the corresponding instructions below.
+
         1. Download [balenaEtcher](https://etcher.balena.io/).
 
         2. Connect the microSD card to your computer with a card reader.
@@ -44,239 +50,289 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
             <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-flash.webp').default} width="60%"/>
 
-        5. Wait for flashing and verification to finish, then safely eject the card.
+        5. After verification, you can set up Wi-Fi by editing `system.cfg` on the BOOT partition as described below.
 
             <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-complete.webp').default} width="60%"/>
-    </TabItem>
-    <TabItem value="cb2-emmc" label="Using eMMC">
 
-        :::info
+        6. Safely eject the card from the computer. Disconnect power from the carrier board, insert the card into the microSD slot for the compute module, then power on.
 
-        Write to eMMC from a Windows computer or a running microSD system. Choose one method.
+        <details>
+            <summary>Write to eMMC</summary>
 
-        :::
+            :::info
 
-        <Tabs groupId="emmc-write" queryString="emmc-method">
-            <TabItem value="emmc-windows" label="Computer (Windows) Flashing" default>
+            Write to eMMC from a Windows computer or a running microSD system. Choose one method.
 
-                :::note
+            :::
 
-                Do not insert a microSD card into the device.
-
-                :::
-
-                1. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
-
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-boot-switches.webp').default} width="60%"/>
-
-                2. Connect the USB OTG of the device to the computer
+            <Tabs groupId="emmc-write" queryString="emmc-method">
+                <TabItem value="emmc-windows" label="Computer (Windows) Flashing" default>
 
                     :::note
 
-                    To avoid problems caused by insufficient USB power supply to the computer, it is best to use a USB Hub with external power supply, or use an external power source to power the device first
+                    Do not insert a microSD card into the device.
 
                     :::
 
-                3. An eMMC with V3.0.1 or later typically appears as a USB mass storage (UMS) device. You can edit its boot partition, write an image or format it directly.
+                    1. With power off, set `nRPIBOOT` and `USB_OTG` on the carrier board to `ON`. The example shows Pad5 V2.
 
-                4. Choose the steps below for the mode detected by the computer.
-                <Tabs groupId="device-mode" queryString="device-mode">
-                    <TabItem value="ums-mode" label="UMS" default>
-                        In balenaEtcher, select the image and verify that the destination is the eMMC before flashing.
-                    </TabItem>
-                    <TabItem value="loader-mode" label="LOADER">
-                        1. Download and extract [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip).
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-boot-switches.webp').default} width="60%"/>
 
-                        2. Install the driver
+                    2. Connect the USB OTG of the device to the computer
 
-                            1. If you see "Unknown Device" in "Device Manager," it means your computer is missing the driver
+                        :::note
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-unknown-usb-device.webp').default} width="60%"/>
+                        To avoid problems caused by insufficient USB power supply to the computer, it is best to use a USB Hub with external power supply, or use an external power source to power the device first
 
-                            2. Open the Driver Assistant tool in the downloaded RKDevTool, click "Uninstall Drivers" first, then click "Install Drivers." This ensures that the drivers installed are the latest versions.
+                        :::
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-driver-install.webp').default} width="60%"/>
+                    3. An eMMC with V3.0.1 or later typically appears as a USB mass storage (UMS) device. You can edit its boot partition, write an image or format it directly.
 
-                            3. Once the installation is complete, hold down the "Recovery" button and unplug and reinsert the Type-C cable. "Device Manager" will recognize "Rockusb Device," indicating that the driver has been successfully installed.
+                    4. Choose the steps below for the mode detected by the computer.
+                    <Tabs groupId="device-mode" queryString="device-mode">
+                        <TabItem value="ums-mode" label="UMS" default>
+                            In balenaEtcher, select the image and verify that the destination is the eMMC before flashing.
+                        </TabItem>
+                        <TabItem value="loader-mode" label="LOADER">
+                            1. Download and extract [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip).
 
-                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-device.webp').default} width="60%"/>
+                            2. Install the driver
 
-                        3. Open RKDevTool
+                                1. If you see "Unknown Device" in "Device Manager," it means your computer is missing the driver
 
-                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool.webp').default} width="60%"/>
+                                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-unknown-usb-device.webp').default} width="60%"/>
 
-                            :::info
+                                2. Open the Driver Assistant tool in the downloaded RKDevTool, click "Uninstall Drivers" first, then click "Install Drivers." This ensures that the drivers installed are the latest versions.
 
-                            The default settings in the software are shown in the figure. Under normal circumstances, you only need to set the actual path to the .img file. If the settings in your software differ from those shown in the figure, please manually adjust them to match.
+                                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-driver-install.webp').default} width="60%"/>
 
-                            :::
+                                3. Once the installation is complete, hold down the "Recovery" button and unplug and reinsert the Type-C cable. "Device Manager" will recognize "Rockusb Device," indicating that the driver has been successfully installed.
 
-                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-flash.webp').default} width="60%"/>
+                                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rockusb-device.webp').default} width="60%"/>
 
-                            1. Find the path where the downloaded RKDevTool is located.
+                            3. Open RKDevTool
 
-                            2. Open the RKDevTool tool.
+                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool.webp').default} width="60%"/>
 
-                            3. The software will detect a device named "LOADER" or "MASKROM"
+                                :::info
 
-                            4. Select the system you want to flash (the system image must be extracted to an .img file beforehand; this tool does not support flashing compressed .xz files directly)
+                                The default settings in the software are shown in the figure. Under normal circumstances, you only need to set the actual path to the .img file. If the settings in your software differ from those shown in the figure, please manually adjust them to match.
 
-                            5. Check the "Write by Address" box
+                                :::
 
-                            6. Click "Run" to begin flashing the system
+                                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-flash.webp').default} width="60%"/>
 
-                            7. `Download image OK` indicates that the system has been successfully flashed
-                    </TabItem>
-                </Tabs>
+                                1. Find the path where the downloaded RKDevTool is located.
 
-                5. Save the changes and safely eject the device. Power off, set `nRPIBOOT` and `USB_OTG` back to `OFF`, then power on.
-            </TabItem>
-            <TabItem value="emmc-micro-sd" label="SD Card Flashing">
-                1. Write the system onto the microSD card. Then, insert the microSD card into the motherboard's card slot and wait for the system to boot.
+                                2. Open the RKDevTool tool.
 
-                2. Log in to the terminal over Ethernet, Wi-Fi or a USB-to-UART adapter. On the minimal image, follow the prompts at first boot to create a user account and log in with it. The default credentials below apply only to the Klipper image.
+                                3. The software will detect a device named "LOADER" or "MASKROM"
 
-                    ```shell title="biqu User"
-                    Login: biqu
-                    Password: biqu
-                    ```
+                                4. Select the system you want to flash (the system image must be extracted to an .img file beforehand; this tool does not support flashing compressed .xz files directly)
 
-                3. Run `sudo armbian-install`. If an older image provides only `sudo nand-sata-install`, use that command instead. Verify that the target is the eMMC, select `Boot from eMMC - system on eMMC` and choose `OK`.
+                                5. Check the "Write by Address" box
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-target.webp').default} width="60%"/>
+                                6. Click "Run" to begin flashing the system
 
-                4. Select `Yes`, Start erasing and writing the system to eMMC
+                                7. `Download image OK` indicates that the system has been successfully flashed
+                        </TabItem>
+                    </Tabs>
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
+                    5. Save the changes and safely eject the device. Power off, set `nRPIBOOT` and `USB_OTG` back to `OFF`, then power on.
+                </TabItem>
+                <TabItem value="emmc-micro-sd" label="SD Card Flashing">
+                    1. Write the system onto the microSD card. Then, insert the microSD card into the motherboard's card slot and wait for the system to boot.
 
-                5. Select `1 ext4`, and then select `OK`
+                    2. Log in to the terminal over Ethernet, Wi-Fi or a USB-to-UART adapter. On the minimal image, follow the prompts at first boot to create a user account and log in with it. The default credentials below apply only to the Klipper image.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-ext4.webp').default} width="60%"/>
+                        ```shell title="biqu User"
+                        Login: biqu
+                        Password: biqu
+                        ```
 
-                6. Wait for the write process to complete
+                    3. Run `sudo armbian-install`. If an older image provides only `sudo nand-sata-install`, use that command instead. Verify that the target is the eMMC, select `Boot from eMMC - system on eMMC` and choose `OK`.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-progress.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-target.webp').default} width="60%"/>
 
-                7. After writing is completed, it will prompt whether to power off. Please select `Power off`.
+                    4. Select `Yes`, Start erasing and writing the system to eMMC
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-power-off.webp').default} width="60%"/>
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-erase-confirmation.webp').default} width="60%"/>
 
-                8. After power off, unplug the microSD card and turn it back on to start from eMMC.
-            </TabItem>
-        </Tabs>
+                    5. Select `1 ext4`, and then select `OK`
+
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-ext4.webp').default} width="60%"/>
+
+                    6. Wait for the write process to complete
+
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-install-progress.webp').default} width="60%"/>
+
+                    7. After writing is completed, it will prompt whether to power off. Please select `Power off`.
+
+                        <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-power-off.webp').default} width="60%"/>
+
+                    8. After power off, unplug the microSD card and turn it back on to start from eMMC.
+                </TabItem>
+            </Tabs>
+
+        </details>
+
+        <details>
+            <summary>Boot from NVMe using the bootloader on eMMC</summary>
+
+            :::info
+
+            NVMe boot is only supported on systems V3.0.2 and later versions
+
+            The RK3566 loads U-Boot from eMMC before starting the system on NVMe. Power off before installing or removing the NVMe drive.
+
+            :::
+
+            1. Start the system from the SD card first.
+
+            2. Identify the eMMC. Formatting destroys existing data. Back up first, verify that the system is running from microSD and check that the target and its partitions are unmounted.
+
+                ```bash
+                findmnt -n -o SOURCE /
+                lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+                cat /sys/block/mmcblk1/device/type
+                ```
+
+                The last command should return `MMC`. Stop if it returns `SD`. Run the example below only if `/dev/mmcblk1` is the target eMMC. Stop if the device is in use or you cannot identify it.
+
+                ```shell
+                sudo mkfs /dev/mmcblk1
+                ```
+
+                If prompted, check the device name again before confirming.
+
+                <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
+
+            3. Install U-Boot on the eMMC.
+
+                ```shell
+                sudo armbian-install
+                ```
+
+                And then select `Install/Update the bootloader on eMMC (/dev/mmcblk1)`
+
+            4. Poweroff the system after writing is complete
+
+                ```shell
+                sudo poweroff
+                ```
+
+            5. Connect to the computer as described in the Windows eMMC procedure. U-Boot should now expose the NVMe drive as USB storage.
+
+            6. Confirm that the destination is the NVMe drive. Write the image with balenaEtcher, safely eject the drive, power off and return both switches to `OFF`.
+
+        </details>
+
     </TabItem>
-    <TabItem value="cb2-nvme" label="Using NVMe">
 
-        :::info
+    <TabItem value="lite" label="CB2 Lite">
 
-        NVMe boot is only supported on systems V3.0.2 and later versions
+        CB2 Lite has no onboard eMMC. Boot from a microSD card. The NVMe boot procedure for the standard model requires eMMC and does not apply to CB2 Lite.
 
-        The RK3566 loads U-Boot from eMMC before starting the system on NVMe. Power off before installing or removing the NVMe drive.
+        1. Download [balenaEtcher](https://etcher.balena.io/).
 
-        :::
+        2. Connect the microSD card to your computer with a card reader.
 
-        1. Start the system from the SD card first.
+        3. Select the downloaded image.
 
-        2. Identify the eMMC. Formatting destroys existing data. Back up first, verify that the system is running from microSD and check that the target and its partitions are unmounted.
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-select-image.webp').default} width="60%"/>
 
-            ```bash
-            findmnt -n -o SOURCE /
-            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-            cat /sys/block/mmcblk1/device/type
-            ```
+        4. Verify that the microSD card is selected and click `Flash!`.
 
-            The last command should return `MMC`. Stop if it returns `SD`. Run the example below only if `/dev/mmcblk1` is the target eMMC. Stop if the device is in use or you cannot identify it.
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-flash.webp').default} width="60%"/>
 
-            ```shell
-            sudo mkfs /dev/mmcblk1
-            ```
+        5. After verification, you can set up Wi-Fi by editing `system.cfg` on the BOOT partition as described below.
 
-            If prompted, check the device name again before confirming.
+            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-etcher-complete.webp').default} width="60%"/>
 
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
+        6. Safely eject the card from the computer. Disconnect power from the carrier board, insert the card into the microSD slot for the compute module, then power on.
 
-        3. Install U-Boot on the eMMC.
+        Keep the card inserted while the system is running.
 
-            ```shell
-            sudo armbian-install
-            ```
-
-            And then select `Install/Update the bootloader on eMMC (/dev/mmcblk1)`
-
-        4. Poweroff the system after writing is complete
-
-            ```shell
-            sudo poweroff
-            ```
-
-        5. Connect to the computer as described in the Windows eMMC procedure. U-Boot should now expose the NVMe drive as USB storage.
-
-        6. Confirm that the destination is the NVMe drive. Write the image with balenaEtcher, safely eject the drive, power off and return both switches to `OFF`.
     </TabItem>
+
 </Tabs>
 
 ### Erasing eMMC
 
-:::warning[Risk of data loss]
+<Tabs groupId="cb2-board" queryString="board">
 
-Proceed only if you need to remove the existing eMMC system. Back up your files first. Keep U-Boot on eMMC if you boot from NVMe. Formatting is not a secure erase.
+    <TabItem value="standard" label="CB2" default>
 
-:::
+        :::warning[Risk of data loss]
 
-<Tabs groupId="emmc-write" queryString="emmc-method">
-    <TabItem value="emmc-windows" label="Erase from Windows" default>
-        1. Power off, remove the microSD card, set `nRPIBOOT` and `USB_OTG` to `ON` and connect the computer via USB OTG.
+        Proceed only if you need to remove the existing eMMC system. Back up your files first. Keep U-Boot on eMMC if you boot from NVMe. Formatting is not a secure erase.
 
-        2. Choose the steps below for the mode detected by the computer.
-        <Tabs groupId="device-mode" queryString="device-mode">
-            <TabItem value="ums-mode" label="UMS (Windows)" default>
-                Check the UMS device capacity in [SD Card Formatter](https://www.sdcard.org/downloads/formatter/). Format only after confirming the target is the eMMC.
+        :::
 
+        <Tabs groupId="emmc-write" queryString="emmc-method">
+            <TabItem value="emmc-windows" label="Erase from Windows" default>
+                1. Power off, remove the microSD card, set `nRPIBOOT` and `USB_OTG` to `ON` and connect the computer via USB OTG.
+
+                2. Choose the steps below for the mode detected by the computer.
+                <Tabs groupId="device-mode" queryString="device-mode">
+                    <TabItem value="ums-mode" label="UMS (Windows)" default>
+                        Check the UMS device capacity in [SD Card Formatter](https://www.sdcard.org/downloads/formatter/). Format only after confirming the target is the eMMC.
+
+                    </TabItem>
+                    <TabItem value="loader-mode" label="LOADER">
+                        1. Install RKDevTool and the driver as described in the eMMC flashing instructions.
+
+                        2. Use RKDevTool software to erase data.
+
+                            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-erase.webp').default} width="60%"/>
+
+                            1. Find the path where the downloaded RKDevTool is located.
+
+                            2. Open the RKDevTool.
+
+                            3. Confirm that `LOADER` is shown. If `MASKROM` appears, stop and check the boot mode. This state alone does not mean that eMMC is empty.
+
+                            4. Click "Advanced Function."
+
+                            5. Click "EraseAll" to begin erasing data from the eMMC.
+
+                            6. "Erasing sectors success" indicates the erasure is complete.
+                    </TabItem>
+                </Tabs>
+
+                3. When finished, power off and return both switches to `OFF`.
             </TabItem>
-            <TabItem value="loader-mode" label="LOADER">
-                1. Install RKDevTool and the driver as described in the eMMC flashing instructions.
+            <TabItem value="emmc-micro-sd" label="Erase from microSD">
+                1. Boot from the microSD card and log in to a terminal.
 
-                2. Use RKDevTool software to erase data.
+                2. Identify the eMMC. Formatting destroys existing data. Back up first, verify that the system is running from microSD and check that the target and its partitions are unmounted.
 
-                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-rkdevtool-erase.webp').default} width="60%"/>
+                    ```bash
+                    findmnt -n -o SOURCE /
+                    lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
+                    cat /sys/block/mmcblk1/device/type
+                    ```
 
-                    1. Find the path where the downloaded RKDevTool is located.
+                    The last command should return `MMC`. Stop if it returns `SD`. Run the example below only if `/dev/mmcblk1` is the target eMMC. Stop if the device is in use or you cannot identify it.
 
-                    2. Open the RKDevTool.
+                    ```shell
+                    sudo mkfs /dev/mmcblk1
+                    ```
 
-                    3. Confirm that `LOADER` is shown. If `MASKROM` appears, stop and check the boot mode. This state alone does not mean that eMMC is empty.
+                    If prompted, check the device name again before confirming.
 
-                    4. Click "Advanced Function."
-
-                    5. Click "EraseAll" to begin erasing data from the eMMC.
-
-                    6. "Erasing sectors success" indicates the erasure is complete.
+                    <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
             </TabItem>
         </Tabs>
 
-        3. When finished, power off and return both switches to `OFF`.
     </TabItem>
-    <TabItem value="emmc-micro-sd" label="Erase from microSD">
-        1. Boot from the microSD card and log in to a terminal.
 
-        2. Identify the eMMC. Formatting destroys existing data. Back up first, verify that the system is running from microSD and check that the target and its partitions are unmounted.
+    <TabItem value="lite" label="CB2 Lite">
 
-            ```bash
-            findmnt -n -o SOURCE /
-            lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS
-            cat /sys/block/mmcblk1/device/type
-            ```
+        CB2 Lite has no eMMC to erase. To reinstall the OS, back up your data and rewrite the microSD card.
 
-            The last command should return `MMC`. Stop if it returns `SD`. Run the example below only if `/dev/mmcblk1` is the target eMMC. Stop if the device is in use or you cannot identify it.
-
-            ```shell
-            sudo mkfs /dev/mmcblk1
-            ```
-
-            If prompted, check the device name again before confirming.
-
-            <ImageView src={require('@site/docs/board-docs/iot-series/iot-cb2/img/cb2-emmc-format.webp').default} width="60%"/>
     </TabItem>
+
 </Tabs>
 
 ## System Configuration
@@ -488,4 +544,3 @@ Approximately 10 seconds after power-on, the system enters the kernel phase. At 
 ### Interface Usage
 
 - The PCIe M.2 interface does not support hot-swapping; the SSD must be installed beforehand for the device to be recognized.
-- Remove the microSD card before booting from eMMC. To switch to microSD, check boot priority and back up your eMMC data first.

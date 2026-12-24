@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-description: 写入 microSD 卡或 eMMC 并配置外设
+description: Pi 2 和 Pi 2 Lite 系统安装与配置
 ---
 
 # BIGTREETECH Pi 2 系统配置
@@ -18,54 +18,74 @@ Pi 2 和 CB2 共用 [系统镜像](https://github.com/bigtreetech/CB2/releases)�
 
 :::warning
 
-写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。无需为临时从卡启动而擦除 eMMC。
+写入会覆盖目标盘。先备份配置和数据，再按设备名称和容量核对目标盘。
 
 :::
 
 ## 写入系统
 
-<Tabs groupId="pi2-install">
+<Tabs groupId="pi2-board" queryString="board">
 
-    <TabItem value="sd" label="microSD" default>
+    <TabItem value="standard" label="Pi 2" default>
+
+        如需临时从卡启动，无需擦除 eMMC。
+
+        <Tabs groupId="pi2-install">
+
+            <TabItem value="sd" label="microSD" default>
+
+                1. 用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
+                2. 点击 `Flash!`。校验完成后，如需预设 Wi-Fi，请先按下文说明修改 BOOT 分区的 `system.cfg`。
+                3. 安全弹出卡，断电后插卡，将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON。设置完成后上电。
+
+            </TabItem>
+
+            <TabItem value="windows" label="Windows 写入 eMMC">
+
+                1. 关机断电，取出 microSD 卡。将 OTG KEY 拨到 ON，EMMC-EN 拨到 OFF。
+                2. 按住 Recovery，用 USB-C 数据线连接电脑，识别设备后松开按键。
+
+                <ImageView src={require('./img/iot-pi-2-flash-switches.webp').default} width="80%"/>
+
+                <ImageView src={require('./img/iot-pi-2-recovery.webp').default} width="80%"/>
+
+                若电脑识别出 UMS 存储设备，可直接用 balenaEtcher 写入 eMMC。确认目标容量，忽略系统要求格式化其他分区的提示。
+
+                若识别为 Rockusb 设备，下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。未识别时先用包内的驱动工具安装驱动，再按住 Recovery 重新连接。
+
+                <ImageView src={require('./img/iot-pi-2-driver.webp').default} width="75%"/>
+
+                打开 RKDevTool，确认显示 `LOADER` 或 `MASKROM`。将镜像解压为 `.img`，保留工具包的 Loader 和地址设置，在 System 行选择镜像，勾选 `Write by Address`，点击 `Run`。等待 `Download image OK`。
+
+                <ImageView src={require('./img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
+
+                <ImageView src={require('./img/iot-pi-2-loader.webp').default} width="85%"/>
+
+                完成后安全断开 USB，将 OTG KEY 拨回 OFF，保持 EMMC-EN 为 OFF，再上电。
+
+            </TabItem>
+
+            <TabItem value="transfer" label="从 microSD 转到 eMMC">
+
+                1. 先写好 microSD 卡。断电后插卡，将 EMMC-EN 和 OTG KEY 均拨到 OFF。
+                2. 登录后用 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` 检查根文件系统确实位于卡上，且 eMMC 可见。无法区分时停止操作。
+                3. 运行 `sudo armbian-install`。旧系统若只提供 `sudo nand-sata-install`，使用该命令。选择 `Boot from eMMC - system on eMMC`，核对目标后确认写入。
+                4. 若提示选择文件系统，选择 `ext4`。等待写入完成，按提示关机。
+                5. 断电后取出 microSD 卡，再上电。运行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`，确认根文件系统 `/` 位于 eMMC 上。
+
+            </TabItem>
+
+        </Tabs>
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        Pi 2 Lite 没有板载 eMMC，无需调整 EMMC-EN。
 
         1. 用读卡器将卡接入电脑，打开 [balenaEtcher](https://etcher.balena.io/)，选择下载的镜像和目标卡。
-        2. 点击 `Flash!`。校验完成后安全弹出卡，在 Pi 2 断电时插卡。
-        3. 将 OTG KEY 拨到 OFF。若已有 eMMC 系统且只想从卡启动，将 EMMC-EN 拨到 ON，再上电。
-
-    </TabItem>
-
-    <TabItem value="windows" label="Windows 写入 eMMC">
-
-        1. 关机断电，取出 microSD 卡。将 OTG KEY 拨到 ON，EMMC-EN 拨到 OFF。
-        2. 按住 Recovery，用 USB-C 数据线连接电脑，识别设备后松开按键。
-
-        <ImageView src={require('./img/iot-pi-2-flash-switches.webp').default} width="80%"/>
-
-        <ImageView src={require('./img/iot-pi-2-recovery.webp').default} width="80%"/>
-
-        若电脑识别出 UMS 存储设备，可直接用 balenaEtcher 写入 eMMC。确认目标容量，忽略系统要求格式化其他分区的提示。
-
-        若识别为 Rockusb 设备，下载并解压 [RKDevTool](https://github.com/bigtreetech/CB2/blob/master/RKDevTool.zip)。未识别时先用包内的驱动工具安装驱动，再按住 Recovery 重新连接。
-
-        <ImageView src={require('./img/iot-pi-2-driver.webp').default} width="75%"/>
-
-        打开 RKDevTool，确认显示 `LOADER` 或 `MASKROM`。将镜像解压为 `.img`，保留工具包的 Loader 和地址设置，在 System 行选择镜像，勾选 `Write by Address`，点击 `Run`。等待 `Download image OK`。
-
-        <ImageView src={require('./img/iot-pi-2-rkdevtool.webp').default} width="100%"/>
-
-        <ImageView src={require('./img/iot-pi-2-loader.webp').default} width="85%"/>
-
-        完成后安全断开 USB，将 OTG KEY 拨回 OFF，保持 EMMC-EN 为 OFF，再上电。
-
-    </TabItem>
-
-    <TabItem value="transfer" label="从 microSD 转到 eMMC">
-
-        1. 先写好 microSD 卡。断电后插卡，将 EMMC-EN 和 OTG KEY 均拨到 OFF。
-        2. 登录后用 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS` 检查根文件系统确实位于卡上，且 eMMC 可见。无法区分时停止操作。
-        3. 运行 `sudo armbian-install`。旧系统若只提供 `sudo nand-sata-install`，使用该命令。选择 `Boot from eMMC - system on eMMC`，核对目标后确认写入。
-        4. 若提示选择文件系统，选择 `ext4`。等待写入完成，按提示关机。
-        5. 断电后取出 microSD 卡，再上电。运行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS`，确认根文件系统 `/` 位于 eMMC 上。
+        2. 点击 `Flash!`。校验完成后，如需预设 Wi-Fi，请先按下文说明修改 BOOT 分区的 `system.cfg`。
+        3. 安全弹出卡。断电后将卡插入板背面的 microSD 卡槽，将 OTG KEY 拨到 OFF，再上电启动。系统运行期间请勿拔卡。
 
     </TabItem>
 
@@ -73,9 +93,23 @@ Pi 2 和 CB2 共用 [系统镜像](https://github.com/bigtreetech/CB2/releases)�
 
 ### 擦除 eMMC
 
-仅在需要清空板载存储时操作。先备份，拔掉其他可移动存储设备。按 Windows 接线步骤连接，确认 RKDevTool 显示目标板为 `LOADER` 后，才可选择 `EraseAll`。此操作会删除 eMMC 全部数据。`MASKROM` 本身不能证明 eMMC 为空。
+<Tabs groupId="pi2-board" queryString="board">
 
-<ImageView src={require('./img/iot-pi-2-erase.webp').default} width="100%"/>
+    <TabItem value="standard" label="Pi 2" default>
+
+        仅在需要清空板载存储时操作。先备份，拔掉其他可移动存储设备。按 Windows 接线步骤连接，确认 RKDevTool 显示目标板为 `LOADER` 后，才可选择 `EraseAll`。此操作会删除 eMMC 全部数据。`MASKROM` 本身不能证明 eMMC 为空。
+
+        <ImageView src={require('./img/iot-pi-2-erase.webp').default} width="100%"/>
+
+    </TabItem>
+
+    <TabItem value="lite" label="Pi 2 Lite">
+
+        Pi 2 Lite 没有可擦除的 eMMC。如需重装系统，请备份数据后重新写入 microSD 卡。
+
+    </TabItem>
+
+</Tabs>
 
 ## 联网与首次登录
 

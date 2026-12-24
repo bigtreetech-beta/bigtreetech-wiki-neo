@@ -1,12 +1,14 @@
 ---
 sidebar_position: 1
-description: CB2
+description: CB2 和 CB2 Lite 核心板
 ---
 
 # CB2
 
 {/* import lib start */}
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
@@ -24,8 +26,6 @@ BIGTREETECH CB2 采用瑞芯微 RK3566，通过两个 100 针 BTB 连接器连�
 - CPU: Rockchip RK3566, 4-core Cortex-A55, 1.8 GHz
 - GPU: Mali-G52 1-Core-2EE
 - NPU: 0.8 TOPS
-- RAM: 2 GB / 4 GB LPDDR4
-- 板载 eMMC
 - MIPI DSI 显示接口，双通道 MIPI CSI-2 摄像头接口
 - 3 路 USB 2.0 和 1 路 USB 3.0
 - PCIe 2.1 x1
@@ -34,6 +34,26 @@ BIGTREETECH CB2 采用瑞芯微 RK3566，通过两个 100 针 BTB 连接器连�
 - BTB 连接器与 Raspberry Pi CM4 使用相同规格
 
 </div>
+
+## 选择版本
+
+请按包装或订单上的型号选择版本。
+
+<Tabs groupId="cb2-board" queryString="board">
+
+    <TabItem value="standard" label="CB2" default>
+
+        CB2 配备 2 GB 或 4 GB LPDDR4 内存和板载 eMMC，可从 eMMC 或底板上的 microSD 卡启动。
+
+    </TabItem>
+
+    <TabItem value="lite" label="CB2 Lite">
+
+        CB2 Lite 没有板载 eMMC。请将系统写入 microSD 卡，插入底板上供核心板使用的卡槽。系统运行期间请勿拔卡。
+
+    </TabItem>
+
+</Tabs>
 
 ## 硬件规格 {/* #产品参数 */}
 
