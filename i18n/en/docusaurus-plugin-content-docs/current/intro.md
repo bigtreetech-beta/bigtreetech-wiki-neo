@@ -1,7 +1,14 @@
 ---
-sidebar_position: 1
+displayed_sidebar: boardSidebar
+description: Find wiring diagrams and firmware settings for BIGTREETECH boards by series.
 ---
 
-# BIGTREETECH Wiki NEO
+# Board Series
 
-Documentation is still being migrated... Some content may not exist
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<DocCardList />

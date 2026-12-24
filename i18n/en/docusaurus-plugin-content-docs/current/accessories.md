@@ -1,9 +1,14 @@
 ---
-sidebar_position: 1
+displayed_sidebar: accessoriesSidebar
+description: Browse accessory descriptions and user guides by category.
 ---
 
-# BIGTREETECH Wiki NEO
+# Accessories
 
-## Module Documentation
+{/* import lib start */}
 
-The documentation is still being migrated... Some content may be missing.
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<DocCardList />

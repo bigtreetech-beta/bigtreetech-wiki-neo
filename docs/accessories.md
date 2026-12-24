@@ -1,9 +1,14 @@
 ---
-sidebar_position: 1
+displayed_sidebar: accessoriesSidebar
+description: 按类别查找配件的产品说明和使用指南。
 ---
 
-# BIGTREETECH Wiki NEO
+# 配件
 
-## 模块文档
+{/* import lib start */}
 
-文档还在迁移中... 部分内容可能不存在
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<DocCardList />

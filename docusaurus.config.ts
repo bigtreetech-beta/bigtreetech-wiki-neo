@@ -170,15 +170,15 @@ const config: Config = {
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'boardSidebar',
+          type: 'doc',
+          docId: 'intro',
           position: 'left',
           label: 'Board',
         },
 
         {
-          type: 'docSidebar',
-          sidebarId: 'accessoriesSidebar',
+          type: 'doc',
+          docId: 'accessories',
           position: 'left',
           label: 'Accessories',
         },
