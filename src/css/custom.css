@@ -7,6 +7,7 @@
 /* You can override the default Infima variables here. */
 
 @import "katex/dist/katex.min.css";
+@import "@neko_vecter/component-cards/style.css";
 
 :root {
     --ifm-color-primary: #2e8555;
@@ -73,13 +74,17 @@ html[class~="docs-doc-id-panda-series/panda-touch/panda-touch-hardware"]
     .navbar__toggle {
         color: #ffffff;
     }
-    
+
     .navbar__toggle:hover {
         color: var(--ifm-color-primary);
     }
 
     .navbar-sidebar__close:hover {
         --ifm-color-emphasis-600: var(--ifm-color-primary);
+    }
+
+    .pagination-nav__link {
+        border-radius: 0.75em;
     }
 }
 
@@ -112,4 +117,9 @@ html[class~="docs-doc-id-panda-series/panda-touch/panda-touch-hardware"]
     .footer {
         background-color: #0c0c0c;
     }
+}
+
+/* component cards css override */
+body {
+    --card-border-hover: var(--ifm-color-primary);
 }

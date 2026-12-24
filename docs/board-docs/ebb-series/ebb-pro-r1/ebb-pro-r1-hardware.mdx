@@ -10,35 +10,34 @@ description: EBB PRO R1 硬件功能
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
+import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
+
 {/* import lib end */}
 
 ## 机械尺寸
 
-:::info[STEP 模型]
-
-EBB PRO R1 STEP [ebb-pro-r1-release.zip](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip)
-
-EBB PRO R1 Backplate Template [ebb-pro-r1-backplate-template.STEP](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP)
-
-:::
-
-<ImageView
-    src={require("./img/ebb-pro-r1-asm-1.webp").default}
-    width="45%"
-/>
-<ImageView
-    src={require("./img/ebb-pro-r1-asm-2.webp").default}
-    width="45%"
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
+    fileName="ebb-pro-r1-release.zip"
 />
 
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
+    fileName="ebb-pro-r1-backplate-template.STEP"
+/>
+
+<ImageView src={require("./img/ebb-pro-r1-asm-1.webp").default} width="45%" />
+<ImageView src={require("./img/ebb-pro-r1-asm-2.webp").default} width="45%" />
 
 ## Pinout
 
-:::info[原理图 / Schematic]
+<SchematicCard 
+    fileName="ebb-pro-r1-schematic-release.pdf"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
 
-EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf)
-
-:::
+/>
 
 <ImageView
     src={require("./img/ebb-pro-r1-pinout-release.webp").default}
@@ -47,14 +46,14 @@ EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtr
 
 ## 风扇
 
-### 4 Pin PWM 风扇电压选择
+### 风扇电压选择 (4 Pin PWM)
 
 <ImageView
     src={require("./img/ebb-pro-r1-fan-voltage.webp").default}
     width="90%"
 />
 
-### 4 Pin PWM 风扇接线
+### 风扇接线 (4 Pin PWM)
 
 <ImageView
     src={require("./img/ebb-pro-r1-4pin-fan.webp").default}
@@ -65,10 +64,7 @@ EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtr
 
 ### PT1000
 
-<ImageView
-    src={require("./img/ebb-pro-r1-pt1000.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-pt1000.webp").default} width="90%" />
 
 :::info[MAX 31865 跳线配置]
 
@@ -83,14 +79,8 @@ MAX 31865 选择 PT1000 2线或4线配置
 
 ### BLtouch / MicroProbe
 
-<ImageView
-    src={require("./img/ebb-pro-r1-probe.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-probe.webp").default} width="90%" />
 
 ### Eddy Coil
 
-<ImageView
-    src={require("./img/ebb-pro-r1-iic.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-iic.webp").default} width="90%" />

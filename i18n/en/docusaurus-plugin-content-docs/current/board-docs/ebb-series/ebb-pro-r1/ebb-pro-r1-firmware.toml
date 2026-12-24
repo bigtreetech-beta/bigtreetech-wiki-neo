@@ -2,6 +2,7 @@
 
 [[block]]
 key = "f80107eeb1367e00"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
@@ -17,6 +18,7 @@ description: EBB PRO R1 Firmware Configuration
 
 [[block]]
 key = "d01529ccd878ce87"
+type = "heading"
 origin = '''
 # EBB PRO R1 固件配置
 '''
@@ -25,7 +27,38 @@ translate = '''
 '''
 
 [[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "d987d8360fa76938"
+type = "mdxjsEsm"
+origin = '''
+import { ConfigFileCard } from "@neko_vecter/component-cards";
+'''
+translate = '''
+import { ConfigFileCard } from "@neko_vecter/component-cards";
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
 key = "279f249460302ebd"
+type = "heading"
 origin = '''
 ## 写入 Klipper 固件
 '''
@@ -35,6 +68,7 @@ translate = '''
 
 [[block]]
 key = "b31067a9fbf85f98"
+type = "paragraph"
 origin = '''
 写入 Klipper 固件参考 [EBB 系列固件 (STM32H723)](../ebb-firmware-h723.mdx)
 '''
@@ -44,6 +78,7 @@ Flash Klipper Firmware reference [EBB Series Firmware (STM32H723)](../ebb-firmwa
 
 [[block]]
 key = "da8a8ad99062db26"
+type = "heading"
 origin = '''
 ## 配置文件参考
 '''
@@ -52,18 +87,17 @@ translate = '''
 '''
 
 [[block]]
-key = "48d73734f0b74b84"
+key = "28a2e9e24d09855e"
+type = "mdxJsxFlowElement"
 origin = '''
-:::info[EBB PRO R1 配置文件]
-
-[ebb-pro-r1-example.cfg](https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg)
-
-:::
+<ConfigFileCard
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
+    fileName="ebb-pro-r1-example.cfg"
+/>
 '''
 translate = '''
-:::info[EBB PRO R1 Configuration File]
-
-[ebb-pro-r1-example.cfg](https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg)
-
-:::
+<ConfigFileCard
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
+    fileName="ebb-pro-r1-example.cfg"
+/>
 '''

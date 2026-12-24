@@ -2,6 +2,7 @@
 
 [[block]]
 key = "d25ef24e1007e191"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 2
@@ -17,6 +18,7 @@ description: EBB PRO R1 Hardware
 
 [[block]]
 key = "7d78bb59b81fc7c6"
+type = "heading"
 origin = '''
 # EBB PRO R1 硬件功能
 '''
@@ -26,6 +28,7 @@ translate = '''
 
 [[block]]
 key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib start */}
 '''
@@ -35,6 +38,7 @@ translate = '''
 
 [[block]]
 key = "89421686ce8b2dba"
+type = "mdxjsEsm"
 origin = '''
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
@@ -45,7 +49,18 @@ import TabItem from "@theme/TabItem";
 '''
 
 [[block]]
+key = "b20c8e2ca68ababf"
+type = "mdxjsEsm"
+origin = '''
+import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
+'''
+translate = '''
+import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
+'''
+
+[[block]]
 key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
 origin = '''
 {/* import lib end */}
 '''
@@ -55,6 +70,7 @@ translate = '''
 
 [[block]]
 key = "95d51ef0279f0439"
+type = "heading"
 origin = '''
 ## 机械尺寸
 '''
@@ -63,33 +79,46 @@ translate = '''
 '''
 
 [[block]]
-key = "83a6f2f901cc2f6b"
+key = "236ba0206229c2b7"
+type = "mdxJsxFlowElement"
 origin = '''
-:::info[STEP 模型]
-
-EBB PRO R1 STEP [ebb-pro-r1-release.zip](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip)
-
-EBB PRO R1 Backplate Template [ebb-pro-r1-backplate-template.STEP](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP)
-
-:::
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
+    fileName="ebb-pro-r1-release.zip"
+/>
 '''
 translate = '''
-:::info[STEP File]
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
+    fileName="ebb-pro-r1-release.zip"
+/>
+'''
 
-EBB PRO R1 STEP [ebb-pro-r1-release.zip](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip)
-
-EBB PRO R1 Backplate Template [ebb-pro-r1-backplate-template.STEP](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP)
-
-:::
+[[block]]
+key = "785569569b2d449b"
+type = "mdxJsxFlowElement"
+origin = '''
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
+    fileName="ebb-pro-r1-backplate-template.STEP"
+/>
+'''
+translate = '''
+<Model3DCard
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
+    fileName="ebb-pro-r1-backplate-template.STEP"
+/>
 '''
 
 [[block]]
 key = "7c367ad668772e4c"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require("./img/ebb-pro-r1-asm-1.webp").default}
-    width="45%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-asm-1.webp").default} width="45%" />
 '''
 translate = '''
 <ImageView
@@ -100,11 +129,9 @@ translate = '''
 
 [[block]]
 key = "4daf797acb283e6c"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require("./img/ebb-pro-r1-asm-2.webp").default}
-    width="45%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-asm-2.webp").default} width="45%" />
 '''
 translate = '''
 <ImageView
@@ -115,6 +142,7 @@ translate = '''
 
 [[block]]
 key = "732a6bc30f7f35f8"
+type = "heading"
 origin = '''
 ## Pinout
 '''
@@ -123,24 +151,26 @@ translate = '''
 '''
 
 [[block]]
-key = "1ed0f51cbe02b054"
+key = "c3aca25bf0db5940"
+type = "mdxJsxFlowElement"
 origin = '''
-:::info[原理图 / Schematic]
+<SchematicCard 
+    fileName="ebb-pro-r1-schematic-release.pdf"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
 
-EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf)
-
-:::
+/>
 '''
 translate = '''
-:::info[Schematic]
+<SchematicCard 
+    fileName="ebb-pro-r1-schematic-release.pdf"
+    fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
 
-EBB PRO R1 Schematic [ebb-pro-r1-schematic-release.pdf](https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf)
-
-:::
+/>
 '''
 
 [[block]]
 key = "eb7dca8e6b7c178b"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require("./img/ebb-pro-r1-pinout-release.webp").default}
@@ -156,6 +186,7 @@ translate = '''
 
 [[block]]
 key = "61e5d848d710ccff"
+type = "heading"
 origin = '''
 ## 风扇
 '''
@@ -164,16 +195,18 @@ translate = '''
 '''
 
 [[block]]
-key = "dab459bd0fdfe0d2"
+key = "634a9daa774e38d3"
+type = "heading"
 origin = '''
-### 4 Pin PWM 风扇电压选择
+### 风扇电压选择 (4 Pin PWM)
 '''
 translate = '''
-### 4 Pin PWM Fan Voltage Selection
+### Fan Voltage Selection (4 Pin PWM)
 '''
 
 [[block]]
 key = "fe6ca6fb3bc1ea66"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require("./img/ebb-pro-r1-fan-voltage.webp").default}
@@ -188,16 +221,18 @@ translate = '''
 '''
 
 [[block]]
-key = "c25556315c298d64"
+key = "9298398a8d96bee4"
+type = "heading"
 origin = '''
-### 4 Pin PWM 风扇接线
+### 风扇接线 (4 Pin PWM)
 '''
 translate = '''
-### 4 Pin PWM Fan Wiring
+### Fan Wiring (4 Pin PWM)
 '''
 
 [[block]]
 key = "15cc584c126e6bd5"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require("./img/ebb-pro-r1-4pin-fan.webp").default}
@@ -213,6 +248,7 @@ translate = '''
 
 [[block]]
 key = "acf51ab86a823e47"
+type = "heading"
 origin = '''
 ## 传感器
 '''
@@ -222,6 +258,7 @@ translate = '''
 
 [[block]]
 key = "9a86f5e2ef8a7e84"
+type = "heading"
 origin = '''
 ### PT1000
 '''
@@ -231,11 +268,9 @@ translate = '''
 
 [[block]]
 key = "fd26a2e2d85a499e"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require("./img/ebb-pro-r1-pt1000.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-pt1000.webp").default} width="90%" />
 '''
 translate = '''
 <ImageView
@@ -246,15 +281,14 @@ translate = '''
 
 [[block]]
 key = "e9b9df72502ba927"
+type = "admonition"
+composite = true
 origin = '''
 :::info[MAX 31865 跳线配置]
 
-MAX 31865 选择 PT1000 2线或4线配置
+{{e9b9df72502ba927-288e1a4fff18d891}}
 
-| 1   | 2   | Sensor Model  |
-| --- | --- | ------------- |
-| ON  | ON  | 2 wire PT1000 |
-| OFF | OFF | 4 wire PT1000 |
+{{e9b9df72502ba927-7586d2c097522b7f}}
 
 :::
 '''
@@ -272,7 +306,34 @@ MAX 31865 Select PT1000 2-wire or 4-wire configuration
 '''
 
 [[block]]
+key = "e9b9df72502ba927-288e1a4fff18d891"
+type = "paragraph"
+origin = '''
+MAX 31865 选择 PT1000 2线或4线配置
+'''
+translate = '''
+MAX 31865 选择 PT1000 2线或4线配置
+'''
+
+[[block]]
+key = "e9b9df72502ba927-7586d2c097522b7f"
+type = "table"
+origin = '''
+| 1   | 2   | Sensor Model  |
+| --- | --- | ------------- |
+| ON  | ON  | 2 wire PT1000 |
+| OFF | OFF | 4 wire PT1000 |
+'''
+translate = '''
+| 1   | 2   | Sensor Model  |
+| --- | --- | ------------- |
+| ON  | ON  | 2 wire PT1000 |
+| OFF | OFF | 4 wire PT1000 |
+'''
+
+[[block]]
 key = "eceab20c4f3ce79d"
+type = "heading"
 origin = '''
 ### BLtouch / MicroProbe
 '''
@@ -282,11 +343,9 @@ translate = '''
 
 [[block]]
 key = "4969e27748c2e181"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require("./img/ebb-pro-r1-probe.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-probe.webp").default} width="90%" />
 '''
 translate = '''
 <ImageView
@@ -297,6 +356,7 @@ translate = '''
 
 [[block]]
 key = "dd1fd8abecce1f5f"
+type = "heading"
 origin = '''
 ### Eddy Coil
 '''
@@ -306,11 +366,9 @@ translate = '''
 
 [[block]]
 key = "68c4df0f87519787"
+type = "mdxJsxFlowElement"
 origin = '''
-<ImageView
-    src={require("./img/ebb-pro-r1-iic.webp").default}
-    width="90%"
-/>
+<ImageView src={require("./img/ebb-pro-r1-iic.webp").default} width="90%" />
 '''
 translate = '''
 <ImageView
