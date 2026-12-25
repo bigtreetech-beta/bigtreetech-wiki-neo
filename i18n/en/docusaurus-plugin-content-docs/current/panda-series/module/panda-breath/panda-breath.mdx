@@ -72,7 +72,7 @@ Firmware 04.00.00.02 supports pairing with the BIQU Hub App. It does not support
 
 | Product Name | Panda Breath V1.0 | Panda Breath V1.1 |
 | --- | --- | --- |
-| Compatibility | Compatible with P1S, P1P, X1C, and A1 (A1 requires Panda Shelter). Supports Klipper printers (Snapmaker U1, Voron, and more). With the initial firmware, you must start heating manually. Support for starting and stopping heating automatically with Klipper is planned for a later firmware update. | Supports all Panda Breath V1.0 compatible models (plus P2S) |
+| Compatibility | P1S, P1P, X1C, A1 (requires Panda Shelter), and Klipper printers such as Snapmaker U1 and Voron | All models supported by V1.0, plus P2S and P3C |
 | Product Dimensions (mm) | 175.5 $\times$ 74.93 $\times$ 273 | 175.5 $\times$ 44.00 $\times$ 278 |
 | Main Controller | ESP32-C3-MINI |  |
 | Power Input | AC 110–220 V |  |
@@ -86,6 +86,8 @@ Firmware 04.00.00.02 supports pairing with the BIQU Hub App. It does not support
 | Maximum Chamber Temperature | 60 $^\circ\mathrm{C}$ |  |
 | Minimum Operating Ambient Temperature | 15 $^\circ\mathrm{C}$ |  |
 
+With the original firmware, you must start heating manually when using a Klipper printer. V1.0.3 added support for binding a Klipper printer. Firmware 04.00.00.02 does not support this feature.
+
 ## Dimensions
 
 <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/product-size-v1.0.webp').default} alt="" width="45%" />
@@ -96,29 +98,23 @@ Firmware 04.00.00.02 supports pairing with the BIQU Hub App. It does not support
 
 ### Preparation Before Assembly
 
-- P, X Series:
+:::warning
 
-    Use your 3D printer to print the Riser. [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
+For the P2S, raise the bed to its highest position before turning off the printer.
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%"  />
+For all models, turn off and unplug both the printer and Panda Breath before installation. Wait for the hotend and bed to cool. Reconnect power only after you have reassembled all parts and checked that the power cable is not pinched.
 
-    X Series models:also require the Mounting Insert [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
+:::
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01-zh.webp').default} alt="" width="35%"  />
+Select your printer model, then download and print the matching mounting parts.
 
-- Snapmaker U1:
+<Tabs groupId="panda-breath-printer" queryString="printer">
 
-    Print the Left and Right Mounting Brackets using your 3D printer. [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
+<TabItem value="p1" label="P1" default>
 
-    :::tip
+[Download the P1 series riser](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P1S/Riser).
 
-    Make sure to select the mounting brackets that match your Panda Breath version. Otherwise, the brackets may not fit properly during installation.
-
-    :::
-
-    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install01.webp').default} alt="" width="35%"  />
-
-### Installation Steps for Bambu Lab P1
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
 
 1. Remove the top glass panel and place the printed riser on the top of the printer.
 
@@ -164,17 +160,21 @@ Firmware 04.00.00.02 supports pairing with the BIQU Hub App. It does not support
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install08.webp').default} alt="" width="35%"  />
 
-Installation is now complete.
+</TabItem>
 
-### Installation Steps for Bambu Lab P2S
+<TabItem value="p2s" label="P2S">
 
 :::warning
 
-Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currently be installed on the left side of the P2S. Panda Breath V1.0 is too thick to fit the P2S.
+Only Panda Breath V1.1 fits the P2S. Install it on the left side of the chamber. V1.0 is too thick to fit.
 
 :::
 
-1. Remove the glass top cover from the printer, then securely place the P2S-compatible riser on top of the printer. The actual installation should be performed on a P2S-series printer. The images below are for reference only.
+[Download the P2S riser and mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P2S).
+
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
+
+1. Remove the top glass panel and place the P2S riser securely on top of the printer. The photo shows a P1 series printer for reference.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install01.webp').default} alt="" width="35%"  />
 
@@ -188,7 +188,7 @@ Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currentl
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p2s-install04.webp').default} alt="" width="35%"  />
 
-4. Raise the printer bed to its highest position, then place Panda Breath inside the printer.
+4. Fit Panda Breath onto the bracket on the left side of the chamber.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p2s-install05.webp').default} alt="" width="35%"  />
 
@@ -206,9 +206,85 @@ Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currentl
 
 8. Peel off the backing from the two included aluminum-foil insulation pads, then attach them to the right side inside the printer where the airflow from Panda Breath directly blows. This helps prevent the Panda Breath housing from becoming too hot during long heating sessions.
 
-### Installation Steps for Bambu Lab X1 Series
+</TabItem>
 
-1. Remove the top glass panel and place the printed riser on the top of the printer. (The actual installation should be performed on a Bambu Lab X1-series printer. The image is for reference only.)
+<TabItem value="p3c" label="P3C">
+
+:::warning
+
+Only Panda Breath V1.1 fits the P3C. Install it on the left side of the chamber. V1.0 is too thick to fit.
+
+:::
+
+[Download the P3C mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P3C). The slide-in version on the left requires no additional hardware. The screw-reinforced version on the right provides a more secure fit and requires extra screws.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-bracket-options.webp').default} alt="" width="75%" />
+
+The photo shows the completed installation. The following steps use the slide-in version.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-installed.webp').default} alt="" width="40%" />
+
+1. Follow the [Bambu Lab P3C back panel replacement guide](https://wiki.bambulab.com/en/p3c/maintenance/replace-back-panel) to remove the back panel. Then remove the filter fan guard.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-rear-panel.webp').default} alt="" width="38%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-fan-guard.webp').default} alt="" width="44%" />
+
+2. Remove the small metal bracket from Panda Breath and keep the two screws. Place the power cable in the groove in the lower half of the printed base. Slide the upper half into place.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-metal-bracket.webp').default} alt="" width="38%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-base-cable.webp').default} alt="" width="40%" />
+
+3. Use the two screws you removed to attach the printed bracket to Panda Breath. Leave them loose for now.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-mounting-screws.webp').default} alt="" width="42%" />
+
+4. Remove the grille at the lower left of the P3C chamber and take out the filter. Route the Panda Breath power cable through the gap at the corner of the fan to the back of the printer. Align the base with the notch at the bottom of the chamber and fit Panda Breath into place.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-filter-cable.webp').default} alt="" width="40%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-base-alignment.webp').default} alt="" width="40%" />
+
+5. Remove the side panel screw marked in the photo. Secure the bracket to the side panel, then tighten the two screws from step 3.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-side-screw.webp').default} alt="" width="36%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-side-bracket.webp').default} alt="" width="40%" />
+
+6. Leave enough cable at the back of the printer. Press the power cable into the notch shown and reinstall the fan guard.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-cable-routing.webp').default} alt="" width="46%" />
+
+7. Feed the Panda Breath power cable and the P3C PCB cable through the opening in the back panel before reinstalling the panel. Then mount the P3C PCB on the new 3D-printed part as shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-rear-opening.webp').default} alt="" width="36%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-pcb-mount.webp').default} alt="" width="42%" />
+
+8. As you finish reassembling the back panel, route the Panda Breath power cable through the notch in the 3D-printed part to the outside of the printer. Cut a notch in the EVA foam at the bottom of the filter to clear the cable. Reinstall the filter and fit the printed grille.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-cable-exit.webp').default} alt="" width="32%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-foam-notch.webp').default} alt="" width="43%" />
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-filter-grille.webp').default} alt="" width="32%" />
+
+:::note
+
+To pair Panda Breath with a P3C and use Auto Mode, manually update the Panda Breath firmware to [V1.0.5](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5).
+
+:::
+
+</TabItem>
+
+<TabItem value="x1" label="X1">
+
+[Download the X1 series riser and mounting insert](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/X1C). If your early X1 has a threaded post on the right crossbar, you can skip printing the insert.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
+
+1. Remove the top glass panel and place the X1 series riser securely on top of the printer. The photo shows a P1 series printer for reference.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install01.webp').default} alt="" width="35%"  />
 
@@ -224,7 +300,7 @@ Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currentl
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install02.webp').default} alt="" width="35%"  />
 
-3. Align Panda Breath's bottom tabs with the alignment posts and fasten using the included self-tapping screws. Avoid over-tightening, as previously mentioned.
+3. Align the bottom of Panda Breath with the raised mounting point and seat it securely. Use the supplied self-tapping screw with the printed insert or the machine screw described above with the factory-installed threaded post. Do not overtighten.
 
     :::tip
 
@@ -236,17 +312,31 @@ Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currentl
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install04.webp').default} alt="" width="34%"  />
 
-Remaining Steps: Follow P Series Steps 5–8 for cable management and power connection.
+4. Route and secure the power cable using the included cable clips, following the reference diagram.
 
-### Installation Steps for Snapmaker U1
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install05.webp').default} alt="" width="35%"  />
+
+5. Pass the cable through the rear opening in the printed riser.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install06.webp').default} alt="" width="35%"  />
+
+6. Unplug the printer's original power cable, then connect the adapter cable as shown.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install07.webp').default} alt="" width="35%"  />
+
+7. Remove the backing from the 2 included aluminum foil insulation pads and stick them to the bottom and right side of the left fan inside the printer to prevent the exterior from getting too hot during prolonged use.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install08.webp').default} alt="" width="35%"  />
+
+</TabItem>
+
+<TabItem value="u1" label="U1">
+
+[Download the Snapmaker U1 mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/SnapMaker%20U1). V1.0 and V1.1 differ in thickness. Select the brackets that match your Panda Breath version.
+
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install01.webp').default} alt="" width="35%"  />
 
 1. Take the two pre-printed clamp blocks, insert an M3 $\times$ 14 self-tapping screw into each hole on the left mounting bracket. Do not tighten the screws completely at this stage; leave them loose for adjustment.
-
-    :::tip
-
-    Because Panda Breath V1.0 and V1.1 have different thicknesses, make sure to download and print the mounting brackets that match your Panda Breath version.
-
-    :::
 
     <ImageView src={require('./img/u1install03.webp').default} alt="" width="35%"  />
 
@@ -260,7 +350,7 @@ Remaining Steps: Follow P Series Steps 5–8 for cable management and power conn
 
 4. Place the Panda Breath at the very back of the Snapmaker U1 chamber, gently pressing it against the transparent rear panel. Route the power cable out of the printer through the gap in the corner.
 
-    :::tip[Important]
+    :::tip
 
     Ensure the bottom of the Panda Breath is suspended—do not let it press on the cable.
 
@@ -274,7 +364,9 @@ Remaining Steps: Follow P Series Steps 5–8 for cable management and power conn
 
     <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install08.webp').default} alt="" width="35%"  />
 
-Installation is now complete.
+</TabItem>
+
+</Tabs>
 
 ## Interface and Button Functions
 
@@ -336,8 +428,7 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
             <ImageView src={require('./img/wifi-ok.webp').default} alt="" width="35%"  />
 
-
- ### Printer Binding Page
+### Printer Binding Page
 
 - Features Overview
 
@@ -441,7 +532,7 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
 5. Tap to Confirm Restore Factory Settings
 
- ### Control Page
+### Control Page
 
 - Features Overview
 
@@ -453,11 +544,11 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
     3. Select the operation mode:
 
-      - Auto Mode: When paired with a printer, the device follows the printer's heated bed temperature settings to perform the corresponding functions.
+        - Auto Mode: When paired with a printer, the device follows the printer's heated bed temperature settings to perform the corresponding functions.
 
-      - Forced-On Mode: No need to pair with a printer; the device heats directly to the set temperature.
+        - Forced-On Mode: No need to pair with a printer; the device heats directly to the set temperature.
 
-      - Filament Drying Mode: Set a timer to dry the filament.
+        - Filament Drying Mode: Set a timer to dry the filament.
 
 - Auto Mode
 
@@ -483,7 +574,7 @@ After the first power-on, the Panda Breath defaults to Auto Mode, and the green 
 
         - PLA: Target temperature 55 $^\circ\mathrm{C}$, drying time 12 hours.
 
-        - PETG: Target temperature 60 $^\circ\mathrm{C}$, drying time 12 hours.
+        - PETG/ABS: Target temperature 60 $^\circ\mathrm{C}$, drying time 12 hours.
 
         - Custom: Manually adjusted values will be saved as custom settings.
 
