@@ -598,12 +598,12 @@ translate = '''
 '''
 
 [[block]]
-key = "c1c74dde9ae470fa"
+key = "29a2382800cdf517"
 type = "table"
 origin = '''
 | 产品名称 | Panda Breath V1.0 | Panda Breath V1.1 |
 | --- | --- | --- |
-| 兼容性 | 适配 P1S，P1P，X1C，A1（需搭配 Panda Shelter）3D 打印机。可适配 Klipper 系列打印机（如 Snapmaker U1，Voron 等），首发固件需手动开启加热。后续固件更新将进一步支持 Klipper 自动启停功能。 | 继承 Panda Breath V1.0 原有适配机型（新增适配 P2S） |
+| 兼容性 | P1S，P1P，X1C，A1（需搭配 Panda Shelter）及 Klipper 打印机（如 Snapmaker U1 和 Voron） | 支持 V1.0 的所有适配机型，另支持 P2S 和 P3C |
 | 产品尺寸（mm） | 175.5 $\times$ 74.93 $\times$ 273 | 175.5 $\times$ 44.00 $\times$ 278 |
 | 主控 | ESP32-C3-MINI |  |
 | 电源输入 | AC 110–220 V |  |
@@ -620,7 +620,7 @@ origin = '''
 translate = '''
 | Product Name | Panda Breath V1.0 | Panda Breath V1.1 |
 | --- | --- | --- |
-| Compatibility | Compatible with P1S, P1P, X1C, and A1 (A1 requires Panda Shelter). Supports Klipper printers (Snapmaker U1, Voron, and more). With the initial firmware, you must start heating manually. Support for starting and stopping heating automatically with Klipper is planned for a later firmware update. | Supports all Panda Breath V1.0 compatible models (plus P2S) |
+| Compatibility | P1S, P1P, X1C, A1 (requires Panda Shelter), and Klipper printers such as Snapmaker U1 and Voron | All models supported by V1.0, plus P2S and P3C |
 | Product Dimensions (mm) | 175.5 $\times$ 74.93 $\times$ 273 | 175.5 $\times$ 44.00 $\times$ 278 |
 | Main Controller | ESP32-C3-MINI |  |
 | Power Input | AC 110–220 V |  |
@@ -633,6 +633,16 @@ translate = '''
 | PTC Temperature Limit | 105 $^\circ\mathrm{C}$ |  |
 | Maximum Chamber Temperature | 60 $^\circ\mathrm{C}$ |  |
 | Minimum Operating Ambient Temperature | 15 $^\circ\mathrm{C}$ |  |
+'''
+
+[[block]]
+key = "53a0ad0c977dbc95"
+type = "paragraph"
+origin = '''
+使用 Klipper 打印机时，首发固件需手动开启加热。V1.0.3 新增了 Klipper 打印机绑定功能，04.00.00.02 不支持此功能。
+'''
+translate = '''
+With the original firmware, you must start heating manually when using a Klipper printer. V1.0.3 added support for binding a Klipper printer. Firmware 04.00.00.02 does not support this feature.
 '''
 
 [[block]]
@@ -686,245 +696,196 @@ translate = '''
 '''
 
 [[block]]
-key = "03b96742aca62c33"
-type = "list"
-composite = true
-origin = '''
-{{03b96742aca62c33-3bd97300cc114223}}
-
-{{03b96742aca62c33-f2f5d368006c5d55}}
-'''
-translate = '''
-{{03b96742aca62c33-3bd97300cc114223}}
-
-{{03b96742aca62c33-f2f5d368006c5d55}}
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223"
-type = "listItem"
-composite = true
-origin = '''
-- {{03b96742aca62c33-3bd97300cc114223-492abe4ca775e238}}
-
-    {{03b96742aca62c33-3bd97300cc114223-88f82eb4ad752d09}}
-
-    {{03b96742aca62c33-3bd97300cc114223-eb0f27475f990b4c}}
-
-    {{03b96742aca62c33-3bd97300cc114223-9df430ea20db46b5}}
-
-    {{03b96742aca62c33-3bd97300cc114223-b46a220727846ced}}
-'''
-translate = '''
-- {{03b96742aca62c33-3bd97300cc114223-492abe4ca775e238}}
-
-    {{03b96742aca62c33-3bd97300cc114223-88f82eb4ad752d09}}
-
-    {{03b96742aca62c33-3bd97300cc114223-eb0f27475f990b4c}}
-
-    {{03b96742aca62c33-3bd97300cc114223-9df430ea20db46b5}}
-
-    {{03b96742aca62c33-3bd97300cc114223-b46a220727846ced}}
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223-492abe4ca775e238"
-type = "paragraph"
-origin = '''
-Bambu P 和 X 系列机型：
-'''
-translate = '''
-P, X Series:
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223-88f82eb4ad752d09"
-type = "paragraph"
-origin = '''
-请使用 3D 打印机自行打印增高支架。增高支架文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
-'''
-translate = '''
-Use your 3D printer to print the Riser. [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223-eb0f27475f990b4c"
-type = "mdxJsxFlowElement"
-origin = '''
-<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%"  />
-'''
-translate = '''
-<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%"  />
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223-9df430ea20db46b5"
-type = "paragraph"
-origin = '''
-X 系列机型：还需打印好螺丝固定件，螺丝固定件文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
-'''
-translate = '''
-X Series models:also require the Mounting Insert [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
-'''
-
-[[block]]
-key = "03b96742aca62c33-3bd97300cc114223-b46a220727846ced"
-type = "mdxJsxFlowElement"
-origin = '''
-<ImageView src={require('./img/x-install01-zh.webp').default} alt="" width="35%"  />
-'''
-translate = '''
-<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01-zh.webp').default} alt="" width="35%"  />
-'''
-
-[[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55"
-type = "listItem"
-composite = true
-origin = '''
-- {{03b96742aca62c33-f2f5d368006c5d55-e7317880842c8d31}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-a25eb5e7af316978}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-a8383fb9efdf60fa}}
-'''
-translate = '''
-- {{03b96742aca62c33-f2f5d368006c5d55-e7317880842c8d31}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-a25eb5e7af316978}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a}}
-
-    {{03b96742aca62c33-f2f5d368006c5d55-a8383fb9efdf60fa}}
-'''
-
-[[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55-e7317880842c8d31"
-type = "paragraph"
-origin = '''
-Snapmaker U1：
-'''
-translate = '''
-Snapmaker U1:
-'''
-
-[[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55-a25eb5e7af316978"
-type = "paragraph"
-origin = '''
-请使用 3D 打印机自行打印夹持支架。夹持支架文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
-'''
-translate = '''
-Print the Left and Right Mounting Brackets using your 3D printer. [Download print files here](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution).
-'''
-
-[[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a"
+key = "f8f1af5612533a86"
 type = "admonition"
 composite = true
 origin = '''
-:::tip
+:::warning
 
-{{03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a-fd1ac1a9385667c8}}
+{{f8f1af5612533a86-68772dd390594be1}}
+
+{{f8f1af5612533a86-8bde4d29c9393ce0}}
 
 :::
 '''
 translate = '''
-:::tip
+:::warning
 
-{{03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a-fd1ac1a9385667c8}}
+{{f8f1af5612533a86-68772dd390594be1}}
+
+{{f8f1af5612533a86-8bde4d29c9393ce0}}
 
 :::
 '''
 
 [[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55-5dc381a0aa15d72a-fd1ac1a9385667c8"
+key = "f8f1af5612533a86-68772dd390594be1"
 type = "paragraph"
 origin = '''
-留意选择适合你的 Panda Breath 版本的夹持支架，否则可能会无法贴合安装。
+如果使用 P2S，请在断电前先将热床升至最高位置。
 '''
 translate = '''
-Make sure to select the mounting brackets that match your Panda Breath version. Otherwise, the brackets may not fit properly during installation.
+For the P2S, raise the bed to its highest position before turning off the printer.
 '''
 
 [[block]]
-key = "03b96742aca62c33-f2f5d368006c5d55-a8383fb9efdf60fa"
+key = "f8f1af5612533a86-8bde4d29c9393ce0"
+type = "paragraph"
+origin = '''
+所有机型均需在安装前关闭打印机和 Panda Breath，断开电源，等待热端和热床冷却。装好所有部件并确认电源线未被夹住后，再接通电源。
+'''
+translate = '''
+For all models, turn off and unplug both the printer and Panda Breath before installation. Wait for the hotend and bed to cool. Reconnect power only after you have reassembled all parts and checked that the power cable is not pinched.
+'''
+
+[[block]]
+key = "277b3f7f23a51825"
+type = "paragraph"
+origin = '''
+选择打印机型号，下载并打印对应的支架。
+'''
+translate = '''
+Select your printer model, then download and print the matching mounting parts.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="panda-breath-printer" queryString="printer">
+
+{{69ca344c9a34cb04-788638f7092ceb74}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3}}
+
+{{69ca344c9a34cb04-14db1986eb107922}}
+
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="panda-breath-printer" queryString="printer">
+
+{{69ca344c9a34cb04-788638f7092ceb74}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3}}
+
+{{69ca344c9a34cb04-14db1986eb107922}}
+
+</Tabs>
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-788638f7092ceb74"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="p1" label="P1" default>
+
+{{69ca344c9a34cb04-788638f7092ceb74-5a95630b1f93a633}}
+
+{{69ca344c9a34cb04-788638f7092ceb74-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="p1" label="P1" default>
+
+{{69ca344c9a34cb04-788638f7092ceb74-5a95630b1f93a633}}
+
+{{69ca344c9a34cb04-788638f7092ceb74-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-788638f7092ceb74-5a95630b1f93a633"
+type = "paragraph"
+origin = '''
+[下载 P1 系列增高架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P1S/Riser)。
+'''
+translate = '''
+[Download the P1 series riser](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P1S/Riser).
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-788638f7092ceb74-eb0f27475f990b4c"
 type = "mdxJsxFlowElement"
 origin = '''
-<ImageView src={require('./img/u1install01.webp').default} alt="" width="35%"  />
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
 '''
 translate = '''
-<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install01.webp').default} alt="" width="35%"  />
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
 '''
 
 [[block]]
-key = "9fa21292bec09145"
-type = "heading"
-origin = '''
-### Bambu P1 系列安装步骤
-'''
-translate = '''
-### Installation Steps for Bambu Lab P1
-'''
-
-[[block]]
-key = "4c0cc3a9b3d24a41"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41"
 type = "list"
 composite = true
 origin = '''
-{{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1}}
 
-{{4c0cc3a9b3d24a41-53101210502def46}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46}}
 
-{{4c0cc3a9b3d24a41-fb51ee519d4c342d}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d}}
 
-{{4c0cc3a9b3d24a41-b488c7efa0a821f4}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4}}
 
-{{4c0cc3a9b3d24a41-a94eddbd99252f5d}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d}}
 
-{{4c0cc3a9b3d24a41-f64f542eef2d9e6a}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a}}
 
-{{4c0cc3a9b3d24a41-35505cb7575fc7a4}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4}}
 
-{{4c0cc3a9b3d24a41-07ffdee52eef2224}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224}}
 '''
 translate = '''
-{{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1}}
 
-{{4c0cc3a9b3d24a41-53101210502def46}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46}}
 
-{{4c0cc3a9b3d24a41-fb51ee519d4c342d}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d}}
 
-{{4c0cc3a9b3d24a41-b488c7efa0a821f4}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4}}
 
-{{4c0cc3a9b3d24a41-a94eddbd99252f5d}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d}}
 
-{{4c0cc3a9b3d24a41-f64f542eef2d9e6a}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a}}
 
-{{4c0cc3a9b3d24a41-35505cb7575fc7a4}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4}}
 
-{{4c0cc3a9b3d24a41-07ffdee52eef2224}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1"
 type = "listItem"
 composite = true
 origin = '''
-1. {{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933}}
+1. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933}}
 
-    {{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d}}
 '''
 translate = '''
-1. {{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933}}
+1. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933}}
 
-    {{4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-233b4b4d080f8933"
 type = "paragraph"
 origin = '''
 取下打印机顶部的玻璃盖板，将增高架稳固地安置在设备顶部。
@@ -934,7 +895,7 @@ Remove the top glass panel and place the printed riser on the top of the printer
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-5f9a9aa8cd7edcd1-b6576fe2df886a6d"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install01.webp').default} alt="" width="35%"  />
@@ -944,22 +905,22 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-53101210502def46"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46"
 type = "listItem"
 composite = true
 origin = '''
-2. {{4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d}}
+2. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d}}
 
-    {{4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5}}
 '''
 translate = '''
-2. {{4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d}}
+2. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d}}
 
-    {{4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-52353c8876a5af2d"
 type = "paragraph"
 origin = '''
 找到设备右侧横梁中间位置的固定螺丝，使用螺丝刀将其移除。
@@ -969,7 +930,7 @@ Locate and remove the mounting screw at the center of the right-side crossbar us
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-53101210502def46-a7e56e7d6836e3d5"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install02.webp').default} alt="" width="35%"  />
@@ -979,26 +940,26 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-fb51ee519d4c342d"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d"
 type = "listItem"
 composite = true
 origin = '''
-3. {{4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e}}
+3. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e}}
 
-    {{4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575}}
 
-    {{4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd}}
 '''
 translate = '''
-3. {{4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e}}
+3. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e}}
 
-    {{4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575}}
 
-    {{4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-c310a1dd43b4b33e"
 type = "paragraph"
 origin = '''
 将 Panda Breath 底部与打印机底部的凸台对准，对齐后贴合并平稳放置。
@@ -1008,7 +969,7 @@ Align the bottom mounting tabs of Panda Breath with the printer's alignment post
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-1f4cf0dbaa7af575"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install03.webp').default} alt="" width="35%"  />
@@ -1018,26 +979,26 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd"
 type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-{{4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472}}
 
 :::
 '''
 translate = '''
 :::tip
 
-{{4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472}}
 
 :::
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-fb51ee519d4c342d-7f4bdf9a7c031edd-c84982fbe5847472"
 type = "paragraph"
 origin = '''
 如果你的 Panda Breath 是 V1.1 版本，请将产品顶部左侧备用固定件拆下，以免影响在 P1 打印机内部的安装。
@@ -1047,26 +1008,26 @@ If your Panda Breath is V1.1, remove the removable metal mounting bracket from t
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-b488c7efa0a821f4"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4"
 type = "listItem"
 composite = true
 origin = '''
-4. {{4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2}}
+4. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2}}
 
-    {{4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2}}
 
-    {{4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1}}
 '''
 translate = '''
-4. {{4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2}}
+4. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2}}
 
-    {{4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2}}
 
-    {{4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-d6614bd73d43caf2"
 type = "paragraph"
 origin = '''
 使用附带的 M3 $\times$ 8 自攻螺丝将 Panda Breath 固定在横梁上。
@@ -1076,26 +1037,26 @@ Fasten Panda Breath using the included M3 $\times$ 8 self-tapping screws.
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2"
 type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-{{4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59}}
 
 :::
 '''
 translate = '''
 :::tip
 
-{{4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59}}
+{{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59}}
 
 :::
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-39b0961bd687bdc2-ac787a15dff65d59"
 type = "paragraph"
 origin = '''
 螺丝拧紧至固定牢靠，不松动即可，切勿过度紧固，以免损坏 Panda Breath 外壳或导致螺纹滑丝。
@@ -1105,7 +1066,7 @@ Tighten all screws securely, but avoid using excessive force. Over-tightening ca
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-b488c7efa0a821f4-a315994a725960e1"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install04.webp').default} alt="" width="35%"  />
@@ -1115,22 +1076,22 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-a94eddbd99252f5d"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d"
 type = "listItem"
 composite = true
 origin = '''
-5. {{4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665}}
+5. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665}}
 
-    {{4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a}}
 '''
 translate = '''
-5. {{4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665}}
+5. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665}}
 
-    {{4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-72a479b39b13b665"
 type = "paragraph"
 origin = '''
 使用附带的理线扣，按照如下参考图的走线方式将电源线固定。
@@ -1140,7 +1101,7 @@ Route and secure the power cable using the included cable clips, following the r
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-a94eddbd99252f5d-9ec35090384f6c9a"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install05.webp').default} alt="" width="35%"  />
@@ -1150,22 +1111,22 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-f64f542eef2d9e6a"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a"
 type = "listItem"
 composite = true
 origin = '''
-6. {{4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b}}
+6. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b}}
 
-    {{4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0}}
 '''
 translate = '''
-6. {{4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b}}
+6. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b}}
 
-    {{4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-2ffbe95d2f1b162b"
 type = "paragraph"
 origin = '''
 将线材从增高架后方预留孔中穿出。
@@ -1175,7 +1136,7 @@ Pass the cable through the rear opening in the printed riser.
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-f64f542eef2d9e6a-fa0cc2301988b5b0"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install06.webp').default} alt="" width="35%"  />
@@ -1185,22 +1146,22 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-35505cb7575fc7a4"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4"
 type = "listItem"
 composite = true
 origin = '''
-7. {{4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab}}
+7. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab}}
 
-    {{4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f}}
 '''
 translate = '''
-7. {{4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab}}
+7. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab}}
 
-    {{4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-f638e8495d59a7ab"
 type = "paragraph"
 origin = '''
 拔下打印机原装电源线后，接上转接线，如图所示。
@@ -1210,7 +1171,7 @@ Unplug the printer's original power cable, then connect the adapter cable as sho
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-35505cb7575fc7a4-558a56c40bc4621f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install07.webp').default} alt="" width="35%"  />
@@ -1220,22 +1181,22 @@ translate = '''
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-07ffdee52eef2224"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224"
 type = "listItem"
 composite = true
 origin = '''
-8. {{4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1}}
+8. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1}}
 
-    {{4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188}}
 '''
 translate = '''
-8. {{4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1}}
+8. {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1}}
 
-    {{4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188}}
+    {{69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188}}
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-d6ea5076f6d1efb1"
 type = "paragraph"
 origin = '''
 撕掉包装内附带的 2 块铝箔保温隔热棉背胶，分别粘贴在机箱内左侧风扇底部和右侧位置，用于防止 Panda Breath 在长时间加热工作后外壳温度过高。
@@ -1245,7 +1206,7 @@ Remove the backing from the 2 included aluminum foil insulation pads and stick t
 '''
 
 [[block]]
-key = "4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188"
+key = "69ca344c9a34cb04-788638f7092ceb74-4c0cc3a9b3d24a41-07ffdee52eef2224-00443d0c00c7c188"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install08.webp').default} alt="" width="35%"  />
@@ -1255,120 +1216,151 @@ translate = '''
 '''
 
 [[block]]
-key = "e4d521a011ad1914"
-type = "paragraph"
+key = "69ca344c9a34cb04-9fd764d58690ee0d"
+type = "tabItem"
+composite = true
 origin = '''
-安装完成！
+<TabItem value="p2s" label="P2S">
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-aac69be94d5b4a2f}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5}}
+
+</TabItem>
 '''
 translate = '''
-Installation is now complete.
+<TabItem value="p2s" label="P2S">
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-aac69be94d5b4a2f}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "09db0cd6c90595fd"
-type = "heading"
-origin = '''
-### Bambu P2S 安装步骤 {/* #bambu-p2s安装步骤 */}
-'''
-translate = '''
-### Installation Steps for Bambu Lab P2S
-'''
-
-[[block]]
-key = "266f124a9e929341"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{266f124a9e929341-8eff62853e95cb70}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414-92a91e52238907d6}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{266f124a9e929341-8eff62853e95cb70}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414-92a91e52238907d6}}
 
 :::
 '''
 
 [[block]]
-key = "266f124a9e929341-8eff62853e95cb70"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-ae53ceca6c5d6414-92a91e52238907d6"
 type = "paragraph"
 origin = '''
-因为 P2S 腔体空间限制，目前仅支持 Panda Breath V1.1 安装于 P2S 左侧。Panda Breath V1.0 因为产品尺寸太厚，无法适配 P2S 机型。
+P2S 仅支持在腔体左侧安装 Panda Breath V1.1。V1.0 过厚，无法安装。
 '''
 translate = '''
-Due to the limited chamber space of the P2S, only Panda Breath V1.1 can currently be installed on the left side of the P2S. Panda Breath V1.0 is too thick to fit the P2S.
+Only Panda Breath V1.1 fits the P2S. Install it on the left side of the chamber. V1.0 is too thick to fit.
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-aac69be94d5b4a2f"
+type = "paragraph"
+origin = '''
+[下载 P2S 增高架和固定支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P2S)。
+'''
+translate = '''
+[Download the P2S riser and mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P2S).
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9fd764d58690ee0d-eb0f27475f990b4c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5"
 type = "list"
 composite = true
 origin = '''
-{{9aef8f85a3a7db2c-a3acbd164c0291be}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a}}
 
-{{9aef8f85a3a7db2c-eb5823299ac649e8}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8}}
 
-{{9aef8f85a3a7db2c-e50e1fc5a25d7a03}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03}}
 
-{{9aef8f85a3a7db2c-7bdbb9c7ca41a94b}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2}}
 
-{{9aef8f85a3a7db2c-6820c513b052e444}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444}}
 
-{{9aef8f85a3a7db2c-15105aca64df93eb}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb}}
 
-{{9aef8f85a3a7db2c-35505cb7575fc7a4}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4}}
 
-{{9aef8f85a3a7db2c-c2ef786bc8bd2426}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426}}
 '''
 translate = '''
-{{9aef8f85a3a7db2c-a3acbd164c0291be}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a}}
 
-{{9aef8f85a3a7db2c-eb5823299ac649e8}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8}}
 
-{{9aef8f85a3a7db2c-e50e1fc5a25d7a03}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03}}
 
-{{9aef8f85a3a7db2c-7bdbb9c7ca41a94b}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2}}
 
-{{9aef8f85a3a7db2c-6820c513b052e444}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444}}
 
-{{9aef8f85a3a7db2c-15105aca64df93eb}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb}}
 
-{{9aef8f85a3a7db2c-35505cb7575fc7a4}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4}}
 
-{{9aef8f85a3a7db2c-c2ef786bc8bd2426}}
+{{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-a3acbd164c0291be"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a"
 type = "listItem"
 composite = true
 origin = '''
-1. {{9aef8f85a3a7db2c-a3acbd164c0291be-fc08ae6f3844556e}}
+1. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-1aab93875b5cebc7}}
 
-    {{9aef8f85a3a7db2c-a3acbd164c0291be-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-b6576fe2df886a6d}}
 '''
 translate = '''
-1. {{9aef8f85a3a7db2c-a3acbd164c0291be-fc08ae6f3844556e}}
+1. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-1aab93875b5cebc7}}
 
-    {{9aef8f85a3a7db2c-a3acbd164c0291be-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-b6576fe2df886a6d}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-a3acbd164c0291be-fc08ae6f3844556e"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-1aab93875b5cebc7"
 type = "paragraph"
 origin = '''
-取下打印机顶部的玻璃盖板，将适配 P2S 的增高架稳固地安置在设备顶部（以下实装机型应该为 P2S 系列，图示仅为参考）。
+取下顶部玻璃盖板，将 P2S 增高架放稳在打印机顶部。下图以 P1 系列为例，仅供参考。
 '''
 translate = '''
-Remove the glass top cover from the printer, then securely place the P2S-compatible riser on top of the printer. The actual installation should be performed on a P2S-series printer. The images below are for reference only.
+Remove the top glass panel and place the P2S riser securely on top of the printer. The photo shows a P1 series printer for reference.
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-a3acbd164c0291be-b6576fe2df886a6d"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6e461d3795007d9a-b6576fe2df886a6d"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install01.webp').default} alt="" width="35%"  />
@@ -1378,26 +1370,26 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-eb5823299ac649e8"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8"
 type = "listItem"
 composite = true
 origin = '''
-2. {{9aef8f85a3a7db2c-eb5823299ac649e8-663bbbabfcf1824e}}
+2. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-663bbbabfcf1824e}}
 
-    {{9aef8f85a3a7db2c-eb5823299ac649e8-c14cb6653ac88a52}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-c14cb6653ac88a52}}
 
-    {{9aef8f85a3a7db2c-eb5823299ac649e8-e60a091a3e607c46}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-e60a091a3e607c46}}
 '''
 translate = '''
-2. {{9aef8f85a3a7db2c-eb5823299ac649e8-663bbbabfcf1824e}}
+2. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-663bbbabfcf1824e}}
 
-    {{9aef8f85a3a7db2c-eb5823299ac649e8-c14cb6653ac88a52}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-c14cb6653ac88a52}}
 
-    {{9aef8f85a3a7db2c-eb5823299ac649e8-e60a091a3e607c46}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-e60a091a3e607c46}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-eb5823299ac649e8-663bbbabfcf1824e"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-663bbbabfcf1824e"
 type = "paragraph"
 origin = '''
 准备好以下打印的固定支架，将支架套进 Panda Breath 底部，并按照如图所示将电源线卡进支架内的凹槽中。
@@ -1407,7 +1399,7 @@ Prepare the printed mounting bracket shown below. Slide the bracket onto the bot
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-eb5823299ac649e8-c14cb6653ac88a52"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-c14cb6653ac88a52"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install02.webp').default} alt="" width="35%"  />
@@ -1417,7 +1409,7 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-eb5823299ac649e8-e60a091a3e607c46"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-eb5823299ac649e8-e60a091a3e607c46"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install03.webp').default} alt="" width="35%"  />
@@ -1427,22 +1419,22 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-e50e1fc5a25d7a03"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03"
 type = "listItem"
 composite = true
 origin = '''
-3. {{9aef8f85a3a7db2c-e50e1fc5a25d7a03-dadadec3deedca9b}}
+3. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-dadadec3deedca9b}}
 
-    {{9aef8f85a3a7db2c-e50e1fc5a25d7a03-83be23bdd26fca2e}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-83be23bdd26fca2e}}
 '''
 translate = '''
-3. {{9aef8f85a3a7db2c-e50e1fc5a25d7a03-dadadec3deedca9b}}
+3. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-dadadec3deedca9b}}
 
-    {{9aef8f85a3a7db2c-e50e1fc5a25d7a03-83be23bdd26fca2e}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-83be23bdd26fca2e}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-e50e1fc5a25d7a03-dadadec3deedca9b"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-dadadec3deedca9b"
 type = "paragraph"
 origin = '''
 将另一打印件安装到 P2S 打印机内部左侧，如图所示。
@@ -1452,7 +1444,7 @@ Install the other printed part on the left side inside the P2S printer, as shown
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-e50e1fc5a25d7a03-83be23bdd26fca2e"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e50e1fc5a25d7a03-83be23bdd26fca2e"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install04.webp').default} alt="" width="35%"  />
@@ -1462,32 +1454,32 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-7bdbb9c7ca41a94b"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2"
 type = "listItem"
 composite = true
 origin = '''
-4. {{9aef8f85a3a7db2c-7bdbb9c7ca41a94b-88f74786422a1bd6}}
+4. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-a03d7b4e901d70c2}}
 
-    {{9aef8f85a3a7db2c-7bdbb9c7ca41a94b-d046968933edb011}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-d046968933edb011}}
 '''
 translate = '''
-4. {{9aef8f85a3a7db2c-7bdbb9c7ca41a94b-88f74786422a1bd6}}
+4. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-a03d7b4e901d70c2}}
 
-    {{9aef8f85a3a7db2c-7bdbb9c7ca41a94b-d046968933edb011}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-d046968933edb011}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-7bdbb9c7ca41a94b-88f74786422a1bd6"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-a03d7b4e901d70c2"
 type = "paragraph"
 origin = '''
-将打印机热床抬升到最高，再将 Panda Breath 装进打印机内部。
+将 Panda Breath 装到腔体左侧的支架上。
 '''
 translate = '''
-Raise the printer bed to its highest position, then place Panda Breath inside the printer.
+Fit Panda Breath onto the bracket on the left side of the chamber.
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-7bdbb9c7ca41a94b-d046968933edb011"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-e37d4b6cebf2ccf2-d046968933edb011"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install05.webp').default} alt="" width="35%"  />
@@ -1497,22 +1489,22 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-6820c513b052e444"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444"
 type = "listItem"
 composite = true
 origin = '''
-5. {{9aef8f85a3a7db2c-6820c513b052e444-9d461908b98b4ee8}}
+5. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-9d461908b98b4ee8}}
 
-    {{9aef8f85a3a7db2c-6820c513b052e444-eef299b73ac7147e}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-eef299b73ac7147e}}
 '''
 translate = '''
-5. {{9aef8f85a3a7db2c-6820c513b052e444-9d461908b98b4ee8}}
+5. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-9d461908b98b4ee8}}
 
-    {{9aef8f85a3a7db2c-6820c513b052e444-eef299b73ac7147e}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-eef299b73ac7147e}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-6820c513b052e444-9d461908b98b4ee8"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-9d461908b98b4ee8"
 type = "paragraph"
 origin = '''
 将产品顶部左侧固定孔对齐打印机内部的螺丝孔，使用附带的自攻螺丝固定。注意不要过度拧紧。
@@ -1522,7 +1514,7 @@ Align the upper-left mounting hole on the Panda Breath with the screw hole insid
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-6820c513b052e444-eef299b73ac7147e"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-6820c513b052e444-eef299b73ac7147e"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install06.webp').default} alt="" width="35%"  />
@@ -1532,22 +1524,22 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-15105aca64df93eb"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb"
 type = "listItem"
 composite = true
 origin = '''
-6. {{9aef8f85a3a7db2c-15105aca64df93eb-bd883a05e59d710c}}
+6. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-bd883a05e59d710c}}
 
-    {{9aef8f85a3a7db2c-15105aca64df93eb-41575d6e24fd6c6d}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-41575d6e24fd6c6d}}
 '''
 translate = '''
-6. {{9aef8f85a3a7db2c-15105aca64df93eb-bd883a05e59d710c}}
+6. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-bd883a05e59d710c}}
 
-    {{9aef8f85a3a7db2c-15105aca64df93eb-41575d6e24fd6c6d}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-41575d6e24fd6c6d}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-15105aca64df93eb-bd883a05e59d710c"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-bd883a05e59d710c"
 type = "paragraph"
 origin = '''
 使用附带的理线扣，按照如下参考图的走线方式将电源线固定，并通过增高架后方预留孔中将电源线引出到打印机外部，如图所示。
@@ -1557,7 +1549,7 @@ Use the included cable clips to secure the power cable along the routing path sh
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-15105aca64df93eb-41575d6e24fd6c6d"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-15105aca64df93eb-41575d6e24fd6c6d"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p2s-install07.webp').default} alt="" width="35%"  />
@@ -1567,22 +1559,22 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-35505cb7575fc7a4"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4"
 type = "listItem"
 composite = true
 origin = '''
-7. {{9aef8f85a3a7db2c-35505cb7575fc7a4-f638e8495d59a7ab}}
+7. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-f638e8495d59a7ab}}
 
-    {{9aef8f85a3a7db2c-35505cb7575fc7a4-558a56c40bc4621f}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-558a56c40bc4621f}}
 '''
 translate = '''
-7. {{9aef8f85a3a7db2c-35505cb7575fc7a4-f638e8495d59a7ab}}
+7. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-f638e8495d59a7ab}}
 
-    {{9aef8f85a3a7db2c-35505cb7575fc7a4-558a56c40bc4621f}}
+    {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-558a56c40bc4621f}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-35505cb7575fc7a4-f638e8495d59a7ab"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-f638e8495d59a7ab"
 type = "paragraph"
 origin = '''
 拔下打印机原装电源线后，接上转接线，如图所示。
@@ -1592,7 +1584,7 @@ Unplug the printer's original power cable, then connect the adapter cable as sho
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-35505cb7575fc7a4-558a56c40bc4621f"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-35505cb7575fc7a4-558a56c40bc4621f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install07.webp').default} alt="" width="35%"  />
@@ -1602,18 +1594,18 @@ translate = '''
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-c2ef786bc8bd2426"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426"
 type = "listItem"
 composite = true
 origin = '''
-8. {{9aef8f85a3a7db2c-c2ef786bc8bd2426-da24723fd2011520}}
+8. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426-da24723fd2011520}}
 '''
 translate = '''
-8. {{9aef8f85a3a7db2c-c2ef786bc8bd2426-da24723fd2011520}}
+8. {{69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426-da24723fd2011520}}
 '''
 
 [[block]]
-key = "9aef8f85a3a7db2c-c2ef786bc8bd2426-da24723fd2011520"
+key = "69ca344c9a34cb04-9fd764d58690ee0d-e88b093f0a04dfd5-c2ef786bc8bd2426-da24723fd2011520"
 type = "paragraph"
 origin = '''
 撕掉包装内附带的 2 块铝箔保温隔热棉背胶，粘贴在机箱内右侧被 Panda Breath 直吹的位置，用于防止 Panda Breath 在长时间加热工作后外壳温度过高。
@@ -1623,61 +1615,672 @@ Peel off the backing from the two included aluminum-foil insulation pads, then a
 '''
 
 [[block]]
-key = "c7f457971779e86c"
-type = "heading"
+key = "69ca344c9a34cb04-9ff80367404f0bee"
+type = "tabItem"
+composite = true
 origin = '''
-### Bambu X1 系列安装步骤 {/* #bambu-x1系列安装步骤 */}
+<TabItem value="p3c" label="P3C">
+
+{{69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-0616ba1f4a6c5ca6}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-4a51e49950d019eb}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-ebf60b98e05d0657}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-867d49c181fd2398}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579}}
+
+</TabItem>
 '''
 translate = '''
-### Installation Steps for Bambu Lab X1 Series
+<TabItem value="p3c" label="P3C">
+
+{{69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-0616ba1f4a6c5ca6}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-4a51e49950d019eb}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-ebf60b98e05d0657}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-867d49c181fd2398}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579}}
+
+</TabItem>
 '''
 
 [[block]]
-key = "83bcff75ff38b646"
+key = "69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8-f77dc383e2345138}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8-f77dc383e2345138}}
+
+:::
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-f8aff79cca6e81f8-f77dc383e2345138"
+type = "paragraph"
+origin = '''
+P3C 仅支持在腔体左侧安装 Panda Breath V1.1。V1.0 过厚，无法安装。
+'''
+translate = '''
+Only Panda Breath V1.1 fits the P3C. Install it on the left side of the chamber. V1.0 is too thick to fit.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-0616ba1f4a6c5ca6"
+type = "paragraph"
+origin = '''
+[下载 P3C 安装支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P3C)。左侧为滑槽式，无需另购五金件。右侧为螺丝加固式，固定更牢固，需另备螺丝。
+'''
+translate = '''
+[Download the P3C mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P3C). The slide-in version on the left requires no additional hardware. The screw-reinforced version on the right provides a more secure fit and requires extra screws.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-4a51e49950d019eb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-bracket-options.webp').default} alt="" width="75%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-bracket-options.webp').default} alt="" width="75%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-ebf60b98e05d0657"
+type = "paragraph"
+origin = '''
+下图为安装效果。以下步骤以滑槽式支架为例。
+'''
+translate = '''
+The photo shows the completed installation. The following steps use the slide-in version.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-867d49c181fd2398"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-installed.webp').default} alt="" width="40%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-installed.webp').default} alt="" width="40%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4"
 type = "list"
 composite = true
 origin = '''
-{{83bcff75ff38b646-de9242d82d02b2e4}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2}}
 
-{{83bcff75ff38b646-eda01c96e961bc80}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7}}
 
-{{83bcff75ff38b646-5e8a62d422df05af}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127}}
 '''
 translate = '''
-{{83bcff75ff38b646-de9242d82d02b2e4}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2}}
 
-{{83bcff75ff38b646-eda01c96e961bc80}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7}}
 
-{{83bcff75ff38b646-5e8a62d422df05af}}
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411}}
+
+{{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127}}
 '''
 
 [[block]]
-key = "83bcff75ff38b646-de9242d82d02b2e4"
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2"
 type = "listItem"
 composite = true
 origin = '''
-1. {{83bcff75ff38b646-de9242d82d02b2e4-4740491593073e5d}}
+1. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-cacb2726d29e6c6e}}
 
-    {{83bcff75ff38b646-de9242d82d02b2e4-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a57ff392ecbdf794}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a70595c1e8c3ac3d}}
 '''
 translate = '''
-1. {{83bcff75ff38b646-de9242d82d02b2e4-4740491593073e5d}}
+1. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-cacb2726d29e6c6e}}
 
-    {{83bcff75ff38b646-de9242d82d02b2e4-b6576fe2df886a6d}}
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a57ff392ecbdf794}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a70595c1e8c3ac3d}}
 '''
 
 [[block]]
-key = "83bcff75ff38b646-de9242d82d02b2e4-4740491593073e5d"
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-cacb2726d29e6c6e"
 type = "paragraph"
 origin = '''
-取下打印机顶部的玻璃盖板，将增高架稳固地安置在设备顶部（以下实装机型应该为 Bambu X1 系列，图示仅为参考）。
+参照拓竹的 [P3C 后背板更换指南](https://wiki.bambulab.com/zh/p3c/maintenance/replace-back-panel) 拆下后背板，再拆下过滤风扇防护罩。
 '''
 translate = '''
-Remove the top glass panel and place the printed riser on the top of the printer. (The actual installation should be performed on a Bambu Lab X1-series printer. The image is for reference only.)
+Follow the [Bambu Lab P3C back panel replacement guide](https://wiki.bambulab.com/en/p3c/maintenance/replace-back-panel) to remove the back panel. Then remove the filter fan guard.
 '''
 
 [[block]]
-key = "83bcff75ff38b646-de9242d82d02b2e4-b6576fe2df886a6d"
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a57ff392ecbdf794"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-rear-panel.webp').default} alt="" width="38%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-rear-panel.webp').default} alt="" width="38%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-41f9a9f102378ec2-a70595c1e8c3ac3d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-fan-guard.webp').default} alt="" width="44%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-fan-guard.webp').default} alt="" width="44%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7"
+type = "listItem"
+composite = true
+origin = '''
+2. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c235ba9b85888b82}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-e0128c1418d78b79}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c673444ab6494867}}
+'''
+translate = '''
+2. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c235ba9b85888b82}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-e0128c1418d78b79}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c673444ab6494867}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c235ba9b85888b82"
+type = "paragraph"
+origin = '''
+拆下 Panda Breath 上的小钣金件，保留 2 颗螺丝。将电源线放入打印底座下半部的凹槽，再将上半部沿滑槽推到位。
+'''
+translate = '''
+Remove the small metal bracket from Panda Breath and keep the two screws. Place the power cable in the groove in the lower half of the printed base. Slide the upper half into place.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-e0128c1418d78b79"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-metal-bracket.webp').default} alt="" width="38%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-metal-bracket.webp').default} alt="" width="38%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-de45c4e660a18dc7-c673444ab6494867"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-base-cable.webp').default} alt="" width="40%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-base-cable.webp').default} alt="" width="40%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e"
+type = "listItem"
+composite = true
+origin = '''
+3. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-1a5afd774812cc8c}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-369d7c97aa1a6c93}}
+'''
+translate = '''
+3. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-1a5afd774812cc8c}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-369d7c97aa1a6c93}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-1a5afd774812cc8c"
+type = "paragraph"
+origin = '''
+用刚拆下的 2 颗螺丝将打印支架装到 Panda Breath 上，暂时不要拧紧。
+'''
+translate = '''
+Use the two screws you removed to attach the printed bracket to Panda Breath. Leave them loose for now.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-d0fe6e1fe17d759e-369d7c97aa1a6c93"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-mounting-screws.webp').default} alt="" width="42%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-mounting-screws.webp').default} alt="" width="42%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942"
+type = "listItem"
+composite = true
+origin = '''
+4. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-0482c3a55a0051e1}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-6c7bb6aad44ec3a3}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-14a2afec71384131}}
+'''
+translate = '''
+4. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-0482c3a55a0051e1}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-6c7bb6aad44ec3a3}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-14a2afec71384131}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-0482c3a55a0051e1"
+type = "paragraph"
+origin = '''
+拆下 P3C 腔体左下角的网格盖板，取出滤芯。将 Panda Breath 电源线从风扇角落穿到机身背面，再将底座对准腔体底部的缺口，装入 Panda Breath。
+'''
+translate = '''
+Remove the grille at the lower left of the P3C chamber and take out the filter. Route the Panda Breath power cable through the gap at the corner of the fan to the back of the printer. Align the base with the notch at the bottom of the chamber and fit Panda Breath into place.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-6c7bb6aad44ec3a3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-filter-cable.webp').default} alt="" width="40%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-filter-cable.webp').default} alt="" width="40%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-cb62f74e74e9c942-14a2afec71384131"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-base-alignment.webp').default} alt="" width="40%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-base-alignment.webp').default} alt="" width="40%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f"
+type = "listItem"
+composite = true
+origin = '''
+5. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-f3996a974010d9a9}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-1da263791d811d17}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-36b93c4105bf51a4}}
+'''
+translate = '''
+5. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-f3996a974010d9a9}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-1da263791d811d17}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-36b93c4105bf51a4}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-f3996a974010d9a9"
+type = "paragraph"
+origin = '''
+拆下图中标出的侧板螺丝，将支架固定在侧板上，再拧紧第 3 步中的 2 颗螺丝。
+'''
+translate = '''
+Remove the side panel screw marked in the photo. Secure the bracket to the side panel, then tighten the two screws from step 3.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-1da263791d811d17"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-side-screw.webp').default} alt="" width="36%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-side-screw.webp').default} alt="" width="36%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-3663cccc9532b34f-36b93c4105bf51a4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-side-bracket.webp').default} alt="" width="40%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-side-bracket.webp').default} alt="" width="40%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7"
+type = "listItem"
+composite = true
+origin = '''
+6. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-61760dd3f97c354d}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-b03d11771851a583}}
+'''
+translate = '''
+6. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-61760dd3f97c354d}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-b03d11771851a583}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-61760dd3f97c354d"
+type = "paragraph"
+origin = '''
+在机身背面留出足够长度的电源线，将线卡入图示的走线缺口，装回风扇防护罩。
+'''
+translate = '''
+Leave enough cable at the back of the printer. Press the power cable into the notch shown and reinstall the fan guard.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-e481845dffed98a7-b03d11771851a583"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-cable-routing.webp').default} alt="" width="46%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-cable-routing.webp').default} alt="" width="46%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411"
+type = "listItem"
+composite = true
+origin = '''
+7. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-7c7cdafb8ca0b378}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-2e75229a141d4fe2}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-ae09138366499ff3}}
+'''
+translate = '''
+7. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-7c7cdafb8ca0b378}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-2e75229a141d4fe2}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-ae09138366499ff3}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-7c7cdafb8ca0b378"
+type = "paragraph"
+origin = '''
+先将 Panda Breath 电源线和 P3C 的 PCB 连接线从后背板的开口穿出，再装回后背板。然后按图将 P3C 的 PCB 安装在新的打印件上。
+'''
+translate = '''
+Feed the Panda Breath power cable and the P3C PCB cable through the opening in the back panel before reinstalling the panel. Then mount the P3C PCB on the new 3D-printed part as shown.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-2e75229a141d4fe2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-rear-opening.webp').default} alt="" width="36%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-rear-opening.webp').default} alt="" width="36%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-156e20e01bdd4411-ae09138366499ff3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-pcb-mount.webp').default} alt="" width="42%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-pcb-mount.webp').default} alt="" width="42%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127"
+type = "listItem"
+composite = true
+origin = '''
+8. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-c3ffc5548c3cd5d3}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-6eed260aa2315860}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-3141412e3a8a296b}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-2146361e66eddb56}}
+'''
+translate = '''
+8. {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-c3ffc5548c3cd5d3}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-6eed260aa2315860}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-3141412e3a8a296b}}
+
+    {{69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-2146361e66eddb56}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-c3ffc5548c3cd5d3"
+type = "paragraph"
+origin = '''
+复原后背板组件时，将 Panda Breath 电源线从打印件的缺口引到机外。在滤芯底部的 EVA 泡棉上剪出避让电源线的缺口，装回滤芯，再装上打印的网格盖板。
+'''
+translate = '''
+As you finish reassembling the back panel, route the Panda Breath power cable through the notch in the 3D-printed part to the outside of the printer. Cut a notch in the EVA foam at the bottom of the filter to clear the cable. Reinstall the filter and fit the printed grille.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-6eed260aa2315860"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-cable-exit.webp').default} alt="" width="32%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-cable-exit.webp').default} alt="" width="32%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-3141412e3a8a296b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-foam-notch.webp').default} alt="" width="43%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-foam-notch.webp').default} alt="" width="43%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-b496c98313b8d4b4-ac70aa5f07b3a127-2146361e66eddb56"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-p3c-filter-grille.webp').default} alt="" width="32%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-p3c-filter-grille.webp').default} alt="" width="32%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579-02c528b219acd430}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579-02c528b219acd430}}
+
+:::
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-9ff80367404f0bee-634c1f9131562579-02c528b219acd430"
+type = "paragraph"
+origin = '''
+如需绑定 P3C 并使用自动模式，请手动将 Panda Breath 固件更新至 [V1.0.5](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5)。
+'''
+translate = '''
+To pair Panda Breath with a P3C and use Auto Mode, manually update the Panda Breath firmware to [V1.0.5](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5).
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="x1" label="X1">
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-27902cd671365b20}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="x1" label="X1">
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-27902cd671365b20}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-eb0f27475f990b4c}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-27902cd671365b20"
+type = "paragraph"
+origin = '''
+[下载 X1 系列增高架和螺丝固定件](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/X1C)。早期机型的右侧横梁如自带螺纹柱，无需打印螺丝固定件。
+'''
+translate = '''
+[Download the X1 series riser and mounting insert](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/X1C). If your early X1 has a threaded post on the right crossbar, you can skip printing the insert.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-eb0f27475f990b4c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/x-install01.webp').default} alt="" width="35%" />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35"
+type = "list"
+composite = true
+origin = '''
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4}}
+'''
+translate = '''
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1}}
+
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-4add673c1b35ea09}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-b6576fe2df886a6d}}
+'''
+translate = '''
+1. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-4add673c1b35ea09}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-b6576fe2df886a6d}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-4add673c1b35ea09"
+type = "paragraph"
+origin = '''
+取下顶部玻璃盖板，将 X1 系列增高架放稳在打印机顶部。下图以 P1 系列为例，仅供参考。
+'''
+translate = '''
+Remove the top glass panel and place the X1 series riser securely on top of the printer. The photo shows a P1 series printer for reference.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-ce99497ee08eaf8c-b6576fe2df886a6d"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install01.webp').default} alt="" width="35%"  />
@@ -1687,30 +2290,30 @@ translate = '''
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80"
 type = "listItem"
 composite = true
 origin = '''
-2. {{83bcff75ff38b646-eda01c96e961bc80-8e546e790ee2635c}}
+2. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-8e546e790ee2635c}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-b46a220727846ced}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-b46a220727846ced}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-731ec64098f486ec}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-731ec64098f486ec}}
 '''
 translate = '''
-2. {{83bcff75ff38b646-eda01c96e961bc80-8e546e790ee2635c}}
+2. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-8e546e790ee2635c}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-b46a220727846ced}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-b46a220727846ced}}
 
-    {{83bcff75ff38b646-eda01c96e961bc80-731ec64098f486ec}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-731ec64098f486ec}}
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80-8e546e790ee2635c"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-8e546e790ee2635c"
 type = "paragraph"
 origin = '''
 准备好以下打印的固定件，拆除设备右侧横梁中间的固定螺丝后，将固定件塞入右侧横梁中。
@@ -1720,26 +2323,26 @@ Prepare the printed mounting insert. Remove the factory screw from the center of
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9"
 type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-{{83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973}}
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973}}
 
 :::
 '''
 translate = '''
 :::tip
 
-{{83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973}}
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973}}
 
 :::
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-5aca3ec274464bc9-5f36a9e344ff3973"
 type = "paragraph"
 origin = '''
 如您的 X1 设备右侧自带螺纹柱（早期批次），可直接使用附带的 M3 $\times$ 8 机牙螺丝固定，无需打印固定件。
@@ -1749,7 +2352,7 @@ If your X1 has factory-installed threaded posts on the right side (early batches
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80-b46a220727846ced"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-b46a220727846ced"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/x-install01-zh.webp').default} alt="" width="35%"  />
@@ -1759,7 +2362,7 @@ translate = '''
 '''
 
 [[block]]
-key = "83bcff75ff38b646-eda01c96e961bc80-731ec64098f486ec"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-eda01c96e961bc80-731ec64098f486ec"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/x-install02.webp').default} alt="" width="35%"  />
@@ -1769,59 +2372,59 @@ translate = '''
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1"
 type = "listItem"
 composite = true
 origin = '''
-3. {{83bcff75ff38b646-5e8a62d422df05af-8ba9bf568a97b926}}
+3. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1bda31eef942ccff}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-1f4cf0dbaa7af575}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1f4cf0dbaa7af575}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-5ac0fa42600c2dfa}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-5ac0fa42600c2dfa}}
 '''
 translate = '''
-3. {{83bcff75ff38b646-5e8a62d422df05af-8ba9bf568a97b926}}
+3. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1bda31eef942ccff}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-1f4cf0dbaa7af575}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1f4cf0dbaa7af575}}
 
-    {{83bcff75ff38b646-5e8a62d422df05af-5ac0fa42600c2dfa}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-5ac0fa42600c2dfa}}
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af-8ba9bf568a97b926"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1bda31eef942ccff"
 type = "paragraph"
 origin = '''
-将 Panda Breath 底部对准凸台平稳放置，使用附带的自攻螺丝固定。注意不要过度拧紧。
+将 Panda Breath 底部对准凸台平稳放置。使用打印固定件时，用附带的自攻螺丝固定。使用原机螺纹柱时，用上一步所述的机牙螺丝固定。请勿过度拧紧。
 '''
 translate = '''
-Align Panda Breath's bottom tabs with the alignment posts and fasten using the included self-tapping screws. Avoid over-tightening, as previously mentioned.
+Align the bottom of Panda Breath with the raised mounting point and seat it securely. Use the supplied self-tapping screw with the printed insert or the machine screw described above with the factory-installed threaded post. Do not overtighten.
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58"
 type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-{{83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58-9daca465b0fe904a}}
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58-9daca465b0fe904a}}
 
 :::
 '''
 translate = '''
 :::tip
 
-{{83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58-9daca465b0fe904a}}
+{{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58-9daca465b0fe904a}}
 
 :::
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af-caeb564e8aef4e58-9daca465b0fe904a"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-caeb564e8aef4e58-9daca465b0fe904a"
 type = "paragraph"
 origin = '''
 如果你的 Panda Breath 是 V1.1 版本，请将产品顶部左侧备用固定件拆下，以免影响在 X 系列打印机内部的安装。
@@ -1831,7 +2434,7 @@ If your Panda Breath is V1.1, remove the removable metal mounting bracket from t
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af-1f4cf0dbaa7af575"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-1f4cf0dbaa7af575"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install03.webp').default} alt="" width="35%"  />
@@ -1841,7 +2444,7 @@ translate = '''
 '''
 
 [[block]]
-key = "83bcff75ff38b646-5e8a62d422df05af-5ac0fa42600c2dfa"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-60f0e558467ea1b1-5ac0fa42600c2dfa"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/p-install04.webp').default} alt="" width="34%"  />
@@ -1851,73 +2454,236 @@ translate = '''
 '''
 
 [[block]]
-key = "21258ef83670db15"
-type = "paragraph"
-origin = '''
-其余步骤与 P 系列（5–8）完全相同。
-'''
-translate = '''
-Remaining Steps: Follow P Series Steps 5–8 for cable management and power connection.
-'''
-
-[[block]]
-key = "863479012c1eda7b"
-type = "heading"
-origin = '''
-### Snapmaker U1 安装步骤
-'''
-translate = '''
-### Installation Steps for Snapmaker U1
-'''
-
-[[block]]
-key = "2c44ade004a6c0c5"
-type = "list"
-composite = true
-origin = '''
-{{2c44ade004a6c0c5-1d9691f0ba326c14}}
-
-{{2c44ade004a6c0c5-cf94347be09c5b09}}
-
-{{2c44ade004a6c0c5-4f99b0270ae40ddb}}
-
-{{2c44ade004a6c0c5-0a27b9225dca79d8}}
-
-{{2c44ade004a6c0c5-213d757ab18d4e14}}
-'''
-translate = '''
-{{2c44ade004a6c0c5-1d9691f0ba326c14}}
-
-{{2c44ade004a6c0c5-cf94347be09c5b09}}
-
-{{2c44ade004a6c0c5-4f99b0270ae40ddb}}
-
-{{2c44ade004a6c0c5-0a27b9225dca79d8}}
-
-{{2c44ade004a6c0c5-213d757ab18d4e14}}
-'''
-
-[[block]]
-key = "2c44ade004a6c0c5-1d9691f0ba326c14"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc"
 type = "listItem"
 composite = true
 origin = '''
-1. {{2c44ade004a6c0c5-1d9691f0ba326c14-8ee2d9996df6c086}}
+4. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-72a479b39b13b665}}
 
-    {{2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3}}
-
-    {{2c44ade004a6c0c5-1d9691f0ba326c14-928e4c0e68bf2a15}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-9ec35090384f6c9a}}
 '''
 translate = '''
-1. {{2c44ade004a6c0c5-1d9691f0ba326c14-8ee2d9996df6c086}}
+4. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-72a479b39b13b665}}
 
-    {{2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3}}
-
-    {{2c44ade004a6c0c5-1d9691f0ba326c14-928e4c0e68bf2a15}}
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-9ec35090384f6c9a}}
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-1d9691f0ba326c14-8ee2d9996df6c086"
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-72a479b39b13b665"
+type = "paragraph"
+origin = '''
+使用附带的理线扣，按照如下参考图的走线方式将电源线固定。
+'''
+translate = '''
+Route and secure the power cable using the included cable clips, following the reference diagram.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-1e3e04950e54d2fc-9ec35090384f6c9a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/p-install05.webp').default} alt="" width="35%"  />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install05.webp').default} alt="" width="35%"  />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e"
+type = "listItem"
+composite = true
+origin = '''
+5. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-2ffbe95d2f1b162b}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-fa0cc2301988b5b0}}
+'''
+translate = '''
+5. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-2ffbe95d2f1b162b}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-fa0cc2301988b5b0}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-2ffbe95d2f1b162b"
+type = "paragraph"
+origin = '''
+将线材从增高架后方预留孔中穿出。
+'''
+translate = '''
+Pass the cable through the rear opening in the printed riser.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-abf878afff0ac81e-fa0cc2301988b5b0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/p-install06.webp').default} alt="" width="35%"  />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install06.webp').default} alt="" width="35%"  />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1"
+type = "listItem"
+composite = true
+origin = '''
+6. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-f638e8495d59a7ab}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-558a56c40bc4621f}}
+'''
+translate = '''
+6. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-f638e8495d59a7ab}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-558a56c40bc4621f}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-f638e8495d59a7ab"
+type = "paragraph"
+origin = '''
+拔下打印机原装电源线后，接上转接线，如图所示。
+'''
+translate = '''
+Unplug the printer's original power cable, then connect the adapter cable as shown.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-f9cb7eef3b4f04d1-558a56c40bc4621f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/p-install07.webp').default} alt="" width="35%"  />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install07.webp').default} alt="" width="35%"  />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4"
+type = "listItem"
+composite = true
+origin = '''
+7. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-d6ea5076f6d1efb1}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-00443d0c00c7c188}}
+'''
+translate = '''
+7. {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-d6ea5076f6d1efb1}}
+
+    {{69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-00443d0c00c7c188}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-d6ea5076f6d1efb1"
+type = "paragraph"
+origin = '''
+撕掉包装内附带的 2 块铝箔保温隔热棉背胶，分别粘贴在机箱内左侧风扇底部和右侧位置，用于防止 Panda Breath 在长时间加热工作后外壳温度过高。
+'''
+translate = '''
+Remove the backing from the 2 included aluminum foil insulation pads and stick them to the bottom and right side of the left fan inside the printer to prevent the exterior from getting too hot during prolonged use.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-aaa16e1568d550b3-08b0795dc46afb35-317b0fc65345aeb4-00443d0c00c7c188"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/p-install08.webp').default} alt="" width="35%"  />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/p-install08.webp').default} alt="" width="35%"  />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="u1" label="U1">
+
+{{69ca344c9a34cb04-14db1986eb107922-505fd5326b0bf92d}}
+
+{{69ca344c9a34cb04-14db1986eb107922-a8383fb9efdf60fa}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="u1" label="U1">
+
+{{69ca344c9a34cb04-14db1986eb107922-505fd5326b0bf92d}}
+
+{{69ca344c9a34cb04-14db1986eb107922-a8383fb9efdf60fa}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922-505fd5326b0bf92d"
+type = "paragraph"
+origin = '''
+[下载 Snapmaker U1 夹持支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/SnapMaker%20U1)。V1.0 和 V1.1 厚度不同，请按 Panda Breath 的版本选择支架。
+'''
+translate = '''
+[Download the Snapmaker U1 mounting brackets](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/SnapMaker%20U1). V1.0 and V1.1 differ in thickness. Select the brackets that match your Panda Breath version.
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922-a8383fb9efdf60fa"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/u1install01.webp').default} alt="" width="35%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install01.webp').default} alt="" width="35%"  />
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c"
+type = "list"
+composite = true
+origin = '''
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14}}
+'''
+translate = '''
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8}}
+
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad"
+type = "listItem"
+composite = true
+origin = '''
+1. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-8ee2d9996df6c086}}
+
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-928e4c0e68bf2a15}}
+'''
+translate = '''
+1. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-8ee2d9996df6c086}}
+
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-928e4c0e68bf2a15}}
+'''
+
+[[block]]
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-8ee2d9996df6c086"
 type = "paragraph"
 origin = '''
 取出预先打印好的 2 个压块，使用 M3 $\times$ 14 自攻螺丝预先旋入左夹持支架，此时无需完全锁紧，保持松动状态以便后续调整。
@@ -1927,36 +2693,7 @@ Take the two pre-printed clamp blocks, insert an M3 $\times$ 14 self-tapping scr
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3"
-type = "admonition"
-composite = true
-origin = '''
-:::tip
-
-{{2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3-5bde9de9b1579098}}
-
-:::
-'''
-translate = '''
-:::tip
-
-{{2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3-5bde9de9b1579098}}
-
-:::
-'''
-
-[[block]]
-key = "2c44ade004a6c0c5-1d9691f0ba326c14-a73c24eb6a8526d3-5bde9de9b1579098"
-type = "paragraph"
-origin = '''
-因为 Panda Breath V1.0 版本和 V1.1 厚度不一样，所以请下载打印对应尺寸的固定支架。
-'''
-translate = '''
-Because Panda Breath V1.0 and V1.1 have different thicknesses, make sure to download and print the mounting brackets that match your Panda Breath version.
-'''
-
-[[block]]
-key = "2c44ade004a6c0c5-1d9691f0ba326c14-928e4c0e68bf2a15"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-b524a04775e46cad-928e4c0e68bf2a15"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install03.webp').default} alt="" width="35%"  />
@@ -1966,22 +2703,22 @@ translate = '''
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-cf94347be09c5b09"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09"
 type = "listItem"
 composite = true
 origin = '''
-2. {{2c44ade004a6c0c5-cf94347be09c5b09-d8e4029915ea7f34}}
+2. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-d8e4029915ea7f34}}
 
-    {{2c44ade004a6c0c5-cf94347be09c5b09-6620bae3e40bf7ee}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-6620bae3e40bf7ee}}
 '''
 translate = '''
-2. {{2c44ade004a6c0c5-cf94347be09c5b09-d8e4029915ea7f34}}
+2. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-d8e4029915ea7f34}}
 
-    {{2c44ade004a6c0c5-cf94347be09c5b09-6620bae3e40bf7ee}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-6620bae3e40bf7ee}}
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-cf94347be09c5b09-d8e4029915ea7f34"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-d8e4029915ea7f34"
 type = "paragraph"
 origin = '''
 将左右夹持支架分别套入 Panda Breath 两侧。
@@ -1991,7 +2728,7 @@ Slide the left and right mounting brackets onto the corresponding sides of the P
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-cf94347be09c5b09-6620bae3e40bf7ee"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-cf94347be09c5b09-6620bae3e40bf7ee"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install04.webp').default} alt="" width="35%"  />
@@ -2001,22 +2738,22 @@ translate = '''
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-4f99b0270ae40ddb"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb"
 type = "listItem"
 composite = true
 origin = '''
-3. {{2c44ade004a6c0c5-4f99b0270ae40ddb-4a5c3a2102ede02c}}
+3. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-4a5c3a2102ede02c}}
 
-    {{2c44ade004a6c0c5-4f99b0270ae40ddb-d249f5c5844c29d8}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-d249f5c5844c29d8}}
 '''
 translate = '''
-3. {{2c44ade004a6c0c5-4f99b0270ae40ddb-4a5c3a2102ede02c}}
+3. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-4a5c3a2102ede02c}}
 
-    {{2c44ade004a6c0c5-4f99b0270ae40ddb-d249f5c5844c29d8}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-d249f5c5844c29d8}}
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-4f99b0270ae40ddb-4a5c3a2102ede02c"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-4a5c3a2102ede02c"
 type = "paragraph"
 origin = '''
 将 Panda Breath 线材拉向左侧，沿左夹持支架的线槽向上引出。
@@ -2026,7 +2763,7 @@ Guide the Panda Breath cable toward the left side of the module. Thread the cabl
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-4f99b0270ae40ddb-d249f5c5844c29d8"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-4f99b0270ae40ddb-d249f5c5844c29d8"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install05.webp').default} alt="" width="35%"  />
@@ -2036,30 +2773,30 @@ translate = '''
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8"
 type = "listItem"
 composite = true
 origin = '''
-4. {{2c44ade004a6c0c5-0a27b9225dca79d8-2a3f2be72a2bf311}}
+4. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-2a3f2be72a2bf311}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-5607bff9b51c1feb}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-5607bff9b51c1feb}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-e939784da8e1e2a2}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-e939784da8e1e2a2}}
 '''
 translate = '''
-4. {{2c44ade004a6c0c5-0a27b9225dca79d8-2a3f2be72a2bf311}}
+4. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-2a3f2be72a2bf311}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-5607bff9b51c1feb}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-5607bff9b51c1feb}}
 
-    {{2c44ade004a6c0c5-0a27b9225dca79d8-e939784da8e1e2a2}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-e939784da8e1e2a2}}
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8-2a3f2be72a2bf311"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-2a3f2be72a2bf311"
 type = "paragraph"
 origin = '''
 将 Panda Breath 放置于 Snapmaker U1 打印仓内最后方位置，使其背面紧贴机仓透明背板，将电源线从打印机角落的间隙引出到打印机之外。
@@ -2069,26 +2806,26 @@ Place the Panda Breath at the very back of the Snapmaker U1 chamber, gently pres
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43"
 type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-{{2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394}}
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394}}
 
 :::
 '''
 translate = '''
-:::tip[Important]
+:::tip
 
-{{2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394}}
+{{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394}}
 
 :::
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-da490d1327fc9a43-272d0cda6ee04394"
 type = "paragraph"
 origin = '''
 确保 Panda Breath 底部悬空，避免压到线材。
@@ -2098,7 +2835,7 @@ Ensure the bottom of the Panda Breath is suspended—do not let it press on the 
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8-5607bff9b51c1feb"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-5607bff9b51c1feb"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install06.webp').default} alt="" width="35%"  />
@@ -2108,7 +2845,7 @@ translate = '''
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-0a27b9225dca79d8-e939784da8e1e2a2"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-0a27b9225dca79d8-e939784da8e1e2a2"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install07.webp').default} alt="" width="35%"  />
@@ -2118,22 +2855,22 @@ translate = '''
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-213d757ab18d4e14"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14"
 type = "listItem"
 composite = true
 origin = '''
-5. {{2c44ade004a6c0c5-213d757ab18d4e14-20fb1c95622ac103}}
+5. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-20fb1c95622ac103}}
 
-    {{2c44ade004a6c0c5-213d757ab18d4e14-35c63e096fc3de5f}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-35c63e096fc3de5f}}
 '''
 translate = '''
-5. {{2c44ade004a6c0c5-213d757ab18d4e14-20fb1c95622ac103}}
+5. {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-20fb1c95622ac103}}
 
-    {{2c44ade004a6c0c5-213d757ab18d4e14-35c63e096fc3de5f}}
+    {{69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-35c63e096fc3de5f}}
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-213d757ab18d4e14-20fb1c95622ac103"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-20fb1c95622ac103"
 type = "paragraph"
 origin = '''
 确认位置无误后，将左侧夹持支架的 4 颗螺丝完全锁紧。
@@ -2143,23 +2880,13 @@ Once the module is correctly positioned, fully tighten all four screws on the le
 '''
 
 [[block]]
-key = "2c44ade004a6c0c5-213d757ab18d4e14-35c63e096fc3de5f"
+key = "69ca344c9a34cb04-14db1986eb107922-130026fababed87c-213d757ab18d4e14-35c63e096fc3de5f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/u1install08.webp').default} alt="" width="35%"  />
 '''
 translate = '''
 <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/u1install08.webp').default} alt="" width="35%"  />
-'''
-
-[[block]]
-key = "e4d521a011ad1914"
-type = "paragraph"
-origin = '''
-安装完成！
-'''
-translate = '''
-Installation is now complete.
 '''
 
 [[block]]
@@ -2813,7 +3540,7 @@ composite = true
 origin = '''
 - {{f854fbe990455b15-a86d8ed4b39e109b-1c748736b7676426}}
 
-   {{f854fbe990455b15-a86d8ed4b39e109b-22175b06ceb0412d}}
+    {{f854fbe990455b15-a86d8ed4b39e109b-22175b06ceb0412d}}
 
     {{f854fbe990455b15-a86d8ed4b39e109b-0d62ae645916fc64}}
 '''
@@ -3934,53 +4661,49 @@ translate = '''
 '''
 
 [[block]]
-key = "38bea014b5444b0e"
+key = "21853ed8475cbe65"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-6510405bfb185ef4}}
+{{21853ed8475cbe65-6510405bfb185ef4}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70}}
+{{21853ed8475cbe65-26cd82e9bd759c70}}
 
-{{38bea014b5444b0e-58b5e571c490025c}}
+{{21853ed8475cbe65-58b5e571c490025c}}
 
-{{38bea014b5444b0e-2603f47188181a77}}
+{{21853ed8475cbe65-883ac1a0b03d9621}}
 '''
 translate = '''
-{{38bea014b5444b0e-6510405bfb185ef4}}
+{{21853ed8475cbe65-6510405bfb185ef4}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70}}
+{{21853ed8475cbe65-26cd82e9bd759c70}}
 
-{{38bea014b5444b0e-58b5e571c490025c}}
+{{21853ed8475cbe65-58b5e571c490025c}}
 
-{{38bea014b5444b0e-2603f47188181a77}}
+{{21853ed8475cbe65-883ac1a0b03d9621}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4"
+key = "21853ed8475cbe65-6510405bfb185ef4"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-1c748736b7676426}}
+- {{21853ed8475cbe65-6510405bfb185ef4-1c748736b7676426}}
 
-    {{38bea014b5444b0e-6510405bfb185ef4-2cb694620f577e1c}}
+    {{21853ed8475cbe65-6510405bfb185ef4-2cb694620f577e1c}}
 
-    {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8}}
-
-      {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7}}
+    {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531}}
 '''
 translate = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-1c748736b7676426}}
+- {{21853ed8475cbe65-6510405bfb185ef4-1c748736b7676426}}
 
-    {{38bea014b5444b0e-6510405bfb185ef4-2cb694620f577e1c}}
+    {{21853ed8475cbe65-6510405bfb185ef4-2cb694620f577e1c}}
 
-    {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8}}
-
-      {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7}}
+    {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-1c748736b7676426"
+key = "21853ed8475cbe65-6510405bfb185ef4-1c748736b7676426"
 type = "paragraph"
 origin = '''
 功能介绍
@@ -3990,7 +4713,7 @@ Features Overview
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-2cb694620f577e1c"
+key = "21853ed8475cbe65-6510405bfb185ef4-2cb694620f577e1c"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/panel.webp').default} alt="" width="35%"  />
@@ -4000,37 +4723,37 @@ translate = '''
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231}}
 '''
 translate = '''
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e"
 type = "listItem"
 composite = true
 origin = '''
-1. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e-c87d9cba65473fad}}
+1. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e-c87d9cba65473fad}}
 '''
 translate = '''
-1. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e-c87d9cba65473fad}}
+1. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e-c87d9cba65473fad}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-bbd20ba01ce3785e-c87d9cba65473fad"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-bbd20ba01ce3785e-c87d9cba65473fad"
 type = "paragraph"
 origin = '''
 实时仓温显示。
@@ -4040,18 +4763,18 @@ Real-time display of the chamber temperature.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968"
 type = "listItem"
 composite = true
 origin = '''
-2. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968-0a17c57ce0794261}}
+2. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968-0a17c57ce0794261}}
 '''
 translate = '''
-2. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968-0a17c57ce0794261}}
+2. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968-0a17c57ce0794261}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-fad07f40a25b1968-0a17c57ce0794261"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-fad07f40a25b1968-0a17c57ce0794261"
 type = "paragraph"
 origin = '''
 单击 `切换` 以打开和关闭设备。
@@ -4061,18 +4784,22 @@ Turn the Panda Breath on or off.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231"
 type = "listItem"
 composite = true
 origin = '''
-3. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645-7c8269adade2d46e}}
+3. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-7c8269adade2d46e}}
+
+    {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7}}
 '''
 translate = '''
-3. {{38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645-7c8269adade2d46e}}
+3. {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-7c8269adade2d46e}}
+
+    {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-8b60545f6aa5c5e8-9b7e1025c1931645-7c8269adade2d46e"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-7c8269adade2d46e"
 type = "paragraph"
 origin = '''
 工作模式选择。
@@ -4082,37 +4809,37 @@ Select the operation mode:
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a}}
 '''
 translate = '''
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc}}
 
-{{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a}}
+{{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d}}
 '''
 translate = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-34c4ddbaf68ffd38-d8a4bd0fb505144d"
 type = "paragraph"
 origin = '''
 自动模式：设备绑定打印机后，根据打印机热床设定温度执行对应功能。
@@ -4122,18 +4849,18 @@ Auto Mode: When paired with a printer, the device follows the printer's heated b
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d}}
 '''
 translate = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-6f5b9ba10efc29cc-4e04d473fba1196d"
 type = "paragraph"
 origin = '''
 强制开启模式：无需绑定打印机，设备直接加热至设置温度。
@@ -4143,18 +4870,18 @@ Forced-On Mode: No need to pair with a printer; the device heats directly to the
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c}}
 '''
 translate = '''
-- {{38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c}}
+- {{21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-6510405bfb185ef4-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c"
+key = "21853ed8475cbe65-6510405bfb185ef4-b1e44290773ff531-4d45253eb91ef231-b7ae78d40703c0e7-cde1e46f4add7d6a-6cdb56402eb7926c"
 type = "paragraph"
 origin = '''
 耗材烘干模式：可设置定时烘干耗材。
@@ -4164,22 +4891,22 @@ Filament Drying Mode: Set a timer to dry the filament.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70"
+key = "21853ed8475cbe65-26cd82e9bd759c70"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-26cd82e9bd759c70-f7eacc50afd54a95}}
+- {{21853ed8475cbe65-26cd82e9bd759c70-f7eacc50afd54a95}}
 
-    {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4}}
+    {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4}}
 '''
 translate = '''
-- {{38bea014b5444b0e-26cd82e9bd759c70-f7eacc50afd54a95}}
+- {{21853ed8475cbe65-26cd82e9bd759c70-f7eacc50afd54a95}}
 
-    {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4}}
+    {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-f7eacc50afd54a95"
+key = "21853ed8475cbe65-26cd82e9bd759c70-f7eacc50afd54a95"
 type = "paragraph"
 origin = '''
 自动模式
@@ -4189,37 +4916,37 @@ Auto Mode
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892}}
 '''
 translate = '''
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f}}
 
-{{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892}}
+{{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2"
 type = "listItem"
 composite = true
 origin = '''
-1. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35}}
+1. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35}}
 '''
 translate = '''
-1. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35}}
+1. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-64f8dc32d02fe7f2-ffa19081abbadd35"
 type = "paragraph"
 origin = '''
 腔体目标温度。
@@ -4229,18 +4956,18 @@ Target chamber temperature.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f"
 type = "listItem"
 composite = true
 origin = '''
-2. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239}}
+2. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239}}
 '''
 translate = '''
-2. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239}}
+2. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-49c2362da5c6bf0f-fc378a7fed22f239"
 type = "paragraph"
 origin = '''
 过滤风扇开启温度（打印机热床设定温度）。
@@ -4250,18 +4977,18 @@ Filter fan activation temperature. When the printer's bed temperature setpoint e
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892"
 type = "listItem"
 composite = true
 origin = '''
-3. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376}}
+3. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376}}
 '''
 translate = '''
-3. {{38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376}}
+3. {{21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376"
+key = "21853ed8475cbe65-26cd82e9bd759c70-9e543731dd83ecd4-3367114665468892-d534ce1f52f53376"
 type = "paragraph"
 origin = '''
 仓温加热开启温度（打印机热床设定温度）。
@@ -4271,26 +4998,26 @@ Chamber heating activation temperature. When the printer's bed temperature setpo
 '''
 
 [[block]]
-key = "38bea014b5444b0e-58b5e571c490025c"
+key = "21853ed8475cbe65-58b5e571c490025c"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-58b5e571c490025c-e524bc7083cc6292}}
+- {{21853ed8475cbe65-58b5e571c490025c-e524bc7083cc6292}}
 
-    {{38bea014b5444b0e-58b5e571c490025c-5b385c7d0b5f9679}}
+    {{21853ed8475cbe65-58b5e571c490025c-5b385c7d0b5f9679}}
 
-    {{38bea014b5444b0e-58b5e571c490025c-79c08f5103b778c7}}
+    {{21853ed8475cbe65-58b5e571c490025c-79c08f5103b778c7}}
 '''
 translate = '''
-- {{38bea014b5444b0e-58b5e571c490025c-e524bc7083cc6292}}
+- {{21853ed8475cbe65-58b5e571c490025c-e524bc7083cc6292}}
 
-    {{38bea014b5444b0e-58b5e571c490025c-5b385c7d0b5f9679}}
+    {{21853ed8475cbe65-58b5e571c490025c-5b385c7d0b5f9679}}
 
-    {{38bea014b5444b0e-58b5e571c490025c-79c08f5103b778c7}}
+    {{21853ed8475cbe65-58b5e571c490025c-79c08f5103b778c7}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-58b5e571c490025c-e524bc7083cc6292"
+key = "21853ed8475cbe65-58b5e571c490025c-e524bc7083cc6292"
 type = "paragraph"
 origin = '''
 强制开启模式
@@ -4300,7 +5027,7 @@ Forced On Mode
 '''
 
 [[block]]
-key = "38bea014b5444b0e-58b5e571c490025c-5b385c7d0b5f9679"
+key = "21853ed8475cbe65-58b5e571c490025c-5b385c7d0b5f9679"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/force-on.webp').default} alt="" width="35%"  />
@@ -4310,7 +5037,7 @@ translate = '''
 '''
 
 [[block]]
-key = "38bea014b5444b0e-58b5e571c490025c-79c08f5103b778c7"
+key = "21853ed8475cbe65-58b5e571c490025c-79c08f5103b778c7"
 type = "paragraph"
 origin = '''
 腔体目标温度（该值和自动模式下的腔体目标温度为同一值）。
@@ -4320,26 +5047,26 @@ Chamber target temperature (same value as the target temperature in Auto Mode).
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77"
+key = "21853ed8475cbe65-883ac1a0b03d9621"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-2603f47188181a77-659b60191295af77}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-659b60191295af77}}
 
-    {{38bea014b5444b0e-2603f47188181a77-84d4e3570f4e0f6e}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-84d4e3570f4e0f6e}}
 
-    {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6}}
 '''
 translate = '''
-- {{38bea014b5444b0e-2603f47188181a77-659b60191295af77}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-659b60191295af77}}
 
-    {{38bea014b5444b0e-2603f47188181a77-84d4e3570f4e0f6e}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-84d4e3570f4e0f6e}}
 
-    {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-659b60191295af77"
+key = "21853ed8475cbe65-883ac1a0b03d9621-659b60191295af77"
 type = "paragraph"
 origin = '''
 耗材烘干模式
@@ -4349,7 +5076,7 @@ Filament Drying Mode
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-84d4e3570f4e0f6e"
+key = "21853ed8475cbe65-883ac1a0b03d9621-84d4e3570f4e0f6e"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/drying.webp').default} alt="" width="35%"  />
@@ -4359,37 +5086,37 @@ translate = '''
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13}}
 '''
 translate = '''
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b"
 type = "listItem"
 composite = true
 origin = '''
-1. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b-490d249dad4c4300}}
+1. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b-490d249dad4c4300}}
 '''
 translate = '''
-1. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b-490d249dad4c4300}}
+1. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b-490d249dad4c4300}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-798d7dd6ca35fc7b-490d249dad4c4300"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-798d7dd6ca35fc7b-490d249dad4c4300"
 type = "paragraph"
 origin = '''
 目标腔体温度和烘干倒计时。
@@ -4399,22 +5126,22 @@ Target chamber temperature and drying countdown timer.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80"
 type = "listItem"
 composite = true
 origin = '''
-2. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-4c633ff10fdb05cb}}
+2. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-4c633ff10fdb05cb}}
 
-    {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29}}
 '''
 translate = '''
-2. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-4c633ff10fdb05cb}}
+2. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-4c633ff10fdb05cb}}
 
-    {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52}}
+    {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-4c633ff10fdb05cb"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-4c633ff10fdb05cb"
 type = "paragraph"
 origin = '''
 参数快速设置按键。
@@ -4424,37 +5151,37 @@ Quick parameter setting buttons:
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29"
 type = "list"
 composite = true
 origin = '''
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605}}
 '''
 translate = '''
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc}}
 
-{{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605}}
+{{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398-e73652f34c45151c}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398-e73652f34c45151c}}
 '''
 translate = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398-e73652f34c45151c}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398-e73652f34c45151c}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-275460081d7e5398-e73652f34c45151c"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-275460081d7e5398-e73652f34c45151c"
 type = "paragraph"
 origin = '''
 PLA：目标温度 55 $^\circ\mathrm{C}$，烘干时间 12 h。
@@ -4464,39 +5191,39 @@ PLA: Target temperature 55 $^\circ\mathrm{C}$, drying time 12 hours.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c-567c4d89f30d5c5a}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc-bdf0cd073416e613}}
 '''
 translate = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c-567c4d89f30d5c5a}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc-bdf0cd073416e613}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-e0c138b224101e5c-567c4d89f30d5c5a"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-023686a338cb83dc-bdf0cd073416e613"
 type = "paragraph"
 origin = '''
-PETG：目标温度 60 $^\circ\mathrm{C}$，烘干时间 12 h。
+PETG/ABS：目标温度 60 $^\circ\mathrm{C}$，烘干时间 12 h。
 '''
 translate = '''
-PETG: Target temperature 60 $^\circ\mathrm{C}$, drying time 12 hours.
+PETG/ABS: Target temperature 60 $^\circ\mathrm{C}$, drying time 12 hours.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605"
 type = "listItem"
 composite = true
 origin = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605-6e560d1ca8d95c7f}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605-6e560d1ca8d95c7f}}
 '''
 translate = '''
-- {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605-6e560d1ca8d95c7f}}
+- {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605-6e560d1ca8d95c7f}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-d7d84fe621bdaeab-afe2903912a0bc52-7ade6de9111bb605-6e560d1ca8d95c7f"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-38966d3214135e80-49b966db91adae29-7ade6de9111bb605-6e560d1ca8d95c7f"
 type = "paragraph"
 origin = '''
 自定义：手动修改的值将保存为自定义值。
@@ -4506,18 +5233,18 @@ Custom: Manually adjusted values will be saved as custom settings.
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13"
 type = "listItem"
 composite = true
 origin = '''
-3. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13-1719aa69adeca434}}
+3. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13-1719aa69adeca434}}
 '''
 translate = '''
-3. {{38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13-1719aa69adeca434}}
+3. {{21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13-1719aa69adeca434}}
 '''
 
 [[block]]
-key = "38bea014b5444b0e-2603f47188181a77-4e771162125ea0a9-f2875cf07ed0cf13-1719aa69adeca434"
+key = "21853ed8475cbe65-883ac1a0b03d9621-0dfed29c681928c6-f2875cf07ed0cf13-1719aa69adeca434"
 type = "paragraph"
 origin = '''
 开始/关闭烘干加热。

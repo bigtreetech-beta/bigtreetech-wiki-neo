@@ -72,7 +72,7 @@ import TabItem from '@theme/TabItem';
 
 | 产品名称 | Panda Breath V1.0 | Panda Breath V1.1 |
 | --- | --- | --- |
-| 兼容性 | 适配 P1S，P1P，X1C，A1（需搭配 Panda Shelter）3D 打印机。可适配 Klipper 系列打印机（如 Snapmaker U1，Voron 等），首发固件需手动开启加热。后续固件更新将进一步支持 Klipper 自动启停功能。 | 继承 Panda Breath V1.0 原有适配机型（新增适配 P2S） |
+| 兼容性 | P1S，P1P，X1C，A1（需搭配 Panda Shelter）及 Klipper 打印机（如 Snapmaker U1 和 Voron） | 支持 V1.0 的所有适配机型，另支持 P2S 和 P3C |
 | 产品尺寸（mm） | 175.5 $\times$ 74.93 $\times$ 273 | 175.5 $\times$ 44.00 $\times$ 278 |
 | 主控 | ESP32-C3-MINI |  |
 | 电源输入 | AC 110–220 V |  |
@@ -86,6 +86,8 @@ import TabItem from '@theme/TabItem';
 | 打印机仓温限温 | 60 $^\circ\mathrm{C}$ |  |
 | 最低环境温度 | 15 $^\circ\mathrm{C}$ |  |
 
+使用 Klipper 打印机时，首发固件需手动开启加热。V1.0.3 新增了 Klipper 打印机绑定功能，04.00.00.02 不支持此功能。
+
 ## 产品尺寸
 
 <ImageView src={require('./img/product-size-v1.0.webp').default} alt="" width="45%" />
@@ -96,29 +98,23 @@ import TabItem from '@theme/TabItem';
 
 ### 准备工作
 
-- Bambu P 和 X 系列机型：
+:::warning
 
-    请使用 3D 打印机自行打印增高支架。增高支架文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
+如果使用 P2S，请在断电前先将热床升至最高位置。
 
-    <ImageView src={require('./img/x-install01.webp').default} alt="" width="35%"  />
+所有机型均需在安装前关闭打印机和 Panda Breath，断开电源，等待热端和热床冷却。装好所有部件并确认电源线未被夹住后，再接通电源。
 
-    X 系列机型：还需打印好螺丝固定件，螺丝固定件文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
+:::
 
-    <ImageView src={require('./img/x-install01-zh.webp').default} alt="" width="35%"  />
+选择打印机型号，下载并打印对应的支架。
 
-- Snapmaker U1：
+<Tabs groupId="panda-breath-printer" queryString="printer">
 
-    请使用 3D 打印机自行打印夹持支架。夹持支架文件可从 [此处获取](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution)。
+<TabItem value="p1" label="P1" default>
 
-    :::tip
+[下载 P1 系列增高架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P1S/Riser)。
 
-    留意选择适合你的 Panda Breath 版本的夹持支架，否则可能会无法贴合安装。
-
-    :::
-
-    <ImageView src={require('./img/u1install01.webp').default} alt="" width="35%"  />
-
-### Bambu P1 系列安装步骤
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
 
 1. 取下打印机顶部的玻璃盖板，将增高架稳固地安置在设备顶部。
 
@@ -164,17 +160,21 @@ import TabItem from '@theme/TabItem';
 
     <ImageView src={require('./img/p-install08.webp').default} alt="" width="35%"  />
 
-安装完成！
+</TabItem>
 
-### Bambu P2S 安装步骤 {/* #bambu-p2s安装步骤 */}
+<TabItem value="p2s" label="P2S">
 
 :::warning
 
-因为 P2S 腔体空间限制，目前仅支持 Panda Breath V1.1 安装于 P2S 左侧。Panda Breath V1.0 因为产品尺寸太厚，无法适配 P2S 机型。
+P2S 仅支持在腔体左侧安装 Panda Breath V1.1。V1.0 过厚，无法安装。
 
 :::
 
-1. 取下打印机顶部的玻璃盖板，将适配 P2S 的增高架稳固地安置在设备顶部（以下实装机型应该为 P2S 系列，图示仅为参考）。
+[下载 P2S 增高架和固定支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P2S)。
+
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
+
+1. 取下顶部玻璃盖板，将 P2S 增高架放稳在打印机顶部。下图以 P1 系列为例，仅供参考。
 
     <ImageView src={require('./img/p-install01.webp').default} alt="" width="35%"  />
 
@@ -188,7 +188,7 @@ import TabItem from '@theme/TabItem';
 
     <ImageView src={require('./img/p2s-install04.webp').default} alt="" width="35%"  />
 
-4. 将打印机热床抬升到最高，再将 Panda Breath 装进打印机内部。
+4. 将 Panda Breath 装到腔体左侧的支架上。
 
     <ImageView src={require('./img/p2s-install05.webp').default} alt="" width="35%"  />
 
@@ -206,9 +206,85 @@ import TabItem from '@theme/TabItem';
 
 8. 撕掉包装内附带的 2 块铝箔保温隔热棉背胶，粘贴在机箱内右侧被 Panda Breath 直吹的位置，用于防止 Panda Breath 在长时间加热工作后外壳温度过高。
 
-### Bambu X1 系列安装步骤 {/* #bambu-x1系列安装步骤 */}
+</TabItem>
 
-1. 取下打印机顶部的玻璃盖板，将增高架稳固地安置在设备顶部（以下实装机型应该为 Bambu X1 系列，图示仅为参考）。
+<TabItem value="p3c" label="P3C">
+
+:::warning
+
+P3C 仅支持在腔体左侧安装 Panda Breath V1.1。V1.0 过厚，无法安装。
+
+:::
+
+[下载 P3C 安装支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/P3C)。左侧为滑槽式，无需另购五金件。右侧为螺丝加固式，固定更牢固，需另备螺丝。
+
+<ImageView src={require('./img/panda-breath-p3c-bracket-options.webp').default} alt="" width="75%" />
+
+下图为安装效果。以下步骤以滑槽式支架为例。
+
+<ImageView src={require('./img/panda-breath-p3c-installed.webp').default} alt="" width="40%" />
+
+1. 参照拓竹的 [P3C 后背板更换指南](https://wiki.bambulab.com/zh/p3c/maintenance/replace-back-panel) 拆下后背板，再拆下过滤风扇防护罩。
+
+    <ImageView src={require('./img/panda-breath-p3c-rear-panel.webp').default} alt="" width="38%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-fan-guard.webp').default} alt="" width="44%" />
+
+2. 拆下 Panda Breath 上的小钣金件，保留 2 颗螺丝。将电源线放入打印底座下半部的凹槽，再将上半部沿滑槽推到位。
+
+    <ImageView src={require('./img/panda-breath-p3c-metal-bracket.webp').default} alt="" width="38%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-base-cable.webp').default} alt="" width="40%" />
+
+3. 用刚拆下的 2 颗螺丝将打印支架装到 Panda Breath 上，暂时不要拧紧。
+
+    <ImageView src={require('./img/panda-breath-p3c-mounting-screws.webp').default} alt="" width="42%" />
+
+4. 拆下 P3C 腔体左下角的网格盖板，取出滤芯。将 Panda Breath 电源线从风扇角落穿到机身背面，再将底座对准腔体底部的缺口，装入 Panda Breath。
+
+    <ImageView src={require('./img/panda-breath-p3c-filter-cable.webp').default} alt="" width="40%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-base-alignment.webp').default} alt="" width="40%" />
+
+5. 拆下图中标出的侧板螺丝，将支架固定在侧板上，再拧紧第 3 步中的 2 颗螺丝。
+
+    <ImageView src={require('./img/panda-breath-p3c-side-screw.webp').default} alt="" width="36%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-side-bracket.webp').default} alt="" width="40%" />
+
+6. 在机身背面留出足够长度的电源线，将线卡入图示的走线缺口，装回风扇防护罩。
+
+    <ImageView src={require('./img/panda-breath-p3c-cable-routing.webp').default} alt="" width="46%" />
+
+7. 先将 Panda Breath 电源线和 P3C 的 PCB 连接线从后背板的开口穿出，再装回后背板。然后按图将 P3C 的 PCB 安装在新的打印件上。
+
+    <ImageView src={require('./img/panda-breath-p3c-rear-opening.webp').default} alt="" width="36%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-pcb-mount.webp').default} alt="" width="42%" />
+
+8. 复原后背板组件时，将 Panda Breath 电源线从打印件的缺口引到机外。在滤芯底部的 EVA 泡棉上剪出避让电源线的缺口，装回滤芯，再装上打印的网格盖板。
+
+    <ImageView src={require('./img/panda-breath-p3c-cable-exit.webp').default} alt="" width="32%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-foam-notch.webp').default} alt="" width="43%" />
+
+    <ImageView src={require('./img/panda-breath-p3c-filter-grille.webp').default} alt="" width="32%" />
+
+:::note
+
+如需绑定 P3C 并使用自动模式，请手动将 Panda Breath 固件更新至 [V1.0.5](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5)。
+
+:::
+
+</TabItem>
+
+<TabItem value="x1" label="X1">
+
+[下载 X1 系列增高架和螺丝固定件](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/X1C)。早期机型的右侧横梁如自带螺纹柱，无需打印螺丝固定件。
+
+<ImageView src={require('./img/x-install01.webp').default} alt="" width="35%" />
+
+1. 取下顶部玻璃盖板，将 X1 系列增高架放稳在打印机顶部。下图以 P1 系列为例，仅供参考。
 
     <ImageView src={require('./img/p-install01.webp').default} alt="" width="35%"  />
 
@@ -224,7 +300,7 @@ import TabItem from '@theme/TabItem';
 
     <ImageView src={require('./img/x-install02.webp').default} alt="" width="35%"  />
 
-3. 将 Panda Breath 底部对准凸台平稳放置，使用附带的自攻螺丝固定。注意不要过度拧紧。
+3. 将 Panda Breath 底部对准凸台平稳放置。使用打印固定件时，用附带的自攻螺丝固定。使用原机螺纹柱时，用上一步所述的机牙螺丝固定。请勿过度拧紧。
 
     :::tip
 
@@ -236,17 +312,31 @@ import TabItem from '@theme/TabItem';
 
     <ImageView src={require('./img/p-install04.webp').default} alt="" width="34%"  />
 
-其余步骤与 P 系列（5–8）完全相同。
+4. 使用附带的理线扣，按照如下参考图的走线方式将电源线固定。
 
-### Snapmaker U1 安装步骤
+    <ImageView src={require('./img/p-install05.webp').default} alt="" width="35%"  />
+
+5. 将线材从增高架后方预留孔中穿出。
+
+    <ImageView src={require('./img/p-install06.webp').default} alt="" width="35%"  />
+
+6. 拔下打印机原装电源线后，接上转接线，如图所示。
+
+    <ImageView src={require('./img/p-install07.webp').default} alt="" width="35%"  />
+
+7. 撕掉包装内附带的 2 块铝箔保温隔热棉背胶，分别粘贴在机箱内左侧风扇底部和右侧位置，用于防止 Panda Breath 在长时间加热工作后外壳温度过高。
+
+    <ImageView src={require('./img/p-install08.webp').default} alt="" width="35%"  />
+
+</TabItem>
+
+<TabItem value="u1" label="U1">
+
+[下载 Snapmaker U1 夹持支架](https://github.com/bigtreetech/Panda_Breath/tree/master/3D%20Model/Mounting%20solution/SnapMaker%20U1)。V1.0 和 V1.1 厚度不同，请按 Panda Breath 的版本选择支架。
+
+<ImageView src={require('./img/u1install01.webp').default} alt="" width="35%" />
 
 1. 取出预先打印好的 2 个压块，使用 M3 $\times$ 14 自攻螺丝预先旋入左夹持支架，此时无需完全锁紧，保持松动状态以便后续调整。
-
-    :::tip
-
-    因为 Panda Breath V1.0 版本和 V1.1 厚度不一样，所以请下载打印对应尺寸的固定支架。
-
-    :::
 
     <ImageView src={require('./img/u1install03.webp').default} alt="" width="35%"  />
 
@@ -274,7 +364,9 @@ import TabItem from '@theme/TabItem';
 
     <ImageView src={require('./img/u1install08.webp').default} alt="" width="35%"  />
 
-安装完成！
+</TabItem>
+
+</Tabs>
 
 ## 接口及按键功能描述
 
@@ -336,12 +428,11 @@ import TabItem from '@theme/TabItem';
 
             <ImageView src={require('./img/wifi-ok.webp').default} alt="" width="35%"  />
 
-
- ### 绑定打印机
+### 绑定打印机
 
 - 功能介绍
 
-   <ImageView src={require('./img/printer.webp').default} alt="" width="35%"  />
+    <ImageView src={require('./img/printer.webp').default} alt="" width="35%"  />
 
     1. 选择打印机界面，点击后聚焦为红色图标，跳转至打印机界面。
 
@@ -441,7 +532,7 @@ import TabItem from '@theme/TabItem';
 
 5. 点击后，按下确定恢复出厂设置。
 
- ### 控制面板界面
+### 控制面板界面
 
 - 功能介绍
 
@@ -453,11 +544,11 @@ import TabItem from '@theme/TabItem';
 
     3. 工作模式选择。
 
-      - 自动模式：设备绑定打印机后，根据打印机热床设定温度执行对应功能。
+        - 自动模式：设备绑定打印机后，根据打印机热床设定温度执行对应功能。
 
-      - 强制开启模式：无需绑定打印机，设备直接加热至设置温度。
+        - 强制开启模式：无需绑定打印机，设备直接加热至设置温度。
 
-      - 耗材烘干模式：可设置定时烘干耗材。
+        - 耗材烘干模式：可设置定时烘干耗材。
 
 - 自动模式
 
@@ -483,7 +574,7 @@ import TabItem from '@theme/TabItem';
 
         - PLA：目标温度 55 $^\circ\mathrm{C}$，烘干时间 12 h。
 
-        - PETG：目标温度 60 $^\circ\mathrm{C}$，烘干时间 12 h。
+        - PETG/ABS：目标温度 60 $^\circ\mathrm{C}$，烘干时间 12 h。
 
         - 自定义：手动修改的值将保存为自定义值。
 
