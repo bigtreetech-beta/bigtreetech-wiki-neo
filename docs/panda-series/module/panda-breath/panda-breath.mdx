@@ -592,6 +592,40 @@ V1.0.4 和 V1.0.5 支持通过 MQTT 连接 Home Assistant。
 
 <ImageView src={require('./img/panda-breath-home-assistant.webp').default} width="40%" />
 
+## 通过 USB 恢复固件 {/* #flash_download_tool-type-c */}
+
+仅在无法通过 OTA 更新时使用此方法。以下以 Windows 和固件 V1.0.5 为例。
+
+:::warning
+
+按以下步骤烧录会清除设备中保存的用户配置。恢复后需要重新配置 Panda Breath。
+
+如果当前使用 04.00.00.02 固件并需要继续通过 BIQU Hub App 绑定设备，请勿刷入本例中的 V1.0.5 固件。
+
+:::
+
+1. 下载乐鑫 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)。若电脑未安装 CH340 驱动，请先安装 [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html)。
+
+2. 从 [USB 恢复文件目录](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/usb_flash)下载全部 4 个 `.bin` 文件，再从 [V1.0.5 固件目录](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5)下载 `panda_breath_v1.0.5.bin`。
+
+3. 断开 Panda Breath 的交流电源，仅用 USB Type-C 数据线将设备连接到电脑。在 Windows 设备管理器的端口列表中记下新增的 COM 端口。烧录时设备会自动进入下载模式，无需按 BOOT 键。
+
+4. 打开下载工具，将 ChipType 设为 `ESP32-C3`，WorkMode 设为 `Develop`，LoadMode 设为 `UART`，点击 `OK`。
+
+    <ImageView src={require('./img/panda-breath-flash-tool.webp').default} width="60%" />
+
+5. 按下表逐行选择文件并填写烧录地址，勾选每行左侧的复选框。
+
+    | 文件 | 烧录地址 |
+    | --- | --- |
+    | `panda_breath_bootloader.bin` | `0x0000` |
+    | `panda_breath_partition.bin` | `0x8000` |
+    | `panda_breath_nvs.bin` | `0x9000` |
+    | `panda_breath_ota_data.bin` | `0xe000` |
+    | `panda_breath_v1.0.5.bin` | `0x10000` |
+
+6. 选择第 3 步记下的 COM 端口，将波特率设为 `460800`，点击 `START`。等待烧录完成后，拔下 USB 数据线，再接通交流电源并启动 Panda Breath。
+
 ## 固件历史记录
 
 ### [04.00.00.02](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/04.00.00.02)

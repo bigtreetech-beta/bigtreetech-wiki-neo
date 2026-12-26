@@ -5366,6 +5366,266 @@ translate = '''
 '''
 
 [[block]]
+key = "1649e33a21072bfe"
+type = "heading"
+origin = '''
+## 通过 USB 恢复固件 {/* #flash_download_tool-type-c */}
+'''
+translate = '''
+## USB Firmware Recovery {/* #flash_download_tool-type-c */}
+'''
+
+[[block]]
+key = "1a93e1c9c604f4c8"
+type = "paragraph"
+origin = '''
+仅在无法通过 OTA 更新时使用此方法。以下以 Windows 和固件 V1.0.5 为例。
+'''
+translate = '''
+Use this method only if you cannot update the firmware over the air (OTA). This example uses Windows and firmware V1.0.5.
+'''
+
+[[block]]
+key = "38ad63306106c919"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{38ad63306106c919-e2bbc9c5face62bd}}
+
+{{38ad63306106c919-ff46f64ff870e090}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{38ad63306106c919-e2bbc9c5face62bd}}
+
+{{38ad63306106c919-ff46f64ff870e090}}
+
+:::
+'''
+
+[[block]]
+key = "38ad63306106c919-e2bbc9c5face62bd"
+type = "paragraph"
+origin = '''
+按以下步骤烧录会清除设备中保存的用户配置。恢复后需要重新配置 Panda Breath。
+'''
+translate = '''
+This procedure erases the user settings stored on the device. You will need to set up Panda Breath again after recovery.
+'''
+
+[[block]]
+key = "38ad63306106c919-ff46f64ff870e090"
+type = "paragraph"
+origin = '''
+如果当前使用 04.00.00.02 固件并需要继续通过 BIQU Hub App 绑定设备，请勿刷入本例中的 V1.0.5 固件。
+'''
+translate = '''
+If you are running firmware 04.00.00.02 and want to continue pairing the device with the BIQU Hub App, do not install V1.0.5 as shown in this example.
+'''
+
+[[block]]
+key = "34cefe63ce4cc222"
+type = "list"
+composite = true
+origin = '''
+{{34cefe63ce4cc222-70b58ec380799756}}
+
+{{34cefe63ce4cc222-059bd5e1f5436683}}
+
+{{34cefe63ce4cc222-a94209553c9d1438}}
+
+{{34cefe63ce4cc222-41bf120e523a94ee}}
+
+{{34cefe63ce4cc222-fbc691cf7e4b7518}}
+
+{{34cefe63ce4cc222-4386baa3746cebbd}}
+'''
+translate = '''
+{{34cefe63ce4cc222-70b58ec380799756}}
+
+{{34cefe63ce4cc222-059bd5e1f5436683}}
+
+{{34cefe63ce4cc222-a94209553c9d1438}}
+
+{{34cefe63ce4cc222-41bf120e523a94ee}}
+
+{{34cefe63ce4cc222-fbc691cf7e4b7518}}
+
+{{34cefe63ce4cc222-4386baa3746cebbd}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-70b58ec380799756"
+type = "listItem"
+composite = true
+origin = '''
+1. {{34cefe63ce4cc222-70b58ec380799756-9c53d2c8a2e0ecf4}}
+'''
+translate = '''
+1. {{34cefe63ce4cc222-70b58ec380799756-9c53d2c8a2e0ecf4}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-70b58ec380799756-9c53d2c8a2e0ecf4"
+type = "paragraph"
+origin = '''
+下载乐鑫 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)。若电脑未安装 CH340 驱动，请先安装 [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html)。
+'''
+translate = '''
+Download the [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools). If the CH340 driver is not installed on your computer, install [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html) first.
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-059bd5e1f5436683"
+type = "listItem"
+composite = true
+origin = '''
+2. {{34cefe63ce4cc222-059bd5e1f5436683-06eeab403f0f716a}}
+'''
+translate = '''
+2. {{34cefe63ce4cc222-059bd5e1f5436683-06eeab403f0f716a}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-059bd5e1f5436683-06eeab403f0f716a"
+type = "paragraph"
+origin = '''
+从 [USB 恢复文件目录](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/usb_flash)下载全部 4 个 `.bin` 文件，再从 [V1.0.5 固件目录](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5)下载 `panda_breath_v1.0.5.bin`。
+'''
+translate = '''
+Download all four `.bin` files from the [USB recovery folder](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/usb_flash). Then download `panda_breath_v1.0.5.bin` from the [V1.0.5 firmware folder](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5).
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-a94209553c9d1438"
+type = "listItem"
+composite = true
+origin = '''
+3. {{34cefe63ce4cc222-a94209553c9d1438-19b8ed0917a5ced5}}
+'''
+translate = '''
+3. {{34cefe63ce4cc222-a94209553c9d1438-19b8ed0917a5ced5}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-a94209553c9d1438-19b8ed0917a5ced5"
+type = "paragraph"
+origin = '''
+断开 Panda Breath 的交流电源，仅用 USB Type-C 数据线将设备连接到电脑。在 Windows 设备管理器的端口列表中记下新增的 COM 端口。烧录时设备会自动进入下载模式，无需按 BOOT 键。
+'''
+translate = '''
+Disconnect Panda Breath from AC power. Connect it to the computer using only a USB Type-C data cable. In Windows Device Manager, note the new COM port under Ports (COM & LPT). The device enters download mode automatically during flashing. You do not need to press BOOT.
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-41bf120e523a94ee"
+type = "listItem"
+composite = true
+origin = '''
+4. {{34cefe63ce4cc222-41bf120e523a94ee-1dd7515724cbaf3d}}
+
+    {{34cefe63ce4cc222-41bf120e523a94ee-cf501e6bd9ef6aaf}}
+'''
+translate = '''
+4. {{34cefe63ce4cc222-41bf120e523a94ee-1dd7515724cbaf3d}}
+
+    {{34cefe63ce4cc222-41bf120e523a94ee-cf501e6bd9ef6aaf}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-41bf120e523a94ee-1dd7515724cbaf3d"
+type = "paragraph"
+origin = '''
+打开下载工具，将 ChipType 设为 `ESP32-C3`，WorkMode 设为 `Develop`，LoadMode 设为 `UART`，点击 `OK`。
+'''
+translate = '''
+Open the flash download tool. Set ChipType to `ESP32-C3`, WorkMode to `Develop`, and LoadMode to `UART`. Click `OK`.
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-41bf120e523a94ee-cf501e6bd9ef6aaf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-breath-flash-tool.webp').default} width="60%" />
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-flash-tool.webp').default} width="60%" />
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-fbc691cf7e4b7518"
+type = "listItem"
+composite = true
+origin = '''
+5. {{34cefe63ce4cc222-fbc691cf7e4b7518-ee0c6738b890f137}}
+
+    {{34cefe63ce4cc222-fbc691cf7e4b7518-b33925258b97f1d1}}
+'''
+translate = '''
+5. {{34cefe63ce4cc222-fbc691cf7e4b7518-ee0c6738b890f137}}
+
+    {{34cefe63ce4cc222-fbc691cf7e4b7518-b33925258b97f1d1}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-fbc691cf7e4b7518-ee0c6738b890f137"
+type = "paragraph"
+origin = '''
+按下表逐行选择文件并填写烧录地址，勾选每行左侧的复选框。
+'''
+translate = '''
+Select each file, enter its flash address as shown below, and check the box to the left of each row.
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-fbc691cf7e4b7518-b33925258b97f1d1"
+type = "table"
+origin = '''
+| 文件 | 烧录地址 |
+| --- | --- |
+| `panda_breath_bootloader.bin` | `0x0000` |
+| `panda_breath_partition.bin` | `0x8000` |
+| `panda_breath_nvs.bin` | `0x9000` |
+| `panda_breath_ota_data.bin` | `0xe000` |
+| `panda_breath_v1.0.5.bin` | `0x10000` |
+'''
+translate = '''
+| File | Flash address |
+| --- | --- |
+| `panda_breath_bootloader.bin` | `0x0000` |
+| `panda_breath_partition.bin` | `0x8000` |
+| `panda_breath_nvs.bin` | `0x9000` |
+| `panda_breath_ota_data.bin` | `0xe000` |
+| `panda_breath_v1.0.5.bin` | `0x10000` |
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-4386baa3746cebbd"
+type = "listItem"
+composite = true
+origin = '''
+6. {{34cefe63ce4cc222-4386baa3746cebbd-a79e1af07d23b88a}}
+'''
+translate = '''
+6. {{34cefe63ce4cc222-4386baa3746cebbd-a79e1af07d23b88a}}
+'''
+
+[[block]]
+key = "34cefe63ce4cc222-4386baa3746cebbd-a79e1af07d23b88a"
+type = "paragraph"
+origin = '''
+选择第 3 步记下的 COM 端口，将波特率设为 `460800`，点击 `START`。等待烧录完成后，拔下 USB 数据线，再接通交流电源并启动 Panda Breath。
+'''
+translate = '''
+Select the COM port you noted in step 3, set the baud rate to `460800`, and click `START`. Once flashing is complete, unplug the USB cable, reconnect AC power, and turn on Panda Breath.
+'''
+
+[[block]]
 key = "49e13011693ba3db"
 type = "heading"
 origin = '''

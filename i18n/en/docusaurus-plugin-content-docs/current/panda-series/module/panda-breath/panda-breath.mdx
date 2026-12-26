@@ -592,6 +592,40 @@ V1.0.4 and V1.0.5 support Home Assistant via MQTT.
 
 <ImageView src={require('./img/panda-breath-home-assistant.webp').default} width="40%" />
 
+## USB Firmware Recovery {/* #flash_download_tool-type-c */}
+
+Use this method only if you cannot update the firmware over the air (OTA). This example uses Windows and firmware V1.0.5.
+
+:::warning
+
+This procedure erases the user settings stored on the device. You will need to set up Panda Breath again after recovery.
+
+If you are running firmware 04.00.00.02 and want to continue pairing the device with the BIQU Hub App, do not install V1.0.5 as shown in this example.
+
+:::
+
+1. Download the [Espressif Flash Download Tools](https://www.espressif.com/en/support/download/other-tools). If the CH340 driver is not installed on your computer, install [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html) first.
+
+2. Download all four `.bin` files from the [USB recovery folder](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/usb_flash). Then download `panda_breath_v1.0.5.bin` from the [V1.0.5 firmware folder](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/1.0.5).
+
+3. Disconnect Panda Breath from AC power. Connect it to the computer using only a USB Type-C data cable. In Windows Device Manager, note the new COM port under Ports (COM & LPT). The device enters download mode automatically during flashing. You do not need to press BOOT.
+
+4. Open the flash download tool. Set ChipType to `ESP32-C3`, WorkMode to `Develop`, and LoadMode to `UART`. Click `OK`.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-breath/img/panda-breath-flash-tool.webp').default} width="60%" />
+
+5. Select each file, enter its flash address as shown below, and check the box to the left of each row.
+
+    | File | Flash address |
+    | --- | --- |
+    | `panda_breath_bootloader.bin` | `0x0000` |
+    | `panda_breath_partition.bin` | `0x8000` |
+    | `panda_breath_nvs.bin` | `0x9000` |
+    | `panda_breath_ota_data.bin` | `0xe000` |
+    | `panda_breath_v1.0.5.bin` | `0x10000` |
+
+6. Select the COM port you noted in step 3, set the baud rate to `460800`, and click `START`. Once flashing is complete, unplug the USB cable, reconnect AC power, and turn on Panda Breath.
+
 ## Firmware History
 
 ### [04.00.00.02](https://github.com/bigtreetech/Panda_Breath/tree/master/Firmware/04.00.00.02)
