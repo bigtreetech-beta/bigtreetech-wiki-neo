@@ -1,0 +1,157 @@
+---
+sidebar_position: 1
+description: BIGTREETECH TMC2262 V1.0 步进电机驱动模块的规格与 SPI 安装接线指南
+---
+
+# TMC2262
+
+<div class="div-table">
+
+<ImageView
+    src={require('./img/tmc-2262-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+
+## 产品简介
+
+BIGTREETECH TMC2262 V1.0 是一款支持高电压和大电流的步进电机驱动模块。它能提高高速打印时的运动平稳性和精度，同时降低噪声和能耗。
+
+</div>
+
+## 产品规格
+
+| 参数 | TMC2262 V1.0 |
+| --- | --- |
+| 电机供电电压（VM） | 4.5–60 V DC |
+| 最大驱动电流（RMS） | 3 A（受 2.54 mm 单排针载流能力限制） |
+| 导通电阻 RDS(on)（HS + LS，典型值） | 80 m$\Omega$ |
+| 最大细分 | 256 |
+| StealthChop | StealthChop+ |
+| SpreadCycle | 支持 |
+| StallGuard | StallGuard2 / StallGuard+ |
+| CoolStep | CoolStep+ |
+| μDcStep | 支持 |
+| 共振抑制 | 支持 |
+| TriCoder | 支持 |
+| 通信接口 | SPI |
+
+可用功能取决于固件支持情况。
+
+## 接口示意图
+
+<ImageView
+    src={require('./img/tmc-2262-pinout.webp').default}
+    alt=""
+    width="60%"
+/>
+
+## 尺寸
+
+<ImageView
+    src={require('./img/tmc-2262-size.webp').default}
+    alt=""
+    width="60%"
+/>
+
+## 安装与 SPI 接线
+
+:::warning
+
+插拔驱动模块或电机线前，请先断开主电源和 USB 供电。调整跳线帽时也要保持断电。电机供电电压须同时符合主板和驱动模块的要求。
+
+:::
+
+1. 确认主板上的驱动插座支持 SPI。按主板接线图将该插座设为 SPI 模式。若使用跳线帽，请按对应板型和版本设置。
+2. 请根据主板接线图，核对所用驱动插座的 SPI 信号和片选引脚。
+
+    | 主板 SPI 信号 | 模块丝印 | 用途 |
+    | --- | --- | --- |
+    | MOSI | DI | 主板向驱动发送数据 |
+    | MISO | DO | 主板从驱动读取数据 |
+    | SCK | CK | SPI 时钟，勿接到 `CLK` |
+    | CS | CS | 选择对应的驱动 |
+
+3. 将模块的 `EN` 与插座的 `EN` 对齐，确认模块的 `VS` 对应插座的电机电源 `VM`，`GND` 对应地线，再插入模块。反插可能损坏模块和主板。
+4. 确认散热片未接触排针，并保持通风。根据电机额定电流和散热条件设置驱动电流，电流有效值不得超过 3 A。
+
+## Klipper SPI 配置
+
+Klipper 主线暂未支持 TMC2262。以下示例使用 [bigtreetech/klipper 的 tmc-stealthchop-plus 分支](https://github.com/bigtreetech/klipper/tree/tmc-stealthchop-plus)，以 Manta M8P V2.0 的 MOTOR1 插座驱动 X 轴。
+
+请按实际接线核对引脚，根据电机额定电流设置 `run_current`，并按机械结构调整 `rotation_distance` 和行程。
+
+### 选择限位方式
+
+断电后，按所选方式接线。
+
+- **无感归零**：拔下 X 轴机械限位开关的接线，短接 MOTOR1 的 DIAG 跳线。此时模块的 `DIAG1` 已接至 `PF4`。Manta M8P V2.0 板载 10 k$\Omega$ 上拉电阻，无需另装。使用其他主板时，请确认 DIAG 信号线上有外部上拉电阻。
+- **机械限位**：移除 MOTOR1 的 DIAG 跳线，将 X 轴机械限位开关接至 M1-STOP。
+
+以下示例使用无感归零。使用机械限位开关时，请按代码块下方的说明修改配置。
+
+```klipper_cfg title="printer.cfg"
+[stepper_x]
+step_pin: PE6
+dir_pin: !PE5
+enable_pin: !PC14
+microsteps: 256
+rotation_distance: 40
+endstop_pin: tmc2262_stepper_x:virtual_endstop
+homing_retract_dist: 0
+position_endstop: 0
+position_max: 235
+homing_speed: 50
+
+[tmc2262 stepper_x]
+cs_pin: PC13
+run_current: 0.650
+stealthchop_threshold: 0
+spi_software_mosi_pin: PG6
+spi_software_miso_pin: PG7
+spi_software_sclk_pin: PG8
+diag1_pin: ^!PF4
+driver_SGT: 3
+```
+
+使用机械限位开关时，修改以下两处。
+
+1. 在 `[stepper_x]` 中，将 `endstop_pin` 改为 `^PF4`，删除 `homing_retract_dist: 0`。
+2. 在 `[tmc2262 stepper_x]` 中，删除 `diag1_pin` 和 `driver_SGT`。
+
+### 归零前检查
+
+将滑块移到行程中间，通电并重启 Klipper。在控制台依次检查 SPI 通信和电机方向。
+
+1. 读取驱动寄存器。若读取失败，请断电检查 SPI 跳线和引脚配置，排除故障后再继续。
+
+    ```gcode
+    DUMP_TMC STEPPER=stepper_x
+    ```
+
+2. 检查电机方向。该命令仅驱动 `stepper_x` 往复运动 10 次。若 X 轴由单独的电机驱动，滑块应先向 X 轴正方向移动约 1 mm，再返回原位。CoreXY 结构的滑块可能斜向移动。若确认电机方向相反，在 `dir_pin` 的引脚名前添加或移除 `!`，保存并重启 Klipper 后重新检查。
+
+    ```gcode
+    STEPPER_BUZZ STEPPER=stepper_x
+    ```
+
+使用机械限位开关时，分别在开关松开和按下时执行 `QUERY_ENDSTOPS`，确认 X 轴依次显示 `open` 和 `TRIGGERED`。若结果相反，将引脚改为 `^!PF4`，重启 Klipper 后重新检查。确认状态正确后即可归零，无需调试无感归零。
+
+### 调试无感归零
+
+`driver_SGT` 的范围为 -64 到 63，值越小越灵敏。示例中的 `3` 仅供参考，请根据电机运行电流和归零速度调试。
+
+1. 将滑块置于行程中间，执行以下命令，临时将灵敏度调至最高。
+
+    ```gcode
+    SET_TMC_FIELD STEPPER=stepper_x FIELD=sgt VALUE=-64
+    ```
+
+2. 执行 `G28 X0`。滑块应不动或迅速停止。若持续移动，请立即执行 `M112` 急停，断电检查 DIAG 跳线和引脚配置。
+3. 逐步增大 `VALUE`，重新执行 `SET_TMC_FIELD` 以降低灵敏度。每次测试间隔几秒，将滑块移回行程中间后再执行 `G28 X0`。若滑块到达行程末端仍未停止，请立即执行 `M112` 急停。
+4. 找到能稳定归零且只轻触一次行程末端的值，将其写入 `printer.cfg` 中的 `driver_SGT`，保存并重启 Klipper。
+
+### 启用 StealthChop+
+
+示例中的 `stealthchop_threshold: 0` 使用 SpreadCycle。将该值改为 `999999` 即可在正常运行时启用 StealthChop+。启用时需开启插值或使用 256 细分。无感归零时，提供虚拟限位信号的驱动会自动切换到 SpreadCycle，使用 StallGuard2 检测堵转，归零后恢复原设置。

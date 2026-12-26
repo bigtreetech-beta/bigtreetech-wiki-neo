@@ -1,0 +1,157 @@
+---
+sidebar_position: 1
+description: Specifications, installation and SPI wiring for the BIGTREETECH TMC2262 V1.0 stepper motor driver module
+---
+
+# TMC2262
+
+<div class="div-table">
+
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+
+## Product Overview
+
+The BIGTREETECH TMC2262 V1.0 is a high-voltage, high-current stepper motor driver module. It improves motion smoothness and precision during high-speed printing while reducing noise and power consumption.
+
+</div>
+
+## Specifications
+
+| Parameter | TMC2262 V1.0 |
+| --- | --- |
+| Motor supply voltage (VM) | 4.5–60 V DC |
+| Maximum drive current (RMS) | 3 A (limited by the 2.54 mm single-row pin header) |
+| On-resistance RDS(on) (HS + LS, typical) | 80 m$\Omega$ |
+| Maximum microsteps per full step | 256 |
+| StealthChop | StealthChop+ |
+| SpreadCycle | Supported |
+| StallGuard | StallGuard2 / StallGuard+ |
+| CoolStep | CoolStep+ |
+| μDcStep | Supported |
+| Resonance damping | Supported |
+| TriCoder | Supported |
+| Communication interface | SPI |
+
+Feature availability depends on firmware support.
+
+## Pinout
+
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-pinout.webp').default}
+    alt=""
+    width="60%"
+/>
+
+## Dimensions
+
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-size.webp').default}
+    alt=""
+    width="60%"
+/>
+
+## Installation and SPI Wiring
+
+:::warning
+
+Disconnect the main power supply and USB power before inserting or removing the driver module, connecting or disconnecting motor cables, or adjusting jumpers. The motor supply voltage must be within the limits of both the mainboard and the driver module.
+
+:::
+
+1. Check that the driver socket on the mainboard supports SPI. Follow the wiring diagram for your mainboard model and revision to set the socket to SPI mode and position the jumpers, if required.
+2. Use the mainboard wiring diagram to verify the SPI signals and chip select pin for the driver socket you are using.
+
+    | Board pin | Module label | Function |
+    | --- | --- | --- |
+    | MOSI | DI | Data to the driver |
+    | MISO | DO | Data from the driver |
+    | SCK | CK | SPI clock. Do not connect it to `CLK`. |
+    | CS | CS | Selects the driver |
+
+3. Align `EN` on the module with `EN` on the socket. Check that `VS` lines up with the motor supply pin `VM` and that `GND` lines up with ground before inserting the module. Reversing the module can damage both the module and the mainboard.
+4. Make sure the heatsink does not touch the header pins and has adequate airflow. Set the drive current according to the motor's rated current and the available cooling. Do not exceed 3 A RMS.
+
+## Klipper SPI Configuration
+
+Upstream Klipper does not yet support the TMC2262. This example uses the [tmc-stealthchop-plus branch of bigtreetech/klipper](https://github.com/bigtreetech/klipper/tree/tmc-stealthchop-plus) with the X-axis driver in the MOTOR1 socket on a Manta M8P V2.0.
+
+Check the pin assignments against your wiring. Set `run_current` according to the motor's rated current and adjust `rotation_distance` and the travel limits to match your machine.
+
+### Choosing an Endstop
+
+Power off the printer before connecting the hardware for your chosen homing method.
+
+- **Sensorless homing** — Disconnect the X-axis mechanical endstop and install the MOTOR1 DIAG jumper. This connects `DIAG1` on the module to `PF4`. The Manta M8P V2.0 has a built-in 10 k$\Omega$ pull-up resistor, so no additional resistor is needed. On other boards, check that the DIAG signal line has an external pull-up resistor.
+- **Mechanical endstop** — Remove the MOTOR1 DIAG jumper and connect the X-axis mechanical endstop to M1-STOP.
+
+The following example uses sensorless homing. For a mechanical endstop, apply the changes listed below the code block.
+
+```klipper_cfg title="printer.cfg"
+[stepper_x]
+step_pin: PE6
+dir_pin: !PE5
+enable_pin: !PC14
+microsteps: 256
+rotation_distance: 40
+endstop_pin: tmc2262_stepper_x:virtual_endstop
+homing_retract_dist: 0
+position_endstop: 0
+position_max: 235
+homing_speed: 50
+
+[tmc2262 stepper_x]
+cs_pin: PC13
+run_current: 0.650
+stealthchop_threshold: 0
+spi_software_mosi_pin: PG6
+spi_software_miso_pin: PG7
+spi_software_sclk_pin: PG8
+diag1_pin: ^!PF4
+driver_SGT: 3
+```
+
+For a mechanical endstop, make these two changes.
+
+1. In `[stepper_x]`, set `endstop_pin` to `^PF4` and remove `homing_retract_dist: 0`.
+2. In `[tmc2262 stepper_x]`, remove `diag1_pin` and `driver_SGT`.
+
+### Checks Before Homing
+
+Move the carriage to the middle of its travel, power on the printer and restart Klipper. Use the console to check SPI communication and motor direction in that order.
+
+1. Read the driver registers. If the read fails, power off the printer and check the SPI jumpers and pin assignments. Resolve the issue before continuing.
+
+    ```gcode
+    DUMP_TMC STEPPER=stepper_x
+    ```
+
+2. Check the motor direction. This command moves only `stepper_x` back and forth 10 times. On a machine with a dedicated X-axis motor, the carriage should move about 1 mm in the positive X direction and then return to its starting position. On a CoreXY machine, the carriage may move diagonally. If you confirm that the motor runs in reverse, add or remove `!` before the pin name in `dir_pin`. Save the configuration, restart Klipper and check again.
+
+    ```gcode
+    STEPPER_BUZZ STEPPER=stepper_x
+    ```
+
+If you use a mechanical endstop, run `QUERY_ENDSTOPS` with the switch released and again with it pressed. The X axis should report `open` when released and `TRIGGERED` when pressed. If the readings are reversed, change the pin to `^!PF4`, restart Klipper and check again. Once the readings are correct, you can home the axis and skip sensorless homing calibration.
+
+### Tuning Sensorless Homing
+
+`driver_SGT` ranges from -64 to 63. Lower values increase sensitivity. The value `3` is only an example. Tune it for your motor's run current and homing speed.
+
+1. Position the carriage near the middle of its travel and run the following command to temporarily set the highest sensitivity.
+
+    ```gcode
+    SET_TMC_FIELD STEPPER=stepper_x FIELD=sgt VALUE=-64
+    ```
+
+2. Run `G28 X0`. The carriage should stay still or stop almost immediately. If it keeps moving, issue `M112` immediately for an emergency stop. Power off the printer and check the DIAG jumper and pin assignments.
+3. Gradually increase `VALUE` and rerun `SET_TMC_FIELD` to reduce sensitivity. Wait a few seconds between tests and return the carriage to the middle of its travel before running `G28 X0` again. If the carriage fails to stop at the end of travel, issue `M112` immediately for an emergency stop.
+4. Find a value that reliably homes the axis with a single light touch at the end of travel. Set `driver_SGT` to that value in `printer.cfg`, save the file and restart Klipper.
+
+### Enabling StealthChop+
+
+The example uses SpreadCycle with `stealthchop_threshold: 0`. Set the threshold to `999999` to enable StealthChop+ during normal operation. StealthChop+ requires interpolation or 256 microsteps. During sensorless homing, the driver providing the virtual endstop automatically switches to SpreadCycle and uses StallGuard2 to detect stalls. It restores the previous settings after homing.

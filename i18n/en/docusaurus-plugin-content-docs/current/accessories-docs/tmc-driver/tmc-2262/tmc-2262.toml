@@ -1,0 +1,890 @@
+[metadata]
+
+[[block]]
+key = "e7aa311eb339c721"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: BIGTREETECH TMC2262 V1.0 步进电机驱动模块的规格与 SPI 安装接线指南
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: Specifications, installation and SPI wiring for the BIGTREETECH TMC2262 V1.0 stepper motor driver module
+---
+'''
+
+[[block]]
+key = "b9155137be3fe9c9"
+type = "heading"
+origin = '''
+# TMC2262
+'''
+translate = '''
+# TMC2262
+'''
+
+[[block]]
+key = "979a36e4181860f4"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{979a36e4181860f4-3baa40331413a179}}
+
+{{979a36e4181860f4-9c3aaedc83e362c7}}
+
+{{979a36e4181860f4-c4fd093d1ff5bd6d}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{979a36e4181860f4-3baa40331413a179}}
+
+{{979a36e4181860f4-9c3aaedc83e362c7}}
+
+{{979a36e4181860f4-c4fd093d1ff5bd6d}}
+
+</div>
+'''
+
+[[block]]
+key = "979a36e4181860f4-3baa40331413a179"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/tmc-2262-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-title.webp').default}
+    alt=""
+    width="35%"
+    class="right-image"
+/>
+'''
+
+[[block]]
+key = "979a36e4181860f4-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "979a36e4181860f4-c4fd093d1ff5bd6d"
+type = "paragraph"
+origin = '''
+BIGTREETECH TMC2262 V1.0 是一款支持高电压和大电流的步进电机驱动模块。它能提高高速打印时的运动平稳性和精度，同时降低噪声和能耗。
+'''
+translate = '''
+The BIGTREETECH TMC2262 V1.0 is a high-voltage, high-current stepper motor driver module. It improves motion smoothness and precision during high-speed printing while reducing noise and power consumption.
+'''
+
+[[block]]
+key = "f463c10c919b31af"
+type = "heading"
+origin = '''
+## 产品规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "912d80d4f794aaed"
+type = "table"
+origin = '''
+| 参数 | TMC2262 V1.0 |
+| --- | --- |
+| 电机供电电压（VM） | 4.5–60 V DC |
+| 最大驱动电流（RMS） | 3 A（受 2.54 mm 单排针载流能力限制） |
+| 导通电阻 RDS(on)（HS + LS，典型值） | 80 m$\Omega$ |
+| 最大细分 | 256 |
+| StealthChop | StealthChop+ |
+| SpreadCycle | 支持 |
+| StallGuard | StallGuard2 / StallGuard+ |
+| CoolStep | CoolStep+ |
+| μDcStep | 支持 |
+| 共振抑制 | 支持 |
+| TriCoder | 支持 |
+| 通信接口 | SPI |
+'''
+translate = '''
+| Parameter | TMC2262 V1.0 |
+| --- | --- |
+| Motor supply voltage (VM) | 4.5–60 V DC |
+| Maximum drive current (RMS) | 3 A (limited by the 2.54 mm single-row pin header) |
+| On-resistance RDS(on) (HS + LS, typical) | 80 m$\Omega$ |
+| Maximum microsteps per full step | 256 |
+| StealthChop | StealthChop+ |
+| SpreadCycle | Supported |
+| StallGuard | StallGuard2 / StallGuard+ |
+| CoolStep | CoolStep+ |
+| μDcStep | Supported |
+| Resonance damping | Supported |
+| TriCoder | Supported |
+| Communication interface | SPI |
+'''
+
+[[block]]
+key = "e97da7fc97ac9c51"
+type = "paragraph"
+origin = '''
+可用功能取决于固件支持情况。
+'''
+translate = '''
+Feature availability depends on firmware support.
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "0802a87c9a132d8d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/tmc-2262-pinout.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-pinout.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## Dimensions
+'''
+
+[[block]]
+key = "4042fd5cfb8dd035"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/tmc-2262-size.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/accessories-docs/tmc-driver/tmc-2262/img/tmc-2262-size.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+
+[[block]]
+key = "9ba2459e606010d9"
+type = "heading"
+origin = '''
+## 安装与 SPI 接线
+'''
+translate = '''
+## Installation and SPI Wiring
+'''
+
+[[block]]
+key = "5f448d2fea38ef1b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{5f448d2fea38ef1b-5973fbbf1dd08563}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{5f448d2fea38ef1b-5973fbbf1dd08563}}
+
+:::
+'''
+
+[[block]]
+key = "5f448d2fea38ef1b-5973fbbf1dd08563"
+type = "paragraph"
+origin = '''
+插拔驱动模块或电机线前，请先断开主电源和 USB 供电。调整跳线帽时也要保持断电。电机供电电压须同时符合主板和驱动模块的要求。
+'''
+translate = '''
+Disconnect the main power supply and USB power before inserting or removing the driver module, connecting or disconnecting motor cables, or adjusting jumpers. The motor supply voltage must be within the limits of both the mainboard and the driver module.
+'''
+
+[[block]]
+key = "07a41811d569842b"
+type = "list"
+composite = true
+origin = '''
+{{07a41811d569842b-a5cc379290b6cc4e}}
+{{07a41811d569842b-f0932673433dae6d}}
+
+{{07a41811d569842b-f4dca95f6f0848e8}}
+{{07a41811d569842b-1fc382bb9637b31a}}
+'''
+translate = '''
+{{07a41811d569842b-a5cc379290b6cc4e}}
+{{07a41811d569842b-f0932673433dae6d}}
+
+{{07a41811d569842b-f4dca95f6f0848e8}}
+{{07a41811d569842b-1fc382bb9637b31a}}
+'''
+
+[[block]]
+key = "07a41811d569842b-a5cc379290b6cc4e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{07a41811d569842b-a5cc379290b6cc4e-64b046ee6fd519f7}}
+'''
+translate = '''
+1. {{07a41811d569842b-a5cc379290b6cc4e-64b046ee6fd519f7}}
+'''
+
+[[block]]
+key = "07a41811d569842b-a5cc379290b6cc4e-64b046ee6fd519f7"
+type = "paragraph"
+origin = '''
+确认主板上的驱动插座支持 SPI。按主板接线图将该插座设为 SPI 模式。若使用跳线帽，请按对应板型和版本设置。
+'''
+translate = '''
+Check that the driver socket on the mainboard supports SPI. Follow the wiring diagram for your mainboard model and revision to set the socket to SPI mode and position the jumpers, if required.
+'''
+
+[[block]]
+key = "07a41811d569842b-f0932673433dae6d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{07a41811d569842b-f0932673433dae6d-dbda7d2f3c8813bb}}
+
+    {{07a41811d569842b-f0932673433dae6d-2a9779098b68ef3f}}
+'''
+translate = '''
+2. {{07a41811d569842b-f0932673433dae6d-dbda7d2f3c8813bb}}
+
+    {{07a41811d569842b-f0932673433dae6d-2a9779098b68ef3f}}
+'''
+
+[[block]]
+key = "07a41811d569842b-f0932673433dae6d-dbda7d2f3c8813bb"
+type = "paragraph"
+origin = '''
+请根据主板接线图，核对所用驱动插座的 SPI 信号和片选引脚。
+'''
+translate = '''
+Use the mainboard wiring diagram to verify the SPI signals and chip select pin for the driver socket you are using.
+'''
+
+[[block]]
+key = "07a41811d569842b-f0932673433dae6d-2a9779098b68ef3f"
+type = "table"
+origin = '''
+| 主板 SPI 信号 | 模块丝印 | 用途 |
+| --- | --- | --- |
+| MOSI | DI | 主板向驱动发送数据 |
+| MISO | DO | 主板从驱动读取数据 |
+| SCK | CK | SPI 时钟，勿接到 `CLK` |
+| CS | CS | 选择对应的驱动 |
+'''
+translate = '''
+| Board pin | Module label | Function |
+| --- | --- | --- |
+| MOSI | DI | Data to the driver |
+| MISO | DO | Data from the driver |
+| SCK | CK | SPI clock. Do not connect it to `CLK`. |
+| CS | CS | Selects the driver |
+'''
+
+[[block]]
+key = "07a41811d569842b-f4dca95f6f0848e8"
+type = "listItem"
+composite = true
+origin = '''
+3. {{07a41811d569842b-f4dca95f6f0848e8-96c1f597e58c159a}}
+'''
+translate = '''
+3. {{07a41811d569842b-f4dca95f6f0848e8-96c1f597e58c159a}}
+'''
+
+[[block]]
+key = "07a41811d569842b-f4dca95f6f0848e8-96c1f597e58c159a"
+type = "paragraph"
+origin = '''
+将模块的 `EN` 与插座的 `EN` 对齐，确认模块的 `VS` 对应插座的电机电源 `VM`，`GND` 对应地线，再插入模块。反插可能损坏模块和主板。
+'''
+translate = '''
+Align `EN` on the module with `EN` on the socket. Check that `VS` lines up with the motor supply pin `VM` and that `GND` lines up with ground before inserting the module. Reversing the module can damage both the module and the mainboard.
+'''
+
+[[block]]
+key = "07a41811d569842b-1fc382bb9637b31a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{07a41811d569842b-1fc382bb9637b31a-01500ea22cddc0ff}}
+'''
+translate = '''
+4. {{07a41811d569842b-1fc382bb9637b31a-01500ea22cddc0ff}}
+'''
+
+[[block]]
+key = "07a41811d569842b-1fc382bb9637b31a-01500ea22cddc0ff"
+type = "paragraph"
+origin = '''
+确认散热片未接触排针，并保持通风。根据电机额定电流和散热条件设置驱动电流，电流有效值不得超过 3 A。
+'''
+translate = '''
+Make sure the heatsink does not touch the header pins and has adequate airflow. Set the drive current according to the motor's rated current and the available cooling. Do not exceed 3 A RMS.
+'''
+
+[[block]]
+key = "9b5086d0614d058d"
+type = "heading"
+origin = '''
+## Klipper SPI 配置
+'''
+translate = '''
+## Klipper SPI Configuration
+'''
+
+[[block]]
+key = "160d63fd87ad0d87"
+type = "paragraph"
+origin = '''
+Klipper 主线暂未支持 TMC2262。以下示例使用 [bigtreetech/klipper 的 tmc-stealthchop-plus 分支](https://github.com/bigtreetech/klipper/tree/tmc-stealthchop-plus)，以 Manta M8P V2.0 的 MOTOR1 插座驱动 X 轴。
+'''
+translate = '''
+Upstream Klipper does not yet support the TMC2262. This example uses the [tmc-stealthchop-plus branch of bigtreetech/klipper](https://github.com/bigtreetech/klipper/tree/tmc-stealthchop-plus) with the X-axis driver in the MOTOR1 socket on a Manta M8P V2.0.
+'''
+
+[[block]]
+key = "b01a643b294c26b9"
+type = "paragraph"
+origin = '''
+请按实际接线核对引脚，根据电机额定电流设置 `run_current`，并按机械结构调整 `rotation_distance` 和行程。
+'''
+translate = '''
+Check the pin assignments against your wiring. Set `run_current` according to the motor's rated current and adjust `rotation_distance` and the travel limits to match your machine.
+'''
+
+[[block]]
+key = "c4471612f6fd8c0d"
+type = "heading"
+origin = '''
+### 选择限位方式
+'''
+translate = '''
+### Choosing an Endstop
+'''
+
+[[block]]
+key = "f18a14203cb39122"
+type = "paragraph"
+origin = '''
+断电后，按所选方式接线。
+'''
+translate = '''
+Power off the printer before connecting the hardware for your chosen homing method.
+'''
+
+[[block]]
+key = "fc7316e548573dec"
+type = "list"
+composite = true
+origin = '''
+{{fc7316e548573dec-2223cb456e505270}}
+{{fc7316e548573dec-9c476f271cb212b3}}
+'''
+translate = '''
+{{fc7316e548573dec-2223cb456e505270}}
+{{fc7316e548573dec-9c476f271cb212b3}}
+'''
+
+[[block]]
+key = "fc7316e548573dec-2223cb456e505270"
+type = "listItem"
+composite = true
+origin = '''
+- {{fc7316e548573dec-2223cb456e505270-368daae4437e473b}}
+'''
+translate = '''
+- {{fc7316e548573dec-2223cb456e505270-368daae4437e473b}}
+'''
+
+[[block]]
+key = "fc7316e548573dec-2223cb456e505270-368daae4437e473b"
+type = "paragraph"
+origin = '''
+**无感归零**：拔下 X 轴机械限位开关的接线，短接 MOTOR1 的 DIAG 跳线。此时模块的 `DIAG1` 已接至 `PF4`。Manta M8P V2.0 板载 10 k$\Omega$ 上拉电阻，无需另装。使用其他主板时，请确认 DIAG 信号线上有外部上拉电阻。
+'''
+translate = '''
+**Sensorless homing** — Disconnect the X-axis mechanical endstop and install the MOTOR1 DIAG jumper. This connects `DIAG1` on the module to `PF4`. The Manta M8P V2.0 has a built-in 10 k$\Omega$ pull-up resistor, so no additional resistor is needed. On other boards, check that the DIAG signal line has an external pull-up resistor.
+'''
+
+[[block]]
+key = "fc7316e548573dec-9c476f271cb212b3"
+type = "listItem"
+composite = true
+origin = '''
+- {{fc7316e548573dec-9c476f271cb212b3-076d6cef234aa814}}
+'''
+translate = '''
+- {{fc7316e548573dec-9c476f271cb212b3-076d6cef234aa814}}
+'''
+
+[[block]]
+key = "fc7316e548573dec-9c476f271cb212b3-076d6cef234aa814"
+type = "paragraph"
+origin = '''
+**机械限位**：移除 MOTOR1 的 DIAG 跳线，将 X 轴机械限位开关接至 M1-STOP。
+'''
+translate = '''
+**Mechanical endstop** — Remove the MOTOR1 DIAG jumper and connect the X-axis mechanical endstop to M1-STOP.
+'''
+
+[[block]]
+key = "c0462a6b46b458b3"
+type = "paragraph"
+origin = '''
+以下示例使用无感归零。使用机械限位开关时，请按代码块下方的说明修改配置。
+'''
+translate = '''
+The following example uses sensorless homing. For a mechanical endstop, apply the changes listed below the code block.
+'''
+
+[[block]]
+key = "56a9f2fcb33078f5"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[stepper_x]
+step_pin: PE6
+dir_pin: !PE5
+enable_pin: !PC14
+microsteps: 256
+rotation_distance: 40
+endstop_pin: tmc2262_stepper_x:virtual_endstop
+homing_retract_dist: 0
+position_endstop: 0
+position_max: 235
+homing_speed: 50
+
+[tmc2262 stepper_x]
+cs_pin: PC13
+run_current: 0.650
+stealthchop_threshold: 0
+spi_software_mosi_pin: PG6
+spi_software_miso_pin: PG7
+spi_software_sclk_pin: PG8
+diag1_pin: ^!PF4
+driver_SGT: 3
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[stepper_x]
+step_pin: PE6
+dir_pin: !PE5
+enable_pin: !PC14
+microsteps: 256
+rotation_distance: 40
+endstop_pin: tmc2262_stepper_x:virtual_endstop
+homing_retract_dist: 0
+position_endstop: 0
+position_max: 235
+homing_speed: 50
+
+[tmc2262 stepper_x]
+cs_pin: PC13
+run_current: 0.650
+stealthchop_threshold: 0
+spi_software_mosi_pin: PG6
+spi_software_miso_pin: PG7
+spi_software_sclk_pin: PG8
+diag1_pin: ^!PF4
+driver_SGT: 3
+```
+'''
+
+[[block]]
+key = "c4165ae80ccbfe11"
+type = "paragraph"
+origin = '''
+使用机械限位开关时，修改以下两处。
+'''
+translate = '''
+For a mechanical endstop, make these two changes.
+'''
+
+[[block]]
+key = "6a7801a454dec8ce"
+type = "list"
+composite = true
+origin = '''
+{{6a7801a454dec8ce-d2aac886b4d417e1}}
+{{6a7801a454dec8ce-958dabc2d1c63616}}
+'''
+translate = '''
+{{6a7801a454dec8ce-d2aac886b4d417e1}}
+{{6a7801a454dec8ce-958dabc2d1c63616}}
+'''
+
+[[block]]
+key = "6a7801a454dec8ce-d2aac886b4d417e1"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6a7801a454dec8ce-d2aac886b4d417e1-07f892a7cdc3e32c}}
+'''
+translate = '''
+1. {{6a7801a454dec8ce-d2aac886b4d417e1-07f892a7cdc3e32c}}
+'''
+
+[[block]]
+key = "6a7801a454dec8ce-d2aac886b4d417e1-07f892a7cdc3e32c"
+type = "paragraph"
+origin = '''
+在 `[stepper_x]` 中，将 `endstop_pin` 改为 `^PF4`，删除 `homing_retract_dist: 0`。
+'''
+translate = '''
+In `[stepper_x]`, set `endstop_pin` to `^PF4` and remove `homing_retract_dist: 0`.
+'''
+
+[[block]]
+key = "6a7801a454dec8ce-958dabc2d1c63616"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6a7801a454dec8ce-958dabc2d1c63616-3341b0063f555c2b}}
+'''
+translate = '''
+2. {{6a7801a454dec8ce-958dabc2d1c63616-3341b0063f555c2b}}
+'''
+
+[[block]]
+key = "6a7801a454dec8ce-958dabc2d1c63616-3341b0063f555c2b"
+type = "paragraph"
+origin = '''
+在 `[tmc2262 stepper_x]` 中，删除 `diag1_pin` 和 `driver_SGT`。
+'''
+translate = '''
+In `[tmc2262 stepper_x]`, remove `diag1_pin` and `driver_SGT`.
+'''
+
+[[block]]
+key = "8553c2a3b5d6fc3e"
+type = "heading"
+origin = '''
+### 归零前检查
+'''
+translate = '''
+### Checks Before Homing
+'''
+
+[[block]]
+key = "3dd15f18a83e2992"
+type = "paragraph"
+origin = '''
+将滑块移到行程中间，通电并重启 Klipper。在控制台依次检查 SPI 通信和电机方向。
+'''
+translate = '''
+Move the carriage to the middle of its travel, power on the printer and restart Klipper. Use the console to check SPI communication and motor direction in that order.
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc"
+type = "list"
+composite = true
+origin = '''
+{{7fb4681ee89d87fc-ba115b0f5ec56916}}
+
+{{7fb4681ee89d87fc-87d2b9137bb9095a}}
+'''
+translate = '''
+{{7fb4681ee89d87fc-ba115b0f5ec56916}}
+
+{{7fb4681ee89d87fc-87d2b9137bb9095a}}
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-ba115b0f5ec56916"
+type = "listItem"
+composite = true
+origin = '''
+1. {{7fb4681ee89d87fc-ba115b0f5ec56916-febb799c3ed890aa}}
+
+    {{7fb4681ee89d87fc-ba115b0f5ec56916-38a4b3f6afda55cc}}
+'''
+translate = '''
+1. {{7fb4681ee89d87fc-ba115b0f5ec56916-febb799c3ed890aa}}
+
+    {{7fb4681ee89d87fc-ba115b0f5ec56916-38a4b3f6afda55cc}}
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-ba115b0f5ec56916-febb799c3ed890aa"
+type = "paragraph"
+origin = '''
+读取驱动寄存器。若读取失败，请断电检查 SPI 跳线和引脚配置，排除故障后再继续。
+'''
+translate = '''
+Read the driver registers. If the read fails, power off the printer and check the SPI jumpers and pin assignments. Resolve the issue before continuing.
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-ba115b0f5ec56916-38a4b3f6afda55cc"
+type = "code"
+origin = '''
+```gcode
+DUMP_TMC STEPPER=stepper_x
+```
+'''
+translate = '''
+```gcode
+DUMP_TMC STEPPER=stepper_x
+```
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-87d2b9137bb9095a"
+type = "listItem"
+composite = true
+origin = '''
+2. {{7fb4681ee89d87fc-87d2b9137bb9095a-4a2903e6aa6fc264}}
+
+    {{7fb4681ee89d87fc-87d2b9137bb9095a-3402d6c1b3725233}}
+'''
+translate = '''
+2. {{7fb4681ee89d87fc-87d2b9137bb9095a-4a2903e6aa6fc264}}
+
+    {{7fb4681ee89d87fc-87d2b9137bb9095a-3402d6c1b3725233}}
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-87d2b9137bb9095a-4a2903e6aa6fc264"
+type = "paragraph"
+origin = '''
+检查电机方向。该命令仅驱动 `stepper_x` 往复运动 10 次。若 X 轴由单独的电机驱动，滑块应先向 X 轴正方向移动约 1 mm，再返回原位。CoreXY 结构的滑块可能斜向移动。若确认电机方向相反，在 `dir_pin` 的引脚名前添加或移除 `!`，保存并重启 Klipper 后重新检查。
+'''
+translate = '''
+Check the motor direction. This command moves only `stepper_x` back and forth 10 times. On a machine with a dedicated X-axis motor, the carriage should move about 1 mm in the positive X direction and then return to its starting position. On a CoreXY machine, the carriage may move diagonally. If you confirm that the motor runs in reverse, add or remove `!` before the pin name in `dir_pin`. Save the configuration, restart Klipper and check again.
+'''
+
+[[block]]
+key = "7fb4681ee89d87fc-87d2b9137bb9095a-3402d6c1b3725233"
+type = "code"
+origin = '''
+```gcode
+STEPPER_BUZZ STEPPER=stepper_x
+```
+'''
+translate = '''
+```gcode
+STEPPER_BUZZ STEPPER=stepper_x
+```
+'''
+
+[[block]]
+key = "061f5af292fb0379"
+type = "paragraph"
+origin = '''
+使用机械限位开关时，分别在开关松开和按下时执行 `QUERY_ENDSTOPS`，确认 X 轴依次显示 `open` 和 `TRIGGERED`。若结果相反，将引脚改为 `^!PF4`，重启 Klipper 后重新检查。确认状态正确后即可归零，无需调试无感归零。
+'''
+translate = '''
+If you use a mechanical endstop, run `QUERY_ENDSTOPS` with the switch released and again with it pressed. The X axis should report `open` when released and `TRIGGERED` when pressed. If the readings are reversed, change the pin to `^!PF4`, restart Klipper and check again. Once the readings are correct, you can home the axis and skip sensorless homing calibration.
+'''
+
+[[block]]
+key = "a0c025e22cc40b61"
+type = "heading"
+origin = '''
+### 调试无感归零
+'''
+translate = '''
+### Tuning Sensorless Homing
+'''
+
+[[block]]
+key = "79dc6ca041355c97"
+type = "paragraph"
+origin = '''
+`driver_SGT` 的范围为 -64 到 63，值越小越灵敏。示例中的 `3` 仅供参考，请根据电机运行电流和归零速度调试。
+'''
+translate = '''
+`driver_SGT` ranges from -64 to 63. Lower values increase sensitivity. The value `3` is only an example. Tune it for your motor's run current and homing speed.
+'''
+
+[[block]]
+key = "6adc65e4b2d05877"
+type = "list"
+composite = true
+origin = '''
+{{6adc65e4b2d05877-353c79e72721def0}}
+
+{{6adc65e4b2d05877-7893a40ccfe63bca}}
+{{6adc65e4b2d05877-d34b781cc1e58028}}
+{{6adc65e4b2d05877-953b6e4d3bb39b88}}
+'''
+translate = '''
+{{6adc65e4b2d05877-353c79e72721def0}}
+
+{{6adc65e4b2d05877-7893a40ccfe63bca}}
+{{6adc65e4b2d05877-d34b781cc1e58028}}
+{{6adc65e4b2d05877-953b6e4d3bb39b88}}
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-353c79e72721def0"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6adc65e4b2d05877-353c79e72721def0-d7563e0a45e69ca1}}
+
+    {{6adc65e4b2d05877-353c79e72721def0-2bef97967ffc8e07}}
+'''
+translate = '''
+1. {{6adc65e4b2d05877-353c79e72721def0-d7563e0a45e69ca1}}
+
+    {{6adc65e4b2d05877-353c79e72721def0-2bef97967ffc8e07}}
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-353c79e72721def0-d7563e0a45e69ca1"
+type = "paragraph"
+origin = '''
+将滑块置于行程中间，执行以下命令，临时将灵敏度调至最高。
+'''
+translate = '''
+Position the carriage near the middle of its travel and run the following command to temporarily set the highest sensitivity.
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-353c79e72721def0-2bef97967ffc8e07"
+type = "code"
+origin = '''
+```gcode
+SET_TMC_FIELD STEPPER=stepper_x FIELD=sgt VALUE=-64
+```
+'''
+translate = '''
+```gcode
+SET_TMC_FIELD STEPPER=stepper_x FIELD=sgt VALUE=-64
+```
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-7893a40ccfe63bca"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6adc65e4b2d05877-7893a40ccfe63bca-8f3eb886211a3944}}
+'''
+translate = '''
+2. {{6adc65e4b2d05877-7893a40ccfe63bca-8f3eb886211a3944}}
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-7893a40ccfe63bca-8f3eb886211a3944"
+type = "paragraph"
+origin = '''
+执行 `G28 X0`。滑块应不动或迅速停止。若持续移动，请立即执行 `M112` 急停，断电检查 DIAG 跳线和引脚配置。
+'''
+translate = '''
+Run `G28 X0`. The carriage should stay still or stop almost immediately. If it keeps moving, issue `M112` immediately for an emergency stop. Power off the printer and check the DIAG jumper and pin assignments.
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-d34b781cc1e58028"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6adc65e4b2d05877-d34b781cc1e58028-c6d5029caaaeb000}}
+'''
+translate = '''
+3. {{6adc65e4b2d05877-d34b781cc1e58028-c6d5029caaaeb000}}
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-d34b781cc1e58028-c6d5029caaaeb000"
+type = "paragraph"
+origin = '''
+逐步增大 `VALUE`，重新执行 `SET_TMC_FIELD` 以降低灵敏度。每次测试间隔几秒，将滑块移回行程中间后再执行 `G28 X0`。若滑块到达行程末端仍未停止，请立即执行 `M112` 急停。
+'''
+translate = '''
+Gradually increase `VALUE` and rerun `SET_TMC_FIELD` to reduce sensitivity. Wait a few seconds between tests and return the carriage to the middle of its travel before running `G28 X0` again. If the carriage fails to stop at the end of travel, issue `M112` immediately for an emergency stop.
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-953b6e4d3bb39b88"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6adc65e4b2d05877-953b6e4d3bb39b88-e2b9d7a6b3929c19}}
+'''
+translate = '''
+4. {{6adc65e4b2d05877-953b6e4d3bb39b88-e2b9d7a6b3929c19}}
+'''
+
+[[block]]
+key = "6adc65e4b2d05877-953b6e4d3bb39b88-e2b9d7a6b3929c19"
+type = "paragraph"
+origin = '''
+找到能稳定归零且只轻触一次行程末端的值，将其写入 `printer.cfg` 中的 `driver_SGT`，保存并重启 Klipper。
+'''
+translate = '''
+Find a value that reliably homes the axis with a single light touch at the end of travel. Set `driver_SGT` to that value in `printer.cfg`, save the file and restart Klipper.
+'''
+
+[[block]]
+key = "8a03ca4b8c942048"
+type = "heading"
+origin = '''
+### 启用 StealthChop+
+'''
+translate = '''
+### Enabling StealthChop+
+'''
+
+[[block]]
+key = "5b977e7580f3572c"
+type = "paragraph"
+origin = '''
+示例中的 `stealthchop_threshold: 0` 使用 SpreadCycle。将该值改为 `999999` 即可在正常运行时启用 StealthChop+。启用时需开启插值或使用 256 细分。无感归零时，提供虚拟限位信号的驱动会自动切换到 SpreadCycle，使用 StallGuard2 检测堵转，归零后恢复原设置。
+'''
+translate = '''
+The example uses SpreadCycle with `stealthchop_threshold: 0`. Set the threshold to `999999` to enable StealthChop+ during normal operation. StealthChop+ requires interpolation or 256 microsteps. During sensorless homing, the driver providing the virtual endstop automatically switches to SpreadCycle and uses StallGuard2 to detect stalls. It restores the previous settings after homing.
+'''
