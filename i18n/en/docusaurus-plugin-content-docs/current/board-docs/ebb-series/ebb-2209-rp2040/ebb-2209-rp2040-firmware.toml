@@ -168,7 +168,7 @@ The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor
 '''
 
 [[block]]
-key = "2bdd348900d4cf44"
+key = "55128839abf98374"
 type = "code"
 origin = '''
 ```klipper_cfg
@@ -190,6 +190,7 @@ enable_pin: !EBBCan:gpio17
 heater_pin: EBBCan:gpio7
 sensor_type: EPCOS 100K B57560G104F
 sensor_pin: EBBCan:gpio27
+pullup_resistor: 4700
 
 [fan]
 pin: EBBCan:gpio13
@@ -224,6 +225,7 @@ enable_pin: !EBBCan:gpio17
 heater_pin: EBBCan:gpio7
 sensor_type: EPCOS 100K B57560G104F
 sensor_pin: EBBCan:gpio27
+pullup_resistor: 4700
 
 [fan]
 pin: EBBCan:gpio13
@@ -260,13 +262,13 @@ translate = '''
 '''
 
 [[block]]
-key = "36f8d6a8d35d516e"
+key = "acfdb4ef22c68d7b"
 type = "paragraph"
 origin = '''
-直接接到 TH0 时，使用 `gpio27` 和匹配的 `sensor_type`。接入 PT1000 时使用 `sensor_type: PT1000`，不要沿用 SB2209 USB 的引脚或上拉电阻配置。
+直接接到 TH0 时，使用 `gpio27` 和 `pullup_resistor: 4700`，不要沿用 SB2209 USB 的引脚或上拉电阻配置。按实际传感器型号设置 `sensor_type`。接入 PT1000 时使用 `sensor_type: PT1000`。
 '''
 translate = '''
-For TH0, use `gpio27` with the appropriate `sensor_type`. For a PT1000 use `sensor_type: PT1000`. Do not copy the SB2209 USB pin or pull-up settings.
+For a direct connection to TH0, use `gpio27` and `pullup_resistor: 4700`. Do not reuse the SB2209 USB pin or pull-up settings. Set `sensor_type` to match your sensor. For a PT1000, use `sensor_type: PT1000`.
 '''
 
 [[block]]

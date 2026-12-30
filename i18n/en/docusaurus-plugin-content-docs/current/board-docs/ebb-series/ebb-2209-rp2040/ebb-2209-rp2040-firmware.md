@@ -46,6 +46,7 @@ enable_pin: !EBBCan:gpio17
 heater_pin: EBBCan:gpio7
 sensor_type: EPCOS 100K B57560G104F
 sensor_pin: EBBCan:gpio27
+pullup_resistor: 4700
 
 [fan]
 pin: EBBCan:gpio13
@@ -64,7 +65,7 @@ run_current: 0.650
 
 ### Temperature sensor
 
-For TH0, use `gpio27` with the appropriate `sensor_type`. For a PT1000 use `sensor_type: PT1000`. Do not copy the SB2209 USB pin or pull-up settings.
+For a direct connection to TH0, use `gpio27` and `pullup_resistor: 4700`. Do not reuse the SB2209 USB pin or pull-up settings. Set `sensor_type` to match your sensor. For a PT1000, use `sensor_type: PT1000`.
 
 For MAX31865, remove the TH0 `sensor_type`, `sensor_pin` and `pullup_resistor` settings. Use the following parameters in `[extruder]` for a two-wire PT100. For other probes, change all three `rtd_` settings according to the [switch table](./ebb-2209-rp2040-hardware.md#max31865).
 

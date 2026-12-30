@@ -733,6 +733,115 @@ max_temp: 250
 '''
 
 [[block]]
+key = "3534b2ea30944a93"
+type = "heading"
+origin = '''
+#### MAX31865
+'''
+translate = '''
+#### MAX31865
+'''
+
+[[block]]
+key = "8d96750f8eefc356"
+type = "paragraph"
+origin = '''
+使用板载 MAX31865 时，先断电，按[拨码表](./octopus-pro-hardware.md#max-31865)设置开关并接好探头。在 `[extruder]` 中用以下配置替换原有的 `sensor_type` 和 `sensor_pin`。若已设置 `pullup_resistor`，请删除该项。保留对应板号的 `heater_pin`。
+'''
+translate = '''
+To use the onboard MAX31865, power off the printer, set the switches according to the [switch table](./octopus-pro-hardware.md#max-31865) and connect the probe. In `[extruder]`, replace `sensor_type` and `sensor_pin` with the settings below. Remove `pullup_resistor` if present. Keep the `heater_pin` for your board revision.
+'''
+
+[[block]]
+key = "6e62ed63b6f2b815"
+type = "paragraph"
+origin = '''
+以下示例适用于两线 PT100。
+'''
+translate = '''
+This example uses a two-wire PT100.
+'''
+
+[[block]]
+key = "e95cd3908191d79f"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PF8
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PF8
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+'''
+
+[[block]]
+key = "f1d239a4c805ca97"
+type = "list"
+composite = true
+origin = '''
+{{f1d239a4c805ca97-a208af01d51e00e6}}
+{{f1d239a4c805ca97-f241f6a8e594cfcd}}
+'''
+translate = '''
+{{f1d239a4c805ca97-a208af01d51e00e6}}
+{{f1d239a4c805ca97-f241f6a8e594cfcd}}
+'''
+
+[[block]]
+key = "f1d239a4c805ca97-a208af01d51e00e6"
+type = "listItem"
+composite = true
+origin = '''
+- {{f1d239a4c805ca97-a208af01d51e00e6-3c2e729f1dd551d9}}
+'''
+translate = '''
+- {{f1d239a4c805ca97-a208af01d51e00e6-3c2e729f1dd551d9}}
+'''
+
+[[block]]
+key = "f1d239a4c805ca97-a208af01d51e00e6-3c2e729f1dd551d9"
+type = "paragraph"
+origin = '''
+使用 PT1000 时，将 `rtd_nominal_r` 改为 `1000`，将 `rtd_reference_r` 改为 `4300`。
+'''
+translate = '''
+For a PT1000, set `rtd_nominal_r` to `1000` and `rtd_reference_r` to `4300`.
+'''
+
+[[block]]
+key = "f1d239a4c805ca97-f241f6a8e594cfcd"
+type = "listItem"
+composite = true
+origin = '''
+- {{f1d239a4c805ca97-f241f6a8e594cfcd-6dc575fdbaaab1c2}}
+'''
+translate = '''
+- {{f1d239a4c805ca97-f241f6a8e594cfcd-6dc575fdbaaab1c2}}
+'''
+
+[[block]]
+key = "f1d239a4c805ca97-f241f6a8e594cfcd-6dc575fdbaaab1c2"
+type = "paragraph"
+origin = '''
+使用四线 PT100 或 PT1000 时，将 `rtd_num_of_wires` 改为 `4`。
+'''
+translate = '''
+For a four-wire PT100 or PT1000, set `rtd_num_of_wires` to `4`.
+'''
+
+[[block]]
 key = "c9d087c964d60b54"
 type = "heading"
 origin = '''

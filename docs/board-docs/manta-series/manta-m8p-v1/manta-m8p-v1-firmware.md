@@ -354,7 +354,7 @@ ip link show can0
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
@@ -678,7 +678,7 @@ ip link show can0
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 

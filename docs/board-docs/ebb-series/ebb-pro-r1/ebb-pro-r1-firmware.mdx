@@ -21,9 +21,13 @@ import { ConfigFileCard } from "@neko_vecter/component-cards";
 
 示例中的 `min_extrude_temp: 0` 允许冷挤出。不要直接套用示例的温度限制。请保留本机的冷挤出保护，按热端和温度传感器规格核对 `min_temp` 和 `max_temp`。
 
+示例中的 `shutdown_speed: 0` 会在 Klipper 异常停机时停止热端和工具板的散热风扇。为保持散热，建议删除 `[heater_fan hotend_fan]` 和 `[temperature_fan ebbpro]` 中的这项设置，使用默认值 `1.0`。
+
 :::
 
 将 `[mcu ebbpro]` 中的 `canbus_uuid` 替换为工具板的实际 UUID。示例使用 LGX Lite 挤出机和接入 MAX31865 的 PT1000。按实际硬件合并所需配置。
+
+若传感器直接接到 TH0，请在 `[extruder]` 中删除 MAX31865 的三行 `spi_software_*` 设置，将 `sensor_type` 改为实际传感器型号，并设置 `sensor_pin: ebbpro:PB1` 和 `pullup_resistor: 2200`。
 
 <ConfigFileCard
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"

@@ -243,6 +243,24 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
     </TabItem>
 </Tabs>
 
+#### MAX31865
+
+使用板载 MAX31865 时，先断电，按[拨码表](./octopus-pro-hardware.md#max-31865)设置开关并接好探头。在 `[extruder]` 中用以下配置替换原有的 `sensor_type` 和 `sensor_pin`。若已设置 `pullup_resistor`，请删除该项。保留对应板号的 `heater_pin`。
+
+以下示例适用于两线 PT100。
+
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PF8
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+- 使用 PT1000 时，将 `rtd_nominal_r` 改为 `1000`，将 `rtd_reference_r` 改为 `4300`。
+- 使用四线 PT100 或 PT1000 时，将 `rtd_num_of_wires` 改为 `4`。
+
 #### 耗材传感器
 
 ```klipper_cfg title="printer.cfg"

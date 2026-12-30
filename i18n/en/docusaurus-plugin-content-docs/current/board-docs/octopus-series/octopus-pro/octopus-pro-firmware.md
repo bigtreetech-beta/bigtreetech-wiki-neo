@@ -243,6 +243,24 @@ The `[extruder1]` through `[extruder3]` sections list pin assignments only. For 
     </TabItem>
 </Tabs>
 
+#### MAX31865
+
+To use the onboard MAX31865, power off the printer, set the switches according to the [switch table](./octopus-pro-hardware.md#max-31865) and connect the probe. In `[extruder]`, replace `sensor_type` and `sensor_pin` with the settings below. Remove `pullup_resistor` if present. Keep the `heater_pin` for your board revision.
+
+This example uses a two-wire PT100.
+
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PF8
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+- For a PT1000, set `rtd_nominal_r` to `1000` and `rtd_reference_r` to `4300`.
+- For a four-wire PT100 or PT1000, set `rtd_num_of_wires` to `4`.
+
 #### Filament sensors {/* #consumables-sensors */}
 
 ```klipper_cfg title="printer.cfg"
