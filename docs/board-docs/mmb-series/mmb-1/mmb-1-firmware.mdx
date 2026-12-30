@@ -55,7 +55,15 @@ cd ~/katapult
 make menuconfig
 ```
 
-选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PB0/PB1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出，在 DFU 模式下执行：
+选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PB0/PB1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出。
+
+:::warning
+
+整片擦除会删除原固件和引导程序。仅在首次安装时，若板上已有应用程序且没有其他方式进入 Katapult，请先核对目标板，备份固件并确认能恢复，再在 DFU 模式下用 STM32CubeProgrammer 整片擦除。这样写入 Katapult 后，板卡会直接进入引导程序。常规更新无需擦除。
+
+:::
+
+如已打开 STM32CubeProgrammer，请先关闭。确认 MMB 处于 DFU 模式后执行以下命令。
 
 ```bash
 make
@@ -91,24 +99,23 @@ cd ~/klipper
 make flash FLASH_DEVICE=0483:df11
 ```
 
-复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后查询 UUID。
+复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后按下文配置 Klipper。
 
 ### 通过 Katapult 更新
 
-打印机空闲并冷却后停止 Klipper。首次安装 Katapult 后，用下方命令查询 MMB 的 UUID。已有可用配置时，可直接使用其中的 `canbus_uuid`。
+待打印机空闲并冷却后，停止 Klipper。
 
 ```bash
 sudo systemctl stop klipper
-python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 
-:::warning[烧录前确认 MMB 的 UUID]
+已知目标板的 UUID 时跳过查询。更新已有设备时，可直接使用原配置中的 `canbus_uuid`。
 
-如果查询到多个 UUID，请勿按显示顺序选择，以免将固件写入其他设备。
+仅在首次安装且不知道 UUID 时执行以下查询。总线上有多个节点时，查询可能导致设备脱离总线。请先断电，仅保留 CAN 适配器和目标板，确认总线两端各有一个 120 欧姆终端电阻，再上电查询并记录 `Application: Katapult` 对应的 UUID。
 
-首次烧录时，若使用 U2C 等独立 CAN 适配器，可先断电，仅保留适配器和 MMB。确认总线两端各有一个 120 欧姆终端电阻后，重新上电并再次查询。烧录完成后，断电恢复原接线和终端电阻设置。
-
-:::
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 
 将 `YOUR_UUID` 替换为 MMB 的实际 UUID，再执行：
 
@@ -116,9 +123,11 @@ python3 ~/katapult/scripts/flashtool.py -i can0 -q
 python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
 ```
 
+若为查询 UUID 临时改动了接线，烧录成功后请先断电，恢复原接线和终端电阻设置，再重新上电。
+
 ## 配置 Klipper
 
-CAN 用户可在上位机执行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询尚未初始化的节点。已由 Klipper 连接的节点不会列出。
+使用 CAN 时，沿用已记录的 UUID。仅在首次连接且不知道 UUID 时，在打印机空闲且 Klipper 已停止的情况下运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，记录目标板的 UUID。已由 Klipper 连接的节点不会列出。
 
 在 `printer.cfg` 中只添加与连接方式对应的一段配置，替换示例中的设备路径或 UUID。
 

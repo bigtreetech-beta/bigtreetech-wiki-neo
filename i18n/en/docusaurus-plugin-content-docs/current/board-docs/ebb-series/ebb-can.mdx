@@ -23,10 +23,10 @@ Set the following options in `/etc/network/interfaces.d/can0`. On an existing bu
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 
-`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `1024`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
+`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `128`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
 
 In Klipper USB-to-CAN bridge mode, the bridge firmware determines the bus speed.
 
@@ -40,7 +40,7 @@ For a standard USB-to-CAN adapter, look for the `UP` flag and verify `bitrate` a
 
 ## Find the toolboard UUID {/* #uuid */}
 
-For initial setup, power the toolboard and make sure it runs CAN firmware. Add one unidentified node at a time and run this command on the host.
+If you already know the UUID, skip the query. To identify a new toolboard, make sure the printer is idle and the board is powered and running CAN firmware. Add one unidentified node at a time and run this command on the host.
 
 ```bash
 $HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
@@ -53,7 +53,7 @@ Find the `canbus_uuid` for `Application: Klipper`. Replace the example value bel
 canbus_uuid: 11aa22bb33cc
 ```
 
-The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results. Avoid repeated queries during a print.
+The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results.
 
 If `canbus_query.py` reports `Application: CanBoot`, the toolboard is running the bootloader. Katapult's `flashtool.py` reports the same state as `Application: Katapult`. [Flash Klipper](#katapult) before continuing.
 

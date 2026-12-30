@@ -38,10 +38,10 @@ On systems using ifupdown, enter the following settings in `/etc/network/interfa
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 
-Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `1024`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
+Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `128`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
 
 ## Enter USB flashing mode
 
@@ -132,20 +132,29 @@ Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for th
 
     <TabItem value="katapult" label="Update via Katapult">
 
-        Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Stop Klipper, then query devices that have not yet been assigned a node ID.
+        Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Wait until the printer is idle and cool, then stop Klipper.
 
         ```bash
         sudo systemctl stop klipper
+        ```
+
+        Skip the query if you know the target UUID. For updates, use the `canbus_uuid` from your existing configuration.
+
+        Run the following query only for a first installation with an unknown UUID. Querying a bus with multiple nodes can put devices into the bus-off state. Power off and leave only the CAN adapter and target board connected. Check for one 120 ohm termination resistor at each end of the bus, then power on, run the query and record the UUID for `Application: Katapult`.
+
+        ```bash
         python3 ~/katapult/scripts/flashtool.py -i can0 -q
         ```
 
-        Record the target board's UUID after the initial installation. If an existing Klipper node does not appear, check the UUID in its original configuration. Verify the target board and replace `<UUID>` below with its actual UUID before running the command.
+        Replace `<UUID>` with the target board's UUID before running this command.
 
         ```bash
         python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <UUID>
         ```
 
         Wait for flashing and verification to finish. If only Katapult appears, check the firmware bootloader offset and CAN settings.
+
+        If you changed the wiring to look up the UUID, power off after flashing succeeds. Restore the original wiring and termination settings before powering on again.
 
     </TabItem>
 
@@ -154,7 +163,7 @@ Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for th
 ## Configure the printer
 
 1. For CAN, turn off the power, disconnect the USB flashing cable, remove the USB power jumper, and restore normal power. For USB communication, leave the data cable connected and set the jumper to match the power source.
-2. For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` while Klipper is stopped. Confirm that the target board reports `Application: Klipper` and record its UUID.
+2. For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, use the UUID you recorded earlier. If you do not know the UUID on first connection, stop Klipper and run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`. Confirm that the target board reports `Application: Klipper` and record its UUID.
 3. Download [sample-bigtreetech-mmb-cubic.cfg](https://github.com/bigtreetech/MMB-Cubic/blob/master/sample-bigtreetech-mmb-cubic.cfg) and save it in the same directory as `printer.cfg`. Edit the file as described below before including it in `printer.cfg`.
 
     ```klipper_cfg title="printer.cfg"
@@ -162,6 +171,8 @@ Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for th
     ```
 
 In `[mcu Cubic]`, keep only `serial:` for USB and enter the actual path. For CAN, keep only `canbus_uuid:` and enter the actual UUID. Remove or comment out sections for hardware you have not connected. Merge any settings already defined in `printer.cfg` into the existing sections to avoid duplicates.
+
+The sample `[bltouch]` section lists only the pins. If you do not use a BLTouch, remove or comment out the entire section. If you already have a BLTouch configuration, merge `sensor_pin` and `control_pin` into your existing `[bltouch]` section and keep your calibrated `z_offset`. For a new installation, temporarily set `z_offset: 0` in that section until you calibrate the probe.
 
 ### Check the heater and fan pins
 
@@ -180,4 +191,8 @@ pin: Cubic:gpio7
 pin: Cubic:gpio6
 ```
 
+### Start Klipper and check the hardware
+
 Save the configuration and run `sudo systemctl start klipper`. Once Klipper is ready, check the temperature readings at room temperature, then test each connected fan and probe. If any reading is abnormal, leave the heaters off and disconnect power before checking the wiring and sensor settings.
+
+When installing a BLTouch for the first time, verify that the probe deploys, retracts and triggers correctly before homing. Before printing, run `PROBE_CALIBRATE` and adjust the nozzle height with `TESTZ`. Once the height is correct, run `ACCEPT` followed by `SAVE_CONFIG`.

@@ -156,14 +156,14 @@ On systems using ifupdown, enter the following settings in `/etc/network/interfa
 '''
 
 [[block]]
-key = "b9fe0668e0d92281"
+key = "9a612fab2c9301ca"
 type = "code"
 origin = '''
 ```ini
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 '''
 translate = '''
@@ -171,18 +171,18 @@ translate = '''
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 '''
 
 [[block]]
-key = "bad3d3ae0c451715"
+key = "bce2a69c9ebb780d"
 type = "paragraph"
 origin = '''
-重启上位机后运行 `ip -details link show can0`，确认接口已启用，速率为 `1000000`，队列长度为 `1024`。其他网络管理方式请参考 [Klipper CAN 总线说明](https://www.klipper3d.org/CANBUS.html)。
+重启上位机后运行 `ip -details link show can0`，确认接口已启用，速率为 `1000000`，队列长度为 `128`。其他网络管理方式请参考 [Klipper CAN 总线说明](https://www.klipper3d.org/CANBUS.html)。
 '''
 translate = '''
-Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `1024`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
+Restart the host and run `ip -details link show can0`. Verify that the interface is up, the bitrate is `1000000`, and the transmit queue length is `128`. For other network managers, see the [Klipper CAN bus guide](https://www.klipper3d.org/CANBUS.html).
 '''
 
 [[block]]
@@ -572,57 +572,57 @@ translate = '''
 '''
 
 [[block]]
-key = "032e03e50ec21c0b"
+key = "b78bd0220573c75e"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="mmb-cubic-flash-method">
 
-    {{032e03e50ec21c0b-5729f681e93ef877}}
+    {{b78bd0220573c75e-5729f681e93ef877}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f}}
+    {{b78bd0220573c75e-8103ce46feb94d3b}}
 
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="mmb-cubic-flash-method">
 
-    {{032e03e50ec21c0b-5729f681e93ef877}}
+    {{b78bd0220573c75e-5729f681e93ef877}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f}}
+    {{b78bd0220573c75e-8103ce46feb94d3b}}
 
 </Tabs>
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-5729f681e93ef877"
+key = "b78bd0220573c75e-5729f681e93ef877"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="usb" label="USB 直接写入" default>
 
-    {{032e03e50ec21c0b-5729f681e93ef877-875b2617d31e5fa2}}
+    {{b78bd0220573c75e-5729f681e93ef877-875b2617d31e5fa2}}
 
-    {{032e03e50ec21c0b-5729f681e93ef877-a13732c00522cf0a}}
+    {{b78bd0220573c75e-5729f681e93ef877-a13732c00522cf0a}}
 
-    {{032e03e50ec21c0b-5729f681e93ef877-636ba538e5f9e145}}
+    {{b78bd0220573c75e-5729f681e93ef877-636ba538e5f9e145}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="usb" label="Direct USB flashing" default>
 
-    {{032e03e50ec21c0b-5729f681e93ef877-875b2617d31e5fa2}}
+    {{b78bd0220573c75e-5729f681e93ef877-875b2617d31e5fa2}}
 
-    {{032e03e50ec21c0b-5729f681e93ef877-a13732c00522cf0a}}
+    {{b78bd0220573c75e-5729f681e93ef877-a13732c00522cf0a}}
 
-    {{032e03e50ec21c0b-5729f681e93ef877-636ba538e5f9e145}}
+    {{b78bd0220573c75e-5729f681e93ef877-636ba538e5f9e145}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-5729f681e93ef877-875b2617d31e5fa2"
+key = "b78bd0220573c75e-5729f681e93ef877-875b2617d31e5fa2"
 type = "paragraph"
 origin = '''
 确认已选 `No bootloader`，并且板卡处于 BOOTSEL 模式。
@@ -632,7 +632,7 @@ Make sure you selected `No bootloader` and the board is in BOOTSEL mode.
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-5729f681e93ef877-a13732c00522cf0a"
+key = "b78bd0220573c75e-5729f681e93ef877-a13732c00522cf0a"
 type = "code"
 origin = '''
 ```bash
@@ -648,7 +648,7 @@ make flash FLASH_DEVICE=2e8a:0003
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-5729f681e93ef877-636ba538e5f9e145"
+key = "b78bd0220573c75e-5729f681e93ef877-636ba538e5f9e145"
 type = "paragraph"
 origin = '''
 若使用 USB 通信，后续更新可先停止 Klipper，再将 `make flash` 命令中的 `2e8a:0003` 替换为板卡当前的 `/dev/serial/by-id/` 完整路径。
@@ -658,78 +658,126 @@ For subsequent updates over USB, stop Klipper first. In the `make flash` command
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f"
+key = "b78bd0220573c75e-8103ce46feb94d3b"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="katapult" label="通过 Katapult 更新">
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-1e5e4e70d9b9cf97}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-623ce74fd7e7a0a4}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-c3d34f12fa115eb9}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-2b3a07123d588c3e}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-010e294d2b71c889}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-909d57f1f6982742}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-f32b81c6b534f41b}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-e88682dd47aa5f51}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-192b6a4cbe0cd614}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-55950805c7e95ca0}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-ec2c64a9990c1510}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-f32b81c6b534f41b}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-192b6a4cbe0cd614}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-c09bdc473b5fc090}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="katapult" label="Update via Katapult">
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-1e5e4e70d9b9cf97}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-623ce74fd7e7a0a4}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-c3d34f12fa115eb9}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-2b3a07123d588c3e}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-010e294d2b71c889}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-909d57f1f6982742}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-f32b81c6b534f41b}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-e88682dd47aa5f51}}
 
-    {{032e03e50ec21c0b-8356a7b5df1e8a2f-192b6a4cbe0cd614}}
+    {{b78bd0220573c75e-8103ce46feb94d3b-55950805c7e95ca0}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-ec2c64a9990c1510}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-f32b81c6b534f41b}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-192b6a4cbe0cd614}}
+
+    {{b78bd0220573c75e-8103ce46feb94d3b-c09bdc473b5fc090}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f-1e5e4e70d9b9cf97"
+key = "b78bd0220573c75e-8103ce46feb94d3b-623ce74fd7e7a0a4"
 type = "paragraph"
 origin = '''
-确认固件偏移量为 16 KiB，板卡已供电并接入 CAN 总线。先停止 Klipper，再查询尚未分配节点 ID 的设备。
+确认固件偏移量为 16 KiB，板卡已供电并接入 CAN 总线。待打印机空闲并冷却后，停止 Klipper。
 '''
 translate = '''
-Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Stop Klipper, then query devices that have not yet been assigned a node ID.
+Verify that the firmware offset is 16 KiB and the board is powered and connected to the CAN bus. Wait until the printer is idle and cool, then stop Klipper.
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f-c3d34f12fa115eb9"
+key = "b78bd0220573c75e-8103ce46feb94d3b-2b3a07123d588c3e"
 type = "code"
 origin = '''
 ```bash
 sudo systemctl stop klipper
-python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 '''
 translate = '''
 ```bash
 sudo systemctl stop klipper
+```
+'''
+
+[[block]]
+key = "b78bd0220573c75e-8103ce46feb94d3b-909d57f1f6982742"
+type = "paragraph"
+origin = '''
+已知目标板的 UUID 时跳过查询。更新已有设备时，可直接使用原配置中的 `canbus_uuid`。
+'''
+translate = '''
+Skip the query if you know the target UUID. For updates, use the `canbus_uuid` from your existing configuration.
+'''
+
+[[block]]
+key = "b78bd0220573c75e-8103ce46feb94d3b-e88682dd47aa5f51"
+type = "paragraph"
+origin = '''
+仅在首次安装且不知道 UUID 时执行以下查询。总线上有多个节点时，查询可能导致设备脱离总线。请先断电，仅保留 CAN 适配器和目标板，确认总线两端各有一个 120 欧姆终端电阻，再上电查询并记录 `Application: Katapult` 对应的 UUID。
+'''
+translate = '''
+Run the following query only for a first installation with an unknown UUID. Querying a bus with multiple nodes can put devices into the bus-off state. Power off and leave only the CAN adapter and target board connected. Check for one 120 ohm termination resistor at each end of the bus, then power on, run the query and record the UUID for `Application: Katapult`.
+'''
+
+[[block]]
+key = "b78bd0220573c75e-8103ce46feb94d3b-55950805c7e95ca0"
+type = "code"
+origin = '''
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+'''
+translate = '''
+```bash
 python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f-010e294d2b71c889"
+key = "b78bd0220573c75e-8103ce46feb94d3b-ec2c64a9990c1510"
 type = "paragraph"
 origin = '''
-首次安装后记录目标板的 UUID。若已有 Klipper 节点且查询不到，请核对原配置中的 UUID。确认目标板后，将下方 `<UUID>` 替换为实际值再运行。
+将 `<UUID>` 替换为目标板的实际 UUID，再执行以下命令。
 '''
 translate = '''
-Record the target board's UUID after the initial installation. If an existing Klipper node does not appear, check the UUID in its original configuration. Verify the target board and replace `<UUID>` below with its actual UUID before running the command.
+Replace `<UUID>` with the target board's UUID before running this command.
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f-f32b81c6b534f41b"
+key = "b78bd0220573c75e-8103ce46feb94d3b-f32b81c6b534f41b"
 type = "code"
 origin = '''
 ```bash
@@ -743,13 +791,23 @@ python3 ~/katapult/scripts/flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u 
 '''
 
 [[block]]
-key = "032e03e50ec21c0b-8356a7b5df1e8a2f-192b6a4cbe0cd614"
+key = "b78bd0220573c75e-8103ce46feb94d3b-192b6a4cbe0cd614"
 type = "paragraph"
 origin = '''
 等待写入和校验完成。若只能识别到 Katapult，请检查固件的启动偏移和 CAN 参数。
 '''
 translate = '''
 Wait for flashing and verification to finish. If only Katapult appears, check the firmware bootloader offset and CAN settings.
+'''
+
+[[block]]
+key = "b78bd0220573c75e-8103ce46feb94d3b-c09bdc473b5fc090"
+type = "paragraph"
+origin = '''
+若为查询 UUID 临时改动了接线，烧录成功后请先断电，恢复原接线和终端电阻设置，再重新上电。
+'''
+translate = '''
+If you changed the wiring to look up the UUID, power off after flashing succeeds. Restore the original wiring and termination settings before powering on again.
 '''
 
 [[block]]
@@ -763,33 +821,33 @@ translate = '''
 '''
 
 [[block]]
-key = "6238e924150f27a4"
+key = "4f4f9ff3ec3fcdb5"
 type = "list"
 composite = true
 origin = '''
-{{6238e924150f27a4-c7fc9885003be19b}}
-{{6238e924150f27a4-bbd24cc7cb13c7dc}}
-{{6238e924150f27a4-1b419836662cfc01}}
+{{4f4f9ff3ec3fcdb5-c7fc9885003be19b}}
+{{4f4f9ff3ec3fcdb5-d8d266660734e79e}}
+{{4f4f9ff3ec3fcdb5-1b419836662cfc01}}
 '''
 translate = '''
-{{6238e924150f27a4-c7fc9885003be19b}}
-{{6238e924150f27a4-bbd24cc7cb13c7dc}}
-{{6238e924150f27a4-1b419836662cfc01}}
+{{4f4f9ff3ec3fcdb5-c7fc9885003be19b}}
+{{4f4f9ff3ec3fcdb5-d8d266660734e79e}}
+{{4f4f9ff3ec3fcdb5-1b419836662cfc01}}
 '''
 
 [[block]]
-key = "6238e924150f27a4-c7fc9885003be19b"
+key = "4f4f9ff3ec3fcdb5-c7fc9885003be19b"
 type = "listItem"
 composite = true
 origin = '''
-1. {{6238e924150f27a4-c7fc9885003be19b-3058427750c13922}}
+1. {{4f4f9ff3ec3fcdb5-c7fc9885003be19b-3058427750c13922}}
 '''
 translate = '''
-1. {{6238e924150f27a4-c7fc9885003be19b-3058427750c13922}}
+1. {{4f4f9ff3ec3fcdb5-c7fc9885003be19b-3058427750c13922}}
 '''
 
 [[block]]
-key = "6238e924150f27a4-c7fc9885003be19b-3058427750c13922"
+key = "4f4f9ff3ec3fcdb5-c7fc9885003be19b-3058427750c13922"
 type = "paragraph"
 origin = '''
 使用 CAN 时，断电后拔下烧录用的 USB 线，取下 USB 供电跳帽并恢复正常供电。使用 USB 通信时，保留数据线并按供电方式设置跳帽。
@@ -799,43 +857,43 @@ For CAN, turn off the power, disconnect the USB flashing cable, remove the USB p
 '''
 
 [[block]]
-key = "6238e924150f27a4-bbd24cc7cb13c7dc"
+key = "4f4f9ff3ec3fcdb5-d8d266660734e79e"
 type = "listItem"
 composite = true
 origin = '''
-2. {{6238e924150f27a4-bbd24cc7cb13c7dc-12d4395aee6db02f}}
+2. {{4f4f9ff3ec3fcdb5-d8d266660734e79e-7838bbf153e6d7f4}}
 '''
 translate = '''
-2. {{6238e924150f27a4-bbd24cc7cb13c7dc-12d4395aee6db02f}}
+2. {{4f4f9ff3ec3fcdb5-d8d266660734e79e-7838bbf153e6d7f4}}
 '''
 
 [[block]]
-key = "6238e924150f27a4-bbd24cc7cb13c7dc-12d4395aee6db02f"
+key = "4f4f9ff3ec3fcdb5-d8d266660734e79e-7838bbf153e6d7f4"
 type = "paragraph"
 origin = '''
-USB 连接运行 `ls /dev/serial/by-id/`，记录对应板卡的完整路径。CAN 连接在 Klipper 停止时运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，确认目标板显示 `Application: Klipper` 并记录 UUID。
+USB 连接运行 `ls /dev/serial/by-id/`，记录对应板卡的完整路径。CAN 连接沿用已记录的 UUID。仅在首次连接且不知道 UUID 时，停止 Klipper，运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，确认目标板显示 `Application: Klipper` 并记录 UUID。
 '''
 translate = '''
-For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` while Klipper is stopped. Confirm that the target board reports `Application: Klipper` and record its UUID.
+For USB, run `ls /dev/serial/by-id/` and record the full path for the board. For CAN, use the UUID you recorded earlier. If you do not know the UUID on first connection, stop Klipper and run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`. Confirm that the target board reports `Application: Klipper` and record its UUID.
 '''
 
 [[block]]
-key = "6238e924150f27a4-1b419836662cfc01"
+key = "4f4f9ff3ec3fcdb5-1b419836662cfc01"
 type = "listItem"
 composite = true
 origin = '''
-3. {{6238e924150f27a4-1b419836662cfc01-c5eab8c8d61cffe2}}
+3. {{4f4f9ff3ec3fcdb5-1b419836662cfc01-c5eab8c8d61cffe2}}
 
-    {{6238e924150f27a4-1b419836662cfc01-697c0e96fb902f5f}}
+    {{4f4f9ff3ec3fcdb5-1b419836662cfc01-697c0e96fb902f5f}}
 '''
 translate = '''
-3. {{6238e924150f27a4-1b419836662cfc01-c5eab8c8d61cffe2}}
+3. {{4f4f9ff3ec3fcdb5-1b419836662cfc01-c5eab8c8d61cffe2}}
 
-    {{6238e924150f27a4-1b419836662cfc01-697c0e96fb902f5f}}
+    {{4f4f9ff3ec3fcdb5-1b419836662cfc01-697c0e96fb902f5f}}
 '''
 
 [[block]]
-key = "6238e924150f27a4-1b419836662cfc01-c5eab8c8d61cffe2"
+key = "4f4f9ff3ec3fcdb5-1b419836662cfc01-c5eab8c8d61cffe2"
 type = "paragraph"
 origin = '''
 下载 [sample-bigtreetech-mmb-cubic.cfg](https://github.com/bigtreetech/MMB-Cubic/blob/master/sample-bigtreetech-mmb-cubic.cfg)，放入 `printer.cfg` 所在目录。先按下文调整文件，再在 `printer.cfg` 中引入。
@@ -845,7 +903,7 @@ Download [sample-bigtreetech-mmb-cubic.cfg](https://github.com/bigtreetech/MMB-C
 '''
 
 [[block]]
-key = "6238e924150f27a4-1b419836662cfc01-697c0e96fb902f5f"
+key = "4f4f9ff3ec3fcdb5-1b419836662cfc01-697c0e96fb902f5f"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -866,6 +924,16 @@ origin = '''
 '''
 translate = '''
 In `[mcu Cubic]`, keep only `serial:` for USB and enter the actual path. For CAN, keep only `canbus_uuid:` and enter the actual UUID. Remove or comment out sections for hardware you have not connected. Merge any settings already defined in `printer.cfg` into the existing sections to avoid duplicates.
+'''
+
+[[block]]
+key = "2ce45c7d441fa258"
+type = "paragraph"
+origin = '''
+示例中的 `[bltouch]` 只列出了引脚。未使用 BLTouch 时，删除或注释整段。已有 BLTouch 配置时，将 `sensor_pin` 和 `control_pin` 合并到原配置中，保留校准过的 `z_offset`。首次安装时，先在该段中临时设置 `z_offset: 0`。
+'''
+translate = '''
+The sample `[bltouch]` section lists only the pins. If you do not use a BLTouch, remove or comment out the entire section. If you already have a BLTouch configuration, merge `sensor_pin` and `control_pin` into your existing `[bltouch]` section and keep your calibrated `z_offset`. For a new installation, temporarily set `z_offset: 0` in that section until you calibrate the probe.
 '''
 
 [[block]]
@@ -927,6 +995,16 @@ pin: Cubic:gpio6
 '''
 
 [[block]]
+key = "7ce31c165c83310d"
+type = "heading"
+origin = '''
+### 启动 Klipper 并检查设备
+'''
+translate = '''
+### Start Klipper and check the hardware
+'''
+
+[[block]]
 key = "8be48e2cb91f1417"
 type = "paragraph"
 origin = '''
@@ -934,4 +1012,14 @@ origin = '''
 '''
 translate = '''
 Save the configuration and run `sudo systemctl start klipper`. Once Klipper is ready, check the temperature readings at room temperature, then test each connected fan and probe. If any reading is abnormal, leave the heaters off and disconnect power before checking the wiring and sensor settings.
+'''
+
+[[block]]
+key = "07fec7a5139949a5"
+type = "paragraph"
+origin = '''
+首次安装 BLTouch 时，先确认探针能正常伸出，收回和触发，再执行归零。打印前运行 `PROBE_CALIBRATE`，用 `TESTZ` 调整喷嘴高度，确认后依次执行 `ACCEPT` 和 `SAVE_CONFIG`。
+'''
+translate = '''
+When installing a BLTouch for the first time, verify that the probe deploys, retracts and triggers correctly before homing. Before printing, run `PROBE_CALIBRATE` and adjust the nozzle height with `TESTZ`. Once the height is correct, run `ACCEPT` followed by `SAVE_CONFIG`.
 '''

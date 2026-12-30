@@ -712,73 +712,65 @@ Remove the previous configuration when switching functions, then save and reboot
 '''
 
 [[block]]
-key = "c10abf430a5d1896"
+key = "bcf8dff87d0b1005"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="pad7-spi-function">
 
-    {{c10abf430a5d1896-819ae45367f19c21}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853}}
 
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="pad7-spi-function">
 
-    {{c10abf430a5d1896-819ae45367f19c21}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853}}
 
 </Tabs>
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="can" label="CAN" default>
 
-    {{c10abf430a5d1896-819ae45367f19c21-11049a777e496fb3}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-11049a777e496fb3}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-da65ee95e511732e}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-da65ee95e511732e}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-bcc5e3800da3f7b2}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-25a09cdb1858dd47}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-11df22b4630e076b}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-daddb5294bbd86a4}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-499843a83c6875eb}}
-
-    {{c10abf430a5d1896-819ae45367f19c21-3555017c09e2a76b}}
-
-    {{c10abf430a5d1896-819ae45367f19c21-8eb70316c25a47c4}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-8eb70316c25a47c4}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="can" label="CAN" default>
 
-    {{c10abf430a5d1896-819ae45367f19c21-11049a777e496fb3}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-11049a777e496fb3}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-da65ee95e511732e}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-da65ee95e511732e}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-bcc5e3800da3f7b2}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-25a09cdb1858dd47}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-11df22b4630e076b}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-daddb5294bbd86a4}}
 
-    {{c10abf430a5d1896-819ae45367f19c21-499843a83c6875eb}}
-
-    {{c10abf430a5d1896-819ae45367f19c21-3555017c09e2a76b}}
-
-    {{c10abf430a5d1896-819ae45367f19c21-8eb70316c25a47c4}}
+    {{bcf8dff87d0b1005-dd6914140d5cb2b2-8eb70316c25a47c4}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-11049a777e496fb3"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2-11049a777e496fb3"
 type = "paragraph"
 origin = '''
 CB1 在现有 `overlays` 行末追加 `mcp2515`。CM4 在 `config.txt` 中核对以下两行，只补缺少的设置。保存后重启。
@@ -788,7 +780,7 @@ On CB1, append `mcp2515` to the existing `overlays` line. On CM4, check these tw
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-da65ee95e511732e"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2-da65ee95e511732e"
 type = "code"
 origin = '''
 ```ini
@@ -804,51 +796,27 @@ dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-bcc5e3800da3f7b2"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2-25a09cdb1858dd47"
 type = "paragraph"
 origin = '''
-运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 1024`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
+运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 128`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
 '''
 translate = '''
-Run `ip -details -statistics link show can0`. This example uses `bitrate 1000000` and `qlen 1024`. Match the bitrate across all nodes. On CB1, check the network settings against the [can0 setup](../../ebb-series/ebb-can.mdx#can0).
+Run `ip -details -statistics link show can0`. This example uses `bitrate 1000000` and `qlen 128`. Match the bitrate across all nodes. On CB1, check the network settings against the [can0 setup](../../ebb-series/ebb-can.mdx#can0).
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-11df22b4630e076b"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2-daddb5294bbd86a4"
 type = "paragraph"
 origin = '''
-CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置。若要将 `can0` 的队列长度调整为本例的 `1024`，停止打印后执行 `sudo ip link set dev can0 txqueuelen 1024`。
+CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置或额外的 udev 规则。
 '''
 translate = '''
-On CM4 with MainsailOS 3.0.2, systemd-networkd already sets 1 Mbit/s and udev sets `qlen 128` by default. Skip the ifupdown configuration. To set the `can0` queue length to `1024` for this example, stop printing and run `sudo ip link set dev can0 txqueuelen 1024`.
+On CM4 with MainsailOS 3.0.2, systemd-networkd already sets 1 Mbit/s and udev sets `qlen 128` by default. No additional ifupdown configuration or udev rule is needed.
 '''
 
 [[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-499843a83c6875eb"
-type = "paragraph"
-origin = '''
-如需重启后保留此设置，在 `/etc/udev/rules.d/99-pad7-can0.rules` 中加入以下规则。重启后再次检查 `can0`，确认显示 `qlen 1024`。
-'''
-translate = '''
-To keep the setting across reboots, add this rule to `/etc/udev/rules.d/99-pad7-can0.rules`. Reboot and check `can0` again for `qlen 1024`.
-'''
-
-[[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-3555017c09e2a76b"
-type = "code"
-origin = '''
-```text
-SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
-```
-'''
-translate = '''
-```text
-SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
-```
-'''
-
-[[block]]
-key = "c10abf430a5d1896-819ae45367f19c21-8eb70316c25a47c4"
+key = "bcf8dff87d0b1005-dd6914140d5cb2b2-8eb70316c25a47c4"
 type = "paragraph"
 origin = '''
 若没有 can0，核对 CS-Choose 和 MCP2515 设置。若有接口但无法通信，检查 CANH，CANL 和总线两端的终端电阻。
@@ -858,38 +826,38 @@ If can0 is missing, check CS-Choose and the MCP2515 settings. If the interface e
 '''
 
 [[block]]
-key = "c10abf430a5d1896-836b5ef599e9f853"
+key = "bcf8dff87d0b1005-836b5ef599e9f853"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="adxl345" label="ADXL345">
 
-    {{c10abf430a5d1896-836b5ef599e9f853-6fc6ef8befa29936}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-6fc6ef8befa29936}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-c761a3cdac23e030}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-c761a3cdac23e030}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-06c8282923bc017c}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-06c8282923bc017c}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-81ea73cb951e6860}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-81ea73cb951e6860}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="adxl345" label="ADXL345">
 
-    {{c10abf430a5d1896-836b5ef599e9f853-6fc6ef8befa29936}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-6fc6ef8befa29936}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-c761a3cdac23e030}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-c761a3cdac23e030}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-06c8282923bc017c}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-06c8282923bc017c}}
 
-    {{c10abf430a5d1896-836b5ef599e9f853-81ea73cb951e6860}}
+    {{bcf8dff87d0b1005-836b5ef599e9f853-81ea73cb951e6860}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "c10abf430a5d1896-836b5ef599e9f853-6fc6ef8befa29936"
+key = "bcf8dff87d0b1005-836b5ef599e9f853-6fc6ef8befa29936"
 type = "paragraph"
 origin = '''
 CB1 在 `overlays` 行末追加 `spidev1_1`。CM4 在 `config.txt` 中添加 `dtparam=spi=on`。重启后运行 `ls /dev/spidev*`。CB1 应有 `/dev/spidev1.1`，CM4 应有 `/dev/spidev0.1`。
@@ -899,7 +867,7 @@ On CB1, append `spidev1_1` to `overlays`. On CM4, add `dtparam=spi=on` to `confi
 '''
 
 [[block]]
-key = "c10abf430a5d1896-836b5ef599e9f853-c761a3cdac23e030"
+key = "bcf8dff87d0b1005-836b5ef599e9f853-c761a3cdac23e030"
 type = "paragraph"
 origin = '''
 先确认 [Klipper 上位机 MCU](https://www.klipper3d.org/RPi_microcontroller.html) 已运行。以下为 CB1 的 `printer.cfg` 示例。CM4 将 `spi_bus` 改为 `spidev0.1`。若已有上位机 MCU 段，沿用其名称并同步修改 `cs_pin` 前缀。
@@ -909,7 +877,7 @@ Check that the [Klipper host MCU](https://www.klipper3d.org/RPi_microcontroller.
 '''
 
 [[block]]
-key = "c10abf430a5d1896-836b5ef599e9f853-06c8282923bc017c"
+key = "bcf8dff87d0b1005-836b5ef599e9f853-06c8282923bc017c"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -931,7 +899,7 @@ spi_bus: spidev1.1
 '''
 
 [[block]]
-key = "c10abf430a5d1896-836b5ef599e9f853-81ea73cb951e6860"
+key = "bcf8dff87d0b1005-836b5ef599e9f853-81ea73cb951e6860"
 type = "paragraph"
 origin = '''
 按安装方向设置 `axes_map`。重启 Klipper 后运行 `ACCELEROMETER_QUERY` 检查读数。无响应时先核对 CS-Choose 和 SPI 线序。
