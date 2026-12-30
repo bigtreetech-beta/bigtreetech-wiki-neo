@@ -1,0 +1,405 @@
+[metadata]
+
+[[block]]
+key = "02bf02dcecf51e7a"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: Pad5 V2 硬件功能配置
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: Pad5 V2.0 Hardware Configuration
+---
+'''
+
+[[block]]
+key = "b3d47656a853f7ff"
+type = "heading"
+origin = '''
+# Pad5 V2 硬件
+'''
+translate = '''
+# Pad5 V2 Hardware
+'''
+
+[[block]]
+key = "d1848762b2bd8db5"
+type = "heading"
+origin = '''
+## 外设接口
+'''
+translate = '''
+## Peripheral Interfaces
+'''
+
+[[block]]
+key = "e123b66ccfdd6df5"
+type = "heading"
+origin = '''
+### 接口示意图
+'''
+translate = '''
+### Interface Diagram
+'''
+
+[[block]]
+key = "b5b92858665588e4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/interface.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/interface.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "5ca8c0cc7c3fbcf1"
+type = "heading"
+origin = '''
+### 功能概要
+'''
+translate = '''
+### Feature Overview
+'''
+
+[[block]]
+key = "f457ed12280bd968"
+type = "paragraph"
+origin = '''
+下表列出各核心板支持的功能。勾号表示支持，叉号表示不支持。
+'''
+translate = '''
+The table below shows which features each core board supports. A check mark indicates support and a cross indicates no support.
+'''
+
+[[block]]
+key = "e41972ed59cc29cb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/functional.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/functional.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "202fb006e9e1592e"
+type = "heading"
+origin = '''
+## 功能介绍
+'''
+translate = '''
+## Feature Details
+'''
+
+[[block]]
+key = "306c8163aa0f0ebb"
+type = "heading"
+origin = '''
+### GPIO 引脚（40 针） {/* #40-pin-gpio */}
+'''
+translate = '''
+### GPIO Header (40 Pins) {/* #40-pin-gpio */}
+'''
+
+[[block]]
+key = "cba34a007028c457"
+type = "paragraph"
+origin = '''
+搭配各个核心板对应的 40Pin GPIO 如下图:
+'''
+translate = '''
+The diagram shows the GPIO pinout mapping for different core boards on the 40-pin header.
+'''
+
+[[block]]
+key = "4e2b47ea6b665700"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/40pin-gpio.webp').default} width="100%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/40pin-gpio.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "65b5dba6fc4bba01"
+type = "heading"
+origin = '''
+### CAN接口
+'''
+translate = '''
+### CAN Interface
+'''
+
+[[block]]
+key = "ab8b7331e449d0ce"
+type = "paragraph"
+origin = '''
+本产品搭配CM5/CM4使用时，支持CAN通讯，实现方式是由SOC的SPI信号转换为CAN信号。
+'''
+translate = '''
+With a CM5 or CM4, the Pad5 converts SPI signals from the SoC to CAN signals.
+'''
+
+[[block]]
+key = "939476b8df721e2d"
+type = "paragraph"
+origin = '''
+SPI信号为：CS-GPIO8，MISO-GPIO9，MOSI-GPIO10，SCK-GPIO11，INT-GPIO24
+'''
+translate = '''
+SPI to CAN Mapping: CS-GPIO8，MISO-GPIO9，MOSI-GPIO10，SCK-GPIO11，INT-GPIO24
+'''
+
+[[block]]
+key = "1fe17768ea8e005f"
+type = "heading"
+origin = '''
+### 风扇接口
+'''
+translate = '''
+### Fan Interface
+'''
+
+[[block]]
+key = "73de447493c8df6d"
+type = "paragraph"
+origin = '''
+本产品搭配CM5使用时，支持4线风扇进行主动散热，插座型号是ZX-SH1.0 4P接口线序如下图：
+'''
+translate = '''
+The Pad5 supports a 4-wire fan for active cooling when used with CM5. Connector type: ZX-SH1.0 4P
+'''
+
+[[block]]
+key = "eddee8bfe9ca4c5f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/fan.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/fan.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "4398374f6ede1a52"
+type = "heading"
+origin = '''
+### RTC电路
+'''
+translate = '''
+### RTC Circuit
+'''
+
+[[block]]
+key = "22c0599e2ccbbc46"
+type = "paragraph"
+origin = '''
+本产品搭配CM5/CM4/CB2使用时，支持RTC电路，实现方式是由SOC的I2C驱动PCF8563时钟芯片。
+'''
+translate = '''
+With a CM5, CM4 or CB2, the Pad5 uses the I2C interface on the SoC to control the PCF8563 real-time clock.
+'''
+
+[[block]]
+key = "ad50019a6c20e034"
+type = "admonition"
+composite = true
+origin = '''
+:::info
+
+{{ad50019a6c20e034-40ad1a501d1a9cb2}}
+
+:::
+'''
+translate = '''
+:::info
+
+{{ad50019a6c20e034-40ad1a501d1a9cb2}}
+
+:::
+'''
+
+[[block]]
+key = "ad50019a6c20e034-40ad1a501d1a9cb2"
+type = "paragraph"
+origin = '''
+使用此功能之前必须确保板子已安装CR1220 3V的纽扣电池，安装时需要带LOGO的一面朝上。推荐品牌：Lithium Cell，Panasonic等等。
+'''
+translate = '''
+Before using the RTC, install a CR1220 3V coin cell battery with the logo side facing up; recommended brands include Panasonic, Lithium Cell, and similar.
+'''
+
+[[block]]
+key = "c97a45a4a6f32367"
+type = "heading"
+origin = '''
+### MIPI接口
+'''
+translate = '''
+### MIPI Interfaces
+'''
+
+[[block]]
+key = "259073b3d6b7f4cf"
+type = "paragraph"
+origin = '''
+本产品搭配CM5/CM4/CB2使用时，支持MIPI-DSI（DSI）和MIPI-CSI（CAM）接口。其中搭配CM5使用时，两路MIPI接口可以混合使用，即：DPHY0和DPHY1可作为DSI接口使用，也可作为CSI接口使用；搭配CM4和CB2使用时，CAM接口仅可接摄像头，DSI接口仅可接DSI屏幕使用。
+'''
+translate = '''
+The Pad5 supports MIPI-DSI (display) and MIPI-CSI (camera) when used with CM5, CM4, or CB2. On the CM5, both MIPI interfaces can be used interchangeably, with DPHY0 and DPHY1 functioning as either DSI or CSI. On the CM4 and CB2, the CSI interface connects only to a camera, while the DSI interface connects only to a DSI display.
+'''
+
+[[block]]
+key = "4f41418cb26f2a62"
+type = "admonition"
+composite = true
+origin = '''
+:::info
+
+{{4f41418cb26f2a62-2396776693d0950b}}
+
+:::
+'''
+translate = '''
+:::info
+
+{{4f41418cb26f2a62-2396776693d0950b}}
+
+:::
+'''
+
+[[block]]
+key = "4f41418cb26f2a62-2396776693d0950b"
+type = "paragraph"
+origin = '''
+连接摄像头或者屏幕时，需要检查使用的线是对应的，不可将摄像头的线用于接屏幕，也不可将屏幕的线用于接摄像头；接线时，注意查看金手指对应金手指触点插入，插入完毕后扣紧锁扣。
+'''
+translate = '''
+Use the correct cable for each device—do not use a camera cable for the display or vice versa—and ensure the gold fingers are properly aligned with the connector and the latch is secured.
+'''
+
+[[block]]
+key = "b4229360696e9d71"
+type = "paragraph"
+origin = '''
+DSI线材：
+'''
+translate = '''
+DSI Cable:
+'''
+
+[[block]]
+key = "22f44c7dfe141f86"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mipi-dsi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/mipi-dsi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "3bd47e3716ce17b3"
+type = "paragraph"
+origin = '''
+CSI线材：
+'''
+translate = '''
+CSI Cable：
+'''
+
+[[block]]
+key = "965a959c2db096b0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mipi-csi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/mipi-csi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "b04f626245de529e"
+type = "paragraph"
+origin = '''
+线序：
+'''
+translate = '''
+Pin Sequence:
+'''
+
+[[block]]
+key = "1709361891fab1f2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/mipi.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/mipi.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "a6b75c6478c4802a"
+type = "heading"
+origin = '''
+### 按键
+'''
+translate = '''
+### Buttons
+'''
+
+[[block]]
+key = "ab48a87095c3d359"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/button.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/button.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "78c4b56bc889c4ec"
+type = "paragraph"
+origin = '''
+BK+: 增加背光亮度，范围为0~100%，每次点击增加1%，长按按钮可快速调整亮度
+'''
+translate = '''
+BK+: Increase backlight brightness (0–100%). Each click increases by 1%; long press adjusts faster.
+'''
+
+[[block]]
+key = "924288de16b0ac76"
+type = "paragraph"
+origin = '''
+Rotate 键可将显示画面旋转 $180^{\circ}$。
+'''
+translate = '''
+Press Rotate to rotate the display by $180^{\circ}$.
+'''
+
+[[block]]
+key = "e10389d55f3e3c11"
+type = "paragraph"
+origin = '''
+BK-: 降低背光亮度，范围为0~100%，每次点击降低1%，长按按钮可快速调整亮度
+'''
+translate = '''
+BK-: Decrease backlight brightness (0–100%). Each click decreases by 1%; long press adjusts faster.
+'''
+
+[[block]]
+key = "8050c2689967aabb"
+type = "paragraph"
+origin = '''
+ON/OFF 键用于开关电源，仅支持 Raspberry Pi CM5。
+'''
+translate = '''
+ON/OFF: Power switch (supported only with Raspberry Pi CM5).
+'''

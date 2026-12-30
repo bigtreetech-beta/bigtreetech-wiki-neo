@@ -1,0 +1,806 @@
+[metadata]
+
+[[block]]
+key = "07e14ad5a0dd9dfd"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TMC2208 V3.0 步进电机驱动模块的安装与 UART 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TMC2208 V3.0 stepper motor driver installation and UART configuration
+---
+'''
+
+[[block]]
+key = "afe04719452976c4"
+type = "heading"
+origin = '''
+# TMC2208
+'''
+translate = '''
+# TMC2208
+'''
+
+[[block]]
+key = "c44419a7c2f66172"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{c44419a7c2f66172-ef8a2329c07ce23e}}
+
+{{c44419a7c2f66172-9c3aaedc83e362c7}}
+
+{{c44419a7c2f66172-aad20e7d3ec85c6f}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{c44419a7c2f66172-ef8a2329c07ce23e}}
+
+{{c44419a7c2f66172-9c3aaedc83e362c7}}
+
+{{c44419a7c2f66172-aad20e7d3ec85c6f}}
+
+</div>
+'''
+
+[[block]]
+key = "c44419a7c2f66172-ef8a2329c07ce23e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "c44419a7c2f66172-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "c44419a7c2f66172-aad20e7d3ec85c6f"
+type = "paragraph"
+origin = '''
+TMC2208 V3.0 是一款两相步进电机驱动模块，支持 STEP/DIR 独立模式和 UART 配置。stealthChop2 可降低运行噪声，spreadCycle 适用于高速运动。
+'''
+translate = '''
+TMC2208 V3.0 is a two-phase stepper motor driver with standalone STEP/DIR operation and UART configuration. It supports stealthChop2 for quiet operation and spreadCycle for high-speed motion.
+'''
+
+[[block]]
+key = "de717ad45acbec68"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specifications */}
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "fa839d8f1ca9cdb3"
+type = "table"
+origin = '''
+| 参数 | TMC2208 V3.0 |
+| --- | --- |
+| 驱动芯片 | TMC2208 |
+| 电机供电电压（VM） | 12 V 或 24 V DC |
+| 工作电流 | 1.2 A |
+| 峰值电流 | 2 A |
+'''
+translate = '''
+| Parameter | TMC2208 V3.0 |
+| --- | --- |
+| Driver IC | TMC2208 |
+| Motor supply voltage (VM) | 12 V or 24 V DC |
+| Operating current | 1.2 A |
+| Peak current | 2 A |
+'''
+
+[[block]]
+key = "870f8f207d562421"
+type = "paragraph"
+origin = '''
+选择电源和设置电机电流时，请使用表中的模块参数。芯片的极限参数不适用于整个模块。
+'''
+translate = '''
+Use the module ratings in the table to select the power supply and set the motor current. The IC limits do not apply to the entire module.
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "66852f1522a7c42f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-pinout.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-pinout.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## Dimensions {/* #dimension */}
+'''
+
+[[block]]
+key = "fdfe477a16311c08"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-dimensions-1.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-dimensions-1.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "5592cc575a122850"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-dimensions-2.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-dimensions-2.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "135f62262df3e37d"
+type = "heading"
+origin = '''
+## 安装注意事项
+'''
+translate = '''
+## Installation Precautions
+'''
+
+[[block]]
+key = "de5989b016f418f6"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{de5989b016f418f6-990d188247a37676}}
+
+{{de5989b016f418f6-27d6be770a81e707}}
+
+{{de5989b016f418f6-57f20265c01946b8}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{de5989b016f418f6-990d188247a37676}}
+
+{{de5989b016f418f6-27d6be770a81e707}}
+
+{{de5989b016f418f6-57f20265c01946b8}}
+
+:::
+'''
+
+[[block]]
+key = "de5989b016f418f6-990d188247a37676"
+type = "paragraph"
+origin = '''
+安装或拔下驱动模块前，请先断电。将模块的 EN 引脚与主板驱动插座的 EN 引脚对齐，核对 VM 和 GND 的位置，防止反插烧毁模块。散热片不得接触排针，以免短路。
+'''
+translate = '''
+Disconnect power before inserting or removing the driver. Align EN on the module with EN on the mainboard socket and check the positions of VM and GND. Reversed installation can destroy the driver. Keep the heatsink clear of the header pins to prevent shorts.
+'''
+
+[[block]]
+key = "de5989b016f418f6-27d6be770a81e707"
+type = "paragraph"
+origin = '''
+运行前请安装散热片并确认散热风扇正常工作。
+'''
+translate = '''
+Fit the heatsink and check that the cooling fan works before operating the driver.
+'''
+
+[[block]]
+key = "de5989b016f418f6-57f20265c01946b8"
+type = "paragraph"
+origin = '''
+如需改焊，请先取下模块。焊接后检查焊点并清除残留焊锡。没有焊接经验时，请使用符合所需模式的预配置模块。
+'''
+translate = '''
+Remove the module before soldering. Check the joints and remove any stray solder afterwards. If you are unfamiliar with soldering, use a module preconfigured for the required mode.
+'''
+
+[[block]]
+key = "3dbc49c949f4ab2b"
+type = "heading"
+origin = '''
+## 硬件配置
+'''
+translate = '''
+## Hardware Configuration
+'''
+
+[[block]]
+key = "ed4a7a09e1161026"
+type = "heading"
+origin = '''
+### STEP/DIR 独立模式
+'''
+translate = '''
+### Standalone STEP/DIR Mode
+'''
+
+[[block]]
+key = "d4fc7baeac15fd6c"
+type = "paragraph"
+origin = '''
+在独立模式下，通过 MS1 和 MS2 选择输入微步数，驱动内部可插值至 256 细分。
+'''
+translate = '''
+In standalone mode, MS1 and MS2 set the input microsteps per full step. The driver can interpolate to 256 microsteps internally.
+'''
+
+[[block]]
+key = "f393a0ffd390889c"
+type = "table"
+origin = '''
+| MS1 | MS2 | 输入微步数 |
+| --- | --- | --- |
+| GND | GND | 8 |
+| VIO | GND | 2 |
+| GND | VIO | 4 |
+| VIO | VIO | 16 |
+'''
+translate = '''
+| MS1 | MS2 | Input microsteps |
+| --- | --- | --- |
+| GND | GND | 8 |
+| VIO | GND | 2 |
+| GND | VIO | 4 |
+| VIO | VIO | 16 |
+'''
+
+[[block]]
+key = "0331780dd8db3061"
+type = "heading"
+origin = '''
+### 电位器调节
+'''
+translate = '''
+### Potentiometer Adjustment
+'''
+
+[[block]]
+key = "0ca2586d7eb0fad0"
+type = "paragraph"
+origin = '''
+V3.0 的参考电压范围为 0–2 V，默认值为 1 V。
+'''
+translate = '''
+On V3.0, the reference voltage ranges from 0 to 2 V. The default is 1 V.
+'''
+
+[[block]]
+key = "c1563672f0acb75e"
+type = "paragraph"
+origin = '''
+在独立模式下，顺时针旋转电位器可降低 VREF 和驱动电流，逆时针旋转可提高两者。请小幅调节，避免用力过大。测量 VREF 时主板需正常供电，请防止表笔碰到相邻引脚造成短路。
+'''
+translate = '''
+In standalone mode, turn the potentiometer clockwise to reduce VREF and motor current or counterclockwise to increase them. Make small adjustments without forcing the potentiometer. Measure VREF with the mainboard powered and keep the probe clear of adjacent pins to avoid shorts.
+'''
+
+[[block]]
+key = "e1a012c65a14def6"
+type = "heading"
+origin = '''
+### UART 模式
+'''
+translate = '''
+### UART Mode
+'''
+
+[[block]]
+key = "4f45ed63ae032dd3"
+type = "paragraph"
+origin = '''
+V3.0 有 STEP/DIR 版和 UART 版。出厂为 UART 模式的模块无需改焊。若要将 STEP/DIR 版改为 UART 模式，请按下图所示短接 J2，再将 PDN_UART 接到主板对应的 UART 引脚。
+'''
+translate = '''
+V3.0 comes in STEP/DIR and UART variants. The factory UART variant needs no soldering. To convert the STEP/DIR variant to UART, bridge J2 as shown below and connect PDN_UART to the appropriate UART pin on your mainboard.
+'''
+
+[[block]]
+key = "57a7f945527b8a48"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-uart-pads.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-uart-pads.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "8da7d850227cb7f9"
+type = "paragraph"
+origin = '''
+如果主板已通过跳线接通 UART，无需另接信号线。若主板的 RX 和 TX 分开引出，以 X 轴为例，将 X-RX 直接接到 PDN_UART，将 X-TX 串联 $1\,\mathrm{k}\Omega$ 电阻后接到同一个 PDN_UART。其他轴使用各自的 RX 和 TX。
+'''
+translate = '''
+If a jumper already connects the driver to the onboard UART, no extra signal wires are needed. For separate RX and TX lines, connect X-RX directly to PDN_UART and X-TX through a $1\,\mathrm{k}\Omega$ resistor to the same PDN_UART pin. Use the corresponding RX and TX pair for each additional axis.
+'''
+
+[[block]]
+key = "c453c22b0b5f031c"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2208-uart-wiring.webp').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2208/img/tmc-2208-uart-wiring.webp').default} width="80%"/>
+'''
+
+[[block]]
+key = "0c909cd7e36e11e1"
+type = "heading"
+origin = '''
+### SKR 3 主板跳线与引脚
+'''
+translate = '''
+### SKR 3 Jumpers and Pins
+'''
+
+[[block]]
+key = "5bdbac6706f6c673"
+type = "paragraph"
+origin = '''
+以下以 BIGTREETECH SKR 3 为例。请先断开主电源和 USB。图中展示了所有插座的 UART 跳线位置，只需调整使用该模式的插座。下表按图中插座从左到右的顺序列出引脚。其他型号主板的跳线位置和引脚编号可能不同。
+'''
+translate = '''
+This example uses the BIGTREETECH SKR 3. Disconnect both the main power supply and USB. The diagram shows the UART jumper positions for all sockets. From left to right, the sockets are X, Y, Z, E0 and E1. Only change the sockets using this mode. Jumper positions and pin assignments may differ on other boards.
+'''
+
+[[block]]
+key = "8826a3a92affae74"
+type = "paragraph"
+origin = '''
+按图示方向，在使用 UART 的每个驱动插座内只安装 1 个通信跳线帽，横向短接从上往下第 3 排红框内的两根针。每个插座使用独立的单线 UART。
+'''
+translate = '''
+With the board oriented as shown, fit one jumper per UART socket. Connect the two pins in the red box horizontally in the third row from the top. Each socket uses a separate single-wire UART connection.
+'''
+
+[[block]]
+key = "9f42580a37056979"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-uart.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-uart.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "19500e8569544b59"
+type = "table"
+origin = '''
+| SKR 3 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `uart_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| SKR 3 driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `uart_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "b7f3cb1dfc676821"
+type = "heading"
+origin = '''
+### Klipper UART 配置
+'''
+translate = '''
+### Klipper UART Config
+'''
+
+[[block]]
+key = "f14abe6c0b77d235"
+type = "paragraph"
+origin = '''
+以下配置适用于 SKR 3 的 X 轴。在 `printer.cfg` 中添加或修改对应的驱动配置段。若配置 Y 轴，将 `stepper_x` 改为 `stepper_y`，并将 `uart_pin` 改为 `PD0`。
+'''
+translate = '''
+This example configures the X axis on an SKR 3. Add or update the driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `uart_pin` to `PD0`.
+'''
+
+[[block]]
+key = "a919badcb09e8e72"
+type = "paragraph"
+origin = '''
+如果使用 STEP/DIR 独立模式，请保留 `[stepper_x]` 中的运动设置，跳过下方的驱动配置段和通信检查。
+'''
+translate = '''
+In standalone STEP/DIR mode, keep the motion settings in `[stepper_x]` and skip the driver section and communication test below.
+'''
+
+[[block]]
+key = "eac0a5c07b5f2f41"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc2208 stepper_x]
+uart_pin: PD5
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: False
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc2208 stepper_x]
+uart_pin: PD5
+run_current: 0.80
+sense_resistor: 0.110
+interpolate: False
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "9d2c0a2e15ea039b"
+type = "paragraph"
+origin = '''
+`run_current` 使用电流有效值。示例中的 0.80 A 相当于 800 mA。请根据电机额定电流和模块限制调整，切勿填入峰值电流。
+'''
+translate = '''
+`run_current` is the RMS current in amperes. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver limits. Never enter the peak current.
+'''
+
+[[block]]
+key = "eb76fb3f54b3aa3c"
+type = "paragraph"
+origin = '''
+`sense_resistor` 是模块采样电阻的阻值，单位为欧姆。请核对实际阻值后再保存。
+'''
+translate = '''
+`sense_resistor` is the value of the current sense resistor on the module, in ohms. Check the actual value before saving.
+'''
+
+[[block]]
+key = "240bade9c128fe46"
+type = "paragraph"
+origin = '''
+单线 UART 只需设置 `uart_pin`。如果 RX 和 TX 分开接线，请将 `uart_pin` 设为主板的 RX 引脚，并添加 `tx_pin` 指定 TX 引脚。
+'''
+translate = '''
+For a single-wire UART, set only `uart_pin`. If RX and TX are wired separately, set `uart_pin` to the mainboard RX pin and add `tx_pin` for the TX pin.
+'''
+
+[[block]]
+key = "1a9041ddd949d798"
+type = "paragraph"
+origin = '''
+`interpolate` 设为 `True` 时，驱动内部插值至 256 细分。设为 `False` 时关闭插值。`stealthchop_threshold: 0` 表示关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+Set `interpolate` to `True` to enable internal interpolation to 256 microsteps or `False` to disable it. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "ff9a5655076ee8f1"
+type = "paragraph"
+origin = '''
+保存 `printer.cfg`，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果能读到 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。其他轴请将 `stepper_x` 换成对应的配置段名称。
+'''
+translate = '''
+Save `printer.cfg`, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. If the output includes register values such as `DRV_STATUS`, Klipper can read the driver status. For another axis, replace `stepper_x` with its stepper section name.
+'''
+
+[[block]]
+key = "6e9913b6dd0a8c4a"
+type = "paragraph"
+origin = '''
+如果出现 `Unable to read tmc uart` 或无法读取 `IFCNT`，请先确认电机电源已接通。仅连接 USB 通常无法给驱动供电。断电后检查 UART 跳线和模块焊盘，再核对 `uart_pin` 是否与插座对应。
+'''
+translate = '''
+If you see `Unable to read tmc uart` or Klipper cannot read `IFCNT`, check that motor power is on. USB alone usually cannot power the driver. Disconnect power before inspecting the UART jumper and module pads, then verify that `uart_pin` matches the socket.
+'''
+
+[[block]]
+key = "c56a16ccc3649027"
+type = "heading"
+origin = '''
+### Marlin UART 配置
+'''
+translate = '''
+### Marlin UART Config
+'''
+
+[[block]]
+key = "de6b1b9c941cd72e"
+type = "paragraph"
+origin = '''
+以 Marlin 2.1.x 的 X 轴为例。其他轴请使用对应的轴名。
+'''
+translate = '''
+This example uses the X axis in Marlin 2.1.x. Substitute the appropriate axis name for other drivers.
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5"
+type = "list"
+composite = true
+origin = '''
+{{6b479f1e2bce3fa5-d84c15c9dc2fc491}}
+{{6b479f1e2bce3fa5-0ec048216d9041ad}}
+{{6b479f1e2bce3fa5-4184644d3a974986}}
+{{6b479f1e2bce3fa5-6eeba633e9c212a4}}
+'''
+translate = '''
+{{6b479f1e2bce3fa5-d84c15c9dc2fc491}}
+{{6b479f1e2bce3fa5-0ec048216d9041ad}}
+{{6b479f1e2bce3fa5-4184644d3a974986}}
+{{6b479f1e2bce3fa5-6eeba633e9c212a4}}
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-d84c15c9dc2fc491"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6b479f1e2bce3fa5-d84c15c9dc2fc491-3b3606e3f4faccb6}}
+'''
+translate = '''
+1. {{6b479f1e2bce3fa5-d84c15c9dc2fc491-3b3606e3f4faccb6}}
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-d84c15c9dc2fc491-3b3606e3f4faccb6"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号一致，将 `X_DRIVER_TYPE` 设为 `TMC2208`。
+'''
+translate = '''
+In `Configuration.h`, check that `MOTHERBOARD` matches your mainboard and set `X_DRIVER_TYPE` to `TMC2208`.
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-0ec048216d9041ad"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6b479f1e2bce3fa5-0ec048216d9041ad-e486bfb67bec61b3}}
+'''
+translate = '''
+2. {{6b479f1e2bce3fa5-0ec048216d9041ad-e486bfb67bec61b3}}
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-0ec048216d9041ad-e486bfb67bec61b3"
+type = "paragraph"
+origin = '''
+在 SKR 3 上，确认 X 轴已安装 UART 跳线，`X_SERIAL_TX_PIN` 为 `PD5`。
+'''
+translate = '''
+On an SKR 3, check that the X-axis UART jumper is installed and `X_SERIAL_TX_PIN` is `PD5`.
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-4184644d3a974986"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6b479f1e2bce3fa5-4184644d3a974986-6ee5232997ce9eda}}
+'''
+translate = '''
+3. {{6b479f1e2bce3fa5-4184644d3a974986-6ee5232997ce9eda}}
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-4184644d3a974986-6ee5232997ce9eda"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`，并核对 `X_RSENSE`。
+'''
+translate = '''
+In `Configuration_adv.h`, set `X_CURRENT` (mA RMS) and `X_MICROSTEPS`, then check `X_RSENSE`.
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-6eeba633e9c212a4"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6b479f1e2bce3fa5-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+translate = '''
+4. {{6b479f1e2bce3fa5-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+
+[[block]]
+key = "6b479f1e2bce3fa5-6eeba633e9c212a4-ea20490fef0d26f8"
+type = "paragraph"
+origin = '''
+如需检查通信，请启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122` 查看驱动状态。
+'''
+translate = '''
+To check communication, enable `TMC_DEBUG`. Compile and flash the firmware, then send `M122` to view the driver status.
+'''
+
+[[block]]
+key = "6f8cffb75ea1a6a6"
+type = "paragraph"
+origin = '''
+输出中出现 `Testing X connection... OK` 表示 X 轴通信正常。若显示 `All HIGH` 或 `All LOW`，先确认电机供电，再断电检查 UART 跳线和对应轴的引脚设置。
+'''
+translate = '''
+`Testing X connection... OK` confirms communication with the X driver. If you see `All HIGH` or `All LOW`, check motor power first. Then disconnect power and check the UART jumpers and pin settings for that axis.
+'''
+
+[[block]]
+key = "fb52bd195472c1c7"
+type = "paragraph"
+origin = '''
+如果模块使用 STEP/DIR 独立模式，请将 `X_DRIVER_TYPE` 设为 `TMC2208_STANDALONE`。此时由硬件设置电流和细分，无需执行上述通信检查。
+'''
+translate = '''
+For standalone STEP/DIR mode, set `X_DRIVER_TYPE` to `TMC2208_STANDALONE`. The hardware sets current and microstepping in this mode. Skip the communication check above.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## References
+'''
+
+[[block]]
+key = "28797c9e235e660a"
+type = "list"
+composite = true
+origin = '''
+{{28797c9e235e660a-ce000aa937a284a5}}
+{{28797c9e235e660a-a50ae3e685398081}}
+'''
+translate = '''
+{{28797c9e235e660a-ce000aa937a284a5}}
+{{28797c9e235e660a-a50ae3e685398081}}
+'''
+
+[[block]]
+key = "28797c9e235e660a-ce000aa937a284a5"
+type = "listItem"
+composite = true
+origin = '''
+- {{28797c9e235e660a-ce000aa937a284a5-cce42798ee07bcac}}
+'''
+translate = '''
+- {{28797c9e235e660a-ce000aa937a284a5-cce42798ee07bcac}}
+'''
+
+[[block]]
+key = "28797c9e235e660a-ce000aa937a284a5-cce42798ee07bcac"
+type = "paragraph"
+origin = '''
+[TMC2208 V3.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2208/V3.0/TMC2208-V3.0%20manual.pdf>)
+'''
+translate = '''
+[TMC2208 V3.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2208/V3.0/TMC2208-V3.0%20manual.pdf>)
+'''
+
+[[block]]
+key = "28797c9e235e660a-a50ae3e685398081"
+type = "listItem"
+composite = true
+origin = '''
+- {{28797c9e235e660a-a50ae3e685398081-5cb388969f84bccf}}
+'''
+translate = '''
+- {{28797c9e235e660a-a50ae3e685398081-5cb388969f84bccf}}
+'''
+
+[[block]]
+key = "28797c9e235e660a-a50ae3e685398081-5cb388969f84bccf"
+type = "paragraph"
+origin = '''
+[Klipper 配置参考](https://www.klipper3d.org/Config_Reference.html#tmc2208)
+'''
+translate = '''
+[Klipper configuration reference](https://www.klipper3d.org/Config_Reference.html#tmc2208)
+'''
+
+[[block]]
+key = "a648ad38323ece8f"
+type = "admonition"
+composite = true
+origin = '''
+:::info[原理图]
+
+{{a648ad38323ece8f-b9fd0a8bbd392dd0}}
+
+:::
+'''
+translate = '''
+:::info[Schematic]
+
+{{a648ad38323ece8f-b9fd0a8bbd392dd0}}
+
+:::
+'''
+
+[[block]]
+key = "a648ad38323ece8f-b9fd0a8bbd392dd0"
+type = "list"
+composite = true
+origin = '''
+{{a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0}}
+'''
+translate = '''
+{{a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0}}
+'''
+
+[[block]]
+key = "a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0"
+type = "listItem"
+composite = true
+origin = '''
+- {{a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0-de061a5d0b2558c2}}
+'''
+translate = '''
+- {{a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0-de061a5d0b2558c2}}
+'''
+
+[[block]]
+key = "a648ad38323ece8f-b9fd0a8bbd392dd0-b9fd0a8bbd392dd0-de061a5d0b2558c2"
+type = "paragraph"
+origin = '''
+[TMC2208-V3.0SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2208/V3.0/Hardware/TMC2208-V3.0SCH.pdf>)
+'''
+translate = '''
+[TMC2208-V3.0SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2208/V3.0/Hardware/TMC2208-V3.0SCH.pdf>)
+'''

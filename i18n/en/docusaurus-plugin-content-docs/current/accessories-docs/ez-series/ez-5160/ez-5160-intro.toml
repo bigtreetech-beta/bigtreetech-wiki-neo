@@ -1,0 +1,226 @@
+[metadata]
+
+[[block]]
+key = "cc677ec886d6c673"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: EZ5160 Pro 步进电机驱动模块的规格与安装
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: EZ5160 Pro stepper motor driver specifications and installation
+---
+'''
+
+[[block]]
+key = "28d994506ec58d47"
+type = "heading"
+origin = '''
+# EZ5160 Pro
+'''
+translate = '''
+# EZ5160 Pro
+'''
+
+[[block]]
+key = "51992b7c43b5915b"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{51992b7c43b5915b-1d539e96691ee002}}
+
+{{51992b7c43b5915b-9c3aaedc83e362c7}}
+
+{{51992b7c43b5915b-62c38181f2e3aa50}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{51992b7c43b5915b-1d539e96691ee002}}
+
+{{51992b7c43b5915b-9c3aaedc83e362c7}}
+
+{{51992b7c43b5915b-62c38181f2e3aa50}}
+
+</div>
+'''
+
+[[block]]
+key = "51992b7c43b5915b-1d539e96691ee002"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ez-5160-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/ez-series/ez-5160/img/ez-5160-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "51992b7c43b5915b-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Overview
+'''
+
+[[block]]
+key = "51992b7c43b5915b-62c38181f2e3aa50"
+type = "paragraph"
+origin = '''
+EZ5160 Pro 是一款采用金手指接口的步进电机驱动模块，适用于配有 EZ 驱动插座的主板。通过 SPI 可以设置电流和细分，选择低噪声的 stealthChop 或适合高速运动的 spreadCycle。
+'''
+translate = '''
+The EZ5160 Pro is a stepper motor driver with an edge connector for EZ driver sockets. Use SPI to set motor current and microstep resolution and to select stealthChop for quiet operation or spreadCycle for high speeds.
+'''
+
+[[block]]
+key = "6e013770e2ab949c"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specification */}
+'''
+translate = '''
+## Specifications {/* #specification */}
+'''
+
+[[block]]
+key = "4400d7f8cd199aab"
+type = "table"
+origin = '''
+| 参数 | EZ5160 Pro V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC5160-TA |
+| 电机供电电压 | VM 8–48 V DC |
+| 电流有效值 | 2.5 A |
+| 峰值电流 | 3 A |
+| 采样电阻 | $0.075 \Omega$ |
+| 最大细分 | 256 |
+| 工作模式 | SPI |
+| 尺寸 | $18.5 \times 20\,\mathrm{mm}$ |
+'''
+translate = '''
+| Parameter | EZ5160 Pro V1.0 |
+| --- | --- |
+| Driver IC | TMC5160-TA |
+| Motor supply voltage | VM 8–48 V DC |
+| RMS current | 2.5 A |
+| Peak current | 3 A |
+| Sense resistance | $0.075 \Omega$ |
+| Maximum microsteps per full step | 256 |
+| Operating mode | SPI |
+| Dimensions | $18.5 \times 20\,\mathrm{mm}$ |
+'''
+
+[[block]]
+key = "698a6f00e651351b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{698a6f00e651351b-d4b75e2ac1664963}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{698a6f00e651351b-d4b75e2ac1664963}}
+
+:::
+'''
+
+[[block]]
+key = "698a6f00e651351b-d4b75e2ac1664963"
+type = "paragraph"
+origin = '''
+EZ 插座最大承受电流为 3 A。供电电压超过 36 V 或电流超过 1.5 A 时，必须使用风扇等主动散热装置。
+'''
+translate = '''
+The EZ socket is rated for a maximum of 3 A. Use active cooling, such as a fan, when the supply voltage exceeds 36 V or the current exceeds 1.5 A.
+'''
+
+[[block]]
+key = "0dfde3e7e441fb93"
+type = "list"
+composite = true
+origin = '''
+{{0dfde3e7e441fb93-0e004bc49ffca5df}}
+{{0dfde3e7e441fb93-7737bda3b96c2f09}}
+'''
+translate = '''
+{{0dfde3e7e441fb93-0e004bc49ffca5df}}
+{{0dfde3e7e441fb93-7737bda3b96c2f09}}
+'''
+
+[[block]]
+key = "0dfde3e7e441fb93-0e004bc49ffca5df"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0dfde3e7e441fb93-0e004bc49ffca5df-74f3d681b8c90cf5}}
+'''
+translate = '''
+1. {{0dfde3e7e441fb93-0e004bc49ffca5df-74f3d681b8c90cf5}}
+'''
+
+[[block]]
+key = "0dfde3e7e441fb93-0e004bc49ffca5df-74f3d681b8c90cf5"
+type = "paragraph"
+origin = '''
+[硬件安装与接线](./ez-5160-hardware.md)
+'''
+translate = '''
+[Installation and wiring](./ez-5160-hardware.md)
+'''
+
+[[block]]
+key = "0dfde3e7e441fb93-7737bda3b96c2f09"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0dfde3e7e441fb93-7737bda3b96c2f09-7278daccdec30e0c}}
+'''
+translate = '''
+2. {{0dfde3e7e441fb93-7737bda3b96c2f09-7278daccdec30e0c}}
+'''
+
+[[block]]
+key = "0dfde3e7e441fb93-7737bda3b96c2f09-7278daccdec30e0c"
+type = "paragraph"
+origin = '''
+[Klipper 和 Marlin 配置](./ez-5160-firmware.md)
+'''
+translate = '''
+[Klipper and Marlin configuration](./ez-5160-firmware.md)
+'''
+
+[[block]]
+key = "c70b839024eceb0a"
+type = "heading"
+origin = '''
+## 产品购买链接
+'''
+translate = '''
+## Where to Buy
+'''
+
+[[block]]
+key = "2cff80a975ac06c5"
+type = "paragraph"
+origin = '''
+[EZ5160 Pro 官方购买链接](<https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082>)
+'''
+translate = '''
+[EZ5160 Pro on the BIQU store](<https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082>)
+'''
