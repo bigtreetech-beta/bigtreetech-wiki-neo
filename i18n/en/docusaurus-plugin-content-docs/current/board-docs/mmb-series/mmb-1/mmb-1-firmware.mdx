@@ -55,7 +55,15 @@ cd ~/katapult
 make menuconfig
 ```
 
-Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PB0/PB1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit, then run these commands in DFU mode.
+Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PB0/PB1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit.
+
+:::warning
+
+A full chip erase removes the existing firmware and bootloader. Only consider it on first installation if the board already has an application and you have no other way to enter Katapult. Verify the target board, back up the firmware and make sure you can restore it. Then use STM32CubeProgrammer in DFU mode to erase the chip so the board boots into Katapult after flashing. Skip the erase for routine updates.
+
+:::
+
+Close STM32CubeProgrammer if it is open. Make sure the MMB is in DFU mode before running these commands.
 
 ```bash
 make
@@ -91,24 +99,23 @@ cd ~/klipper
 make flash FLASH_DEVICE=0483:df11
 ```
 
-After reset, USB users should run `ls /dev/serial/by-id/` and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and query the UUID.
+After reset, run `ls /dev/serial/by-id/` for USB and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and configure Klipper as described below.
 
 ### Update via Katapult
 
-Wait until the printer is idle and cool, then stop Klipper. After installing Katapult, query the MMB UUID as shown below. For an existing setup, use the `canbus_uuid` from your working configuration.
+Wait until the printer is idle and cool, then stop Klipper.
 
 ```bash
 sudo systemctl stop klipper
-python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 
-:::warning[Verify the MMB UUID before flashing]
+Skip the query if you know the target UUID. For updates, use the `canbus_uuid` from your existing configuration.
 
-If the query returns multiple UUIDs, do not select one by its position in the list. You could flash the wrong device.
+Run the following query only for a first installation with an unknown UUID. Querying a bus with multiple nodes can put devices into the bus-off state. Power off and leave only the CAN adapter and target board connected. Check for one 120 ohm termination resistor at each end of the bus, then power on, run the query and record the UUID for `Application: Katapult`.
 
-For the first flash with a dedicated CAN adapter such as a U2C, you can power off and leave only the adapter and MMB connected. Check that each end of the bus has one 120 ohm termination resistor, then power on and repeat the query. After flashing, power off before restoring the original wiring and termination settings.
-
-:::
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 
 Replace `YOUR_UUID` with the MMB UUID before running this command.
 
@@ -116,9 +123,11 @@ Replace `YOUR_UUID` with the MMB UUID before running this command.
 python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/klipper.bin
 ```
 
+If you changed the wiring to look up the UUID, power off after flashing succeeds. Restore the original wiring and termination settings before powering on again.
+
 ## Configure Klipper
 
-For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` on the host to find uninitialized nodes. Nodes already connected to Klipper will not appear.
+For CAN, use the UUID you recorded earlier. If you do not know the UUID on first connection, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` with the printer idle and Klipper stopped. Record the target UUID. Nodes already connected to Klipper do not appear.
 
 Add only the section for your connection type to `printer.cfg` and replace the example device path or UUID.
 

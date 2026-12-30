@@ -46,8 +46,8 @@ import TabItem from '@theme/TabItem';
     <TabItem value="marlin" label="Marlin">
 
         1. 启用 `FAN_SOFT_PWM`。
-        2. 将 `SOFT_PWM_SCALE` 设为 `5`。
-        3. 重新编译并写入固件，通过风扇控制菜单验证调速和停转。
+        2. 将 `SOFT_PWM_SCALE` 设为 `5`。该设置会提高风扇和加热器的软件 PWM 频率，同时降低调节分辨率。
+        3. 重新编译并写入固件，通过风扇控制菜单验证调速和停转。打印前，确认热端和热床温度能稳定在各自的设定值附近。
 
     </TabItem>
 

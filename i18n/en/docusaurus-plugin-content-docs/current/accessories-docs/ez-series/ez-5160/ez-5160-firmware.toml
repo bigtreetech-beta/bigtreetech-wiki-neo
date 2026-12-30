@@ -1,0 +1,345 @@
+[metadata]
+
+[[block]]
+key = "5b171b176032fb50"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: EZ5160 Pro 步进电机驱动模块的 Klipper 和 Marlin 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: EZ5160 Pro stepper motor driver Klipper and Marlin configuration
+---
+'''
+
+[[block]]
+key = "4073aad94a576cbe"
+type = "heading"
+origin = '''
+# EZ5160 Pro 固件配置
+'''
+translate = '''
+# EZ5160 Pro Firmware Configuration
+'''
+
+[[block]]
+key = "93d12a6ca2a9af23"
+type = "paragraph"
+origin = '''
+以下示例适用于 SKR 3 EZ 的 X 轴。接线前请断开主电源和 USB。使用其他主板时，按实际接线替换片选和 SPI 引脚。
+'''
+translate = '''
+These examples use the X axis on an SKR 3 EZ. Disconnect the main supply and USB before wiring. For other boards, replace the chip select and SPI pins to match your wiring.
+'''
+
+[[block]]
+key = "ee52a2584e2f5366"
+type = "heading"
+origin = '''
+## SKR 3 EZ 引脚设置
+'''
+translate = '''
+## SKR 3 EZ Pin Assignments
+'''
+
+[[block]]
+key = "7af8d1878dd8f11d"
+type = "paragraph"
+origin = '''
+每个 EZ 插座有独立的片选引脚。下图右上角 UART 列中的引脚在 SPI 模式下用作片选。
+'''
+translate = '''
+Each EZ socket has its own chip select pin. In SPI mode, use the pins in the UART column at the top right of the diagram for chip select.
+'''
+
+[[block]]
+key = "9cc58f594eb8c372"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3-ez/img/skr-3-ez-pinout.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "daa4680c625a5eea"
+type = "paragraph"
+origin = '''
+各轴共用 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。片选引脚按下表设置。
+'''
+translate = '''
+All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Set the chip select pin for each socket as follows.
+'''
+
+[[block]]
+key = "b2490333ea8c57cc"
+type = "table"
+origin = '''
+| 插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| Socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "b0cb9a358fc59fbe"
+type = "heading"
+origin = '''
+## Klipper SPI 配置 {/* #klipper-配置文件参考 */}
+'''
+translate = '''
+## <span id="klipper-配置文件参考" style={{scrollMarginTop: "inherit"}} />Klipper SPI Configuration
+'''
+
+[[block]]
+key = "f39332bf3e3bccb5"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中添加或更新 X 轴的驱动配置段。使用 Y 轴时，将 `stepper_x` 改为 `stepper_y`，并将 `cs_pin` 改为 `PD0`。
+'''
+translate = '''
+Add or update the X driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
+'''
+
+[[block]]
+key = "c2b062f5d2c28f25"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc5160 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.075
+interpolate: False
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc5160 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.075
+interpolate: False
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "90fdb330834edbed"
+type = "paragraph"
+origin = '''
+`run_current` 使用电流有效值，示例中的 0.80 A 等于 800 mA。请根据电机和驱动的额定值以及插座限制调整，切勿填入峰值电流。`sense_resistor` 对应模块的采样电阻，单位为欧姆。
+'''
+translate = '''
+`run_current` is the RMS current. The example uses 0.80 A, equivalent to 800 mA. Adjust it within the motor, driver and connector ratings. Never enter peak current. `sense_resistor` is the resistance of the sense resistor in ohms.
+'''
+
+[[block]]
+key = "d6971f153414b172"
+type = "paragraph"
+origin = '''
+`interpolate: False` 关闭内部插值。`stealthchop_threshold: 0` 关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+`interpolate: False` disables internal interpolation. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "77add9a69ddf0b12"
+type = "paragraph"
+origin = '''
+保存配置，确认供电正常后重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果输出包含 `DRV_STATUS` 等寄存器的值，说明 Klipper 能读取驱动状态。
+'''
+translate = '''
+Save the configuration, verify power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. Register values such as `DRV_STATUS` confirm that Klipper can read the driver status.
+'''
+
+[[block]]
+key = "35d260bb7d72ffb7"
+type = "heading"
+origin = '''
+## Marlin 配置
+'''
+translate = '''
+## Marlin Configuration
+'''
+
+[[block]]
+key = "f1b9ff7d05240d1b"
+type = "paragraph"
+origin = '''
+TMC5160 的 SPI 模式需要 Marlin 2.0 或更高版本。以下以 Marlin 2.1.x 为例。
+'''
+translate = '''
+SPI operation with the TMC5160 requires Marlin 2.0 or later. The steps below use Marlin 2.1.x.
+'''
+
+[[block]]
+key = "133c173891a114bf"
+type = "list"
+composite = true
+origin = '''
+{{133c173891a114bf-cbab43bf0157b908}}
+{{133c173891a114bf-bda676b8d5fc80b4}}
+{{133c173891a114bf-83077f4d5e3cb8f6}}
+{{133c173891a114bf-035e34039eee90b5}}
+{{133c173891a114bf-47ea31a09cdb0882}}
+'''
+translate = '''
+{{133c173891a114bf-cbab43bf0157b908}}
+{{133c173891a114bf-bda676b8d5fc80b4}}
+{{133c173891a114bf-83077f4d5e3cb8f6}}
+{{133c173891a114bf-035e34039eee90b5}}
+{{133c173891a114bf-47ea31a09cdb0882}}
+'''
+
+[[block]]
+key = "133c173891a114bf-cbab43bf0157b908"
+type = "listItem"
+composite = true
+origin = '''
+1. {{133c173891a114bf-cbab43bf0157b908-1f9132f29addb134}}
+'''
+translate = '''
+1. {{133c173891a114bf-cbab43bf0157b908-1f9132f29addb134}}
+'''
+
+[[block]]
+key = "133c173891a114bf-cbab43bf0157b908-1f9132f29addb134"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号匹配，将 `X_DRIVER_TYPE` 设为 `TMC5160`。
+'''
+translate = '''
+In `Configuration.h`, check that `MOTHERBOARD` matches the board and set `X_DRIVER_TYPE` to `TMC5160`.
+'''
+
+[[block]]
+key = "133c173891a114bf-bda676b8d5fc80b4"
+type = "listItem"
+composite = true
+origin = '''
+2. {{133c173891a114bf-bda676b8d5fc80b4-7dd91a0df486da4b}}
+'''
+translate = '''
+2. {{133c173891a114bf-bda676b8d5fc80b4-7dd91a0df486da4b}}
+'''
+
+[[block]]
+key = "133c173891a114bf-bda676b8d5fc80b4-7dd91a0df486da4b"
+type = "paragraph"
+origin = '''
+在主板引脚文件中核对 `X_CS_PIN` 为 `PD5`，`TMC_SPI_SCK` 为 `PE14`，`TMC_SPI_MOSI` 为 `PE13`，`TMC_SPI_MISO` 为 `PE15`。
+'''
+translate = '''
+In the board pins file, verify `X_CS_PIN` is `PD5`, `TMC_SPI_SCK` is `PE14`, `TMC_SPI_MOSI` is `PE13` and `TMC_SPI_MISO` is `PE15`.
+'''
+
+[[block]]
+key = "133c173891a114bf-83077f4d5e3cb8f6"
+type = "listItem"
+composite = true
+origin = '''
+3. {{133c173891a114bf-83077f4d5e3cb8f6-89cab3d3a5d4078d}}
+'''
+translate = '''
+3. {{133c173891a114bf-83077f4d5e3cb8f6-89cab3d3a5d4078d}}
+'''
+
+[[block]]
+key = "133c173891a114bf-83077f4d5e3cb8f6-89cab3d3a5d4078d"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中启用 `TMC_USE_SW_SPI`。将 `X_RSENSE` 设为 `0.075`，设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`。
+'''
+translate = '''
+Enable `TMC_USE_SW_SPI` in `Configuration_adv.h`. Set `X_RSENSE` to `0.075` and configure `X_CURRENT` (mA RMS) and `X_MICROSTEPS`.
+'''
+
+[[block]]
+key = "133c173891a114bf-035e34039eee90b5"
+type = "listItem"
+composite = true
+origin = '''
+4. {{133c173891a114bf-035e34039eee90b5-800c0f9c038f4307}}
+'''
+translate = '''
+4. {{133c173891a114bf-035e34039eee90b5-800c0f9c038f4307}}
+'''
+
+[[block]]
+key = "133c173891a114bf-035e34039eee90b5-800c0f9c038f4307"
+type = "paragraph"
+origin = '''
+若修改细分，请同步更新 `Configuration.h` 中 `DEFAULT_AXIS_STEPS_PER_UNIT` 对应轴的值。例如，细分从 16 改为 32，原来的 80 步/mm 应改为 160 步/mm。
+'''
+translate = '''
+If you change microstepping, update the corresponding value in `DEFAULT_AXIS_STEPS_PER_UNIT` in `Configuration.h`. For example, increasing from 16 to 32 microsteps changes 80 steps/mm to 160 steps/mm.
+'''
+
+[[block]]
+key = "133c173891a114bf-47ea31a09cdb0882"
+type = "listItem"
+composite = true
+origin = '''
+5. {{133c173891a114bf-47ea31a09cdb0882-d30f7f710d28c51a}}
+'''
+translate = '''
+5. {{133c173891a114bf-47ea31a09cdb0882-d30f7f710d28c51a}}
+'''
+
+[[block]]
+key = "133c173891a114bf-47ea31a09cdb0882-d30f7f710d28c51a"
+type = "paragraph"
+origin = '''
+在 `Configuration_adv.h` 中启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122`。出现 `Testing X connection... OK` 表示 X 轴通信正常。
+'''
+translate = '''
+Enable `TMC_DEBUG` in `Configuration_adv.h`. Compile and flash the firmware, then send `M122`. The message `Testing X connection... OK` confirms communication with the X driver.
+'''
+
+[[block]]
+key = "acfa08dd4c48ebf4"
+type = "heading"
+origin = '''
+## 通信故障排查
+'''
+translate = '''
+## Troubleshooting SPI Communication
+'''
+
+[[block]]
+key = "a1e053f83f8167d4"
+type = "paragraph"
+origin = '''
+如果 Klipper 报 `Unable to write tmc spi` 或 Marlin 显示 `All HIGH` 或 `All LOW`，请先确认电机电源已接通。断电后检查模块方向和接线，核对片选引脚与实际插座是否一致，再检查时钟线和数据线。
+'''
+translate = '''
+If Klipper reports `Unable to write tmc spi` or Marlin reports `All HIGH` or `All LOW`, check motor power first. Disconnect power before inspecting the module orientation and wiring. Verify the chip select pin for the socket, then check the clock and data lines.
+'''
+
+[[block]]
+key = "8f3367e18191acc3"
+type = "paragraph"
+origin = '''
+[查看接口和供电接线图](./ez-5160-hardware.md)
+'''
+translate = '''
+[View the connector and power diagrams](./ez-5160-hardware.md)
+'''

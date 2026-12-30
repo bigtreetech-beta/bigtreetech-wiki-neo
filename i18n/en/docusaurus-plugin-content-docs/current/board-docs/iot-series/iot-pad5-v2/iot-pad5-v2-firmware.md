@@ -101,7 +101,7 @@ When using Pad5's USB OTG flash system to eMMC version hardware, please refer to
                     <ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/pi9.webp').default} width="60%"/>
             </TabItem>
             <TabItem value="rpi-emmc" label="eMMC Version">
-                1. Install the rpiboot Utility. Available in both [Windows](http://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) and [Mac/Linux](https://github.com/raspberrypi/usbboot#building) versions
+                1. Install the rpiboot Utility. Available in both [Windows](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) and [Mac/Linux](https://github.com/raspberrypi/usbboot#building) versions
 
                 2. Set the nRPIBOOT and USB_OTG DIP switches to ON to enter BOOT mode.
 
@@ -256,7 +256,7 @@ Set both 2-pin I2C DIP switches to ON; this enables the touch signal line for th
 
 <Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
-        1. Edit ` /boot/firmware/config.txt` as follows. And restart the device after editing the configuration. The OV5647 camera is used here as an example. If you are using a different camera model, replace the overlay with the appropriate one.
+        1. Edit `/boot/firmware/config.txt` as follows. And restart the device after editing the configuration. The OV5647 camera is used here as an example. If you are using a different camera model, replace the overlay with the appropriate one.
 
             <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
@@ -297,7 +297,7 @@ Set both 2-pin I2C DIP switches to ON; this enables the touch signal line for th
             https://www.raspberrypi.com/documentation/computers/camera_software.html
     </TabItem>
     <TabItem value="cb2" label="BIGTREETECH CB2">
-        1. Add `csi ` to the `overlays` value in ` /boot/armbianEnv.txt `, separating multiple overlays with spaces, then restart the device; the current CB2 system image supports only the ` ov5647` and `imx219` CSI camera drivers, and the system will automatically detect the camera type, so no additional configuration is required.
+        1. Add `csi` to the `overlays` value in `/boot/armbianEnv.txt`, separating multiple overlays with spaces, then restart the device; the current CB2 system image supports only the `ov5647` and `imx219` CSI camera drivers, and the system will automatically detect the camera type, so no additional configuration is required.
 
         2. After booting, run:
 

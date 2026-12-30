@@ -119,7 +119,7 @@ import TabItem from '@theme/TabItem';
 
         <ImageView src={require('./img/octopus-pro-driver-step-dir.webp').default} width="80%"/>
 
-        按驱动型号设置细分跳线。
+        按驱动型号设置细分跳线。使用 A4988 或 DRV8825 时，还需用跳线帽短接 `RST` 和 `SLP`。
 
         <ImageView src={require('./img/octopus-pro-driver-step-dir-config.webp').default} width="80%"/>
 

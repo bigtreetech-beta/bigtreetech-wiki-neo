@@ -67,13 +67,13 @@ translate = '''
 '''
 
 [[block]]
-key = "b31067a9fbf85f98"
+key = "aedad173b531a73b"
 type = "paragraph"
 origin = '''
-写入 Klipper 固件参考 [EBB 系列固件 (STM32H723)](../ebb-firmware-h723.mdx)
+按 [STM32H723 固件教程](../ebb-firmware-h723.mdx) 编译并写入 Klipper。
 '''
 translate = '''
-Flash Klipper Firmware reference [EBB Series Firmware (STM32H723)](../ebb-firmware-h723.mdx)
+Follow the [STM32H723 firmware guide](../ebb-firmware-h723.mdx) to build and flash Klipper.
 '''
 
 [[block]]
@@ -84,6 +84,69 @@ origin = '''
 '''
 translate = '''
 ## Configuration File Reference
+'''
+
+[[block]]
+key = "d78ac15d776460e3"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{d78ac15d776460e3-6c2081643a0b59cd}}
+
+{{d78ac15d776460e3-8db20e36aeeb7cf5}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{d78ac15d776460e3-6c2081643a0b59cd}}
+
+{{d78ac15d776460e3-8db20e36aeeb7cf5}}
+
+:::
+'''
+
+[[block]]
+key = "d78ac15d776460e3-6c2081643a0b59cd"
+type = "paragraph"
+origin = '''
+示例中的 `min_extrude_temp: 0` 允许冷挤出。不要直接套用示例的温度限制。请保留本机的冷挤出保护，按热端和温度传感器规格核对 `min_temp` 和 `max_temp`。
+'''
+translate = '''
+The example sets `min_extrude_temp: 0`, which allows cold extrusion. Do not copy the example temperature limits directly. Keep cold extrusion protection enabled and check `min_temp` and `max_temp` against the specifications of your hotend and temperature sensor.
+'''
+
+[[block]]
+key = "d78ac15d776460e3-8db20e36aeeb7cf5"
+type = "paragraph"
+origin = '''
+示例中的 `shutdown_speed: 0` 会在 Klipper 异常停机时停止热端和工具板的散热风扇。为保持散热，建议删除 `[heater_fan hotend_fan]` 和 `[temperature_fan ebbpro]` 中的这项设置，使用默认值 `1.0`。
+'''
+translate = '''
+In this example, `shutdown_speed: 0` stops the hotend and toolboard cooling fans when Klipper enters the shutdown state. To keep both fans running, we recommend removing this setting from `[heater_fan hotend_fan]` and `[temperature_fan ebbpro]` to use the default of `1.0`.
+'''
+
+[[block]]
+key = "6430f0e1e7d17d55"
+type = "paragraph"
+origin = '''
+将 `[mcu ebbpro]` 中的 `canbus_uuid` 替换为工具板的实际 UUID。示例使用 LGX Lite 挤出机和接入 MAX31865 的 PT1000。按实际硬件合并所需配置。
+'''
+translate = '''
+Replace `canbus_uuid` in `[mcu ebbpro]` with the actual toolboard UUID. The example uses an LGX Lite extruder and a PT1000 connected to the MAX31865. Merge only the settings that match your hardware.
+'''
+
+[[block]]
+key = "184f3d6308bb3c59"
+type = "paragraph"
+origin = '''
+若传感器直接接到 TH0，请在 `[extruder]` 中删除 MAX31865 的三行 `spi_software_*` 设置，将 `sensor_type` 改为实际传感器型号，并设置 `sensor_pin: ebbpro:PB1` 和 `pullup_resistor: 2200`。
+'''
+translate = '''
+If the sensor is connected directly to TH0, remove the three MAX31865 `spi_software_*` lines from `[extruder]`. Set `sensor_type` to match your sensor and use `sensor_pin: ebbpro:PB1` and `pullup_resistor: 2200`.
 '''
 
 [[block]]
@@ -100,4 +163,14 @@ translate = '''
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
+'''
+
+[[block]]
+key = "63eb28f6c6601d13"
+type = "paragraph"
+origin = '''
+首次加热前，核对加热引脚和温度保护设置，确认热端温度读数接近室温。若刷写时已断开加热棒，请断电后再接回。首次加热时请在现场观察温度变化。
+'''
+translate = '''
+Before heating, check the heater pin and temperature limits and confirm that the hotend reads close to room temperature. If you disconnected the heater cartridge for flashing, power off before reconnecting it. Monitor the temperature in person during the first heat-up.
 '''

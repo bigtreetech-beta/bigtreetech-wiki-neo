@@ -6,6 +6,7 @@ import { useQueryString } from '@docusaurus/theme-common';
 const boardVersions = new Map([
     ['skr-mini-e3', ['v3-0', 'v3-0-1']],
     ['octopus-pro', ['v1-0', 'v1-1']],
+    ['manta-m8p-v1', ['v1-0', 'v1-1']],
     ['kraken', ['v1-0', 'v1-1']],
     ['iot-cb2', ['standard', 'lite']],
     ['iot-pi-2', ['standard', 'lite']],

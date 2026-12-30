@@ -19,6 +19,12 @@ Use these pin assignments as examples. Merge only the sections you need without 
 
 For a PT1000, set the jumper as shown on the hardware page, then set `sensor_type: PT1000` and `pullup_resistor: 2200` for that channel.
 
+The `[bltouch]` and `[probe]` examples only specify pins. Choose the section for your probe and set `z_offset`. Keep the existing value if the probe is already calibrated. If you use the probe to home Z, set `endstop_pin` to `probe:z_virtual_endstop` and remove `position_endstop` in `[stepper_z]`. Make sure the probe is over the bed when homing Z. Before the first homing move, use `QUERY_PROBE` to check the probe state before and after triggering it. For a BLTouch, run `BLTOUCH_DEBUG COMMAND=pin_down` followed by `BLTOUCH_DEBUG COMMAND=touch_mode` before testing. Run `BLTOUCH_DEBUG COMMAND=pin_up` after the test. On a new installation, verify that homing works correctly before running `PROBE_CALIBRATE` to calibrate the offset.
+
+If the two Z motors use separate drivers on MOTOR3 and MOTOR4 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC section for your driver. Before homing for the first time, check that both sides move in the same direction. Leave the `stepper_z1` sections commented out if both motors use the two connectors on MOTOR3 or if MOTOR4 serves another purpose.
+
+The dual Z example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver.
+
 ```klipper_cfg title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
@@ -66,15 +72,14 @@ endstop_pin: PF4
 position_endstop: 0.5
 position_max: 200
 
-; Motor-4
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-; [stepper_]
+; Motor-4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+; [stepper_z1]
 ; step_pin: PB8
 ; dir_pin: PB9
-; enable_pin: PB7
-; endstop_pin: PF3
+; enable_pin: !PB7
+; microsteps: 16
+; rotation_distance: 8
 
 ; Motor-5
 [extruder]
@@ -191,9 +196,9 @@ pin: PA6
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
-; [tmc2209 stepper_]
+; [tmc2209 stepper_z1]
 ; uart_pin: PG11
-; diag_pin: PF3
+; # diag_pin: PF3
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
@@ -252,11 +257,11 @@ pin: PA6
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
-; [tmc2130 stepper_]
+; [tmc2130 stepper_z1]
 ; cs_pin: PG11
 ; spi_bus: spi4
-; diag1_pin: PF3
-; run_current: 0.800
+; # diag1_pin: PF3
+; run_current: 0.650
 ; stealthchop_threshold: 999999
 
 ; [tmc2130 extruder]

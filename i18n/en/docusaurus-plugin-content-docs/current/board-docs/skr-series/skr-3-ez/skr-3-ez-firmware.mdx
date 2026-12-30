@@ -21,7 +21,7 @@ Leave the USB / CAN switch released for USB. Press it down for CAN.
 
 ### Connect over CAN
 
-With a separate CAN adapter, select `CAN bus (on PB8/PB9)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+With a separate CAN adapter, select `CAN bus (on PB8/PB9)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 128` on the host. On an existing bus, match the bitrate of all nodes.
 
 After [setting up can0](../../ebb-series/ebb-can.mdx#can0), run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` to find unassigned nodes. In `[mcu]`, replace `serial` with `canbus_uuid` and enter the board UUID.
 

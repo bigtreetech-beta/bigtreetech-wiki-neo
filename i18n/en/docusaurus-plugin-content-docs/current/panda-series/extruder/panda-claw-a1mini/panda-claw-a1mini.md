@@ -15,7 +15,7 @@ The BIQU Panda Claw is an extruder gear set, designed with golden RNC nano-coate
 ## Feature Highlights
 
 - **Abrasive-Resistant**: Made from hardened steel with RNC nano-coating, the Panda Claw is highly resistant to wear-and-tear from abrasive filament.
-- **Enhanced Stability and Durability**: The lightweight, high-strength, ultra-tight tolerance idler arm eliminates unwanted movement, ensuring stable feeding, while the brass spur gear provides self-lubricating properties for a longer lifespan.
+- **Enhanced Stability and Durability**: The lightweight, high-strength idler arm is CNC-machined from 6061-T6 aluminum alloy to reduce extruder gear movement. The self-lubricating brass spur gear resists wear for a longer service life and more precise filament control.
 - **Precision**: The five-spoke lightweight design minimizes moving mass, ensuring exceptional accuracy for perfect prints.
 - **Compatibility**: The Panda Claw is compatible with Bambu Lab X1/P1/A1 series printers.
 

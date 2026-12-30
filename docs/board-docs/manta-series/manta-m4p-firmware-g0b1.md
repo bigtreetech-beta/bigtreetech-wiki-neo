@@ -1,11 +1,11 @@
 ---
 sidebar_position: 10
-description: 为 Manta M4P 的 STM32G0B1 编译 Klipper 固件并通过 microSD 卡或 USB 更新
+description: 为搭载 STM32G0B0 或 STM32G0B1 的 Manta M4P 编译和烧录 Klipper 固件
 ---
 
-# Manta M4P 固件烧录 (STM32G0B1)
+# Manta M4P 固件烧录
 
-请先核对 MCU 丝印。以下设置仅适用于 STM32G0B1。若标有 STM32G0B0，请参阅 [M4P 固件配置](./manta-m4p/manta-m4p-firmware.md) 中的型号说明。
+先查看主板上的 MCU 丝印。STM32G0B0 和 STM32G0B1 的编译步骤相同，但必须选择对应的处理器型号。两种芯片的固件不能混用。
 
 ## 编译 Klipper 固件
 
@@ -23,10 +23,12 @@ make menuconfig
 | --- | --- |
 | Enable extra low-level configuration options | 启用 |
 | Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32G0B1 |
+| Processor model | 按芯片丝印选择 `STM32G0B0` 或 `STM32G0B1` |
 | Bootloader offset | 8KiB bootloader |
 | Clock Reference | 8 MHz crystal |
 | Communication interface | USB (on PA11/PA12) |
+
+下图以 STM32G0B1 为例。
 
 <ImageView src={require('./img/manta-m4p-make-usb.png').default} width="80%"/>
 
@@ -46,7 +48,7 @@ make
 
 ## 通过 USB 更新（DFU）
 
-仅适用于已运行 Klipper 且可通过 USB 识别的 STM32G0B1 主板。首次烧录或无法识别主板时，使用上面的 microSD 卡方法。两种方法任选一种。
+以下步骤仅适用于已运行 Klipper 且可通过 USB 识别的 STM32G0B1 主板。其他情况请使用上面的 microSD 卡方法。
 
 1. 确认打印已停止，加热器已关闭。在上位机查看 USB 设备，核对目标主板的完整路径。
 

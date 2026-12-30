@@ -40,11 +40,11 @@ import TabItem from "@theme/TabItem";
 | Item              | Specification                            |
 | ----------------- | ---------------------------------------- |
 | Product Name      | Panda Lungs                              |
-| Dimensions        | 122 _ 56 _ 211 mm                        |
+| Dimensions        | 122 $\times$ 56 $\times$ 211 mm |
 | Weight            | 700 g                                    |
 | Material          | ASA housing                              |
 | Main Chip         | ESP32-C3                                 |
-| Standby Power     | 5V 540 mA 2.73 W (Peak)                  |
+| Peak operation | 5 V, 540 mA, 2.73 W |
 | Compatible Models | Bambu Lab P1S/X1E, and A1 with enclosure |
 
 </div>
@@ -68,7 +68,6 @@ import TabItem from "@theme/TabItem";
 | Buzzer              | Sounds automatically when the TVOC alarm is triggered |
 | Digital Displays * 3 | Display TVOC, humidity, and temperature respectively  |
 | USB-C               | Power input and firmware flashing                     |
-| Standby Power       | 5V 540 mA 2.73 W (Peak)                               |
 
 <ImageView
     src={require("./img/panda-lungs-main-image03.webp").default}
@@ -313,9 +312,9 @@ There are 5 navigation buttons at the bottom of the page:
 
 3. Display the current firmware version.
 
-4. Firmware OTA update. Select a `.bin` file.
+4. OTA firmware update.
 
-    - Tap the `Select .bin file` button and select the bin file for OTA update.
+    - Download the firmware from the [firmware release notes](./panda-lungs-release.mdx). Tap `Select .bin file` and choose the firmware you just downloaded. The filename may differ from the one shown below.
 
         <ImageView
             src={require("@site/docs/panda-series/module/panda-lungs/img/panda-lungs-step20.webp").default}
@@ -450,19 +449,21 @@ Beep for 1 second → pause for 0.3 seconds → beep for 1 second → pause for 
 
 ### Online Update
 
-1. Go to the **Settings** page and check the current firmware version (Firmware Version)
+1. Go to **Settings** and check the current firmware version.
 
     <ImageView src={require("./img/panda-lungs-step19.webp").default} width="45%" />
 
-2. Tap the **Firmware Update** button and select the `.bin` firmware file
+2. Choose a version from the [firmware release notes](./panda-lungs-release.mdx), open the corresponding `.bin` file, and click **Download raw file**.
+
+3. Under **Firmware Update**, tap `Select .bin file` and choose the firmware you just downloaded. The filename may differ from the one shown below.
 
     <ImageView src={require("@site/docs/panda-series/module/panda-lungs/img/panda-lungs-step20.webp").default}width="45%"/>
 
-5. Wait until the upload is complete. The progress bar shows the percentage.
+4. Wait until the upload is complete. The progress bar shows the percentage.
 
     <ImageView src={require("./img/panda-lungs-step21.webp").default} width="45%" />
 
-6. After the update succeeds, the device restarts automatically
+5. The device restarts automatically after a successful update.
 
     <ImageView src={require("./img/panda-lungs-step22.webp").default} width="45%" />
 

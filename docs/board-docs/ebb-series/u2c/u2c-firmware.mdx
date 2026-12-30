@@ -14,7 +14,7 @@ lsusb
 ip link show type can
 ```
 
-按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 1024`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
+按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 128`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
 
 确认工具板已通电并运行 Klipper CAN 固件，再 [查询工具板 UUID](../ebb-can.mdx#uuid)。查询结果中不会列出运行 candleLight 的 U2C。
 

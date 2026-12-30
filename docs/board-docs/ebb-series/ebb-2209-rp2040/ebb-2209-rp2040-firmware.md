@@ -46,6 +46,7 @@ enable_pin: !EBBCan:gpio17
 heater_pin: EBBCan:gpio7
 sensor_type: EPCOS 100K B57560G104F
 sensor_pin: EBBCan:gpio27
+pullup_resistor: 4700
 
 [fan]
 pin: EBBCan:gpio13
@@ -64,7 +65,7 @@ run_current: 0.650
 
 ### 温度传感器
 
-直接接到 TH0 时，使用 `gpio27` 和匹配的 `sensor_type`。接入 PT1000 时使用 `sensor_type: PT1000`，不要沿用 SB2209 USB 的引脚或上拉电阻配置。
+直接接到 TH0 时，使用 `gpio27` 和 `pullup_resistor: 4700`，不要沿用 SB2209 USB 的引脚或上拉电阻配置。按实际传感器型号设置 `sensor_type`。接入 PT1000 时使用 `sensor_type: PT1000`。
 
 改用 MAX31865 时，删除 TH0 的 `sensor_type`，`sensor_pin` 和 `pullup_resistor` 设置，在 `[extruder]` 中换成下列参数。示例为两线 PT100。其他探头须按 [拨码表](./ebb-2209-rp2040-hardware.md#max31865) 同步修改三个 `rtd_` 参数。
 

@@ -40,11 +40,11 @@ import TabItem from "@theme/TabItem";
 | 项目     | 参数                          |
 | -------- | ----------------------------- |
 | 产品名称 | Panda Lungs                   |
-| 尺寸     | 122 * 56 * 211mm              |
+| 尺寸     | 122 $\times$ 56 $\times$ 211 mm |
 | 重量     | 700g                          |
 | 材质     | 外壳为 ASA                    |
 | 主芯片   | ESP32-C3                      |
-| 待机状态 | 5V 540mA 2.73W                |
+| 工作峰值 | 5 V，540 mA，2.73 W |
 | 兼容机型 | Bambu P1S/X1E/A1 封箱(若有) |
 
 </div>
@@ -68,7 +68,6 @@ import TabItem from "@theme/TabItem";
 | 蜂鸣器       | TVOC 报警时自动鸣叫           |
 | 数码管 \* 3  | 分别显示 TVOC ,湿度,温度    |
 | USB-C        | 供电及固件烧录                |
-| 待机状态     | 5V 540mA 2.73W                |
 
 <ImageView
     src={require("./img/panda-lungs-main-image03.webp").default}
@@ -313,9 +312,9 @@ import TabItem from "@theme/TabItem";
 
 3. 显示当前的固件版本。
 
-4. 固件 OTA 更新,选择 **.bin** 文件。
+4. 固件 OTA 更新。
 
-    - 点击 `选择.bin文件` 按钮,选择需要 OTA 的 bin 文件。
+    - 从[固件发布记录](./panda-lungs-release.mdx)下载对应版本的固件。点击 `选择 .bin 文件`，选择刚下载的固件。文件名可能与截图不同。
 
         <ImageView
             src={require("./img/panda-lungs-step20.webp").default}
@@ -353,10 +352,10 @@ import TabItem from "@theme/TabItem";
 
 打印机进入**完成**或**失败**状态后,风扇保持运行,倒计时结束后自动关闭。
 
--范围:**0 ~ 60 分钟**
--默认值:**5 分钟**
--操作:点击 `+` / `-` 调整；长按可快速步进($\pm$ 5 分钟)
--设为 **0 分钟** 时,状态切换后立即关闭风扇
+- 范围:**0 ~ 60 分钟**
+- 默认值:**5 分钟**
+- 操作:点击 `+` / `-` 调整；长按可快速步进($\pm$ 5 分钟)
+- 设为 **0 分钟** 时,状态切换后立即关闭风扇
 
 #### 温度单位
 
@@ -450,19 +449,21 @@ import TabItem from "@theme/TabItem";
 
 ### 在线更新
 
-1. 进入 **设置** 页面,查看当前固件版本(Firmware Version)
+1. 进入 **设置** 页面，查看当前固件版本（Firmware Version）。
 
     <ImageView src={require("./img/panda-lungs-step19.webp").default} width="45%" />
 
-2. 点击 **Firmware Update** 按钮,选择 `.bin` 固件文件
+2. 在[固件发布记录](./panda-lungs-release.mdx)中选择要安装的版本，打开对应的 `.bin` 文件，点击 **Download raw file** 下载。
+
+3. 在「固件更新」下点击 `选择 .bin 文件`，选择刚下载的固件。文件名可能与截图不同。
 
     <ImageView src={require("./img/panda-lungs-step20.webp").default} width="45%" />
 
-5. 等待上传完成(进度条显示百分比)
+4. 等待上传完成。进度条会显示上传百分比。
 
     <ImageView src={require("./img/panda-lungs-step21.webp").default} width="45%" />
 
-6. 更新成功后设备自动重启
+5. 更新成功后，设备会自动重启。
 
     <ImageView src={require("./img/panda-lungs-step22.webp").default} width="45%" />
 

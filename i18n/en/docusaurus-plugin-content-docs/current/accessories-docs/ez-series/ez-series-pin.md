@@ -1,15 +1,21 @@
 ---
 sidebar_position: 10
+description: Pinout diagrams for EZ stepper drivers
 ---
 
-# EZ 系列引脚
+# EZ Series Pinout
 
-EZ 驱动的引脚图
+Pinout diagrams for EZ stepper drivers
 
-import EZPin1 from "@site/docs/accessories-docs/ez-series/img/ez-pin-1.svg";
+<div className="row">
+    <div className="col col--6">
 
-<EZPin1 class="left-image" width="40%" height="auto"/>
+        ![](@site/docs/accessories-docs/ez-series/img/ez-pin-1.svg)
 
-import EZPin2 from "@site/docs/accessories-docs/ez-series/img/ez-pin-2.svg";
+    </div>
+    <div className="col col--6">
 
-<EZPin2 class="right-image" width="40%" height="auto"/>
+        ![](@site/docs/accessories-docs/ez-series/img/ez-pin-2.svg)
+
+    </div>
+</div>

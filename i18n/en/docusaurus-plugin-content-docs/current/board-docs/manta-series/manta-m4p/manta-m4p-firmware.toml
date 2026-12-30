@@ -37,33 +37,33 @@ translate = '''
 '''
 
 [[block]]
-key = "24bce905230215c5"
+key = "04a2d9f1095ca69e"
 type = "list"
 composite = true
 origin = '''
-{{24bce905230215c5-3f8a94b836fc89a8}}
-{{24bce905230215c5-1b0979ea72682c5b}}
-{{24bce905230215c5-717e1b41290194d9}}
+{{04a2d9f1095ca69e-3f8a94b836fc89a8}}
+{{04a2d9f1095ca69e-1b0979ea72682c5b}}
+{{04a2d9f1095ca69e-4b1694cceb5de411}}
 '''
 translate = '''
-{{24bce905230215c5-3f8a94b836fc89a8}}
-{{24bce905230215c5-1b0979ea72682c5b}}
-{{24bce905230215c5-717e1b41290194d9}}
+{{04a2d9f1095ca69e-3f8a94b836fc89a8}}
+{{04a2d9f1095ca69e-1b0979ea72682c5b}}
+{{04a2d9f1095ca69e-4b1694cceb5de411}}
 '''
 
 [[block]]
-key = "24bce905230215c5-3f8a94b836fc89a8"
+key = "04a2d9f1095ca69e-3f8a94b836fc89a8"
 type = "listItem"
 composite = true
 origin = '''
-1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
+1. {{04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 translate = '''
-1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
+1. {{04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 
 [[block]]
-key = "24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1"
+key = "04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1"
 type = "paragraph"
 origin = '''
 断电安装核心板。使用 CM4 时，按 [CM4 系统写入与外设配置](../manta-core-image-rpi.md) 写入系统并启用 SSH。使用 CB1 时，按 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md) 操作。
@@ -73,18 +73,18 @@ Turn off the power before installing the compute module. For a CM4, follow [CM4 
 '''
 
 [[block]]
-key = "24bce905230215c5-1b0979ea72682c5b"
+key = "04a2d9f1095ca69e-1b0979ea72682c5b"
 type = "listItem"
 composite = true
 origin = '''
-2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
+2. {{04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 translate = '''
-2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
+2. {{04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 
 [[block]]
-key = "24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684"
+key = "04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684"
 type = "paragraph"
 origin = '''
 通过 SSH 登录上位机。若系统未预装所需组件，可参考 [Klipper 安装指南](https://www.klipper3d.org/Installation.html)，用 [KIAUH](https://github.com/dw-0/kiauh) 的 `Install` 菜单依次安装 Klipper，Moonraker 和一个网页界面（Mainsail 或 Fluidd）。单台打印机只需一个 Klipper 实例和一个 Moonraker 实例。跳过已安装的组件。
@@ -94,83 +94,24 @@ Connect to the host over SSH. If any components are missing, see the [Klipper in
 '''
 
 [[block]]
-key = "24bce905230215c5-717e1b41290194d9"
+key = "04a2d9f1095ca69e-4b1694cceb5de411"
 type = "listItem"
 composite = true
 origin = '''
-3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
-
-    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+3. {{04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0}}
 '''
 translate = '''
-3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
-
-    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+3. {{04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0}}
 '''
 
 [[block]]
-key = "24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56"
+key = "04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0"
 type = "paragraph"
 origin = '''
-查看主板上的 MCU 丝印，按芯片型号选择固件。
+查看主板上的 MCU 丝印，按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 为 `STM32G0B0` 或 `STM32G0B1` 编译并写入对应的固件。
 '''
 translate = '''
-Check the marking on the mainboard MCU and select the firmware for that chip.
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4"
-type = "list"
-composite = true
-origin = '''
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
-'''
-translate = '''
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b"
-type = "listItem"
-composite = true
-origin = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
-'''
-translate = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2"
-type = "paragraph"
-origin = '''
-**STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
-'''
-translate = '''
-**STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba"
-type = "listItem"
-composite = true
-origin = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
-'''
-translate = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798"
-type = "paragraph"
-origin = '''
-**STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
-'''
-translate = '''
-**STM32G0B0**: In `make menuconfig`, set `Processor model` to `STM32G0B0`. Verify the bootloader offset and crystal frequency for your board revision before flashing. Do not flash STM32G0B1 firmware.
+Check the MCU marking on the mainboard. Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware for your `STM32G0B0` or `STM32G0B1`.
 '''
 
 [[block]]
@@ -238,39 +179,39 @@ translate = '''
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80"
+key = "6d46f760d243e4d5"
 type = "list"
 composite = true
 origin = '''
-{{ac0fdf684f3dea80-8ff1581279013e92}}
-{{ac0fdf684f3dea80-f8e7d1254bbca78e}}
-{{ac0fdf684f3dea80-0fef71e4c42762c4}}
-{{ac0fdf684f3dea80-7a295a3ff3816769}}
+{{6d46f760d243e4d5-8ff1581279013e92}}
+{{6d46f760d243e4d5-f8e7d1254bbca78e}}
+{{6d46f760d243e4d5-0fef71e4c42762c4}}
+{{6d46f760d243e4d5-7a295a3ff3816769}}
 
-{{ac0fdf684f3dea80-82e6f20c03231919}}
+{{6d46f760d243e4d5-fec5a7cbb277fc1a}}
 '''
 translate = '''
-{{ac0fdf684f3dea80-8ff1581279013e92}}
-{{ac0fdf684f3dea80-f8e7d1254bbca78e}}
-{{ac0fdf684f3dea80-0fef71e4c42762c4}}
-{{ac0fdf684f3dea80-7a295a3ff3816769}}
+{{6d46f760d243e4d5-8ff1581279013e92}}
+{{6d46f760d243e4d5-f8e7d1254bbca78e}}
+{{6d46f760d243e4d5-0fef71e4c42762c4}}
+{{6d46f760d243e4d5-7a295a3ff3816769}}
 
-{{ac0fdf684f3dea80-82e6f20c03231919}}
+{{6d46f760d243e4d5-fec5a7cbb277fc1a}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-8ff1581279013e92"
+key = "6d46f760d243e4d5-8ff1581279013e92"
 type = "listItem"
 composite = true
 origin = '''
-1. {{ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610}}
+1. {{6d46f760d243e4d5-8ff1581279013e92-d0aef1d8f69bf610}}
 '''
 translate = '''
-1. {{ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610}}
+1. {{6d46f760d243e4d5-8ff1581279013e92-d0aef1d8f69bf610}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-8ff1581279013e92-d0aef1d8f69bf610"
+key = "6d46f760d243e4d5-8ff1581279013e92-d0aef1d8f69bf610"
 type = "paragraph"
 origin = '''
 在浏览器中打开上位机的 Mainsail 或 Fluidd 界面，进入配置文件列表。已有 `printer.cfg` 时，先下载备份。
@@ -280,22 +221,22 @@ Open Mainsail or Fluidd in a browser and go to the configuration files. If you a
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-f8e7d1254bbca78e"
+key = "6d46f760d243e4d5-f8e7d1254bbca78e"
 type = "listItem"
 composite = true
 origin = '''
-2. {{ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
+2. {{6d46f760d243e4d5-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
 
-    {{ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809}}
+    {{6d46f760d243e4d5-f8e7d1254bbca78e-e5789678c1484809}}
 '''
 translate = '''
-2. {{ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
+2. {{6d46f760d243e4d5-f8e7d1254bbca78e-9808abf4d0d9e8ce}}
 
-    {{ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809}}
+    {{6d46f760d243e4d5-f8e7d1254bbca78e-e5789678c1484809}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-f8e7d1254bbca78e-9808abf4d0d9e8ce"
+key = "6d46f760d243e4d5-f8e7d1254bbca78e-9808abf4d0d9e8ce"
 type = "paragraph"
 origin = '''
 首次配置时，下载[通用配置](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p.cfg)或 [Voron 0 配置](https://github.com/bigtreetech/Manta-M4P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m4p-voron0.cfg)，上传到配置目录并命名为 `printer.cfg`。已有可用配置时，只合并所需设置。
@@ -305,7 +246,7 @@ For a new installation, download the [generic configuration](https://github.com/
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-f8e7d1254bbca78e-e5789678c1484809"
+key = "6d46f760d243e4d5-f8e7d1254bbca78e-e5789678c1484809"
 type = "paragraph"
 origin = '''
 如果原配置中有 `[include mainsail.cfg]` 或 `[include fluidd.cfg]`，请在新配置中保留对应的引用，并确认引用的文件仍在配置目录中。
@@ -315,18 +256,18 @@ If the original configuration includes `[include mainsail.cfg]` or `[include flu
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-0fef71e4c42762c4"
+key = "6d46f760d243e4d5-0fef71e4c42762c4"
 type = "listItem"
 composite = true
 origin = '''
-3. {{ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb}}
+3. {{6d46f760d243e4d5-0fef71e4c42762c4-dfe0931372ccf5bb}}
 '''
 translate = '''
-3. {{ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb}}
+3. {{6d46f760d243e4d5-0fef71e4c42762c4-dfe0931372ccf5bb}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-0fef71e4c42762c4-dfe0931372ccf5bb"
+key = "6d46f760d243e4d5-0fef71e4c42762c4-dfe0931372ccf5bb"
 type = "paragraph"
 origin = '''
 将上一步查到的 USB 路径填入 `[mcu]` 的 `serial:`。按实际接线核对引脚，设置各轴行程和温度传感器类型。
@@ -336,26 +277,26 @@ Set `serial:` in `[mcu]` to the USB path you found above. Check the pins against
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-7a295a3ff3816769"
+key = "6d46f760d243e4d5-7a295a3ff3816769"
 type = "listItem"
 composite = true
 origin = '''
-4. {{ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54}}
+4. {{6d46f760d243e4d5-7a295a3ff3816769-b1114b1dec56ae54}}
 
-    {{ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948}}
+    {{6d46f760d243e4d5-7a295a3ff3816769-f21c4562f04e7948}}
 
-    {{ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679}}
+    {{6d46f760d243e4d5-7a295a3ff3816769-bf3525fa4b2c7679}}
 '''
 translate = '''
-4. {{ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54}}
+4. {{6d46f760d243e4d5-7a295a3ff3816769-b1114b1dec56ae54}}
 
-    {{ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948}}
+    {{6d46f760d243e4d5-7a295a3ff3816769-f21c4562f04e7948}}
 
-    {{ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679}}
+    {{6d46f760d243e4d5-7a295a3ff3816769-bf3525fa4b2c7679}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-7a295a3ff3816769-b1114b1dec56ae54"
+key = "6d46f760d243e4d5-7a295a3ff3816769-b1114b1dec56ae54"
 type = "paragraph"
 origin = '''
 使用 Voron 0 配置时，还需补齐下表中的四项。删除所用参数行开头的 `#`。每个电机只启用一行 `run_current`，按电机型号设置运行电流有效值（A RMS）。
@@ -365,7 +306,7 @@ If you use the Voron 0 configuration, complete the four settings below. Remove t
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-7a295a3ff3816769-f21c4562f04e7948"
+key = "6d46f760d243e4d5-7a295a3ff3816769-f21c4562f04e7948"
 type = "table"
 origin = '''
 | 配置段 | 参数 | 对应硬件 |
@@ -385,7 +326,7 @@ translate = '''
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-7a295a3ff3816769-bf3525fa4b2c7679"
+key = "6d46f760d243e4d5-7a295a3ff3816769-bf3525fa4b2c7679"
 type = "paragraph"
 origin = '''
 按挤出机电机的步距角检查 `[extruder]` 中的 `full_steps_per_rotation`。1.8 度电机使用默认值 `200`，可保留注释。0.9 度电机需删除该行开头的 `#`，并改为 `full_steps_per_rotation: 400`。
@@ -395,24 +336,89 @@ Check `full_steps_per_rotation` in `[extruder]` against the step angle of the ex
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-82e6f20c03231919"
+key = "6d46f760d243e4d5-fec5a7cbb277fc1a"
 type = "listItem"
 composite = true
 origin = '''
-5. {{ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05}}
+5. {{6d46f760d243e4d5-fec5a7cbb277fc1a-41907c5865c2d7f3}}
 '''
 translate = '''
-5. {{ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05}}
+5. {{6d46f760d243e4d5-fec5a7cbb277fc1a-41907c5865c2d7f3}}
 '''
 
 [[block]]
-key = "ac0fdf684f3dea80-82e6f20c03231919-5b6aa618abb63b05"
+key = "6d46f760d243e4d5-fec5a7cbb277fc1a-41907c5865c2d7f3"
 type = "paragraph"
 origin = '''
-保存后执行 `RESTART`。确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+保存后执行 `RESTART`。确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
 '''
 translate = '''
-Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
+'''
+
+[[block]]
+key = "31697bc7700a95a4"
+type = "heading"
+origin = '''
+### 首次归零前检查
+'''
+translate = '''
+### Checks before the first homing move
+'''
+
+[[block]]
+key = "331924d77a1ba231"
+type = "list"
+composite = true
+origin = '''
+{{331924d77a1ba231-4862506214fe3db3}}
+{{331924d77a1ba231-d3cbed33a223a7de}}
+'''
+translate = '''
+{{331924d77a1ba231-4862506214fe3db3}}
+{{331924d77a1ba231-d3cbed33a223a7de}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-4862506214fe3db3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb}}
+'''
+translate = '''
+1. {{331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb"
+type = "paragraph"
+origin = '''
+使用机械限位时，执行 `QUERY_ENDSTOPS`，逐个按下并松开开关，每次都重新查询。确认只有对应限位从 `open` 变为 `TRIGGERED`，松开后恢复。使用无感归零的轴需单独配置虚拟限位并调试灵敏度。
+'''
+translate = '''
+For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+'''
+
+[[block]]
+key = "331924d77a1ba231-d3cbed33a223a7de"
+type = "listItem"
+composite = true
+origin = '''
+2. {{331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d}}
+'''
+translate = '''
+2. {{331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d"
+type = "paragraph"
+origin = '''
+将各轴移到有活动余量的位置。执行 `STEPPER_BUZZ STEPPER=stepper_x`，确认该电机先按预期方向转动再返回。CoreXY 机型单独测试一台 XY 电机时，工具头会沿对角线移动。替换电机名称，逐个检查其余运动轴电机。双 Z 机型还需确认两侧升降方向一致。确认限位和方向正确后再归零。
+'''
+translate = '''
+Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. On dual Z printers, check that both sides move in the same direction. Home the printer only after verifying the endstops and motor directions.
 '''
 
 [[block]]

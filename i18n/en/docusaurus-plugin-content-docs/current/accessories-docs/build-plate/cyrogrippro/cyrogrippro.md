@@ -37,6 +37,8 @@ Supported Printer Models
 | 350 mm $\times$ 350 mm | [`Voron 350` `Sovol SV08`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41660170010722) [`K2 Plus`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=42035575849058) |
 | 360 mm $\times$ 360 mm | [`Prusa XL`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=42270792908898) |
 
+For the Bambu Lab H2D or H2S, the 350 mm $\times$ 320 mm entry in the table corresponds to the `H2D/H2S` option listed as 350 mm $\times$ 325 mm in the BIQU store.
+
 For the Bambu Lab H3C, choose the dedicated H3C plate. The H2C plate has the same nominal dimensions but may not fit every H3C printer.
 
 ## Supported Materials Comparison

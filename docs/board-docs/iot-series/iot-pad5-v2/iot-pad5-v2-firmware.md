@@ -101,7 +101,7 @@ import TabItem from '@theme/TabItem';
                     <ImageView src={require('./img/pi9.webp').default} width="60%"/>
             </TabItem>
             <TabItem value="rpi-emmc" label="eMMC版本">
-                1. 安装rpiboot 软件，提供有[Windows](http://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe)和[Mac/Linux](https://github.com/raspberrypi/usbboot#building)版本
+                1. 安装rpiboot 软件，提供有[Windows](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe)和[Mac/Linux](https://github.com/raspberrypi/usbboot#building)版本
 
                 2. 将拨码开关的nRPIBOOT，USB_OTG拨到ON进入BOOT模式
 
@@ -256,7 +256,7 @@ import TabItem from '@theme/TabItem';
 
 <Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
-        1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效。这里以0v5647型号的摄像头为例，如果使用其他的型号请配置为实际使用的型号。
+        1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效。这里以 OV5647 型号的摄像头为例，如果使用其他的型号请配置为实际使用的型号。
 
             <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>
@@ -297,7 +297,7 @@ import TabItem from '@theme/TabItem';
             https://www.raspberrypi.com/documentation/computers/camera_software.html
     </TabItem>
     <TabItem value="cb2" label="BIGTREETECH CB2">
-        1. 在`/boot/armbianEnv.txt`文件的`overlays`的值中添加 `csi` 配置，多个配置中间用空格隔开,然后重启设备。CB2的系统镜像中目前仅适配了` ov5647` 和 `imx219`的驱动，所以目前仅支持这两款类型的CSI摄像头，系统会自动识别摄像头类型，无需额外设置。
+        1. 在 `/boot/armbianEnv.txt` 文件的 `overlays` 的值中添加 `csi` 配置，多个配置中间用空格隔开,然后重启设备。CB2 的系统镜像中目前仅适配了 `ov5647` 和 `imx219` 的驱动，所以目前仅支持这两款类型的 CSI 摄像头，系统会自动识别摄像头类型，无需额外设置。
 
         2. 启动后使用命令
 
@@ -372,7 +372,7 @@ import TabItem from '@theme/TabItem';
             ```
     </TabItem>
     <TabItem value="cb2" label="BIGTREETECH CB2">
-        1. 在 `/boot/armbianEnv.txt `文件的`overlays`的值中添加` rtc_pcf8563 `配置，多个配置中间用空格隔开，然后重启设备。
+        1. 在 `/boot/armbianEnv.txt` 文件的 `overlays` 的值中添加 `rtc_pcf8563` 配置，多个配置中间用空格隔开，然后重启设备。
 
         2. 启动后使用命令
 

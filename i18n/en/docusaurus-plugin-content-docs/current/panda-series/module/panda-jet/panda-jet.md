@@ -22,13 +22,13 @@ The Panda Jet is an upgraded cooling fan for Bambu Lab X1/P1 series printers. It
 
 ## Feature Highlights
 
-**Precision Cooling:** Corner outlet placement delivers targeted airflow to the nozzle, dramatically improving overhangs and bridging.
+- **Precision Cooling:** Corner outlet placement delivers targeted airflow to the nozzle, dramatically improving overhangs and bridging.
 
-**Unobstructed View:** Maintains a clear view of your nozzle.
+- **Unobstructed View:** Maintains a clear view of your nozzle.
 
-**High-Performance Material:** Crafted from premium MJF nylon to provide superior strength, heat resistance, and corrosion resistance, for guaranteed longer lasting performance.
+- **High-Performance Material:** Crafted from premium MJF nylon to provide superior strength, heat resistance, and corrosion resistance, for guaranteed longer lasting performance.
 
-**Broad Compatibility:** For Bambu Lab P1/X1 series hotends and the Panda Flow/Revo series, offering upgrade flexibility.
+- **Broad Compatibility:** For Bambu Lab P1/X1 series hotends and the Panda Flow/Revo series, offering upgrade flexibility.
 
 ## Packaging List
 

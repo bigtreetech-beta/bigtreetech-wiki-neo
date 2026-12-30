@@ -260,6 +260,8 @@ horizontal_move_z: 2
 
 Eddy Coil uses the toolboard MCU and needs no separate probe MCU or temperature compensation section. This example uses the I2C port on EBB36 V1.2 or EBB42 V1.2. For a toolboard defined as `[mcu EBBCan]`, set `i2c_mcu` to `EBBCan`.
 
+On the EBB36 V1.2 and EBB42 V1.2, `i2c3_PB3_PB4` uses `PB3` and `PB4`. If a filament switch or motion sensor uses either pin, power off, move its signal wire to another available input pin, and update the corresponding `switch_pin`.
+
 ```klipper_cfg
 [probe_eddy_current btt_eddy]
 sensor_type: ldc1612

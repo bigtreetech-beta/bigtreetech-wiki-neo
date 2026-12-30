@@ -10,15 +10,15 @@ description: Panda Bamboo Feeder
 
 ## Product Introduction
 
-The BIQU Panda Bamboo Feeder is a smart, auto-refill filament buffer. It provides active filament buffering, one-button loading and unloading, and automatic filament refill, creating a truly infinite material source for non-stop production.
+The BIQU Panda Bamboo Feeder is a smart, auto-refill filament buffer. It provides active filament buffering, one-button loading and unloading, and automatic filament refill for continuous printing.
 
-Built for reliability, it handles challenging flexible filaments, heavy 5kg spools, and complex filament paths with ease. Whether you run unattended batch prints or large models, the Panda Bamboo Feeder eliminates extrusion failures, giving you a professional-grade, "set-and-forget" printing experience.
+Panda Bamboo Feeder helps maintain a steady filament supply with flexible filaments, large spools, and long feed paths, even during extended unattended print runs.
 
 Tailor-made for the Bambu Lab ecosystem, this unit offers exclusive optimizations and dedicated power connections for the X1, P1, P2, and A1 series.
 
 ## Product Features
 
-- **Large Spools. Long Paths. Mastered.:** The Panda Bamboo Feeder's motorized system delivers consistent active pressure, eliminating drag that causes under-extrusion, stringing, and gaps. Whether you're using soft, brittle, or heavy 5kg+ spools (or navigating complex PTFE paths), it handles it all with ease.
+- **Active Filament Buffering:** The motorized feeder maintains positive pressure to help reduce under-extrusion, stringing, and gaps when using soft or brittle filaments, spools weighing 5 kg or more, or complex filament paths.
 
 - **One-Button Loading & Unloading:** Simply insert the filament. The Feeder automatically drives material to the toolhead, perfectly syncing the load command with your printer; one press of the Retract button sends an instant command to the printer, pulling filament back to the inlet for a clean, lightning-fast swap.
 
@@ -38,8 +38,8 @@ Tailor-made for the Bambu Lab ecosystem, this unit offers exclusive optimization
 |---------|---------|
 | Compatible Models | Most FDM 3D Printers on the market; for Bambu Lab X1/P1/P2/A1 Series (optimized) |
 | Main Control Chip | ESP32-S3-WROOM-1-N16R8 |
-| Display | 1.3" OLED, 128×64 px, Active area 29.42 × 14.7 mm |
-| Power Input | DC5.5 × 2.1mm: 24V 3A |
+| Display | 1.3" OLED, 128 $\times$ 64 px, active area 29.42 $\times$ 14.7 mm |
+| Power Input | DC 5.5 $\times$ 2.1 mm, 24 V, 3 A |
 | Logic Voltage | 3.3V |
 | Runout Detection | XH2.54 3P |
 | Standby Current | 0.05A |

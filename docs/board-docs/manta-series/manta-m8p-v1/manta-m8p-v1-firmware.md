@@ -46,12 +46,22 @@ ip link show can0
 
 ## Klipper 配置参考
 
-先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
 
-<Tabs groupId="m8p-version-config">
-    <TabItem value="m8p-v1-1" label="Manta M8P V1.1" default>
+若两台 Z 轴电机分别接在 MOTOR3 和 MOTOR4 且共用限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。若两台电机共用一个驱动，请保留 `stepper_z1` 相关配置的注释。
+
+示例中两台电机型号相同，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请按实际电机的额定电流和驱动器的限制调整。首次归零前，确认两侧升降方向一致。
+
+`[extruder1]` 至 `[extruder3]` 仅列出引脚。使用额外的挤出机时，请按实际硬件补齐电机参数，喷嘴和耗材直径，温度传感器类型，温控参数及温度限制。
+
+示例中的 `[bltouch]` 和 `[probe]` 仅列出引脚。按探针类型选择其中一段，填写 `z_offset`。已校准的探针请保留原值。若用探针归零 Z 轴，请将 `[stepper_z]` 中的 `endstop_pin` 改为 `probe:z_virtual_endstop`，删除 `position_endstop`，并确保归零时探针位于热床上方。首次归零前，用 `QUERY_PROBE` 检查探针触发前后的状态。测试 BLTouch 时，先依次执行 `BLTOUCH_DEBUG COMMAND=pin_down` 和 `BLTOUCH_DEBUG COMMAND=touch_mode`，测试后执行 `BLTOUCH_DEBUG COMMAND=pin_up`。首次安装时，确认归零正常后再执行 `PROBE_CALIBRATE` 校准偏移量。
+
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
         [下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+
+        V1.1 的 `FAN4` 是两线接口。在下载的配置文件中启用 `[heater_fan fan4]` 时，使用 `pin: PE4`，不要启用 `tachometer_pin: PC13`。
 
         若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
 
@@ -104,16 +114,14 @@ ip link show can0
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -145,7 +153,6 @@ ip link show can0
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ; End-Stop 6
         ;[filament_switch_sensor material_1]
@@ -158,7 +165,6 @@ ip link show can0
         ;enable_pin: !PD15
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -167,7 +173,6 @@ ip link show can0
         ;enable_pin: !PC7
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -196,7 +201,6 @@ ip link show can0
         ; Fan4
         ;[heater_fan fan4]
         ;pin: PE4
-        ;tachometer_pin: PC13
 
         ; Fan5
         ;[heater_fan fan5]
@@ -244,7 +248,7 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -303,11 +307,11 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -352,7 +356,7 @@ ip link show can0
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
@@ -380,7 +384,7 @@ ip link show can0
 
         </details>
     </TabItem>
-    <TabItem value="m8p-v1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
 
         [下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
 
@@ -435,16 +439,14 @@ ip link show can0
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -475,7 +477,6 @@ ip link show can0
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ;[filament_switch_sensor material_1]
         ;switch_pin: PC2
@@ -487,7 +488,6 @@ ip link show can0
         ;enable_pin: !PD14
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -496,7 +496,6 @@ ip link show can0
         ;enable_pin: !PD9
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -573,7 +572,7 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -632,11 +631,11 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -681,7 +680,7 @@ ip link show can0
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
@@ -720,3 +719,8 @@ ip link show can0
 cs_pin: PC4
 spi_bus: spi1
 ```
+
+### 首次归零前检查
+
+1. 使用机械限位时，执行 `QUERY_ENDSTOPS`，逐个按下并松开开关，每次都重新查询。确认只有对应限位从 `open` 变为 `TRIGGERED`，松开后恢复。使用无感归零的轴需单独配置虚拟限位并调试灵敏度。
+2. 将各轴移到有活动余量的位置。执行 `STEPPER_BUZZ STEPPER=stepper_x`，确认该电机先按预期方向转动再返回。CoreXY 机型单独测试一台 XY 电机时，工具头会沿对角线移动。替换电机名称，逐个检查其余运动轴电机。确认限位和方向正确后再归零。

@@ -47,17 +47,17 @@ description: Panda Bamboo Feeder 硬件
 
 2. 安装固定挂扣
 
-    使用包装内的螺丝，将打印好的“固定挂扣”固定在熊猫喂竹器的背部。
+    使用包装内的螺丝，将打印好的固定挂扣固定在熊猫喂竹器的背部。
 
     <ImageView src={require('./img/install01.webp').default} width="30%"/>
 
 3. 安装快拆安装架
 
-    如图所示，将线缆穿过打印好的的“快拆安装架”并放入理线槽内（请确保 DC 接头和 MX3.0 接头方向正确）。
+    如图所示，将线缆穿过打印好的快拆安装架并放入理线槽内（请确保 DC 接头和 MX3.0 接头方向正确）。
 
     <ImageView src={require('./img/install02.webp').default} width="30%"/>
 
-    将打印的“理线锁扣”卡入快拆安装架中。
+    将打印的理线锁扣卡入快拆安装架中。
 
     <ImageView src={require('./img/install03.webp').default} width="30%"/>
 
@@ -65,7 +65,7 @@ description: Panda Bamboo Feeder 硬件
 
 4. 安装底座
 
-    排好线后，将快拆安装架整体滑入打印好的“固定底座”中。
+    排好线后，将快拆安装架整体滑入打印好的固定底座中。
 
     <ImageView src={require('./img/install05.webp').default} width="30%"/>
 

@@ -567,6 +567,11 @@ Panda Knomi V2 and Panda Knomi use the [same firmware package](https://github.co
 
 #### OTA
 
+Check the current firmware version in Settings and select the appropriate OTA application firmware.
+
+- **If you are running V1.0.1 or V1.0.2**, open [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin) and click Download raw file. Follow the steps below to install V1.0.4 first. You can then proceed with a standard update.
+- **For a standard update**, download the application firmware with the version number in its filename, such as `panda_knomi_v1.1.5.bin`, from the [firmware releases](https://github.com/bigtreetech/PandaKnomi/releases).
+
 1. Access the Web UI.
 
     :::tip
@@ -598,7 +603,7 @@ Panda Knomi V2 and Panda Knomi use the [same firmware package](https://github.co
 
         2. Once connected to the AP, you should see `Connected (login/authentication required)`. Tap it to open the Web UI. Depending on network conditions, this may take 10–20 seconds. If the Web UI does not open, manually enter [192.168.254.1](http://192.168.254.1) for firmware `V1.0.4.1` and later, or [192.168.4.1](http://192.168.4.1) for earlier firmware.
 
-2. In the Web UI, open 1 `Settings`, click 2 `Select .bin File`, and select the firmware file. Panda Knomi V2 restarts automatically after the update.
+2. In the Web UI, open `Settings`, click `Select .bin File`, and choose the application firmware you downloaded. Do not select `panda_knomi_bootloader.bin` or `panda_knomi_partitions.bin`. Keep the device powered on and wait for it to restart automatically.
 
     <ImageView src={require("./img/panda-knomi-v2-firmware-en.webp").default} alt="" width="45%" />
 
@@ -606,7 +611,7 @@ Panda Knomi V2 and Panda Knomi use the [same firmware package](https://github.co
 
 :::warning
 
-Panda Knomi V2 normally supports OTA updates. Use this procedure only if OTA updating is unavailable.
+Use this method only if OTA updates are unavailable. Flashing the IMG file overwrites the current theme. To keep your custom theme, export it as an IMG file before flashing.
 
 :::
 
@@ -622,7 +627,7 @@ Panda Knomi V2 normally supports OTA updates. Use this procedure only if OTA upd
 
     <ImageView src={require("@site/docs/panda-series/module/panda-knomi-v2/img/panda-knomi-v2-boot-fw.webp").default} alt="" width="45%" />
 
-5. Open `flash_download_tool_3.9.8_6.exe` and configure the dialog as shown below.
+5. Extract the Espressif Flash Download Tool archive. Run the `.exe` file whose name starts with `flash_download_tool` and configure it as shown below.
 
     <ImageView src={require("@site/docs/panda-series/module/panda-knomi-v2/img/panda-knomi-v2-open-esp-tool.webp").default} alt="" width="45%" />
 

@@ -28,6 +28,7 @@ The `max_extrude_only_distance` limit must allow the single 120 mm move in the u
 
     ```gcode
     SAVE_GCODE_STATE NAME=extruder_test
+    M221 S100
     M83
     G1 E50 F60
     M400
@@ -48,6 +49,8 @@ Disconnect power and follow the [wiring diagram](./nebula-hardware.md). The pins
 | RGB | `EBBCan:PD3` | LED data input |
 | GB | `^!EBBCan:PB4` | Low when the button is pressed |
 | FS | `^EBBCan:PB3` | Low with filament, high without filament |
+
+If an EBB36 V1.2 or EBB42 V1.2 uses `i2c3_PB3_PB4` for an Eddy Coil, `PB3` and `PB4` are unavailable for FS and GB. Power off, connect the two signal wires to other available input pins, and update `pin` in both `[gcode_button]` sections below.
 
 ### NeoPixel Lighting
 

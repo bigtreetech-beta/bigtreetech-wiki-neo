@@ -382,11 +382,11 @@ Go to the HA configuration page, enter the IP address of your Panda Sense Pro, a
 
     <ImageView src={require('./img/panda-sense-pro-ha-11-en.webp').default} width="256"/>
 
-12. In the entity pop-up window, rename the entity ID in the "Entity ID*" field. Use the following format: product name + MAC address, for example: `panda_sense_pro_e10d0cf132b7324`. Then click the "UPDATE" button to complete the entity ID change.
+12. Enter the full entity ID in the **Entity ID** field, then click **Update**. In the screenshot, the air quality index (AQI) entity ID is `sensor.panda_sense_pro_e10d0cf132b7324_aqi`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-12-en.webp').default} width="256"/>
 
-13. Rename the remaining sensor entities in the same way.
+13. Use the same device identifier for all entities on this device (`panda_sense_pro_e10d0cf132b7324` in the screenshot). Keep `sensor.` and the suffix for each sensor, such as `_aqi` or `_humidity`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-13-en.webp').default} width="256"/>
 
@@ -420,7 +420,7 @@ Go to the HA configuration page, enter the IP address of your Panda Sense Pro, a
 
     <ImageView src={require('./img/panda-sense-pro-ha-20-en.webp').default} width="256"/>
 
-8. Copy the configuration code from "Dashboard configuration file.yml" and paste it into Notepad. Replace `panda_sense_pro_e1014c19f4468dc` with your device's ID, for example: `panda_sense_pro_e10d0cf132b7324`.
+8. Copy the dashboard configuration below into Notepad. Replace every occurrence of `panda_sense_pro_e1014c19f4468dc` with the device identifier you used when renaming the entities, for example, `panda_sense_pro_e10d0cf132b7324`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-24-en.webp').default} width="256"/>
 
@@ -586,7 +586,9 @@ If you would like to request new features for an upcoming Panda Sense Pro firmwa
 
 #### OTA Update
 
-Use a phone or computer browser to access the device Web UI.
+Choose a version from the [firmware history](#firmware-history), open the corresponding `.bin` file, and click **Download raw file**. Do not use the USB recovery image for OTA updates.
+
+On your phone or computer, open the Web UI in a browser using either method below.
 
 - Connect to the device's AP. The default name is `Panda_Sense_Pro_XXXXXXXXXXXX`, Enter  `http://192.168.254.1` in your browser.
 
@@ -594,7 +596,7 @@ Use a phone or computer browser to access the device Web UI.
 
 Go to the Settings page.
 
-- Tap to select the `.bin` file.
+- Click `Select .bin File` and select the OTA firmware you downloaded.
 
     <ImageView src={require('./img/select-bin.webp').default} width="256"/>
 
@@ -616,7 +618,7 @@ Panda Sense Pro normally supports OTA updates. Use this method only when OTA upd
 
     <ImageView src={require('@site/docs/panda-series/module/panda-sense-pro/img/download_esp_tool.webp').default} width="70%"/>
 
-- Download the [Panda Sense Pro flashable firmware](https://github.com/bigtreetech/PandaSensePro/tree/master/recovery_tool/flash)
+- Download `panda_sense_pro_recovery_flash.bin` from the [USB recovery firmware folder](https://github.com/bigtreetech/PandaSensePro/tree/master/recovery_tool/flash).
 
 - Connect Panda Sense Pro to the computer via `Type-C`. A new COM port should appear in Device Manager.
 
@@ -632,13 +634,11 @@ Panda Sense Pro normally supports OTA updates. Use this method only when OTA upd
 
     <ImageView src={require('@site/docs/panda-series/module/panda-sense-pro/img/download.webp').default} width="200"/>
 
-- Configure the flashing software as shown below.
+- Configure the flash tool as shown below. The screenshot shows an old filename. Use the filename in step 1.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-sense-pro/img/esp_tool_config.webp').default} width="400"/>
 
-    1. Set the flashing address for each `.bin` file, and make sure the corresponding checkboxes are selected.
-
-        - Write `panda_sense_pro_production.bin` to `0x0000`
+    1. Select `panda_sense_pro_recovery_flash.bin`, set the flash address to `0x0000`, and check the box to the left of the file.
 
     2. Set the COM port to the actual port. You can check it in your computer's `Device Manager` -> `Ports`. Set a suitable baud rate. `460800` is recommended.
 

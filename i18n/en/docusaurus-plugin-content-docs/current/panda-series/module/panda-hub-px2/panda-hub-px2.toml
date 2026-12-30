@@ -2,6 +2,7 @@
 
 [[block]]
 key = "9a45263ae5867ab5"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
@@ -17,6 +18,7 @@ description: The Panda Hub PX2 is a compact power expansion module for the Bambu
 
 [[block]]
 key = "e074d7ecb86becbc"
+type = "heading"
 origin = '''
 # Panda Hub PX2
 '''
@@ -26,53 +28,116 @@ translate = '''
 
 [[block]]
 key = "e485bcb3a26647b2"
+type = "mdxJsxFlowElement"
+composite = true
 origin = '''
 <div class="div-table">
 
-{/* main image */}
+{{e485bcb3a26647b2-08d861992297e76a}}
 
-<ImageView src={require("./img/panda-hub-px2-title.webp").default} width="45%" class="right-image" />
+{{e485bcb3a26647b2-670e8204116967f9}}
 
-## 产品简介
+{{e485bcb3a26647b2-9c3aaedc83e362c7}}
 
-BIGTREETECH Panda Hub PX2 是一款紧凑型供电扩展模块，可在打印机腔体内为配件提供额外的供电接口。本产品适用于 Bambu Lab P2S 和 X2D 打印机，可配合打印安装座与随附紧固件安装，固定并保护打印机原有的 USB 连接，减少振动和磨损。
+{{e485bcb3a26647b2-fd87af2c7e906b5d}}
 
-## 技术规格
+{{e485bcb3a26647b2-4f913da181b20e5e}}
 
-| 产品参数       | Panda Hub PX2                         |
-| -------------- | ------------------------------------- |
-| 供电输出接口   | 2 x USB Type-A; 2 x 24V XH2.54      |
-| 5V 输出总电流 | 不得超过 1.4A                        |
-| 24V 输出总电流 | 不得超过 1A                          |
-| USB 数据通信   | 不支持，仅用于供电                    |
+{{e485bcb3a26647b2-844ad3ac23f81f7b}}
 
 </div>
 '''
 translate = '''
 <div class="div-table">
 
+{{e485bcb3a26647b2-08d861992297e76a}}
+
+{{e485bcb3a26647b2-670e8204116967f9}}
+
+{{e485bcb3a26647b2-9c3aaedc83e362c7}}
+
+{{e485bcb3a26647b2-fd87af2c7e906b5d}}
+
+{{e485bcb3a26647b2-4f913da181b20e5e}}
+
+{{e485bcb3a26647b2-844ad3ac23f81f7b}}
+
+</div>
+'''
+
+[[block]]
+key = "e485bcb3a26647b2-08d861992297e76a"
+type = "mdxFlowExpression"
+origin = '''
 {/* main image */}
+'''
+translate = '''
+{/* main image */}
+'''
 
+[[block]]
+key = "e485bcb3a26647b2-670e8204116967f9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require("./img/panda-hub-px2-title.webp").default} width="45%" class="right-image" />
+'''
+translate = '''
 <ImageView src={require('@site/docs/panda-series/module/panda-hub-px2/img/panda-hub-px2-title.webp').default} width="45%" class="right-image" />
+'''
 
+[[block]]
+key = "e485bcb3a26647b2-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
 ## Product Overview
+'''
 
+[[block]]
+key = "e485bcb3a26647b2-fd87af2c7e906b5d"
+type = "paragraph"
+origin = '''
+BIGTREETECH Panda Hub PX2 是一款紧凑型供电扩展模块，可在打印机腔体内为配件提供额外的供电接口。本产品适用于 Bambu Lab P2S 和 X2D 打印机，可配合打印安装座与随附紧固件安装，固定并保护打印机原有的 USB 连接，减少振动和磨损。
+'''
+translate = '''
 The BIGTREETECH Panda Hub PX2 is a compact power expansion module that provides additional power connections for accessories inside the printer chamber. Designed for Bambu Lab P2S and X2D printers, it can be installed with a printed mount and the supplied fasteners to secure and protect the printer's original USB connection from vibration and wear.
+'''
 
+[[block]]
+key = "e485bcb3a26647b2-4f913da181b20e5e"
+type = "heading"
+origin = '''
+## 技术规格
+'''
+translate = '''
 ## Technical Specifications
+'''
 
+[[block]]
+key = "e485bcb3a26647b2-844ad3ac23f81f7b"
+type = "table"
+origin = '''
+| 产品参数       | Panda Hub PX2                         |
+| -------------- | ------------------------------------- |
+| 供电输出接口   | 2 x USB Type-A; 2 x 24V XH2.54      |
+| 5V 输出总电流 | 不得超过 1.4A                        |
+| 24V 输出总电流 | 不得超过 1A                          |
+| USB 数据通信   | 不支持，仅用于供电                    |
+'''
+translate = '''
 | Specification  | Panda Hub PX2                         |
 | -------------- | ------------------------------------- |
 | Power output interface   | 2 x USB Type-A; 2 x 24V XH2.54      |
 | 5V total output current | Maximum 1.4A                        |
 | 24V total output current | Maximum 1A                          |
 | USB data communication   | Not supported, only for power supply |
-
-</div>
 '''
 
 [[block]]
 key = "c63454864ae0c430"
+type = "heading"
 origin = '''
 ## 产品特点
 '''
@@ -82,19 +147,85 @@ translate = '''
 
 [[block]]
 key = "dad9e06227f864e4"
+type = "list"
+composite = true
 origin = '''
-- 结构紧凑，便于集成到打印机腔体内部。
-- 提供 2 个 USB Type-A 接口和 2 个 24 V XH2.54 接口。
-- 适用于 P2S 和 X2D 的打印安装座可配合随附紧固件固定 Panda Hub PX2，并减少 USB 连接受到的振动和磨损。
+{{dad9e06227f864e4-6deb84bd51817016}}
+{{dad9e06227f864e4-422b8f8f0a3098f9}}
+{{dad9e06227f864e4-ce5a53e40901504d}}
 '''
 translate = '''
-- Compact design for easy integration inside the printer chamber.
-- Provides two USB Type-A ports and two 24 V XH2.54 ports.
-- The printed mount for the P2S and X2D secures the Panda Hub PX2 with the supplied fasteners and helps protect the USB connection from vibration and wear.
+{{dad9e06227f864e4-6deb84bd51817016}}
+{{dad9e06227f864e4-422b8f8f0a3098f9}}
+{{dad9e06227f864e4-ce5a53e40901504d}}
+'''
+
+[[block]]
+key = "dad9e06227f864e4-6deb84bd51817016"
+type = "listItem"
+composite = true
+origin = '''
+- {{dad9e06227f864e4-6deb84bd51817016-45d5fa215cf16ecd}}
+'''
+translate = '''
+- {{dad9e06227f864e4-6deb84bd51817016-45d5fa215cf16ecd}}
+'''
+
+[[block]]
+key = "dad9e06227f864e4-6deb84bd51817016-45d5fa215cf16ecd"
+type = "paragraph"
+origin = '''
+结构紧凑，便于集成到打印机腔体内部。
+'''
+translate = '''
+Compact design for easy integration inside the printer chamber.
+'''
+
+[[block]]
+key = "dad9e06227f864e4-422b8f8f0a3098f9"
+type = "listItem"
+composite = true
+origin = '''
+- {{dad9e06227f864e4-422b8f8f0a3098f9-bb7242e174e03ebc}}
+'''
+translate = '''
+- {{dad9e06227f864e4-422b8f8f0a3098f9-bb7242e174e03ebc}}
+'''
+
+[[block]]
+key = "dad9e06227f864e4-422b8f8f0a3098f9-bb7242e174e03ebc"
+type = "paragraph"
+origin = '''
+提供 2 个 USB Type-A 接口和 2 个 24 V XH2.54 接口。
+'''
+translate = '''
+Provides two USB Type-A ports and two 24 V XH2.54 ports.
+'''
+
+[[block]]
+key = "dad9e06227f864e4-ce5a53e40901504d"
+type = "listItem"
+composite = true
+origin = '''
+- {{dad9e06227f864e4-ce5a53e40901504d-5f45dccf109536fb}}
+'''
+translate = '''
+- {{dad9e06227f864e4-ce5a53e40901504d-5f45dccf109536fb}}
+'''
+
+[[block]]
+key = "dad9e06227f864e4-ce5a53e40901504d-5f45dccf109536fb"
+type = "paragraph"
+origin = '''
+适用于 P2S 和 X2D 的打印安装座可配合随附紧固件固定 Panda Hub PX2，并减少 USB 连接受到的振动和磨损。
+'''
+translate = '''
+The printed mount for the P2S and X2D secures the Panda Hub PX2 with the supplied fasteners and helps protect the USB connection from vibration and wear.
 '''
 
 [[block]]
 key = "aaa33dc7af1f962e"
+type = "heading"
 origin = '''
 ## 注意事项
 '''
@@ -104,27 +235,104 @@ translate = '''
 
 [[block]]
 key = "dd9107de5218b0cd"
+type = "admonition"
+composite = true
 origin = '''
 :::warning[输出限制]
 
-- 5 V 输出总电流不得超过 1.4 A。
-- 24 V 输出总电流不得超过 1 A。
-- Panda Hub PX2 仅用于供电，不支持标准 USB 数据通信。
+{{dd9107de5218b0cd-8a2b4084bea3d2e9}}
 
 :::
 '''
 translate = '''
 :::warning[Output Limits]
 
-- The total 5 V output current must not exceed 1.4 A.
-- The total 24 V output current must not exceed 1 A.
-- The Panda Hub PX2 is designed for power delivery only and does not support standard USB data communication.
+{{dd9107de5218b0cd-8a2b4084bea3d2e9}}
 
 :::
 '''
 
 [[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9"
+type = "list"
+composite = true
+origin = '''
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b}}
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5}}
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6}}
+'''
+translate = '''
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b}}
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5}}
+{{dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6}}
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b"
+type = "listItem"
+composite = true
+origin = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b-828189d6243a66aa}}
+'''
+translate = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b-828189d6243a66aa}}
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-32967b9f6543bf1b-828189d6243a66aa"
+type = "paragraph"
+origin = '''
+5 V 输出总电流不得超过 1.4 A。
+'''
+translate = '''
+The total 5 V output current must not exceed 1.4 A.
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5"
+type = "listItem"
+composite = true
+origin = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5-6124b714325a5012}}
+'''
+translate = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5-6124b714325a5012}}
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-26e5e9e74735f6d5-6124b714325a5012"
+type = "paragraph"
+origin = '''
+24 V 输出总电流不得超过 1 A。
+'''
+translate = '''
+The total 24 V output current must not exceed 1 A.
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6"
+type = "listItem"
+composite = true
+origin = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6-5e11cee7bf5f0ee2}}
+'''
+translate = '''
+- {{dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6-5e11cee7bf5f0ee2}}
+'''
+
+[[block]]
+key = "dd9107de5218b0cd-8a2b4084bea3d2e9-98e8fd1272b8b7b6-5e11cee7bf5f0ee2"
+type = "paragraph"
+origin = '''
+Panda Hub PX2 仅用于供电，不支持标准 USB 数据通信。
+'''
+translate = '''
+The Panda Hub PX2 is designed for power delivery only and does not support standard USB data communication.
+'''
+
+[[block]]
 key = "bc808cd7179b4326"
+type = "heading"
 origin = '''
 ## 相关链接
 '''
@@ -134,15 +342,39 @@ translate = '''
 
 [[block]]
 key = "4904f9071cf851ba"
+type = "list"
+composite = true
 origin = '''
-- [GitHub Repository](https://github.com/bigtreetech/Panda-Hub-PX2)
+{{4904f9071cf851ba-4904f9071cf851ba}}
 '''
 translate = '''
-- [GitHub Repository](https://github.com/bigtreetech/Panda-Hub-PX2)
+{{4904f9071cf851ba-4904f9071cf851ba}}
+'''
+
+[[block]]
+key = "4904f9071cf851ba-4904f9071cf851ba"
+type = "listItem"
+composite = true
+origin = '''
+- {{4904f9071cf851ba-4904f9071cf851ba-524341b7fc83780a}}
+'''
+translate = '''
+- {{4904f9071cf851ba-4904f9071cf851ba-524341b7fc83780a}}
+'''
+
+[[block]]
+key = "4904f9071cf851ba-4904f9071cf851ba-524341b7fc83780a"
+type = "paragraph"
+origin = '''
+[GitHub Repository](https://github.com/bigtreetech/Panda-Hub-PX2)
+'''
+translate = '''
+[GitHub Repository](https://github.com/bigtreetech/Panda-Hub-PX2)
 '''
 
 [[block]]
 key = "c24d35a908e9ce93"
+type = "heading"
 origin = '''
 ## 安装教程
 '''
@@ -152,23 +384,36 @@ translate = '''
 
 [[block]]
 key = "1fcd1feae99d3e18"
+type = "admonition"
+composite = true
 origin = '''
 :::danger[安全提示]
 
-拆卸盖板或断开内部线缆前，请关闭打印机并断开市电电源。操作原厂线缆和连接器时请勿用力拉扯。
+{{1fcd1feae99d3e18-49dbdef3ff82b687}}
 
 :::
 '''
 translate = '''
 :::danger[Safety]
 
-Power off the printer and disconnect it from mains power before removing covers or disconnecting internal cables. Do not pull hard when handling the factory wiring and connectors.
+{{1fcd1feae99d3e18-49dbdef3ff82b687}}
 
 :::
 '''
 
 [[block]]
+key = "1fcd1feae99d3e18-49dbdef3ff82b687"
+type = "paragraph"
+origin = '''
+拆卸盖板或断开内部线缆前，请关闭打印机并断开市电电源。操作原厂线缆和连接器时请勿用力拉扯。
+'''
+translate = '''
+Power off the printer and disconnect it from mains power before removing covers or disconnecting internal cables. Do not pull hard when handling the factory wiring and connectors.
+'''
+
+[[block]]
 key = "b4e21662ea93a51c"
+type = "heading"
 origin = '''
 ### 准备打印安装座
 '''
@@ -178,6 +423,7 @@ translate = '''
 
 [[block]]
 key = "9438cff240fc5093"
+type = "paragraph"
 origin = '''
 下载并打印 [Panda Hub PX2 mount.STL](https://github.com/bigtreetech/Panda-Hub-PX2/tree/master/3D%20model/Printed%20Parts)。
 '''
@@ -187,6 +433,7 @@ Download and print [Panda Hub PX2 mount.STL](https://github.com/bigtreetech/Pand
 
 [[block]]
 key = "5455186a32aafa25"
+type = "paragraph"
 origin = '''
 建议使用 ABS 或 PETG 打印。
 '''
@@ -196,6 +443,7 @@ We recommend using ABS or PETG for printing.
 
 [[block]]
 key = "0037db38757916c2"
+type = "heading"
 origin = '''
 ### 安装 Panda Hub PX2 供电模块
 '''
@@ -205,6 +453,7 @@ translate = '''
 
 [[block]]
 key = "5d0df5a05a5f832a"
+type = "paragraph"
 origin = '''
 使用随附的 M3 自攻螺钉将模块固定到打印安装座上。
 '''
@@ -214,6 +463,7 @@ Secure the module to the printer mount using the included M3 self-tapping screws
 
 [[block]]
 key = "1d3d5d997d235029"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/hub-module-components.webp").default} width="45%" />
 '''
@@ -223,6 +473,7 @@ translate = '''
 
 [[block]]
 key = "12f40aeaa89a9022"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/hub-module-mounted.webp").default} width="45%" />
 '''
@@ -232,6 +483,7 @@ translate = '''
 
 [[block]]
 key = "cb114f43bdf9bda9"
+type = "heading"
 origin = '''
 ### 安装 Panda Hub PX2
 '''
@@ -241,6 +493,7 @@ translate = '''
 
 [[block]]
 key = "51d1b168981db101"
+type = "paragraph"
 origin = '''
 将 Panda Hub PX2 卡入打印机前框架上方的安装槽。
 '''
@@ -250,6 +503,7 @@ Insert the Panda Hub PX2 into the mounting slot above the front frame of the pri
 
 [[block]]
 key = "1399e8587a5bc689"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/hub-installed.webp").default} width="45%" />
 '''
@@ -259,6 +513,7 @@ translate = '''
 
 [[block]]
 key = "132272528dbb8565"
+type = "heading"
 origin = '''
 ### 打开打印机左侧盖板
 '''
@@ -268,6 +523,7 @@ translate = '''
 
 [[block]]
 key = "9795a26a2d999f10"
+type = "paragraph"
 origin = '''
 小心打开盖板并拉出图示连接器。请勿用力拉扯，以免损坏原厂线缆。
 '''
@@ -277,6 +533,7 @@ Carefully open the cover and pull out the connector shown in the diagram. Do not
 
 [[block]]
 key = "66efb7ef55d4fbef"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/side-cover-connector.webp").default} width="45%" />
 '''
@@ -286,6 +543,7 @@ translate = '''
 
 [[block]]
 key = "fe5988a40c4073cd"
+type = "heading"
 origin = '''
 ### 断开最内侧的连接器
 '''
@@ -295,6 +553,7 @@ translate = '''
 
 [[block]]
 key = "344cde4becfb5188"
+type = "paragraph"
 origin = '''
 断开图中所示的连接器。
 '''
@@ -304,6 +563,7 @@ Disconnect the connector shown in the diagram.
 
 [[block]]
 key = "704ce36729218992"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/inner-connector-location.webp").default} width="45%" />
 '''
@@ -313,6 +573,7 @@ translate = '''
 
 [[block]]
 key = "1f11b77676fe9c00"
+type = "heading"
 origin = '''
 ### 将原厂插头连接到 Y 型分线器
 '''
@@ -322,6 +583,7 @@ translate = '''
 
 [[block]]
 key = "61e293948d37eaed"
+type = "paragraph"
 origin = '''
 将从打印机上拔下的插头连接到随附 Y 型分线器的白色插座。
 '''
@@ -331,6 +593,7 @@ Connect the plug unplugged from the printer to the white socket on the included 
 
 [[block]]
 key = "8a9eaf071225f32c"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/y-splitter-factory-plug.webp").default} width="45%" />
 '''
@@ -340,6 +603,7 @@ translate = '''
 
 [[block]]
 key = "0fb2e8ed4216ec12"
+type = "heading"
 origin = '''
 ### 将 Y 型分线器连接到打印机主板
 '''
@@ -349,6 +613,7 @@ translate = '''
 
 [[block]]
 key = "7a3aef44acf840ba"
+type = "paragraph"
 origin = '''
 将黑色插头插入打印机主板，按图示重新连接原厂线缆，然后合上侧盖板。
 '''
@@ -358,6 +623,7 @@ Insert the black plug into the printer motherboard, reconnect the original cable
 
 [[block]]
 key = "af306dcd8d9c1e55"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/y-splitter-mainboard.webp").default} width="45%" />
 '''
@@ -367,6 +633,7 @@ translate = '''
 
 [[block]]
 key = "557aa87d94e5cc3e"
+type = "heading"
 origin = '''
 ### 整理并固定线缆
 '''
@@ -376,6 +643,7 @@ translate = '''
 
 [[block]]
 key = "def0db15d851b783"
+type = "paragraph"
 origin = '''
 按图示整理并固定线缆，确保线缆不会干涉任何运动部件。
 '''
@@ -385,6 +653,7 @@ Arrange and secure the cables as shown in the diagram, ensuring that the cables 
 
 [[block]]
 key = "74a48ffbaac4b2fb"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require("./img/installation-complete.webp").default} width="45%" />
 '''
@@ -394,17 +663,29 @@ translate = '''
 
 [[block]]
 key = "2127e27a4186c49b"
+type = "admonition"
+composite = true
 origin = '''
 :::info[安装检查]
 
-恢复供电前，请确认所有连接器均已插接到位，并确认线束不会进入打印头的运动区域。
+{{2127e27a4186c49b-0d7bac70e231e74f}}
 
 :::
 '''
 translate = '''
 :::info[Installation Check]
 
-Before restoring power, confirm that all connectors are fully seated and that the cable harness cannot enter the print-head travel area.
+{{2127e27a4186c49b-0d7bac70e231e74f}}
 
 :::
+'''
+
+[[block]]
+key = "2127e27a4186c49b-0d7bac70e231e74f"
+type = "paragraph"
+origin = '''
+恢复供电前，请确认所有连接器均已插接到位，并确认线束不会进入打印头的运动区域。
+'''
+translate = '''
+Before restoring power, confirm that all connectors are fully seated and that the cable harness cannot enter the print-head travel area.
 '''

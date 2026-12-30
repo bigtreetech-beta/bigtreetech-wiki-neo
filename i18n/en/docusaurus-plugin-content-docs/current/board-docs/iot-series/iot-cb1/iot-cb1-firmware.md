@@ -74,7 +74,7 @@ Writing the image overwrites the target drive. Back up your files and check the 
 
                     :::
 
-                4. Linux needs no additional driver. On Windows, install the [FEL driver](https://linux-sunxi.org/FEL/USBBoot).
+                4. Linux needs no additional driver. On Windows, follow the steps below to install the FEL driver using Zadig.
 
                     1. Download [Zadig](https://zadig.akeo.ie/)
 

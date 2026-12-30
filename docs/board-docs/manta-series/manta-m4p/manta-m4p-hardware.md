@@ -56,7 +56,7 @@ Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://gith
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR 模式">
-        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+        按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
         <ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
@@ -71,7 +71,7 @@ Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://gith
 
 :::warning
 
-使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，再按图设置跳线。48 V 电源只能接到驱动专用电源输入端，切勿接到主板电源输入端或热床输出端。
 
 :::
 
@@ -138,6 +138,10 @@ M4P 主板设有两个用途不同的 SD 卡槽。下图标注主板背面的卡
 ### SPI 显示器
 
 <ImageView src={require('./img/M4P_SPI_Display_Wiring.webp').default} width="100%"/>
+
+## 风扇电压选择
+
+`FAN0` 至 `FAN2` 共用一个电压选择跳线，不能单独设置电压。断电后，选择 5 V 或主板输入电压（DCIN）。请确认这三个端口上连接的风扇均支持所选电压。
 
 ## 传感器
 

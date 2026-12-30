@@ -1,52 +1,63 @@
 ---
 sidebar_position: 10
+description: 为 EBB PRO R1 编译 STM32H723 固件，通过 USB 直接写入或使用 Katapult 更新
 ---
 
 # EBB 系列固件 (STM32H723)
 
-使用 `STM32H723` MCU 的 EBB
+## 编译 Klipper 固件
 
-## 构建固件
+:::warning
 
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+通过 DFU 直接写入 `No bootloader` 固件会覆盖已有的 Katapult。若要保留 Katapult，请先确认安装时的应用程序偏移量，编译后通过 CAN 更新。
 
-``` shell
+:::
+
+通过 SSH 登录上位机，执行以下命令。
+
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-然后按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `EBB` 固件
+启用 `Enable extra low-level configuration options`。EBB PRO R1 的设置如下。
+
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | DFU 直刷选 `No bootloader`。保留 Katapult 时按实际偏移量选择，官方示例为 `128KiB bootloader` |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | CAN bus (on PD0/PD1) |
+| CAN bus speed | 新建总线设为 `1000000`，已有总线保持所有节点速率一致 |
+
+下图为 DFU 直刷的编译设置。
 
 <ImageView
     src={require('./img/ebb-h723-make-can.webp').default}
     alt="EBB with H723 build config"
+    width="85%"
 />
 
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
-
-然后使用 `make` 命令来开始编译 Klipper 固件
-
-``` shell
-make
-```
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
 
 ## 写入固件
 
-:::info[供电架构限制]
+EBB PRO R1 需要外接 24 V 电源，不能仅靠 USB 供电。以下两种方式任选一种。
 
-当使用 `EBB PRO R1` 的时候需要正常接入 `24V` 电源进行供电。
+### 保留 Katapult
 
-:::
+按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 中的更新步骤写入 Klipper。跳过首次安装和下方的 DFU 直刷步骤。
 
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+### 通过 USB 直接写入
 
-然后按住 `EBB` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
+1. 确认编译时已选择 `No bootloader`。关闭加热，断电后断开加热棒，用 USB Type-C 数据线连接上位机，再接通 24 V 电源。
+2. 按住 BOOT，按下并松开 RESET，再松开 BOOT。执行 `lsusb`，确认只有目标板显示为 `0483:df11`。
+3. 在 Klipper 目录中执行以下命令。
 
-然后可以使用 `lsusb` 命令来确认 `EBB` 是否在 `DFU` 模式中。
-
-当确认 EBB 在 DFU 模式中后。可以使用以下命令来写入固件。
-
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
 
+写入完成后断电，断开 USB，接好 CAN 总线，再恢复 24 V 供电。按 [CAN 总线配置](./ebb-can.mdx#uuid) 查询工具板 UUID。使用 EBB PRO R1 官方配置时，将 UUID 填入 `[mcu ebbpro]`，无需另建 `[mcu EBBCan]`。

@@ -1,0 +1,737 @@
+[metadata]
+
+[[block]]
+key = "c1b5f52fa79bf477"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TMC5160 V1.0 步进电机驱动模块的安装与 SPI 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TMC5160 V1.0 stepper motor driver installation and SPI configuration
+---
+'''
+
+[[block]]
+key = "d246788b80da93d7"
+type = "heading"
+origin = '''
+# TMC5160
+'''
+translate = '''
+# TMC5160
+'''
+
+[[block]]
+key = "a04e6a85d20ac7c8"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{a04e6a85d20ac7c8-4f9c78c2b71dc5af}}
+
+{{a04e6a85d20ac7c8-9c3aaedc83e362c7}}
+
+{{a04e6a85d20ac7c8-deab225b77f1aae7}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{a04e6a85d20ac7c8-4f9c78c2b71dc5af}}
+
+{{a04e6a85d20ac7c8-9c3aaedc83e362c7}}
+
+{{a04e6a85d20ac7c8-deab225b77f1aae7}}
+
+</div>
+'''
+
+[[block]]
+key = "a04e6a85d20ac7c8-4f9c78c2b71dc5af"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-5160-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160/img/tmc-5160-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "a04e6a85d20ac7c8-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Overview
+'''
+
+[[block]]
+key = "a04e6a85d20ac7c8-deab225b77f1aae7"
+type = "paragraph"
+origin = '''
+TMC5160 V1.0 采用外置功率 MOSFET，通过 SPI 配置驱动参数。模块支持低噪声的 stealthChop 和适用于高速运动的 spreadCycle。
+'''
+translate = '''
+TMC5160 V1.0 uses external power MOSFETs and supports configuration over SPI. It offers stealthChop for quiet operation and spreadCycle for high-speed motion.
+'''
+
+[[block]]
+key = "de717ad45acbec68"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specifications */}
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "c0836469d7389b01"
+type = "table"
+origin = '''
+| 参数 | TMC5160 V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC5160 |
+| 电机供电电压（VM） | 8–40 V DC |
+| 电流有效值 | 3.1 A |
+| 峰值电流 | 4.4 A |
+'''
+translate = '''
+| Parameter | TMC5160 V1.0 |
+| --- | --- |
+| Driver IC | TMC5160 |
+| Motor supply voltage (VM) | 8–40 V DC |
+| RMS current | 3.1 A |
+| Peak current | 4.4 A |
+'''
+
+[[block]]
+key = "bc5d099e5776db5e"
+type = "paragraph"
+origin = '''
+表中电流对应出厂采样电阻。外置功率级的 20 A 设计能力不适用于本模块，请勿将 20 A 作为模块的工作电流。
+'''
+translate = '''
+The current ratings apply to the factory sense resistors. The 20 A figure for an external power stage does not apply to this module. Do not set the module current to 20 A.
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## <span id="接口示意图" style={{scrollMarginTop: "inherit"}} />Pinout
+'''
+
+[[block]]
+key = "637ea1186cb91be9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-5160-pinout.webp').default} width="60%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160/img/tmc-5160-pinout.webp').default} width="60%"/>
+'''
+
+[[block]]
+key = "135f62262df3e37d"
+type = "heading"
+origin = '''
+## 安装注意事项
+'''
+translate = '''
+## Installation Precautions
+'''
+
+[[block]]
+key = "1ac939b715f02018"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{1ac939b715f02018-990d188247a37676}}
+
+{{1ac939b715f02018-27d6be770a81e707}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{1ac939b715f02018-990d188247a37676}}
+
+{{1ac939b715f02018-27d6be770a81e707}}
+
+:::
+'''
+
+[[block]]
+key = "1ac939b715f02018-990d188247a37676"
+type = "paragraph"
+origin = '''
+安装或拔下驱动模块前，请先断电。将模块的 EN 引脚与主板驱动插座的 EN 引脚对齐，核对 VM 和 GND 的位置，防止反插烧毁模块。散热片不得接触排针，以免短路。
+'''
+translate = '''
+Disconnect power before inserting or removing the driver. Align EN on the module with EN on the mainboard socket and check the positions of VM and GND. Reversed installation can destroy the driver. Keep the heatsink clear of the header pins to prevent shorts.
+'''
+
+[[block]]
+key = "1ac939b715f02018-27d6be770a81e707"
+type = "paragraph"
+origin = '''
+运行前请安装散热片并确认散热风扇正常工作。
+'''
+translate = '''
+Fit the heatsink and check that the cooling fan works before operating the driver.
+'''
+
+[[block]]
+key = "0026e0b725d0532c"
+type = "paragraph"
+origin = '''
+下图白色方框标记的是 EN 引脚。
+'''
+translate = '''
+The white square in the diagram identifies the EN pin.
+'''
+
+[[block]]
+key = "b0b4da6293d4f073"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-5160-orientation.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160/img/tmc-5160-orientation.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "3dbc49c949f4ab2b"
+type = "heading"
+origin = '''
+## 硬件配置
+'''
+translate = '''
+## <span id="硬件配置" style={{scrollMarginTop: "inherit"}} />Hardware Configuration
+'''
+
+[[block]]
+key = "406f18c52196b89b"
+type = "heading"
+origin = '''
+### SPI 接线
+'''
+translate = '''
+### SPI Wiring
+'''
+
+[[block]]
+key = "a2523770f2c10ee5"
+type = "paragraph"
+origin = '''
+主板的 SCK 对应模块的 SCK，MOSI 对应 SDI，MISO 对应 SDO。每个驱动的 CSN 需连接独立的片选引脚。
+'''
+translate = '''
+Connect the mainboard SCK to SCK on the driver, MOSI to SDI and MISO to SDO. Give each CSN a separate chip select pin.
+'''
+
+[[block]]
+key = "0fba0f3c39f2940b"
+type = "heading"
+origin = '''
+### 驱动电流
+'''
+translate = '''
+### <span id="驱动电流" style={{scrollMarginTop: "inherit"}} />Drive Current
+'''
+
+[[block]]
+key = "2bba9b839841cd66"
+type = "paragraph"
+origin = '''
+V1.0 的默认采样电阻为 $0.075 \Omega$，对应 3.1 A 有效值和 4.4 A 峰值。下表说明采样电阻与电流的关系。表中其他电阻对应的数值仅供计算参考。
+'''
+translate = '''
+The V1.0 module uses $0.075 \Omega$ sense resistors for 3.1 A RMS and 4.4 A peak. The table shows how sense resistance affects current. Values for other resistors are for calculation only.
+'''
+
+[[block]]
+key = "a68484b60c94cd82"
+type = "table"
+origin = '''
+| 采样电阻（$\Omega$） | 电流有效值（A） | 正弦波峰值电流（A） |
+| --- | --- | --- |
+| 0.22                   | 1.1             | 1.5                        |
+| 0.15                   | 1.6             | 2.2                        |
+| 0.12                   | 2.0             | 2.8                        |
+| 0.10                   | 2.3             | 3.3                        |
+| 0.075                  | 3.1             | 4.4                        |
+| 0.066                  | 3.5             | 5.0                        |
+| 0.050                  | 4.7             | 6.6                        |
+| 0.033                  | 7.1             | 10.0                       |
+| 0.022                  | 10.6            | 15.0                       |
+'''
+translate = '''
+| Sense resistance ($\Omega$) | RMS current (A) | Sine wave peak current (A) |
+| --- | --- | --- |
+| 0.22                   | 1.1             | 1.5                        |
+| 0.15                   | 1.6             | 2.2                        |
+| 0.12                   | 2.0             | 2.8                        |
+| 0.10                   | 2.3             | 3.3                        |
+| 0.075                  | 3.1             | 4.4                        |
+| 0.066                  | 3.5             | 5.0                        |
+| 0.050                  | 4.7             | 6.6                        |
+| 0.033                  | 7.1             | 10.0                       |
+| 0.022                  | 10.6            | 15.0                       |
+'''
+
+[[block]]
+key = "10fb050e490c544d"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{10fb050e490c544d-876d3c4f93424f4a}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{10fb050e490c544d-876d3c4f93424f4a}}
+
+:::
+'''
+
+[[block]]
+key = "10fb050e490c544d-876d3c4f93424f4a"
+type = "paragraph"
+origin = '''
+不建议自行更换采样电阻。受模块尺寸和散热条件限制，使用低于 $0.05 \Omega$ 的电阻可能损坏驱动模块。
+'''
+translate = '''
+Keep the factory sense resistors. The module has limited board area and cooling capacity. Using resistors below $0.05 \Omega$ can damage the driver.
+'''
+
+[[block]]
+key = "0c909cd7e36e11e1"
+type = "heading"
+origin = '''
+### SKR 3 主板跳线与引脚
+'''
+translate = '''
+### SKR 3 Jumpers and Pins
+'''
+
+[[block]]
+key = "d4d04492dfb8282b"
+type = "paragraph"
+origin = '''
+以下以 BIGTREETECH SKR 3 为例。请先断开主电源和 USB。图中展示了所有插座的 SPI 跳线位置，只需调整使用该模式的插座。下表按图中插座从左到右的顺序列出引脚。其他型号主板的跳线位置和引脚编号可能不同。
+'''
+translate = '''
+This example uses the BIGTREETECH SKR 3. Disconnect both the main power supply and USB. The diagram shows the SPI jumper positions for all sockets. From left to right, the sockets are X, Y, Z, E0 and E1. Only change the sockets using this mode. Jumper positions and pin assignments may differ on other boards.
+'''
+
+[[block]]
+key = "0368a0777859a579"
+type = "paragraph"
+origin = '''
+按图示方向，在每个使用 SPI 的插座内横向安装 4 个跳线帽，每排 1 个。各轴共用时钟线 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。每个插座有独立的片选引脚。
+'''
+translate = '''
+With the board oriented as shown, fit four jumpers horizontally in each SPI socket, one per row. All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Each socket has its own chip select pin.
+'''
+
+[[block]]
+key = "766e6a0c5e8ce4d2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "e32e9f78b9b3a1f9"
+type = "table"
+origin = '''
+| SKR 3 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| SKR 3 driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "2900b38b4d182e4c"
+type = "heading"
+origin = '''
+### Klipper SPI 配置
+'''
+translate = '''
+### Klipper SPI Config
+'''
+
+[[block]]
+key = "b5057817e22c3628"
+type = "paragraph"
+origin = '''
+以下配置适用于 SKR 3 的 X 轴。在 `printer.cfg` 中添加或修改对应的驱动配置段。若配置 Y 轴，将 `stepper_x` 改为 `stepper_y`，并将 `cs_pin` 改为 `PD0`。
+'''
+translate = '''
+This example configures the X axis on an SKR 3. Add or update the driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
+'''
+
+[[block]]
+key = "517af083c56947ad"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc5160 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.075
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc5160 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+sense_resistor: 0.075
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "9d2c0a2e15ea039b"
+type = "paragraph"
+origin = '''
+`run_current` 使用电流有效值。示例中的 0.80 A 相当于 800 mA。请根据电机额定电流和模块限制调整，切勿填入峰值电流。
+'''
+translate = '''
+`run_current` is the RMS current in amperes. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver limits. Never enter the peak current.
+'''
+
+[[block]]
+key = "eb76fb3f54b3aa3c"
+type = "paragraph"
+origin = '''
+`sense_resistor` 是模块采样电阻的阻值，单位为欧姆。请核对实际阻值后再保存。
+'''
+translate = '''
+`sense_resistor` is the value of the current sense resistor on the module, in ohms. Check the actual value before saving.
+'''
+
+[[block]]
+key = "1a9041ddd949d798"
+type = "paragraph"
+origin = '''
+`interpolate` 设为 `True` 时，驱动内部插值至 256 细分。设为 `False` 时关闭插值。`stealthchop_threshold: 0` 表示关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+Set `interpolate` to `True` to enable internal interpolation to 256 microsteps or `False` to disable it. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "ff9a5655076ee8f1"
+type = "paragraph"
+origin = '''
+保存 `printer.cfg`，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果能读到 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。其他轴请将 `stepper_x` 换成对应的配置段名称。
+'''
+translate = '''
+Save `printer.cfg`, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. If the output includes register values such as `DRV_STATUS`, Klipper can read the driver status. For another axis, replace `stepper_x` with its stepper section name.
+'''
+
+[[block]]
+key = "e45d12b2bd0fc6fb"
+type = "paragraph"
+origin = '''
+如果出现 `Unable to write tmc spi`，先确认电机电源已接通。断电后检查 SPI 跳线和三根共用信号线，再核对 `cs_pin` 是否与插座对应。共用 SPI 总线时，还需检查各设备的片选引脚是否冲突。
+'''
+translate = '''
+If you see `Unable to write tmc spi`, check that motor power is on. Disconnect power before inspecting the SPI jumpers and the three shared signal lines. Verify that `cs_pin` matches the socket and that devices on the bus have distinct chip select pins.
+'''
+
+[[block]]
+key = "f15fb84199bd2382"
+type = "heading"
+origin = '''
+### Marlin SPI 配置
+'''
+translate = '''
+### Marlin SPI Config
+'''
+
+[[block]]
+key = "de6b1b9c941cd72e"
+type = "paragraph"
+origin = '''
+以 Marlin 2.1.x 的 X 轴为例。其他轴请使用对应的轴名。
+'''
+translate = '''
+This example uses the X axis in Marlin 2.1.x. Substitute the appropriate axis name for other drivers.
+'''
+
+[[block]]
+key = "28d5b0366a2c7108"
+type = "list"
+composite = true
+origin = '''
+{{28d5b0366a2c7108-d8e38389cefa4e02}}
+{{28d5b0366a2c7108-3b9f433696ec7860}}
+{{28d5b0366a2c7108-7dec3c6e9237d2c0}}
+{{28d5b0366a2c7108-6eeba633e9c212a4}}
+'''
+translate = '''
+{{28d5b0366a2c7108-d8e38389cefa4e02}}
+{{28d5b0366a2c7108-3b9f433696ec7860}}
+{{28d5b0366a2c7108-7dec3c6e9237d2c0}}
+{{28d5b0366a2c7108-6eeba633e9c212a4}}
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-d8e38389cefa4e02"
+type = "listItem"
+composite = true
+origin = '''
+1. {{28d5b0366a2c7108-d8e38389cefa4e02-ab34119ec87c4ef8}}
+'''
+translate = '''
+1. {{28d5b0366a2c7108-d8e38389cefa4e02-ab34119ec87c4ef8}}
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-d8e38389cefa4e02-ab34119ec87c4ef8"
+type = "paragraph"
+origin = '''
+在 `Configuration.h` 中确认 `MOTHERBOARD` 与主板型号一致，将 `X_DRIVER_TYPE` 设为 `TMC5160`。
+'''
+translate = '''
+In `Configuration.h`, check that `MOTHERBOARD` matches your mainboard and set `X_DRIVER_TYPE` to `TMC5160`.
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-3b9f433696ec7860"
+type = "listItem"
+composite = true
+origin = '''
+2. {{28d5b0366a2c7108-3b9f433696ec7860-068504afa89e76ec}}
+'''
+translate = '''
+2. {{28d5b0366a2c7108-3b9f433696ec7860-068504afa89e76ec}}
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-3b9f433696ec7860-068504afa89e76ec"
+type = "paragraph"
+origin = '''
+在 SKR 3 上，确认 `X_CS_PIN` 为 `PD5`，在 `Configuration_adv.h` 中启用 `TMC_USE_SW_SPI`。时钟和数据引脚见上方 SKR 3 跳线图旁的说明。
+'''
+translate = '''
+On an SKR 3, verify that `X_CS_PIN` is `PD5` and enable `TMC_USE_SW_SPI` in `Configuration_adv.h`. Use the clock and data pins listed with the SKR 3 jumper diagram above.
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-7dec3c6e9237d2c0"
+type = "listItem"
+composite = true
+origin = '''
+3. {{28d5b0366a2c7108-7dec3c6e9237d2c0-3ea49fe70447febc}}
+'''
+translate = '''
+3. {{28d5b0366a2c7108-7dec3c6e9237d2c0-3ea49fe70447febc}}
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-7dec3c6e9237d2c0-3ea49fe70447febc"
+type = "paragraph"
+origin = '''
+对于使用出厂采样电阻的 TMC5160 V1.0，在 `Configuration_adv.h` 中将 `X_RSENSE` 设为 `0.075`。按电机要求设置 `X_CURRENT`（单位为 mA，使用有效值）和 `X_MICROSTEPS`。
+'''
+translate = '''
+For a TMC5160 V1.0 with the factory sense resistors, set `X_RSENSE` to `0.075` in `Configuration_adv.h`. Set `X_CURRENT` (mA RMS) and `X_MICROSTEPS` to suit your motor.
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-6eeba633e9c212a4"
+type = "listItem"
+composite = true
+origin = '''
+4. {{28d5b0366a2c7108-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+translate = '''
+4. {{28d5b0366a2c7108-6eeba633e9c212a4-ea20490fef0d26f8}}
+'''
+
+[[block]]
+key = "28d5b0366a2c7108-6eeba633e9c212a4-ea20490fef0d26f8"
+type = "paragraph"
+origin = '''
+如需检查通信，请启用 `TMC_DEBUG`。编译并刷入固件后，发送 `M122` 查看驱动状态。
+'''
+translate = '''
+To check communication, enable `TMC_DEBUG`. Compile and flash the firmware, then send `M122` to view the driver status.
+'''
+
+[[block]]
+key = "361f44700250847c"
+type = "paragraph"
+origin = '''
+输出中出现 `Testing X connection... OK` 表示 X 轴通信正常。若显示 `All HIGH` 或 `All LOW`，先确认电机供电，再断电检查 SPI 跳线和对应轴的引脚设置。
+'''
+translate = '''
+`Testing X connection... OK` confirms communication with the X driver. If you see `All HIGH` or `All LOW`, check motor power first. Then disconnect power and check the SPI jumpers and pin settings for that axis.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## References
+'''
+
+[[block]]
+key = "ec62827a4fcb7b1b"
+type = "list"
+composite = true
+origin = '''
+{{ec62827a4fcb7b1b-380631fb190c18d1}}
+{{ec62827a4fcb7b1b-9429e9a0e4dc8931}}
+'''
+translate = '''
+{{ec62827a4fcb7b1b-380631fb190c18d1}}
+{{ec62827a4fcb7b1b-9429e9a0e4dc8931}}
+'''
+
+[[block]]
+key = "ec62827a4fcb7b1b-380631fb190c18d1"
+type = "listItem"
+composite = true
+origin = '''
+- {{ec62827a4fcb7b1b-380631fb190c18d1-cd00d820a420cbcd}}
+'''
+translate = '''
+- {{ec62827a4fcb7b1b-380631fb190c18d1-cd00d820a420cbcd}}
+'''
+
+[[block]]
+key = "ec62827a4fcb7b1b-380631fb190c18d1-cd00d820a420cbcd"
+type = "paragraph"
+origin = '''
+[TMC5160 V1.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)/manual/BIGTREETECH%20TMC5160-V1.0%20manual.pdf>)
+'''
+translate = '''
+[TMC5160 V1.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)/manual/BIGTREETECH%20TMC5160-V1.0%20manual.pdf>)
+'''
+
+[[block]]
+key = "ec62827a4fcb7b1b-9429e9a0e4dc8931"
+type = "listItem"
+composite = true
+origin = '''
+- {{ec62827a4fcb7b1b-9429e9a0e4dc8931-af612405760e5e5c}}
+'''
+translate = '''
+- {{ec62827a4fcb7b1b-9429e9a0e4dc8931-af612405760e5e5c}}
+'''
+
+[[block]]
+key = "ec62827a4fcb7b1b-9429e9a0e4dc8931-af612405760e5e5c"
+type = "paragraph"
+origin = '''
+[Klipper 配置参考](https://www.klipper3d.org/Config_Reference.html#tmc5160)
+'''
+translate = '''
+[Klipper configuration reference](https://www.klipper3d.org/Config_Reference.html#tmc5160)
+'''
+
+[[block]]
+key = "2d626eaf7920a7d4"
+type = "admonition"
+composite = true
+origin = '''
+:::info[原理图]
+
+{{2d626eaf7920a7d4-41cf7468a28990c9}}
+
+:::
+'''
+translate = '''
+:::info[Schematic]
+
+{{2d626eaf7920a7d4-41cf7468a28990c9}}
+
+:::
+'''
+
+[[block]]
+key = "2d626eaf7920a7d4-41cf7468a28990c9"
+type = "list"
+composite = true
+origin = '''
+{{2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9}}
+'''
+translate = '''
+{{2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9}}
+'''
+
+[[block]]
+key = "2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9"
+type = "listItem"
+composite = true
+origin = '''
+- {{2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9-2ecf9b4d945f5a9c}}
+'''
+translate = '''
+- {{2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9-2ecf9b4d945f5a9c}}
+'''
+
+[[block]]
+key = "2d626eaf7920a7d4-41cf7468a28990c9-41cf7468a28990c9-2ecf9b4d945f5a9c"
+type = "paragraph"
+origin = '''
+[TMC5160-Schematic.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)/hardware/TMC5160-Schematic.pdf>)
+'''
+translate = '''
+[TMC5160-Schematic.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)/hardware/TMC5160-Schematic.pdf>)
+'''

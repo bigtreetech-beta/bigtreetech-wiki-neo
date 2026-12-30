@@ -1,0 +1,433 @@
+[metadata]
+
+[[block]]
+key = "28c4f78c721cb8ec"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TFT43-DIP 树莓派显示与触摸配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TFT43-DIP display and touch configuration for Raspberry Pi
+---
+'''
+
+[[block]]
+key = "4b88ace523581a28"
+type = "heading"
+origin = '''
+# TFT43-DIP
+'''
+translate = '''
+# TFT43-DIP
+'''
+
+[[block]]
+key = "f75881df4c5d88da"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{f75881df4c5d88da-56fee96eda780f31}}
+
+{{f75881df4c5d88da-9c3aaedc83e362c7}}
+
+{{f75881df4c5d88da-e4b7f0a1eeff511c}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{f75881df4c5d88da-56fee96eda780f31}}
+
+{{f75881df4c5d88da-9c3aaedc83e362c7}}
+
+{{f75881df4c5d88da-e4b7f0a1eeff511c}}
+
+</div>
+'''
+
+[[block]]
+key = "f75881df4c5d88da-56fee96eda780f31"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tft43-dip-title.webp').default} width="45%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/display/TFT43-DIP/img/tft43-dip-title.webp').default} width="45%" class="right-image"/>
+'''
+
+[[block]]
+key = "f75881df4c5d88da-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Profile
+'''
+
+[[block]]
+key = "f75881df4c5d88da-e4b7f0a1eeff511c"
+type = "paragraph"
+origin = '''
+TFT43-DIP 是一款适用于树莓派的电容式触摸显示屏。
+'''
+translate = '''
+TFT43-DIP is a Raspberry Pi display with a capacitive touchscreen.
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## <span id="软件配置" style={{scrollMarginTop: "inherit"}} />Software Configuration
+'''
+
+[[block]]
+key = "73ae1119f42d5444"
+type = "paragraph"
+origin = '''
+2022-04-04 之后发布的 Raspberry Pi OS 已内置 DPI 驱动。请根据系统版本选择配置文件和触摸驱动的存放目录。
+'''
+translate = '''
+Raspberry Pi OS releases after 2022-04-04 include the DPI driver. Use the configuration file and overlay directory for your OS version.
+'''
+
+[[block]]
+key = "eab217510a405e5e"
+type = "table"
+origin = '''
+| 系统版本 | 配置文件 | 触摸驱动目录 |
+| --- | --- | --- |
+| Bookworm 及更新版本 | `/boot/firmware/config.txt` | `/boot/firmware/overlays/` |
+| Bookworm 之前的版本 | `/boot/config.txt` | `/boot/overlays/` |
+'''
+translate = '''
+| OS version | Configuration file | Touch overlay directory |
+| --- | --- | --- |
+| Bookworm and later | `/boot/firmware/config.txt` | `/boot/firmware/overlays/` |
+| Before Bookworm | `/boot/config.txt` | `/boot/overlays/` |
+'''
+
+[[block]]
+key = "ce3114b56f9d58f4"
+type = "admonition"
+composite = true
+origin = '''
+:::note
+
+{{ce3114b56f9d58f4-39a61da2c01ba752}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{ce3114b56f9d58f4-39a61da2c01ba752}}
+
+:::
+'''
+
+[[block]]
+key = "ce3114b56f9d58f4-39a61da2c01ba752"
+type = "paragraph"
+origin = '''
+2022-09-22 版 Raspberry Pi OS 的 180 度显示旋转功能异常。请勿在该版本中使用 180 度旋转。
+'''
+translate = '''
+The 2022-09-22 release of Raspberry Pi OS has a known issue with 180-degree display rotation. Avoid this setting on that release.
+'''
+
+[[block]]
+key = "887ad8ca23590fb5"
+type = "heading"
+origin = '''
+### 显示功能
+'''
+translate = '''
+### <span id="显示功能" style={{scrollMarginTop: "inherit"}} />Display Function
+'''
+
+[[block]]
+key = "6b91f591b59f578f"
+type = "paragraph"
+origin = '''
+在 `config.txt` 的 `[all]` 部分添加以下配置。
+'''
+translate = '''
+Add the following lines to the `[all]` section of `config.txt`.
+'''
+
+[[block]]
+key = "41bac1360ef20695"
+type = "code"
+origin = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=0
+```
+'''
+translate = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=0
+```
+'''
+
+[[block]]
+key = "febae6145cefe047"
+type = "paragraph"
+origin = '''
+显示旋转角度由 `dtparam=rotate=0` 设置。默认值为 `0`，可改为 `90`，`180` 或 `270`。
+'''
+translate = '''
+The line `dtparam=rotate=0` sets the display orientation. The default is `0`. The other supported values are `90`, `180` and `270`.
+'''
+
+[[block]]
+key = "4d44fc8df10a4961"
+type = "heading"
+origin = '''
+### 触摸功能
+'''
+translate = '''
+### <span id="触摸功能" style={{scrollMarginTop: "inherit"}} />Touch Function
+'''
+
+[[block]]
+key = "039d1c4bfbc2dcca"
+type = "paragraph"
+origin = '''
+根据系统版本运行以下两条命令中的一条，下载 `gt911_btt_tft43_dip.dtbo`。
+'''
+translate = '''
+Run the command for your OS version to download `gt911_btt_tft43_dip.dtbo`.
+'''
+
+[[block]]
+key = "bc9cef54357184fe"
+type = "paragraph"
+origin = '''
+Bookworm 及更新版本
+'''
+translate = '''
+Bookworm and later
+'''
+
+[[block]]
+key = "19a6d40105b52e86"
+type = "code"
+origin = '''
+```shell
+sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/firmware/overlays/gt911_btt_tft43_dip.dtbo
+```
+'''
+translate = '''
+```shell
+sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/firmware/overlays/gt911_btt_tft43_dip.dtbo
+```
+'''
+
+[[block]]
+key = "03cab2169269d635"
+type = "paragraph"
+origin = '''
+Bookworm 之前的版本
+'''
+translate = '''
+Before Bookworm
+'''
+
+[[block]]
+key = "12fe61146d1ee3b4"
+type = "code"
+origin = '''
+```shell
+sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/overlays/gt911_btt_tft43_dip.dtbo
+```
+'''
+translate = '''
+```shell
+sudo wget https://raw.githubusercontent.com/bigtreetech/TFT43-DIP/master/gt911_btt_tft43_dip.dtbo -O /boot/overlays/gt911_btt_tft43_dip.dtbo
+```
+'''
+
+[[block]]
+key = "966457780ce63aab"
+type = "paragraph"
+origin = '''
+在同一 `[all]` 部分的显示配置后添加以下内容。
+'''
+translate = '''
+Add the following line after the display settings in the same `[all]` section.
+'''
+
+[[block]]
+key = "f3103eb7247d16c4"
+type = "code"
+origin = '''
+```ini
+dtoverlay=gt911_btt_tft43_dip
+```
+'''
+translate = '''
+```ini
+dtoverlay=gt911_btt_tft43_dip
+```
+'''
+
+[[block]]
+key = "4a4f9134da995c12"
+type = "paragraph"
+origin = '''
+默认方向无需设置触摸旋转参数。如果旋转了显示画面，请在上面这行之后添加对应的触摸参数。
+'''
+translate = '''
+The default orientation needs no touch rotation parameter. If you rotate the display, add the matching touch parameter immediately after the overlay line.
+'''
+
+[[block]]
+key = "3d2d935d0b14a65c"
+type = "table"
+origin = '''
+| 显示旋转参数 | 触摸旋转参数 |
+| --- | --- |
+| `dtparam=rotate=0` | 无需添加 |
+| `dtparam=rotate=90` | `dtparam=rotate_90` |
+| `dtparam=rotate=180` | `dtparam=rotate_180` |
+| `dtparam=rotate=270` | `dtparam=rotate_270` |
+'''
+translate = '''
+| Display rotation | Touch rotation |
+| --- | --- |
+| `dtparam=rotate=0` | Omit this parameter |
+| `dtparam=rotate=90` | `dtparam=rotate_90` |
+| `dtparam=rotate=180` | `dtparam=rotate_180` |
+| `dtparam=rotate=270` | `dtparam=rotate_270` |
+'''
+
+[[block]]
+key = "dfcb68da780d001c"
+type = "paragraph"
+origin = '''
+保存 `config.txt` 并重启树莓派，使配置生效。
+'''
+translate = '''
+Save `config.txt` and restart the Raspberry Pi to apply the changes.
+'''
+
+[[block]]
+key = "4184f88d3f4b1cba"
+type = "heading"
+origin = '''
+## 示例配置文件
+'''
+translate = '''
+## <span id="示例配置文件" style={{scrollMarginTop: "inherit"}} />Configuration Examples
+'''
+
+[[block]]
+key = "23598878e267f0e8"
+type = "paragraph"
+origin = '''
+下载触摸驱动后，可选择以下一组完整配置放入 `[all]` 部分。请勿重复添加前面的配置。
+'''
+translate = '''
+After downloading the touch overlay, use one of the following complete examples in the `[all]` section. Replace the earlier settings with the example to avoid duplicate entries.
+'''
+
+[[block]]
+key = "b5dfb5137d2dfc32"
+type = "heading"
+origin = '''
+### 正常显示
+'''
+translate = '''
+### <span id="正常显示" style={{scrollMarginTop: "inherit"}} />Normal Display
+'''
+
+[[block]]
+key = "4d89a069747349c3"
+type = "code"
+origin = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=0
+
+dtoverlay=gt911_btt_tft43_dip
+```
+'''
+translate = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=0
+
+dtoverlay=gt911_btt_tft43_dip
+```
+'''
+
+[[block]]
+key = "3c6023f700d3c617"
+type = "heading"
+origin = '''
+### 旋转 90 度显示 {/* #旋转90度显示 */}
+'''
+translate = '''
+### <span id="旋转90度显示" style={{scrollMarginTop: "inherit"}} />90-Degree Rotation
+'''
+
+[[block]]
+key = "6b63982dc26583c5"
+type = "code"
+origin = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=90
+
+dtoverlay=gt911_btt_tft43_dip
+dtparam=rotate_90
+```
+'''
+translate = '''
+```ini
+dtoverlay=vc4-kms-dpi-generic
+dtparam=rgb666-padhi,clock-frequency=32000000
+dtparam=hactive=800,hfp=16,hsync=1,hbp=46
+dtparam=vactive=480,vfp=7,vsync=3,vbp=23
+dtparam=backlight-gpio=19
+dtparam=rotate=90
+
+dtoverlay=gt911_btt_tft43_dip
+dtparam=rotate_90
+```
+'''

@@ -236,9 +236,9 @@ https://biqu3d.com/pages/submit-a-ticket
 
 ## 网站导航
 
-**BIQU 官网:** http://biqu3d.com
+**BIQU 官网:** https://biqu3d.com/
 
-**BIGTREETECH 官网:** http://bigtree-tech.com
+**BIGTREETECH 官网:** https://bigtree-tech.com/
 
 **在线商城:** https://biqu.equipment
 

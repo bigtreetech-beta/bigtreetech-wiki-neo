@@ -63,13 +63,13 @@ ip link show type can
 '''
 
 [[block]]
-key = "b82c6d1e7e117bea"
+key = "49dfe6fe8f3534e2"
 type = "paragraph"
 origin = '''
-按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 1024`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
+按 [配置 can0](../ebb-can.mdx#can0) 设置 `bitrate 1000000` 和 `txqueuelen 128`。总线上所有节点必须使用相同的速率。若系统分配了其他接口名，请用实际名称替换 `can0`。
 '''
 translate = '''
-Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 1024`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
+Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 128`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
 '''
 
 [[block]]

@@ -206,41 +206,41 @@ translate = '''
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae"
+key = "d348f105dce8b5bc"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="m8p-v2-stepper-driver">
-    {{6c162a6fe15d27ae-a76aa709223b04b5}}
-    {{6c162a6fe15d27ae-b795567ffa4371b3}}
-    {{6c162a6fe15d27ae-54d87d27650b9cfa}}
+    {{d348f105dce8b5bc-a76aa709223b04b5}}
+    {{d348f105dce8b5bc-b795567ffa4371b3}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v2-stepper-driver">
-    {{6c162a6fe15d27ae-a76aa709223b04b5}}
-    {{6c162a6fe15d27ae-b795567ffa4371b3}}
-    {{6c162a6fe15d27ae-54d87d27650b9cfa}}
+    {{d348f105dce8b5bc-a76aa709223b04b5}}
+    {{d348f105dce8b5bc-b795567ffa4371b3}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86}}
 </Tabs>
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-a76aa709223b04b5"
+key = "d348f105dce8b5bc-a76aa709223b04b5"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="tmc-uart" label="UART 模式" default>
-    {{6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b}}
+    {{d348f105dce8b5bc-a76aa709223b04b5-e09d8ee32287393b}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="tmc-uart" label="UART Mode" default>
-    {{6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b}}
+    {{d348f105dce8b5bc-a76aa709223b04b5-e09d8ee32287393b}}
 </TabItem>
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-a76aa709223b04b5-e09d8ee32287393b"
+key = "d348f105dce8b5bc-a76aa709223b04b5-e09d8ee32287393b"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
@@ -256,22 +256,22 @@ translate = '''
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-b795567ffa4371b3"
+key = "d348f105dce8b5bc-b795567ffa4371b3"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="tmc-spi" label="SPI 模式">
-    {{6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728}}
+    {{d348f105dce8b5bc-b795567ffa4371b3-0f924559c7131728}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="tmc-spi" label="SPI Mode">
-    {{6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728}}
+    {{d348f105dce8b5bc-b795567ffa4371b3-0f924559c7131728}}
 </TabItem>
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-b795567ffa4371b3-0f924559c7131728"
+key = "d348f105dce8b5bc-b795567ffa4371b3-0f924559c7131728"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
@@ -287,69 +287,36 @@ translate = '''
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-54d87d27650b9cfa"
+key = "d348f105dce8b5bc-c4b909a21efa9f86"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="step-dir" label="STEP/DIR 模式">
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86-6f246eb59b7653f6}}
 
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438}}
-
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86-479f5d4ca225d1aa}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="step-dir" label="STEP/DIR Mode">
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86-6f246eb59b7653f6}}
 
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438}}
-
-    {{6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa}}
+    {{d348f105dce8b5bc-c4b909a21efa9f86-479f5d4ca225d1aa}}
 </TabItem>
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-54d87d27650b9cfa-4d3bed20b657d316"
+key = "d348f105dce8b5bc-c4b909a21efa9f86-6f246eb59b7653f6"
 type = "paragraph"
 origin = '''
-使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
 '''
 translate = '''
-For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
 '''
 
 [[block]]
-key = "6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438"
-type = "admonition"
-composite = true
-origin = '''
-:::info[已知问题]
-
-{{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0}}
-
-:::
-'''
-translate = '''
-:::info[Known Issues]
-
-{{6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0}}
-
-:::
-'''
-
-[[block]]
-key = "6c162a6fe15d27ae-54d87d27650b9cfa-8c78d28b5007f438-d4503df2243040c0"
-type = "paragraph"
-origin = '''
-如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
-'''
-translate = '''
-When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
-'''
-
-[[block]]
-key = "6c162a6fe15d27ae-54d87d27650b9cfa-479f5d4ca225d1aa"
+key = "d348f105dce8b5bc-c4b909a21efa9f86-479f5d4ca225d1aa"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p_v2_0_step-dir.png').default} width="100%"/>
@@ -753,42 +720,42 @@ translate = '''
 '''
 
 [[block]]
-key = "71001b00965591db"
+key = "c910bea63b4de2db"
 type = "paragraph"
 origin = '''
-使用跳线帽配置输出电压
+根据风扇的额定电压设置跳线帽。
 '''
 translate = '''
-Use jumper caps to configure the output voltage.
+Set the jumpers to match the fans' rated voltages.
 '''
 
 [[block]]
-key = "c1021d11f369b6ad"
+key = "9a49a22326edb12b"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{c1021d11f369b6ad-e2c51e4b794de4e4}}
+{{9a49a22326edb12b-f717c742fa1b7a32}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{c1021d11f369b6ad-e2c51e4b794de4e4}}
+{{9a49a22326edb12b-f717c742fa1b7a32}}
 
 :::
 '''
 
 [[block]]
-key = "c1021d11f369b6ad-e2c51e4b794de4e4"
+key = "9a49a22326edb12b-f717c742fa1b7a32"
 type = "paragraph"
 origin = '''
-在选择电压之前，请确认风扇的工作电压
+`FAN6` 与接近开关共用供电电压。调整 `FAN6` 的电压前，请确认风扇和接近开关均支持所选电压。
 '''
 translate = '''
-Check the fan's operating voltage before selecting the supply voltage.
+`FAN6` and the proximity switch share the same supply voltage. Before changing the voltage for `FAN6`, check that both the fan and the proximity switch support the selected voltage.
 '''
 
 [[block]]
@@ -936,6 +903,16 @@ origin = '''
 '''
 translate = '''
 ### Proximity Switch Wiring
+'''
+
+[[block]]
+key = "e5ebe79d13e44e4b"
+type = "paragraph"
+origin = '''
+接近开关的供电电压由 `FAN6` 的电压跳线决定。接线前，请确认所选电压符合接近开关的供电要求。
+'''
+translate = '''
+The `FAN6` voltage jumper also sets the supply voltage for the proximity switch. Before connecting the switch, check that it supports the selected voltage.
 '''
 
 [[block]]

@@ -70,4 +70,4 @@ make menuconfig
 ## 确认连接
 
 - USB 串口固件：在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。
-- CAN 桥接固件：连接 CAN 总线并在两端接入终端电阻，按 [CAN 配置](../ebb-series/ebb-can.mdx#can0) 设置 `can0` 和 `txqueuelen 1024`，查询主板 UUID，填入 `[mcu]` 的 `canbus_uuid`。不要同时填写 `serial`。
+- CAN 桥接固件：连接 CAN 总线并在两端接入终端电阻，按 [CAN 配置](../ebb-series/ebb-can.mdx#can0) 设置 `can0` 和 `txqueuelen 128`，查询主板 UUID，填入 `[mcu]` 的 `canbus_uuid`。不要同时填写 `serial`。

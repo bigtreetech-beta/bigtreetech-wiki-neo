@@ -382,11 +382,11 @@ eTVOC 模块需要预热 5 分钟，请确保设备通电后等待一段时间�
 
     <ImageView src={require('./img/panda-sense-pro-ha-11.webp').default} width="256"/>
 
-12. 在实体子窗口中的 "实体标识符*" 中重命名实体标识符，格式为：产品名称 + MAC 地址，如：panda_sense_pro_e1014c19fd86624 ,再点击 "更新" 按扭完成实体名称修改
+12. 在「实体标识符」中输入完整的实体 ID，然后点击「更新」。以图中的空气质量指数（AQI）为例，实体 ID 为 `sensor.panda_sense_pro_e1014c19fd86624_aqi`。
 
     <ImageView src={require('./img/panda-sense-pro-ha-12.webp').default} width="256"/>
 
-13. 将传感器其余的实体用同样的方法重命名
+13. 同一台设备的所有实体使用相同的设备标识（图中为 `panda_sense_pro_e1014c19fd86624`）。重命名时保留 `sensor.` 和各传感器的后缀，例如 `_aqi` 和 `_humidity`。
 
     <ImageView src={require('./img/panda-sense-pro-ha-13.webp').default} width="256"/>
 
@@ -420,7 +420,7 @@ eTVOC 模块需要预热 5 分钟，请确保设备通电后等待一段时间�
 
     <ImageView src={require('./img/panda-sense-pro-ha-20.webp').default} width="256"/>
 
-8. 复制 "仪表表配置文件.yml" 的配置代码粘贴到记事本，把 panda_sense_pro_e1014c19f4468dc 替换为设备的ID名,如替换为：panda_sense_pro_e1014c19fd86624e
+8. 将下方的仪表盘配置复制到记事本，把所有 `panda_sense_pro_e1014c19f4468dc` 替换为重命名实体时使用的设备标识，例如 `panda_sense_pro_e1014c19fd86624`。
 
     <ImageView src={require('./img/panda-sense-pro-ha-24.webp').default} width="256"/>
 
@@ -586,7 +586,9 @@ eTVOC 模块需要预热 5 分钟，请确保设备通电后等待一段时间�
 
 #### OTA 更新
 
-使用手机或者电脑打开浏览器访问设备的 WEB UI
+从[固件历史记录](#固件历史记录)中选择要安装的版本，打开对应的 `.bin` 文件并点击 **Download raw file**。OTA 更新请勿使用 USB 恢复固件。
+
+用手机或电脑打开浏览器，通过以下任一方式访问设备的 Web UI。
 
 - 连接设备自身的 AP，名称默认为 Panda_Sense_Pro_XXXXXXXXXXXX，在浏览器输入地址 `http://192.168.254.1`
 
@@ -594,7 +596,7 @@ eTVOC 模块需要预热 5 分钟，请确保设备通电后等待一段时间�
 
 切换到设置页面
 
-- 点击选择 `.bin` 文件
+- 点击 `选择 .bin 文件`，选择刚下载的 OTA 固件。
 
     <ImageView src={require('./img/select-bin.webp').default} width="256"/>
 
@@ -616,7 +618,7 @@ Panda Sense Pro 理应可以自由 OTA，此步骤仅在无法 OTA 时使用
 
     <ImageView src={require('./img/download_esp_tool.webp').default} width="70%"/>
 
-- 下载 [Panda Sense Pro 可烧录固件](https://github.com/bigtreetech/PandaSensePro/tree/master/recovery_tool/flash)
+- 从 [USB 恢复固件目录](https://github.com/bigtreetech/PandaSensePro/tree/master/recovery_tool/flash)下载 `panda_sense_pro_recovery_flash.bin`。
 
 - 通过 `Type-C` 将 Panda Sense Pro 插到电脑上，电脑的设备管理器中理应识别出一个新的 COM 端口
 
@@ -632,13 +634,11 @@ Panda Sense Pro 理应可以自由 OTA，此步骤仅在无法 OTA 时使用
 
     <ImageView src={require('./img/download.webp').default} width="200"/>
 
-- 烧录软件的配置如下图
+- 按下图配置烧录工具。图中显示的是旧文件名，请以第 1 步列出的文件名为准。
 
     <ImageView src={require('./img/esp_tool_config.webp').default} width="400"/>
 
-    1. 设置 `.bin` 文件的烧录地址，并且前面的复选框都勾选上
-
-        - `panda_sense_pro_production.bin` 写入到 `0x0000`
+    1. 选择 `panda_sense_pro_recovery_flash.bin`，将烧录地址设为 `0x0000`，勾选该行左侧的复选框。
 
     2. 设置 COM 端口为实际的端口（可在电脑的 `设备管理器`->`端口` 中查看），并且设置一个合适的波特率，推荐使用 `460800`
 

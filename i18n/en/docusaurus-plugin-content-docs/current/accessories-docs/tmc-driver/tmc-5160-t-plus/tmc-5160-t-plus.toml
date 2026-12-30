@@ -1,0 +1,230 @@
+[metadata]
+
+[[block]]
+key = "0382593759386fd5"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TMC5160T Plus 步进电机驱动模块的规格与安装
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TMC5160T Plus stepper motor driver specifications and installation
+---
+'''
+
+[[block]]
+key = "2cbea40e9856c9b2"
+type = "heading"
+origin = '''
+# TMC5160T Plus
+'''
+translate = '''
+# TMC5160T Plus
+'''
+
+[[block]]
+key = "e86c97929dee22e6"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{e86c97929dee22e6-8dd635c6a79386c4}}
+
+{{e86c97929dee22e6-9c3aaedc83e362c7}}
+
+{{e86c97929dee22e6-1aae34709b1ec345}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{e86c97929dee22e6-8dd635c6a79386c4}}
+
+{{e86c97929dee22e6-9c3aaedc83e362c7}}
+
+{{e86c97929dee22e6-1aae34709b1ec345}}
+
+</div>
+'''
+
+[[block]]
+key = "e86c97929dee22e6-8dd635c6a79386c4"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-5160-t-plus-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160-t-plus/img/tmc-5160-t-plus-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "e86c97929dee22e6-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## <span id="产品简介" style={{scrollMarginTop: "inherit"}} />Product Overview
+'''
+
+[[block]]
+key = "e86c97929dee22e6-1aae34709b1ec345"
+type = "paragraph"
+origin = '''
+TMC5160T Plus 是一款外置步进电机驱动模块，采用 8 个功率 MOSFET。电机由独立的 HVIN 端子供电。通过随附的转接板，可连接标准驱动插座或 EZ 驱动插座。
+'''
+translate = '''
+The TMC5160T Plus is an external stepper motor driver with eight power MOSFETs. A separate HVIN input supplies motor power. The included adapters connect the driver to a standard or EZ driver socket.
+'''
+
+[[block]]
+key = "de717ad45acbec68"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specifications */}
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "d0392850b027b383"
+type = "table"
+origin = '''
+| 参数 | TMC5160T Plus V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC5160-TA |
+| 电机供电电压 | HVIN 8–60 V DC |
+| 电流有效值 | 10.6 A |
+| 峰值电流 | 15 A |
+| 采样电阻 | $0.022 \Omega$ |
+| 最大细分 | 256 |
+| 工作模式 | SPI 或 STEP/DIR 独立模式 |
+| 带外壳尺寸 | $64 \times 56 \times 32.55\,\mathrm{mm}$ |
+| 不带外壳尺寸 | $58 \times 50 \times 28\,\mathrm{mm}$ |
+| 板载电容 | $2 \times 560\,\mu\mathrm{F}$ |
+'''
+translate = '''
+| Parameter | TMC5160T Plus V1.0 |
+| --- | --- |
+| Driver IC | TMC5160-TA |
+| Motor supply voltage | HVIN 8–60 V DC |
+| RMS current | 10.6 A |
+| Peak current | 15 A |
+| Sense resistance | $0.022 \Omega$ |
+| Maximum microsteps per full step | 256 |
+| Operating modes | SPI or standalone STEP/DIR |
+| Dimensions with case | $64 \times 56 \times 32.55\,\mathrm{mm}$ |
+| Dimensions without case | $58 \times 50 \times 28\,\mathrm{mm}$ |
+| Onboard capacitors | $2 \times 560\,\mu\mathrm{F}$ |
+'''
+
+[[block]]
+key = "e3e43246b09d2305"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{e3e43246b09d2305-2fa9d2df85aaace0}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{e3e43246b09d2305-2fa9d2df85aaace0}}
+
+:::
+'''
+
+[[block]]
+key = "e3e43246b09d2305-2fa9d2df85aaace0"
+type = "paragraph"
+origin = '''
+8–60 V DC 仅适用于 HVIN。主板经转接板输出到驱动的电压不得超过 24 V。上电时，先接通驱动电源，再接通主板电源。电流超过 3 A 时必须主动散热。
+'''
+translate = '''
+The 8–60 V DC range applies only to HVIN. The mainboard must supply no more than 24 V through the adapter. Power on the driver before the mainboard. Use active cooling above 3 A.
+'''
+
+[[block]]
+key = "bcf9aa3001270d91"
+type = "list"
+composite = true
+origin = '''
+{{bcf9aa3001270d91-62f7132fc90bf458}}
+{{bcf9aa3001270d91-f1760aec32ff28e5}}
+'''
+translate = '''
+{{bcf9aa3001270d91-62f7132fc90bf458}}
+{{bcf9aa3001270d91-f1760aec32ff28e5}}
+'''
+
+[[block]]
+key = "bcf9aa3001270d91-62f7132fc90bf458"
+type = "listItem"
+composite = true
+origin = '''
+1. {{bcf9aa3001270d91-62f7132fc90bf458-a9e7be1dd24d8053}}
+'''
+translate = '''
+1. {{bcf9aa3001270d91-62f7132fc90bf458-a9e7be1dd24d8053}}
+'''
+
+[[block]]
+key = "bcf9aa3001270d91-62f7132fc90bf458-a9e7be1dd24d8053"
+type = "paragraph"
+origin = '''
+[硬件安装与接线](./tmc-5160-t-plus-hardware.md)
+'''
+translate = '''
+[Installation and wiring](./tmc-5160-t-plus-hardware.md)
+'''
+
+[[block]]
+key = "bcf9aa3001270d91-f1760aec32ff28e5"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bcf9aa3001270d91-f1760aec32ff28e5-bd5b1f4bd51ab3c4}}
+'''
+translate = '''
+2. {{bcf9aa3001270d91-f1760aec32ff28e5-bd5b1f4bd51ab3c4}}
+'''
+
+[[block]]
+key = "bcf9aa3001270d91-f1760aec32ff28e5-bd5b1f4bd51ab3c4"
+type = "paragraph"
+origin = '''
+[Klipper 和 Marlin 配置](./tmc-5160-t-plus-firmware.md)
+'''
+translate = '''
+[Klipper and Marlin configuration](./tmc-5160-t-plus-firmware.md)
+'''
+
+[[block]]
+key = "c70b839024eceb0a"
+type = "heading"
+origin = '''
+## 产品购买链接
+'''
+translate = '''
+## Where to Buy
+'''
+
+[[block]]
+key = "1e73125f080d9a0f"
+type = "paragraph"
+origin = '''
+[TMC5160T Plus 官方购买链接](<https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322>)
+'''
+translate = '''
+[TMC5160T Plus on the BIQU store](<https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322>)
+'''

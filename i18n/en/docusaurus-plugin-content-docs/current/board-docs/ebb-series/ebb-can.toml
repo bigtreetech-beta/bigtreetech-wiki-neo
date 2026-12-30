@@ -155,14 +155,14 @@ Set the following options in `/etc/network/interfaces.d/can0`. On an existing bu
 '''
 
 [[block]]
-key = "a41d53fb734dbe47"
+key = "baa30618ab9d3b49"
 type = "code"
 origin = '''
 ```text
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 '''
 translate = '''
@@ -170,18 +170,18 @@ translate = '''
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 '''
 
 [[block]]
-key = "84ea048ef17ae9ee"
+key = "a16007c759a71600"
 type = "paragraph"
 origin = '''
-`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `1024`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
+`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `128`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
 '''
 translate = '''
-`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `1024`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
+`bitrate` sets the bus speed in bits per second. `txqueuelen` sets the host transmit queue length. This example uses `128`. A longer queue may increase latency on a congested bus. For timeouts, check the wiring, termination and error counters first. See [Klipper CAN troubleshooting](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting).
 '''
 
 [[block]]
@@ -239,13 +239,13 @@ translate = '''
 '''
 
 [[block]]
-key = "4a7859dcde68bc62"
+key = "e012aaeeafa0eec2"
 type = "paragraph"
 origin = '''
-首次连接时，确保工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
+已知 UUID 时直接使用，无需查询。首次识别工具板时，确保打印机空闲，工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
 '''
 translate = '''
-For initial setup, power the toolboard and make sure it runs CAN firmware. Add one unidentified node at a time and run this command on the host.
+If you already know the UUID, skip the query. To identify a new toolboard, make sure the printer is idle and the board is powered and running CAN firmware. Add one unidentified node at a time and run this command on the host.
 '''
 
 [[block]]
@@ -289,13 +289,13 @@ canbus_uuid: 11aa22bb33cc
 '''
 
 [[block]]
-key = "281505c272b0314b"
+key = "a93cce05b1527f61"
 type = "paragraph"
 origin = '''
-GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。不要在打印时反复查询。
+GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。
 '''
 translate = '''
-The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results. Avoid repeated queries during a print.
+The GEN2 examples use `[mcu EBB]`. Match the MCU name to the pin prefix. Nodes already connected to Klipper normally do not appear in the query results.
 '''
 
 [[block]]

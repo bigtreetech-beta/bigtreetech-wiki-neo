@@ -200,6 +200,7 @@ Click the "Edit Icon" and enter your filament settings.
 <ImageView src={require('@site/docs/panda-series/hotend/panda-revo/img/Panda_Revo_X1_Hotend/Panda_Revo_X1_Hotend_In15.webp').default} width="80%"/>
 
 Change the "Max volumetric speed" under "Filament" to around 35-40, depending on the filament you are using.
+
 If you observe signs of under-extrusion, lower this number until print quality is restored.
 
 <ImageView src={require('@site/docs/panda-series/hotend/panda-revo/img/Panda_Revo_X1_Hotend/Panda_Revo_X1_Hotend_In16.webp').default} width="80%"/>

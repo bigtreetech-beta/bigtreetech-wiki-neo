@@ -249,10 +249,6 @@ const config: Config = {
               href: 'https://www.facebook.com/groups/bigtreetech',
             },
             {
-              label: 'Discord',
-              href: 'https://discord.gg/hhZsV7zk',
-            },
-            {
               label: 'Reddit',
               href: 'https://www.reddit.com/r/BIGTREETECH/',
             },

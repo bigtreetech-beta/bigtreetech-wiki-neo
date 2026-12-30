@@ -222,13 +222,13 @@ translate = '''
 '''
 
 [[block]]
-key = "f3f7811efd262816"
+key = "67c79d4a10eef826"
 type = "paragraph"
 origin = '''
-先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
 '''
 translate = '''
-Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
 '''
 
 [[block]]
@@ -239,4 +239,69 @@ origin = '''
 '''
 translate = '''
 [generic-bigtreetech-manta-m8p-V2_0.cfg](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Firmware/generic-bigtreetech-manta-m8p-V2_0.cfg)
+'''
+
+[[block]]
+key = "31697bc7700a95a4"
+type = "heading"
+origin = '''
+### 首次归零前检查
+'''
+translate = '''
+### Checks before the first homing move
+'''
+
+[[block]]
+key = "331924d77a1ba231"
+type = "list"
+composite = true
+origin = '''
+{{331924d77a1ba231-4862506214fe3db3}}
+{{331924d77a1ba231-d3cbed33a223a7de}}
+'''
+translate = '''
+{{331924d77a1ba231-4862506214fe3db3}}
+{{331924d77a1ba231-d3cbed33a223a7de}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-4862506214fe3db3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb}}
+'''
+translate = '''
+1. {{331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-4862506214fe3db3-d62b057437f6abeb"
+type = "paragraph"
+origin = '''
+使用机械限位时，执行 `QUERY_ENDSTOPS`，逐个按下并松开开关，每次都重新查询。确认只有对应限位从 `open` 变为 `TRIGGERED`，松开后恢复。使用无感归零的轴需单独配置虚拟限位并调试灵敏度。
+'''
+translate = '''
+For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+'''
+
+[[block]]
+key = "331924d77a1ba231-d3cbed33a223a7de"
+type = "listItem"
+composite = true
+origin = '''
+2. {{331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d}}
+'''
+translate = '''
+2. {{331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d}}
+'''
+
+[[block]]
+key = "331924d77a1ba231-d3cbed33a223a7de-cc4ec4124e09b14d"
+type = "paragraph"
+origin = '''
+将各轴移到有活动余量的位置。执行 `STEPPER_BUZZ STEPPER=stepper_x`，确认该电机先按预期方向转动再返回。CoreXY 机型单独测试一台 XY 电机时，工具头会沿对角线移动。替换电机名称，逐个检查其余运动轴电机。双 Z 机型还需确认两侧升降方向一致。确认限位和方向正确后再归零。
+'''
+translate = '''
+Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. On dual Z printers, check that both sides move in the same direction. Home the printer only after verifying the endstops and motor directions.
 '''

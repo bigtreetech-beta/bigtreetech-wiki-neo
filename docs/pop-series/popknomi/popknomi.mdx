@@ -452,9 +452,9 @@ PopKnomi 恢复出厂设置会清空所有的配置, 包括语言, 连接的 WiF
 
 #### flash_download_tool (Type-C 线刷)
 
-:::info
+:::warning
 
-PopKnomi 理应可以自由的 OTA, 此步骤仅在无法 OTA 时使用
+仅在无法通过 OTA 更新时使用此方法。写入 IMG 文件会覆盖当前主题。如需保留自定义主题，请在烧录前导出 IMG 文件。
 
 :::
 
@@ -462,13 +462,13 @@ PopKnomi 理应可以自由的 OTA, 此步骤仅在无法 OTA 时使用
 
 - 下载 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)
 
-- 下载 [PopKnomi 的固件](https://github.com/bigtreetech/PopKnomi)
+- 从 [PopKnomi 固件目录](https://github.com/bigtreetech/PopKnomi/tree/master/Firmware)下载下方列出的全部 4 个文件。
 
 - 按住 PopKnomi 上的 `Boot` 按键, 然后通过 `Type-C` 插到电脑上, 电脑的设备管理器中理应识别出一个新的 COM 端口
 
     <ImageView src={require('./img/popknomi-boot.webp').default} width="30%"/>
 
-- 打开 `flash_download_tool_3.9.8_6.exe`, 在弹窗中按照下图配置
+- 解压乐鑫 Flash 下载工具，运行文件名以 `flash_download_tool` 开头的 `.exe` 文件，按下图配置。
 
     <ImageView src={require('./img/popknomi-open-esp-tool.webp').default} width="30%"/>
 

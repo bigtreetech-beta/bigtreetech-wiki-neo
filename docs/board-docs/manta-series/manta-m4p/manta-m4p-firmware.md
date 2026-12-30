@@ -9,10 +9,7 @@ description: Manta M4P 固件配置
 
 1. 断电安装核心板。使用 CM4 时，按 [CM4 系统写入与外设配置](../manta-core-image-rpi.md) 写入系统并启用 SSH。使用 CB1 时，按 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md) 操作。
 2. 通过 SSH 登录上位机。若系统未预装所需组件，可参考 [Klipper 安装指南](https://www.klipper3d.org/Installation.html)，用 [KIAUH](https://github.com/dw-0/kiauh) 的 `Install` 菜单依次安装 Klipper，Moonraker 和一个网页界面（Mainsail 或 Fluidd）。单台打印机只需一个 Klipper 实例和一个 Moonraker 实例。跳过已安装的组件。
-3. 查看主板上的 MCU 丝印，按芯片型号选择固件。
-
-    - **STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
-    - **STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
+3. 查看主板上的 MCU 丝印，按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 为 `STM32G0B0` 或 `STM32G0B1` 编译并写入对应的固件。
 
 ## 配置主板连接
 
@@ -44,7 +41,12 @@ ls /dev/serial/by-id/*
 
     按挤出机电机的步距角检查 `[extruder]` 中的 `full_steps_per_rotation`。1.8 度电机使用默认值 `200`，可保留注释。0.9 度电机需删除该行开头的 `#`，并改为 `full_steps_per_rotation: 400`。
 
-5. 保存后执行 `RESTART`。确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+5. 保存后执行 `RESTART`。确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
+
+### 首次归零前检查
+
+1. 使用机械限位时，执行 `QUERY_ENDSTOPS`，逐个按下并松开开关，每次都重新查询。确认只有对应限位从 `open` 变为 `TRIGGERED`，松开后恢复。使用无感归零的轴需单独配置虚拟限位并调试灵敏度。
+2. 将各轴移到有活动余量的位置。执行 `STEPPER_BUZZ STEPPER=stepper_x`，确认该电机先按预期方向转动再返回。CoreXY 机型单独测试一台 XY 电机时，工具头会沿对角线移动。替换电机名称，逐个检查其余运动轴电机。双 Z 机型还需确认两侧升降方向一致。确认限位和方向正确后再归零。
 
 ### ADXL345
 

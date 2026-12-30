@@ -67,35 +67,35 @@ Use these pin assignments as examples. Merge only the sections you need without 
 '''
 
 [[block]]
-key = "4c0948e30c037e67"
+key = "2a40f3490e795368"
 type = "list"
 composite = true
 origin = '''
-{{4c0948e30c037e67-49335f8081970bb8}}
-{{4c0948e30c037e67-d84af56d23ba9d0d}}
-{{4c0948e30c037e67-83c926334aeeb529}}
-{{4c0948e30c037e67-65dbe54bd49eaf8f}}
+{{2a40f3490e795368-49335f8081970bb8}}
+{{2a40f3490e795368-d84af56d23ba9d0d}}
+{{2a40f3490e795368-5ae5df6245b704c6}}
+{{2a40f3490e795368-65dbe54bd49eaf8f}}
 '''
 translate = '''
-{{4c0948e30c037e67-49335f8081970bb8}}
-{{4c0948e30c037e67-d84af56d23ba9d0d}}
-{{4c0948e30c037e67-83c926334aeeb529}}
-{{4c0948e30c037e67-65dbe54bd49eaf8f}}
+{{2a40f3490e795368-49335f8081970bb8}}
+{{2a40f3490e795368-d84af56d23ba9d0d}}
+{{2a40f3490e795368-5ae5df6245b704c6}}
+{{2a40f3490e795368-65dbe54bd49eaf8f}}
 '''
 
 [[block]]
-key = "4c0948e30c037e67-49335f8081970bb8"
+key = "2a40f3490e795368-49335f8081970bb8"
 type = "listItem"
 composite = true
 origin = '''
-- {{4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0}}
+- {{2a40f3490e795368-49335f8081970bb8-44c706ce93f1bcf0}}
 '''
 translate = '''
-- {{4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0}}
+- {{2a40f3490e795368-49335f8081970bb8-44c706ce93f1bcf0}}
 '''
 
 [[block]]
-key = "4c0948e30c037e67-49335f8081970bb8-44c706ce93f1bcf0"
+key = "2a40f3490e795368-49335f8081970bb8-44c706ce93f1bcf0"
 type = "paragraph"
 origin = '''
 示例使用 USB 和机械限位开关。在上位机执行 `ls -1 /dev/serial/by-id/*`，将目标主板对应的完整路径填入 `[mcu]` 的 `serial`。改用 UART 时，仅保留上位机实际使用的硬件串口，并关闭该串口的登录控制台。
@@ -105,18 +105,18 @@ This example uses USB and mechanical endstops. Run `ls -1 /dev/serial/by-id/*` o
 '''
 
 [[block]]
-key = "4c0948e30c037e67-d84af56d23ba9d0d"
+key = "2a40f3490e795368-d84af56d23ba9d0d"
 type = "listItem"
 composite = true
 origin = '''
-- {{4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1}}
+- {{2a40f3490e795368-d84af56d23ba9d0d-8222290b235caad1}}
 '''
 translate = '''
-- {{4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1}}
+- {{2a40f3490e795368-d84af56d23ba9d0d-8222290b235caad1}}
 '''
 
 [[block]]
-key = "4c0948e30c037e67-d84af56d23ba9d0d-8222290b235caad1"
+key = "2a40f3490e795368-d84af56d23ba9d0d-8222290b235caad1"
 type = "paragraph"
 origin = '''
 使用无感归零时，按硬件页设置跳线，移除对应轴的 TMC2209 配置中的 `hold_current`。用该轴的 `virtual_endstop` 替换机械限位引脚，启用 `homing_retract_dist: 0` 和对应的 `diag_pin`，再调试 `driver_SGTHRS`。
@@ -126,39 +126,39 @@ For sensorless homing, set the jumpers as shown on the hardware page and remove 
 '''
 
 [[block]]
-key = "4c0948e30c037e67-83c926334aeeb529"
+key = "2a40f3490e795368-5ae5df6245b704c6"
 type = "listItem"
 composite = true
 origin = '''
-- {{4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86}}
+- {{2a40f3490e795368-5ae5df6245b704c6-8b2b5a081de527c2}}
 '''
 translate = '''
-- {{4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86}}
+- {{2a40f3490e795368-5ae5df6245b704c6-8b2b5a081de527c2}}
 '''
 
 [[block]]
-key = "4c0948e30c037e67-83c926334aeeb529-91ede30826b55d86"
+key = "2a40f3490e795368-5ae5df6245b704c6-8b2b5a081de527c2"
 type = "paragraph"
 origin = '''
-使用探针归零 Z 轴时，先配置并测试探针，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。
+`[bltouch]` 示例仅列出引脚。使用 BLTouch 时，请填写 `z_offset`。已校准的探针请保留原值。若用探针归零 Z 轴，用 `probe:z_virtual_endstop` 替换 `^gpio25`，删除 `position_endstop` 并配置安全归零位置。首次归零前，用 `QUERY_PROBE` 检查探针触发前后的状态。测试 BLTouch 时，先依次执行 `BLTOUCH_DEBUG COMMAND=pin_down` 和 `BLTOUCH_DEBUG COMMAND=touch_mode`，测试后执行 `BLTOUCH_DEBUG COMMAND=pin_up`。首次安装时，确认归零正常后再执行 `PROBE_CALIBRATE` 校准偏移量。
 '''
 translate = '''
-For Z homing with a probe, configure and test the probe first. Replace `^gpio25` with `probe:z_virtual_endstop`, remove `position_endstop` and configure a safe homing position.
+The `[bltouch]` example only specifies pins. If you use a BLTouch, set `z_offset`. Keep the existing value if the probe is already calibrated. To home Z with the probe, replace `^gpio25` with `probe:z_virtual_endstop`, remove `position_endstop` and configure a safe homing position. Before the first homing move, use `QUERY_PROBE` to check the probe state before and after triggering it. For a BLTouch, run `BLTOUCH_DEBUG COMMAND=pin_down` followed by `BLTOUCH_DEBUG COMMAND=touch_mode` before testing. Run `BLTOUCH_DEBUG COMMAND=pin_up` after the test. On a new installation, verify that homing works correctly before running `PROBE_CALIBRATE` to calibrate the offset.
 '''
 
 [[block]]
-key = "4c0948e30c037e67-65dbe54bd49eaf8f"
+key = "2a40f3490e795368-65dbe54bd49eaf8f"
 type = "listItem"
 composite = true
 origin = '''
-- {{4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+- {{2a40f3490e795368-65dbe54bd49eaf8f-6d37008ad5c349a5}}
 '''
 translate = '''
-- {{4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5}}
+- {{2a40f3490e795368-65dbe54bd49eaf8f-6d37008ad5c349a5}}
 '''
 
 [[block]]
-key = "4c0948e30c037e67-65dbe54bd49eaf8f-6d37008ad5c349a5"
+key = "2a40f3490e795368-65dbe54bd49eaf8f-6d37008ad5c349a5"
 type = "paragraph"
 origin = '''
 两种耗材传感器共用 `GPIO16`，只能启用一种。示例默认使用断料开关。使用智能耗材传感器时，注释掉整个 `[filament_switch_sensor runout_sensor]` 配置段，再取消 `[filament_motion_sensor smart_sensor]` 配置段的注释。

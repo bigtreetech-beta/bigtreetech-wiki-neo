@@ -1,0 +1,377 @@
+[metadata]
+
+[[block]]
+key = "22105f0144b52032"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 编译和写入 LIS2DW 固件，配置 USB 串口和共振测量参数
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Build and flash LIS2DW firmware and configure the USB serial port and resonance test settings
+---
+'''
+
+[[block]]
+key = "c3de22f7557fd89e"
+type = "heading"
+origin = '''
+# LIS2DW 固件配置
+'''
+translate = '''
+# LIS2DW Firmware Configuration
+'''
+
+[[block]]
+key = "3d10ffd24956545e"
+type = "heading"
+origin = '''
+## 编译 Klipper 固件
+'''
+translate = '''
+## Build Klipper Firmware
+'''
+
+[[block]]
+key = "d5552406398111a2"
+type = "paragraph"
+origin = '''
+通过 SSH 登录上位机。若此目录也用于编译主板固件，请先备份原有的 `.config` 文件。
+'''
+translate = '''
+Connect to the host over SSH. If you also use this directory to build mainboard firmware, back up your existing `.config` file first.
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+translate = '''
+```bash
+cd ~/klipper
+make clean
+make menuconfig
+```
+'''
+
+[[block]]
+key = "ce30d4106d456d58"
+type = "paragraph"
+origin = '''
+启用 `Enable extra low-level configuration options`，选择 RP2040，`No bootloader`，`GENERIC_03H with CLKDIV 4` 和 `USBSERIAL`。
+'''
+translate = '''
+Select `Enable extra low-level configuration options`, then choose RP2040, `No bootloader`, `GENERIC_03H with CLKDIV 4` and `USBSERIAL`.
+'''
+
+[[block]]
+key = "9b871476564dbf61"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/lis2dw-firmware-config.png').default} width="80%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-firmware-config.png').default} width="80%"/>
+'''
+
+[[block]]
+key = "127f9f9ac0bf5ad2"
+type = "paragraph"
+origin = '''
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
+'''
+translate = '''
+Press `Q` to exit and `Y` to save, then run `make`.
+'''
+
+[[block]]
+key = "eb6604a4391e6abd"
+type = "heading"
+origin = '''
+## 写入固件
+'''
+translate = '''
+## Flash the Firmware
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968"
+type = "list"
+composite = true
+origin = '''
+{{b8c28b52ecd3b968-cb33646423dddd58}}
+{{b8c28b52ecd3b968-922a98179ddf752e}}
+{{b8c28b52ecd3b968-4dd94738907421df}}
+'''
+translate = '''
+{{b8c28b52ecd3b968-cb33646423dddd58}}
+{{b8c28b52ecd3b968-922a98179ddf752e}}
+{{b8c28b52ecd3b968-4dd94738907421df}}
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-cb33646423dddd58"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b8c28b52ecd3b968-cb33646423dddd58-05ca844635e804cc}}
+'''
+translate = '''
+1. {{b8c28b52ecd3b968-cb33646423dddd58-05ca844635e804cc}}
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-cb33646423dddd58-05ca844635e804cc"
+type = "paragraph"
+origin = '''
+断开模块的 USB 连接。按住 BOOT 按键，将模块接到上位机，再松开按键。
+'''
+translate = '''
+Disconnect the USB cable from the module. Hold BOOT while connecting the module to the host, then release BOOT.
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-922a98179ddf752e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b8c28b52ecd3b968-922a98179ddf752e-8e6eb7214584ae9a}}
+'''
+translate = '''
+2. {{b8c28b52ecd3b968-922a98179ddf752e-8e6eb7214584ae9a}}
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-922a98179ddf752e-8e6eb7214584ae9a"
+type = "paragraph"
+origin = '''
+执行 `lsusb`，确认只有目标模块显示为 `2e8a:0003`。
+'''
+translate = '''
+Run `lsusb` and confirm that only the target module appears as `2e8a:0003`.
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-4dd94738907421df"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b8c28b52ecd3b968-4dd94738907421df-7e002283b97c5436}}
+'''
+translate = '''
+3. {{b8c28b52ecd3b968-4dd94738907421df-7e002283b97c5436}}
+'''
+
+[[block]]
+key = "b8c28b52ecd3b968-4dd94738907421df-7e002283b97c5436"
+type = "paragraph"
+origin = '''
+在 Klipper 目录中执行以下命令写入固件。
+'''
+translate = '''
+Run the following command in the Klipper directory to flash the firmware.
+'''
+
+[[block]]
+key = "686d0bb5963ef256"
+type = "code"
+origin = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+translate = '''
+```bash
+make flash FLASH_DEVICE=2e8a:0003
+```
+'''
+
+[[block]]
+key = "838bf6807c66604e"
+type = "paragraph"
+origin = '''
+等待模块重启后，执行以下命令，记录新增的完整串口路径。
+'''
+translate = '''
+Wait for the module to restart. Run the following command and record the full path of the new serial device.
+'''
+
+[[block]]
+key = "a2adcdb610c3f932"
+type = "code"
+origin = '''
+```bash
+ls -1 /dev/serial/by-id/*
+```
+'''
+translate = '''
+```bash
+ls -1 /dev/serial/by-id/*
+```
+'''
+
+[[block]]
+key = "dcfa28be1bad5bbd"
+type = "heading"
+origin = '''
+## 配置 Klipper
+'''
+translate = '''
+## Configure Klipper
+'''
+
+[[block]]
+key = "b36d503531ab66e4"
+type = "paragraph"
+origin = '''
+将以下配置合并到 `printer.cfg`。已有同名配置段时直接更新原配置段。
+'''
+translate = '''
+Merge the following settings into `printer.cfg`. Update any existing sections with the same names in place.
+'''
+
+[[block]]
+key = "04dba0fa7caf9e7a"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[mcu btt_lis2dw]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[lis2dw]
+cs_pin: btt_lis2dw:gpio9
+spi_software_sclk_pin: btt_lis2dw:gpio10
+spi_software_mosi_pin: btt_lis2dw:gpio11
+spi_software_miso_pin: btt_lis2dw:gpio8
+axes_map: -y,x,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: lis2dw
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[mcu btt_lis2dw]
+serial: /dev/serial/by-id/usb-Klipper_rp2040_btt_acc-if00
+
+[lis2dw]
+cs_pin: btt_lis2dw:gpio9
+spi_software_sclk_pin: btt_lis2dw:gpio10
+spi_software_mosi_pin: btt_lis2dw:gpio11
+spi_software_miso_pin: btt_lis2dw:gpio8
+axes_map: -y,x,-z
+
+[resonance_tester]
+probe_points: 100, 100, 20
+accel_chip: lis2dw
+```
+'''
+
+[[block]]
+key = "92f192f798fca307"
+type = "paragraph"
+origin = '''
+保存前请核对以下设置。
+'''
+translate = '''
+Check these settings before saving.
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb"
+type = "list"
+composite = true
+origin = '''
+{{f254da40e9ac8eeb-e45f7358ef81813c}}
+{{f254da40e9ac8eeb-45561d645977ff2d}}
+{{f254da40e9ac8eeb-53ff9107dfa0f5ea}}
+'''
+translate = '''
+{{f254da40e9ac8eeb-e45f7358ef81813c}}
+{{f254da40e9ac8eeb-45561d645977ff2d}}
+{{f254da40e9ac8eeb-53ff9107dfa0f5ea}}
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-e45f7358ef81813c"
+type = "listItem"
+composite = true
+origin = '''
+- {{f254da40e9ac8eeb-e45f7358ef81813c-415e906d3e0538fb}}
+'''
+translate = '''
+- {{f254da40e9ac8eeb-e45f7358ef81813c-415e906d3e0538fb}}
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-e45f7358ef81813c-415e906d3e0538fb"
+type = "paragraph"
+origin = '''
+`serial`：替换为上一步记录的模块串口路径。
+'''
+translate = '''
+Replace `serial` with the full device path you recorded in the previous step.
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-45561d645977ff2d"
+type = "listItem"
+composite = true
+origin = '''
+- {{f254da40e9ac8eeb-45561d645977ff2d-7399c1ae982f9cc3}}
+'''
+translate = '''
+- {{f254da40e9ac8eeb-45561d645977ff2d-7399c1ae982f9cc3}}
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-45561d645977ff2d-7399c1ae982f9cc3"
+type = "paragraph"
+origin = '''
+`axes_map`：按打印机 X，Y 和 Z 正方向依次填写对应的传感器轴。方向相反时在轴名前加 `-`。重新安装模块后需再次核对。
+'''
+translate = '''
+For `axes_map`, list the sensor axes corresponding to the positive X, Y and Z directions of the printer, in that order. Prefix an axis with `-` if its direction is reversed. Check the mapping again whenever you remount the module.
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-53ff9107dfa0f5ea"
+type = "listItem"
+composite = true
+origin = '''
+- {{f254da40e9ac8eeb-53ff9107dfa0f5ea-47a34d50d9954a2c}}
+'''
+translate = '''
+- {{f254da40e9ac8eeb-53ff9107dfa0f5ea-47a34d50d9954a2c}}
+'''
+
+[[block]]
+key = "f254da40e9ac8eeb-53ff9107dfa0f5ea-47a34d50d9954a2c"
+type = "paragraph"
+origin = '''
+`probe_points`：填写喷嘴可到达的测量坐标（X，Y，Z），单位为 mm。选择靠近打印区域中心且喷嘴与热床之间有足够间距的位置。
+'''
+translate = '''
+Set `probe_points` to reachable nozzle coordinates (X, Y, Z) in mm. Choose a point near the center of the print area with enough clearance between the nozzle and the bed.
+'''
+
+[[block]]
+key = "86c951572794aa91"
+type = "paragraph"
+origin = '''
+保存后执行 `RESTART`。保持模块静止，在 Klipper 控制台执行 `ACCELEROMETER_QUERY`。确认返回三个轴的加速度读数后再测量共振。
+'''
+translate = '''
+Save the configuration and run `RESTART`. Keep the module still and run `ACCELEROMETER_QUERY` in the Klipper console. Confirm that you get acceleration readings for all three axes before measuring resonances.
+'''

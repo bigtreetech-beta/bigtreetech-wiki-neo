@@ -83,6 +83,8 @@ accel_chip: adxl345
 [include adxl345.cfg]
 ```
 
+若已在 `printer.cfg` 引入的其他文件中设置了 `shaper_type_x`，`shaper_freq_x`，`shaper_type_y` 或 `shaper_freq_y`，请在校准前将这些参数移到 `printer.cfg` 的 `[input_shaper]` 段中。否则，`SAVE_CONFIG` 可能因参数冲突而无法保存校准结果。
+
 保存并执行 `RESTART`。
 
 ## 验证连接

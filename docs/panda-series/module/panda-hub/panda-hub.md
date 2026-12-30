@@ -122,9 +122,11 @@ BIGTREETECH Panda Hub 是 BIGTREETECH 3D 打印团队针对 USB2.0 扩展制作�
 
 <ImageView src={require('./img/Panda_Hub_Preparation14.webp').default} width="80%"/>
 
-在此过程中，烙铁会加热螺母，使其缓慢熔入部件中；请尽量耐心，螺母熔入的速度越慢，金属与塑料之间的结合就越牢固；待螺母顶部与打印件表面齐平后，即可停止加热并取出烙铁。
+在此过程中，烙铁会加热螺母，使其缓慢熔入部件中；请尽量耐心，螺母熔入的速度越慢，金属与塑料之间的结合就越牢固；
 
 <ImageView src={require('./img/Panda_Hub_Preparation15.webp').default} width="80%"/>
+
+待螺母顶部与打印件表面齐平后，即可停止加热并取出烙铁。
 
 <ImageView src={require('./img/Panda_Hub_Preparation16.webp').default} width="80%"/>
 

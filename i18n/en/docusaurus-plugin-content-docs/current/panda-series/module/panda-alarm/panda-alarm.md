@@ -1,3 +1,7 @@
+---
+description: Install Panda Alarm, pair your printer, configure lights and sounds, and update the firmware.
+---
+
 # Panda Alarm
 
 <div class="div-table">
@@ -46,13 +50,13 @@ The plug-and-play device sends real-time notifications for print completion, fai
 
 - **Printer Monitoring Only**: Panda Alarm  is a monitoring-only device, meaning it reads the printer's status but does not control it. This key distinction ensures its core functionality remains unaffected by Bambu Lab firmware updates. For a detailed breakdown on which functions are affected or unaffected by updates, please consult the [official Bambu Lab announcement](https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/).
 
-- **Firmware**: Ensure your device is running the latest [firmware version](https://github.com/bigtreetech/PandaAlarm/tree/master/Firmware).  
+- **Firmware**: Ensure your device is running the latest [firmware version](https://github.com/bigtreetech/PandaAlarm/tree/master/Firmware).
 
-- **Wi-Fi Support**: Panda Alarm supports only 2.4G Wi-Fi connections.  
+- **Wi-Fi Support**: Panda Alarm supports only 2.4G Wi-Fi connections.
 
 - **Web UI Access**: After connecting to the Panda Alarm AP hotspot in your phone settings menu, you will be redirected directly to the Web UI interface. Due to permission issues on some mobile phones, it may not be possible to upload MP3s, or firmware updates on this page. Please access the Web UI through a browser to perform file uploads.
 
-- **GitHub Feedback**: If you encounter any issues during use, or if you have suggestions for future hardware or firmware versions, feel free to [submit](https://github.com/bigtreetech/PandaAlarm/issues) them on GitHub to stay in touch with us.  
+- **GitHub Feedback**: If you encounter any issues during use, or if you have suggestions for future hardware or firmware versions, feel free to [submit](https://github.com/bigtreetech/PandaAlarm/issues) them on GitHub to stay in touch with us.
 
 - **Further Support**: For questions not addressed in this wiki, please contact customer support at: [support01@bigtree-tech.com](mailto:support01@bigtree-tech.com).
 
@@ -160,7 +164,7 @@ If the access code field is blank, the printer is likely in an unlinked cloud mo
 
 - After scanning, select the printer you wish to connect to. The printer's **SN** and **IP** will be automatically populated. Locate the **Access Code** on the printer and enter it into the **Printer Access Code** field on the Web UI.
 
-    - P1 Series Printer 
+    - P1 Series Printer
 
         - 1	`Settings`-> 2 `WLAN` -> 3 `OK`
 
@@ -194,8 +198,9 @@ If the access code field is blank, the printer is likely in an unlinked cloud mo
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_3.webp').default} width="600"/>
 
-        - `Access Code` and `IP`          
-            - 1	`Settings`-> 2 `LAN` -> 3
+        - `Access Code` and `IP`
+
+            - 1	`Settings`-> 2 `WLAN` -> 3
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_1_2_3.webp').default} width="600"/>
 
@@ -235,7 +240,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 | Print Complete         | Green           | Constant on                                | `Default` Pulse Frequency Alarm | Automatically goes to `Idle` after 30 seconds, 100% brightness, sound customizable via Web UI |
 | Printer Error          | `Default` Red   | Flashing                                   | `Default` Pulse Frequency Alarm | Color, brightness, and sound customizable via Web UI                                          |
 | Preparing Print        | Yellow-Orange   | Flowing Light                              | Silent                          | 100% brightness                                                                               |
-| Downloading Print File | Yellow          | Flowing Light                              | Silent                          | 100% brightness                                                                               
+| Downloading Print File | Yellow          | Flowing Light                              | Silent                          | 100% brightness
 
 ### Control Panel
 
@@ -255,7 +260,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         :::note
 
-        **Preview Mode** closes automatically if you exit the interface or log out.
+        **Preview Mode** turns off automatically when you switch to another screen or close all Web UI sessions.
 
         :::
 
@@ -341,7 +346,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         :::note
 
-        Custom sounds are only available when **User Custom Voice** is selected. Only **MP3 files** under **288KB** are supported.
+        Custom sounds are only available when **User Custom Voice** is selected. Upload an **MP3 file** no larger than **288 KB**.
 
         :::
 
@@ -372,10 +377,9 @@ The following **7 printer statuses** share light effects and default **colors** 
     Users can customize the hostname by following these rules:
 
     - It must consist of letters (a-z, A-Z), numbers (0-9), and hyphens (-). The first character must be a letter.
-
     - The length must be between 8 and 32 characters.
 
-    - After changing, click **Set Hostname** to apply the new hostname to Panda Alarm. A pop-up confirms the update was successful. The new hostname will take effect after a reboot. Click **OK** to reboot Panda Alarm immediately, or click the **x** button to close the window without rebooting.
+    After changing, click **Set Hostname** to apply the new hostname to Panda Alarm. A pop-up confirms the update was successful. The new hostname will take effect after a reboot. Click **OK** to reboot Panda Alarm immediately, or click the **x** button to close the window without rebooting.
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/hostname.jpg').default} width="45%"/>
 
@@ -405,7 +409,7 @@ If your device is connected to the Web UI through the Panda Alarm AP hotspot, di
 
 4. Change the AP hotspot IP address. If the IP range conflicts with your router (for example, if both use `192.168.254.1`), Panda Alarm will be unable to bind to the printer. To resolve this, change the **Hotspot IP** to a different range, such as `192.168.253.1`.
 
-    After modifying the **Hotspot IP**, you must reboot the device for the new settings to take effect. If the following pop-up appears, the **Hotspot IP** has been successfully updated. Click **OK** to reboot Panda Alarm immediately, or click the **x** in the upper-right corner to close the pop-up without rebooting. 
+    After modifying the **Hotspot IP**, you must reboot the device for the new settings to take effect. If the following pop-up appears, the **Hotspot IP** has been successfully updated. Click **OK** to reboot Panda Alarm immediately, or click the **x** in the upper-right corner to close the pop-up without rebooting.
 
 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/hotspot_ip.jpg').default} width="45%"/>
 
@@ -499,9 +503,9 @@ To request new features for future firmware, please submit them to the Panda Ala
 
 #### Flash Download Tool (Type-C Flash)
 
-:::note
+:::warning
 
-Panda Alarm supports OTA updates. Use this method only if you cannot update the firmware via OTA.
+Use this method only if OTA updates are unavailable. The steps below write the audio file `panda_alarm_v1.0.0.img`, which overwrites your custom voice recordings.
 
 :::
 
@@ -517,7 +521,7 @@ Panda Alarm supports OTA updates. Use this method only if you cannot update the 
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/type_c.jpg').default} width="45%"/>
 
--  Open `flash_download_tool_3.9.8_6.exe`, and configure it as shown below:
+- Extract the Espressif Flash Download Tool archive. Run the `.exe` file whose name starts with `flash_download_tool` and configure it as shown below.
 
     ChipType: `ESP32-C3`
 
@@ -543,7 +547,6 @@ Panda Alarm supports OTA updates. Use this method only if you cannot update the 
 
     3. Click `START` to begin flashing. Wait for the process to complete, then turn the device off and on to restart.
 
-
 ### Firmware History
 
 #### [V1.0.0](https://github.com/bigtreetech/PandaAlarm/tree/master/Firmware/v1.0.0)
@@ -556,23 +559,37 @@ Panda Alarm supports OTA updates. Use this method only if you cannot update the 
     A:  The system monitors the `HMS` and `print_error`  fields in the MQTT data frame. An error is reported when their values match the following criteria:
 
     - `HMS`：
+
         [HMS_0300-1200-0002-0001](https://e.bambulab.cn/?e=0300120000020001)
 
-    - `print_error`: (Refer to [this link](https://github.com/bambulab/BambuStudio/blob/master/resources/hms/hms_zh-cn_094.json#L6) for the meanings of the corresponding values)  
+    - `print_error`: (Refer to [this link](https://github.com/bambulab/BambuStudio/blob/master/resources/hms/hms_zh-cn_094.json#L6) for the meanings of the corresponding values)
+
         The following values will be ignored and not considered as errors:
 
-        `0x0500401x` (x means any value except `4`)  
-        `0x0500402x` (x means any value except `D`, `E`, `F`)  
-        `0x05014xxx` (x means any value)  
-        `0x07FE8006`, `0x07FE8007`, `0x07FEC006`, `0x07FEC009`, `0x07FEC00A`, `0x07FEC010`, `0x07FEC011`, `0x07FEC012`,  
-        `0x07FF8006`, `0x07FF8007`, `0x07FFC006`, `0x07FFC009`, `0x07FFC00A`, `0x07FFC010`, `0x07FFC011`, `0x07FFC012`,  
-        `0x18FE8006`, `0x18FE8007`, `0x18FEC006`, `0x18FEC009`, `0x18FEC00A`,  
-        `0x18FF8006`, `0x18FF8007`, `0x18FFC006`, `0x18FFC009`, `0x18FFC00A`,  
-        `0x05008079`, `0x03008054`, `0x03004067`,  
-        `0x0300400C`, `0x0500400E`,  
-        `0x05008030`, `0x0500C011`, `0x0C008002`,  
-        `0x05004001`,  
-        `0x0300800C`, `0x03008013`,  
+        `0x0500401x` (x means any value except `4`)
+
+        `0x0500402x` (x means any value except `D`, `E`, `F`)
+
+        `0x05014xxx` (x means any value)
+
+        `0x07FE8006`, `0x07FE8007`, `0x07FEC006`, `0x07FEC009`, `0x07FEC00A`, `0x07FEC010`, `0x07FEC011`, `0x07FEC012`,
+
+        `0x07FF8006`, `0x07FF8007`, `0x07FFC006`, `0x07FFC009`, `0x07FFC00A`, `0x07FFC010`, `0x07FFC011`, `0x07FFC012`,
+
+        `0x18FE8006`, `0x18FE8007`, `0x18FEC006`, `0x18FEC009`, `0x18FEC00A`,
+
+        `0x18FF8006`, `0x18FF8007`, `0x18FFC006`, `0x18FFC009`, `0x18FFC00A`,
+
+        `0x05008079`, `0x03008054`, `0x03004067`,
+
+        `0x0300400C`, `0x0500400E`,
+
+        `0x05008030`, `0x0500C011`, `0x0C008002`,
+
+        `0x05004001`,
+
+        `0x0300800C`, `0x03008013`,
+
         `0x12FF8007`, `0x12FFC003`
 
         Any other values will be treated as errors.

@@ -81,13 +81,13 @@ translate = '''
 '''
 
 [[block]]
-key = "bb24fd177be06422"
+key = "b47187fdfca4b057"
 type = "paragraph"
 origin = '''
-已有 CAN 适配器时，将通信接口改为 `CAN bus (on PD0/PD1)`。新建总线时，固件和上位机速率均设为 `1000000`，上位机设 `txqueuelen 1024`。接入已有总线时，所有节点保持相同速率。
+已有 CAN 适配器时，将通信接口改为 `CAN bus (on PD0/PD1)`。新建总线时，固件和上位机速率均设为 `1000000`，上位机设 `txqueuelen 128`。接入已有总线时，所有节点保持相同速率。
 '''
 translate = '''
-With a separate CAN adapter, select `CAN bus (on PD0/PD1)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 1024` on the host. On an existing bus, match the bitrate of all nodes.
+With a separate CAN adapter, select `CAN bus (on PD0/PD1)`. For a new bus, set the bitrate to `1000000` in both firmware and host settings. Set `txqueuelen 128` on the host. On an existing bus, match the bitrate of all nodes.
 '''
 
 [[block]]

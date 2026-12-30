@@ -123,15 +123,9 @@ import TabItem from '@theme/TabItem';
         dtoverlay=mcp2515-can0,oscillator=12000000,interrupt=24,spimaxfrequency=10000000
         ```
 
-        运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 1024`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
+        运行 `ip -details -statistics link show can0`。本例使用 `bitrate 1000000` 和 `qlen 128`。所有节点的速率须一致。CB1 按 [can0 配置](../../ebb-series/ebb-can.mdx#can0) 核对网络设置。
 
-        CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置。若要将 `can0` 的队列长度调整为本例的 `1024`，停止打印后执行 `sudo ip link set dev can0 txqueuelen 1024`。
-
-        如需重启后保留此设置，在 `/etc/udev/rules.d/99-pad7-can0.rules` 中加入以下规则。重启后再次检查 `can0`，确认显示 `qlen 1024`。
-
-        ```text
-        SUBSYSTEM=="net", ACTION=="add|change", KERNEL=="can0", ATTR{tx_queue_len}="1024"
-        ```
+        CM4 使用 MainsailOS 3.0.2 时，系统已通过 systemd-networkd 设置 1 Mbit/s，udev 默认设置 `qlen 128`。无需再添加 ifupdown 配置或额外的 udev 规则。
 
         若没有 can0，核对 CS-Choose 和 MCP2515 设置。若有接口但无法通信，检查 CANH，CANL 和总线两端的终端电阻。
 

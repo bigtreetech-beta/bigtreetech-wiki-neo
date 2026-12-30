@@ -46,12 +46,22 @@ Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard U
 
 ## Klipper configuration examples
 
-Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
 
-<Tabs groupId="m8p-version-config">
-    <TabItem value="m8p-v1-1" label="Manta M8P V1.1" default>
+If your Z motors use separate drivers on MOTOR3 and MOTOR4 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC sections for your drivers. If both motors share one driver, leave all `stepper_z1` sections commented out.
+
+The example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver. Before homing for the first time, check that both sides move in the same direction.
+
+The `[extruder1]` through `[extruder3]` sections list pin assignments only. For each additional extruder, specify the motor settings, nozzle and filament diameters, sensor type, temperature control settings and temperature limits for your hardware.
+
+The `[bltouch]` and `[probe]` examples only specify pins. Choose the section for your probe and set `z_offset`. Keep the existing value if the probe is already calibrated. If you use the probe to home Z, set `endstop_pin` to `probe:z_virtual_endstop` and remove `position_endstop` in `[stepper_z]`. Make sure the probe is over the bed when homing Z. Before the first homing move, use `QUERY_PROBE` to check the probe state before and after triggering it. For a BLTouch, run `BLTOUCH_DEBUG COMMAND=pin_down` followed by `BLTOUCH_DEBUG COMMAND=touch_mode` before testing. Run `BLTOUCH_DEBUG COMMAND=pin_up` after the test. On a new installation, verify that homing works correctly before running `PROBE_CALIBRATE` to calibrate the offset.
+
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
         [Download the official M8P V1.1 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+
+        On V1.1, `FAN4` is a two-pin connector. When enabling `[heater_fan fan4]` in the downloaded file, use `pin: PE4` and leave `tachometer_pin: PC13` commented out.
 
         If your browser displays the file as text, save it with the `.cfg` extension.
 
@@ -104,16 +114,14 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -145,7 +153,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ; End-Stop 6
         ;[filament_switch_sensor material_1]
@@ -158,7 +165,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD15
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -167,7 +173,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PC7
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -196,7 +201,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ; Fan4
         ;[heater_fan fan4]
         ;pin: PE4
-        ;tachometer_pin: PC13
 
         ; Fan5
         ;[heater_fan fan5]
@@ -244,7 +248,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -303,11 +307,11 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -352,7 +356,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
@@ -380,7 +384,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 
         </details>
     </TabItem>
-    <TabItem value="m8p-v1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
 
         [Download the official M8P V1.0 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
 
@@ -435,16 +439,14 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -475,7 +477,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ;[filament_switch_sensor material_1]
         ;switch_pin: PC2
@@ -487,7 +488,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD14
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -496,7 +496,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD9
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -573,7 +572,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -632,11 +631,11 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -681,7 +680,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
             EXP2_3=PF7, EXP2_4=PB12,
             EXP2_5=PE7, EXP2_6=PB11,      # Slot in the socket on this side
             EXP2_7=PE8, EXP2_8=<RST>,
-            EXP2_9=<GND>, EXP2_10=PC5
+            EXP2_9=<GND>, EXP2_10=<NC>
 
         ; See the sample-lcd.cfg file for definitions of common LCD displays.
 
@@ -720,3 +719,8 @@ The example uses `PC4` for chip select on V1.1. On V1.0, change `cs_pin` to `PB1
 cs_pin: PC4
 spi_bus: spi1
 ```
+
+### Checks before the first homing move
+
+1. For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+2. Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. Home the printer only after verifying the endstops and motor directions.

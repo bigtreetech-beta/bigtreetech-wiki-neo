@@ -23,10 +23,10 @@ description: 接线，配置 can0，查询 UUID 和排查通信故障
 allow-hotplug can0
 iface can0 can static
     bitrate 1000000
-    up ip link set $IFACE txqueuelen 1024
+    up ip link set $IFACE txqueuelen 128
 ```
 
-`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `1024`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
+`bitrate` 是总线速率，单位为 bit/s。`txqueuelen` 是上位机的发送队列长度。本例使用 `128`。较长的队列可能在总线拥堵时增加延迟。若出现通信超时，请先检查接线，终端电阻和错误计数，参阅 [Klipper CAN 排查指南](https://www.klipper3d.org/CANBUS_Troubleshooting.html#use-an-appropriate-txqueuelen-setting)。
 
 如果使用 Klipper 的 USB 转 CAN 桥接模式，总线速率由桥接固件决定。
 
@@ -40,7 +40,7 @@ ip -details -statistics link show can0
 
 ## 查询工具板 UUID {/* #uuid */}
 
-首次连接时，确保工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
+已知 UUID 时直接使用，无需查询。首次识别工具板时，确保打印机空闲，工具板已上电并运行 CAN 固件。一次只接入一个待识别的新节点，在上位机执行以下命令。
 
 ```bash
 $HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
@@ -53,7 +53,7 @@ $HOME/klippy-env/bin/python $HOME/klipper/scripts/canbus_query.py can0
 canbus_uuid: 11aa22bb33cc
 ```
 
-GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。不要在打印时反复查询。
+GEN2 示例使用 `[mcu EBB]`，请保持 MCU 名称与引脚前缀一致。已被 Klipper 连接的节点通常不会出现在查询结果中。
 
 若 `canbus_query.py` 显示 `Application: CanBoot`，工具板正在运行引导程序。Katapult 的 `flashtool.py` 将同一状态显示为 `Application: Katapult`。请先 [写入 Klipper 固件](#katapult)。
 

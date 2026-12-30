@@ -14,7 +14,7 @@ lsusb
 ip link show type can
 ```
 
-Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 1024`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
+Follow [Configure can0](../ebb-can.mdx#can0) to set `bitrate 1000000` and `txqueuelen 128`. All nodes must use the same bit rate. If Linux assigned a different interface name, use that name in place of `can0`.
 
 Power the toolboard and make sure it runs Klipper CAN firmware, then [query its UUID](../ebb-can.mdx#uuid). U2C running candleLight does not appear in this query.
 

@@ -85,37 +85,3 @@ P1/X1 系列打印机的最新版原厂风道已用胶粘附在前盖上，请�
 
 打开打印机并启用部件冷却风扇。
 确认风扇工作正常。
-
-## 产品购买链接
-
-https://biqu.equipment/products/panda-jet-cooling-fan-duct-for-bambulab-x1-p1-hotend-panda-revo
-
-如果您在使用此产品时遇到任何问题，请与我们联系并提交支持工单。
-
-https://biqu3d.com/pages/submit-a-ticket
-
-## 导航
-
-BIQU官方网站：                            							  http://biqu3d.com
-
-BIGTREETECH官方网站：            				 			 http://bigtree-tech.com
-
-网上商店：                                          				 		https://biqu.equipment
-
-BIGTREETECH官方群: 								  			  https://www.facebook.com/groups/bigtreetech
-
-Discord: 																	   https://discord.gg/hhZsV7zk
-
-Reddit:																		  https://www.reddit.com/r/BIGTREETECH/
-
-微信公众号：																BIGTREETECH 
-
-官方社群：
-
-1群：																			190180312（已满）
-
-2群：																			633401944
-
-微信社群：																   关注微信公众号获取社群二维码
-
-资料获取由微信公众号提供，关注公众号发送及消息即可获取（网盘链接）https://community.biqu3d.com/)

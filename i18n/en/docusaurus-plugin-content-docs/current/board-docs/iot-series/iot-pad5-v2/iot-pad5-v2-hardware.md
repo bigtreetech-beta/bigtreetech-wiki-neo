@@ -13,13 +13,13 @@ description: Pad5 V2.0 Hardware Configuration
 
 ### Feature Overview
 
-The table below summarizes the features supported by each compatible core board: `√`= Supported, `×`= Not supported.
+The table below shows which features each core board supports. A check mark indicates support and a cross indicates no support.
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/functional.webp').default} width="60%"/>
 
 ## Feature Details
 
-### 40 Pin GPIO
+### GPIO Header (40 Pins) {/* #40-pin-gpio */}
 
 The diagram shows the GPIO pinout mapping for different core boards on the 40-pin header.
 
@@ -27,7 +27,7 @@ The diagram shows the GPIO pinout mapping for different core boards on the 40-pi
 
 ### CAN Interface
 
-The Pad5 supports CAN communication when used with CM5 or CM4.This is achieved by converting the SoC’s SPI signals to CAN signals.
+With a CM5 or CM4, the Pad5 converts SPI signals from the SoC to CAN signals.
 
 SPI to CAN Mapping: CS-GPIO8，MISO-GPIO9，MOSI-GPIO10，SCK-GPIO11，INT-GPIO24
 
@@ -39,7 +39,7 @@ The Pad5 supports a 4-wire fan for active cooling when used with CM5. Connector 
 
 ### RTC Circuit
 
-The Pad5 provides an RTC circuit when used with CM5, CM4, or CB2, using the SoC’s I2C interface to control a PCF8563 clock chip.
+With a CM5, CM4 or CB2, the Pad5 uses the I2C interface on the SoC to control the PCF8563 real-time clock.
 
 :::info
 
@@ -75,7 +75,7 @@ Pin Sequence:
 
 BK+: Increase backlight brightness (0–100%). Each click increases by 1%; long press adjusts faster.
 
-Rotate: Rotate display 180°.
+Press Rotate to rotate the display by $180^{\circ}$.
 
 BK-: Decrease backlight brightness (0–100%). Each click decreases by 1%; long press adjusts faster.
 

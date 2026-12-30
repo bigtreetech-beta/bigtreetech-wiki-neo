@@ -9,10 +9,7 @@ description: Manta M4P firmware configuration
 
 1. Turn off the power before installing the compute module. For a CM4, follow [CM4 imaging and peripheral setup](../manta-core-image-rpi.md) to write the image and enable SSH. For a CB1, follow [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 2. Connect to the host over SSH. If any components are missing, see the [Klipper installation guide](https://www.klipper3d.org/Installation.html). In the [KIAUH](https://github.com/dw-0/kiauh) `Install` menu, install Klipper, then Moonraker, then one web interface (Mainsail or Fluidd). For one printer, install one instance each of Klipper and Moonraker. Skip any components already installed.
-3. Check the marking on the mainboard MCU and select the firmware for that chip.
-
-    - **STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
-    - **STM32G0B0**: In `make menuconfig`, set `Processor model` to `STM32G0B0`. Verify the bootloader offset and crystal frequency for your board revision before flashing. Do not flash STM32G0B1 firmware.
+3. Check the MCU marking on the mainboard. Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware for your `STM32G0B0` or `STM32G0B1`.
 
 ## Configure the mainboard connection
 
@@ -44,7 +41,12 @@ If the board is missing, check that the MCU has started and the firmware was bui
 
     Check `full_steps_per_rotation` in `[extruder]` against the step angle of the extruder motor. For a 1.8-degree motor, you can leave the line commented out to use the default of `200`. For a 0.9-degree motor, remove the leading `#` and change the line to `full_steps_per_rotation: 400`.
 
-5. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+5. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
+
+### Checks before the first homing move
+
+1. For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+2. Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. On dual Z printers, check that both sides move in the same direction. Home the printer only after verifying the endstops and motor directions.
 
 ### ADXL345
 

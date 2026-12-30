@@ -42,6 +42,12 @@ In `[mcu]`, set either `serial` or `canbus_uuid` for your connection. Configure 
 
 Use these pin assignments as examples. Merge only the sections you need without duplicating existing sections. Check travel limits, motor direction and current, sensor types, PID settings and temperature limits against your printer.
 
+If your Z motors use separate drivers on MOTOR2 and MOTOR3 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC sections for your drivers. If both motors share one driver, leave all `stepper_z1` sections commented out.
+
+The example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver. Before homing for the first time, check that both sides move in the same direction.
+
+The `[extruder1]` through `[extruder3]` sections list pin assignments only. For each additional extruder, specify the motor settings, nozzle and filament diameters, sensor type, temperature control settings and temperature limits for your hardware.
+
 #### Basic configuration
 
 <Tabs groupId="octopus-pro-board" queryString="board">
@@ -83,16 +89,14 @@ Use these pin assignments as examples. Merge only the sections you need without 
         position_endstop: 0.5
         position_max: 200
 
-        ; Driver3
-        ; The Octopus only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accessory such as an MMU
-        ;[stepper_]
+        ; Driver3 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PG4
         ;dir_pin: PC1
         ;enable_pin: !PA0
-        ;endstop_pin: PG11
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Driver4
         [extruder]
@@ -120,7 +124,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PF1
         ;heater_pin: PA3 # HE1
         ;sensor_pin: PF5 # T1
-        ;...
 
         ; Driver6
         ;[extruder2]
@@ -129,7 +132,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PD4
         ;heater_pin: PB10 # HE2
         ;sensor_pin: PF6 # T2
-        ;...
 
         ; Driver7
         ;[extruder3]
@@ -138,7 +140,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PE0
         ;heater_pin: PB11 # HE3
         ;sensor_pin: PF7 # T3
-        ;...
 
         ;[neopixel my_neopixel]
         ;pin: PB0
@@ -183,16 +184,14 @@ Use these pin assignments as examples. Merge only the sections you need without 
         position_endstop: 0.5
         position_max: 200
 
-        ; Driver3
-        ; The Octopus only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accessory such as an MMU
-        ;[stepper_]
+        ; Driver3 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PG4
         ;dir_pin: PC1
         ;enable_pin: !PA2
-        ;endstop_pin: PG11
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Driver4
         [extruder]
@@ -220,7 +219,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PF1
         ;heater_pin: PA3 # HE1
         ;sensor_pin: PF5 # T1
-        ;...
 
         ; Driver6
         ;[extruder2]
@@ -229,7 +227,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PD4
         ;heater_pin: PB0 # HE2
         ;sensor_pin: PF6 # T2
-        ;...
 
         ; Driver7
         ;[extruder3]
@@ -238,7 +235,6 @@ Use these pin assignments as examples. Merge only the sections you need without 
         ;enable_pin: !PE0
         ;heater_pin: PB11 # HE3
         ;sensor_pin: PF7 # T3
-        ;...
 
         ;[neopixel my_neopixel]
         ;pin: PB10
@@ -246,6 +242,24 @@ Use these pin assignments as examples. Merge only the sections you need without 
 
     </TabItem>
 </Tabs>
+
+#### MAX31865
+
+To use the onboard MAX31865, power off the printer, set the switches according to the [switch table](./octopus-pro-hardware.md#max-31865) and connect the probe. In `[extruder]`, replace `sensor_type` and `sensor_pin` with the settings below. Remove `pullup_resistor` if present. Keep the `heater_pin` for your board revision.
+
+This example uses a two-wire PT100.
+
+```klipper_cfg title="printer.cfg"
+sensor_type: MAX31865
+sensor_pin: PF8
+spi_bus: spi1
+rtd_nominal_r: 100
+rtd_reference_r: 430
+rtd_num_of_wires: 2
+```
+
+- For a PT1000, set `rtd_nominal_r` to `1000` and `rtd_reference_r` to `4300`.
+- For a four-wire PT100 or PT1000, set `rtd_num_of_wires` to `4`.
 
 #### Filament sensors {/* #consumables-sensors */}
 
@@ -318,7 +332,7 @@ pin: PA8
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PC7
 ;#diag_pin: PG11
 ;run_current: 0.650
@@ -369,11 +383,11 @@ pin: PA8
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PC7
 ;spi_bus: spi1
 ;#diag1_pin: PG11
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ;[tmc2130 extruder]

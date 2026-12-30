@@ -466,6 +466,16 @@ translate = '''
 '''
 
 [[block]]
+key = "ead05047cde429b0"
+type = "paragraph"
+origin = '''
+若已在 `printer.cfg` 引入的其他文件中设置了 `shaper_type_x`，`shaper_freq_x`，`shaper_type_y` 或 `shaper_freq_y`，请在校准前将这些参数移到 `printer.cfg` 的 `[input_shaper]` 段中。否则，`SAVE_CONFIG` 可能因参数冲突而无法保存校准结果。
+'''
+translate = '''
+If a file included by `printer.cfg` already sets `shaper_type_x`, `shaper_freq_x`, `shaper_type_y`, or `shaper_freq_y`, move those settings to the `[input_shaper]` section of `printer.cfg` before calibration. Otherwise, conflicting settings may prevent `SAVE_CONFIG` from saving the calibration results.
+'''
+
+[[block]]
 key = "0e835a445f89e559"
 type = "paragraph"
 origin = '''

@@ -1,0 +1,440 @@
+[metadata]
+
+[[block]]
+key = "ae86c17cc6f12326"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: 在 Klipper 中配置 MicroProbe，检查触发状态并校准 Z 偏移
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Configure MicroProbe in Klipper, test the trigger and calibrate the Z offset
+---
+'''
+
+[[block]]
+key = "0d579dc643728168"
+type = "heading"
+origin = '''
+# MicroProbe 固件配置
+'''
+translate = '''
+# MicroProbe Firmware Configuration
+'''
+
+[[block]]
+key = "cc7a7351f066b204"
+type = "heading"
+origin = '''
+## 配置探针
+'''
+translate = '''
+## Configure the Probe
+'''
+
+[[block]]
+key = "9810134aada1ae36"
+type = "paragraph"
+origin = '''
+以下示例对应 [SKR 3 接线图](./microprobe-hardware.md)，控制线接 SERVOS，检测线接 Z-STOP。其他主板请按实际接线替换两个引脚。若原来使用 BLTouch，先移除原有的 `[bltouch]` 配置。
+'''
+translate = '''
+This example follows the [SKR 3 wiring diagram](./microprobe-hardware.md). The control wire connects to SERVOS and the signal wire to Z-STOP. For other boards, change both pins to match your wiring. If you previously used a BLTouch, remove the old `[bltouch]` section first.
+'''
+
+[[block]]
+key = "c490ba77a629a9fb"
+type = "table"
+origin = '''
+| 探针版本 | 检测信号 | `[probe]` 中的 `pin` |
+| --- | --- | --- |
+| V1 | 高电平触发 | `^PC0` |
+| V2 | 低电平触发 | `^!PC0` |
+'''
+translate = '''
+| Probe version | Trigger level | `pin` in `[probe]` |
+| --- | --- | --- |
+| V1 | Active high | `^PC0` |
+| V2 | Active low | `^!PC0` |
+'''
+
+[[block]]
+key = "7284c766c76d16b2"
+type = "paragraph"
+origin = '''
+在 `printer.cfg` 中添加或更新以下配置。示例使用 V2。按探针相对喷嘴的实际位置填写 `x_offset` 和 `y_offset`。`z_offset: 0` 仅用于首次校准，已校准的机器请保留实测值。
+'''
+translate = '''
+Add or update the following sections in `printer.cfg`. This example uses V2. Set `x_offset` and `y_offset` to the measured position of the probe relative to the nozzle. Use `z_offset: 0` only for initial calibration. Keep the measured value if the printer is already calibrated.
+'''
+
+[[block]]
+key = "59ed19f882d5ef3f"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[output_pin probe_enable]
+pin: PE5
+value: 0
+
+[gcode_macro Probe_Deploy]
+gcode:
+    SET_PIN PIN=probe_enable VALUE=1
+
+[gcode_macro Probe_Stow]
+gcode:
+    SET_PIN PIN=probe_enable VALUE=0
+
+[probe]
+pin: ^!PC0
+deactivate_on_each_sample: False
+x_offset: 0.0
+y_offset: 0.0
+z_offset: 0.0
+speed: 5.0
+activate_gcode:
+    Probe_Deploy
+    G4 P500
+deactivate_gcode:
+    Probe_Stow
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[output_pin probe_enable]
+pin: PE5
+value: 0
+
+[gcode_macro Probe_Deploy]
+gcode:
+    SET_PIN PIN=probe_enable VALUE=1
+
+[gcode_macro Probe_Stow]
+gcode:
+    SET_PIN PIN=probe_enable VALUE=0
+
+[probe]
+pin: ^!PC0
+deactivate_on_each_sample: False
+x_offset: 0.0
+y_offset: 0.0
+z_offset: 0.0
+speed: 5.0
+activate_gcode:
+    Probe_Deploy
+    G4 P500
+deactivate_gcode:
+    Probe_Stow
+```
+'''
+
+[[block]]
+key = "b4ef81d6f93f5634"
+type = "heading"
+origin = '''
+## 用探针归零 Z 轴
+'''
+translate = '''
+## Home the Z Axis with the Probe
+'''
+
+[[block]]
+key = "d2962ff8890ca207"
+type = "paragraph"
+origin = '''
+按上述方式接线时，`PC0` 已由探针占用。在现有的 `[stepper_z]` 中替换 `endstop_pin`，删除或注释掉 `position_endstop`，保留其他电机参数。
+'''
+translate = '''
+With this wiring, the probe uses `PC0`. Replace `endstop_pin` in the existing `[stepper_z]` section and remove or comment out `position_endstop`. Keep the other stepper settings.
+'''
+
+[[block]]
+key = "4beac31211a2c5d5"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[stepper_z]
+endstop_pin: probe:z_virtual_endstop
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[stepper_z]
+endstop_pin: probe:z_virtual_endstop
+```
+'''
+
+[[block]]
+key = "011a008f6baaef36"
+type = "paragraph"
+origin = '''
+在 `[safe_z_home]` 中将 `home_xy_position` 设为探针位于热床上方时的喷嘴坐标。已有 `[homing_override]` 时，在原归零流程中确保探针落在热床内，不要同时启用 `[safe_z_home]`。
+'''
+translate = '''
+In `[safe_z_home]`, set `home_xy_position` to nozzle coordinates that place the probe over the bed. If you already use `[homing_override]`, make sure that routine positions the probe over the bed. Do not enable `[safe_z_home]` at the same time.
+'''
+
+[[block]]
+key = "8b3580575323bcad"
+type = "heading"
+origin = '''
+## 首次归零前检查
+'''
+translate = '''
+## Checks Before Homing for the First Time
+'''
+
+[[block]]
+key = "cd067a84f5099ba7"
+type = "list"
+composite = true
+origin = '''
+{{cd067a84f5099ba7-72d506ae83e46e43}}
+{{cd067a84f5099ba7-294848a5e3329455}}
+{{cd067a84f5099ba7-29681c4eb5914f1b}}
+{{cd067a84f5099ba7-5194e11c24f13a66}}
+'''
+translate = '''
+{{cd067a84f5099ba7-72d506ae83e46e43}}
+{{cd067a84f5099ba7-294848a5e3329455}}
+{{cd067a84f5099ba7-29681c4eb5914f1b}}
+{{cd067a84f5099ba7-5194e11c24f13a66}}
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-72d506ae83e46e43"
+type = "listItem"
+composite = true
+origin = '''
+1. {{cd067a84f5099ba7-72d506ae83e46e43-e74460f01d468bcc}}
+'''
+translate = '''
+1. {{cd067a84f5099ba7-72d506ae83e46e43-e74460f01d468bcc}}
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-72d506ae83e46e43-e74460f01d468bcc"
+type = "paragraph"
+origin = '''
+确保喷嘴和探针远离热床。保存配置并执行 `RESTART`。
+'''
+translate = '''
+Make sure the nozzle and probe are well clear of the bed. Save the configuration and run `RESTART`.
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-294848a5e3329455"
+type = "listItem"
+composite = true
+origin = '''
+2. {{cd067a84f5099ba7-294848a5e3329455-a105648c97adee3f}}
+'''
+translate = '''
+2. {{cd067a84f5099ba7-294848a5e3329455-a105648c97adee3f}}
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-294848a5e3329455-a105648c97adee3f"
+type = "paragraph"
+origin = '''
+执行 `PROBE_DEPLOY`，确认探针伸出。执行 `QUERY_PROBE`，应返回 `open`。
+'''
+translate = '''
+Run `PROBE_DEPLOY` and check that the pin extends. Run `QUERY_PROBE`. It should return `open`.
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-29681c4eb5914f1b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{cd067a84f5099ba7-29681c4eb5914f1b-483a64667ccf4c8d}}
+'''
+translate = '''
+3. {{cd067a84f5099ba7-29681c4eb5914f1b-483a64667ccf4c8d}}
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-29681c4eb5914f1b-483a64667ccf4c8d"
+type = "paragraph"
+origin = '''
+轻推探针使其触发，保持触发状态并再次执行 `QUERY_PROBE`，应返回 `TRIGGERED`。
+'''
+translate = '''
+Gently push the pin up to trigger the probe. Hold it there and run `QUERY_PROBE` again. It should return `TRIGGERED`.
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-5194e11c24f13a66"
+type = "listItem"
+composite = true
+origin = '''
+4. {{cd067a84f5099ba7-5194e11c24f13a66-47f02d76f68eeb42}}
+'''
+translate = '''
+4. {{cd067a84f5099ba7-5194e11c24f13a66-47f02d76f68eeb42}}
+'''
+
+[[block]]
+key = "cd067a84f5099ba7-5194e11c24f13a66-47f02d76f68eeb42"
+type = "paragraph"
+origin = '''
+松开探针，执行 `PROBE_STOW`，确认探针收回。
+'''
+translate = '''
+Release the pin, run `PROBE_STOW` and check that the pin retracts.
+'''
+
+[[block]]
+key = "9ea92da11ca7366f"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{9ea92da11ca7366f-2caf0e79acf816b7}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{9ea92da11ca7366f-2caf0e79acf816b7}}
+
+:::
+'''
+
+[[block]]
+key = "9ea92da11ca7366f-2caf0e79acf816b7"
+type = "paragraph"
+origin = '''
+若探针动作异常或检测状态不符，请先检查接线，探针版本和引脚反相设置。检查通过前不要归零。
+'''
+translate = '''
+If the probe moves incorrectly or reports the wrong state, check the wiring, probe version and pin inversion. Do not home the printer until all checks pass.
+'''
+
+[[block]]
+key = "9ef1fbea0238d382"
+type = "heading"
+origin = '''
+## 校准 Z 偏移
+'''
+translate = '''
+## Calibrate the Z Offset
+'''
+
+[[block]]
+key = "3d638f5458ff11f8"
+type = "list"
+composite = true
+origin = '''
+{{3d638f5458ff11f8-f0f67f264634d83d}}
+{{3d638f5458ff11f8-bec324ff2b361ac6}}
+{{3d638f5458ff11f8-77b06a84936555fd}}
+{{3d638f5458ff11f8-4737d2bee088420a}}
+'''
+translate = '''
+{{3d638f5458ff11f8-f0f67f264634d83d}}
+{{3d638f5458ff11f8-bec324ff2b361ac6}}
+{{3d638f5458ff11f8-77b06a84936555fd}}
+{{3d638f5458ff11f8-4737d2bee088420a}}
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-f0f67f264634d83d"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3d638f5458ff11f8-f0f67f264634d83d-1f77a08cd0779fef}}
+'''
+translate = '''
+1. {{3d638f5458ff11f8-f0f67f264634d83d-1f77a08cd0779fef}}
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-f0f67f264634d83d-1f77a08cd0779fef"
+type = "paragraph"
+origin = '''
+清洁喷嘴和热床，待两者冷却到室温。执行 `G28`，观察 Z 轴归零。探针触发后若喷嘴仍持续向热床靠近，立即停机。
+'''
+translate = '''
+Clean the nozzle and bed and let both cool to room temperature. Run `G28` and watch the Z axis as it homes. Stop the printer immediately if the nozzle keeps moving toward the bed after the probe triggers.
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-bec324ff2b361ac6"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3d638f5458ff11f8-bec324ff2b361ac6-17dac07d2870b141}}
+'''
+translate = '''
+2. {{3d638f5458ff11f8-bec324ff2b361ac6-17dac07d2870b141}}
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-bec324ff2b361ac6-17dac07d2870b141"
+type = "paragraph"
+origin = '''
+确认探针有足够的伸出空间，将打印头移到热床中心附近，执行 `PROBE_CALIBRATE`。自动探测后，喷嘴应移到刚才的探测点正上方。若位置不符，执行 `ABORT`，核对 `x_offset` 和 `y_offset` 后重新校准。
+'''
+translate = '''
+Make sure the probe has room to deploy. Move the toolhead near the center of the bed and run `PROBE_CALIBRATE`. After automatic probing, the nozzle should move directly above the point just probed. If it does not, run `ABORT`, check `x_offset` and `y_offset`, then repeat the calibration.
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-77b06a84936555fd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3d638f5458ff11f8-77b06a84936555fd-898da45973eba61c}}
+'''
+translate = '''
+3. {{3d638f5458ff11f8-77b06a84936555fd-898da45973eba61c}}
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-77b06a84936555fd-898da45973eba61c"
+type = "paragraph"
+origin = '''
+在喷嘴与热床之间放一张纸。用 `TESTZ Z=-0.1` 降低喷嘴，用 `TESTZ Z=0.1` 抬高喷嘴。靠近纸面时减小步长，直到抽动纸张时感到轻微阻力。
+'''
+translate = '''
+Place a sheet of paper between the nozzle and the bed. Run `TESTZ Z=-0.1` to lower the nozzle or `TESTZ Z=0.1` to raise it. Use smaller steps as the nozzle approaches the paper until you feel slight resistance when sliding the paper.
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-4737d2bee088420a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{3d638f5458ff11f8-4737d2bee088420a-afb27d67bd5b8c04}}
+'''
+translate = '''
+4. {{3d638f5458ff11f8-4737d2bee088420a-afb27d67bd5b8c04}}
+'''
+
+[[block]]
+key = "3d638f5458ff11f8-4737d2bee088420a-afb27d67bd5b8c04"
+type = "paragraph"
+origin = '''
+依次执行 `ACCEPT` 和 `SAVE_CONFIG`。更换喷嘴或调整探针安装位置后，请重新校准。
+'''
+translate = '''
+Run `ACCEPT`, then `SAVE_CONFIG`. Recalibrate after replacing the nozzle or moving the probe mount.
+'''
+
+[[block]]
+key = "1f1488976765289d"
+type = "paragraph"
+origin = '''
+若用 `TESTZ` 降低喷嘴时提示 `Move out of range`，Klipper 会自动结束本次校准。检查 `[stepper_z]` 中的 `position_min`。首次校准可能需要少量负向行程。只在确认机械行程允许时调整下限，重启后重新归零并校准。
+'''
+translate = '''
+If `TESTZ` reports `Move out of range` while lowering the nozzle, Klipper ends the calibration automatically. Check `position_min` in `[stepper_z]`. Initial calibration may require a small amount of travel below Z zero. Adjust the lower limit only if the machine can safely travel that far. Restart, home the printer and repeat the calibration.
+'''

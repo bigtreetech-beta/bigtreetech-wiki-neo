@@ -1,91 +1,48 @@
-# Welcome to BIGTREETECH NEO WiKi contributing guide
+# Contributing translations to BIGTREETECH Wiki NEO
 
-Thank you for investing your time in contributing to BIGTREETECH NEO WiKi project! Currenly we are accpet `pull request` about translate for this Project.
+Use the Chinese document under `docs/` as the source. The example below translates MMB 2 into English. For another document or supported language, replace the source path and the `en` locale code throughout.
 
-## Contributing to i18n Translations
+## Set up the project
 
-### Prerequisites
-
-Before you begin, make sure the following tools are installed:
-
-- Git
-- Node.js v24.x - v26.x
-- Yarn v1 (will move to corepack and yarn v4 later)
-- Python v3.10+
-
-Install the project dependencies:
+Install Git, Node.js 24–26 and Corepack. If your Node.js distribution does not include Corepack, install it with `npm install --global corepack`. Run these commands from the repository root. Corepack uses the pnpm version specified in `package.json`.
 
 ```bash
-yarn install
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
-Initialize the Python virtual environment:
+## Update a translation
+
+Start with a clean working tree or back up your changes. Always specify the Chinese source file with `-i`. Omitting it processes the entire documentation tree.
+
+If a translated page already exists without a matching TOML file, preserve the existing translation before proceeding. Extraction reads the Chinese source and existing TOML, so rebuilding from a new TOML can overwrite the translated page with Chinese text.
+
+### Extract the source text
 
 ```bash
-yarn setup-venv
+pnpm exec i18n-toolkit extract --no-translate --lang en -i docs/board-docs/mmb-series/mmb-2/mmb-2.mdx
 ```
 
-This command automatically creates and configures the Python virtual environment required by the project.
+The `--no-translate` option disables automatic translation. Extraction still updates the TOML file.
 
-### Start Translating
+### Edit the translation
 
-First, synchronize the source document and generate the corresponding intermediate translation files:
+Open `i18n/en/docusaurus-plugin-content-docs/current/board-docs/mmb-series/mmb-2/mmb-2.toml`. Edit only the `translate` fields. Keep the keys, `origin` text, placeholders, code, links and image references intact. Check new or changed blocks for untranslated text, including content inside lists and tabs.
+
+### Generate the translated page
 
 ```bash
-yarn build-i18n --lang en -i docs/<file>
+pnpm exec i18n-toolkit build --no-translate --lang en -i docs/board-docs/mmb-series/mmb-2/mmb-2.mdx
 ```
 
-Where:
+Review the generated Markdown or MDX file next to the TOML. Make corrections in the TOML and rebuild. Direct edits to the generated page will be lost on the next build.
 
-```text
-docs/<file>
-```
+## Before submitting
 
-is the path to the original Chinese document you want to translate. For example:
+- Compare the translation with the Chinese source. Verify instructions, warnings, values, units and formatting.
+- Run `pnpm run build` to check all configured languages.
+- Review `git diff` and `git status`. Include the TOML and its generated page in your [pull request](https://github.com/bigtreetech-beta/bigtreetech-wiki-neo/pulls). Leave unrelated files out.
 
-```bash
-yarn build-i18n --lang en -i docs/docs/board-docs/mmb-series/mmb-2/mmb-2.mdx
-```
+## Request a new language
 
-### Edit the Translation
-
-`build-i18n` performs the following tasks:
-
-1. Synchronizes the source document to the intermediate TOML translation file.
-2. Generates the corresponding i18n MDX document using the current translations.
-
-Edit the generated **intermediate TOML file**. Do **not** edit the generated i18n MDX file directly.
-
-### Rebuild
-
-After updating the translation, run the command again:
-
-```bash
-yarn build-i18n --lang en -i docs/<file>
-```
-
-The tool will regenerate the final i18n document using the latest TOML translations.
-
-### Before Submitting
-
-Before opening a Pull Request, make sure that:
-
-- You have rerun `yarn build-i18n`.
-- The translation is accurate.
-- The document structure and line layout match the source document.
-- Code, links, image paths, variables, and placeholders have not been modified.
-- You have not edited the generated i18n MDX files directly.
-
-Once everything looks good, you're ready to submit your [Pull Request](https://github.com/bigtreetech-beta/bigtreetech-wiki-neo/pulls).
-
-## Request a New Language
-
-If the language you'd like to contribute is not currently supported, you can request it by opening a GitHub [Issue](https://github.com/bigtreetech-beta/bigtreetech-wiki-neo/issues).
-
-Please include:
-
-- The language you would like to add.
-- Its locale code (if known), for example `fr`, `de`, or `ja`.
-- Any additional information that may help us prepare the translation files.
-
-Once the language is added, you can follow the workflow above to start contributing translations.
+Open a [GitHub issue](https://github.com/bigtreetech-beta/bigtreetech-wiki-neo/issues) with the language name, locale code (for example, `fr`, `de` or `ja`) and any details that would help maintainers set up the locale.

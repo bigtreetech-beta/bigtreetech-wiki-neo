@@ -206,41 +206,41 @@ translate = '''
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca"
+key = "e1075cbb6965c82c"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="m4p-stepper-driver">
-    {{cecdf18f8232d7ca-e9f319687d516de2}}
-    {{cecdf18f8232d7ca-39713fc664dbcefb}}
-    {{cecdf18f8232d7ca-17296d9295bb15fb}}
+    {{e1075cbb6965c82c-e9f319687d516de2}}
+    {{e1075cbb6965c82c-39713fc664dbcefb}}
+    {{e1075cbb6965c82c-c940af5467df5aa3}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m4p-stepper-driver">
-    {{cecdf18f8232d7ca-e9f319687d516de2}}
-    {{cecdf18f8232d7ca-39713fc664dbcefb}}
-    {{cecdf18f8232d7ca-17296d9295bb15fb}}
+    {{e1075cbb6965c82c-e9f319687d516de2}}
+    {{e1075cbb6965c82c-39713fc664dbcefb}}
+    {{e1075cbb6965c82c-c940af5467df5aa3}}
 </Tabs>
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-e9f319687d516de2"
+key = "e1075cbb6965c82c-e9f319687d516de2"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="tmc-uart" label="UART 模式" default>
-    {{cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2}}
+    {{e1075cbb6965c82c-e9f319687d516de2-5f0c67c1ce6386b2}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="tmc-uart" label="UART Mode" default>
-    {{cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2}}
+    {{e1075cbb6965c82c-e9f319687d516de2-5f0c67c1ce6386b2}}
 </TabItem>
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-e9f319687d516de2-5f0c67c1ce6386b2"
+key = "e1075cbb6965c82c-e9f319687d516de2-5f0c67c1ce6386b2"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
@@ -256,22 +256,22 @@ translate = '''
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-39713fc664dbcefb"
+key = "e1075cbb6965c82c-39713fc664dbcefb"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="tmc-spi" label="SPI 模式">
-    {{cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f}}
+    {{e1075cbb6965c82c-39713fc664dbcefb-b83f27c1e66b371f}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="tmc-spi" label="SPI Mode">
-    {{cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f}}
+    {{e1075cbb6965c82c-39713fc664dbcefb-b83f27c1e66b371f}}
 </TabItem>
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-39713fc664dbcefb-b83f27c1e66b371f"
+key = "e1075cbb6965c82c-39713fc664dbcefb-b83f27c1e66b371f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
@@ -287,34 +287,34 @@ translate = '''
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-17296d9295bb15fb"
+key = "e1075cbb6965c82c-c940af5467df5aa3"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="step-dir" label="STEP/DIR 模式">
-    {{cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316}}
-    {{cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b}}
+    {{e1075cbb6965c82c-c940af5467df5aa3-6f246eb59b7653f6}}
+    {{e1075cbb6965c82c-c940af5467df5aa3-301fb0a93151e36b}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="step-dir" label="STEP/DIR Mode">
-    {{cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316}}
-    {{cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b}}
+    {{e1075cbb6965c82c-c940af5467df5aa3-6f246eb59b7653f6}}
+    {{e1075cbb6965c82c-c940af5467df5aa3-301fb0a93151e36b}}
 </TabItem>
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-17296d9295bb15fb-4d3bed20b657d316"
+key = "e1075cbb6965c82c-c940af5467df5aa3-6f246eb59b7653f6"
 type = "paragraph"
 origin = '''
-使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
 '''
 translate = '''
-For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
 '''
 
 [[block]]
-key = "cecdf18f8232d7ca-17296d9295bb15fb-301fb0a93151e36b"
+key = "e1075cbb6965c82c-c940af5467df5aa3-301fb0a93151e36b"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
@@ -364,32 +364,32 @@ translate = '''
 '''
 
 [[block]]
-key = "0d27e34a5de34052"
+key = "c40425a613b5f940"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+{{c40425a613b5f940-377cbdec9a5f8679}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+{{c40425a613b5f940-377cbdec9a5f8679}}
 
 :::
 '''
 
 [[block]]
-key = "0d27e34a5de34052-7dfbb764b2a6b66e"
+key = "c40425a613b5f940-377cbdec9a5f8679"
 type = "paragraph"
 origin = '''
-使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，再按图设置跳线。48 V 电源只能接到驱动专用电源输入端，切勿接到主板电源输入端或热床输出端。
 '''
 translate = '''
-For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+Before using a separate 48 V supply, verify that the drivers support 48 V and set the jumpers as shown. Connect the 48 V supply only to the dedicated motor power input. Never connect it to the main power input or the heated bed output.
 '''
 
 [[block]]
@@ -735,6 +735,26 @@ origin = '''
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_SPI_Display_Wiring.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "7fd1b95aa92ce86b"
+type = "heading"
+origin = '''
+## 风扇电压选择
+'''
+translate = '''
+## Fan Voltage Selection
+'''
+
+[[block]]
+key = "12aaabcef764d04a"
+type = "paragraph"
+origin = '''
+`FAN0` 至 `FAN2` 共用一个电压选择跳线，不能单独设置电压。断电后，选择 5 V 或主板输入电压（DCIN）。请确认这三个端口上连接的风扇均支持所选电压。
+'''
+translate = '''
+`FAN0` through `FAN2` share one voltage selection jumper and cannot be set independently. With the power off, select 5 V or the board input voltage (DCIN). Check that all fans connected to these ports support the selected voltage.
 '''
 
 [[block]]

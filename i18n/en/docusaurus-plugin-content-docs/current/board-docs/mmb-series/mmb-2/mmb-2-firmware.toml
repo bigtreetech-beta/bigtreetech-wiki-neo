@@ -277,13 +277,52 @@ make menuconfig
 '''
 
 [[block]]
-key = "8ad0c98ddb609a62"
+key = "2e99ba57f96bdf9c"
 type = "paragraph"
 origin = '''
-选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PD0/PD1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出，在 DFU 模式下执行：
+选择 `STM32G0B1`，`8 MHz crystal` 和 `CAN bus (on PD0/PD1)`，速率设为 `1000000`。本例将 `Application start offset` 设为 `8KiB`。保存并退出。
 '''
 translate = '''
-Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PD0/PD1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit, then run these commands in DFU mode.
+Select `STM32G0B1`, `8 MHz crystal` and `CAN bus (on PD0/PD1)` at `1000000`. This example uses an `Application start offset` of `8KiB`. Save and exit.
+'''
+
+[[block]]
+key = "e906b0618027cf9a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{e906b0618027cf9a-d9d3321543f1f25a}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{e906b0618027cf9a-d9d3321543f1f25a}}
+
+:::
+'''
+
+[[block]]
+key = "e906b0618027cf9a-d9d3321543f1f25a"
+type = "paragraph"
+origin = '''
+整片擦除会删除原固件和引导程序。仅在首次安装时，若板上已有应用程序且没有其他方式进入 Katapult，请先核对目标板，备份固件并确认能恢复，再在 DFU 模式下用 STM32CubeProgrammer 整片擦除。这样写入 Katapult 后，板卡会直接进入引导程序。常规更新无需擦除。
+'''
+translate = '''
+A full chip erase removes the existing firmware and bootloader. Only consider it on first installation if the board already has an application and you have no other way to enter Katapult. Verify the target board, back up the firmware and make sure you can restore it. Then use STM32CubeProgrammer in DFU mode to erase the chip so the board boots into Katapult after flashing. Skip the erase for routine updates.
+'''
+
+[[block]]
+key = "4636197138a57a69"
+type = "paragraph"
+origin = '''
+如已打开 STM32CubeProgrammer，请先关闭。确认 MMB 处于 DFU 模式后执行以下命令。
+'''
+translate = '''
+Close STM32CubeProgrammer if it is open. Make sure the MMB is in DFU mode before running these commands.
 '''
 
 [[block]]
@@ -485,13 +524,13 @@ make flash FLASH_DEVICE=0483:df11
 '''
 
 [[block]]
-key = "fc32a702aac2f10b"
+key = "016e47a4b893f75f"
 type = "paragraph"
 origin = '''
-复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后查询 UUID。
+复位后，USB 用户执行 `ls /dev/serial/by-id/` 记录新出现的路径。CAN 用户断电后切换到 CAN 接线和外部供电，重新上电后按下文配置 Klipper。
 '''
 translate = '''
-After reset, USB users should run `ls /dev/serial/by-id/` and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and query the UUID.
+After reset, run `ls /dev/serial/by-id/` for USB and record the new path. For CAN, power off, switch to CAN wiring and external power, then power up and configure Klipper as described below.
 '''
 
 [[block]]
@@ -505,72 +544,61 @@ translate = '''
 '''
 
 [[block]]
-key = "de6c1a2f6496957e"
+key = "1a9a41f073c07842"
 type = "paragraph"
 origin = '''
-打印机空闲并冷却后停止 Klipper。首次安装 Katapult 后，用下方命令查询 MMB 的 UUID。已有可用配置时，可直接使用其中的 `canbus_uuid`。
+待打印机空闲并冷却后，停止 Klipper。
 '''
 translate = '''
-Wait until the printer is idle and cool, then stop Klipper. After installing Katapult, query the MMB UUID as shown below. For an existing setup, use the `canbus_uuid` from your working configuration.
+Wait until the printer is idle and cool, then stop Klipper.
 '''
 
 [[block]]
-key = "c3d34f12fa115eb9"
+key = "2b3a07123d588c3e"
 type = "code"
 origin = '''
 ```bash
 sudo systemctl stop klipper
-python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 '''
 translate = '''
 ```bash
 sudo systemctl stop klipper
-python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
 '''
 
 [[block]]
-key = "bbff719527ea4a04"
-type = "admonition"
-composite = true
+key = "909d57f1f6982742"
+type = "paragraph"
 origin = '''
-:::warning[烧录前确认 MMB 的 UUID]
-
-{{bbff719527ea4a04-21cb975da2edf9c9}}
-
-{{bbff719527ea4a04-0412f34b1078635e}}
-
-:::
+已知目标板的 UUID 时跳过查询。更新已有设备时，可直接使用原配置中的 `canbus_uuid`。
 '''
 translate = '''
-:::warning[Verify the MMB UUID before flashing]
-
-{{bbff719527ea4a04-21cb975da2edf9c9}}
-
-{{bbff719527ea4a04-0412f34b1078635e}}
-
-:::
+Skip the query if you know the target UUID. For updates, use the `canbus_uuid` from your existing configuration.
 '''
 
 [[block]]
-key = "bbff719527ea4a04-21cb975da2edf9c9"
+key = "e88682dd47aa5f51"
 type = "paragraph"
 origin = '''
-如果查询到多个 UUID，请勿按显示顺序选择，以免将固件写入其他设备。
+仅在首次安装且不知道 UUID 时执行以下查询。总线上有多个节点时，查询可能导致设备脱离总线。请先断电，仅保留 CAN 适配器和目标板，确认总线两端各有一个 120 欧姆终端电阻，再上电查询并记录 `Application: Katapult` 对应的 UUID。
 '''
 translate = '''
-If the query returns multiple UUIDs, do not select one by its position in the list. You could flash the wrong device.
+Run the following query only for a first installation with an unknown UUID. Querying a bus with multiple nodes can put devices into the bus-off state. Power off and leave only the CAN adapter and target board connected. Check for one 120 ohm termination resistor at each end of the bus, then power on, run the query and record the UUID for `Application: Katapult`.
 '''
 
 [[block]]
-key = "bbff719527ea4a04-0412f34b1078635e"
-type = "paragraph"
+key = "55950805c7e95ca0"
+type = "code"
 origin = '''
-首次烧录时，若使用 U2C 等独立 CAN 适配器，可先断电，仅保留适配器和 MMB。确认总线两端各有一个 120 欧姆终端电阻后，重新上电并再次查询。烧录完成后，断电恢复原接线和终端电阻设置。
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 '''
 translate = '''
-For the first flash with a dedicated CAN adapter such as a U2C, you can power off and leave only the adapter and MMB connected. Check that each end of the bus has one 120 ohm termination resistor, then power on and repeat the query. After flashing, power off before restoring the original wiring and termination settings.
+```bash
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
 '''
 
 [[block]]
@@ -598,6 +626,16 @@ python3 ~/katapult/scripts/flashtool.py -i can0 -u YOUR_UUID -f ~/klipper/out/kl
 '''
 
 [[block]]
+key = "c09bdc473b5fc090"
+type = "paragraph"
+origin = '''
+若为查询 UUID 临时改动了接线，烧录成功后请先断电，恢复原接线和终端电阻设置，再重新上电。
+'''
+translate = '''
+If you changed the wiring to look up the UUID, power off after flashing succeeds. Restore the original wiring and termination settings before powering on again.
+'''
+
+[[block]]
 key = "dcfa28be1bad5bbd"
 type = "heading"
 origin = '''
@@ -608,13 +646,13 @@ translate = '''
 '''
 
 [[block]]
-key = "e158d85f1540f255"
+key = "e90d63308161821e"
 type = "paragraph"
 origin = '''
-CAN 用户可在上位机执行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` 查询尚未初始化的节点。已由 Klipper 连接的节点不会列出。
+使用 CAN 时，沿用已记录的 UUID。仅在首次连接且不知道 UUID 时，在打印机空闲且 Klipper 已停止的情况下运行 `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`，记录目标板的 UUID。已由 Klipper 连接的节点不会列出。
 '''
 translate = '''
-For CAN, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` on the host to find uninitialized nodes. Nodes already connected to Klipper will not appear.
+For CAN, use the UUID you recorded earlier. If you do not know the UUID on first connection, run `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0` with the printer idle and Klipper stopped. Record the target UUID. Nodes already connected to Klipper do not appear.
 '''
 
 [[block]]

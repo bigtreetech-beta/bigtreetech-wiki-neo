@@ -250,9 +250,9 @@ https://biqu3d.com/pages/submit-a-ticket
 
 ## <span id="网站导航" style={{scrollMarginTop: "inherit"}} />Navigation
 
-**BIQU Official Website:** http://biqu3d.com
+**BIQU Official Website:** https://biqu3d.com/
 
-**BIGTREETECH Official Website:** http://bigtree-tech.com
+**BIGTREETECH Official Website:** https://bigtree-tech.com/
 
 **Online Store:** https://biqu.equipment
 

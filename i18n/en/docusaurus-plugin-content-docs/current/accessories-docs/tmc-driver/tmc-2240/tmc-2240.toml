@@ -1,0 +1,580 @@
+[metadata]
+
+[[block]]
+key = "2403fa814d2ff552"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: TMC2240 V1.0 步进电机驱动模块的安装与 SPI 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: TMC2240 V1.0 stepper motor driver installation and SPI configuration
+---
+'''
+
+[[block]]
+key = "bfa2d037ff87d953"
+type = "heading"
+origin = '''
+# TMC2240
+'''
+translate = '''
+# TMC2240
+'''
+
+[[block]]
+key = "1f61c0310e5cb561"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{1f61c0310e5cb561-3afc63621e6e7a44}}
+
+{{1f61c0310e5cb561-9c3aaedc83e362c7}}
+
+{{1f61c0310e5cb561-5b5dc71c7492716c}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{1f61c0310e5cb561-3afc63621e6e7a44}}
+
+{{1f61c0310e5cb561-9c3aaedc83e362c7}}
+
+{{1f61c0310e5cb561-5b5dc71c7492716c}}
+
+</div>
+'''
+
+[[block]]
+key = "1f61c0310e5cb561-3afc63621e6e7a44"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2240-title.webp').default} width="35%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2240/img/tmc-2240-title.webp').default} width="35%" class="right-image"/>
+'''
+
+[[block]]
+key = "1f61c0310e5cb561-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "1f61c0310e5cb561-5b5dc71c7492716c"
+type = "paragraph"
+origin = '''
+TMC2240 V1.0 是一款带有诊断功能的步进电机驱动模块。标准版出厂默认为 SPI 模式。
+'''
+translate = '''
+TMC2240 V1.0 is a stepper motor driver with built-in diagnostics. The standard module ships in SPI mode.
+'''
+
+[[block]]
+key = "de717ad45acbec68"
+type = "heading"
+origin = '''
+## 产品规格 {/* #specifications */}
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "e072458914012f69"
+type = "table"
+origin = '''
+| 参数 | TMC2240 V1.0 |
+| --- | --- |
+| 驱动芯片 | TMC2240 |
+| 电机供电电压（VM） | 4.5–36 V DC |
+| 电流有效值 | 2.1 A |
+| 峰值电流 | 3 A |
+'''
+translate = '''
+| Parameter | TMC2240 V1.0 |
+| --- | --- |
+| Driver IC | TMC2240 |
+| Motor supply voltage (VM) | 4.5–36 V DC |
+| RMS current | 2.1 A |
+| Peak current | 3 A |
+'''
+
+[[block]]
+key = "9cc4b0561a9c4d43"
+type = "heading"
+origin = '''
+## 接口示意图
+'''
+translate = '''
+## Pinout
+'''
+
+[[block]]
+key = "213e5a220f37d8d5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2240-pinout.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2240/img/tmc-2240-pinout.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "93fd81700bb8a61e"
+type = "heading"
+origin = '''
+## 尺寸
+'''
+translate = '''
+## Dimensions {/* #dimension */}
+'''
+
+[[block]]
+key = "3ec2a3baf3ebc171"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/tmc-2240-size.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-2240/img/tmc-2240-size.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "135f62262df3e37d"
+type = "heading"
+origin = '''
+## 安装注意事项
+'''
+translate = '''
+## Installation Precautions
+'''
+
+[[block]]
+key = "e0b1acc372970600"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{e0b1acc372970600-990d188247a37676}}
+
+{{e0b1acc372970600-46785c2806717a6f}}
+
+{{e0b1acc372970600-57f20265c01946b8}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{e0b1acc372970600-990d188247a37676}}
+
+{{e0b1acc372970600-46785c2806717a6f}}
+
+{{e0b1acc372970600-57f20265c01946b8}}
+
+:::
+'''
+
+[[block]]
+key = "e0b1acc372970600-990d188247a37676"
+type = "paragraph"
+origin = '''
+安装或拔下驱动模块前，请先断电。将模块的 EN 引脚与主板驱动插座的 EN 引脚对齐，核对 VM 和 GND 的位置，防止反插烧毁模块。散热片不得接触排针，以免短路。
+'''
+translate = '''
+Disconnect power before inserting or removing the driver. Align EN on the module with EN on the mainboard socket and check the positions of VM and GND. Reversed installation can destroy the driver. Keep the heatsink clear of the header pins to prevent shorts.
+'''
+
+[[block]]
+key = "e0b1acc372970600-46785c2806717a6f"
+type = "paragraph"
+origin = '''
+供电电压超过 24 V 或电流超过 1.2 A 时，必须使用风扇等主动散热装置。
+'''
+translate = '''
+Use active cooling, such as a fan, whenever the supply voltage exceeds 24 V or the current exceeds 1.2 A.
+'''
+
+[[block]]
+key = "e0b1acc372970600-57f20265c01946b8"
+type = "paragraph"
+origin = '''
+如需改焊，请先取下模块。焊接后检查焊点并清除残留焊锡。没有焊接经验时，请使用符合所需模式的预配置模块。
+'''
+translate = '''
+Remove the module before soldering. Check the joints and remove any stray solder afterwards. If you are unfamiliar with soldering, use a module preconfigured for the required mode.
+'''
+
+[[block]]
+key = "3dbc49c949f4ab2b"
+type = "heading"
+origin = '''
+## 硬件配置
+'''
+translate = '''
+## Hardware Configuration
+'''
+
+[[block]]
+key = "f5bcceefce23fdb0"
+type = "heading"
+origin = '''
+### SPI 与 UART
+'''
+translate = '''
+### SPI and UART
+'''
+
+[[block]]
+key = "e3b061704e008d71"
+type = "paragraph"
+origin = '''
+标准版使用 SPI。将主板的 SCK 接到模块的 SCK，SDI 对应 MOSI，SDO 对应 MISO，CSN 对应所选轴的片选引脚。DIAG 用于输出诊断信号。
+'''
+translate = '''
+The standard module uses SPI. Connect SCK to SCK, SDI to MOSI, SDO to MISO and CSN to the chip select pin for the chosen axis. DIAG provides diagnostic output.
+'''
+
+[[block]]
+key = "31c54c05fbfe6d54"
+type = "paragraph"
+origin = '''
+使用 UART 需要定制版本或按硬件版本改焊。仅修改固件无法将标准 SPI 模块切换到 UART。
+'''
+translate = '''
+UART requires a custom variant or a hardware modification specific to the board revision. Changing firmware alone cannot switch a standard SPI module to UART.
+'''
+
+[[block]]
+key = "0c909cd7e36e11e1"
+type = "heading"
+origin = '''
+### SKR 3 主板跳线与引脚
+'''
+translate = '''
+### SKR 3 Jumpers and Pins
+'''
+
+[[block]]
+key = "d4d04492dfb8282b"
+type = "paragraph"
+origin = '''
+以下以 BIGTREETECH SKR 3 为例。请先断开主电源和 USB。图中展示了所有插座的 SPI 跳线位置，只需调整使用该模式的插座。下表按图中插座从左到右的顺序列出引脚。其他型号主板的跳线位置和引脚编号可能不同。
+'''
+translate = '''
+This example uses the BIGTREETECH SKR 3. Disconnect both the main power supply and USB. The diagram shows the SPI jumper positions for all sockets. From left to right, the sockets are X, Y, Z, E0 and E1. Only change the sockets using this mode. Jumper positions and pin assignments may differ on other boards.
+'''
+
+[[block]]
+key = "0368a0777859a579"
+type = "paragraph"
+origin = '''
+按图示方向，在每个使用 SPI 的插座内横向安装 4 个跳线帽，每排 1 个。各轴共用时钟线 SCK（PE14）和两根数据线 MOSI（PE13）与 MISO（PE15）。每个插座有独立的片选引脚。
+'''
+translate = '''
+With the board oriented as shown, fit four jumpers horizontally in each SPI socket, one per row. All axes share SCK (PE14), MOSI (PE13) and MISO (PE15). Each socket has its own chip select pin.
+'''
+
+[[block]]
+key = "766e6a0c5e8ce4d2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/board-docs/skr-series/skr-3/img/skr-3-spi.webp').default} width="85%"/>
+'''
+
+[[block]]
+key = "e32e9f78b9b3a1f9"
+type = "table"
+origin = '''
+| SKR 3 驱动插座 | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+translate = '''
+| SKR 3 driver socket | X | Y | Z | E0 | E1 |
+| --- | --- | --- | --- | --- | --- |
+| `cs_pin` | PD5 | PD0 | PE1 | PC6 | PD12 |
+'''
+
+[[block]]
+key = "32d155984b6440e1"
+type = "heading"
+origin = '''
+## 软件配置
+'''
+translate = '''
+## Software Configuration
+'''
+
+[[block]]
+key = "2900b38b4d182e4c"
+type = "heading"
+origin = '''
+### Klipper SPI 配置
+'''
+translate = '''
+### Klipper SPI Config
+'''
+
+[[block]]
+key = "b5057817e22c3628"
+type = "paragraph"
+origin = '''
+以下配置适用于 SKR 3 的 X 轴。在 `printer.cfg` 中添加或修改对应的驱动配置段。若配置 Y 轴，将 `stepper_x` 改为 `stepper_y`，并将 `cs_pin` 改为 `PD0`。
+'''
+translate = '''
+This example configures the X axis on an SKR 3. Add or update the driver section in `printer.cfg`. For the Y axis, change `stepper_x` to `stepper_y` and set `cs_pin` to `PD0`.
+'''
+
+[[block]]
+key = "7b8d35c18fe6f089"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[tmc2240 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[tmc2240 stepper_x]
+cs_pin: PD5
+spi_software_sclk_pin: PE14
+spi_software_mosi_pin: PE13
+spi_software_miso_pin: PE15
+run_current: 0.80
+interpolate: True
+stealthchop_threshold: 0
+```
+'''
+
+[[block]]
+key = "9d2c0a2e15ea039b"
+type = "paragraph"
+origin = '''
+`run_current` 使用电流有效值。示例中的 0.80 A 相当于 800 mA。请根据电机额定电流和模块限制调整，切勿填入峰值电流。
+'''
+translate = '''
+`run_current` is the RMS current in amperes. The example uses 0.80 A, equivalent to 800 mA. Adjust it to suit the motor rating and driver limits. Never enter the peak current.
+'''
+
+[[block]]
+key = "1a9041ddd949d798"
+type = "paragraph"
+origin = '''
+`interpolate` 设为 `True` 时，驱动内部插值至 256 细分。设为 `False` 时关闭插值。`stealthchop_threshold: 0` 表示关闭 stealthChop，使用 spreadCycle。
+'''
+translate = '''
+Set `interpolate` to `True` to enable internal interpolation to 256 microsteps or `False` to disable it. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
+'''
+
+[[block]]
+key = "ff9a5655076ee8f1"
+type = "paragraph"
+origin = '''
+保存 `printer.cfg`，接通电机电源并重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果能读到 `DRV_STATUS` 等寄存器的值，说明 Klipper 可以读取驱动状态。其他轴请将 `stepper_x` 换成对应的配置段名称。
+'''
+translate = '''
+Save `printer.cfg`, turn on motor power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. If the output includes register values such as `DRV_STATUS`, Klipper can read the driver status. For another axis, replace `stepper_x` with its stepper section name.
+'''
+
+[[block]]
+key = "e45d12b2bd0fc6fb"
+type = "paragraph"
+origin = '''
+如果出现 `Unable to write tmc spi`，先确认电机电源已接通。断电后检查 SPI 跳线和三根共用信号线，再核对 `cs_pin` 是否与插座对应。共用 SPI 总线时，还需检查各设备的片选引脚是否冲突。
+'''
+translate = '''
+If you see `Unable to write tmc spi`, check that motor power is on. Disconnect power before inspecting the SPI jumpers and the three shared signal lines. Verify that `cs_pin` matches the socket and that devices on the bus have distinct chip select pins.
+'''
+
+[[block]]
+key = "95d93065e8a34be8"
+type = "heading"
+origin = '''
+## 参考资料
+'''
+translate = '''
+## References
+'''
+
+[[block]]
+key = "0fcc305639106723"
+type = "list"
+composite = true
+origin = '''
+{{0fcc305639106723-a6f4dd3de6caa8d0}}
+{{0fcc305639106723-dc53f8ba2dfddf19}}
+'''
+translate = '''
+{{0fcc305639106723-a6f4dd3de6caa8d0}}
+{{0fcc305639106723-dc53f8ba2dfddf19}}
+'''
+
+[[block]]
+key = "0fcc305639106723-a6f4dd3de6caa8d0"
+type = "listItem"
+composite = true
+origin = '''
+- {{0fcc305639106723-a6f4dd3de6caa8d0-69a91b33fef9531d}}
+'''
+translate = '''
+- {{0fcc305639106723-a6f4dd3de6caa8d0-69a91b33fef9531d}}
+'''
+
+[[block]]
+key = "0fcc305639106723-a6f4dd3de6caa8d0-69a91b33fef9531d"
+type = "paragraph"
+origin = '''
+[TMC2240 V1.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/BIGTREETECH%20TMC2240%20V1.0%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf>)
+'''
+translate = '''
+[TMC2240 V1.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/BIGTREETECH%20TMC2240%20v1.0%20User%20Manual.pdf>)
+'''
+
+[[block]]
+key = "0fcc305639106723-dc53f8ba2dfddf19"
+type = "listItem"
+composite = true
+origin = '''
+- {{0fcc305639106723-dc53f8ba2dfddf19-f593d13286728e66}}
+'''
+translate = '''
+- {{0fcc305639106723-dc53f8ba2dfddf19-f593d13286728e66}}
+'''
+
+[[block]]
+key = "0fcc305639106723-dc53f8ba2dfddf19-f593d13286728e66"
+type = "paragraph"
+origin = '''
+[Klipper 配置参考](https://www.klipper3d.org/Config_Reference.html#tmc2240)
+'''
+translate = '''
+[Klipper configuration reference](https://www.klipper3d.org/Config_Reference.html#tmc2240)
+'''
+
+[[block]]
+key = "a40f01d722758e63"
+type = "admonition"
+composite = true
+origin = '''
+:::info[原理图]
+
+{{a40f01d722758e63-6fe19beac6d8e18b}}
+
+:::
+'''
+translate = '''
+:::info[Schematic]
+
+{{a40f01d722758e63-6fe19beac6d8e18b}}
+
+:::
+'''
+
+[[block]]
+key = "a40f01d722758e63-6fe19beac6d8e18b"
+type = "list"
+composite = true
+origin = '''
+{{a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b}}
+'''
+translate = '''
+{{a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b}}
+'''
+
+[[block]]
+key = "a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b"
+type = "listItem"
+composite = true
+origin = '''
+- {{a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b-9fa7f7ae2c2406c1}}
+'''
+translate = '''
+- {{a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b-9fa7f7ae2c2406c1}}
+'''
+
+[[block]]
+key = "a40f01d722758e63-6fe19beac6d8e18b-6fe19beac6d8e18b-9fa7f7ae2c2406c1"
+type = "paragraph"
+origin = '''
+[TMC2240_V1.0-SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/TMC2240_V1.0-SCH.pdf>)
+'''
+translate = '''
+[TMC2240_V1.0-SCH.pdf](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/Hardware/TMC2240_V1.0-SCH.pdf>)
+'''
+
+[[block]]
+key = "d26e629467dbd9a1"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{d26e629467dbd9a1-3d4f8df71a2ec4e7}}
+
+:::
+'''
+translate = '''
+:::info[STEP Model]
+
+{{d26e629467dbd9a1-3d4f8df71a2ec4e7}}
+
+:::
+'''
+
+[[block]]
+key = "d26e629467dbd9a1-3d4f8df71a2ec4e7"
+type = "list"
+composite = true
+origin = '''
+{{d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7}}
+'''
+translate = '''
+{{d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7}}
+'''
+
+[[block]]
+key = "d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7"
+type = "listItem"
+composite = true
+origin = '''
+- {{d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7-e110f2e4fe9de7a4}}
+'''
+translate = '''
+- {{d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7-e110f2e4fe9de7a4}}
+'''
+
+[[block]]
+key = "d26e629467dbd9a1-3d4f8df71a2ec4e7-3d4f8df71a2ec4e7-e110f2e4fe9de7a4"
+type = "paragraph"
+origin = '''
+[TMC2240_V1.0.step](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/3D/TMC2240_V1.0.step>)
+'''
+translate = '''
+[TMC2240_V1.0.step](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC2240/3D/TMC2240_V1.0.step>)
+'''

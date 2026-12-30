@@ -60,4 +60,4 @@ After flashing, disconnect USB, remove the BOOT jumper if fitted and restore the
 ## Verify the connection
 
 - USB serial firmware: Run `ls -1 /dev/serial/by-id/*` on the Klipper host. Set `serial` in `[mcu]` to the full path for your board.
-- CAN bridge firmware: Connect and terminate the CAN bus. Follow [CAN setup](../ebb-series/ebb-can.mdx#can0) to configure `can0` and `txqueuelen 1024`. Find the mainboard UUID and set `canbus_uuid` in `[mcu]`. Omit `serial`.
+- CAN bridge firmware: Connect and terminate the CAN bus. Follow [CAN setup](../ebb-series/ebb-can.mdx#can0) to configure `can0` and `txqueuelen 128`. Find the mainboard UUID and set `canbus_uuid` in `[mcu]`. Omit `serial`.

@@ -56,13 +56,7 @@ Manta M8P V2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR Mode">
-        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
-
-        :::info[Known Issues]
-
-        When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
-
-        :::
+        Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
 
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_step-dir.png').default} width="100%"/>
     </TabItem>
@@ -142,11 +136,11 @@ On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, resp
 
 ### Fan Voltage Selection
 
-Use jumper caps to configure the output voltage.
+Set the jumpers to match the fans' rated voltages.
 
 :::warning
 
-Check the fan's operating voltage before selecting the supply voltage.
+`FAN6` and the proximity switch share the same supply voltage. Before changing the voltage for `FAN6`, check that both the fan and the proximity switch support the selected voltage.
 
 :::
 
@@ -177,6 +171,8 @@ This connection is less accurate than a MAX31865 module.
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_bltouch.png').default} width="100%"/>
 
 ### Proximity Switch Wiring
+
+The `FAN6` voltage jumper also sets the supply voltage for the proximity switch. Before connecting the switch, check that it supports the selected voltage.
 
 <Tabs groupId="m8p-v2-proximity">
     <TabItem value="m8p-v2-proximity-npn" label="NPN Proximity Switch" default>

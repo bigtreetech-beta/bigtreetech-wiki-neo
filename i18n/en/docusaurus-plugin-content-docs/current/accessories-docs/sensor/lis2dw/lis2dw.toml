@@ -1,0 +1,134 @@
+[metadata]
+
+[[block]]
+key = "1b23557bc4f2b7fb"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: LIS2DW 加速度传感器的规格，接线与 Klipper 配置
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: LIS2DW accelerometer specifications, wiring and Klipper configuration
+---
+'''
+
+[[block]]
+key = "74ba5f07a607b590"
+type = "heading"
+origin = '''
+# LIS2DW
+'''
+translate = '''
+# LIS2DW
+'''
+
+[[block]]
+key = "9e2c16dcc92bf7ce"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib start */}
+'''
+translate = '''
+{/* import lib start */}
+'''
+
+[[block]]
+key = "1f260d6e36f000dc"
+type = "mdxjsEsm"
+origin = '''
+import DocCardList from '@theme/DocCardList';
+'''
+translate = '''
+import DocCardList from '@theme/DocCardList';
+'''
+
+[[block]]
+key = "c012cc6c2fca315b"
+type = "mdxFlowExpression"
+origin = '''
+{/* import lib end */}
+'''
+translate = '''
+{/* import lib end */}
+'''
+
+[[block]]
+key = "c14c42f22504300e"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div className="div-table sensor-specs">
+
+{{c14c42f22504300e-0a77c31cc88adf13}}
+
+{{c14c42f22504300e-5fc491bb7eb1f1f0}}
+
+{{c14c42f22504300e-f0dfb31f80bea046}}
+
+</div>
+'''
+translate = '''
+<div className="div-table sensor-specs">
+
+{{c14c42f22504300e-0a77c31cc88adf13}}
+
+{{c14c42f22504300e-5fc491bb7eb1f1f0}}
+
+{{c14c42f22504300e-f0dfb31f80bea046}}
+
+</div>
+'''
+
+[[block]]
+key = "c14c42f22504300e-0a77c31cc88adf13"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/lis2dw-main.png').default} width="45%" className="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-main.png').default} width="45%" className="right-image"/>
+'''
+
+[[block]]
+key = "c14c42f22504300e-5fc491bb7eb1f1f0"
+type = "heading"
+origin = '''
+## 硬件规格
+'''
+translate = '''
+## Specifications
+'''
+
+[[block]]
+key = "c14c42f22504300e-f0dfb31f80bea046"
+type = "table"
+origin = '''
+| 参数 | LIS2DW |
+| --- | --- |
+| MCU | RP2040，双核 Arm Cortex-M0+，133 MHz |
+| 尺寸 | $33.25 \times 15.5\,\mathrm{mm}$ |
+| 传感器 | LIS2DW |
+| 传感器连接方式 | 4 线 SPI |
+'''
+translate = '''
+| Parameter | LIS2DW |
+| --- | --- |
+| MCU | RP2040, dual-core Arm Cortex-M0+, 133 MHz |
+| Dimensions | $33.25 \times 15.5\,\mathrm{mm}$ |
+| Sensor | LIS2DW |
+| Sensor interface | 4-wire SPI |
+'''
+
+[[block]]
+key = "14e3077db6e34a7e"
+type = "mdxJsxFlowElement"
+origin = '''
+<DocCardList />
+'''
+translate = '''
+<DocCardList />
+'''

@@ -19,6 +19,12 @@ USB 串口连接时，删除 `canbus_uuid` 行，取消 `serial` 行的注释并
 
 使用 PT1000 时，先按硬件页设置对应跳线，再将该通道设为 `sensor_type: PT1000` 和 `pullup_resistor: 2200`。
 
+示例中的 `[bltouch]` 和 `[probe]` 仅列出引脚。按探针类型选择其中一段，填写 `z_offset`。已校准的探针请保留原值。若用探针归零 Z 轴，请将 `[stepper_z]` 中的 `endstop_pin` 改为 `probe:z_virtual_endstop`，删除 `position_endstop`，并确保归零时探针位于热床上方。首次归零前，用 `QUERY_PROBE` 检查探针触发前后的状态。测试 BLTouch 时，先依次执行 `BLTOUCH_DEBUG COMMAND=pin_down` 和 `BLTOUCH_DEBUG COMMAND=touch_mode`，测试后执行 `BLTOUCH_DEBUG COMMAND=pin_up`。首次安装时，确认归零正常后再执行 `PROBE_CALIBRATE` 校准偏移量。
+
+若两台 Z 轴电机分别使用 MOTOR3 和 MOTOR4 驱动并共用一个限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。首次归零前，确认两侧升降方向一致。若两台电机共用 MOTOR3 的两个接口，或 MOTOR4 用于其他用途，请保留 `stepper_z1` 相关配置的注释。
+
+双 Z 示例使用两台相同的电机，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请根据实际电机的额定电流和驱动器的限制调整。
+
 ```klipper_cfg title="printer.cfg"
 [mcu]
 canbus_uuid: 11aa22bb33cc
@@ -66,15 +72,14 @@ endstop_pin: PF4
 position_endstop: 0.5
 position_max: 200
 
-; Motor-4
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-; [stepper_]
+; Motor-4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+; [stepper_z1]
 ; step_pin: PB8
 ; dir_pin: PB9
-; enable_pin: PB7
-; endstop_pin: PF3
+; enable_pin: !PB7
+; microsteps: 16
+; rotation_distance: 8
 
 ; Motor-5
 [extruder]
@@ -191,9 +196,9 @@ pin: PA6
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
-; [tmc2209 stepper_]
+; [tmc2209 stepper_z1]
 ; uart_pin: PG11
-; diag_pin: PF3
+; # diag_pin: PF3
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
@@ -252,11 +257,11 @@ pin: PA6
 ; run_current: 0.650
 ; stealthchop_threshold: 999999
 
-; [tmc2130 stepper_]
+; [tmc2130 stepper_z1]
 ; cs_pin: PG11
 ; spi_bus: spi4
-; diag1_pin: PF3
-; run_current: 0.800
+; # diag1_pin: PF3
+; run_current: 0.650
 ; stealthchop_threshold: 999999
 
 ; [tmc2130 extruder]

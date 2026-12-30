@@ -2,6 +2,7 @@
 
 [[block]]
 key = "be3c247a1514c1e1"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 3
@@ -17,6 +18,7 @@ description: Panda Treat Operation
 
 [[block]]
 key = "25e4e5717b69b804"
+type = "heading"
 origin = '''
 # Panda Treat 操作
 '''
@@ -31,20 +33,31 @@ composite = true
 origin = '''
 :::info[Note]
 
-本节假定你已经按照硬件部分提供的说明，将 Panda Treat 组装并安装到打印机上。
+{{bc491231456ed68e-79afb5d461630a31}}
 
 :::
 '''
 translate = '''
 :::info[Note]
 
-This section assumes that you have already assembled and installed the Panda Treat onto your printer using the instructions provided in the hardware section.
+{{bc491231456ed68e-79afb5d461630a31}}
 
 :::
 '''
 
 [[block]]
+key = "bc491231456ed68e-79afb5d461630a31"
+type = "paragraph"
+origin = '''
+本节假定你已经按照硬件部分提供的说明，将 Panda Treat 组装并安装到打印机上。
+'''
+translate = '''
+This section assumes that you have already assembled and installed the Panda Treat onto your printer using the instructions provided in the hardware section.
+'''
+
+[[block]]
 key = "c0c3f4385ec2b936"
+type = "heading"
 origin = '''
 ## 首次设置
 '''
@@ -54,6 +67,7 @@ translate = '''
 
 [[block]]
 key = "94b830232e75f15f"
+type = "paragraph"
 origin = '''
 安装 Panda Treat 并打开打印机后，Panda Treat 会显示用于首次设置的 QR code。
 '''
@@ -63,6 +77,7 @@ After the Panda Treat has been installed and the printer has been turned on, the
 
 [[block]]
 key = "cf46b49ee9737e5f"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/factory-reset-lcd-pixel-circle.webp').default} width="15%"/>
 '''
@@ -72,6 +87,7 @@ translate = '''
 
 [[block]]
 key = "ce9b4e9daa471058"
+type = "paragraph"
 origin = '''
 使用手机或电脑扫描 QR code，连接到 Panda Treat 在设置过程中创建的 WiFi hotspot。扫描 QR code 后，可能需要点击弹窗才能让设备执行该操作。连接到 Panda Treat hotspot 最多可能需要 30 秒，并且你可能需要打开设备上的浏览器，以提示设备自动跳转到 Panda Treat 设置页面。
 '''
@@ -81,6 +97,7 @@ Scan the QR code with a phone or computer to connect to the WiFi hotspot that th
 
 [[block]]
 key = "b402f00c0c8b07ef"
+type = "paragraph"
 origin = '''
 设置过程中，浏览器可能会显示 `No internet connection`；这是正常现象，因为设备是直接连接到 Panda Treat access point。设置页面加载后，应如下面图片所示。如果扫描 QR code 后 60 秒内仍未加载，你可以直接在浏览器中输入 `192.168.254.1` 并按 Enter 访问配置页面。
 '''
@@ -90,6 +107,7 @@ The browser may show `No internet connection` during setup; this is normal becau
 
 [[block]]
 key = "2a36bdb0a511ad36"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/captive-portal.webp').default} width="30%"/>
 '''
@@ -99,6 +117,7 @@ translate = '''
 
 [[block]]
 key = "54c43fdc4463d46f"
+type = "paragraph"
 origin = '''
 选择首选语言并选择 `下一步`。在 WiFi 页面选择 `扫描`，扫描完成后选择与打印机相同的本地 WiFi 网络，输入 WiFi 密码，然后选择 `连接`。
 '''
@@ -108,6 +127,7 @@ Select the preferred language and press `Next`. On the WiFi page, tap `Scan` and
 
 [[block]]
 key = "a0ddca494ba0456e"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/wifi-selection.webp').default} width="30%"/>
 '''
@@ -117,6 +137,7 @@ translate = '''
 
 [[block]]
 key = "dce4b20d3f7e5d7c"
+type = "paragraph"
 origin = '''
 Panda Treat 连接到所选网络时，请保持浏览器页面打开。如果你误关页面，或与 Panda Treat hotspot 断开连接，可以再次扫描屏幕上的 QR code 回到 WiFi 设置页面。连接成功后，选择 `绑定打印机` 继续进入打印机绑定页面；如果需要停留在 WiFi 和 IP 页面，则选择 `取消`。
 '''
@@ -126,6 +147,7 @@ Leave the browser page open while the Panda Treat connects to the selected netwo
 
 [[block]]
 key = "5bdeae217635d234"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/wifi-connected-binding.webp').default} width="50%"/>
 '''
@@ -135,6 +157,7 @@ translate = '''
 
 [[block]]
 key = "c6b8edd2dfd7e30d"
+type = "paragraph"
 origin = '''
 在 `绑定打印机` 页面选择 `扫描` 搜索可用打印机。扫描最多可能需要 60 秒。列表中出现打印机后，选择已安装 Panda Treat 的那台打印机。如果找不到打印机，请检查 Panda Treat 是否与打印机处于同一 WiFi 网络，并确认打印机已开机。不建议使用访客网络，因为它们通常会阻止设备之间通信。
 '''
@@ -144,6 +167,7 @@ On the `Bind to Printer` page, press `Scan` to search for available printers. Th
 
 [[block]]
 key = "700c7cc4aab7d0ad"
+type = "paragraph"
 origin = '''
 如果以上条件都满足但仍找不到打印机，则需要手动输入详细信息。按照下图所示，在打印机设置页面中查找并输入打印机序列号 (SN)，access code 和 printer IP。
 '''
@@ -153,6 +177,7 @@ If all of these are true and the printer is still not found, you will need to en
 
 [[block]]
 key = "62cf74446254950e"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/find-access-code.webp').default} width="70%"/>
 '''
@@ -162,6 +187,7 @@ translate = '''
 
 [[block]]
 key = "f9d913cd6072ff69"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/binding-to-printer.webp').default} width="70%"/>
 '''
@@ -171,6 +197,7 @@ translate = '''
 
 [[block]]
 key = "33efd2ed6d684a1e"
+type = "paragraph"
 origin = '''
 确认打印机信息正确后，选择 `绑定`。当出现 `绑定成功` 时，Panda Treat 已绑定到指定打印机。随后，Panda Treat 显示屏会根据打印机状态显示动画。
 '''
@@ -180,6 +207,7 @@ Press `Bind` once the printer details are correct. When `Binding successful` app
 
 [[block]]
 key = "a172379a95e91603"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/bound-to-printer.webp').default} width="50%"/>
 '''
@@ -189,6 +217,7 @@ translate = '''
 
 [[block]]
 key = "30ef224d3a9e0a83"
+type = "paragraph"
 origin = '''
 WiFi 和打印机绑定完成后，在同一网络中的设备上使用 `pandatreat.local` 进行正常的 Panda Treat 操作。
 '''
@@ -198,6 +227,7 @@ After WiFi and printer binding are complete, use `pandatreat.local` from a devic
 
 [[block]]
 key = "df43f318b537c8e5"
+type = "heading"
 origin = '''
 ### 将 Panda Treat 添加到主屏幕
 '''
@@ -207,6 +237,7 @@ translate = '''
 
 [[block]]
 key = "e7b64c15074b2d0a"
+type = "paragraph"
 origin = '''
 为了获得最可靠的快捷方式，请先使用稳定的 `.local` 地址打开 Panda Treat，例如 `http://pandatreat.local`。与数字 IP 地址不同，路由器为 Panda Treat 分配新的 IP 地址后，这个地址通常仍可继续使用。
 '''
@@ -216,6 +247,7 @@ For the most reliable shortcut, first open Panda Treat using its stable `.local`
 
 [[block]]
 key = "e5fef06a92965027"
+type = "paragraph"
 origin = '''
 打开汉堡菜单并选择 `添加到主屏幕`。当 Panda Treat 尚未从主屏幕图标运行时，受支持的 iPhone，iPad 和 Android 浏览器会显示此菜单项；桌面电脑不会显示。
 '''
@@ -225,6 +257,7 @@ Open the hamburger menu and select `Add to Home Screen`. This menu option is sho
 
 [[block]]
 key = "edc8d996ecd9e04a"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-add-to-home-screen-menu.webp').default}
@@ -242,6 +275,7 @@ translate = '''
 
 [[block]]
 key = "c5fb83823a889e62"
+type = "paragraph"
 origin = '''
 打开汉堡菜单并选择 `添加到主屏幕`。
 '''
@@ -251,6 +285,7 @@ Open the hamburger menu and select `Add to Home Screen`.
 
 [[block]]
 key = "c0437cec8d4377c9"
+type = "paragraph"
 origin = '''
 如果你是通过 IP 地址打开 Panda Treat，指南会要求选择 `打开 .local 地址`。Panda Treat 随后会打开稳定地址，并自动再次显示指南。
 '''
@@ -260,6 +295,7 @@ If you opened Panda Treat through an IP address, the guide asks you to select `O
 
 [[block]]
 key = "e2697c22e7f9f4e4"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-home-screen-local-address-guide.webp').default}
@@ -277,6 +313,7 @@ translate = '''
 
 [[block]]
 key = "f2b09e71f69f1fd0"
+type = "paragraph"
 origin = '''
 出现提示时，选择 `打开 .local 地址`，通过 Panda Treat 的稳定地址继续操作。
 '''
@@ -286,6 +323,7 @@ When prompted, select `Open .local Address` to continue from Panda Treat's stabl
 
 [[block]]
 key = "8e6e118a1aefce70"
+type = "heading"
 origin = '''
 #### iPhone 或 iPad
 '''
@@ -298,18 +336,82 @@ key = "62d961b2c7b053e9"
 type = "list"
 composite = true
 origin = '''
-1. 在 Safari 或 Chrome 中轻点浏览器的 `共享` 按钮。
-2. 选择 `添加到主屏幕`。
-3. 确认名称为 `Panda Treat`，然后轻点 `添加`。
+{{62d961b2c7b053e9-295dffefd74a2915}}
+{{62d961b2c7b053e9-f2b7994214806e60}}
+{{62d961b2c7b053e9-2615e4bfa0bc5803}}
 '''
 translate = '''
-1. In Safari or Chrome, tap the browser's Share button.
-2. Select `Add to Home Screen`.
-3. Confirm the name `Panda Treat`, then tap `Add`.
+{{62d961b2c7b053e9-295dffefd74a2915}}
+{{62d961b2c7b053e9-f2b7994214806e60}}
+{{62d961b2c7b053e9-2615e4bfa0bc5803}}
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-295dffefd74a2915"
+type = "listItem"
+composite = true
+origin = '''
+1. {{62d961b2c7b053e9-295dffefd74a2915-e91124fbb52bd43a}}
+'''
+translate = '''
+1. {{62d961b2c7b053e9-295dffefd74a2915-e91124fbb52bd43a}}
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-295dffefd74a2915-e91124fbb52bd43a"
+type = "paragraph"
+origin = '''
+在 Safari 或 Chrome 中轻点浏览器的 `共享` 按钮。
+'''
+translate = '''
+In Safari or Chrome, tap the browser's Share button.
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-f2b7994214806e60"
+type = "listItem"
+composite = true
+origin = '''
+2. {{62d961b2c7b053e9-f2b7994214806e60-fff494f69bbe6f48}}
+'''
+translate = '''
+2. {{62d961b2c7b053e9-f2b7994214806e60-fff494f69bbe6f48}}
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-f2b7994214806e60-fff494f69bbe6f48"
+type = "paragraph"
+origin = '''
+选择 `添加到主屏幕`。
+'''
+translate = '''
+Select `Add to Home Screen`.
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-2615e4bfa0bc5803"
+type = "listItem"
+composite = true
+origin = '''
+3. {{62d961b2c7b053e9-2615e4bfa0bc5803-7caa5539020436ab}}
+'''
+translate = '''
+3. {{62d961b2c7b053e9-2615e4bfa0bc5803-7caa5539020436ab}}
+'''
+
+[[block]]
+key = "62d961b2c7b053e9-2615e4bfa0bc5803-7caa5539020436ab"
+type = "paragraph"
+origin = '''
+确认名称为 `Panda Treat`，然后轻点 `添加`。
+'''
+translate = '''
+Confirm the name `Panda Treat`, then tap `Add`.
 '''
 
 [[block]]
 key = "ee1ea94818978ac1"
+type = "heading"
 origin = '''
 #### Android 手机或平板电脑
 '''
@@ -319,6 +421,7 @@ translate = '''
 
 [[block]]
 key = "e52c843082a7409a"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 显示 `安装应用` 按钮，请选择它并确认浏览器提示。如果没有显示该按钮，请打开 Chrome 的三点菜单，选择 `添加到主屏幕`，并在出现 `安装应用` 时选择它。否则请选择 `创建快捷方式`，然后确认 `添加`。其他 Android 浏览器的菜单措辞可能不同。
 '''
@@ -328,6 +431,7 @@ If Panda Treat displays an `Install app` button, select it and confirm the brows
 
 [[block]]
 key = "f8ee2fcf50cb7f91"
+type = "paragraph"
 origin = '''
 浏览器支持时，`安装应用` 会在类似应用的独立窗口中打开 Panda Treat。`创建快捷方式` 同样可以快速访问，但可能会在普通浏览器标签页中打开。
 '''
@@ -337,6 +441,7 @@ translate = '''
 
 [[block]]
 key = "42bb25fa87a79899"
+type = "heading"
 origin = '''
 #### 如果主屏幕图标无法打开
 '''
@@ -349,22 +454,128 @@ key = "b2a08e693daf70ba"
 type = "list"
 composite = true
 origin = '''
-1. 确认 Panda Treat 已开机。
-2. 确认手机或平板电脑与 Panda Treat 连接到同一个 WiFi 网络。
-3. 如有需要，将手机或平板电脑直接连接到 Panda Treat 自己的 WiFi 网络。
-4. 打开浏览器并访问 `http://192.168.254.1`。
-5. 如果更改过 Panda Treat 主机名，请删除旧的主屏幕图标，打开新的 `.local` 地址，然后重新添加图标。
+{{b2a08e693daf70ba-15237c7726fe579e}}
+{{b2a08e693daf70ba-b1392b58ada9a705}}
+{{b2a08e693daf70ba-d189133db37ecc33}}
+{{b2a08e693daf70ba-4929fb7ef400ae52}}
+{{b2a08e693daf70ba-2eaae8ee4649c4c8}}
 '''
 translate = '''
-1. Make sure Panda Treat is turned on.
-2. Make sure the phone or tablet is connected to the same WiFi network as Panda Treat.
-3. If necessary, connect the phone or tablet directly to Panda Treat's own WiFi network.
-4. Open a browser and visit `http://192.168.254.1`.
-5. If the Panda Treat hostname was changed, remove the old Home Screen icon, open the new `.local` address, and add the icon again.
+{{b2a08e693daf70ba-15237c7726fe579e}}
+{{b2a08e693daf70ba-b1392b58ada9a705}}
+{{b2a08e693daf70ba-d189133db37ecc33}}
+{{b2a08e693daf70ba-4929fb7ef400ae52}}
+{{b2a08e693daf70ba-2eaae8ee4649c4c8}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-15237c7726fe579e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b2a08e693daf70ba-15237c7726fe579e-46ed9e6af43668b0}}
+'''
+translate = '''
+1. {{b2a08e693daf70ba-15237c7726fe579e-46ed9e6af43668b0}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-15237c7726fe579e-46ed9e6af43668b0"
+type = "paragraph"
+origin = '''
+确认 Panda Treat 已开机。
+'''
+translate = '''
+Make sure Panda Treat is turned on.
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-b1392b58ada9a705"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b2a08e693daf70ba-b1392b58ada9a705-c533738ddeb6e6ae}}
+'''
+translate = '''
+2. {{b2a08e693daf70ba-b1392b58ada9a705-c533738ddeb6e6ae}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-b1392b58ada9a705-c533738ddeb6e6ae"
+type = "paragraph"
+origin = '''
+确认手机或平板电脑与 Panda Treat 连接到同一个 WiFi 网络。
+'''
+translate = '''
+Make sure the phone or tablet is connected to the same WiFi network as Panda Treat.
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-d189133db37ecc33"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b2a08e693daf70ba-d189133db37ecc33-f2549da45a17a1d9}}
+'''
+translate = '''
+3. {{b2a08e693daf70ba-d189133db37ecc33-f2549da45a17a1d9}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-d189133db37ecc33-f2549da45a17a1d9"
+type = "paragraph"
+origin = '''
+如有需要，将手机或平板电脑直接连接到 Panda Treat 自己的 WiFi 网络。
+'''
+translate = '''
+If necessary, connect the phone or tablet directly to Panda Treat's own WiFi network.
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-4929fb7ef400ae52"
+type = "listItem"
+composite = true
+origin = '''
+4. {{b2a08e693daf70ba-4929fb7ef400ae52-da1dcb7f11746aa6}}
+'''
+translate = '''
+4. {{b2a08e693daf70ba-4929fb7ef400ae52-da1dcb7f11746aa6}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-4929fb7ef400ae52-da1dcb7f11746aa6"
+type = "paragraph"
+origin = '''
+打开浏览器并访问 `http://192.168.254.1`。
+'''
+translate = '''
+Open a browser and visit `http://192.168.254.1`.
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-2eaae8ee4649c4c8"
+type = "listItem"
+composite = true
+origin = '''
+5. {{b2a08e693daf70ba-2eaae8ee4649c4c8-28e854adc837e750}}
+'''
+translate = '''
+5. {{b2a08e693daf70ba-2eaae8ee4649c4c8-28e854adc837e750}}
+'''
+
+[[block]]
+key = "b2a08e693daf70ba-2eaae8ee4649c4c8-28e854adc837e750"
+type = "paragraph"
+origin = '''
+如果更改过 Panda Treat 主机名，请删除旧的主屏幕图标，打开新的 `.local` 地址，然后重新添加图标。
+'''
+translate = '''
+If the Panda Treat hostname was changed, remove the old Home Screen icon, open the new `.local` address, and add the icon again.
 '''
 
 [[block]]
 key = "53d2a392095237c3"
+type = "paragraph"
 origin = '''
 删除主屏幕图标不会清除任何 Panda Treat 设置。
 '''
@@ -374,6 +585,7 @@ Removing a Home Screen icon does not erase any Panda Treat settings.
 
 [[block]]
 key = "f255fe8627eeee2a"
+type = "heading"
 origin = '''
 ## 软件更新
 '''
@@ -383,6 +595,7 @@ translate = '''
 
 [[block]]
 key = "b5b6e43f1dcb8322"
+type = "paragraph"
 origin = '''
 Panda Treat 会不定期收到软件更新，这些更新会为产品增加常规改进，并可能启用额外功能。强烈建议定期检查软件更新，尤其是在首次设置完成后立即检查。
 '''
@@ -392,6 +605,7 @@ The Panda Treat will receive software updates from time to time which will add g
 
 [[block]]
 key = "5b9740220a2d809a"
+type = "paragraph"
 origin = '''
 检查软件更新最简单的方法是让 Panda Treat 自动检查。只要它连接到具有互联网连接的 WiFi 网络，就会自动执行检查。如果有可用更新，显示屏会显示如下图所示的图像。使用与 Panda Treat 位于同一 WiFi 网络的设备扫描 QR code，它会带你进入可安装更新的页面。
 '''
@@ -401,6 +615,7 @@ The easiest way to check for software updates is to allow the Panda Treat to aut
 
 [[block]]
 key = "c52f6e673971c206"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/update-rounded.webp').default} width="15%"/>
 '''
@@ -410,6 +625,7 @@ translate = '''
 
 [[block]]
 key = "27fb904fe3e326c8"
+type = "paragraph"
 origin = '''
 你也可以点击右上角 hamburger menu 中的设置选项，手动访问该页面。
 '''
@@ -419,6 +635,7 @@ You can also access the page manually by clicking on the settings option from th
 
 [[block]]
 key = "459d7a095476d8a2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/access-settings-menu.webp').default} width="70%"/>
 '''
@@ -428,6 +645,7 @@ translate = '''
 
 [[block]]
 key = "ed798fb50285b33d"
+type = "paragraph"
 origin = '''
 页面加载后，应出现一个弹窗，提示有可用更新。选择 `确认` 继续更新。更新过程中，Panda Treat 应保持连接互联网，并且不要断开电源。更新通常分两个阶段进行，进度会通过 Web UI 以及 Panda Treat 显示屏显示。
 '''
@@ -437,6 +655,7 @@ When the page loads, you should be presented with a pop-up that informs you that
 
 [[block]]
 key = "8d777592084405c1"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/update-available-popup.webp').default} width="40%"/>
 '''
@@ -446,6 +665,7 @@ translate = '''
 
 [[block]]
 key = "a6adce2fad2b0959"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 未连接互联网，仍可手动下载并安装更新文件。要手动应用更新，请先从 [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases) 下载最新软件。
 '''
@@ -455,6 +675,7 @@ If your Panda Treat is not connected to the internet, you can still download and
 
 [[block]]
 key = "3a4944bda54bbd4d"
+type = "paragraph"
 origin = '''
 之后，进入设置菜单并选择 `手动更新`。固件更新请选择文件名中包含 `firmware` 的文件；用户界面更新请选择文件名中包含 `UI` 的文件。
 '''
@@ -464,6 +685,7 @@ After that, navigate to the settings menu and click on `Manual update`. For a fi
 
 [[block]]
 key = "89d18fdf89320532"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/manual-update.webp').default} width="70%"/>
 '''
@@ -473,6 +695,7 @@ translate = '''
 
 [[block]]
 key = "1dde79154f8b35f4"
+type = "paragraph"
 origin = '''
 更新安装完成后，Panda Treat 会重启并重新连接到 WiFi 网络。
 '''
@@ -482,6 +705,7 @@ Once the update has been installed, the Panda Treat will reboot and reconnect to
 
 [[block]]
 key = "03277b64deef25a3"
+type = "heading"
 origin = '''
 ## 设置
 '''
@@ -491,6 +715,7 @@ translate = '''
 
 [[block]]
 key = "2286869d2d0cf2e3"
+type = "paragraph"
 origin = '''
 Panda Treat 设置涵盖网络访问，打印机绑定，语言和单位，软件更新，待机显示图像，打印间距以及恢复功能。
 '''
@@ -500,6 +725,7 @@ Panda Treat settings cover network access, printer binding, language and units, 
 
 [[block]]
 key = "ef1bd8c79bc8e39c"
+type = "paragraph"
 origin = '''
 在打印界面右上角打开汉堡菜单并选择 `设置`。设置站点打开后，在导航中再次选择 `设置`。手机和平板电脑的标签位于右下角，桌面页面的选项位于左侧导航栏。下图展示了这两个步骤。
 '''
@@ -509,6 +735,7 @@ Open the hamburger menu in the upper-right corner of the printing interface and 
 
 [[block]]
 key = "459d7a095476d8a2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/access-settings-menu.webp').default} width="70%"/>
 '''
@@ -518,6 +745,7 @@ translate = '''
 
 [[block]]
 key = "7c8987caa79c2ac8"
+type = "heading"
 origin = '''
 ### WiFi 和网络
 '''
@@ -527,6 +755,7 @@ translate = '''
 
 [[block]]
 key = "4ac98e557f537ac5"
+type = "paragraph"
 origin = '''
 打开 `Wi-Fi 和网络` 可查看 Panda Treat 正在使用的网络，复制当前 IP 地址，或查看并更改稳定主机名。书签和主屏幕图标应优先使用页面显示的 `.local` 地址，因为数字 IP 地址变化后它仍可继续使用。
 '''
@@ -536,6 +765,7 @@ Open `Wi-Fi & Network` to see the network that Panda Treat is using, copy its cu
 
 [[block]]
 key = "b6c66f86026a819e"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 需要加入其他网络，请使用 `Wi-Fi 网络配置`。更改连接时请保持页面打开。手机或电脑可能会暂时与 Panda Treat 断开，并且可能需要先加入新网络才能再次打开页面。
 '''
@@ -545,6 +775,7 @@ Use `Configure Wi-Fi` if Panda Treat needs to join another network. Keep the pag
 
 [[block]]
 key = "5c1db579e579625c"
+type = "paragraph"
 origin = '''
 `Panda Treat 热点` 用于管理 Panda Treat 创建的专用 WiFi 网络。你可以让热点保持开启，更改名称或密码，以及更改直接连接 IP 地址。通过该热点访问页面时更改这些项目，当前设备可能会断开连接。选择 `保存热点设置` 前请仔细检查；使用 `放弃更改` 可恢复 Panda Treat 最近显示的值。
 '''
@@ -554,6 +785,7 @@ translate = '''
 
 [[block]]
 key = "cc74390e686c507c"
+type = "heading"
 origin = '''
 ### 打印机连接
 '''
@@ -563,6 +795,7 @@ translate = '''
 
 [[block]]
 key = "33f8d3d05dfaf684"
+type = "paragraph"
 origin = '''
 打开 `绑定打印机` 可查看或更改已连接的打印机。选择 `扫描` 并等待搜索完成，然后从列表中选择受支持的打印机。如果没有找到打印机，请手动输入序列号，访问码和打印机 IP。
 '''
@@ -572,6 +805,7 @@ Open `Bind to Printer` to view or change the connected printer. Select `Scan` an
 
 [[block]]
 key = "e4b6e8a5397bf055"
+type = "paragraph"
 origin = '''
 已经绑定打印机时，它仍会在列表中保持选中，操作按钮显示为 `解绑`。你仍可选择另一台打印机。新打印机具有受支持的型号以及有效的序列号，访问码和 IP 地址后，操作按钮会变为 `绑定`。选择后，旧绑定会被新绑定替换。
 '''
@@ -581,6 +815,7 @@ When a printer is already bound, it remains selected in the list and the action 
 
 [[block]]
 key = "7d80cd57b02a03a2"
+type = "heading"
 origin = '''
 ### 语言，单位以及返回打印界面
 '''
@@ -590,6 +825,7 @@ translate = '''
 
 [[block]]
 key = "bfcbb95c108de565"
+type = "paragraph"
 origin = '''
 使用 `语言和单位` 中的 `界面语言` 在英语和简体中文之间切换，并使用 `尺寸单位` 选择毫米或英寸。选择导航中的 `犒劳自己` 可返回主打印界面。
 '''
@@ -599,6 +835,7 @@ Use `Language & units` and `Interface language` to change between English and Si
 
 [[block]]
 key = "62bfcfa3329e0a62"
+type = "heading"
 origin = '''
 ### 待机显示图像
 '''
@@ -608,6 +845,7 @@ translate = '''
 
 [[block]]
 key = "c93eb3beb31e98bb"
+type = "paragraph"
 origin = '''
 `待机显示图像` 控制 Panda Treat 屏幕在待机时显示的图像。默认使用内置熊猫图像。
 '''
@@ -620,20 +858,105 @@ key = "cf10e8220e119916"
 type = "list"
 composite = true
 origin = '''
-- 选择 `更改图像`，然后选择此浏览器支持的静态 JPEG，PNG，WebP，HEIC 或 HEIF 图像。不支持 GIF 和动态图像。
-- 拖动图像可调整位置。使用双指捏合，鼠标滚轮或缩放滑块可调整大小。圆形遮罩显示图像在圆形屏幕上的可见范围。
-- 选择 `安装图像` 后，请保持页面打开并勿移除 SD 卡，直到保存和验证完成。
-- 如需重新使用内置熊猫图像，请选择 `恢复默认图像`，然后确认恢复。
+{{cf10e8220e119916-ab433ff9ae3609ea}}
+{{cf10e8220e119916-4f587f3ebb9a9f96}}
+{{cf10e8220e119916-3260f0b293573df2}}
+{{cf10e8220e119916-43c5be6d691064a7}}
 '''
 translate = '''
-- Select `Change image`, then choose a still JPEG, PNG, WebP, HEIC, or HEIF image supported by the browser. GIF and animated images are not supported.
-- Drag to reposition the image. Pinch, use the mouse wheel, or move the zoom slider to resize it. The circular mask shows the part that will be visible on the round display.
-- After selecting `Install image`, keep the page open and do not remove the SD card until saving and verification are complete.
-- To use the built-in Panda image again, select `Restore default`, then confirm the restoration.
+{{cf10e8220e119916-ab433ff9ae3609ea}}
+{{cf10e8220e119916-4f587f3ebb9a9f96}}
+{{cf10e8220e119916-3260f0b293573df2}}
+{{cf10e8220e119916-43c5be6d691064a7}}
+'''
+
+[[block]]
+key = "cf10e8220e119916-ab433ff9ae3609ea"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf10e8220e119916-ab433ff9ae3609ea-088d89a4527c737b}}
+'''
+translate = '''
+- {{cf10e8220e119916-ab433ff9ae3609ea-088d89a4527c737b}}
+'''
+
+[[block]]
+key = "cf10e8220e119916-ab433ff9ae3609ea-088d89a4527c737b"
+type = "paragraph"
+origin = '''
+选择 `更改图像`，然后选择此浏览器支持的静态 JPEG，PNG，WebP，HEIC 或 HEIF 图像。不支持 GIF 和动态图像。
+'''
+translate = '''
+Select `Change image`, then choose a still JPEG, PNG, WebP, HEIC, or HEIF image supported by the browser. GIF and animated images are not supported.
+'''
+
+[[block]]
+key = "cf10e8220e119916-4f587f3ebb9a9f96"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf10e8220e119916-4f587f3ebb9a9f96-52b46b07a47d2324}}
+'''
+translate = '''
+- {{cf10e8220e119916-4f587f3ebb9a9f96-52b46b07a47d2324}}
+'''
+
+[[block]]
+key = "cf10e8220e119916-4f587f3ebb9a9f96-52b46b07a47d2324"
+type = "paragraph"
+origin = '''
+拖动图像可调整位置。使用双指捏合，鼠标滚轮或缩放滑块可调整大小。圆形遮罩显示图像在圆形屏幕上的可见范围。
+'''
+translate = '''
+Drag to reposition the image. Pinch, use the mouse wheel, or move the zoom slider to resize it. The circular mask shows the part that will be visible on the round display.
+'''
+
+[[block]]
+key = "cf10e8220e119916-3260f0b293573df2"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf10e8220e119916-3260f0b293573df2-c19932edaf12bf5c}}
+'''
+translate = '''
+- {{cf10e8220e119916-3260f0b293573df2-c19932edaf12bf5c}}
+'''
+
+[[block]]
+key = "cf10e8220e119916-3260f0b293573df2-c19932edaf12bf5c"
+type = "paragraph"
+origin = '''
+选择 `安装图像` 后，请保持页面打开并勿移除 SD 卡，直到保存和验证完成。
+'''
+translate = '''
+After selecting `Install image`, keep the page open and do not remove the SD card until saving and verification are complete.
+'''
+
+[[block]]
+key = "cf10e8220e119916-43c5be6d691064a7"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf10e8220e119916-43c5be6d691064a7-b544c1235027ab18}}
+'''
+translate = '''
+- {{cf10e8220e119916-43c5be6d691064a7-b544c1235027ab18}}
+'''
+
+[[block]]
+key = "cf10e8220e119916-43c5be6d691064a7-b544c1235027ab18"
+type = "paragraph"
+origin = '''
+如需重新使用内置熊猫图像，请选择 `恢复默认图像`，然后确认恢复。
+'''
+translate = '''
+To use the built-in Panda image again, select `Restore default`, then confirm the restoration.
 '''
 
 [[block]]
 key = "6caafbd3a56da661"
+type = "heading"
 origin = '''
 ### 更新和打印间距
 '''
@@ -643,6 +966,7 @@ translate = '''
 
 [[block]]
 key = "6092e03ce3d50fc2"
+type = "paragraph"
 origin = '''
 固件与用户界面版本，在线检查更新以及手动更新已在[软件更新](#软件更新)中介绍。
 '''
@@ -652,6 +976,7 @@ Firmware and user-interface versions, online update checks, and manual updates a
 
 [[block]]
 key = "fcdcd689f356097b"
+type = "paragraph"
 origin = '''
 `墨条间距` 用于更改相邻打印走线之间的距离：
 '''
@@ -664,20 +989,105 @@ key = "daf6c291d904c5a2"
 type = "list"
 composite = true
 origin = '''
-- 选择 `恢复默认值` 可恢复为 `8.40`。
-- 如果深色条带发生重叠，请将数值增加 `0.01`。
-- 如果出现浅色或白色间隙，请将数值减少 `0.01`。
-- 如果多次小幅调整都没有改善，请恢复 `8.40`，因为问题很可能不是由墨条间距引起。
+{{daf6c291d904c5a2-eece247d148a7762}}
+{{daf6c291d904c5a2-b0f3ecdcf22632be}}
+{{daf6c291d904c5a2-c550ab6323a9d6de}}
+{{daf6c291d904c5a2-20792634353bb605}}
 '''
 translate = '''
-- Select `Reset to default` to restore `8.40`.
-- If dark strips overlap, increase the value by `0.01`.
-- If light or white gaps appear, decrease the value by `0.01`.
-- If several small adjustments do not improve the print, restore `8.40` because strip spacing is probably not the cause.
+{{daf6c291d904c5a2-eece247d148a7762}}
+{{daf6c291d904c5a2-b0f3ecdcf22632be}}
+{{daf6c291d904c5a2-c550ab6323a9d6de}}
+{{daf6c291d904c5a2-20792634353bb605}}
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-eece247d148a7762"
+type = "listItem"
+composite = true
+origin = '''
+- {{daf6c291d904c5a2-eece247d148a7762-0a5fa2e8c59a172b}}
+'''
+translate = '''
+- {{daf6c291d904c5a2-eece247d148a7762-0a5fa2e8c59a172b}}
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-eece247d148a7762-0a5fa2e8c59a172b"
+type = "paragraph"
+origin = '''
+选择 `恢复默认值` 可恢复为 `8.40`。
+'''
+translate = '''
+Select `Reset to default` to restore `8.40`.
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-b0f3ecdcf22632be"
+type = "listItem"
+composite = true
+origin = '''
+- {{daf6c291d904c5a2-b0f3ecdcf22632be-d1033936158d5196}}
+'''
+translate = '''
+- {{daf6c291d904c5a2-b0f3ecdcf22632be-d1033936158d5196}}
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-b0f3ecdcf22632be-d1033936158d5196"
+type = "paragraph"
+origin = '''
+如果深色条带发生重叠，请将数值增加 `0.01`。
+'''
+translate = '''
+If dark strips overlap, increase the value by `0.01`.
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-c550ab6323a9d6de"
+type = "listItem"
+composite = true
+origin = '''
+- {{daf6c291d904c5a2-c550ab6323a9d6de-626713a71164800f}}
+'''
+translate = '''
+- {{daf6c291d904c5a2-c550ab6323a9d6de-626713a71164800f}}
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-c550ab6323a9d6de-626713a71164800f"
+type = "paragraph"
+origin = '''
+如果出现浅色或白色间隙，请将数值减少 `0.01`。
+'''
+translate = '''
+If light or white gaps appear, decrease the value by `0.01`.
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-20792634353bb605"
+type = "listItem"
+composite = true
+origin = '''
+- {{daf6c291d904c5a2-20792634353bb605-83c9ba1ac1078092}}
+'''
+translate = '''
+- {{daf6c291d904c5a2-20792634353bb605-83c9ba1ac1078092}}
+'''
+
+[[block]]
+key = "daf6c291d904c5a2-20792634353bb605-83c9ba1ac1078092"
+type = "paragraph"
+origin = '''
+如果多次小幅调整都没有改善，请恢复 `8.40`，因为问题很可能不是由墨条间距引起。
+'''
+translate = '''
+If several small adjustments do not improve the print, restore `8.40` because strip spacing is probably not the cause.
 '''
 
 [[block]]
 key = "fb20b101ce5f0476"
+type = "paragraph"
 origin = '''
 更改后选择 `保存调整`。调整此设置前，应先清洁并检查墨盒。
 '''
@@ -687,6 +1097,7 @@ Select `Save adjustment` after making a change. Clean and check the cartridge be
 
 [[block]]
 key = "ca6acc555102a496"
+type = "heading"
 origin = '''
 ### 安全和恢复出厂设置
 '''
@@ -696,6 +1107,7 @@ translate = '''
 
 [[block]]
 key = "de02834f62069dd5"
+type = "paragraph"
 origin = '''
 正常使用时应保持 `急停保护` 启用。禁用后，Panda Treat 将无法按正常方式请求打印机立即停止。对于未使用 LAN Developer Mode 的打印机，Panda Treat 会改为发出蜂鸣警告并显示停止提示；整个过程可能额外增加约八秒。只有特定诊断流程明确要求时才应禁用此功能。
 '''
@@ -705,6 +1117,7 @@ translate = '''
 
 [[block]]
 key = "c5dcb0f049f4fb98"
+type = "paragraph"
 origin = '''
 `将 Panda Treat 恢复出厂设置` 会清除已保存的 WiFi 网络，打印机绑定信息以及 Panda Treat 首选项。只有确实准备从头重新设置产品时才应使用。
 '''
@@ -714,6 +1127,7 @@ translate = '''
 
 [[block]]
 key = "e20b5dc7e867426c"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
   src={require('./img/panda-treat-settings-page.webp').default}
@@ -731,6 +1145,7 @@ translate = '''
 
 [[block]]
 key = "0908d49bec365bb1"
+type = "heading"
 origin = '''
 ## 在物品上打印
 '''
@@ -740,6 +1155,7 @@ translate = '''
 
 [[block]]
 key = "35d126551dd60b23"
+type = "heading"
 origin = '''
 ### 所需内容
 '''
@@ -749,6 +1165,7 @@ translate = '''
 
 [[block]]
 key = "4edc8b72197fd5e0"
+type = "paragraph"
 origin = '''
 使用 Panda Treat 时，你会打印到具有特定宽度，长度和高度的物品上。你需要告诉 Panda Treat 这些测量值。
 '''
@@ -778,6 +1195,7 @@ Measure from the surface the item rests on to the highest point of the entire it
 
 [[block]]
 key = "f6398dc48e871996"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/measure-object.webp').default} width="50%"/>
 '''
@@ -787,6 +1205,7 @@ translate = '''
 
 [[block]]
 key = "764c064301bfdff5"
+type = "heading"
 origin = '''
 ### 准备打印表面并打开 Panda Treat
 '''
@@ -796,6 +1215,7 @@ translate = '''
 
 [[block]]
 key = "b9662bfaeb6862f2"
+type = "paragraph"
 origin = '''
 准备任何打印任务前，请在打印机成型板范围内铺好干净，食品安全的硅胶烘焙垫或烘焙纸。垫子或烘焙纸必须保持平整，并完全位于成型板边界内。
 '''
@@ -805,6 +1225,7 @@ Before preparing any print, cover the area inside the printer build plate with a
 
 [[block]]
 key = "eebdd4a31f4aed09"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/prepared-surface.webp').default} width="45%"/>
 '''
@@ -814,6 +1235,7 @@ translate = '''
 
 [[block]]
 key = "f3d638d7d0b45bee"
+type = "paragraph"
 origin = '''
 扫描 Panda Treat 显示屏上的 QR code，或打开之前保存的 `.local` 地址，进入 Panda Treat 打印界面。手机，平板电脑或电脑必须与 Panda Treat 位于同一 WiFi 网络。
 '''
@@ -828,20 +1250,31 @@ composite = true
 origin = '''
 :::info[Note]
 
-为了以后更快打开，可以将 `.local` 地址加入书签，或按照[将 Panda Treat 添加到主屏幕](#将-panda-treat-添加到主屏幕)中的步骤创建图标。
+{{a4b6796195da2f1c-150daa2eec21797b}}
 
 :::
 '''
 translate = '''
 :::info[Note]
 
-For quicker access later, bookmark the `.local` address or follow [Add Panda Treat to your Home Screen](#add-panda-treat-to-your-home-screen).
+{{a4b6796195da2f1c-150daa2eec21797b}}
 
 :::
 '''
 
 [[block]]
+key = "a4b6796195da2f1c-150daa2eec21797b"
+type = "paragraph"
+origin = '''
+为了以后更快打开，可以将 `.local` 地址加入书签，或按照[将 Panda Treat 添加到主屏幕](#将-panda-treat-添加到主屏幕)中的步骤创建图标。
+'''
+translate = '''
+For quicker access later, bookmark the `.local` address or follow [Add Panda Treat to your Home Screen](#add-panda-treat-to-your-home-screen).
+'''
+
+[[block]]
 key = "bc721c484ea90466"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/qr-to-print-page.webp').default} width="70%"/>
 '''
@@ -851,6 +1284,7 @@ translate = '''
 
 [[block]]
 key = "db03dc43995df18d"
+type = "paragraph"
 origin = '''
 首页提供 `饼干 / 蛋糕`，`饮品` 和 `故障排查`。下面分别介绍两种打印流程。
 '''
@@ -860,6 +1294,7 @@ The landing page offers `Cookie / Cake`, `Beverage`, and `Troubleshooting`. The 
 
 [[block]]
 key = "f53dc15ecca7ee69"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/item-type-selection.webp').default} width="70%"/>
 '''
@@ -869,6 +1304,7 @@ translate = '''
 
 [[block]]
 key = "607587a33c18fcaa"
+type = "heading"
 origin = '''
 ### 饼干 / 蛋糕流程
 '''
@@ -878,6 +1314,7 @@ translate = '''
 
 [[block]]
 key = "c68177df6f69388d"
+type = "paragraph"
 origin = '''
 此流程适用于饼干，蛋糕以及其他顶部可打印的固体物品。
 '''
@@ -890,16 +1327,100 @@ key = "1df3b26ab5e7dd25"
 type = "list"
 composite = true
 origin = '''
-1. 在首页选择 `饼干 / 蛋糕`。
-2. 在 `形状` 中选择 `方形` 或 `圆形`，使其与物品外形匹配。如果是不规则饼干，请使用[自定义形状准备工作流](#自定义形状准备工作流)。
-3. 在 `网格` 中选择列数和行数。第一次打印建议保留 `1 x 1`。批量打印时可增加行数或列数，并选择 `预览网格` 检查间距和物品最大尺寸。
-4. 在 `尺寸` 中输入物品完整的宽度，长度和最高点。即使图稿只覆盖较小区域，也应测量整个物品，这样更容易将物品放进打印出的标记内。如果可打印区域需要避开物品外边缘，请使用 `内缩边框`。
+{{1df3b26ab5e7dd25-f4bba1938a3b4c20}}
+{{1df3b26ab5e7dd25-378d66278c9e7602}}
+{{1df3b26ab5e7dd25-2b406d42fd32f546}}
+{{1df3b26ab5e7dd25-79276ef719804905}}
 '''
 translate = '''
-1. Select `Cookie / Cake` on the landing page.
-2. In `Shape`, select `Square` or `Round` to match the outside of the item. For an irregular cookie, use the [Custom shape preparation workflow](#custom-shape-preparation-workflow).
-3. In `Grid`, choose the number of columns and rows. Leave the grid at `1 x 1` for a first print. For a batch, increase the rows or columns and select `Preview grid` to check the spacing and maximum item size.
-4. In `Dimensions`, enter the item's full width, length, and highest point. Measuring the full item makes it easier to place within the printed marker, even when the artwork covers only a smaller area. Use `Inset Border` if the printable area should remain inside the outside edge.
+{{1df3b26ab5e7dd25-f4bba1938a3b4c20}}
+{{1df3b26ab5e7dd25-378d66278c9e7602}}
+{{1df3b26ab5e7dd25-2b406d42fd32f546}}
+{{1df3b26ab5e7dd25-79276ef719804905}}
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-f4bba1938a3b4c20"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1df3b26ab5e7dd25-f4bba1938a3b4c20-88a0bf016cbe4f72}}
+'''
+translate = '''
+1. {{1df3b26ab5e7dd25-f4bba1938a3b4c20-88a0bf016cbe4f72}}
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-f4bba1938a3b4c20-88a0bf016cbe4f72"
+type = "paragraph"
+origin = '''
+在首页选择 `饼干 / 蛋糕`。
+'''
+translate = '''
+Select `Cookie / Cake` on the landing page.
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-378d66278c9e7602"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1df3b26ab5e7dd25-378d66278c9e7602-2f878f9cbe3eafb3}}
+'''
+translate = '''
+2. {{1df3b26ab5e7dd25-378d66278c9e7602-2f878f9cbe3eafb3}}
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-378d66278c9e7602-2f878f9cbe3eafb3"
+type = "paragraph"
+origin = '''
+在 `形状` 中选择 `方形` 或 `圆形`，使其与物品外形匹配。如果是不规则饼干，请使用[自定义形状准备工作流](#自定义形状准备工作流)。
+'''
+translate = '''
+In `Shape`, select `Square` or `Round` to match the outside of the item. For an irregular cookie, use the [Custom shape preparation workflow](#custom-shape-preparation-workflow).
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-2b406d42fd32f546"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1df3b26ab5e7dd25-2b406d42fd32f546-fc8768e164c6a523}}
+'''
+translate = '''
+3. {{1df3b26ab5e7dd25-2b406d42fd32f546-fc8768e164c6a523}}
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-2b406d42fd32f546-fc8768e164c6a523"
+type = "paragraph"
+origin = '''
+在 `网格` 中选择列数和行数。第一次打印建议保留 `1 x 1`。批量打印时可增加行数或列数，并选择 `预览网格` 检查间距和物品最大尺寸。
+'''
+translate = '''
+In `Grid`, choose the number of columns and rows. Leave the grid at `1 x 1` for a first print. For a batch, increase the rows or columns and select `Preview grid` to check the spacing and maximum item size.
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-79276ef719804905"
+type = "listItem"
+composite = true
+origin = '''
+4. {{1df3b26ab5e7dd25-79276ef719804905-e1d1b61690a55798}}
+'''
+translate = '''
+4. {{1df3b26ab5e7dd25-79276ef719804905-e1d1b61690a55798}}
+'''
+
+[[block]]
+key = "1df3b26ab5e7dd25-79276ef719804905-e1d1b61690a55798"
+type = "paragraph"
+origin = '''
+在 `尺寸` 中输入物品完整的宽度，长度和最高点。即使图稿只覆盖较小区域，也应测量整个物品，这样更容易将物品放进打印出的标记内。如果可打印区域需要避开物品外边缘，请使用 `内缩边框`。
+'''
+translate = '''
+In `Dimensions`, enter the item's full width, length, and highest point. Measuring the full item makes it easier to place within the printed marker, even when the artwork covers only a smaller area. Use `Inset Border` if the printable area should remain inside the outside edge.
 '''
 
 [[block]]
@@ -909,16 +1430,26 @@ composite = true
 origin = '''
 :::warning[测量最高点]
 
-高度不正确可能导致打印头拖过物品。如果表面不平整，请在测量高度上增加 1 mm。
+{{acc8559ced07d8dd-69b64d0de61397e3}}
 
 :::
 '''
 translate = '''
 :::warning[Measure the highest point]
 
-An incorrect height can cause the printhead to drag across the item. Add 1 mm to the measured height when the surface is uneven.
+{{acc8559ced07d8dd-69b64d0de61397e3}}
 
 :::
+'''
+
+[[block]]
+key = "acc8559ced07d8dd-69b64d0de61397e3"
+type = "paragraph"
+origin = '''
+高度不正确可能导致打印头拖过物品。如果表面不平整，请在测量高度上增加 1 mm。
+'''
+translate = '''
+An incorrect height can cause the printhead to drag across the item. Add 1 mm to the measured height when the surface is uneven.
 '''
 
 [[block]]
@@ -926,16 +1457,59 @@ key = "53b79eb7513cc267"
 type = "list"
 composite = true
 origin = '''
-5. 在 `图稿` 中点击预览区域或 `更换图片`，选择要打印的图片。拖动图片进行定位，并使用滑块或双指手势调整缩放。红色轮廓表示测量后的物品外形，蓝色内缩线表示可选的内缩边框。
-6. 需要无障碍查看图稿时选择 `隐藏标记`，需要恢复参考线时选择 `显示标记`。`重新居中` 只会清除图片移动量，并保留当前缩放。`全部重置` 会让图片回到中心和 100% 缩放；不会更改形状，网格或尺寸。
+{{53b79eb7513cc267-327f77c9c79b4df8}}
+{{53b79eb7513cc267-3f65ba375aebd561}}
 '''
 translate = '''
-5. In `Artwork`, select the preview or `Change image` and choose the image to print. Drag the image to position it and use the slider or a pinch gesture to change its scale. The red outline represents the measured item, and the blue inset guide represents the optional inset border.
-6. Select `Hide marker` when you want an unobstructed artwork preview and `Show marker` to restore the guides. `Recenter` removes only the artwork's movement and keeps its scale. `Reset All` returns the artwork to the centre at 100% scale; it does not change the selected shape, grid, or dimensions.
+{{53b79eb7513cc267-327f77c9c79b4df8}}
+{{53b79eb7513cc267-3f65ba375aebd561}}
+'''
+
+[[block]]
+key = "53b79eb7513cc267-327f77c9c79b4df8"
+type = "listItem"
+composite = true
+origin = '''
+5. {{53b79eb7513cc267-327f77c9c79b4df8-bfc94ba7bbbab023}}
+'''
+translate = '''
+5. {{53b79eb7513cc267-327f77c9c79b4df8-bfc94ba7bbbab023}}
+'''
+
+[[block]]
+key = "53b79eb7513cc267-327f77c9c79b4df8-bfc94ba7bbbab023"
+type = "paragraph"
+origin = '''
+在 `图稿` 中点击预览区域或 `更换图片`，选择要打印的图片。拖动图片进行定位，并使用滑块或双指手势调整缩放。红色轮廓表示测量后的物品外形，蓝色内缩线表示可选的内缩边框。
+'''
+translate = '''
+In `Artwork`, select the preview or `Change image` and choose the image to print. Drag the image to position it and use the slider or a pinch gesture to change its scale. The red outline represents the measured item, and the blue inset guide represents the optional inset border.
+'''
+
+[[block]]
+key = "53b79eb7513cc267-3f65ba375aebd561"
+type = "listItem"
+composite = true
+origin = '''
+6. {{53b79eb7513cc267-3f65ba375aebd561-b542293815d2634a}}
+'''
+translate = '''
+6. {{53b79eb7513cc267-3f65ba375aebd561-b542293815d2634a}}
+'''
+
+[[block]]
+key = "53b79eb7513cc267-3f65ba375aebd561-b542293815d2634a"
+type = "paragraph"
+origin = '''
+需要无障碍查看图稿时选择 `隐藏标记`，需要恢复参考线时选择 `显示标记`。`重新居中` 只会清除图片移动量，并保留当前缩放。`全部重置` 会让图片回到中心和 100% 缩放；不会更改形状，网格或尺寸。
+'''
+translate = '''
+Select `Hide marker` when you want an unobstructed artwork preview and `Show marker` to restore the guides. `Recenter` removes only the artwork's movement and keeps its scale. `Reset All` returns the artwork to the centre at 100% scale; it does not change the selected shape, grid, or dimensions.
 '''
 
 [[block]]
 key = "14ecb1cf54545bbc"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/print-workflow-a-to-e.webp').default} width="70%"/>
 '''
@@ -948,24 +1522,162 @@ key = "941fbc050f60969d"
 type = "list"
 composite = true
 origin = '''
-7. 在 `发送` 中选择适合当前任务的打印选项：
-    - `草稿模式` 会准备速度更快的预览质量打印。
-    - 只有受支持的打印机才会显示 `高墨量模式`。它会喷涂更多食用墨水，可用于普通打印颜色过浅的情况。
-    - `设为收藏` 会用你提供的名称保留该打印任务，避免被下一次发送的打印任务替换。请输入 3 到 18 个受支持的字符。只要继续使用相同的 SD 卡，收藏任务就会保持可用。
-8. 需要放置参考时，选择 `将标记文件发送到机器`。标记会直接打印到食品安全表面上，显示每件物品的放置位置。
-9. 选择 `将图像文件发送到机器` 以发送全彩图稿。如果已经有可靠的物品定位方式，可以不发送标记文件。
+{{941fbc050f60969d-b219fe8a5291754b}}
+{{941fbc050f60969d-a76003dd81c04d3d}}
+{{941fbc050f60969d-43e908d26ea1b856}}
 '''
 translate = '''
-7. In `Send`, choose the print options that suit the job:
-    - `Draft Mode` prepares a quicker preview-quality print.
-    - `High Ink Intensity` is shown only on supported printers. It lays down more edible ink and can help when an ordinary print is too pale.
-    - `Make favorite` keeps the print under a name you choose instead of allowing the next sent print to replace it. Enter a supported name containing 3 to 18 characters. The favorite remains available while the same SD cards remain installed.
-8. Send the marker file when you need a placement guide. It prints directly onto the food-safe sheet and shows where each item belongs.
-9. Send the image file for the full-colour artwork. If you already have a reliable way to place the item, the marker file is optional.
+{{941fbc050f60969d-b219fe8a5291754b}}
+{{941fbc050f60969d-a76003dd81c04d3d}}
+{{941fbc050f60969d-43e908d26ea1b856}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b"
+type = "listItem"
+composite = true
+origin = '''
+7. {{941fbc050f60969d-b219fe8a5291754b-0bba1cb2707d1731}}
+    {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c}}
+'''
+translate = '''
+7. {{941fbc050f60969d-b219fe8a5291754b-0bba1cb2707d1731}}
+    {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-0bba1cb2707d1731"
+type = "paragraph"
+origin = '''
+在 `发送` 中选择适合当前任务的打印选项：
+'''
+translate = '''
+In `Send`, choose the print options that suit the job:
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c"
+type = "list"
+composite = true
+origin = '''
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e}}
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724}}
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe}}
+'''
+translate = '''
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e}}
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724}}
+{{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e"
+type = "listItem"
+composite = true
+origin = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e-38334b6b9e4a07e0}}
+'''
+translate = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e-38334b6b9e4a07e0}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-a2ead55ecbb4970e-38334b6b9e4a07e0"
+type = "paragraph"
+origin = '''
+`草稿模式` 会准备速度更快的预览质量打印。
+'''
+translate = '''
+`Draft Mode` prepares a quicker preview-quality print.
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724"
+type = "listItem"
+composite = true
+origin = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724-2a8a24175c81693d}}
+'''
+translate = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724-2a8a24175c81693d}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-2c89c54f0c466724-2a8a24175c81693d"
+type = "paragraph"
+origin = '''
+只有受支持的打印机才会显示 `高墨量模式`。它会喷涂更多食用墨水，可用于普通打印颜色过浅的情况。
+'''
+translate = '''
+`High Ink Intensity` is shown only on supported printers. It lays down more edible ink and can help when an ordinary print is too pale.
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe"
+type = "listItem"
+composite = true
+origin = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe-f017a7ced01a0434}}
+'''
+translate = '''
+- {{941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe-f017a7ced01a0434}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-b219fe8a5291754b-fe6751fbd3a0983c-b431ce45c2fb78fe-f017a7ced01a0434"
+type = "paragraph"
+origin = '''
+`设为收藏` 会用你提供的名称保留该打印任务，避免被下一次发送的打印任务替换。请输入 3 到 18 个受支持的字符。只要继续使用相同的 SD 卡，收藏任务就会保持可用。
+'''
+translate = '''
+`Make favorite` keeps the print under a name you choose instead of allowing the next sent print to replace it. Enter a supported name containing 3 to 18 characters. The favorite remains available while the same SD cards remain installed.
+'''
+
+[[block]]
+key = "941fbc050f60969d-a76003dd81c04d3d"
+type = "listItem"
+composite = true
+origin = '''
+8. {{941fbc050f60969d-a76003dd81c04d3d-0391b9c08be32910}}
+'''
+translate = '''
+8. {{941fbc050f60969d-a76003dd81c04d3d-0391b9c08be32910}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-a76003dd81c04d3d-0391b9c08be32910"
+type = "paragraph"
+origin = '''
+需要放置参考时，选择 `将标记文件发送到机器`。标记会直接打印到食品安全表面上，显示每件物品的放置位置。
+'''
+translate = '''
+Send the marker file when you need a placement guide. It prints directly onto the food-safe sheet and shows where each item belongs.
+'''
+
+[[block]]
+key = "941fbc050f60969d-43e908d26ea1b856"
+type = "listItem"
+composite = true
+origin = '''
+9. {{941fbc050f60969d-43e908d26ea1b856-09bb5e0179d2c46c}}
+'''
+translate = '''
+9. {{941fbc050f60969d-43e908d26ea1b856-09bb5e0179d2c46c}}
+'''
+
+[[block]]
+key = "941fbc050f60969d-43e908d26ea1b856-09bb5e0179d2c46c"
+type = "paragraph"
+origin = '''
+选择 `将图像文件发送到机器` 以发送全彩图稿。如果已经有可靠的物品定位方式，可以不发送标记文件。
+'''
+translate = '''
+Send the image file for the full-colour artwork. If you already have a reliable way to place the item, the marker file is optional.
 '''
 
 [[block]]
 key = "9225f029ad10802a"
+type = "paragraph"
 origin = '''
 设置尚未完成时，发送操作仍会显示，但外观会变淡。选择被阻止的操作后，页面会短暂显示具体缺少的项目。选择其中任一原因即可返回需要补充的图稿或尺寸。只有图稿，宽度和长度全部有效后，Panda Treat 才会准备文件。
 '''
@@ -975,6 +1687,7 @@ The actions remain visible while setup is incomplete, but they have a muted appe
 
 [[block]]
 key = "92ffd037a499399d"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/print-workflow-f-to-g.webp').default} width="70%"/>
 '''
@@ -984,6 +1697,7 @@ translate = '''
 
 [[block]]
 key = "21ca41c086d325a1"
+type = "paragraph"
 origin = '''
 确认任一发送操作后，请保持页面打开，等待 Panda Treat 完成文件准备和上传。
 '''
@@ -993,6 +1707,7 @@ After confirming either send action, keep the page open while Panda Treat prepar
 
 [[block]]
 key = "fff1bf3405216026"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/uploading-print.webp').default} width="35%"/>
 '''
@@ -1002,6 +1717,7 @@ translate = '''
 
 [[block]]
 key = "5e6f021ba1951e98"
+type = "heading"
 origin = '''
 ### 饮品流程
 '''
@@ -1011,6 +1727,7 @@ translate = '''
 
 [[block]]
 key = "b5d3f2b4b9eae0d0"
+type = "paragraph"
 origin = '''
 此流程用于将图稿打印到平滑，稳定的饮品表面，例如拿铁或啤酒泡沫。请在即将打印时再准备饮品，避免打印机设置期间泡沫塌陷。
 '''
@@ -1023,32 +1740,243 @@ key = "6ea9dacafcd7527c"
 type = "list"
 composite = true
 origin = '''
-1. 在首页选择 `饮品`。
-2. 在 `形状` 中选择 `圆形` 或 `方形`，使其与可用顶部表面匹配。
-3. 在 `网格` 中选择要放在打印表面上的饮品数量。建议先使用 `1 x 1`；批量打印前请选择 `预览网格`。
-4. 测量泡沫可用表面的完整宽度和长度。高度应从食品安全表面量到泡沫最高可打印位置，并包含杯子或玻璃杯本身。将这些数值输入 `尺寸`。
-5. 如果 Panda Treat 提示饮品高度较低，请重新测量。只有当输入值确实是从食品安全表面到泡沫表面的距离时才继续。
-6. 在 `图稿` 中点击预览区域或 `更换图片`，然后定位并缩放图片。重要细节应避开不平整，气泡较多或靠近杯沿的泡沫。
-7. 需要时，可按照饼干 / 蛋糕流程使用 `草稿模式`，受支持打印机显示的 `高墨量模式` 或 `设为收藏`。
-8. 在成型板上没有饮品时发送并打印标记文件。标记会显示杯子或玻璃杯的放置位置。
-9. 将饮品稳固放入标记内，不要移动食品安全表面。确认容器稳定，泡沫仍然平滑，并且任何部分都不会碰到移动的打印头。
-10. 发送图像文件，然后继续下方的[打印工作流](#打印工作流)。
+{{6ea9dacafcd7527c-b44c5ae004955a30}}
+{{6ea9dacafcd7527c-9806c92901030929}}
+{{6ea9dacafcd7527c-22c98f51bc455abb}}
+{{6ea9dacafcd7527c-1c5d26c69ccf230c}}
+{{6ea9dacafcd7527c-ea43f2822ca1be00}}
+{{6ea9dacafcd7527c-71367ef841ce2be8}}
+{{6ea9dacafcd7527c-dd2a2cb3d4d7c261}}
+{{6ea9dacafcd7527c-044343f1dded9f6f}}
+{{6ea9dacafcd7527c-b3946fc8e1b6232e}}
+{{6ea9dacafcd7527c-28975341d868723d}}
 '''
 translate = '''
-1. Select `Beverage` on the landing page.
-2. In `Shape`, select `Round` or `Square` to match the usable top surface.
-3. In `Grid`, choose how many drinks will be placed on the print surface. Start with `1 x 1`, and select `Preview grid` before attempting a batch.
-4. Measure the complete usable width and length of the foam surface. Measure the height from the food-safe sheet to the highest printable part of the foam, including the cup or glass. Enter these values in `Dimensions`.
-5. If Panda Treat warns that the beverage height is unusually low, measure it again. Continue only when the entered value really is the distance from the food-safe sheet to the foam surface.
-6. In `Artwork`, select the preview or `Change image`, then position and scale the image. Keep important detail away from foam that is uneven, bubbly, or close to the rim.
-7. Choose `Draft Mode`, conditional `High Ink Intensity`, or `Make favorite` in the same way as the Cookie/Cake flow when they suit the job.
-8. Send and print the marker file with no drink on the build plate. The marker shows where the cup or glass must stand.
-9. Place the drink securely inside the marker without moving the sheet. Make sure the container is stable, the foam is still smooth, and no part of it will contact the moving printhead.
-10. Send the image file, then continue with the [Printing workflow](#printing-workflow).
+{{6ea9dacafcd7527c-b44c5ae004955a30}}
+{{6ea9dacafcd7527c-9806c92901030929}}
+{{6ea9dacafcd7527c-22c98f51bc455abb}}
+{{6ea9dacafcd7527c-1c5d26c69ccf230c}}
+{{6ea9dacafcd7527c-ea43f2822ca1be00}}
+{{6ea9dacafcd7527c-71367ef841ce2be8}}
+{{6ea9dacafcd7527c-dd2a2cb3d4d7c261}}
+{{6ea9dacafcd7527c-044343f1dded9f6f}}
+{{6ea9dacafcd7527c-b3946fc8e1b6232e}}
+{{6ea9dacafcd7527c-28975341d868723d}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-b44c5ae004955a30"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6ea9dacafcd7527c-b44c5ae004955a30-9280065d1af5b717}}
+'''
+translate = '''
+1. {{6ea9dacafcd7527c-b44c5ae004955a30-9280065d1af5b717}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-b44c5ae004955a30-9280065d1af5b717"
+type = "paragraph"
+origin = '''
+在首页选择 `饮品`。
+'''
+translate = '''
+Select `Beverage` on the landing page.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-9806c92901030929"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6ea9dacafcd7527c-9806c92901030929-ea1282e77e42573e}}
+'''
+translate = '''
+2. {{6ea9dacafcd7527c-9806c92901030929-ea1282e77e42573e}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-9806c92901030929-ea1282e77e42573e"
+type = "paragraph"
+origin = '''
+在 `形状` 中选择 `圆形` 或 `方形`，使其与可用顶部表面匹配。
+'''
+translate = '''
+In `Shape`, select `Round` or `Square` to match the usable top surface.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-22c98f51bc455abb"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6ea9dacafcd7527c-22c98f51bc455abb-dada1b2272098dfc}}
+'''
+translate = '''
+3. {{6ea9dacafcd7527c-22c98f51bc455abb-dada1b2272098dfc}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-22c98f51bc455abb-dada1b2272098dfc"
+type = "paragraph"
+origin = '''
+在 `网格` 中选择要放在打印表面上的饮品数量。建议先使用 `1 x 1`；批量打印前请选择 `预览网格`。
+'''
+translate = '''
+In `Grid`, choose how many drinks will be placed on the print surface. Start with `1 x 1`, and select `Preview grid` before attempting a batch.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-1c5d26c69ccf230c"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6ea9dacafcd7527c-1c5d26c69ccf230c-b75f3cd5fde6867c}}
+'''
+translate = '''
+4. {{6ea9dacafcd7527c-1c5d26c69ccf230c-b75f3cd5fde6867c}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-1c5d26c69ccf230c-b75f3cd5fde6867c"
+type = "paragraph"
+origin = '''
+测量泡沫可用表面的完整宽度和长度。高度应从食品安全表面量到泡沫最高可打印位置，并包含杯子或玻璃杯本身。将这些数值输入 `尺寸`。
+'''
+translate = '''
+Measure the complete usable width and length of the foam surface. Measure the height from the food-safe sheet to the highest printable part of the foam, including the cup or glass. Enter these values in `Dimensions`.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-ea43f2822ca1be00"
+type = "listItem"
+composite = true
+origin = '''
+5. {{6ea9dacafcd7527c-ea43f2822ca1be00-5542275d678bcdf4}}
+'''
+translate = '''
+5. {{6ea9dacafcd7527c-ea43f2822ca1be00-5542275d678bcdf4}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-ea43f2822ca1be00-5542275d678bcdf4"
+type = "paragraph"
+origin = '''
+如果 Panda Treat 提示饮品高度较低，请重新测量。只有当输入值确实是从食品安全表面到泡沫表面的距离时才继续。
+'''
+translate = '''
+If Panda Treat warns that the beverage height is unusually low, measure it again. Continue only when the entered value really is the distance from the food-safe sheet to the foam surface.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-71367ef841ce2be8"
+type = "listItem"
+composite = true
+origin = '''
+6. {{6ea9dacafcd7527c-71367ef841ce2be8-fafece916910e7b1}}
+'''
+translate = '''
+6. {{6ea9dacafcd7527c-71367ef841ce2be8-fafece916910e7b1}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-71367ef841ce2be8-fafece916910e7b1"
+type = "paragraph"
+origin = '''
+在 `图稿` 中点击预览区域或 `更换图片`，然后定位并缩放图片。重要细节应避开不平整，气泡较多或靠近杯沿的泡沫。
+'''
+translate = '''
+In `Artwork`, select the preview or `Change image`, then position and scale the image. Keep important detail away from foam that is uneven, bubbly, or close to the rim.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-dd2a2cb3d4d7c261"
+type = "listItem"
+composite = true
+origin = '''
+7. {{6ea9dacafcd7527c-dd2a2cb3d4d7c261-f1fa7d4251ab680d}}
+'''
+translate = '''
+7. {{6ea9dacafcd7527c-dd2a2cb3d4d7c261-f1fa7d4251ab680d}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-dd2a2cb3d4d7c261-f1fa7d4251ab680d"
+type = "paragraph"
+origin = '''
+需要时，可按照饼干 / 蛋糕流程使用 `草稿模式`，受支持打印机显示的 `高墨量模式` 或 `设为收藏`。
+'''
+translate = '''
+Choose `Draft Mode`, conditional `High Ink Intensity`, or `Make favorite` in the same way as the Cookie/Cake flow when they suit the job.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-044343f1dded9f6f"
+type = "listItem"
+composite = true
+origin = '''
+8. {{6ea9dacafcd7527c-044343f1dded9f6f-27fe279c494789f8}}
+'''
+translate = '''
+8. {{6ea9dacafcd7527c-044343f1dded9f6f-27fe279c494789f8}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-044343f1dded9f6f-27fe279c494789f8"
+type = "paragraph"
+origin = '''
+在成型板上没有饮品时发送并打印标记文件。标记会显示杯子或玻璃杯的放置位置。
+'''
+translate = '''
+Send and print the marker file with no drink on the build plate. The marker shows where the cup or glass must stand.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-b3946fc8e1b6232e"
+type = "listItem"
+composite = true
+origin = '''
+9. {{6ea9dacafcd7527c-b3946fc8e1b6232e-989e6edb565be1ee}}
+'''
+translate = '''
+9. {{6ea9dacafcd7527c-b3946fc8e1b6232e-989e6edb565be1ee}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-b3946fc8e1b6232e-989e6edb565be1ee"
+type = "paragraph"
+origin = '''
+将饮品稳固放入标记内，不要移动食品安全表面。确认容器稳定，泡沫仍然平滑，并且任何部分都不会碰到移动的打印头。
+'''
+translate = '''
+Place the drink securely inside the marker without moving the sheet. Make sure the container is stable, the foam is still smooth, and no part of it will contact the moving printhead.
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-28975341d868723d"
+type = "listItem"
+composite = true
+origin = '''
+10. {{6ea9dacafcd7527c-28975341d868723d-f8c0651ac12708c5}}
+'''
+translate = '''
+10. {{6ea9dacafcd7527c-28975341d868723d-f8c0651ac12708c5}}
+'''
+
+[[block]]
+key = "6ea9dacafcd7527c-28975341d868723d-f8c0651ac12708c5"
+type = "paragraph"
+origin = '''
+发送图像文件，然后继续下方的[打印工作流](#打印工作流)。
+'''
+translate = '''
+Send the image file, then continue with the [Printing workflow](#printing-workflow).
 '''
 
 [[block]]
 key = "2e9d38df47b1f1d4"
+type = "heading"
 origin = '''
 ### 自定义形状准备工作流
 '''
@@ -1058,6 +1986,7 @@ translate = '''
 
 [[block]]
 key = "bd5819ee3ffc42ff"
+type = "paragraph"
 origin = '''
 当饼干外形不是简单的圆形或方形时，请使用此工作流。你可以让 Panda Treat 从图片中识别外轮廓，也可以使用 Cookiecad 创建更复杂的模具。
 '''
@@ -1067,6 +1996,7 @@ Use this workflow when the outside of a cookie is not a simple circle or square.
 
 [[block]]
 key = "0c7decae680cdc89"
+type = "paragraph"
 origin = '''
 无论选择哪种方式，都先完成以下操作：
 '''
@@ -1079,20 +2009,105 @@ key = "a312c1af1828fadf"
 type = "list"
 composite = true
 origin = '''
-1. 在打印机成型板范围内铺好食品安全的硅胶烘焙垫或烘焙纸。
-2. 确认操作设备与 Panda Treat 位于同一 WiFi 网络，然后扫描 Panda Treat 显示屏上的 QR code，或打开之前保存的 Panda Treat 页面。
-3. 在首页选择 `饼干 / 蛋糕`，然后在 `形状` 步骤选择 `自定义`。
-4. 在弹出的窗口中选择 `Panda Treat 流程` 或 `Cookiecad 流程`。
+{{a312c1af1828fadf-e0e7ac0d73bcc8db}}
+{{a312c1af1828fadf-d7499dc11408c066}}
+{{a312c1af1828fadf-9f43499cde65d12d}}
+{{a312c1af1828fadf-5d08463ef395d0bb}}
 '''
 translate = '''
-1. Cover the area inside the printer build plate with a food-safe silicone baking sheet or parchment paper.
-2. Make sure your device is on the same WiFi network as the Panda Treat, then scan the QR code on the Panda Treat display or open the Panda Treat page that you saved earlier.
-3. Choose `Cookie / Cake` on the landing page, then choose `Custom` in the `Shape` step.
-4. Choose either `Panda Treat flow` or `Cookiecad flow` in the window that opens.
+{{a312c1af1828fadf-e0e7ac0d73bcc8db}}
+{{a312c1af1828fadf-d7499dc11408c066}}
+{{a312c1af1828fadf-9f43499cde65d12d}}
+{{a312c1af1828fadf-5d08463ef395d0bb}}
+'''
+
+[[block]]
+key = "a312c1af1828fadf-e0e7ac0d73bcc8db"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a312c1af1828fadf-e0e7ac0d73bcc8db-55cf4ade7093167b}}
+'''
+translate = '''
+1. {{a312c1af1828fadf-e0e7ac0d73bcc8db-55cf4ade7093167b}}
+'''
+
+[[block]]
+key = "a312c1af1828fadf-e0e7ac0d73bcc8db-55cf4ade7093167b"
+type = "paragraph"
+origin = '''
+在打印机成型板范围内铺好食品安全的硅胶烘焙垫或烘焙纸。
+'''
+translate = '''
+Cover the area inside the printer build plate with a food-safe silicone baking sheet or parchment paper.
+'''
+
+[[block]]
+key = "a312c1af1828fadf-d7499dc11408c066"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a312c1af1828fadf-d7499dc11408c066-e1f0ee7bd108d7a3}}
+'''
+translate = '''
+2. {{a312c1af1828fadf-d7499dc11408c066-e1f0ee7bd108d7a3}}
+'''
+
+[[block]]
+key = "a312c1af1828fadf-d7499dc11408c066-e1f0ee7bd108d7a3"
+type = "paragraph"
+origin = '''
+确认操作设备与 Panda Treat 位于同一 WiFi 网络，然后扫描 Panda Treat 显示屏上的 QR code，或打开之前保存的 Panda Treat 页面。
+'''
+translate = '''
+Make sure your device is on the same WiFi network as the Panda Treat, then scan the QR code on the Panda Treat display or open the Panda Treat page that you saved earlier.
+'''
+
+[[block]]
+key = "a312c1af1828fadf-9f43499cde65d12d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a312c1af1828fadf-9f43499cde65d12d-5306f2921f98da09}}
+'''
+translate = '''
+3. {{a312c1af1828fadf-9f43499cde65d12d-5306f2921f98da09}}
+'''
+
+[[block]]
+key = "a312c1af1828fadf-9f43499cde65d12d-5306f2921f98da09"
+type = "paragraph"
+origin = '''
+在首页选择 `饼干 / 蛋糕`，然后在 `形状` 步骤选择 `自定义`。
+'''
+translate = '''
+Choose `Cookie / Cake` on the landing page, then choose `Custom` in the `Shape` step.
+'''
+
+[[block]]
+key = "a312c1af1828fadf-5d08463ef395d0bb"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a312c1af1828fadf-5d08463ef395d0bb-1e5a61ae7fd850d9}}
+'''
+translate = '''
+4. {{a312c1af1828fadf-5d08463ef395d0bb-1e5a61ae7fd850d9}}
+'''
+
+[[block]]
+key = "a312c1af1828fadf-5d08463ef395d0bb-1e5a61ae7fd850d9"
+type = "paragraph"
+origin = '''
+在弹出的窗口中选择 `Panda Treat 流程` 或 `Cookiecad 流程`。
+'''
+translate = '''
+Choose either `Panda Treat flow` or `Cookiecad flow` in the window that opens.
 '''
 
 [[block]]
 key = "af01ea72d6cb1034"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/panda-treat-custom-workflow-chooser.webp').default} width="70%"/>
 '''
@@ -1102,6 +2117,7 @@ translate = '''
 
 [[block]]
 key = "0a34707b3b41cae5"
+type = "heading"
 origin = '''
 #### Panda Treat 流程
 '''
@@ -1111,6 +2127,7 @@ translate = '''
 
 [[block]]
 key = "19dd2e191dc58a8c"
+type = "paragraph"
 origin = '''
 如果图片中的物体具有清晰，连续的外轮廓，并且背景简单，请使用此流程。Panda Treat 会从图片中找到主要物体，并让饼干模具，放置标记和最终打印图案保持匹配。
 '''
@@ -1123,20 +2140,105 @@ key = "b15e8d4dcfa7e3db"
 type = "list"
 composite = true
 origin = '''
-1. 选择 `Panda Treat 流程`。
-2. 在 `网格` 步骤选择一次要打印的饼干数量。第一次使用时，建议保留 `1 x 1`。如果要一次打印多块饼干，请增加行数或列数，然后选择 `预览网格` 检查布局。如果 Panda Treat 显示较小的最大值，请使用它允许的值。
-3. 点击图稿预览区域或 `更换图片`，选择要印在饼干上的图片。效果最好的是背景颜色均匀，只包含一个主要物体且完整外边缘清晰可见的图片。尽量避免杂乱背景和明显阴影。
-4. 等待 Panda Treat 处理图片。红色线条应沿着物体完整的外边缘，既不能包住不需要的背景，也不能切进物体本身。请逐步调节 `背景灵敏度`，使用能够去除多余背景，同时保留完整物体的最低数值。可以选择 `隐藏标记` 暂时隐藏红线检查图稿，再选择 `显示标记` 恢复红线。
+{{b15e8d4dcfa7e3db-c2317ca1529429aa}}
+{{b15e8d4dcfa7e3db-234138c403181d87}}
+{{b15e8d4dcfa7e3db-4b61e06b3d6ecd9b}}
+{{b15e8d4dcfa7e3db-35bcb212f7e09245}}
 '''
 translate = '''
-1. Choose `Panda Treat flow`.
-2. In the `Grid` step, choose how many cookies you want to print at once. Leave this at `1 x 1` for your first attempt. For a batch, increase the rows or columns and select `Preview grid` to check the layout. If Panda Treat shows a smaller maximum, use the value it allows.
-3. Select the artwork preview or `Change image`, then choose the image that you want to print on the cookie. An image works best when it has an even, plain background, one main object, and a complete outside edge that is easy to see. Avoid busy backgrounds and strong shadows where possible.
-4. Wait while Panda Treat prepares the image. The red line should follow the complete outside edge of the object without surrounding unwanted background or cutting into the object itself. Adjust `Background Sensitivity` gradually. Use the lowest value that removes the unwanted background while preserving the complete object. You can select `Hide marker` to check the artwork without the red line and `Show marker` to bring it back.
+{{b15e8d4dcfa7e3db-c2317ca1529429aa}}
+{{b15e8d4dcfa7e3db-234138c403181d87}}
+{{b15e8d4dcfa7e3db-4b61e06b3d6ecd9b}}
+{{b15e8d4dcfa7e3db-35bcb212f7e09245}}
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-c2317ca1529429aa"
+type = "listItem"
+composite = true
+origin = '''
+1. {{b15e8d4dcfa7e3db-c2317ca1529429aa-4e18d35c95e8cee2}}
+'''
+translate = '''
+1. {{b15e8d4dcfa7e3db-c2317ca1529429aa-4e18d35c95e8cee2}}
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-c2317ca1529429aa-4e18d35c95e8cee2"
+type = "paragraph"
+origin = '''
+选择 `Panda Treat 流程`。
+'''
+translate = '''
+Choose `Panda Treat flow`.
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-234138c403181d87"
+type = "listItem"
+composite = true
+origin = '''
+2. {{b15e8d4dcfa7e3db-234138c403181d87-13fa1ad797e0ef1d}}
+'''
+translate = '''
+2. {{b15e8d4dcfa7e3db-234138c403181d87-13fa1ad797e0ef1d}}
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-234138c403181d87-13fa1ad797e0ef1d"
+type = "paragraph"
+origin = '''
+在 `网格` 步骤选择一次要打印的饼干数量。第一次使用时，建议保留 `1 x 1`。如果要一次打印多块饼干，请增加行数或列数，然后选择 `预览网格` 检查布局。如果 Panda Treat 显示较小的最大值，请使用它允许的值。
+'''
+translate = '''
+In the `Grid` step, choose how many cookies you want to print at once. Leave this at `1 x 1` for your first attempt. For a batch, increase the rows or columns and select `Preview grid` to check the layout. If Panda Treat shows a smaller maximum, use the value it allows.
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-4b61e06b3d6ecd9b"
+type = "listItem"
+composite = true
+origin = '''
+3. {{b15e8d4dcfa7e3db-4b61e06b3d6ecd9b-89d1effc0b84c5ff}}
+'''
+translate = '''
+3. {{b15e8d4dcfa7e3db-4b61e06b3d6ecd9b-89d1effc0b84c5ff}}
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-4b61e06b3d6ecd9b-89d1effc0b84c5ff"
+type = "paragraph"
+origin = '''
+点击图稿预览区域或 `更换图片`，选择要印在饼干上的图片。效果最好的是背景颜色均匀，只包含一个主要物体且完整外边缘清晰可见的图片。尽量避免杂乱背景和明显阴影。
+'''
+translate = '''
+Select the artwork preview or `Change image`, then choose the image that you want to print on the cookie. An image works best when it has an even, plain background, one main object, and a complete outside edge that is easy to see. Avoid busy backgrounds and strong shadows where possible.
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-35bcb212f7e09245"
+type = "listItem"
+composite = true
+origin = '''
+4. {{b15e8d4dcfa7e3db-35bcb212f7e09245-7e39a6004b5683ee}}
+'''
+translate = '''
+4. {{b15e8d4dcfa7e3db-35bcb212f7e09245-7e39a6004b5683ee}}
+'''
+
+[[block]]
+key = "b15e8d4dcfa7e3db-35bcb212f7e09245-7e39a6004b5683ee"
+type = "paragraph"
+origin = '''
+等待 Panda Treat 处理图片。红色线条应沿着物体完整的外边缘，既不能包住不需要的背景，也不能切进物体本身。请逐步调节 `背景灵敏度`，使用能够去除多余背景，同时保留完整物体的最低数值。可以选择 `隐藏标记` 暂时隐藏红线检查图稿，再选择 `显示标记` 恢复红线。
+'''
+translate = '''
+Wait while Panda Treat prepares the image. The red line should follow the complete outside edge of the object without surrounding unwanted background or cutting into the object itself. Adjust `Background Sensitivity` gradually. Use the lowest value that removes the unwanted background while preserving the complete object. You can select `Hide marker` to check the artwork without the red line and `Show marker` to bring it back.
 '''
 
 [[block]]
 key = "b6f794fc8ae95f67"
+type = "paragraph"
 origin = '''
 下面的橄榄球展示了为什么需要仔细调整。数值为 `17` 时，红线能完整，干净地沿着橄榄球外缘：
 '''
@@ -1146,6 +2248,7 @@ The football below shows why this adjustment matters. At `17`, the red line clea
 
 [[block]]
 key = "c2330a3e558bf36f"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-custom-background-sensitivity-17.webp').default}
@@ -1163,6 +2266,7 @@ translate = '''
 
 [[block]]
 key = "11147139b65e91b1"
+type = "paragraph"
 origin = '''
 背景灵敏度 17 保留了完整橄榄球，包括两端的浅色条纹。
 '''
@@ -1172,6 +2276,7 @@ Background Sensitivity 17 keeps the complete football, including both pale strip
 
 [[block]]
 key = "3e04afb5f99b4c77"
+type = "paragraph"
 origin = '''
 数值为 `48` 时，灵敏度对浅色区域过高。部分白色条纹和上方边缘被当成背景，因此红线切进了橄榄球：
 '''
@@ -1181,6 +2286,7 @@ At `48`, the setting is too sensitive to the pale colours. Parts of the white st
 
 [[block]]
 key = "30f0a95028769351"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-custom-background-sensitivity-48.webp').default}
@@ -1198,6 +2304,7 @@ translate = '''
 
 [[block]]
 key = "bf8cdded9b053ecc"
+type = "paragraph"
 origin = '''
 背景灵敏度 48 去掉了物体的一部分，不适合这张图片。
 '''
@@ -1207,6 +2314,7 @@ Background Sensitivity 48 removes part of the object and should not be used for 
 
 [[block]]
 key = "1c8db79af8b197f2"
+type = "paragraph"
 origin = '''
 如果较低数值仍然包住一些背景，请每次只把滑块向上移动一点。背景刚好消失时就应停止；如果红线开始切进物体，请把滑块调低。
 '''
@@ -1216,6 +2324,7 @@ If a low setting still surrounds some background, move the slider upward a littl
 
 [[block]]
 key = "0ee2db3c7a0f9952"
+type = "paragraph"
 origin = '''
 Panda Treat 自定义形状编辑器中的 `重新居中` 处于不可用状态，因为检测到的轮廓必须与图稿保持对齐。`全部重置` 只会将 `背景灵敏度` 恢复为默认值；不会清除图片，尺寸，网格或检测到的形状。
 '''
@@ -1228,18 +2337,82 @@ key = "406b956d672a39af"
 type = "list"
 composite = true
 origin = '''
-5. 在 `尺寸` 步骤输入计划制作的饼干宽度或长度。Panda Treat 会根据检测到的形状自动调整另一项尺寸，因此宽度和长度不能分别拉伸。自定义形状不使用内缩边框。
-6. 再次检查网格和尺寸。如果出现尺寸警告，请减少网格数量或缩小饼干，直到警告消失。
-7. 选择 `创建模具`。模具准备完成后，可以拖动 3D 预览来旋转，并使用滚轮缩放。确认外形正确，然后选择 `下载 STL`。STL 是供 3D 打印机使用的模具模型文件。无需手动镜像图片；下载的模具已经为翻转后压入面团的使用方式做好了方向处理。
+{{406b956d672a39af-5c0148a7e617694a}}
+{{406b956d672a39af-7800460d96c0cd63}}
+{{406b956d672a39af-153cb52308a994b0}}
 '''
 translate = '''
-5. In the `Dimensions` step, enter either the width or the length that you want for the finished cookie. Panda Treat changes the other measurement automatically to keep the detected shape in proportion. The width and length therefore cannot be stretched separately, and custom shapes do not use an inset border.
-6. Check the grid and dimensions again. If a size warning appears, use fewer grid positions or a smaller cookie until the warning clears.
-7. Select `Create cutter`. When the cutter is ready, drag the 3D preview to rotate it and use the scroll wheel to zoom. Check the shape, then select `Download STL`. An STL is the model file used by a 3D printer. Do not mirror the image yourself; the downloaded cutter is already prepared for being turned over and pressed into the dough.
+{{406b956d672a39af-5c0148a7e617694a}}
+{{406b956d672a39af-7800460d96c0cd63}}
+{{406b956d672a39af-153cb52308a994b0}}
+'''
+
+[[block]]
+key = "406b956d672a39af-5c0148a7e617694a"
+type = "listItem"
+composite = true
+origin = '''
+5. {{406b956d672a39af-5c0148a7e617694a-8d37d32c6b006ec8}}
+'''
+translate = '''
+5. {{406b956d672a39af-5c0148a7e617694a-8d37d32c6b006ec8}}
+'''
+
+[[block]]
+key = "406b956d672a39af-5c0148a7e617694a-8d37d32c6b006ec8"
+type = "paragraph"
+origin = '''
+在 `尺寸` 步骤输入计划制作的饼干宽度或长度。Panda Treat 会根据检测到的形状自动调整另一项尺寸，因此宽度和长度不能分别拉伸。自定义形状不使用内缩边框。
+'''
+translate = '''
+In the `Dimensions` step, enter either the width or the length that you want for the finished cookie. Panda Treat changes the other measurement automatically to keep the detected shape in proportion. The width and length therefore cannot be stretched separately, and custom shapes do not use an inset border.
+'''
+
+[[block]]
+key = "406b956d672a39af-7800460d96c0cd63"
+type = "listItem"
+composite = true
+origin = '''
+6. {{406b956d672a39af-7800460d96c0cd63-41b12a5689b83709}}
+'''
+translate = '''
+6. {{406b956d672a39af-7800460d96c0cd63-41b12a5689b83709}}
+'''
+
+[[block]]
+key = "406b956d672a39af-7800460d96c0cd63-41b12a5689b83709"
+type = "paragraph"
+origin = '''
+再次检查网格和尺寸。如果出现尺寸警告，请减少网格数量或缩小饼干，直到警告消失。
+'''
+translate = '''
+Check the grid and dimensions again. If a size warning appears, use fewer grid positions or a smaller cookie until the warning clears.
+'''
+
+[[block]]
+key = "406b956d672a39af-153cb52308a994b0"
+type = "listItem"
+composite = true
+origin = '''
+7. {{406b956d672a39af-153cb52308a994b0-abf68c19c94f18c3}}
+'''
+translate = '''
+7. {{406b956d672a39af-153cb52308a994b0-abf68c19c94f18c3}}
+'''
+
+[[block]]
+key = "406b956d672a39af-153cb52308a994b0-abf68c19c94f18c3"
+type = "paragraph"
+origin = '''
+选择 `创建模具`。模具准备完成后，可以拖动 3D 预览来旋转，并使用滚轮缩放。确认外形正确，然后选择 `下载 STL`。STL 是供 3D 打印机使用的模具模型文件。无需手动镜像图片；下载的模具已经为翻转后压入面团的使用方式做好了方向处理。
+'''
+translate = '''
+Select `Create cutter`. When the cutter is ready, drag the 3D preview to rotate it and use the scroll wheel to zoom. Check the shape, then select `Download STL`. An STL is the model file used by a 3D printer. Do not mirror the image yourself; the downloaded cutter is already prepared for being turned over and pressed into the dough.
 '''
 
 [[block]]
 key = "10c95a8f83f38659"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 无法制作模具，请尝试使用外轮廓更简单，背景更干净的图片。
 '''
@@ -1254,20 +2427,40 @@ composite = true
 origin = '''
 :::tip[此时可以暂停]
 
-下载 STL 后，你可以暂停 Panda Treat 流程，3D 打印模具，用它切出并烘烤饼干，等饼干准备好后再回来继续。
+{{9de45b0471787996-6cf59a86f0f26846}}
 
-请关闭模具预览，但保持当前 Panda Treat 标签页打开，不要刷新页面，也不要点击离开此页面。当前自定义设置不会保存为可重新打开的项目。如果浏览器刷新或关闭了该标签页，你需要使用相同图片和设置重新完成自定义形状步骤。建议同时记下尺寸和 `背景灵敏度`，或截一张图作为备份。
+{{9de45b0471787996-5cebde997440c9de}}
 
 :::
 '''
 translate = '''
 :::tip[You can pause here]
 
-After downloading the STL, you can pause the Panda Treat workflow, 3D print the cutter, use it to cut and bake the cookies, and return when the cookies are ready.
+{{9de45b0471787996-6cf59a86f0f26846}}
 
-Close the cutter preview, but keep this Panda Treat tab open. Do not refresh the page or navigate away from it. The current custom setup is not saved as a project that you can reopen. If the browser reloads or closes the tab, repeat the custom-shape steps with the same image and settings. As a backup, write down the dimensions and `Background Sensitivity`, or take a screenshot.
+{{9de45b0471787996-5cebde997440c9de}}
 
 :::
+'''
+
+[[block]]
+key = "9de45b0471787996-6cf59a86f0f26846"
+type = "paragraph"
+origin = '''
+下载 STL 后，你可以暂停 Panda Treat 流程，3D 打印模具，用它切出并烘烤饼干，等饼干准备好后再回来继续。
+'''
+translate = '''
+After downloading the STL, you can pause the Panda Treat workflow, 3D print the cutter, use it to cut and bake the cookies, and return when the cookies are ready.
+'''
+
+[[block]]
+key = "9de45b0471787996-5cebde997440c9de"
+type = "paragraph"
+origin = '''
+请关闭模具预览，但保持当前 Panda Treat 标签页打开，不要刷新页面，也不要点击离开此页面。当前自定义设置不会保存为可重新打开的项目。如果浏览器刷新或关闭了该标签页，你需要使用相同图片和设置重新完成自定义形状步骤。建议同时记下尺寸和 `背景灵敏度`，或截一张图作为备份。
+'''
+translate = '''
+Close the cutter preview, but keep this Panda Treat tab open. Do not refresh the page or navigate away from it. The current custom setup is not saved as a project that you can reopen. If the browser reloads or closes the tab, repeat the custom-shape steps with the same image and settings. As a backup, write down the dimensions and `Background Sensitivity`, or take a screenshot.
 '''
 
 [[block]]
@@ -1275,16 +2468,59 @@ key = "e77fb06aefde4a99"
 type = "list"
 composite = true
 origin = '''
-8. 饼干烘烤并冷却后，返回保持打开的 Panda Treat 页面。测量实际饼干最高点，并在 `点心高度` 中输入该高度。如果表面不平整，请在测量值上增加 1 mm。
-9. 最后检查红色轮廓，尺寸和网格预览，确保它们与已经烤好的饼干一致。
+{{e77fb06aefde4a99-4f9595933a9eeef8}}
+{{e77fb06aefde4a99-e41122610ba28ab3}}
 '''
 translate = '''
-8. After the cookies have baked and cooled, return to the Panda Treat page that you left open. Measure the highest point of an actual cookie and enter it as the `Treat height`. Add 1 mm if the surface is uneven.
-9. Check the red outline, dimensions, and grid preview one final time against the baked cookies.
+{{e77fb06aefde4a99-4f9595933a9eeef8}}
+{{e77fb06aefde4a99-e41122610ba28ab3}}
+'''
+
+[[block]]
+key = "e77fb06aefde4a99-4f9595933a9eeef8"
+type = "listItem"
+composite = true
+origin = '''
+8. {{e77fb06aefde4a99-4f9595933a9eeef8-fd03c85982b69942}}
+'''
+translate = '''
+8. {{e77fb06aefde4a99-4f9595933a9eeef8-fd03c85982b69942}}
+'''
+
+[[block]]
+key = "e77fb06aefde4a99-4f9595933a9eeef8-fd03c85982b69942"
+type = "paragraph"
+origin = '''
+饼干烘烤并冷却后，返回保持打开的 Panda Treat 页面。测量实际饼干最高点，并在 `点心高度` 中输入该高度。如果表面不平整，请在测量值上增加 1 mm。
+'''
+translate = '''
+After the cookies have baked and cooled, return to the Panda Treat page that you left open. Measure the highest point of an actual cookie and enter it as the `Treat height`. Add 1 mm if the surface is uneven.
+'''
+
+[[block]]
+key = "e77fb06aefde4a99-e41122610ba28ab3"
+type = "listItem"
+composite = true
+origin = '''
+9. {{e77fb06aefde4a99-e41122610ba28ab3-25d2da83eaac1277}}
+'''
+translate = '''
+9. {{e77fb06aefde4a99-e41122610ba28ab3-25d2da83eaac1277}}
+'''
+
+[[block]]
+key = "e77fb06aefde4a99-e41122610ba28ab3-25d2da83eaac1277"
+type = "paragraph"
+origin = '''
+最后检查红色轮廓，尺寸和网格预览，确保它们与已经烤好的饼干一致。
+'''
+translate = '''
+Check the red outline, dimensions, and grid preview one final time against the baked cookies.
 '''
 
 [[block]]
 key = "f11a3135971967c9"
+type = "heading"
 origin = '''
 #### Cookiecad 流程
 '''
@@ -1294,6 +2530,7 @@ translate = '''
 
 [[block]]
 key = "cf2aa6f5fbd15a41"
+type = "paragraph"
 origin = '''
 如果需要的模具比 Panda Treat 能从简单图片中识别的外形更复杂，请使用此流程。你需要互联网连接和 Cookiecad 帐户。Cookiecad 设计器会在 Panda Treat 页面内打开。
 '''
@@ -1306,28 +2543,197 @@ key = "91efc2155bb6b7cd"
 type = "list"
 composite = true
 origin = '''
-1. 选择 `Cookiecad 流程`，并在 Cookiecad 提示时登录或创建帐户。
-2. 在 Cookiecad 中选择一个现有形状，或上传自己的图片。使用图片时，请尽量选择主要形状清晰，外边缘完整的图案；过小的细节可能很难 3D 打印，也可能无法在面团上清楚成形。
-3. 设置成品模具的实际尺寸。Cookiecad 返回的宽度和长度将成为 Panda Treat 中使用的饼干尺寸，因此应在继续前确认大小正确。
-4. 检查外轮廓和任何需要切出的内部孔洞。Panda Treat 稍后会将彩色图稿印到饼干上，因此一般应让饼干顶部保持平整，除非你特意希望模具压出内部细节。
-5. 旋转 Cookiecad 的 3D 预览，从各个角度检查模具。确认切割边缘连续，重要部分相互连接，并避免过细或孤立的细节。如果内部部分需要支撑，可以使用 Cookiecad 的 center bar 功能连接它们。
-6. 对设计满意后，按照 Cookiecad 屏幕上的提示为 Panda Treat 准备并返回设计。
-7. 等待设计返回 Panda Treat。Panda Treat 会接收相互匹配的图稿，外轮廓，宽度，长度和模具文件。如果出现错误，请按屏幕提示在 Cookiecad 中调整设计，然后重新导出。过小或超出打印机可打印范围的设计不会被接受。
-8. 当 Panda Treat 显示 `Cookiecad 模具已就绪` 时，返回的图稿，外轮廓，宽度和长度会锁定在一起。选择 `下载 STL` 保存模具文件。
+{{91efc2155bb6b7cd-bae3925dc082b790}}
+{{91efc2155bb6b7cd-d144498b789aa8c8}}
+{{91efc2155bb6b7cd-a64512632c9503dc}}
+{{91efc2155bb6b7cd-6dfa19f8a6d0cf7a}}
+{{91efc2155bb6b7cd-a6eb7ac153e301d8}}
+{{91efc2155bb6b7cd-8a2604231a083b84}}
+{{91efc2155bb6b7cd-0b8a72fce8c58cbd}}
+{{91efc2155bb6b7cd-52f26b637df60342}}
 '''
 translate = '''
-1. Choose `Cookiecad flow`, then sign in or create an account if Cookiecad asks you to.
-2. In Cookiecad, choose an existing shape or upload your own image. For an uploaded image, use a design with a clear main shape and a complete outside edge. Very small details may be difficult to 3D print or may not show clearly in the dough.
-3. Set the real-world size of the finished cutter. The width and length returned by Cookiecad become the cookie dimensions used by Panda Treat, so check the size before continuing.
-4. Check the outside edge and any inner holes that need to be cut out. Panda Treat will add the full-colour artwork later, so it is usually best to keep the top of the cookie smooth unless you deliberately want the cutter to press inner details into it.
-5. Rotate Cookiecad's 3D preview and inspect the cutter from several angles. Make sure the cutting edge is continuous, important parts are connected, and details are not too thin or isolated. If an inner part needs support, Cookiecad's center bar option can connect it.
-6. When you are happy with the design, follow Cookiecad's on-screen prompt to prepare and return it to Panda Treat.
-7. Wait for the design to return to Panda Treat. Panda Treat receives matching artwork, outline, width, length, and cutter file. If an error appears, follow the message, adjust the design in Cookiecad, and export it again. A design that is too small or too large for the printer's printable area will not be accepted.
-8. When Panda Treat shows `Cookiecad cutter ready`, the returned artwork, outline, width, and length are locked together. Select `Download STL` to save the cutter file.
+{{91efc2155bb6b7cd-bae3925dc082b790}}
+{{91efc2155bb6b7cd-d144498b789aa8c8}}
+{{91efc2155bb6b7cd-a64512632c9503dc}}
+{{91efc2155bb6b7cd-6dfa19f8a6d0cf7a}}
+{{91efc2155bb6b7cd-a6eb7ac153e301d8}}
+{{91efc2155bb6b7cd-8a2604231a083b84}}
+{{91efc2155bb6b7cd-0b8a72fce8c58cbd}}
+{{91efc2155bb6b7cd-52f26b637df60342}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-bae3925dc082b790"
+type = "listItem"
+composite = true
+origin = '''
+1. {{91efc2155bb6b7cd-bae3925dc082b790-cc8bada1473ba8b9}}
+'''
+translate = '''
+1. {{91efc2155bb6b7cd-bae3925dc082b790-cc8bada1473ba8b9}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-bae3925dc082b790-cc8bada1473ba8b9"
+type = "paragraph"
+origin = '''
+选择 `Cookiecad 流程`，并在 Cookiecad 提示时登录或创建帐户。
+'''
+translate = '''
+Choose `Cookiecad flow`, then sign in or create an account if Cookiecad asks you to.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-d144498b789aa8c8"
+type = "listItem"
+composite = true
+origin = '''
+2. {{91efc2155bb6b7cd-d144498b789aa8c8-c988dc23e1571d93}}
+'''
+translate = '''
+2. {{91efc2155bb6b7cd-d144498b789aa8c8-c988dc23e1571d93}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-d144498b789aa8c8-c988dc23e1571d93"
+type = "paragraph"
+origin = '''
+在 Cookiecad 中选择一个现有形状，或上传自己的图片。使用图片时，请尽量选择主要形状清晰，外边缘完整的图案；过小的细节可能很难 3D 打印，也可能无法在面团上清楚成形。
+'''
+translate = '''
+In Cookiecad, choose an existing shape or upload your own image. For an uploaded image, use a design with a clear main shape and a complete outside edge. Very small details may be difficult to 3D print or may not show clearly in the dough.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-a64512632c9503dc"
+type = "listItem"
+composite = true
+origin = '''
+3. {{91efc2155bb6b7cd-a64512632c9503dc-7d02357326a9e9ab}}
+'''
+translate = '''
+3. {{91efc2155bb6b7cd-a64512632c9503dc-7d02357326a9e9ab}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-a64512632c9503dc-7d02357326a9e9ab"
+type = "paragraph"
+origin = '''
+设置成品模具的实际尺寸。Cookiecad 返回的宽度和长度将成为 Panda Treat 中使用的饼干尺寸，因此应在继续前确认大小正确。
+'''
+translate = '''
+Set the real-world size of the finished cutter. The width and length returned by Cookiecad become the cookie dimensions used by Panda Treat, so check the size before continuing.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-6dfa19f8a6d0cf7a"
+type = "listItem"
+composite = true
+origin = '''
+4. {{91efc2155bb6b7cd-6dfa19f8a6d0cf7a-0d8e73582c0f37e2}}
+'''
+translate = '''
+4. {{91efc2155bb6b7cd-6dfa19f8a6d0cf7a-0d8e73582c0f37e2}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-6dfa19f8a6d0cf7a-0d8e73582c0f37e2"
+type = "paragraph"
+origin = '''
+检查外轮廓和任何需要切出的内部孔洞。Panda Treat 稍后会将彩色图稿印到饼干上，因此一般应让饼干顶部保持平整，除非你特意希望模具压出内部细节。
+'''
+translate = '''
+Check the outside edge and any inner holes that need to be cut out. Panda Treat will add the full-colour artwork later, so it is usually best to keep the top of the cookie smooth unless you deliberately want the cutter to press inner details into it.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-a6eb7ac153e301d8"
+type = "listItem"
+composite = true
+origin = '''
+5. {{91efc2155bb6b7cd-a6eb7ac153e301d8-be125bbcf9548fb8}}
+'''
+translate = '''
+5. {{91efc2155bb6b7cd-a6eb7ac153e301d8-be125bbcf9548fb8}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-a6eb7ac153e301d8-be125bbcf9548fb8"
+type = "paragraph"
+origin = '''
+旋转 Cookiecad 的 3D 预览，从各个角度检查模具。确认切割边缘连续，重要部分相互连接，并避免过细或孤立的细节。如果内部部分需要支撑，可以使用 Cookiecad 的 center bar 功能连接它们。
+'''
+translate = '''
+Rotate Cookiecad's 3D preview and inspect the cutter from several angles. Make sure the cutting edge is continuous, important parts are connected, and details are not too thin or isolated. If an inner part needs support, Cookiecad's center bar option can connect it.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-8a2604231a083b84"
+type = "listItem"
+composite = true
+origin = '''
+6. {{91efc2155bb6b7cd-8a2604231a083b84-150ab69aa8280f79}}
+'''
+translate = '''
+6. {{91efc2155bb6b7cd-8a2604231a083b84-150ab69aa8280f79}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-8a2604231a083b84-150ab69aa8280f79"
+type = "paragraph"
+origin = '''
+对设计满意后，按照 Cookiecad 屏幕上的提示为 Panda Treat 准备并返回设计。
+'''
+translate = '''
+When you are happy with the design, follow Cookiecad's on-screen prompt to prepare and return it to Panda Treat.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-0b8a72fce8c58cbd"
+type = "listItem"
+composite = true
+origin = '''
+7. {{91efc2155bb6b7cd-0b8a72fce8c58cbd-56ac880791071913}}
+'''
+translate = '''
+7. {{91efc2155bb6b7cd-0b8a72fce8c58cbd-56ac880791071913}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-0b8a72fce8c58cbd-56ac880791071913"
+type = "paragraph"
+origin = '''
+等待设计返回 Panda Treat。Panda Treat 会接收相互匹配的图稿，外轮廓，宽度，长度和模具文件。如果出现错误，请按屏幕提示在 Cookiecad 中调整设计，然后重新导出。过小或超出打印机可打印范围的设计不会被接受。
+'''
+translate = '''
+Wait for the design to return to Panda Treat. Panda Treat receives matching artwork, outline, width, length, and cutter file. If an error appears, follow the message, adjust the design in Cookiecad, and export it again. A design that is too small or too large for the printer's printable area will not be accepted.
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-52f26b637df60342"
+type = "listItem"
+composite = true
+origin = '''
+8. {{91efc2155bb6b7cd-52f26b637df60342-fd0395bbb0ccfb57}}
+'''
+translate = '''
+8. {{91efc2155bb6b7cd-52f26b637df60342-fd0395bbb0ccfb57}}
+'''
+
+[[block]]
+key = "91efc2155bb6b7cd-52f26b637df60342-fd0395bbb0ccfb57"
+type = "paragraph"
+origin = '''
+当 Panda Treat 显示 `Cookiecad 模具已就绪` 时，返回的图稿，外轮廓，宽度和长度会锁定在一起。选择 `下载 STL` 保存模具文件。
+'''
+translate = '''
+When Panda Treat shows `Cookiecad cutter ready`, the returned artwork, outline, width, and length are locked together. Select `Download STL` to save the cutter file.
 '''
 
 [[block]]
 key = "090b44cbb688547b"
+type = "paragraph"
 origin = '''
 如需了解 Cookiecad 自身的设计选项，请参阅 [Cookiecad Designer features overview](https://docs.cookiecad.com/cookiecad-designer/features-overview/)。
 '''
@@ -1337,6 +2743,7 @@ For more help with Cookiecad's design options, see the [Cookiecad Designer featu
 
 [[block]]
 key = "dff2dcf97ab330a3"
+type = "paragraph"
 origin = '''
 如果在设计完成前选择 `返回 Panda Treat`，未完成的设计不会传回。之后再次选择 Cookiecad 时，将开始一个新会话。
 '''
@@ -1351,20 +2758,40 @@ composite = true
 origin = '''
 :::tip[此时可以暂停]
 
-下载 STL 后，你可以暂停流程，3D 打印模具，用它切出并烘烤饼干，等饼干准备好后再返回。
+{{db445e7d1c6d0e7a-45f78080469cc30b}}
 
-请保持当前 Panda Treat 标签页打开，不要刷新或离开页面。Cookiecad 返回到 Panda Treat 的设置不会保存为可重新打开的项目。如果标签页被关闭或重新加载，你需要再次从 Cookiecad 将设计返回 Panda Treat。
+{{db445e7d1c6d0e7a-ecd1b585934719c1}}
 
 :::
 '''
 translate = '''
 :::tip[You can pause here]
 
-After downloading the STL, you can pause the workflow, 3D print the cutter, use it to cut and bake the cookies, and return when they are ready.
+{{db445e7d1c6d0e7a-45f78080469cc30b}}
 
-Keep the current Panda Treat tab open and do not refresh it or navigate away. The setup returned from Cookiecad is not saved as a project that Panda Treat can reopen. If the tab closes or reloads, return the design from Cookiecad to Panda Treat again.
+{{db445e7d1c6d0e7a-ecd1b585934719c1}}
 
 :::
+'''
+
+[[block]]
+key = "db445e7d1c6d0e7a-45f78080469cc30b"
+type = "paragraph"
+origin = '''
+下载 STL 后，你可以暂停流程，3D 打印模具，用它切出并烘烤饼干，等饼干准备好后再返回。
+'''
+translate = '''
+After downloading the STL, you can pause the workflow, 3D print the cutter, use it to cut and bake the cookies, and return when they are ready.
+'''
+
+[[block]]
+key = "db445e7d1c6d0e7a-ecd1b585934719c1"
+type = "paragraph"
+origin = '''
+请保持当前 Panda Treat 标签页打开，不要刷新或离开页面。Cookiecad 返回到 Panda Treat 的设置不会保存为可重新打开的项目。如果标签页被关闭或重新加载，你需要再次从 Cookiecad 将设计返回 Panda Treat。
+'''
+translate = '''
+Keep the current Panda Treat tab open and do not refresh it or navigate away. The setup returned from Cookiecad is not saved as a project that Panda Treat can reopen. If the tab closes or reloads, return the design from Cookiecad to Panda Treat again.
 '''
 
 [[block]]
@@ -1372,18 +2799,82 @@ key = "0018d7f5b1503623"
 type = "list"
 composite = true
 origin = '''
-9. 饼干烘烤并冷却后，返回 Panda Treat，测量最高点并填写 `点心高度`。如果表面不平整，请增加 1 mm。
-10. 在 `网格` 步骤选择要同时打印的饼干数量，并选择 `预览网格` 检查布局。Panda Treat 会根据 Cookiecad 返回的模具尺寸限制可用的行数和列数。
-11. Cookiecad 返回的宽度，长度，图稿和外轮廓不能在 Panda Treat 中单独更改。加载锁定设计后，`重新居中` 和 `全部重置` 均处于不可用状态。如需其他设计，请再次选择 `自定义`，重新打开工作流选择器，然后重新开始需要的 Panda Treat 或 Cookiecad 流程。
+{{0018d7f5b1503623-72a6186c91ccafa1}}
+{{0018d7f5b1503623-8e110b119b534926}}
+{{0018d7f5b1503623-ed5548b2227056e9}}
 '''
 translate = '''
-9. After the cookies have baked and cooled, return to Panda Treat, measure the highest point, and enter it as the `Treat height`. Add 1 mm if the surface is uneven.
-10. In the `Grid` step, choose how many cookies to print at once and select `Preview grid` to check the layout. Panda Treat limits the available rows and columns to suit the cutter size returned by Cookiecad.
-11. The width, length, artwork, and outline returned by Cookiecad cannot be changed separately in Panda Treat. `Recenter` and `Reset All` are inactive while this locked design is loaded. To use another design, select `Custom` again, reopen the workflow chooser, and start the required Panda Treat or Cookiecad route again.
+{{0018d7f5b1503623-72a6186c91ccafa1}}
+{{0018d7f5b1503623-8e110b119b534926}}
+{{0018d7f5b1503623-ed5548b2227056e9}}
+'''
+
+[[block]]
+key = "0018d7f5b1503623-72a6186c91ccafa1"
+type = "listItem"
+composite = true
+origin = '''
+9. {{0018d7f5b1503623-72a6186c91ccafa1-7686b4dd0d811e2a}}
+'''
+translate = '''
+9. {{0018d7f5b1503623-72a6186c91ccafa1-7686b4dd0d811e2a}}
+'''
+
+[[block]]
+key = "0018d7f5b1503623-72a6186c91ccafa1-7686b4dd0d811e2a"
+type = "paragraph"
+origin = '''
+饼干烘烤并冷却后，返回 Panda Treat，测量最高点并填写 `点心高度`。如果表面不平整，请增加 1 mm。
+'''
+translate = '''
+After the cookies have baked and cooled, return to Panda Treat, measure the highest point, and enter it as the `Treat height`. Add 1 mm if the surface is uneven.
+'''
+
+[[block]]
+key = "0018d7f5b1503623-8e110b119b534926"
+type = "listItem"
+composite = true
+origin = '''
+10. {{0018d7f5b1503623-8e110b119b534926-e1c8ed9562cff585}}
+'''
+translate = '''
+10. {{0018d7f5b1503623-8e110b119b534926-e1c8ed9562cff585}}
+'''
+
+[[block]]
+key = "0018d7f5b1503623-8e110b119b534926-e1c8ed9562cff585"
+type = "paragraph"
+origin = '''
+在 `网格` 步骤选择要同时打印的饼干数量，并选择 `预览网格` 检查布局。Panda Treat 会根据 Cookiecad 返回的模具尺寸限制可用的行数和列数。
+'''
+translate = '''
+In the `Grid` step, choose how many cookies to print at once and select `Preview grid` to check the layout. Panda Treat limits the available rows and columns to suit the cutter size returned by Cookiecad.
+'''
+
+[[block]]
+key = "0018d7f5b1503623-ed5548b2227056e9"
+type = "listItem"
+composite = true
+origin = '''
+11. {{0018d7f5b1503623-ed5548b2227056e9-ad671cf8f2d1a716}}
+'''
+translate = '''
+11. {{0018d7f5b1503623-ed5548b2227056e9-ad671cf8f2d1a716}}
+'''
+
+[[block]]
+key = "0018d7f5b1503623-ed5548b2227056e9-ad671cf8f2d1a716"
+type = "paragraph"
+origin = '''
+Cookiecad 返回的宽度，长度，图稿和外轮廓不能在 Panda Treat 中单独更改。加载锁定设计后，`重新居中` 和 `全部重置` 均处于不可用状态。如需其他设计，请再次选择 `自定义`，重新打开工作流选择器，然后重新开始需要的 Panda Treat 或 Cookiecad 流程。
+'''
+translate = '''
+The width, length, artwork, and outline returned by Cookiecad cannot be changed separately in Panda Treat. `Recenter` and `Reset All` are inactive while this locked design is loaded. To use another design, select `Custom` again, reopen the workflow chooser, and start the required Panda Treat or Cookiecad route again.
 '''
 
 [[block]]
 key = "6eb621a55e72f991"
+type = "heading"
 origin = '''
 #### 完成并发送打印文件
 '''
@@ -1393,6 +2884,7 @@ translate = '''
 
 [[block]]
 key = "604994e9d7083934"
+type = "paragraph"
 origin = '''
 无论使用哪种自定义流程，最后的发送步骤都相同：
 '''
@@ -1405,22 +2897,128 @@ key = "3802aaf1bde49d27"
 type = "list"
 composite = true
 origin = '''
-1. 确认 `点心高度` 是烘烤后饼干的实际高度，并最后检查网格。
-2. 如果希望以后从打印机再次使用此打印，可以启用 `设为收藏` 并为它命名。
-3. 建议先选择 `将标记文件发送到机器`。它会在食品安全表面上显示每块饼干的准确放置位置。
-4. 选择 `将图像文件发送到机器`。发送任一打印任务时，所需的准备文件都会自动包含。
-5. 文件上传完成后，请继续按照下方的打印工作流操作。先在表面上没有饼干的情况下运行标记打印，再将烤好的饼干放入轮廓内，最后运行图像打印。
+{{3802aaf1bde49d27-111906205c57d3f4}}
+{{3802aaf1bde49d27-e6aacac7025f20ff}}
+{{3802aaf1bde49d27-6222ccab0e8921dd}}
+{{3802aaf1bde49d27-a4c28f8996785370}}
+{{3802aaf1bde49d27-5136a6c8f174f4fc}}
 '''
 translate = '''
-1. Confirm that `Treat height` is the actual height of the baked cookies and check the grid one last time.
-2. If you want to use this print again from the printer, turn on `Make favorite` and give it a name.
-3. It is recommended to send the marker file first. It shows the exact position of every cookie on the food-safe surface.
-4. Send the image file. The required preparation file is included automatically when you send either print.
-5. When the uploads finish, continue with the Printing workflow below. Run the marker print with no cookies on the surface, place the baked cookies inside the outlines, and then run the image print.
+{{3802aaf1bde49d27-111906205c57d3f4}}
+{{3802aaf1bde49d27-e6aacac7025f20ff}}
+{{3802aaf1bde49d27-6222ccab0e8921dd}}
+{{3802aaf1bde49d27-a4c28f8996785370}}
+{{3802aaf1bde49d27-5136a6c8f174f4fc}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-111906205c57d3f4"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3802aaf1bde49d27-111906205c57d3f4-0c3b2d382f91b823}}
+'''
+translate = '''
+1. {{3802aaf1bde49d27-111906205c57d3f4-0c3b2d382f91b823}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-111906205c57d3f4-0c3b2d382f91b823"
+type = "paragraph"
+origin = '''
+确认 `点心高度` 是烘烤后饼干的实际高度，并最后检查网格。
+'''
+translate = '''
+Confirm that `Treat height` is the actual height of the baked cookies and check the grid one last time.
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-e6aacac7025f20ff"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3802aaf1bde49d27-e6aacac7025f20ff-f1a606910444ae9a}}
+'''
+translate = '''
+2. {{3802aaf1bde49d27-e6aacac7025f20ff-f1a606910444ae9a}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-e6aacac7025f20ff-f1a606910444ae9a"
+type = "paragraph"
+origin = '''
+如果希望以后从打印机再次使用此打印，可以启用 `设为收藏` 并为它命名。
+'''
+translate = '''
+If you want to use this print again from the printer, turn on `Make favorite` and give it a name.
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-6222ccab0e8921dd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3802aaf1bde49d27-6222ccab0e8921dd-75ebed3eb1d3136e}}
+'''
+translate = '''
+3. {{3802aaf1bde49d27-6222ccab0e8921dd-75ebed3eb1d3136e}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-6222ccab0e8921dd-75ebed3eb1d3136e"
+type = "paragraph"
+origin = '''
+建议先选择 `将标记文件发送到机器`。它会在食品安全表面上显示每块饼干的准确放置位置。
+'''
+translate = '''
+It is recommended to send the marker file first. It shows the exact position of every cookie on the food-safe surface.
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-a4c28f8996785370"
+type = "listItem"
+composite = true
+origin = '''
+4. {{3802aaf1bde49d27-a4c28f8996785370-3b1fff4cbc6f161f}}
+'''
+translate = '''
+4. {{3802aaf1bde49d27-a4c28f8996785370-3b1fff4cbc6f161f}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-a4c28f8996785370-3b1fff4cbc6f161f"
+type = "paragraph"
+origin = '''
+选择 `将图像文件发送到机器`。发送任一打印任务时，所需的准备文件都会自动包含。
+'''
+translate = '''
+Send the image file. The required preparation file is included automatically when you send either print.
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-5136a6c8f174f4fc"
+type = "listItem"
+composite = true
+origin = '''
+5. {{3802aaf1bde49d27-5136a6c8f174f4fc-c41d95e68b08bd92}}
+'''
+translate = '''
+5. {{3802aaf1bde49d27-5136a6c8f174f4fc-c41d95e68b08bd92}}
+'''
+
+[[block]]
+key = "3802aaf1bde49d27-5136a6c8f174f4fc-c41d95e68b08bd92"
+type = "paragraph"
+origin = '''
+文件上传完成后，请继续按照下方的打印工作流操作。先在表面上没有饼干的情况下运行标记打印，再将烤好的饼干放入轮廓内，最后运行图像打印。
+'''
+translate = '''
+When the uploads finish, continue with the Printing workflow below. Run the marker print with no cookies on the surface, place the baked cookies inside the outlines, and then run the image print.
 '''
 
 [[block]]
 key = "be23aa22ed9904b5"
+type = "heading"
 origin = '''
 ### 打印工作流
 '''
@@ -1430,6 +3028,7 @@ translate = '''
 
 [[block]]
 key = "0f8bc99f1cd65cf3"
+type = "paragraph"
 origin = '''
 图像以及可选的标记文件准备好并发送到打印机后，就可以开始打印了。请按照此流程操作，以确保打印成功。
 '''
@@ -1442,106 +3041,545 @@ key = "3adcc4f75051e60b"
 type = "list"
 composite = true
 origin = '''
-1. 使用墨盒维护和护理部分中提到的方法擦拭墨盒底部。
+{{3adcc4f75051e60b-42ef7362ed4c8ebc}}
 
-    <ImageView src={require('./img/wiping-cartridge.webp').default} width="50%"/>
+{{3adcc4f75051e60b-c4f9d42aa4f899f9}}
 
-2. 进入打印机的打印菜单，你会看到每张发送图像最多对应三种不同打印文件。
+{{3adcc4f75051e60b-22fce5f78a35e8d4}}
 
-    <ImageView src={require('./img/print-files-on-printer.webp').default} width="70%"/>
+{{3adcc4f75051e60b-b0fa016fac4dab98}}
 
-    - `准备打印`：此文件会让打印机归位，并将热床移动到可以放置物体的位置。如果你在过去 15 分钟内没有准备过打印机，则在执行第一次图像打印之前必须先运行它。
-    - `标记打印`：此文件会准备打印机，并在食品安全表面上打印标记，用来指示物体的放置位置。
-    - `图像打印`：这是最终打印到物体上的打印文件。只有在打印机已经完成准备后才应运行它。
+{{3adcc4f75051e60b-9f04e1a052894ea2}}
 
-    :::info[Note]
+{{3adcc4f75051e60b-5d3e20be9bc6272c}}
 
-    运行标记打印时，表面上绝不能放置物体，否则物体会与打印头碰撞。
+{{3adcc4f75051e60b-0e1a11afb50d5461}}
 
-    :::
+{{3adcc4f75051e60b-a312b31f0791c880}}
 
-3. 如果需要打印标记文件，请选择该选项，并确保右侧所有选项都处于禁用状态：选择它们，并确认任何选项周围都没有绿色轮廓。
-
-    <ImageView src={require('./img/disable-options.webp').default} width="70%"/>
-
-4. 如果正在打印标记文件或准备文件，请趁此机会确认打印表面上完全没有任何物体。确认后，选择打印。
-
-    <ImageView src={require('./img/filament-review-screen.webp').default} width="70%"/>
-
-5. 打印机会执行一些准备步骤，然后打印所选文件。如果在准备过程中任何时候听到 Panda Treat 发出响亮蜂鸣声，这是警告你尚未运行所需的准备打印文件。你应立即停止打印，并运行所需的准备文件。如果打印机尚未准备好，你会在 Panda Treat 屏幕上看到提示。
-
-    <ImageView src={require('./img/not-prepared-rounded.webp').default} width="15%"/>
-
-6. 如果文件成功打印，你将得到以下结果之一：
-
-    - 打印表面上的标记。
-    - 处于已准备状态的打印机。
-    - 已打印图像的物体。
-
-7. 如果刚才打印的是标记文件，那么打印表面上会出现如下所示的红色标记。
-
-    <ImageView src={require('./img/marker-outline.webp').default} width="45%"/>
-
-8. 如下图所示，将物体放入轮廓内。
-
-    <ImageView src={require('./img/object-on-plate.webp').default} width="45%"/>
-
-9. 打印图像文件，并观察点心接收打印图案。
-
-    <ImageView src={require('./img/printed-object.webp').default} width="45%"/>
+{{3adcc4f75051e60b-943873e6165c6196}}
 '''
 translate = '''
-1. Wipe the bottom of your cartridge using the method mentioned in the cartridge maintenance and care section.
+{{3adcc4f75051e60b-42ef7362ed4c8ebc}}
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/wiping-cartridge.webp').default} width="50%"/>
+{{3adcc4f75051e60b-c4f9d42aa4f899f9}}
 
-2. Navigate to the print menu of your printer where you will see up to three different prints for each image that you send.
+{{3adcc4f75051e60b-22fce5f78a35e8d4}}
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/print-files-on-printer.webp').default} width="70%"/>
+{{3adcc4f75051e60b-b0fa016fac4dab98}}
 
-    - `Preparation print`: This will home the printer and move the bed to a position where you can place the object on it. It is required before you perform the first image print if you have not prepared the printer in the last 15 minutes.
-    - `Marker print`: This will prepare the printer and print markers onto your food-safe surface to show you where to position your object.
-    - `Image print`: This is the print that will ultimately go onto your object. It should only ever be run after you have prepared the printer.
+{{3adcc4f75051e60b-9f04e1a052894ea2}}
 
-    :::info[Note]
+{{3adcc4f75051e60b-5d3e20be9bc6272c}}
 
-    Never have the object on the surface when you run the marker print as it will collide with the printhead.
+{{3adcc4f75051e60b-0e1a11afb50d5461}}
 
-    :::
+{{3adcc4f75051e60b-a312b31f0791c880}}
 
-3. If you need to print the marker file, tap that option and make sure that all of the options on the right-hand side are disabled by tapping them and ensuring that there is no green outline around any of them.
+{{3adcc4f75051e60b-943873e6165c6196}}
+'''
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/disable-options.webp').default} width="70%"/>
+[[block]]
+key = "3adcc4f75051e60b-42ef7362ed4c8ebc"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3adcc4f75051e60b-42ef7362ed4c8ebc-3e15b061cef5abb2}}
 
-4. If you are printing the marker file or the preparation file, take this chance to make sure that there is no object at all on the print surface. Once you are sure, tap print.
+    {{3adcc4f75051e60b-42ef7362ed4c8ebc-b08c11ddbb6ddc1b}}
+'''
+translate = '''
+1. {{3adcc4f75051e60b-42ef7362ed4c8ebc-3e15b061cef5abb2}}
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/filament-review-screen.webp').default} width="70%"/>
+    {{3adcc4f75051e60b-42ef7362ed4c8ebc-b08c11ddbb6ddc1b}}
+'''
 
-5. The printer will perform some preparation steps and then print the desired file. If you hear loud beeping coming from the Panda Treat at any point during the preparation then this is a warning that you have not run the required preparation print file and you should stop the print immediately and run the required preparation file. If the printer has not been prepared, you will see this on the Panda Treat screen.
+[[block]]
+key = "3adcc4f75051e60b-42ef7362ed4c8ebc-3e15b061cef5abb2"
+type = "paragraph"
+origin = '''
+使用墨盒维护和护理部分中提到的方法擦拭墨盒底部。
+'''
+translate = '''
+Wipe the bottom of your cartridge using the method mentioned in the cartridge maintenance and care section.
+'''
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/not-prepared-rounded.webp').default} width="15%"/>
+[[block]]
+key = "3adcc4f75051e60b-42ef7362ed4c8ebc-b08c11ddbb6ddc1b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/wiping-cartridge.webp').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/wiping-cartridge.webp').default} width="50%"/>
+'''
 
-6. If the file prints successfully, you will either have:
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3adcc4f75051e60b-c4f9d42aa4f899f9-7f08a2665ebb9208}}
 
-    - A marker on the print surface.
-    - A printer in a prepared state.
-    - An object with your image printed onto it.
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-7d144394f84296c7}}
 
-7. Assuming that you simply printed the marker file, you will have a marker in red on your print surface that looks like this.
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3}}
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/marker-outline.webp').default} width="45%"/>
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0}}
+'''
+translate = '''
+2. {{3adcc4f75051e60b-c4f9d42aa4f899f9-7f08a2665ebb9208}}
 
-8. Place the object within the outline as shown below.
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-7d144394f84296c7}}
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/object-on-plate.webp').default} width="45%"/>
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3}}
 
-9. Print the image file and watch as your treat receives the print.
+    {{3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0}}
+'''
 
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/printed-object.webp').default} width="45%"/>
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-7f08a2665ebb9208"
+type = "paragraph"
+origin = '''
+进入打印机的打印菜单，你会看到每张发送图像最多对应三种不同打印文件。
+'''
+translate = '''
+Navigate to the print menu of your printer where you will see up to three different prints for each image that you send.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-7d144394f84296c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/print-files-on-printer.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/print-files-on-printer.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3"
+type = "list"
+composite = true
+origin = '''
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348}}
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab}}
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8}}
+'''
+translate = '''
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348}}
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab}}
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348-2e0b63eae43ca28a}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348-2e0b63eae43ca28a}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-24892b29585a8348-2e0b63eae43ca28a"
+type = "paragraph"
+origin = '''
+`准备打印`：此文件会让打印机归位，并将热床移动到可以放置物体的位置。如果你在过去 15 分钟内没有准备过打印机，则在执行第一次图像打印之前必须先运行它。
+'''
+translate = '''
+`Preparation print`: This will home the printer and move the bed to a position where you can place the object on it. It is required before you perform the first image print if you have not prepared the printer in the last 15 minutes.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab-1e68269fd1306e39}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab-1e68269fd1306e39}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-c2deaec5911ea4ab-1e68269fd1306e39"
+type = "paragraph"
+origin = '''
+`标记打印`：此文件会准备打印机，并在食品安全表面上打印标记，用来指示物体的放置位置。
+'''
+translate = '''
+`Marker print`: This will prepare the printer and print markers onto your food-safe surface to show you where to position your object.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8-279289cf1de7fa4b}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8-279289cf1de7fa4b}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-a3d97a56587fe9f3-3e40acf0c3c2dbe8-279289cf1de7fa4b"
+type = "paragraph"
+origin = '''
+`图像打印`：这是最终打印到物体上的打印文件。只有在打印机已经完成准备后才应运行它。
+'''
+translate = '''
+`Image print`: This is the print that will ultimately go onto your object. It should only ever be run after you have prepared the printer.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0"
+type = "admonition"
+composite = true
+origin = '''
+:::info[Note]
+
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0-a7482db13f2790b6}}
+
+:::
+'''
+translate = '''
+:::info[Note]
+
+{{3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0-a7482db13f2790b6}}
+
+:::
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-c4f9d42aa4f899f9-fb1c2ff2463368e0-a7482db13f2790b6"
+type = "paragraph"
+origin = '''
+运行标记打印时，表面上绝不能放置物体，否则物体会与打印头碰撞。
+'''
+translate = '''
+Never have the object on the surface when you run the marker print as it will collide with the printhead.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-22fce5f78a35e8d4"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3adcc4f75051e60b-22fce5f78a35e8d4-6e65e765e3bbbf82}}
+
+    {{3adcc4f75051e60b-22fce5f78a35e8d4-eeb4ba46d0c0e57a}}
+'''
+translate = '''
+3. {{3adcc4f75051e60b-22fce5f78a35e8d4-6e65e765e3bbbf82}}
+
+    {{3adcc4f75051e60b-22fce5f78a35e8d4-eeb4ba46d0c0e57a}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-22fce5f78a35e8d4-6e65e765e3bbbf82"
+type = "paragraph"
+origin = '''
+如果需要打印标记文件，请选择该选项，并确保右侧所有选项都处于禁用状态：选择它们，并确认任何选项周围都没有绿色轮廓。
+'''
+translate = '''
+If you need to print the marker file, tap that option and make sure that all of the options on the right-hand side are disabled by tapping them and ensuring that there is no green outline around any of them.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-22fce5f78a35e8d4-eeb4ba46d0c0e57a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/disable-options.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/disable-options.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-b0fa016fac4dab98"
+type = "listItem"
+composite = true
+origin = '''
+4. {{3adcc4f75051e60b-b0fa016fac4dab98-9e90f5431615476d}}
+
+    {{3adcc4f75051e60b-b0fa016fac4dab98-b63c7055e7bb99f1}}
+'''
+translate = '''
+4. {{3adcc4f75051e60b-b0fa016fac4dab98-9e90f5431615476d}}
+
+    {{3adcc4f75051e60b-b0fa016fac4dab98-b63c7055e7bb99f1}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-b0fa016fac4dab98-9e90f5431615476d"
+type = "paragraph"
+origin = '''
+如果正在打印标记文件或准备文件，请趁此机会确认打印表面上完全没有任何物体。确认后，选择打印。
+'''
+translate = '''
+If you are printing the marker file or the preparation file, take this chance to make sure that there is no object at all on the print surface. Once you are sure, tap print.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-b0fa016fac4dab98-b63c7055e7bb99f1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/filament-review-screen.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/filament-review-screen.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-9f04e1a052894ea2"
+type = "listItem"
+composite = true
+origin = '''
+5. {{3adcc4f75051e60b-9f04e1a052894ea2-524df433c169dd2b}}
+
+    {{3adcc4f75051e60b-9f04e1a052894ea2-4261740d7fc494e3}}
+'''
+translate = '''
+5. {{3adcc4f75051e60b-9f04e1a052894ea2-524df433c169dd2b}}
+
+    {{3adcc4f75051e60b-9f04e1a052894ea2-4261740d7fc494e3}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-9f04e1a052894ea2-524df433c169dd2b"
+type = "paragraph"
+origin = '''
+打印机会执行一些准备步骤，然后打印所选文件。如果在准备过程中任何时候听到 Panda Treat 发出响亮蜂鸣声，这是警告你尚未运行所需的准备打印文件。你应立即停止打印，并运行所需的准备文件。如果打印机尚未准备好，你会在 Panda Treat 屏幕上看到提示。
+'''
+translate = '''
+The printer will perform some preparation steps and then print the desired file. If you hear loud beeping coming from the Panda Treat at any point during the preparation then this is a warning that you have not run the required preparation print file and you should stop the print immediately and run the required preparation file. If the printer has not been prepared, you will see this on the Panda Treat screen.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-9f04e1a052894ea2-4261740d7fc494e3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/not-prepared-rounded.webp').default} width="15%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/not-prepared-rounded.webp').default} width="15%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c"
+type = "listItem"
+composite = true
+origin = '''
+6. {{3adcc4f75051e60b-5d3e20be9bc6272c-e38d387aaf990f61}}
+
+    {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52}}
+'''
+translate = '''
+6. {{3adcc4f75051e60b-5d3e20be9bc6272c-e38d387aaf990f61}}
+
+    {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-e38d387aaf990f61"
+type = "paragraph"
+origin = '''
+如果文件成功打印，你将得到以下结果之一：
+'''
+translate = '''
+If the file prints successfully, you will either have:
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52"
+type = "list"
+composite = true
+origin = '''
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664}}
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8}}
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0}}
+'''
+translate = '''
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664}}
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8}}
+{{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664-7ed441e68a164a03}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664-7ed441e68a164a03}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-2f740c6036907664-7ed441e68a164a03"
+type = "paragraph"
+origin = '''
+打印表面上的标记。
+'''
+translate = '''
+A marker on the print surface.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8-8e22563800325085}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8-8e22563800325085}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-5d314aa5839489a8-8e22563800325085"
+type = "paragraph"
+origin = '''
+处于已准备状态的打印机。
+'''
+translate = '''
+A printer in a prepared state.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0"
+type = "listItem"
+composite = true
+origin = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0-72ab9daa0a1c4d90}}
+'''
+translate = '''
+- {{3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0-72ab9daa0a1c4d90}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-5d3e20be9bc6272c-03838512ad730c52-e4276bd614df82d0-72ab9daa0a1c4d90"
+type = "paragraph"
+origin = '''
+已打印图像的物体。
+'''
+translate = '''
+An object with your image printed onto it.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-0e1a11afb50d5461"
+type = "listItem"
+composite = true
+origin = '''
+7. {{3adcc4f75051e60b-0e1a11afb50d5461-4999956834901465}}
+
+    {{3adcc4f75051e60b-0e1a11afb50d5461-fd3ea746cf2d3dfc}}
+'''
+translate = '''
+7. {{3adcc4f75051e60b-0e1a11afb50d5461-4999956834901465}}
+
+    {{3adcc4f75051e60b-0e1a11afb50d5461-fd3ea746cf2d3dfc}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-0e1a11afb50d5461-4999956834901465"
+type = "paragraph"
+origin = '''
+如果刚才打印的是标记文件，那么打印表面上会出现如下所示的红色标记。
+'''
+translate = '''
+Assuming that you simply printed the marker file, you will have a marker in red on your print surface that looks like this.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-0e1a11afb50d5461-fd3ea746cf2d3dfc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/marker-outline.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/marker-outline.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-a312b31f0791c880"
+type = "listItem"
+composite = true
+origin = '''
+8. {{3adcc4f75051e60b-a312b31f0791c880-d5554dbb453847da}}
+
+    {{3adcc4f75051e60b-a312b31f0791c880-f31e0f2f427405a9}}
+'''
+translate = '''
+8. {{3adcc4f75051e60b-a312b31f0791c880-d5554dbb453847da}}
+
+    {{3adcc4f75051e60b-a312b31f0791c880-f31e0f2f427405a9}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-a312b31f0791c880-d5554dbb453847da"
+type = "paragraph"
+origin = '''
+如下图所示，将物体放入轮廓内。
+'''
+translate = '''
+Place the object within the outline as shown below.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-a312b31f0791c880-f31e0f2f427405a9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/object-on-plate.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/object-on-plate.webp').default} width="45%"/>
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-943873e6165c6196"
+type = "listItem"
+composite = true
+origin = '''
+9. {{3adcc4f75051e60b-943873e6165c6196-afef2bd9da7a390b}}
+
+    {{3adcc4f75051e60b-943873e6165c6196-3dd0e8454d72b721}}
+'''
+translate = '''
+9. {{3adcc4f75051e60b-943873e6165c6196-afef2bd9da7a390b}}
+
+    {{3adcc4f75051e60b-943873e6165c6196-3dd0e8454d72b721}}
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-943873e6165c6196-afef2bd9da7a390b"
+type = "paragraph"
+origin = '''
+打印图像文件，并观察点心接收打印图案。
+'''
+translate = '''
+Print the image file and watch as your treat receives the print.
+'''
+
+[[block]]
+key = "3adcc4f75051e60b-943873e6165c6196-3dd0e8454d72b721"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/printed-object.webp').default} width="45%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-treat/img/printed-object.webp').default} width="45%"/>
 '''
 
 [[block]]
 key = "f78ddeed2c438fb7"
+type = "paragraph"
 origin = '''
 如果希望颜色更加饱和，请保持点心位置不变，并在打印机屏幕上选择 `重新打印`。
 '''
@@ -1551,6 +3589,7 @@ If you want the colours to be more saturated, leave your treat in position and t
 
 [[block]]
 key = "73b45885ed92f2ea"
+type = "heading"
 origin = '''
 ## 故障排查
 '''
@@ -1560,6 +3599,7 @@ translate = '''
 
 [[block]]
 key = "92e3a291ca26ae97"
+type = "paragraph"
 origin = '''
 Panda Treat 首页包含完整的 `故障排查` 部分，并通过图示说明常见打印质量和连接问题。下方也汇总了主要恢复步骤，便于快速查阅。
 '''
@@ -1569,6 +3609,7 @@ The Panda Treat home page contains a comprehensive `Troubleshooting` section wit
 
 [[block]]
 key = "4c6d740bf25d1533"
+type = "heading"
 origin = '''
 ### 墨盒喷嘴堵塞
 '''
@@ -1578,6 +3619,7 @@ translate = '''
 
 [[block]]
 key = "e46c05436c32744d"
+type = "paragraph"
 origin = '''
 随机出现白色条纹，缺色或覆盖不均，通常表示一个或多个喷嘴出墨不顺畅。食用墨水干燥很快，因此墨盒长时间暴露时喷嘴可能堵塞。
 '''
@@ -1587,6 +3629,7 @@ Random white streaks, missing colours, or patchy coverage usually mean that one 
 
 [[block]]
 key = "ef7c4d13c7af31b4"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-clogged-ink-nozzles.webp').default}
@@ -1604,6 +3647,7 @@ translate = '''
 
 [[block]]
 key = "6e6e4d30076ce048"
+type = "paragraph"
 origin = '''
 缺色和颜色条带不均，通常表示一个或多个喷嘴出墨不顺畅。
 '''
@@ -1616,20 +3660,105 @@ key = "f7311f5567d7932a"
 type = "list"
 composite = true
 origin = '''
-1. 取下墨盒，将干净纸巾折成柔软的垫状。
-2. 使用快速，均匀的动作，从喷头后方向前平稳擦拭。不要左右来回摩擦。
-3. 重复数次。纸巾上应清楚出现三条颜色线。
-4. 重新安装墨盒并再次尝试打印。
+{{f7311f5567d7932a-46eeba2576a7695f}}
+{{f7311f5567d7932a-0062234e4caf252f}}
+{{f7311f5567d7932a-df48599e2890615f}}
+{{f7311f5567d7932a-f67020b3db1f96ec}}
 '''
 translate = '''
-1. Remove the cartridge and fold a clean paper towel into a soft pad.
-2. Wipe the printhead smoothly from back to front using quick, even strokes. Do not scrub from side to side.
-3. Repeat several times. All three colour lines should become clearly visible on the paper towel.
-4. Reinstall the cartridge and try the print again.
+{{f7311f5567d7932a-46eeba2576a7695f}}
+{{f7311f5567d7932a-0062234e4caf252f}}
+{{f7311f5567d7932a-df48599e2890615f}}
+{{f7311f5567d7932a-f67020b3db1f96ec}}
+'''
+
+[[block]]
+key = "f7311f5567d7932a-46eeba2576a7695f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{f7311f5567d7932a-46eeba2576a7695f-8b4e478fb89caee8}}
+'''
+translate = '''
+1. {{f7311f5567d7932a-46eeba2576a7695f-8b4e478fb89caee8}}
+'''
+
+[[block]]
+key = "f7311f5567d7932a-46eeba2576a7695f-8b4e478fb89caee8"
+type = "paragraph"
+origin = '''
+取下墨盒，将干净纸巾折成柔软的垫状。
+'''
+translate = '''
+Remove the cartridge and fold a clean paper towel into a soft pad.
+'''
+
+[[block]]
+key = "f7311f5567d7932a-0062234e4caf252f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{f7311f5567d7932a-0062234e4caf252f-c8c6b47f9db3a4d2}}
+'''
+translate = '''
+2. {{f7311f5567d7932a-0062234e4caf252f-c8c6b47f9db3a4d2}}
+'''
+
+[[block]]
+key = "f7311f5567d7932a-0062234e4caf252f-c8c6b47f9db3a4d2"
+type = "paragraph"
+origin = '''
+使用快速，均匀的动作，从喷头后方向前平稳擦拭。不要左右来回摩擦。
+'''
+translate = '''
+Wipe the printhead smoothly from back to front using quick, even strokes. Do not scrub from side to side.
+'''
+
+[[block]]
+key = "f7311f5567d7932a-df48599e2890615f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{f7311f5567d7932a-df48599e2890615f-7c1fba330ada9342}}
+'''
+translate = '''
+3. {{f7311f5567d7932a-df48599e2890615f-7c1fba330ada9342}}
+'''
+
+[[block]]
+key = "f7311f5567d7932a-df48599e2890615f-7c1fba330ada9342"
+type = "paragraph"
+origin = '''
+重复数次。纸巾上应清楚出现三条颜色线。
+'''
+translate = '''
+Repeat several times. All three colour lines should become clearly visible on the paper towel.
+'''
+
+[[block]]
+key = "f7311f5567d7932a-f67020b3db1f96ec"
+type = "listItem"
+composite = true
+origin = '''
+4. {{f7311f5567d7932a-f67020b3db1f96ec-cb5eb630537b8311}}
+'''
+translate = '''
+4. {{f7311f5567d7932a-f67020b3db1f96ec-cb5eb630537b8311}}
+'''
+
+[[block]]
+key = "f7311f5567d7932a-f67020b3db1f96ec-cb5eb630537b8311"
+type = "paragraph"
+origin = '''
+重新安装墨盒并再次尝试打印。
+'''
+translate = '''
+Reinstall the cartridge and try the print again.
 '''
 
 [[block]]
 key = "978527d387c5461f"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-wipe-cartridge.webp').default}
@@ -1647,6 +3776,7 @@ translate = '''
 
 [[block]]
 key = "b253dfa9948beb87"
+type = "paragraph"
 origin = '''
 从喷头后方向前平稳擦拭。
 '''
@@ -1656,6 +3786,7 @@ Wipe smoothly from the back of the printhead towards the front.
 
 [[block]]
 key = "d5c1378ee68a323f"
+type = "paragraph"
 origin = '''
 如果普通擦拭仍无法恢复全部三种颜色：
 '''
@@ -1668,20 +3799,105 @@ key = "fa3fb65240f73c29"
 type = "list"
 composite = true
 origin = '''
-1. 将纸巾折好并用水打湿。纸巾只能微湿，不能滴水。
-2. 将墨盒直立放置，让只有喷嘴的部分接触湿纸巾。如有需要，垫高纸巾，使其始终与喷嘴接触。
-3. 保持五分钟。
-4. 在湿润区域擦拭喷头数次，彻底擦干墨盒外部，然后在干燥区域从后向前擦拭。
+{{fa3fb65240f73c29-efda137dbb8b07a8}}
+{{fa3fb65240f73c29-d4b5a39fccf53922}}
+{{fa3fb65240f73c29-9866b20134354523}}
+{{fa3fb65240f73c29-545551e192250e17}}
 '''
 translate = '''
-1. Fold a paper towel and dampen it with water. It should be slightly damp, not dripping.
-2. Stand the cartridge upright with only the nozzles resting on the damp towel. Support the towel if necessary so it remains in contact with the nozzles.
-3. Leave it for five minutes.
-4. Wipe the printhead several times on the damp section, dry the outside thoroughly, and then wipe it on a dry section from back to front.
+{{fa3fb65240f73c29-efda137dbb8b07a8}}
+{{fa3fb65240f73c29-d4b5a39fccf53922}}
+{{fa3fb65240f73c29-9866b20134354523}}
+{{fa3fb65240f73c29-545551e192250e17}}
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-efda137dbb8b07a8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{fa3fb65240f73c29-efda137dbb8b07a8-49f5952146385f56}}
+'''
+translate = '''
+1. {{fa3fb65240f73c29-efda137dbb8b07a8-49f5952146385f56}}
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-efda137dbb8b07a8-49f5952146385f56"
+type = "paragraph"
+origin = '''
+将纸巾折好并用水打湿。纸巾只能微湿，不能滴水。
+'''
+translate = '''
+Fold a paper towel and dampen it with water. It should be slightly damp, not dripping.
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-d4b5a39fccf53922"
+type = "listItem"
+composite = true
+origin = '''
+2. {{fa3fb65240f73c29-d4b5a39fccf53922-7389e888db7aaa45}}
+'''
+translate = '''
+2. {{fa3fb65240f73c29-d4b5a39fccf53922-7389e888db7aaa45}}
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-d4b5a39fccf53922-7389e888db7aaa45"
+type = "paragraph"
+origin = '''
+将墨盒直立放置，让只有喷嘴的部分接触湿纸巾。如有需要，垫高纸巾，使其始终与喷嘴接触。
+'''
+translate = '''
+Stand the cartridge upright with only the nozzles resting on the damp towel. Support the towel if necessary so it remains in contact with the nozzles.
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-9866b20134354523"
+type = "listItem"
+composite = true
+origin = '''
+3. {{fa3fb65240f73c29-9866b20134354523-ef0f7eb42d55d293}}
+'''
+translate = '''
+3. {{fa3fb65240f73c29-9866b20134354523-ef0f7eb42d55d293}}
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-9866b20134354523-ef0f7eb42d55d293"
+type = "paragraph"
+origin = '''
+保持五分钟。
+'''
+translate = '''
+Leave it for five minutes.
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-545551e192250e17"
+type = "listItem"
+composite = true
+origin = '''
+4. {{fa3fb65240f73c29-545551e192250e17-64287d7f6063dd7f}}
+'''
+translate = '''
+4. {{fa3fb65240f73c29-545551e192250e17-64287d7f6063dd7f}}
+'''
+
+[[block]]
+key = "fa3fb65240f73c29-545551e192250e17-64287d7f6063dd7f"
+type = "paragraph"
+origin = '''
+在湿润区域擦拭喷头数次，彻底擦干墨盒外部，然后在干燥区域从后向前擦拭。
+'''
+translate = '''
+Wipe the printhead several times on the damp section, dry the outside thoroughly, and then wipe it on a dry section from back to front.
 '''
 
 [[block]]
 key = "921440b00d817065"
+type = "paragraph"
 origin = '''
 请勿浸泡墨盒，也不要让水接触电气触点。
 '''
@@ -1691,6 +3907,7 @@ Do not soak the cartridge or allow water to reach the electrical contacts.
 
 [[block]]
 key = "bcb3dda668002005"
+type = "heading"
 origin = '''
 ### 间隙与深色线条
 '''
@@ -1700,6 +3917,7 @@ translate = '''
 
 [[block]]
 key = "026d21950806c478"
+type = "paragraph"
 origin = '''
 打印走线之间规则出现白色间隙或深色条带，可能由打印机运动的细微差异引起。请先清洁墨盒，然后打开 `设置` 并找到 `墨条间距`。
 '''
@@ -1709,6 +3927,7 @@ Regular white gaps or dark bands between printed passes can be caused by small d
 
 [[block]]
 key = "bd1b08d2dad47a45"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-lines-and-streaks.webp').default}
@@ -1726,6 +3945,7 @@ translate = '''
 
 [[block]]
 key = "cdd81c9aa7de4098"
+type = "paragraph"
 origin = '''
 规则的浅色间隙和深色条带，可能表示相邻打印走线没有正确衔接。
 '''
@@ -1738,22 +3958,128 @@ key = "aa474be23ac89385"
 type = "list"
 composite = true
 origin = '''
-1. 确认数值为 `8.40`。如果不是，请选择 `恢复默认值`，保存设置后再次测试。
-2. 如果深色条带发生重叠，请将数值增加 `0.01`，保存后测试。
-3. 如果出现浅色或白色间隙，请将数值减少 `0.01`，保存后测试。
-4. 只有结果持续改善时，才继续每次调整一个小步。
-5. 如果多次调整都没有改善，请恢复 `8.40`；问题很可能不是由墨条间距引起。
+{{aa474be23ac89385-e96383474c4d3219}}
+{{aa474be23ac89385-70cd228162d9feb9}}
+{{aa474be23ac89385-c6fcf97b2375c22a}}
+{{aa474be23ac89385-45f7fbb0468282f3}}
+{{aa474be23ac89385-c628dee1197506e4}}
 '''
 translate = '''
-1. Confirm that the value is `8.40`. If it is not, select `Reset to default`, save the setting, and test again.
-2. If dark strips overlap, increase the value by `0.01`, save it, and test.
-3. If light or white gaps appear, decrease the value by `0.01`, save it, and test.
-4. Repeat one small step at a time only while the result is improving.
-5. If several adjustments make no improvement, restore `8.40`; strip spacing is probably not the cause.
+{{aa474be23ac89385-e96383474c4d3219}}
+{{aa474be23ac89385-70cd228162d9feb9}}
+{{aa474be23ac89385-c6fcf97b2375c22a}}
+{{aa474be23ac89385-45f7fbb0468282f3}}
+{{aa474be23ac89385-c628dee1197506e4}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-e96383474c4d3219"
+type = "listItem"
+composite = true
+origin = '''
+1. {{aa474be23ac89385-e96383474c4d3219-d5c55a0f1a09a12f}}
+'''
+translate = '''
+1. {{aa474be23ac89385-e96383474c4d3219-d5c55a0f1a09a12f}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-e96383474c4d3219-d5c55a0f1a09a12f"
+type = "paragraph"
+origin = '''
+确认数值为 `8.40`。如果不是，请选择 `恢复默认值`，保存设置后再次测试。
+'''
+translate = '''
+Confirm that the value is `8.40`. If it is not, select `Reset to default`, save the setting, and test again.
+'''
+
+[[block]]
+key = "aa474be23ac89385-70cd228162d9feb9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{aa474be23ac89385-70cd228162d9feb9-7514555455f9021c}}
+'''
+translate = '''
+2. {{aa474be23ac89385-70cd228162d9feb9-7514555455f9021c}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-70cd228162d9feb9-7514555455f9021c"
+type = "paragraph"
+origin = '''
+如果深色条带发生重叠，请将数值增加 `0.01`，保存后测试。
+'''
+translate = '''
+If dark strips overlap, increase the value by `0.01`, save it, and test.
+'''
+
+[[block]]
+key = "aa474be23ac89385-c6fcf97b2375c22a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{aa474be23ac89385-c6fcf97b2375c22a-63a4b19657dc6f1e}}
+'''
+translate = '''
+3. {{aa474be23ac89385-c6fcf97b2375c22a-63a4b19657dc6f1e}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-c6fcf97b2375c22a-63a4b19657dc6f1e"
+type = "paragraph"
+origin = '''
+如果出现浅色或白色间隙，请将数值减少 `0.01`，保存后测试。
+'''
+translate = '''
+If light or white gaps appear, decrease the value by `0.01`, save it, and test.
+'''
+
+[[block]]
+key = "aa474be23ac89385-45f7fbb0468282f3"
+type = "listItem"
+composite = true
+origin = '''
+4. {{aa474be23ac89385-45f7fbb0468282f3-c4808059c4c5f0d9}}
+'''
+translate = '''
+4. {{aa474be23ac89385-45f7fbb0468282f3-c4808059c4c5f0d9}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-45f7fbb0468282f3-c4808059c4c5f0d9"
+type = "paragraph"
+origin = '''
+只有结果持续改善时，才继续每次调整一个小步。
+'''
+translate = '''
+Repeat one small step at a time only while the result is improving.
+'''
+
+[[block]]
+key = "aa474be23ac89385-c628dee1197506e4"
+type = "listItem"
+composite = true
+origin = '''
+5. {{aa474be23ac89385-c628dee1197506e4-ce860459a3e08fa9}}
+'''
+translate = '''
+5. {{aa474be23ac89385-c628dee1197506e4-ce860459a3e08fa9}}
+'''
+
+[[block]]
+key = "aa474be23ac89385-c628dee1197506e4-ce860459a3e08fa9"
+type = "paragraph"
+origin = '''
+如果多次调整都没有改善，请恢复 `8.40`；问题很可能不是由墨条间距引起。
+'''
+translate = '''
+If several adjustments make no improvement, restore `8.40`; strip spacing is probably not the cause.
 '''
 
 [[block]]
 key = "e6e7d495c5bd6ad4"
+type = "heading"
 origin = '''
 ### 墨水飞散或边缘模糊
 '''
@@ -1763,6 +4089,7 @@ translate = '''
 
 [[block]]
 key = "4f026e1ad83e6d95"
+type = "paragraph"
 origin = '''
 墨水在空气中飞行时会扩散。如果打印头距离物品过高，图稿和文字边缘可能出现云雾状或模糊效果。
 '''
@@ -1772,6 +4099,7 @@ Ink spreads as it travels through the air. If the printhead is too far above the
 
 [[block]]
 key = "aa563beaa81632c0"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-overspray.webp').default}
@@ -1789,6 +4117,7 @@ translate = '''
 
 [[block]]
 key = "0686b7e444bbf9ca"
+type = "paragraph"
 origin = '''
 清晰图稿周围出现云雾状颜色，是墨水飞散的典型表现。
 '''
@@ -1801,20 +4130,105 @@ key = "d8fdf680e8c69a03"
 type = "list"
 composite = true
 origin = '''
-1. 重新测量最高可打印位置，并确认输入的高度。
-2. 观察打印头经过物品上方时的间隙。打印头距离目标表面不超过 `2 mm`（`0.079 in`）时，Panda Treat 的效果最佳。
-3. 如果物品表面高低不平，可在适合的位置增加填充或糖霜来抬高低处。
-4. 关闭附近的风扇，关闭会产生气流的窗户，或将打印机移到空气静止的位置。
+{{d8fdf680e8c69a03-f3ce5cb22c1c2750}}
+{{d8fdf680e8c69a03-113bf940673ef2f3}}
+{{d8fdf680e8c69a03-638c4677725b8444}}
+{{d8fdf680e8c69a03-9bd894d55b65e869}}
 '''
 translate = '''
-1. Measure the highest printable point again and confirm the entered height.
-2. Watch the clearance as the printhead passes over the item. Panda Treat works best when the printhead is no more than `2 mm` (`0.079 in`) above the target.
-3. If the item has high and low areas, add filling or icing to raise the low areas where practical.
-4. Turn off nearby fans, close windows that create a breeze, or move the printer to an area with still air.
+{{d8fdf680e8c69a03-f3ce5cb22c1c2750}}
+{{d8fdf680e8c69a03-113bf940673ef2f3}}
+{{d8fdf680e8c69a03-638c4677725b8444}}
+{{d8fdf680e8c69a03-9bd894d55b65e869}}
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-f3ce5cb22c1c2750"
+type = "listItem"
+composite = true
+origin = '''
+1. {{d8fdf680e8c69a03-f3ce5cb22c1c2750-c1e99b840a320af4}}
+'''
+translate = '''
+1. {{d8fdf680e8c69a03-f3ce5cb22c1c2750-c1e99b840a320af4}}
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-f3ce5cb22c1c2750-c1e99b840a320af4"
+type = "paragraph"
+origin = '''
+重新测量最高可打印位置，并确认输入的高度。
+'''
+translate = '''
+Measure the highest printable point again and confirm the entered height.
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-113bf940673ef2f3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{d8fdf680e8c69a03-113bf940673ef2f3-ab98fd99aed09e77}}
+'''
+translate = '''
+2. {{d8fdf680e8c69a03-113bf940673ef2f3-ab98fd99aed09e77}}
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-113bf940673ef2f3-ab98fd99aed09e77"
+type = "paragraph"
+origin = '''
+观察打印头经过物品上方时的间隙。打印头距离目标表面不超过 `2 mm`（`0.079 in`）时，Panda Treat 的效果最佳。
+'''
+translate = '''
+Watch the clearance as the printhead passes over the item. Panda Treat works best when the printhead is no more than `2 mm` (`0.079 in`) above the target.
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-638c4677725b8444"
+type = "listItem"
+composite = true
+origin = '''
+3. {{d8fdf680e8c69a03-638c4677725b8444-1da13cc56eb59694}}
+'''
+translate = '''
+3. {{d8fdf680e8c69a03-638c4677725b8444-1da13cc56eb59694}}
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-638c4677725b8444-1da13cc56eb59694"
+type = "paragraph"
+origin = '''
+如果物品表面高低不平，可在适合的位置增加填充或糖霜来抬高低处。
+'''
+translate = '''
+If the item has high and low areas, add filling or icing to raise the low areas where practical.
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-9bd894d55b65e869"
+type = "listItem"
+composite = true
+origin = '''
+4. {{d8fdf680e8c69a03-9bd894d55b65e869-e2ae88b55d7b67f2}}
+'''
+translate = '''
+4. {{d8fdf680e8c69a03-9bd894d55b65e869-e2ae88b55d7b67f2}}
+'''
+
+[[block]]
+key = "d8fdf680e8c69a03-9bd894d55b65e869-e2ae88b55d7b67f2"
+type = "paragraph"
+origin = '''
+关闭附近的风扇，关闭会产生气流的窗户，或将打印机移到空气静止的位置。
+'''
+translate = '''
+Turn off nearby fans, close windows that create a breeze, or move the printer to an area with still air.
 '''
 
 [[block]]
 key = "2965f1b82d307573"
+type = "paragraph"
 origin = '''
 切勿把间隙减小到打印头可能接触物品的程度。
 '''
@@ -1824,6 +4238,7 @@ Never reduce the clearance so far that the printhead can touch the item.
 
 [[block]]
 key = "f664b221f502c9b5"
+type = "heading"
 origin = '''
 ### 图像异常或出现意外颜色
 '''
@@ -1833,6 +4248,7 @@ translate = '''
 
 [[block]]
 key = "cf7a6b6db4589121"
+type = "paragraph"
 origin = '''
 额外颜色，雾状痕迹，颜色极浅或随机线条，可能是墨盒与 Panda Treat 之间电气接触不良造成的。
 '''
@@ -1842,6 +4258,7 @@ Extra colours, haze, extremely pale output, or random lines can be caused by poo
 
 [[block]]
 key = "4e20de2c4ce25a20"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-corrupted-images.webp').default}
@@ -1859,6 +4276,7 @@ translate = '''
 
 [[block]]
 key = "2c3ecdead154be7a"
+type = "paragraph"
 origin = '''
 意外颜色和断裂条带可能表示墨盒电气接触不良。
 '''
@@ -1871,22 +4289,128 @@ key = "666e3f0ceef6e786"
 type = "list"
 composite = true
 origin = '''
-1. 关闭打印机电源并取下墨盒。
-2. 用干净的铅笔橡皮轻轻擦拭墨盒铜触点。
-3. 检查 Panda Treat PCB 的下边缘是否完全贴合打印支架。如果存在间隙，请松开安装螺丝，均匀向下按压 PCB，然后重新拧紧螺丝。
-4. 重新安装墨盒，确保铜触点与 Panda Treat 铜针牢固，均匀接触。
-5. 按照上方喷嘴堵塞流程擦拭喷嘴，然后再次测试。
+{{666e3f0ceef6e786-fa5d60f7ab0fadb8}}
+{{666e3f0ceef6e786-e32aa7f6c98eedee}}
+{{666e3f0ceef6e786-8fda3f717b620790}}
+{{666e3f0ceef6e786-410ac69a86b76be0}}
+{{666e3f0ceef6e786-961a7b626d6e9d60}}
 '''
 translate = '''
-1. Power off the printer and remove the cartridge.
-2. Gently clean the cartridge's copper pads with a clean pencil eraser.
-3. Check that the lower edge of the Panda Treat PCB sits fully against the printed mount. If there is a gap, loosen the mounting screws, press the PCB down evenly, and retighten the screws.
-4. Reinstall the cartridge so its copper pads make firm, even contact with the Panda Treat pins.
-5. Wipe the nozzles using the clogged-nozzle process above, then test again.
+{{666e3f0ceef6e786-fa5d60f7ab0fadb8}}
+{{666e3f0ceef6e786-e32aa7f6c98eedee}}
+{{666e3f0ceef6e786-8fda3f717b620790}}
+{{666e3f0ceef6e786-410ac69a86b76be0}}
+{{666e3f0ceef6e786-961a7b626d6e9d60}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-fa5d60f7ab0fadb8"
+type = "listItem"
+composite = true
+origin = '''
+1. {{666e3f0ceef6e786-fa5d60f7ab0fadb8-296a6498ab875442}}
+'''
+translate = '''
+1. {{666e3f0ceef6e786-fa5d60f7ab0fadb8-296a6498ab875442}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-fa5d60f7ab0fadb8-296a6498ab875442"
+type = "paragraph"
+origin = '''
+关闭打印机电源并取下墨盒。
+'''
+translate = '''
+Power off the printer and remove the cartridge.
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-e32aa7f6c98eedee"
+type = "listItem"
+composite = true
+origin = '''
+2. {{666e3f0ceef6e786-e32aa7f6c98eedee-0283753a7d03900a}}
+'''
+translate = '''
+2. {{666e3f0ceef6e786-e32aa7f6c98eedee-0283753a7d03900a}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-e32aa7f6c98eedee-0283753a7d03900a"
+type = "paragraph"
+origin = '''
+用干净的铅笔橡皮轻轻擦拭墨盒铜触点。
+'''
+translate = '''
+Gently clean the cartridge's copper pads with a clean pencil eraser.
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-8fda3f717b620790"
+type = "listItem"
+composite = true
+origin = '''
+3. {{666e3f0ceef6e786-8fda3f717b620790-314c8836ea597db7}}
+'''
+translate = '''
+3. {{666e3f0ceef6e786-8fda3f717b620790-314c8836ea597db7}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-8fda3f717b620790-314c8836ea597db7"
+type = "paragraph"
+origin = '''
+检查 Panda Treat PCB 的下边缘是否完全贴合打印支架。如果存在间隙，请松开安装螺丝，均匀向下按压 PCB，然后重新拧紧螺丝。
+'''
+translate = '''
+Check that the lower edge of the Panda Treat PCB sits fully against the printed mount. If there is a gap, loosen the mounting screws, press the PCB down evenly, and retighten the screws.
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-410ac69a86b76be0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{666e3f0ceef6e786-410ac69a86b76be0-92fd89629e7c4fa9}}
+'''
+translate = '''
+4. {{666e3f0ceef6e786-410ac69a86b76be0-92fd89629e7c4fa9}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-410ac69a86b76be0-92fd89629e7c4fa9"
+type = "paragraph"
+origin = '''
+重新安装墨盒，确保铜触点与 Panda Treat 铜针牢固，均匀接触。
+'''
+translate = '''
+Reinstall the cartridge so its copper pads make firm, even contact with the Panda Treat pins.
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-961a7b626d6e9d60"
+type = "listItem"
+composite = true
+origin = '''
+5. {{666e3f0ceef6e786-961a7b626d6e9d60-3c98fd3206137320}}
+'''
+translate = '''
+5. {{666e3f0ceef6e786-961a7b626d6e9d60-3c98fd3206137320}}
+'''
+
+[[block]]
+key = "666e3f0ceef6e786-961a7b626d6e9d60-3c98fd3206137320"
+type = "paragraph"
+origin = '''
+按照上方喷嘴堵塞流程擦拭喷嘴，然后再次测试。
+'''
+translate = '''
+Wipe the nozzles using the clogged-nozzle process above, then test again.
 '''
 
 [[block]]
 key = "ae0583a27007ca9e"
+type = "paragraph"
 origin = '''
 请勿使用金属工具刮擦铜触点，也不要用手指触摸触点。
 '''
@@ -1896,6 +4420,7 @@ Do not scrape the copper pads with metal tools and do not touch them with your f
 
 [[block]]
 key = "a6acadc1c2d7266d"
+type = "heading"
 origin = '''
 ### 墨盒存放
 '''
@@ -1905,6 +4430,7 @@ translate = '''
 
 [[block]]
 key = "a91ffd8f661a359e"
+type = "paragraph"
 origin = '''
 不使用墨盒时，请始终将它直立放入装有硅胶密封件的随附墨盒支架中。不要侧放或倒置，也不要让喷嘴暴露超过必要时间。完整的存放，密封件更换和维护说明请参阅[墨盒处理](./panda-treat-hardware.mdx#墨盒处理)。
 '''
@@ -1914,6 +4440,7 @@ Store the cartridge upright in the supplied holder with the silicone seal instal
 
 [[block]]
 key = "36d00c71b40f2e19"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/panda-treat-troubleshooting-cartridge-storage.webp').default}
@@ -1931,6 +4458,7 @@ translate = '''
 
 [[block]]
 key = "2778c5ed26198b65"
+type = "paragraph"
 origin = '''
 将墨盒直立存放在装有硅胶密封件的支架中。
 '''
@@ -1940,6 +4468,7 @@ Store the cartridge upright in its holder with the silicone seal fitted.
 
 [[block]]
 key = "3b3f8c39c940359f"
+type = "heading"
 origin = '''
 ### 恢复缺失或损坏的打印界面
 '''
@@ -1949,6 +4478,7 @@ translate = '''
 
 [[block]]
 key = "7bd8a83fbc7e39ce"
+type = "paragraph"
 origin = '''
 如果正常的饼干 / 蛋糕，饮品和故障排查首页为空白或缺失，但设置站点仍能打开，则用户界面文件可能缺失或损坏。此时固件和设置站点仍可能正常工作。
 '''
@@ -1958,6 +4488,7 @@ If the normal Cookie/Cake, Beverage, and Troubleshooting landing page is blank o
 
 [[block]]
 key = "548038ed28618f8c"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 可以访问互联网：
 '''
@@ -1970,20 +4501,105 @@ key = "36c014fee9981df4"
 type = "list"
 composite = true
 origin = '''
-1. 打开设置站点并进入 `设置和更新`。
-2. 选择 `检查更新`。
-3. 如果页面提供用户界面修复或更新，请确认操作，并保持 Panda Treat 通电和联网，直到更新完成。
-4. Panda Treat 重启后，选择 `犒劳自己` 或重新打开其 `.local` 地址。
+{{36c014fee9981df4-2d480716f5ff7398}}
+{{36c014fee9981df4-61d785a1e8ecd233}}
+{{36c014fee9981df4-1474dfecc97c4add}}
+{{36c014fee9981df4-ca7d629161cc6575}}
 '''
 translate = '''
-1. Open the settings site and go to `Settings & Updates`.
-2. Select `Check for updates`.
-3. If a user-interface repair or update is offered, confirm it and keep Panda Treat powered on and connected until it completes.
-4. After Panda Treat restarts, select `Treat Yourself` or reopen its `.local` address.
+{{36c014fee9981df4-2d480716f5ff7398}}
+{{36c014fee9981df4-61d785a1e8ecd233}}
+{{36c014fee9981df4-1474dfecc97c4add}}
+{{36c014fee9981df4-ca7d629161cc6575}}
+'''
+
+[[block]]
+key = "36c014fee9981df4-2d480716f5ff7398"
+type = "listItem"
+composite = true
+origin = '''
+1. {{36c014fee9981df4-2d480716f5ff7398-d40b83109b3b32c6}}
+'''
+translate = '''
+1. {{36c014fee9981df4-2d480716f5ff7398-d40b83109b3b32c6}}
+'''
+
+[[block]]
+key = "36c014fee9981df4-2d480716f5ff7398-d40b83109b3b32c6"
+type = "paragraph"
+origin = '''
+打开设置站点并进入 `设置和更新`。
+'''
+translate = '''
+Open the settings site and go to `Settings & Updates`.
+'''
+
+[[block]]
+key = "36c014fee9981df4-61d785a1e8ecd233"
+type = "listItem"
+composite = true
+origin = '''
+2. {{36c014fee9981df4-61d785a1e8ecd233-d62d3be50a667cbc}}
+'''
+translate = '''
+2. {{36c014fee9981df4-61d785a1e8ecd233-d62d3be50a667cbc}}
+'''
+
+[[block]]
+key = "36c014fee9981df4-61d785a1e8ecd233-d62d3be50a667cbc"
+type = "paragraph"
+origin = '''
+选择 `检查更新`。
+'''
+translate = '''
+Select `Check for updates`.
+'''
+
+[[block]]
+key = "36c014fee9981df4-1474dfecc97c4add"
+type = "listItem"
+composite = true
+origin = '''
+3. {{36c014fee9981df4-1474dfecc97c4add-6674ac0fe7106235}}
+'''
+translate = '''
+3. {{36c014fee9981df4-1474dfecc97c4add-6674ac0fe7106235}}
+'''
+
+[[block]]
+key = "36c014fee9981df4-1474dfecc97c4add-6674ac0fe7106235"
+type = "paragraph"
+origin = '''
+如果页面提供用户界面修复或更新，请确认操作，并保持 Panda Treat 通电和联网，直到更新完成。
+'''
+translate = '''
+If a user-interface repair or update is offered, confirm it and keep Panda Treat powered on and connected until it completes.
+'''
+
+[[block]]
+key = "36c014fee9981df4-ca7d629161cc6575"
+type = "listItem"
+composite = true
+origin = '''
+4. {{36c014fee9981df4-ca7d629161cc6575-c8a92b52dd48ade4}}
+'''
+translate = '''
+4. {{36c014fee9981df4-ca7d629161cc6575-c8a92b52dd48ade4}}
+'''
+
+[[block]]
+key = "36c014fee9981df4-ca7d629161cc6575-c8a92b52dd48ade4"
+type = "paragraph"
+origin = '''
+Panda Treat 重启后，选择 `犒劳自己` 或重新打开其 `.local` 地址。
+'''
+translate = '''
+After Panda Treat restarts, select `Treat Yourself` or reopen its `.local` address.
 '''
 
 [[block]]
 key = "e78ad67bc57cdff5"
+type = "paragraph"
 origin = '''
 如果 Panda Treat 无法访问互联网：
 '''
@@ -1996,22 +4612,128 @@ key = "0a0f5532a36c0140"
 type = "list"
 composite = true
 origin = '''
-1. 在其他设备上从 [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases) 下载兼容的 Panda Treat 版本。
-2. 在设置站点中打开 `手动更新`。
-3. 选择文件名标明为 **UI** 更新并以 `.bin` 结尾的文件。
-4. 开始用户界面更新，并保持电源连接，直到 Panda Treat 报告完成并重启。
-5. 重新打开 `.local` 地址并选择 `犒劳自己`。
+{{0a0f5532a36c0140-7f11cb228afb6b0b}}
+{{0a0f5532a36c0140-382795ac98844b9d}}
+{{0a0f5532a36c0140-2e39ea16f9997f97}}
+{{0a0f5532a36c0140-960dc84a8cb47cf2}}
+{{0a0f5532a36c0140-233f97ce05ff317d}}
 '''
 translate = '''
-1. On another device, download the compatible Panda Treat release from [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases).
-2. Open `Manual update` in the settings site.
-3. Choose the file whose name identifies it as the **UI** update and ends in `.bin`.
-4. Start the user-interface update and keep power connected until Panda Treat reports completion and restarts.
-5. Reopen the `.local` address and select `Treat Yourself`.
+{{0a0f5532a36c0140-7f11cb228afb6b0b}}
+{{0a0f5532a36c0140-382795ac98844b9d}}
+{{0a0f5532a36c0140-2e39ea16f9997f97}}
+{{0a0f5532a36c0140-960dc84a8cb47cf2}}
+{{0a0f5532a36c0140-233f97ce05ff317d}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-7f11cb228afb6b0b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0a0f5532a36c0140-7f11cb228afb6b0b-91895ec8fc412eb3}}
+'''
+translate = '''
+1. {{0a0f5532a36c0140-7f11cb228afb6b0b-91895ec8fc412eb3}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-7f11cb228afb6b0b-91895ec8fc412eb3"
+type = "paragraph"
+origin = '''
+在其他设备上从 [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases) 下载兼容的 Panda Treat 版本。
+'''
+translate = '''
+On another device, download the compatible Panda Treat release from [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases).
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-382795ac98844b9d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0a0f5532a36c0140-382795ac98844b9d-70be94287dee3d5f}}
+'''
+translate = '''
+2. {{0a0f5532a36c0140-382795ac98844b9d-70be94287dee3d5f}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-382795ac98844b9d-70be94287dee3d5f"
+type = "paragraph"
+origin = '''
+在设置站点中打开 `手动更新`。
+'''
+translate = '''
+Open `Manual update` in the settings site.
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-2e39ea16f9997f97"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0a0f5532a36c0140-2e39ea16f9997f97-d64fae6fc725c2ac}}
+'''
+translate = '''
+3. {{0a0f5532a36c0140-2e39ea16f9997f97-d64fae6fc725c2ac}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-2e39ea16f9997f97-d64fae6fc725c2ac"
+type = "paragraph"
+origin = '''
+选择文件名标明为 **UI** 更新并以 `.bin` 结尾的文件。
+'''
+translate = '''
+Choose the file whose name identifies it as the **UI** update and ends in `.bin`.
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-960dc84a8cb47cf2"
+type = "listItem"
+composite = true
+origin = '''
+4. {{0a0f5532a36c0140-960dc84a8cb47cf2-ee1269bbc2606421}}
+'''
+translate = '''
+4. {{0a0f5532a36c0140-960dc84a8cb47cf2-ee1269bbc2606421}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-960dc84a8cb47cf2-ee1269bbc2606421"
+type = "paragraph"
+origin = '''
+开始用户界面更新，并保持电源连接，直到 Panda Treat 报告完成并重启。
+'''
+translate = '''
+Start the user-interface update and keep power connected until Panda Treat reports completion and restarts.
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-233f97ce05ff317d"
+type = "listItem"
+composite = true
+origin = '''
+5. {{0a0f5532a36c0140-233f97ce05ff317d-3cf138bc17ca0123}}
+'''
+translate = '''
+5. {{0a0f5532a36c0140-233f97ce05ff317d-3cf138bc17ca0123}}
+'''
+
+[[block]]
+key = "0a0f5532a36c0140-233f97ce05ff317d-3cf138bc17ca0123"
+type = "paragraph"
+origin = '''
+重新打开 `.local` 地址并选择 `犒劳自己`。
+'''
+translate = '''
+Reopen the `.local` address and select `Treat Yourself`.
 '''
 
 [[block]]
 key = "d59dc93b4019b8f4"
+type = "paragraph"
 origin = '''
 固件和 UI 文件不能互换。切勿将标有 `firmware` 的文件上传到用户界面更新控件，也不要将标有 `UI` 的文件上传到固件更新控件。
 '''
@@ -2021,6 +4743,7 @@ Firmware and UI files are not interchangeable. Never upload a file marked `firmw
 
 [[block]]
 key = "b5c8a51ddc523408"
+type = "heading"
 origin = '''
 ### 为技术支持准备信息
 '''
@@ -2030,6 +4753,7 @@ translate = '''
 
 [[block]]
 key = "e46259d33d4fb0ce"
+type = "paragraph"
 origin = '''
 完成相关故障排查步骤后问题仍然存在时，请记录：
 '''
@@ -2042,24 +4766,151 @@ key = "9b7a52d861457ebe"
 type = "list"
 composite = true
 origin = '''
-- 打印瑕疵和墨盒触点区域的清晰照片；
-- 打印机型号；
-- Panda Treat 固件和用户界面版本；
-- 输入的尺寸和选中的打印选项；
-- 当前墨条间距数值；以及
-- 已经尝试过的步骤。
+{{9b7a52d861457ebe-7f5cba0dab75bb94}}
+{{9b7a52d861457ebe-da85d4e09491486e}}
+{{9b7a52d861457ebe-fbb32c9f7f7929ee}}
+{{9b7a52d861457ebe-761acfc135959d4d}}
+{{9b7a52d861457ebe-c967de02d5f0f056}}
+{{9b7a52d861457ebe-fbff1aea9bcc15ee}}
 '''
 translate = '''
-- clear photographs of the printed fault and cartridge contact area;
-- the printer model;
-- the Panda Treat firmware and user-interface versions;
-- the entered dimensions and selected print options;
-- the current `Ink strip spacing` value; and
-- the steps already attempted.
+{{9b7a52d861457ebe-7f5cba0dab75bb94}}
+{{9b7a52d861457ebe-da85d4e09491486e}}
+{{9b7a52d861457ebe-fbb32c9f7f7929ee}}
+{{9b7a52d861457ebe-761acfc135959d4d}}
+{{9b7a52d861457ebe-c967de02d5f0f056}}
+{{9b7a52d861457ebe-fbff1aea9bcc15ee}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-7f5cba0dab75bb94"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-7f5cba0dab75bb94-252c3cf063e4ff56}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-7f5cba0dab75bb94-252c3cf063e4ff56}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-7f5cba0dab75bb94-252c3cf063e4ff56"
+type = "paragraph"
+origin = '''
+打印瑕疵和墨盒触点区域的清晰照片；
+'''
+translate = '''
+clear photographs of the printed fault and cartridge contact area;
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-da85d4e09491486e"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-da85d4e09491486e-35d15e5d45372192}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-da85d4e09491486e-35d15e5d45372192}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-da85d4e09491486e-35d15e5d45372192"
+type = "paragraph"
+origin = '''
+打印机型号；
+'''
+translate = '''
+the printer model;
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-fbb32c9f7f7929ee"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-fbb32c9f7f7929ee-80241bc8aa4bb4dd}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-fbb32c9f7f7929ee-80241bc8aa4bb4dd}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-fbb32c9f7f7929ee-80241bc8aa4bb4dd"
+type = "paragraph"
+origin = '''
+Panda Treat 固件和用户界面版本；
+'''
+translate = '''
+the Panda Treat firmware and user-interface versions;
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-761acfc135959d4d"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-761acfc135959d4d-edc747b387f24878}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-761acfc135959d4d-edc747b387f24878}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-761acfc135959d4d-edc747b387f24878"
+type = "paragraph"
+origin = '''
+输入的尺寸和选中的打印选项；
+'''
+translate = '''
+the entered dimensions and selected print options;
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-c967de02d5f0f056"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-c967de02d5f0f056-2975d758c6f4125c}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-c967de02d5f0f056-2975d758c6f4125c}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-c967de02d5f0f056-2975d758c6f4125c"
+type = "paragraph"
+origin = '''
+当前墨条间距数值；以及
+'''
+translate = '''
+the current `Ink strip spacing` value; and
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-fbff1aea9bcc15ee"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b7a52d861457ebe-fbff1aea9bcc15ee-726eab0d6134777d}}
+'''
+translate = '''
+- {{9b7a52d861457ebe-fbff1aea9bcc15ee-726eab0d6134777d}}
+'''
+
+[[block]]
+key = "9b7a52d861457ebe-fbff1aea9bcc15ee-726eab0d6134777d"
+type = "paragraph"
+origin = '''
+已经尝试过的步骤。
+'''
+translate = '''
+the steps already attempted.
 '''
 
 [[block]]
 key = "96660d5feab42270"
+type = "paragraph"
 origin = '''
 这些信息能帮助技术支持更快确定原因，避免要求你重复相同检查。
 '''

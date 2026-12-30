@@ -18,10 +18,10 @@ The BIQU Panda Jetpack is a lightweight printhead upgrade solution designed for 
 
 ## Packaging List
 
-| Item                                              | Qty  |
-| ------------------------------------------------- | ---- |
-| Panda Jetpack                                     | 1    |
-| Fan Hub Sticker (with 6 small stickers included.) | 1    |
+| Item | Qty |
+| --- | --- |
+| Panda Jetpack | 1 |
+| Cartoon panda sticker | 1 |
 
 </div>
 
@@ -33,7 +33,7 @@ Panda Jetpack, Small Hex Keys H1.5 and H2.0, as shown in the image below.
 
 <ImageView src={require('@site/docs/panda-series/module/panda-jetpack/img/Panda_Jetpack_Installation1.webp').default} width="600"/>
 
-**Assembly of P1** 
+**Assembly of P1**
 
 1. Turn off the printer and remove the outer casing. Disconnect the fan connector (as indicated by the red circle).
 

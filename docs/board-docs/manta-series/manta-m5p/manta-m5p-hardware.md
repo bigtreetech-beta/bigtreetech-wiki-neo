@@ -63,7 +63,7 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/big
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR 模式">
-        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+        按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
         <ImageView
             src={require('./img/manta-m5p-driver-step.png').default}
             alt="" width="80%"
@@ -81,7 +81,7 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/big
 
 :::warning
 
-使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，再按图设置跳线。48 V 电源只能接到驱动专用电源输入端，切勿接到主板电源输入端或热床输出端。
 
 :::
 
