@@ -297,7 +297,7 @@ import TabItem from '@theme/TabItem';
             https://www.raspberrypi.com/documentation/computers/camera_software.html
     </TabItem>
     <TabItem value="cb2" label="BIGTREETECH CB2">
-        1. 在`/boot/armbianEnv.txt`文件的`overlays`的值中添加 `csi` 配置，多个配置中间用空格隔开,然后重启设备。CB2的系统镜像中目前仅适配了` ov5647` 和 `imx219`的驱动，所以目前仅支持这两款类型的CSI摄像头，系统会自动识别摄像头类型，无需额外设置。
+        1. 在 `/boot/armbianEnv.txt` 文件的 `overlays` 的值中添加 `csi` 配置，多个配置中间用空格隔开,然后重启设备。CB2 的系统镜像中目前仅适配了 `ov5647` 和 `imx219` 的驱动，所以目前仅支持这两款类型的 CSI 摄像头，系统会自动识别摄像头类型，无需额外设置。
 
         2. 启动后使用命令
 
@@ -372,7 +372,7 @@ import TabItem from '@theme/TabItem';
             ```
     </TabItem>
     <TabItem value="cb2" label="BIGTREETECH CB2">
-        1. 在 `/boot/armbianEnv.txt `文件的`overlays`的值中添加` rtc_pcf8563 `配置，多个配置中间用空格隔开，然后重启设备。
+        1. 在 `/boot/armbianEnv.txt` 文件的 `overlays` 的值中添加 `rtc_pcf8563` 配置，多个配置中间用空格隔开，然后重启设备。
 
         2. 启动后使用命令
 
