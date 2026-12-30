@@ -27,7 +27,3 @@ Panda PTFree is a handy tool designed for making PTFE tube removal faster and ea
 <ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/usage-1.webp').default} width="60%"/>
 
 <ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/usage-2.webp').default} width="60%"/>
-
-## Technical Support
-
-Was this page helpful? If you have any questions about product usage or encounter issues, please contact our after-sales team at [service001@biqu3d.com](mailto:service001@biqu3d.com).
