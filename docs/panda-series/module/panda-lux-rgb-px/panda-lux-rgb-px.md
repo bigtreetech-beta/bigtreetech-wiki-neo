@@ -215,7 +215,6 @@ Panda Lux RGB PX，专为 Bambu Lab P1/X1 系列设计，集明亮白光 LED 与
    <ImageView src={require('./img/panda_lux_rgb_px_guide12.webp').default} width="60%"/>
 
 3. 输入打印机的访问码。
-
    在打印机上找到 `配对码`（以 P1 系列为例）。
 
    <ImageView src={require('./img/panda_lux_rgb_px_guide13.webp').default} width="60%"/>

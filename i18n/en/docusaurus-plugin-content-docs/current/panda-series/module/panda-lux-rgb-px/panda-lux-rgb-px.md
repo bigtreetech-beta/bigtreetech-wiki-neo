@@ -74,7 +74,7 @@ Panda Lux RGB PX – Engineered for the Bambu Lab P1/X1 series, this dual-functi
 
 ### <span id="配件说明" style={{scrollMarginTop: "inherit"}} />Accessories
 
-For X1C and X1E printers, it is recommended to use the Panda Branch as the power source for optimal cable routing. Otherwise, a separate 5V USB power adapter is required.
+- For X1C and X1E printers, it is recommended to use the Panda Branch as the power source for optimal cable routing. Otherwise, a separate 5V USB power adapter is required.
 
 ### <span id="usb-产品兼容性" style={{scrollMarginTop: "inherit"}} />USB Product Compatibility
 
@@ -227,7 +227,9 @@ Select a language (English by default), then tap `Next`.
    <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/en/p1-1-2-3.webp').default} width="60%"/>
 
    <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/en/p1-4-5.webp').default} width="60%"/>
+
    Enter the code in the `Access Code` field and tap `Bind`.
+
    <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/en/printer-bind.webp').default} width="60%"/>
 
    <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/en/bind-ok.webp').default} width="60%"/>
@@ -293,6 +295,8 @@ Select a language (English by default), then tap `Next`.
 5. Select [Restore Factory Settings](#first-connection) and confirm.
 
 ### <span id="控制面板界面" style={{scrollMarginTop: "inherit"}} />Control Page
+
+**Page controls**
 
 <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/en/panel.webp').default} width="60%"/>
 
