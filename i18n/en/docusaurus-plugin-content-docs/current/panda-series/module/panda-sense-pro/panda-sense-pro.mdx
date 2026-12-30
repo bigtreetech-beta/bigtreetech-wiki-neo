@@ -382,11 +382,11 @@ Go to the HA configuration page, enter the IP address of your Panda Sense Pro, a
 
     <ImageView src={require('./img/panda-sense-pro-ha-11-en.webp').default} width="256"/>
 
-12. In the entity pop-up window, rename the entity ID in the "Entity ID*" field. Use the following format: product name + MAC address, for example: `panda_sense_pro_e10d0cf132b7324`. Then click the "UPDATE" button to complete the entity ID change.
+12. Enter the full entity ID in the **Entity ID** field, then click **Update**. In the screenshot, the air quality index (AQI) entity ID is `sensor.panda_sense_pro_e10d0cf132b7324_aqi`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-12-en.webp').default} width="256"/>
 
-13. Rename the remaining sensor entities in the same way.
+13. Use the same device identifier for all entities on this device (`panda_sense_pro_e10d0cf132b7324` in the screenshot). Keep `sensor.` and the suffix for each sensor, such as `_aqi` or `_humidity`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-13-en.webp').default} width="256"/>
 
@@ -420,7 +420,7 @@ Go to the HA configuration page, enter the IP address of your Panda Sense Pro, a
 
     <ImageView src={require('./img/panda-sense-pro-ha-20-en.webp').default} width="256"/>
 
-8. Copy the configuration code from "Dashboard configuration file.yml" and paste it into Notepad. Replace `panda_sense_pro_e1014c19f4468dc` with your device's ID, for example: `panda_sense_pro_e10d0cf132b7324`.
+8. Copy the dashboard configuration below into Notepad. Replace every occurrence of `panda_sense_pro_e1014c19f4468dc` with the device identifier you used when renaming the entities, for example, `panda_sense_pro_e10d0cf132b7324`.
 
     <ImageView src={require('./img/panda-sense-pro-ha-24-en.webp').default} width="256"/>
 
