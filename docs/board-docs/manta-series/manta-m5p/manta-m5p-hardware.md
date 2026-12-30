@@ -63,7 +63,7 @@ Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/big
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR 模式">
-        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+        按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
         <ImageView
             src={require('./img/manta-m5p-driver-step.png').default}
             alt="" width="80%"

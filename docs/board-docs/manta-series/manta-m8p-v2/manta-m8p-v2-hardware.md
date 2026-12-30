@@ -56,13 +56,7 @@ Manta M8P V2 原理图 [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR 模式">
-        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
-
-        :::info[已知问题]
-
-        如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
-
-        :::
+        按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
 
         <ImageView src={require('./img/m8p_v2_0_step-dir.png').default} width="100%"/>
     </TabItem>

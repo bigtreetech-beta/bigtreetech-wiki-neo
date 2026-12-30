@@ -56,7 +56,7 @@ Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://gith
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR 模式">
-        使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+        按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
         <ImageView src={require('./img/M4P_Stepper_Driver.webp').default} width="100%"/>
     </TabItem>
 </Tabs>

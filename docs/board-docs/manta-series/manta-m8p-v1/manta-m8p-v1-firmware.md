@@ -48,10 +48,12 @@ ip link show can0
 
 先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
 
-<Tabs groupId="m8p-version-config">
-    <TabItem value="m8p-v1-1" label="Manta M8P V1.1" default>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
         [下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+
+        V1.1 的 `FAN4` 是两线接口。在下载的配置文件中启用 `[heater_fan fan4]` 时，使用 `pin: PE4`，不要启用 `tachometer_pin: PC13`。
 
         若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
 
@@ -196,7 +198,6 @@ ip link show can0
         ; Fan4
         ;[heater_fan fan4]
         ;pin: PE4
-        ;tachometer_pin: PC13
 
         ; Fan5
         ;[heater_fan fan5]
@@ -380,7 +381,7 @@ ip link show can0
 
         </details>
     </TabItem>
-    <TabItem value="m8p-v1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
 
         [下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
 

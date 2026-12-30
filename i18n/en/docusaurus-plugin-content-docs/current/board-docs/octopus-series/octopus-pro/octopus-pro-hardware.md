@@ -119,7 +119,7 @@ Use a USB-C data cable or wire UART2 as shown. For UART, cross TX and RX and con
 
         <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir.webp').default} width="80%"/>
 
-        Set the microstep jumpers for the installed driver.
+        Set the microstep jumpers for the installed driver. For the A4988 or DRV8825, also use a jumper to short `RST` and `SLP`.
 
         <ImageView src={require('@site/docs/board-docs/octopus-series/octopus-pro/img/octopus-pro-driver-step-dir-config.webp').default} width="80%"/>
 

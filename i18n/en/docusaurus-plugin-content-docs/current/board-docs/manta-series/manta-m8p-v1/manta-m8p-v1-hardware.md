@@ -46,11 +46,14 @@ Manta M8P V1.1 Schematic [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.co
 
 :::
 
-<Tabs groupId="m8p-pinout">
-    <TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+        On V1.1, `FAN4` is a two-pin connector. Ignore the four-pin `FAN4` label in the diagram. `PC13` is on a separate header, `J37`.
+
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_pinout-v1_1.png').default} width="100%"/>
     </TabItem>
-    <TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_pinout-v1_0.png').default} width="100%"/>
     </TabItem>
 </Tabs>
@@ -62,8 +65,6 @@ CAN interface (two 2-pin XH2.54 connectors)
 USB port function selection (UART-to-USB or USB OTG)
 
 Pi FAN (controlled by GPIO26)
-
-FAN4 is changed to a two-wire controllable fan.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_Add_Func1.png').default} width="80%"/>
 
@@ -101,13 +102,7 @@ Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any
 
 #### STEP/DIR-Only Drivers
 
-For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
-
-:::info[Known Issues]
-
-When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
-
-:::
+Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_Dri_Step.png').default} width="80%"/>
 
@@ -175,7 +170,27 @@ Set the jumpers to match the fans' rated voltages.
 
 ### PWM Fan Wiring (4-Pin)
 
-<ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_4_pin_pwm.png').default} width="60%"/>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+        Connect a four-wire PWM fan to `FAN5` or `FAN6`. `FAN4` only supports two-wire fans. It uses `PE4` for control and has no tachometer input.
+
+        The table lists the pins from left to right with the board oriented as shown in the pinout diagram above.
+
+        | Port | PWM control | Tachometer | Supply | Ground |
+        | --- | --- | --- | --- | --- |
+        | FAN5 | PB8 | PC14 | VF5 | GND |
+        | FAN6 | PB9 | PC15 | VF6 | GND |
+
+    </TabItem>
+    <TabItem value="v1-0" label="Manta M8P V1.0">
+
+        Connect a four-wire PWM fan to `FAN4`, `FAN5`, or `FAN6`. `FAN4` uses `PE4` for PWM control and `PC13` for the tachometer signal.
+
+        <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_4_pin_pwm.png').default} width="60%"/>
+
+    </TabItem>
+</Tabs>
 
 ### Temperature Sensor Setup ($100\,\mathrm{k}\Omega$ NTC or PT1000)
 

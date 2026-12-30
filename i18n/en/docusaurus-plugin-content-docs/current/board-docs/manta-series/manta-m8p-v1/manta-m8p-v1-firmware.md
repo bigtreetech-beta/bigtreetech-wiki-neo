@@ -48,10 +48,12 @@ Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard U
 
 Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
 
-<Tabs groupId="m8p-version-config">
-    <TabItem value="m8p-v1-1" label="Manta M8P V1.1" default>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
         [Download the official M8P V1.1 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+
+        On V1.1, `FAN4` is a two-pin connector. When enabling `[heater_fan fan4]` in the downloaded file, use `pin: PE4` and leave `tachometer_pin: PC13` commented out.
 
         If your browser displays the file as text, save it with the `.cfg` extension.
 
@@ -196,7 +198,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ; Fan4
         ;[heater_fan fan4]
         ;pin: PE4
-        ;tachometer_pin: PC13
 
         ; Fan5
         ;[heater_fan fan5]
@@ -380,7 +381,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 
         </details>
     </TabItem>
-    <TabItem value="m8p-v1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
 
         [Download the official M8P V1.0 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
 

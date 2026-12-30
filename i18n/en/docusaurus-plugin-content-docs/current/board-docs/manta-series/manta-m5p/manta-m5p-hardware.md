@@ -63,7 +63,7 @@ Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/big
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR Mode">
-        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+        Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
         <ImageView
             src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-driver-step.png').default}
             alt="" width="80%"

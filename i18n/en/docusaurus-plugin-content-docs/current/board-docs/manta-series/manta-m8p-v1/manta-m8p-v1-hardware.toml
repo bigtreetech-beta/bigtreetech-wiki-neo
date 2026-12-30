@@ -259,39 +259,55 @@ Manta M8P V1.1 Schematic [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.co
 '''
 
 [[block]]
-key = "9ce694e67aee11ec"
+key = "e07cb8567e9febdc"
 type = "tabs"
 composite = true
 origin = '''
-<Tabs groupId="m8p-pinout">
-    {{9ce694e67aee11ec-960b49bcb42acddf}}
-    {{9ce694e67aee11ec-9590bb05f1e136ba}}
+<Tabs groupId="m8p-v1-board" queryString="board">
+    {{e07cb8567e9febdc-872eddaea294888b}}
+    {{e07cb8567e9febdc-579e2faea53011f2}}
 </Tabs>
 '''
 translate = '''
-<Tabs groupId="m8p-pinout">
-    {{9ce694e67aee11ec-960b49bcb42acddf}}
-    {{9ce694e67aee11ec-9590bb05f1e136ba}}
+<Tabs groupId="m8p-v1-board" queryString="board">
+    {{e07cb8567e9febdc-872eddaea294888b}}
+    {{e07cb8567e9febdc-579e2faea53011f2}}
 </Tabs>
 '''
 
 [[block]]
-key = "9ce694e67aee11ec-960b49bcb42acddf"
+key = "e07cb8567e9febdc-872eddaea294888b"
 type = "tabItem"
 composite = true
 origin = '''
-<TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
-    {{9ce694e67aee11ec-960b49bcb42acddf-519536bbc463d552}}
+<TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+    {{e07cb8567e9febdc-872eddaea294888b-a9911038b84f0fba}}
+
+    {{e07cb8567e9febdc-872eddaea294888b-519536bbc463d552}}
 </TabItem>
 '''
 translate = '''
-<TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
-    {{9ce694e67aee11ec-960b49bcb42acddf-519536bbc463d552}}
+<TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+    {{e07cb8567e9febdc-872eddaea294888b-a9911038b84f0fba}}
+
+    {{e07cb8567e9febdc-872eddaea294888b-519536bbc463d552}}
 </TabItem>
 '''
 
 [[block]]
-key = "9ce694e67aee11ec-960b49bcb42acddf-519536bbc463d552"
+key = "e07cb8567e9febdc-872eddaea294888b-a9911038b84f0fba"
+type = "paragraph"
+origin = '''
+V1.1 的 `FAN4` 是两线接口。请忽略图中四线 `FAN4` 的标注。`PC13` 已单独引出至 `J37`。
+'''
+translate = '''
+On V1.1, `FAN4` is a two-pin connector. Ignore the four-pin `FAN4` label in the diagram. `PC13` is on a separate header, `J37`.
+'''
+
+[[block]]
+key = "e07cb8567e9febdc-872eddaea294888b-519536bbc463d552"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M8P_pinout-v1_1.png').default} width="100%"/>
@@ -301,22 +317,22 @@ translate = '''
 '''
 
 [[block]]
-key = "9ce694e67aee11ec-9590bb05f1e136ba"
+key = "e07cb8567e9febdc-579e2faea53011f2"
 type = "tabItem"
 composite = true
 origin = '''
-<TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
-    {{9ce694e67aee11ec-9590bb05f1e136ba-2c51e844c3f16d8f}}
+<TabItem value="v1-0" label="Manta M8P V1.0">
+    {{e07cb8567e9febdc-579e2faea53011f2-2c51e844c3f16d8f}}
 </TabItem>
 '''
 translate = '''
-<TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
-    {{9ce694e67aee11ec-9590bb05f1e136ba-2c51e844c3f16d8f}}
+<TabItem value="v1-0" label="Manta M8P V1.0">
+    {{e07cb8567e9febdc-579e2faea53011f2-2c51e844c3f16d8f}}
 </TabItem>
 '''
 
 [[block]]
-key = "9ce694e67aee11ec-9590bb05f1e136ba-2c51e844c3f16d8f"
+key = "e07cb8567e9febdc-579e2faea53011f2-2c51e844c3f16d8f"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M8P_pinout-v1_0.png').default} width="100%"/>
@@ -326,42 +342,38 @@ translate = '''
 '''
 
 [[block]]
-key = "3812d42048661d24"
+key = "975363a3646485c2"
 type = "admonition"
 composite = true
 origin = '''
 :::info[Manta M8P V1.1 新增功能]
 
-{{3812d42048661d24-4300d45237ea6766}}
+{{975363a3646485c2-4300d45237ea6766}}
 
-{{3812d42048661d24-dcebd1f0425e8a2f}}
+{{975363a3646485c2-dcebd1f0425e8a2f}}
 
-{{3812d42048661d24-e5b08606bcff56e1}}
+{{975363a3646485c2-e5b08606bcff56e1}}
 
-{{3812d42048661d24-bc5d59991b77e330}}
-
-{{3812d42048661d24-bc5178d4ce3802a9}}
+{{975363a3646485c2-bc5178d4ce3802a9}}
 
 :::
 '''
 translate = '''
 :::info[Changes in Manta M8P V1.1]
 
-{{3812d42048661d24-4300d45237ea6766}}
+{{975363a3646485c2-4300d45237ea6766}}
 
-{{3812d42048661d24-dcebd1f0425e8a2f}}
+{{975363a3646485c2-dcebd1f0425e8a2f}}
 
-{{3812d42048661d24-e5b08606bcff56e1}}
+{{975363a3646485c2-e5b08606bcff56e1}}
 
-{{3812d42048661d24-bc5d59991b77e330}}
-
-{{3812d42048661d24-bc5178d4ce3802a9}}
+{{975363a3646485c2-bc5178d4ce3802a9}}
 
 :::
 '''
 
 [[block]]
-key = "3812d42048661d24-4300d45237ea6766"
+key = "975363a3646485c2-4300d45237ea6766"
 type = "paragraph"
 origin = '''
 CAN 接口（两个 2 针 XH2.54 接口）
@@ -371,7 +383,7 @@ CAN interface (two 2-pin XH2.54 connectors)
 '''
 
 [[block]]
-key = "3812d42048661d24-dcebd1f0425e8a2f"
+key = "975363a3646485c2-dcebd1f0425e8a2f"
 type = "paragraph"
 origin = '''
 USB 端口功能选择（UART 转 USB 或 USB OTG）
@@ -381,7 +393,7 @@ USB port function selection (UART-to-USB or USB OTG)
 '''
 
 [[block]]
-key = "3812d42048661d24-e5b08606bcff56e1"
+key = "975363a3646485c2-e5b08606bcff56e1"
 type = "paragraph"
 origin = '''
 Pi FAN（由 GPIO26 控制）
@@ -391,17 +403,7 @@ Pi FAN (controlled by GPIO26)
 '''
 
 [[block]]
-key = "3812d42048661d24-bc5d59991b77e330"
-type = "paragraph"
-origin = '''
-FAN4 改为两线可控风扇接口。
-'''
-translate = '''
-FAN4 is changed to a two-wire controllable fan.
-'''
-
-[[block]]
-key = "3812d42048661d24-bc5178d4ce3802a9"
+key = "975363a3646485c2-bc5178d4ce3802a9"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M8P_Add_Func1.png').default} width="80%"/>
@@ -570,42 +572,13 @@ translate = '''
 '''
 
 [[block]]
-key = "4d3bed20b657d316"
+key = "6f246eb59b7653f6"
 type = "paragraph"
 origin = '''
-使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
+按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
 '''
 translate = '''
-For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
-'''
-
-[[block]]
-key = "8c78d28b5007f438"
-type = "admonition"
-composite = true
-origin = '''
-:::info[已知问题]
-
-{{8c78d28b5007f438-d4503df2243040c0}}
-
-:::
-'''
-translate = '''
-:::info[Known Issues]
-
-{{8c78d28b5007f438-d4503df2243040c0}}
-
-:::
-'''
-
-[[block]]
-key = "8c78d28b5007f438-d4503df2243040c0"
-type = "paragraph"
-origin = '''
-如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
-'''
-translate = '''
-When using `A4988` or `DRV8825`, short `RST` and `SLP` for the driver to work properly.
+Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
 '''
 
 [[block]]
@@ -962,7 +935,120 @@ translate = '''
 '''
 
 [[block]]
-key = "2b385cadb7b0aea7"
+key = "9ab57d995808b786"
+type = "tabs"
+composite = true
+origin = '''
+<Tabs groupId="m8p-v1-board" queryString="board">
+    {{9ab57d995808b786-09dc77c5006d1f2b}}
+    {{9ab57d995808b786-d61617c6572a2c0f}}
+</Tabs>
+'''
+translate = '''
+<Tabs groupId="m8p-v1-board" queryString="board">
+    {{9ab57d995808b786-09dc77c5006d1f2b}}
+    {{9ab57d995808b786-d61617c6572a2c0f}}
+</Tabs>
+'''
+
+[[block]]
+key = "9ab57d995808b786-09dc77c5006d1f2b"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-8ec69d3fd9af35a4}}
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-970994211579ff35}}
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-69d1b6e5e12151a8}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-8ec69d3fd9af35a4}}
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-970994211579ff35}}
+
+    {{9ab57d995808b786-09dc77c5006d1f2b-69d1b6e5e12151a8}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9ab57d995808b786-09dc77c5006d1f2b-8ec69d3fd9af35a4"
+type = "paragraph"
+origin = '''
+四线 PWM 风扇接 `FAN5` 或 `FAN6`。`FAN4` 仅支持两线风扇，使用 `PE4` 控制，不支持测速。
+'''
+translate = '''
+Connect a four-wire PWM fan to `FAN5` or `FAN6`. `FAN4` only supports two-wire fans. It uses `PE4` for control and has no tachometer input.
+'''
+
+[[block]]
+key = "9ab57d995808b786-09dc77c5006d1f2b-970994211579ff35"
+type = "paragraph"
+origin = '''
+按本页引脚图的方向，各接口从左到右的引脚如下。
+'''
+translate = '''
+The table lists the pins from left to right with the board oriented as shown in the pinout diagram above.
+'''
+
+[[block]]
+key = "9ab57d995808b786-09dc77c5006d1f2b-69d1b6e5e12151a8"
+type = "table"
+origin = '''
+| 接口 | PWM 控制 | 转速反馈 | 电源 | 地 |
+| --- | --- | --- | --- | --- |
+| FAN5 | PB8 | PC14 | VF5 | GND |
+| FAN6 | PB9 | PC15 | VF6 | GND |
+'''
+translate = '''
+| Port | PWM control | Tachometer | Supply | Ground |
+| --- | --- | --- | --- | --- |
+| FAN5 | PB8 | PC14 | VF5 | GND |
+| FAN6 | PB9 | PC15 | VF6 | GND |
+'''
+
+[[block]]
+key = "9ab57d995808b786-d61617c6572a2c0f"
+type = "tabItem"
+composite = true
+origin = '''
+<TabItem value="v1-0" label="Manta M8P V1.0">
+
+    {{9ab57d995808b786-d61617c6572a2c0f-df2074a5dc862469}}
+
+    {{9ab57d995808b786-d61617c6572a2c0f-2b385cadb7b0aea7}}
+
+</TabItem>
+'''
+translate = '''
+<TabItem value="v1-0" label="Manta M8P V1.0">
+
+    {{9ab57d995808b786-d61617c6572a2c0f-df2074a5dc862469}}
+
+    {{9ab57d995808b786-d61617c6572a2c0f-2b385cadb7b0aea7}}
+
+</TabItem>
+'''
+
+[[block]]
+key = "9ab57d995808b786-d61617c6572a2c0f-df2074a5dc862469"
+type = "paragraph"
+origin = '''
+四线 PWM 风扇可接 `FAN4`，`FAN5` 或 `FAN6`。`FAN4` 使用 `PE4` 控制，通过 `PC13` 读取转速。
+'''
+translate = '''
+Connect a four-wire PWM fan to `FAN4`, `FAN5`, or `FAN6`. `FAN4` uses `PE4` for PWM control and `PC13` for the tachometer signal.
+'''
+
+[[block]]
+key = "9ab57d995808b786-d61617c6572a2c0f-2b385cadb7b0aea7"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/M8P_4_pin_pwm.png').default} width="60%"/>

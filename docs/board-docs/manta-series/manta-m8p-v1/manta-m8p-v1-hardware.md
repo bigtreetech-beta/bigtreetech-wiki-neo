@@ -46,11 +46,14 @@ Manta M8P V1.1 原理图 [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.co
 
 :::
 
-<Tabs groupId="m8p-pinout">
-    <TabItem value="m8p-pinout-1-1" label="Manta M8P V1.1" default>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+        V1.1 的 `FAN4` 是两线接口。请忽略图中四线 `FAN4` 的标注。`PC13` 已单独引出至 `J37`。
+
         <ImageView src={require('./img/M8P_pinout-v1_1.png').default} width="100%"/>
     </TabItem>
-    <TabItem value="m8p-pinout-1-0" label="Manta M8P V1.0">
+    <TabItem value="v1-0" label="Manta M8P V1.0">
         <ImageView src={require('./img/M8P_pinout-v1_0.png').default} width="100%"/>
     </TabItem>
 </Tabs>
@@ -62,8 +65,6 @@ CAN 接口（两个 2 针 XH2.54 接口）
 USB 端口功能选择（UART 转 USB 或 USB OTG）
 
 Pi FAN（由 GPIO26 控制）
-
-FAN4 改为两线可控风扇接口。
 
 <ImageView src={require('./img/M8P_Add_Func1.png').default} width="80%"/>
 
@@ -101,13 +102,7 @@ FAN4 改为两线可控风扇接口。
 
 #### 仅使用 STEP/DIR 驱动
 
-使用 A4988 或 DRV8825 时，按所需细分设置 MS0 至 MS2 跳线。
-
-:::info[已知问题]
-
-如果使用 `A4988` 或 `DRV8825` 需要短接 `RST` 和 `SLP` 才能正常工作
-
-:::
+按所需细分设置跳线。A4988 使用 `MS1` 至 `MS3`，DRV8825 使用 `MS0` 至 `MS2`。这两种驱动都需要用跳线帽短接 `RST` 和 `SLP`。
 
 <ImageView src={require('./img/M8P_Dri_Step.png').default} width="80%"/>
 
@@ -175,7 +170,27 @@ M8P V1.0 与 V1.1 均设有两个用途不同的 microSD 卡槽，且卡槽位�
 
 ### PWM 风扇接线（4 Pin）
 
-<ImageView src={require('./img/M8P_4_pin_pwm.png').default} width="60%"/>
+<Tabs groupId="m8p-v1-board" queryString="board">
+    <TabItem value="v1-1" label="Manta M8P V1.1" default>
+
+        四线 PWM 风扇接 `FAN5` 或 `FAN6`。`FAN4` 仅支持两线风扇，使用 `PE4` 控制，不支持测速。
+
+        按本页引脚图的方向，各接口从左到右的引脚如下。
+
+        | 接口 | PWM 控制 | 转速反馈 | 电源 | 地 |
+        | --- | --- | --- | --- | --- |
+        | FAN5 | PB8 | PC14 | VF5 | GND |
+        | FAN6 | PB9 | PC15 | VF6 | GND |
+
+    </TabItem>
+    <TabItem value="v1-0" label="Manta M8P V1.0">
+
+        四线 PWM 风扇可接 `FAN4`，`FAN5` 或 `FAN6`。`FAN4` 使用 `PE4` 控制，通过 `PC13` 读取转速。
+
+        <ImageView src={require('./img/M8P_4_pin_pwm.png').default} width="60%"/>
+
+    </TabItem>
+</Tabs>
 
 ### 温度传感器设置（$100\,\mathrm{k}\Omega$ NTC 或 PT1000）
 

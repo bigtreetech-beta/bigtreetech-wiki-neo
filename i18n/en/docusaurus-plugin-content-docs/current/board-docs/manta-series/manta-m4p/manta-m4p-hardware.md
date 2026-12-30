@@ -56,7 +56,7 @@ Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://gith
         />
     </TabItem>
     <TabItem value="step-dir" label="STEP/DIR Mode">
-        For A4988 or DRV8825 drivers, set the MS0 to MS2 jumpers for the desired microstepping mode.
+        Set the microstep jumpers for the desired resolution. Use `MS1` through `MS3` for the A4988 and `MS0` through `MS2` for the DRV8825. For either driver, use a jumper to short `RST` and `SLP`.
         <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Stepper_Driver.webp').default} width="100%"/>
     </TabItem>
 </Tabs>
