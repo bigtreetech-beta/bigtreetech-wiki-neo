@@ -1,0 +1,1394 @@
+[metadata]
+
+[[block]]
+key = "f146d5445761d902"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 1
+description: BMCU 是根据开源资料设计的模拟 AMS 运行的多材料控制系统,适用于 Bambu Lab A系列/X系列/P系列(P2S暂未适配)。
+---
+'''
+translate = '''
+---
+sidebar_position: 1
+description: "The BMCU is a multi-material control system based on open-source designs, engineered to replicate AMS functionality. It is compatible with Bambu Lab A-series, X-series, and P-series printers (Note:The P2S is not currently supported)."
+---
+'''
+
+[[block]]
+key = "bb5f4af7c0b6e3d7"
+type = "heading"
+origin = '''
+# Panda BMCU-370
+'''
+translate = '''
+# Panda BMCU-370
+'''
+
+[[block]]
+key = "cf79b3254325cbb3"
+type = "mdxJsxFlowElement"
+composite = true
+origin = '''
+<div class="div-table">
+
+{{cf79b3254325cbb3-9c70f04d881eb98b}}
+
+{{cf79b3254325cbb3-eb095037c68e6fc0}}
+
+{{cf79b3254325cbb3-e211861af80da49a}}
+
+{{cf79b3254325cbb3-5bd6d0f54425c884}}
+
+{{cf79b3254325cbb3-9c3aaedc83e362c7}}
+
+{{cf79b3254325cbb3-c09a37df3fb2f5e4}}
+
+{{cf79b3254325cbb3-61544b628cd2f0c3}}
+
+{{cf79b3254325cbb3-f86744de9468d6be}}
+
+{{cf79b3254325cbb3-c63454864ae0c430}}
+
+{{cf79b3254325cbb3-be98c6d0fbc31a80}}
+
+</div>
+'''
+translate = '''
+<div class="div-table">
+
+{{cf79b3254325cbb3-9c70f04d881eb98b}}
+
+{{cf79b3254325cbb3-eb095037c68e6fc0}}
+
+{{cf79b3254325cbb3-e211861af80da49a}}
+
+{{cf79b3254325cbb3-5bd6d0f54425c884}}
+
+{{cf79b3254325cbb3-9c3aaedc83e362c7}}
+
+{{cf79b3254325cbb3-c09a37df3fb2f5e4}}
+
+{{cf79b3254325cbb3-61544b628cd2f0c3}}
+
+{{cf79b3254325cbb3-f86744de9468d6be}}
+
+{{cf79b3254325cbb3-c63454864ae0c430}}
+
+{{cf79b3254325cbb3-be98c6d0fbc31a80}}
+
+</div>
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-9c70f04d881eb98b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-5.webp').default} width="40%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-5.webp').default} width="40%" class="right-image"/>
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-eb095037c68e6fc0"
+type = "paragraph"
+origin = '''
+产品购买链接:[点击购买](https://item.taobao.com/item.htm?id=1026843975380&mi_id=0000-YhadGR9vqdAPhcaJyR0ZqxIe84HSe_mbNvLbvjH44E&spm=a21xtw.29978516.0.0&xxc=shop)
+'''
+translate = '''
+Product Link: [Buy Here](https://biqu.equipment/products/biqu-bmcu-370-full-multi-color-feeding-system?_pos=1&_sid=25fe58e41&_ss=r)
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-e211861af80da49a"
+type = "paragraph"
+origin = '''
+打印件下载链接:[结构件](https://makerworld.com/zh/models/2472248-bmcu-c-370-hall-effect-structural-components#profileId-2714532)
+'''
+translate = '''
+Structural Components: [Download Here](https://makerworld.com/zh/models/2472248-bmcu-c-370-hall-effect-structural-components#profileId-2714532)
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-5bd6d0f54425c884"
+type = "paragraph"
+origin = '''
+回转料架下载链接:[回转轴料架](https://makerworld.com/zh/models/2472284-rotary-spool-holder-for-bmcu-370#profileId-2714571)
+'''
+translate = '''
+Rotary Spool Holder for BMCU-370: [Download Here](https://makerworld.com/zh/models/2472284-rotary-spool-holder-for-bmcu-370#profileId-2714571)
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-c09a37df3fb2f5e4"
+type = "paragraph"
+origin = '''
+Panda BMCU-370 是根据开源资料设计的模拟 AMS 运行的多材料控制系统,适用于 Bambu Lab A系列/X系列/P系列(P2S暂未适配)。BMCU 设计为四通道单元,目前设计方案以CH32微控制器为主控制单元。暂不支持 RFID 材料识别。
+'''
+translate = '''
+The BMCU is a multi-material control system based on open-source designs, engineered to replicate AMS functionality. It is compatible with Bambu Lab A-series, X-series, and P-series printers (Note:The P2S is not currently supported). Designed as a 4-channel system, the BMCU utilizes a CH32 microcontroller. Please note that RFID material identification is not currently supported.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-61544b628cd2f0c3"
+type = "paragraph"
+origin = '''
+Panda BMCU-370 的稳定性不如 AMS Lite,作为第三方DIY配件,后续可能因为官方更新适配的打印机固件而无法使用。BMCU 仍然在不断更新迭代中,在后续的使用过程中可能会发布新的固件或者结构件,您可能需要自行升级。
+'''
+translate = '''
+As a third-party DIY accessory, the BMCU's stability may differ from the official AMS Lite, and future official printer firmware updates may impact compatibility. The BMCU is under active development; subsequent releases of firmware or structural parts may require manual user upgrades.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-f86744de9468d6be"
+type = "paragraph"
+origin = '''
+同时,Panda BMCU-370 仅供 DIY 学习使用,非常感谢原作者 4061N。BIQU 是 Panda BMCU-370 项目原作者唯一官方合作伙伴。
+'''
+translate = '''
+The BMCU is intended for DIY enthusiasts and educational purposes. Special thanks to the original creator, 4061N. BIQU is the exclusive authorized commercial manufacturer for the BMCU project.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-c63454864ae0c430"
+type = "heading"
+origin = '''
+## 产品特点
+'''
+translate = '''
+## Product Features
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80"
+type = "list"
+composite = true
+origin = '''
+{{cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3}}
+'''
+translate = '''
+{{cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c}}
+{{cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa-1ec92fcaa3400323}}
+'''
+translate = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa-1ec92fcaa3400323}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-8dfec088308f99fa-1ec92fcaa3400323"
+type = "paragraph"
+origin = '''
+退料不需要像AMCU一样退到断料检测,而是退出五通即可,切换耗材速度较快。
+'''
+translate = '''
+Faster Filament Switching: Unlike the AMCU, filament unloading does not require full retraction back to the runout sensor. It only needs to retract to the 5-way connector, significantly speeding up the switching process.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4-cd908a49613a8457}}
+'''
+translate = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4-cd908a49613a8457}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-2eb67ef2807deaa4-cd908a49613a8457"
+type = "paragraph"
+origin = '''
+并排式结构,不包含料架,这意味着你可以将耗材放在密封箱中,由它来给你的打印机供料。
+'''
+translate = '''
+Direct Dry Box Feeding: The parallel design operates without a built-in spool holder, allowing you to feed filament directly from a sealed dry box to the printer.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316-e14648dd53af7068}}
+'''
+translate = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316-e14648dd53af7068}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-6086c58873155316-e14648dd53af7068"
+type = "paragraph"
+origin = '''
+具有一个缓冲器,在打印机触发缠料之前就可以主动送料,防止耗材阻力过大导致的问题。
+'''
+translate = '''
+Active Filament Buffering: An integrated buffer mechanism actively feeds filament before the printer detects a tangle, preventing extrusion issues caused by excessive pulling resistance.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c-d0173986e6f64bf2}}
+'''
+translate = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c-d0173986e6f64bf2}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-13d642ca3058d05c-d0173986e6f64bf2"
+type = "paragraph"
+origin = '''
+器件标准化,我们在设计机械时,将许多部件确定为统一参数,这使得一次性DIY成功率得以提高,防止成本增加。
+'''
+translate = '''
+Standardized Hardware: The design utilizes standardized components with unified specifications for many mechanical parts. This reduces additional costs and ensures a high success rate for one-time DIY assembly.
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3"
+type = "listItem"
+composite = true
+origin = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3-5a3ff66956cb1184}}
+'''
+translate = '''
+- {{cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3-5a3ff66956cb1184}}
+'''
+
+[[block]]
+key = "cf79b3254325cbb3-be98c6d0fbc31a80-eb9d4fc82c4ab5a3-5a3ff66956cb1184"
+type = "paragraph"
+origin = '''
+BMCU探索出了光电探测设计,允许光电开关探测透明耗材,杜绝了微动探测方式造成的耗材阻力和其不稳定性。光电的设计将另行使用其他开源协议,允许借用。
+'''
+translate = '''
+Advanced Photoelectric Detection: The BMCU features a photoelectric detection system capable of sensing transparent filaments. This eliminates the drag and instability commonly associated with microswitch sensors. This photoelectric module will also be released separately under an open-source license.
+'''
+
+[[block]]
+key = "1fc32544fb698fb2"
+type = "heading"
+origin = '''
+## 修订历史
+'''
+translate = '''
+## Revision History
+'''
+
+[[block]]
+key = "db485bd490cea72a"
+type = "table"
+origin = '''
+| 版本号 | 日期 | 更新内容 |
+| --- | --- | --- |
+| v1.0.0 | 2026年03月10号 | 初始版本 |
+'''
+translate = '''
+| Version | Date           | Update          |
+| ------- | -------------- | --------------- |
+| v1.0.0  | March 10, 2026 | Initial release |
+'''
+
+[[block]]
+key = "ce415aad56a8082b"
+type = "heading"
+origin = '''
+## 固件版本
+'''
+translate = '''
+## Firmware Versions
+'''
+
+[[block]]
+key = "c9188a77d6631fc8"
+type = "table"
+origin = '''
+| BMCU-370固件版本 | 兼容 A1 固件版本 | 兼容 A1 mini 固件版本 | 兼容P1S固件版本 | 兼容X1固件版本 | BMCU-370固件下载链接 |
+| --- | --- | --- | --- | --- | --- |
+| BMCU-V0.1-0027改(本产品已烧录该版本固件) | 01.04.00.00 01.05.00.00 01.06.00.00 01.07.00.00   01.07.02.00  | 01.04.00.00 01.05.00.00 01.06.00.00 01.07.00.00 01.07.02.00 |  |  |  [BMCU-V0.1-0027-upgrade](https://github.com/bigtreetech/BMCU/releases/download/v1.0.0/BMCU-V0.1-0027-upgrade.zip) |
+| BMCU-CV0.1-0020-Auto Direction 745 Retract Distance | -- | -- | 01.07.00.00 | 01.08.50.32 | [BMCU-CV0.1-0020-Auto Direction 745 Retract Distance](https://github.com/bigtreetech/BMCU/releases/download/v1.0.0/BMCU-CV0.1-0020-Auto.Direction.745.Retract.Distance.bin) |
+'''
+translate = '''
+| BMCU-370 Firmware Version | A1 Firmware | A1 mini Firmware | P1S Firmware | X1 Firmware | Download Link |
+| --- | --- | --- | --- | --- | --- |
+| BMCU-V0.1-0027 (modified version, preinstalled on this product) | 01.04.00.00 01.05.00.00 01.06.00.00 01.07.00.00   01.07.02.00  | 01.04.00.00 01.05.00.00 01.06.00.00 01.07.00.00 01.07.02.00 |  |  |  [BMCU-V0.1-0027-upgrade](https://github.com/bigtreetech/BMCU/releases/download/v1.0.0/BMCU-V0.1-0027-upgrade.zip) |
+| BMCU-CV0.1-0020-Auto Direction 745 Retract Distance | -- | -- | 01.07.00.00 | 01.08.50.32 | [BMCU-CV0.1-0020-Auto Direction 745 Retract Distance](https://github.com/bigtreetech/BMCU/releases/download/v1.0.0/BMCU-CV0.1-0020-Auto.Direction.745.Retract.Distance.bin) |
+'''
+
+[[block]]
+key = "7554d0bfb86d8e33"
+type = "heading"
+origin = '''
+## 产品参数
+'''
+translate = '''
+## Product Specifications
+'''
+
+[[block]]
+key = "c61030e0876a183e"
+type = "table"
+origin = '''
+| 产品名称 | BIQU BMCU-370 霍尔版 |
+| --- | --- |
+| 产品版本 | BMCU-370 霍尔版【组装成品套件】开箱即用,10分钟完成安装,BMCU-370 霍尔版【DIY套件】需自行打印结构件并组装。
+| 兼容机型 | A1,A1 mini,P1P,P1S,X1C,X1E |
+| 主控 | ch32v203c8t6 |
+| 电源输入 | AC 24V |
+| 通道 | 四通道 |
+| 通信接口 | 4-PIN |
+| 外壳材质 | ABS |
+'''
+translate = '''
+| Product Name                     | BIQU BMCU-370 Hall Version                                                                                                                                                |
+| -------------------------------- | -------------------------------- |
+| Versions                         | MCU-370 Hall Version [Assembled Kit]Simple 10-minute setup, then ready to go.BMCU-370 Hall Version [DIY Kit],Requires self-printing of housing and assembly. |
+| Compatible Models                | A1, A1 mini, P1P, P1S, X1C, X1E                                                                                                                                           |
+| Main Controller                  | CH32V203C8T6                                                                                                                                                              |
+| Power Supply                     | AC 24V                                                                                                                                |
+| Number of Supported Materials    | 4 channels                                                                                                                                                                |
+| Communication Interface          | 4-pin                                                                                                                                                                     |
+| Housing Material [Assembled Kit] | ABS                                                                                                                                                                       |
+'''
+
+[[block]]
+key = "6da5bbec6274137f"
+type = "heading"
+origin = '''
+## BMCU-370 Bambu Lab A1 安装指南
+'''
+translate = '''
+## BMCU-370 Installation Guides (For Bambu Lab A1)
+'''
+
+[[block]]
+key = "a86c3fab90e39c13"
+type = "list"
+composite = true
+origin = '''
+{{a86c3fab90e39c13-71e65cdd04b33441}}
+
+{{a86c3fab90e39c13-a516011aaf9c7080}}
+
+{{a86c3fab90e39c13-99cd7beb26e8c0be}}
+
+{{a86c3fab90e39c13-c1f6ac561511e607}}
+'''
+translate = '''
+{{a86c3fab90e39c13-71e65cdd04b33441}}
+
+{{a86c3fab90e39c13-a516011aaf9c7080}}
+
+{{a86c3fab90e39c13-99cd7beb26e8c0be}}
+
+{{a86c3fab90e39c13-c1f6ac561511e607}}
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-71e65cdd04b33441"
+type = "listItem"
+composite = true
+origin = '''
+- {{a86c3fab90e39c13-71e65cdd04b33441-6d5197ba895b325d}}
+
+    {{a86c3fab90e39c13-71e65cdd04b33441-d82125695f92f2e2}}
+'''
+translate = '''
+- {{a86c3fab90e39c13-71e65cdd04b33441-6d5197ba895b325d}}
+
+    {{a86c3fab90e39c13-71e65cdd04b33441-d82125695f92f2e2}}
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-71e65cdd04b33441-6d5197ba895b325d"
+type = "paragraph"
+origin = '''
+第一步:取出包装中的固定支架,使用附带的 M3*8 自攻螺丝按下图方式固定在 BMCU-370 壳体上。
+'''
+translate = '''
+Step 1: Prepare the Bracket: Attach the mounting bracket to the BMCU-370 housing using the included M3x8 self-tapping screws, as shown below.
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-71e65cdd04b33441-d82125695f92f2e2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-6.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-6.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-a516011aaf9c7080"
+type = "listItem"
+composite = true
+origin = '''
+- {{a86c3fab90e39c13-a516011aaf9c7080-729633d33b0b0abb}}
+
+    {{a86c3fab90e39c13-a516011aaf9c7080-696b33138c4af2f3}}
+'''
+translate = '''
+-  {{a86c3fab90e39c13-a516011aaf9c7080-729633d33b0b0abb}}
+
+    {{a86c3fab90e39c13-a516011aaf9c7080-696b33138c4af2f3}}
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-a516011aaf9c7080-729633d33b0b0abb"
+type = "paragraph"
+origin = '''
+第二步:将已安装完成固定支架的产品按如下图方式固定到Bambu Lab A1龙门架上方。
+'''
+translate = '''
+Step 2: Mount the Unit: Mount the assembled BMCU-370 to the top of the Bambu Lab A1 gantry.
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-a516011aaf9c7080-696b33138c4af2f3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-3.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-3.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-99cd7beb26e8c0be"
+type = "listItem"
+composite = true
+origin = '''
+- {{a86c3fab90e39c13-99cd7beb26e8c0be-02c49d735bc567c8}}
+
+    {{a86c3fab90e39c13-99cd7beb26e8c0be-0c0df4981370f5c7}}
+
+    {{a86c3fab90e39c13-99cd7beb26e8c0be-12b4c61c2db215ea}}
+'''
+translate = '''
+- {{a86c3fab90e39c13-99cd7beb26e8c0be-02c49d735bc567c8}}
+
+    {{a86c3fab90e39c13-99cd7beb26e8c0be-0c0df4981370f5c7}}
+
+    {{a86c3fab90e39c13-99cd7beb26e8c0be-12b4c61c2db215ea}}
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-99cd7beb26e8c0be-02c49d735bc567c8"
+type = "paragraph"
+origin = '''
+第三步:将 BMCU-370 通过附带的4-PIN线与Bambu Lab A1机器预留的4-PIN接口(在机器背部,任意一个即可)相连接。
+'''
+translate = '''
+Step 3: Connect the Cable: Connect the BMCU-370 to either of the reserved 4-pin ports on the back of the A1 using the provided 4-pin cable.
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-99cd7beb26e8c0be-0c0df4981370f5c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-2.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-2.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-99cd7beb26e8c0be-12b4c61c2db215ea"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-7.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-7.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-c1f6ac561511e607"
+type = "listItem"
+composite = true
+origin = '''
+- {{a86c3fab90e39c13-c1f6ac561511e607-af82ca9894ad6050}}
+'''
+translate = '''
+- {{a86c3fab90e39c13-c1f6ac561511e607-af82ca9894ad6050}}
+'''
+
+[[block]]
+key = "a86c3fab90e39c13-c1f6ac561511e607-af82ca9894ad6050"
+type = "paragraph"
+origin = '''
+第四步:打开Bambu Lab电源开关。在操作屏幕首页点击"设置"(若有外挂耗材还未退料,需要先退料),然后选择"AMS选项",最后点击"AMS类型"设置为"AMS/AMS 2 Pro/AMS HT"模式,最后将Bambu Lab A1 重新开机即可。
+'''
+translate = '''
+Step 4: Power on the printer and navigate to Settings to unload any external filament, then go to AMS Options, set the type to AMS / AMS 2 Pro / AMS HT, and restart the printer to apply the changes.
+'''
+
+[[block]]
+key = "a37b617182c70272"
+type = "admonition"
+composite = true
+origin = '''
+:::info[注意]
+
+{{a37b617182c70272-59b8be2dcfee0bdc}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{a37b617182c70272-59b8be2dcfee0bdc}}
+
+:::
+'''
+
+[[block]]
+key = "a37b617182c70272-59b8be2dcfee0bdc"
+type = "paragraph"
+origin = '''
+注意:BMCU-370不具备自动进料功能,需要先进行手动进料。
+'''
+translate = '''
+The BMCU-370 does not support automatic filament loading; initial loading must be done manually.
+'''
+
+[[block]]
+key = "48259813ecfbc514"
+type = "heading"
+origin = '''
+## BMCU-370 Bambu Lab A1 mini 安装指南
+'''
+translate = '''
+## BMCU-370 Installation Guides (For Bambu Lab A1 mini)
+'''
+
+[[block]]
+key = "280695521b09c87e"
+type = "list"
+composite = true
+origin = '''
+{{280695521b09c87e-a006b7f855f51e2d}}
+{{280695521b09c87e-5f7bf1e7fcc1ff39}}
+
+{{280695521b09c87e-2dc655b0707f36ac}}
+'''
+translate = '''
+{{280695521b09c87e-a006b7f855f51e2d}}
+{{280695521b09c87e-5f7bf1e7fcc1ff39}}
+
+{{280695521b09c87e-2dc655b0707f36ac}}
+'''
+
+[[block]]
+key = "280695521b09c87e-a006b7f855f51e2d"
+type = "listItem"
+composite = true
+origin = '''
+- {{280695521b09c87e-a006b7f855f51e2d-117ade9d6484ff8a}}
+'''
+translate = '''
+- {{280695521b09c87e-a006b7f855f51e2d-117ade9d6484ff8a}}
+'''
+
+[[block]]
+key = "280695521b09c87e-a006b7f855f51e2d-117ade9d6484ff8a"
+type = "paragraph"
+origin = '''
+第一步:下载并打印 BMCU A1 mini 旋转支架,推荐[bmcu-A1mini 旋转支架](https://makerworld.com/zh/models/1186174-bmcu-a1mini-rotary-mount?from=search#profileId-1198642)
+'''
+translate = '''
+Step 1: Print the Bracket: Download and print the recommended [bmcu-A1mini Rotary Mount](https://makerworld.com/zh/models/1186174-bmcu-a1mini-rotary-mount?from=search#profileId-1198642)
+'''
+
+[[block]]
+key = "280695521b09c87e-5f7bf1e7fcc1ff39"
+type = "listItem"
+composite = true
+origin = '''
+- {{280695521b09c87e-5f7bf1e7fcc1ff39-b4533034aadf1ee6}}
+
+    {{280695521b09c87e-5f7bf1e7fcc1ff39-c8b6b40da1194a18}}
+'''
+translate = '''
+- {{280695521b09c87e-5f7bf1e7fcc1ff39-b4533034aadf1ee6}}
+
+    {{280695521b09c87e-5f7bf1e7fcc1ff39-c8b6b40da1194a18}}
+'''
+
+[[block]]
+key = "280695521b09c87e-5f7bf1e7fcc1ff39-b4533034aadf1ee6"
+type = "paragraph"
+origin = '''
+第二步:按教程中所示安装好BMCU-370,与Bambu Lab A1 mini通过 4-pin线连接。
+'''
+translate = '''
+Step 2: Install and Connect: Follow the tutorial images to mount the BMCU-370, then connect it to the A1 mini using the 4-pin cable.
+'''
+
+[[block]]
+key = "280695521b09c87e-5f7bf1e7fcc1ff39-c8b6b40da1194a18"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-4.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-4.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "280695521b09c87e-2dc655b0707f36ac"
+type = "listItem"
+composite = true
+origin = '''
+- {{280695521b09c87e-2dc655b0707f36ac-ff40a9c955fb02e5}}
+'''
+translate = '''
+- {{280695521b09c87e-2dc655b0707f36ac-ff40a9c955fb02e5}}
+'''
+
+[[block]]
+key = "280695521b09c87e-2dc655b0707f36ac-ff40a9c955fb02e5"
+type = "paragraph"
+origin = '''
+第三步:需要切换AMS类型,步骤同上。
+'''
+translate = '''
+Step 3: Configure Printer Settings: Update the AMS Type in the printer settings, following the same procedure outlined in Step 4 of the A1 guide above.
+'''
+
+[[block]]
+key = "e484399d3c3f4341"
+type = "heading"
+origin = '''
+## BMCU-370 Bambu Lab P/X 安装指南
+'''
+translate = '''
+## BMCU-370 Installation Guides (For Bambu Lab P/X Series)
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2"
+type = "list"
+composite = true
+origin = '''
+{{72b2fc09f4e20fb2-cdcdc280ce17f5ec}}
+{{72b2fc09f4e20fb2-248badd8bbe68550}}
+{{72b2fc09f4e20fb2-9dd629725cf309b9}}
+{{72b2fc09f4e20fb2-dca947a80fc40e0a}}
+{{72b2fc09f4e20fb2-a244786db17a333a}}
+'''
+translate = '''
+{{72b2fc09f4e20fb2-cdcdc280ce17f5ec}}
+{{72b2fc09f4e20fb2-248badd8bbe68550}}
+{{72b2fc09f4e20fb2-9dd629725cf309b9}}
+{{72b2fc09f4e20fb2-dca947a80fc40e0a}}
+{{72b2fc09f4e20fb2-a244786db17a333a}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-cdcdc280ce17f5ec"
+type = "listItem"
+composite = true
+origin = '''
+- {{72b2fc09f4e20fb2-cdcdc280ce17f5ec-85e157b07ed5b70e}}
+'''
+translate = '''
+- {{72b2fc09f4e20fb2-cdcdc280ce17f5ec-85e157b07ed5b70e}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-cdcdc280ce17f5ec-85e157b07ed5b70e"
+type = "paragraph"
+origin = '''
+第一步:参考下方"BMCU-370 固件烧录指南"烧录适配P/X的固件版本。
+'''
+translate = '''
+Step 1: Flash Firmware: Refer to the Firmware Flashing Guide below to flash the firmware version compatible with the P/X series.
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-248badd8bbe68550"
+type = "listItem"
+composite = true
+origin = '''
+- {{72b2fc09f4e20fb2-248badd8bbe68550-17db79d25cafef95}}
+'''
+translate = '''
+- {{72b2fc09f4e20fb2-248badd8bbe68550-17db79d25cafef95}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-248badd8bbe68550-17db79d25cafef95"
+type = "paragraph"
+origin = '''
+第二步:需要准备适配 P/X 的五通结构件,可自行在makerworld平台寻找心怡的方案或者购买。(推荐购买成品,3D打印件内部摩檫力较大,影响打印,可能会造成耗材进出出问题。)
+'''
+translate = '''
+Step 2: Prepare a 5-Way Connector for P/X Series: We highly recommend purchasing a pre-manufactured connector. While you can find and print suitable designs from MakerWorld, 3D-printed versions often suffer from higher internal friction, which can lead to loading/unloading failures and negatively impact print quality.
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-9dd629725cf309b9"
+type = "listItem"
+composite = true
+origin = '''
+- {{72b2fc09f4e20fb2-9dd629725cf309b9-97d3c71feea24375}}
+'''
+translate = '''
+- {{72b2fc09f4e20fb2-9dd629725cf309b9-97d3c71feea24375}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-9dd629725cf309b9-97d3c71feea24375"
+type = "paragraph"
+origin = '''
+第三步:准备 BMCU-370 安装到 P/X 的安装支架和零件,同样在makerworld平台有很多优秀的方案。
+'''
+translate = '''
+Step3: Prepare Mounting Brackets: Print the necessary mounting brackets for the P/X series (multiple community designs are available on MakerWorld).
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-dca947a80fc40e0a"
+type = "listItem"
+composite = true
+origin = '''
+- {{72b2fc09f4e20fb2-dca947a80fc40e0a-572fa325573f2580}}
+'''
+translate = '''
+- {{72b2fc09f4e20fb2-dca947a80fc40e0a-572fa325573f2580}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-dca947a80fc40e0a-572fa325573f2580"
+type = "paragraph"
+origin = '''
+第四步:准备耗材收纳支架,推荐下载链接:[料架收纳](https://makerworld.com/zh/models/2472284-rotary-spool-holder-for-bmcu-370#profileId-2714571)
+'''
+translate = '''
+Step 4: Finalize Setup: Set up a filament spool rack: [Rotary Spool Holder for BMCU-370](https://makerworld.com/zh/models/2472284-rotary-spool-holder-for-bmcu-370#profileId-2714571)
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-a244786db17a333a"
+type = "listItem"
+composite = true
+origin = '''
+- {{72b2fc09f4e20fb2-a244786db17a333a-8cd6c8d320f5b1b9}}
+'''
+translate = '''
+- {{72b2fc09f4e20fb2-a244786db17a333a-8cd6c8d320f5b1b9}}
+'''
+
+[[block]]
+key = "72b2fc09f4e20fb2-a244786db17a333a-8cd6c8d320f5b1b9"
+type = "paragraph"
+origin = '''
+将BMCU-370通过4-pin线与P1S连接,并重新开机,即可准备完成。
+'''
+translate = '''
+Connect the BMCU-370 to the printer via the 4-pin cable, then restart the machine.
+'''
+
+[[block]]
+key = "31f69e4275c6a810"
+type = "admonition"
+composite = true
+origin = '''
+:::info[注意]
+
+{{31f69e4275c6a810-c715cf203b6f34f0}}
+
+:::
+'''
+translate = '''
+:::note
+
+{{31f69e4275c6a810-c715cf203b6f34f0}}
+
+:::
+'''
+
+[[block]]
+key = "31f69e4275c6a810-c715cf203b6f34f0"
+type = "paragraph"
+origin = '''
+需要在Bambu Studio软件的设备页面,将P/X连接后,并操作外挂料盘退料。
+'''
+translate = '''
+Note: When using Bambu Studio, you must manually unload the external filament spool from the Device page after connecting to your P/X-series printer.
+'''
+
+[[block]]
+key = "81ac05421f7626c7"
+type = "heading"
+origin = '''
+## BMCU-370 两个以上多色打印指南
+'''
+translate = '''
+## BMCU-370 Guide for Multi-Color Printing (2+ Colors)
+'''
+
+[[block]]
+key = "669b0e13752fffd7"
+type = "paragraph"
+origin = '''
+可以参考开源作者Paweł Jarczak 在 Github 开源分支:[BMCU-C-PJARCZAK](https://github.com/jarczakpawel/BMCU-C-PJARCZAK)
+'''
+translate = '''
+You can refer to the open-source branch by author Paweł Jarczak on GitHub:[BMCU-C-PJARCZAK](https://github.com/jarczakpawel/BMCU-C-PJARCZAK)
+'''
+
+[[block]]
+key = "76fb552dbc98dd3f"
+type = "heading"
+origin = '''
+## BMCU-370 固件烧录指南
+'''
+translate = '''
+## BMCU-370 Firmware Flashing Guide
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8"
+type = "list"
+composite = true
+origin = '''
+{{a55d63d0c1169fe8-fc5b17de95f29b97}}
+
+{{a55d63d0c1169fe8-ebd8b42cb71fb770}}
+{{a55d63d0c1169fe8-8c8089028b0735ce}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba}}
+
+{{a55d63d0c1169fe8-7e269cf9897847d3}}
+
+{{a55d63d0c1169fe8-04e97d30c7ec8871}}
+
+{{a55d63d0c1169fe8-2231e36c28a26dea}}
+
+{{a55d63d0c1169fe8-af65930cc2678930}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-fc5b17de95f29b97}}
+
+{{a55d63d0c1169fe8-ebd8b42cb71fb770}} {{a55d63d0c1169fe8-8c8089028b0735ce}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba}}
+
+{{a55d63d0c1169fe8-7e269cf9897847d3}}
+
+{{a55d63d0c1169fe8-04e97d30c7ec8871}}
+
+{{a55d63d0c1169fe8-2231e36c28a26dea}}
+
+{{a55d63d0c1169fe8-af65930cc2678930}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-fc5b17de95f29b97"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-fc5b17de95f29b97-03e2821abd3c23de}}
+
+    {{a55d63d0c1169fe8-fc5b17de95f29b97-a848cb7df81e8f0e}}
+
+    {{a55d63d0c1169fe8-fc5b17de95f29b97-e158d2a9d9fead83}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-fc5b17de95f29b97-03e2821abd3c23de}}
+
+    {{a55d63d0c1169fe8-fc5b17de95f29b97-a848cb7df81e8f0e}}
+
+    {{a55d63d0c1169fe8-fc5b17de95f29b97-e158d2a9d9fead83}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-fc5b17de95f29b97-03e2821abd3c23de"
+type = "paragraph"
+origin = '''
+第一步:准备好烧录器,推荐购买[**BIGTREETECH Writer串行端口调试模块**](https://item.taobao.com/item.htm?id=627331721359&mi_id=0000vQL5NFKOkDLZMe08bh723s-7olAAl4oH9995m6kZHfY&spm=a21xtw.29978518.0.0&xxc=shop&skuId=4625623931905),并且按如下图线序将烧录器与 BMCU-370 主板相连接；
+'''
+translate = '''
+Prepare a flashing tool. We recommend the **BIGTREETECH Writer V1.0 Module**. Connect the tool to the BMCU-370 mainboard according to the pinout below.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-fc5b17de95f29b97-a848cb7df81e8f0e"
+type = "table"
+origin = '''
+|   烧录器接口 |    主板接口 |
+| --- | --- |
+|   3V3 |   V+  |
+|   GND |   GND |
+|   RXD |   Tx  |
+|   TXD |   Rx  |
+'''
+translate = '''
+| BTT Writer V1.0 Interface | Mainboard Interface |
+| ------------------------- | ------------------- |
+| 3V3                       | V+                  |
+| GND                       | GND                 |
+| RXD                       | Tx                  |
+| TXD                       | Rx                  |
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-fc5b17de95f29b97-e158d2a9d9fead83"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-1.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-1.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-ebd8b42cb71fb770"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-ebd8b42cb71fb770-e14d53347b657720}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-ebd8b42cb71fb770-e14d53347b657720}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-ebd8b42cb71fb770-e14d53347b657720"
+type = "paragraph"
+origin = '''
+安装 [WCHISPTool_Setup.exe](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html)
+'''
+translate = '''
+Install and launch [WCHISPTool_Setup.exe](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html).
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-8c8089028b0735ce"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-8c8089028b0735ce-732c3157a1417a70}}
+
+    {{a55d63d0c1169fe8-8c8089028b0735ce-5af8c0a11488e779}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-8c8089028b0735ce-732c3157a1417a70}}
+
+    {{a55d63d0c1169fe8-8c8089028b0735ce-5af8c0a11488e779}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-8c8089028b0735ce-732c3157a1417a70"
+type = "paragraph"
+origin = '''
+打开 WCHISPTool_Setup ,如果出现如下图弹窗,只需要点击"确定"或右上角的"X"关闭此弹窗即可。
+'''
+translate = '''
+If a prompt appears upon opening, click OK or close it.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-8c8089028b0735ce-5af8c0a11488e779"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-9.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/panda-bmcu370-17.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-1fa05fde2ecb4aba-bb206409f2564d0b}}
+
+    {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370}}
+
+    {{a55d63d0c1169fe8-1fa05fde2ecb4aba-fd5d266406744014}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-1fa05fde2ecb4aba-bb206409f2564d0b}}
+
+    {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370}}
+
+
+    {{a55d63d0c1169fe8-1fa05fde2ecb4aba-fd5d266406744014}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-bb206409f2564d0b"
+type = "paragraph"
+origin = '''
+烧录准备:
+'''
+translate = '''
+Flashing Preparation:
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370"
+type = "list"
+composite = true
+origin = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625}}
+
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46"
+type = "listItem"
+composite = true
+origin = '''
+1. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46-217535794ec0a36f}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46-217535794ec0a36f}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-c54143241d941f46-217535794ec0a36f"
+type = "paragraph"
+origin = '''
+点击"通用RISC-V系列 CH32Vxxx"
+'''
+translate = '''
+1: Select the "RISC-V MCUs CH32Vxxx"
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9"
+type = "listItem"
+composite = true
+origin = '''
+2. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9-d18ddf91b42851d1}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9-d18ddf91b42851d1}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-73fcc2659e133ac9-d18ddf91b42851d1"
+type = "paragraph"
+origin = '''
+选择"芯片系列"为"CH32V20x"
+'''
+translate = '''
+2: Set "Chip Serie" to "CH32V20x"
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03"
+type = "listItem"
+composite = true
+origin = '''
+3. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03-18048e11371e2dda}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03-18048e11371e2dda}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-a92457ed48a01d03-18048e11371e2dda"
+type = "paragraph"
+origin = '''
+选择"芯片型号"为"CH32V203C8T"
+'''
+translate = '''
+3: Set "Chip Model" to "CH32V203C8T"
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71"
+type = "listItem"
+composite = true
+origin = '''
+4. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71-f7c8bb6bac0f614d}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71-f7c8bb6bac0f614d}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-72d8aa29e8329b71-f7c8bb6bac0f614d"
+type = "paragraph"
+origin = '''
+选择"下载接口"为"串口"
+'''
+translate = '''
+4: Set "Dnld Port" to "SerialPort"
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7"
+type = "listItem"
+composite = true
+origin = '''
+5. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7-023e7c4cf847c197}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7-023e7c4cf847c197}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-880447d77be6b4e7-023e7c4cf847c197"
+type = "paragraph"
+origin = '''
+点击"搜索",搜索烧录串口
+'''
+translate = '''
+5: Click "Search" to locate the flashing serial port.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625"
+type = "listItem"
+composite = true
+origin = '''
+6. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625-be512717812fac45}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625-be512717812fac45}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-aa77320d76288625-be512717812fac45"
+type = "paragraph"
+origin = '''
+将COM端口设置为烧录串口的端口号
+'''
+translate = '''
+6: Then select the detected COM port number.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0"
+type = "listItem"
+composite = true
+origin = '''
+7. {{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0-26d5370aea8b65c8}}
+'''
+translate = '''
+{{a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0-26d5370aea8b65c8}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-6d0ce7e55d7ef370-66071d2a7ebb0aa0-26d5370aea8b65c8"
+type = "paragraph"
+origin = '''
+"下载配置",默认即为如下图中的配置无需修改,如果不小心修改过了,请按照图片中的配置设置回来。
+'''
+translate = '''
+7: Ensure the "Download Config" matches the default settings shown in the image below. Do not make any changes.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-1fa05fde2ecb4aba-fd5d266406744014"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-10.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/panda-bmcu370-14.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-7e269cf9897847d3"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-7e269cf9897847d3-897f408dfd257578}}
+
+    {{a55d63d0c1169fe8-7e269cf9897847d3-a2e4d597d22c0fc6}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-7e269cf9897847d3-897f408dfd257578}}
+
+    {{a55d63d0c1169fe8-7e269cf9897847d3-a2e4d597d22c0fc6}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-7e269cf9897847d3-897f408dfd257578"
+type = "paragraph"
+origin = '''
+选择与打印机型号对应的固件文件。
+'''
+translate = '''
+Select the firmware file for your printer model.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-7e269cf9897847d3-a2e4d597d22c0fc6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-11.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/panda-bmcu370-15.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-04e97d30c7ec8871"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-04e97d30c7ec8871-a4d1df16d826a0ec}}
+
+    {{a55d63d0c1169fe8-04e97d30c7ec8871-6cf40ad3b76baa52}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-04e97d30c7ec8871-a4d1df16d826a0ec}}
+
+    {{a55d63d0c1169fe8-04e97d30c7ec8871-6cf40ad3b76baa52}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-04e97d30c7ec8871-a4d1df16d826a0ec"
+type = "paragraph"
+origin = '''
+按住BOOT不松,点击一下RESET之后,松开BOOT按键。即可进入烧录模式。
+'''
+translate = '''
+Press and hold the BOOT button, press RESET once while continuing to hold BOOT, then release the BOOT button to enter flashing mode.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-04e97d30c7ec8871-6cf40ad3b76baa52"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-8.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bmcu370/img/panda-bmcu370-8.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-2231e36c28a26dea"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-2231e36c28a26dea-08955c0fa9e39957}}
+
+    {{a55d63d0c1169fe8-2231e36c28a26dea-9921f5d1a61e835e}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-2231e36c28a26dea-08955c0fa9e39957}}
+
+    {{a55d63d0c1169fe8-2231e36c28a26dea-9921f5d1a61e835e}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-2231e36c28a26dea-08955c0fa9e39957"
+type = "paragraph"
+origin = '''
+点击"解除代码保护"。
+'''
+translate = '''
+Click "Deprotect"。
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-2231e36c28a26dea-9921f5d1a61e835e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-12.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/panda-bmcu370-16.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-af65930cc2678930"
+type = "listItem"
+composite = true
+origin = '''
+- {{a55d63d0c1169fe8-af65930cc2678930-6b26cce3b6834147}}
+
+    {{a55d63d0c1169fe8-af65930cc2678930-21f569573c8593da}}
+'''
+translate = '''
+- {{a55d63d0c1169fe8-af65930cc2678930-6b26cce3b6834147}}
+
+    {{a55d63d0c1169fe8-af65930cc2678930-21f569573c8593da}}
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-af65930cc2678930-6b26cce3b6834147"
+type = "paragraph"
+origin = '''
+再次按住BOOT不松,点击一下RESET之后,松开BOOT按键。再次进入烧录模式。点击"下载"开始烧录固件,等待烧录完成即可。
+'''
+translate = '''
+Re-enter flashing mode by holding BOOT and pressing RESET once; release the BOOT button, then click "Download" and wait for the process to complete.
+'''
+
+[[block]]
+key = "a55d63d0c1169fe8-af65930cc2678930-21f569573c8593da"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/panda-bmcu370-13.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/panda-bmcu370-18.webp').default} width="70%"/>
+'''
