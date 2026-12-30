@@ -101,7 +101,7 @@ import TabItem from '@theme/TabItem';
                     <ImageView src={require('./img/pi9.webp').default} width="60%"/>
             </TabItem>
             <TabItem value="rpi-emmc" label="eMMC版本">
-                1. 安装rpiboot 软件，提供有[Windows](http://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe)和[Mac/Linux](https://github.com/raspberrypi/usbboot#building)版本
+                1. 安装rpiboot 软件，提供有[Windows](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe)和[Mac/Linux](https://github.com/raspberrypi/usbboot#building)版本
 
                 2. 将拨码开关的nRPIBOOT，USB_OTG拨到ON进入BOOT模式
 

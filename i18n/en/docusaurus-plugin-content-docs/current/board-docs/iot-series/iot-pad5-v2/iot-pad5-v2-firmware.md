@@ -101,7 +101,7 @@ When using Pad5's USB OTG flash system to eMMC version hardware, please refer to
                     <ImageView src={require('@site/docs/board-docs/iot-series/iot-pad5-v2/img/pi9.webp').default} width="60%"/>
             </TabItem>
             <TabItem value="rpi-emmc" label="eMMC Version">
-                1. Install the rpiboot Utility. Available in both [Windows](http://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) and [Mac/Linux](https://github.com/raspberrypi/usbboot#building) versions
+                1. Install the rpiboot Utility. Available in both [Windows](https://github.com/raspberrypi/usbboot/raw/master/win32/rpiboot_setup.exe) and [Mac/Linux](https://github.com/raspberrypi/usbboot#building) versions
 
                 2. Set the nRPIBOOT and USB_OTG DIP switches to ON to enter BOOT mode.
 

@@ -4,7 +4,7 @@
 
 <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-1.webp').default} width="50%" class="right-image"/>
 
-Product Link: [Buy Here](https://biqu.equipment/products/biqu-popcop-clear-acrylic-filament-drying-storage-box?_pos=1&_sid=ba19a1ee0&_ss=r&variant=42589800890466)
+Product Link: [Buy Here](https://biqu.equipment/products/biqu-popcap-snapmaker-u1-top-cover)
 
 ## Revision History
 

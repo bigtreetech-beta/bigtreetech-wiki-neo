@@ -37,6 +37,8 @@ CryoGrip Pro 适配机型
 | 350 mm $\times$ 350 mm | [`Voron 350` `Sovol SV08` `K2 Plus`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
 | 360 mm $\times$ 360 mm | [`Prusa XL`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
 
+选购拓竹 H2D 或 H2S 打印板时，表中的 350 mm $\times$ 320 mm 对应 BIQU 商城标注为 350 mm $\times$ 325 mm 的 `H2D/H2S` 选项。
+
 拓竹 H3C 用户请选择专用款。H2C 款虽然标称尺寸相同，但可能无法安装在部分 H3C 打印机上。
 
 ## 支持耗材对比
