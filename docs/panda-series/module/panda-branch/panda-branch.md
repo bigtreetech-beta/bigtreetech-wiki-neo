@@ -6,7 +6,7 @@
 
 ## 产品简介
 
-BIGTREETECH Panda Branch V1.0 是一款针对 X1/P1/A1 系列打印机设计的电源扩展板。该扩展板具备四个 5V 输出接口，可用于为 Panda Touch，USB 风扇及 USB 灯带等设备提供电源。此外，扩展板还配备了 MX3.0 2x2Pin 接口，专门用于 AMS 供电。
+BIGTREETECH Panda Branch V1.0 是一款针对 X1/P1/A1 系列打印机设计的电源扩展板。该扩展板具备四个 5V 输出接口，可用于为 Panda Touch，USB 风扇及 USB 灯带等设备提供电源。此外，扩展板还配备了 MX3.0 2x2Pin 接口，用于为 AMS 或 AMS Lite 供电。
 
 ## 产品特点
 
@@ -42,7 +42,7 @@ BIGTREETECH Panda Branch V1.0 是一款针对 X1/P1/A1 系列打印机设计的�
 
 ### 连接示意图
 
-**Panda Branch + Panda Touch + AMS + 3D Printer**
+**Panda Branch + Panda Touch + AMS/AMS Lite + 3D Printer**
 
 <ImageView src={require('./img/PandaBranch_Diagram_C1.webp').default} width="80%"/>
 

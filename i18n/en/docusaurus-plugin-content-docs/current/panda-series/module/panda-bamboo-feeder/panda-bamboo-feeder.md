@@ -10,15 +10,15 @@ description: Panda Bamboo Feeder
 
 ## Product Introduction
 
-The BIQU Panda Bamboo Feeder is a smart, auto-refill filament buffer. It provides active filament buffering, one-button loading and unloading, and automatic filament refill, creating a truly infinite material source for non-stop production.
+The BIQU Panda Bamboo Feeder is a smart, auto-refill filament buffer. It provides active filament buffering, one-button loading and unloading, and automatic filament refill for continuous printing.
 
-Built for reliability, it handles challenging flexible filaments, heavy 5kg spools, and complex filament paths with ease. Whether you run unattended batch prints or large models, the Panda Bamboo Feeder eliminates extrusion failures, giving you a professional-grade, "set-and-forget" printing experience.
+Panda Bamboo Feeder helps maintain a steady filament supply with flexible filaments, large spools, and long feed paths, even during extended unattended print runs.
 
 Tailor-made for the Bambu Lab ecosystem, this unit offers exclusive optimizations and dedicated power connections for the X1, P1, P2, and A1 series.
 
 ## Product Features
 
-- **Large Spools. Long Paths. Mastered.:** The Panda Bamboo Feeder's motorized system delivers consistent active pressure, eliminating drag that causes under-extrusion, stringing, and gaps. Whether you're using soft, brittle, or heavy 5kg+ spools (or navigating complex PTFE paths), it handles it all with ease.
+- **Active Filament Buffering:** The motorized feeder maintains positive pressure to help reduce under-extrusion, stringing, and gaps when using soft or brittle filaments, spools weighing 5 kg or more, or complex filament paths.
 
 - **One-Button Loading & Unloading:** Simply insert the filament. The Feeder automatically drives material to the toolhead, perfectly syncing the load command with your printer; one press of the Retract button sends an instant command to the printer, pulling filament back to the inlet for a clean, lightning-fast swap.
 

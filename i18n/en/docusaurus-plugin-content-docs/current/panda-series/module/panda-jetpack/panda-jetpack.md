@@ -18,10 +18,10 @@ The BIQU Panda Jetpack is a lightweight printhead upgrade solution designed for 
 
 ## Packaging List
 
-| Item                                              | Qty  |
-| ------------------------------------------------- | ---- |
-| Panda Jetpack                                     | 1    |
-| Fan Hub Sticker (with 6 small stickers included.) | 1    |
+| Item | Qty |
+| --- | --- |
+| Panda Jetpack | 1 |
+| Cartoon panda sticker | 1 |
 
 </div>
 
