@@ -189,15 +189,16 @@ Upon initial powering on or after a factory reset, you will see a blue flowing l
 1. Settings Page Selection: When you tap the icon, it will turn red to indicate that you are on the Settings page.
 2. Language toggle (Default: English).
 3. Current firmware version.
-4. Firmware OTA update. Select a `.bin` file.
-    - To perform an OTA, tap `Select .bin file` and choose the appropriate file.
+4. OTA firmware update.
+    - Choose a version from the [firmware release notes](./panda-vent-release.mdx) and click **Download raw file** to save the `.bin` file.
+    - Tap `Select .bin file` and choose the firmware you just downloaded. The filename may differ from the one shown below.
 
         <ImageView
             src={require('./img/panda-vent-step20.webp').default}
             width="45%"
         />
 
-    - Wait for the progress bar. The device will automatically restart upon completion.
+    - Wait for the upload to finish. The device restarts automatically after the page confirms the update.
 
         <ImageView
             src={require('./img/panda-vent-step21.webp').default}

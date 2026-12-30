@@ -517,7 +517,7 @@ Panda Alarm supports OTA updates. Use this method only if you cannot update the 
 
     <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/type_c.jpg').default} width="45%"/>
 
--  Open `flash_download_tool_3.9.8_6.exe`, and configure it as shown below:
+- Extract the Espressif Flash Download Tool archive. Run the `.exe` file whose name starts with `flash_download_tool` and configure it as shown below.
 
     ChipType: `ESP32-C3`
 

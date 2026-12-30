@@ -488,7 +488,7 @@ Panda Alarm 支持 OTA 更新。仅在无法通过 OTA 更新时使用此方法�
 
     <ImageView src={require('./img/type_c.jpg').default} width="45%"/>
 
-- 打开 `flash_download_tool_3.9.8_6.exe`, 在弹窗中按照下图配置
+- 解压乐鑫 Flash 下载工具，运行文件名以 `flash_download_tool` 开头的 `.exe` 文件，按下图配置。
 
     ChipType: `ESP32-C3`
 
