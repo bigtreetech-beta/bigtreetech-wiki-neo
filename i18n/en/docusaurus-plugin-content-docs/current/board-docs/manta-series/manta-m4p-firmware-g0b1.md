@@ -1,11 +1,11 @@
 ---
 sidebar_position: 10
-description: Build Klipper firmware for the STM32G0B1 on the Manta M4P and update it over USB or with a microSD card.
+description: Build and flash Klipper firmware for the Manta M4P with an STM32G0B0 or STM32G0B1.
 ---
 
-# Manta M4P Firmware Flashing (STM32G0B1)
+# Manta M4P Firmware Flashing
 
-Check the MCU marking first. These settings apply only to the STM32G0B1. If the chip is marked STM32G0B0, see the [M4P firmware configuration guide](./manta-m4p/manta-m4p-firmware.md) for that model.
+Check the MCU marking on the board. The STM32G0B0 and STM32G0B1 use the same build steps, but you must select the matching processor model. Firmware for one chip cannot be used on the other.
 
 ## Build Klipper firmware
 
@@ -23,10 +23,12 @@ Use the following settings to keep the factory bootloader.
 | --- | --- |
 | Enable extra low-level configuration options | Enabled |
 | Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32G0B1 |
+| Processor model | Select `STM32G0B0` or `STM32G0B1` to match the chip marking |
 | Bootloader offset | 8KiB bootloader |
 | Clock Reference | 8 MHz crystal |
 | Communication interface | USB (on PA11/PA12) |
+
+The screenshot below shows the STM32G0B1 settings.
 
 <ImageView src={require('@site/docs/board-docs/manta-series/img/manta-m4p-make-usb.png').default} width="80%"/>
 
@@ -46,7 +48,7 @@ This method requires the factory bootloader. If it was overwritten, first restor
 
 ## Update over USB (DFU)
 
-This method requires an STM32G0B1 board that already runs Klipper and appears as a USB device. For the first flash or if the host cannot detect the board, use the microSD card method above. You only need one of the two methods.
+Use this method only for an STM32G0B1 board that already runs Klipper and is detected by the host over USB. In all other cases, use the microSD card method above.
 
 1. Make sure printing has stopped and the heaters are off. List the USB devices on the host and identify the full path of the target board.
 

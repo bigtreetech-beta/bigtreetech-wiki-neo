@@ -1,5 +1,6 @@
 ---
 sidebar_position: 2
+description: Pinouts, driver jumper settings, and fan and sensor wiring for Manta M8P V1.0 and V1.1.
 ---
 
 # Manta M8P V1 Hardware

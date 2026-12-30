@@ -9,10 +9,7 @@ description: Manta M4P firmware configuration
 
 1. Turn off the power before installing the compute module. For a CM4, follow [CM4 imaging and peripheral setup](../manta-core-image-rpi.md) to write the image and enable SSH. For a CB1, follow [CB1 imaging and network setup](../../iot-series/iot-cb1/iot-cb1-firmware.md).
 2. Connect to the host over SSH. If any components are missing, see the [Klipper installation guide](https://www.klipper3d.org/Installation.html). In the [KIAUH](https://github.com/dw-0/kiauh) `Install` menu, install Klipper, then Moonraker, then one web interface (Mainsail or Fluidd). For one printer, install one instance each of Klipper and Moonraker. Skip any components already installed.
-3. Check the marking on the mainboard MCU and select the firmware for that chip.
-
-    - **STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
-    - **STM32G0B0**: In `make menuconfig`, set `Processor model` to `STM32G0B0`. Verify the bootloader offset and crystal frequency for your board revision before flashing. Do not flash STM32G0B1 firmware.
+3. Check the MCU marking on the mainboard. Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware for your `STM32G0B0` or `STM32G0B1`.
 
 ## Configure the mainboard connection
 

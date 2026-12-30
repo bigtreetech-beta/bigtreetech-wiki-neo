@@ -37,33 +37,33 @@ translate = '''
 '''
 
 [[block]]
-key = "24bce905230215c5"
+key = "04a2d9f1095ca69e"
 type = "list"
 composite = true
 origin = '''
-{{24bce905230215c5-3f8a94b836fc89a8}}
-{{24bce905230215c5-1b0979ea72682c5b}}
-{{24bce905230215c5-717e1b41290194d9}}
+{{04a2d9f1095ca69e-3f8a94b836fc89a8}}
+{{04a2d9f1095ca69e-1b0979ea72682c5b}}
+{{04a2d9f1095ca69e-4b1694cceb5de411}}
 '''
 translate = '''
-{{24bce905230215c5-3f8a94b836fc89a8}}
-{{24bce905230215c5-1b0979ea72682c5b}}
-{{24bce905230215c5-717e1b41290194d9}}
+{{04a2d9f1095ca69e-3f8a94b836fc89a8}}
+{{04a2d9f1095ca69e-1b0979ea72682c5b}}
+{{04a2d9f1095ca69e-4b1694cceb5de411}}
 '''
 
 [[block]]
-key = "24bce905230215c5-3f8a94b836fc89a8"
+key = "04a2d9f1095ca69e-3f8a94b836fc89a8"
 type = "listItem"
 composite = true
 origin = '''
-1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
+1. {{04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 translate = '''
-1. {{24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1}}
+1. {{04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1}}
 '''
 
 [[block]]
-key = "24bce905230215c5-3f8a94b836fc89a8-738f5bfcd4debbd1"
+key = "04a2d9f1095ca69e-3f8a94b836fc89a8-738f5bfcd4debbd1"
 type = "paragraph"
 origin = '''
 断电安装核心板。使用 CM4 时，按 [CM4 系统写入与外设配置](../manta-core-image-rpi.md) 写入系统并启用 SSH。使用 CB1 时，按 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md) 操作。
@@ -73,18 +73,18 @@ Turn off the power before installing the compute module. For a CM4, follow [CM4 
 '''
 
 [[block]]
-key = "24bce905230215c5-1b0979ea72682c5b"
+key = "04a2d9f1095ca69e-1b0979ea72682c5b"
 type = "listItem"
 composite = true
 origin = '''
-2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
+2. {{04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 translate = '''
-2. {{24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684}}
+2. {{04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684}}
 '''
 
 [[block]]
-key = "24bce905230215c5-1b0979ea72682c5b-63f2bb44b3d41684"
+key = "04a2d9f1095ca69e-1b0979ea72682c5b-63f2bb44b3d41684"
 type = "paragraph"
 origin = '''
 通过 SSH 登录上位机。若系统未预装所需组件，可参考 [Klipper 安装指南](https://www.klipper3d.org/Installation.html)，用 [KIAUH](https://github.com/dw-0/kiauh) 的 `Install` 菜单依次安装 Klipper，Moonraker 和一个网页界面（Mainsail 或 Fluidd）。单台打印机只需一个 Klipper 实例和一个 Moonraker 实例。跳过已安装的组件。
@@ -94,83 +94,24 @@ Connect to the host over SSH. If any components are missing, see the [Klipper in
 '''
 
 [[block]]
-key = "24bce905230215c5-717e1b41290194d9"
+key = "04a2d9f1095ca69e-4b1694cceb5de411"
 type = "listItem"
 composite = true
 origin = '''
-3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
-
-    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+3. {{04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0}}
 '''
 translate = '''
-3. {{24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56}}
-
-    {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4}}
+3. {{04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0}}
 '''
 
 [[block]]
-key = "24bce905230215c5-717e1b41290194d9-d7baea4ff3aa6f56"
+key = "04a2d9f1095ca69e-4b1694cceb5de411-cbc9b7fb73d3a0f0"
 type = "paragraph"
 origin = '''
-查看主板上的 MCU 丝印，按芯片型号选择固件。
+查看主板上的 MCU 丝印，按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 为 `STM32G0B0` 或 `STM32G0B1` 编译并写入对应的固件。
 '''
 translate = '''
-Check the marking on the mainboard MCU and select the firmware for that chip.
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4"
-type = "list"
-composite = true
-origin = '''
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
-'''
-translate = '''
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b}}
-{{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b"
-type = "listItem"
-composite = true
-origin = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
-'''
-translate = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-07982e4908242a8b-013e774d8ae808c2"
-type = "paragraph"
-origin = '''
-**STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
-'''
-translate = '''
-**STM32G0B1**: Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware.
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba"
-type = "listItem"
-composite = true
-origin = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
-'''
-translate = '''
-- {{24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798}}
-'''
-
-[[block]]
-key = "24bce905230215c5-717e1b41290194d9-7c6b77e36672c6c4-c1ff6816c5d4bcba-d85759eedc762798"
-type = "paragraph"
-origin = '''
-**STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
-'''
-translate = '''
-**STM32G0B0**: In `make menuconfig`, set `Processor model` to `STM32G0B0`. Verify the bootloader offset and crystal frequency for your board revision before flashing. Do not flash STM32G0B1 firmware.
+Check the MCU marking on the mainboard. Follow the [Manta M4P flashing guide](../manta-m4p-firmware-g0b1.md) to build and flash the firmware for your `STM32G0B0` or `STM32G0B1`.
 '''
 
 [[block]]

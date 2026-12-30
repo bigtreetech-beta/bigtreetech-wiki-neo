@@ -1,39 +1,39 @@
 [metadata]
 
 [[block]]
-key = "c9cdd2493cc78dd7"
+key = "1402d9ad18d78221"
 type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
-description: 为 Manta M4P 的 STM32G0B1 编译 Klipper 固件并通过 microSD 卡或 USB 更新
+description: 为搭载 STM32G0B0 或 STM32G0B1 的 Manta M4P 编译和烧录 Klipper 固件
 ---
 '''
 translate = '''
 ---
 sidebar_position: 10
-description: Build Klipper firmware for the STM32G0B1 on the Manta M4P and update it over USB or with a microSD card.
+description: Build and flash Klipper firmware for the Manta M4P with an STM32G0B0 or STM32G0B1.
 ---
 '''
 
 [[block]]
-key = "56217dc8ad437f7c"
+key = "4086ca8c985c4a50"
 type = "heading"
 origin = '''
-# Manta M4P 固件烧录 (STM32G0B1)
+# Manta M4P 固件烧录
 '''
 translate = '''
-# Manta M4P Firmware Flashing (STM32G0B1)
+# Manta M4P Firmware Flashing
 '''
 
 [[block]]
-key = "7f15a67eb47e0881"
+key = "c201ea86dd73aa7c"
 type = "paragraph"
 origin = '''
-请先核对 MCU 丝印。以下设置仅适用于 STM32G0B1。若标有 STM32G0B0，请参阅 [M4P 固件配置](./manta-m4p/manta-m4p-firmware.md) 中的型号说明。
+先查看主板上的 MCU 丝印。STM32G0B0 和 STM32G0B1 的编译步骤相同，但必须选择对应的处理器型号。两种芯片的固件不能混用。
 '''
 translate = '''
-Check the MCU marking first. These settings apply only to the STM32G0B1. If the chip is marked STM32G0B0, see the [M4P firmware configuration guide](./manta-m4p/manta-m4p-firmware.md) for that model.
+Check the MCU marking on the board. The STM32G0B0 and STM32G0B1 use the same build steps, but you must select the matching processor model. Firmware for one chip cannot be used on the other.
 '''
 
 [[block]]
@@ -85,14 +85,14 @@ Use the following settings to keep the factory bootloader.
 '''
 
 [[block]]
-key = "650e91c00d6fa538"
+key = "f998767379f8c0b2"
 type = "table"
 origin = '''
 | 选项 | 设置 |
 | --- | --- |
 | Enable extra low-level configuration options | 启用 |
 | Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32G0B1 |
+| Processor model | 按芯片丝印选择 `STM32G0B0` 或 `STM32G0B1` |
 | Bootloader offset | 8KiB bootloader |
 | Clock Reference | 8 MHz crystal |
 | Communication interface | USB (on PA11/PA12) |
@@ -102,10 +102,20 @@ translate = '''
 | --- | --- |
 | Enable extra low-level configuration options | Enabled |
 | Micro-controller Architecture | STMicroelectronics STM32 |
-| Processor model | STM32G0B1 |
+| Processor model | Select `STM32G0B0` or `STM32G0B1` to match the chip marking |
 | Bootloader offset | 8KiB bootloader |
 | Clock Reference | 8 MHz crystal |
 | Communication interface | USB (on PA11/PA12) |
+'''
+
+[[block]]
+key = "89b8815ee7b2d518"
+type = "paragraph"
+origin = '''
+下图以 STM32G0B1 为例。
+'''
+translate = '''
+The screenshot below shows the STM32G0B1 settings.
 '''
 
 [[block]]
@@ -251,13 +261,13 @@ translate = '''
 '''
 
 [[block]]
-key = "7793ab2cb0e54410"
+key = "a94fe63e18ded30e"
 type = "paragraph"
 origin = '''
-仅适用于已运行 Klipper 且可通过 USB 识别的 STM32G0B1 主板。首次烧录或无法识别主板时，使用上面的 microSD 卡方法。两种方法任选一种。
+以下步骤仅适用于已运行 Klipper 且可通过 USB 识别的 STM32G0B1 主板。其他情况请使用上面的 microSD 卡方法。
 '''
 translate = '''
-This method requires an STM32G0B1 board that already runs Klipper and appears as a USB device. For the first flash or if the host cannot detect the board, use the microSD card method above. You only need one of the two methods.
+Use this method only for an STM32G0B1 board that already runs Klipper and is detected by the host over USB. In all other cases, use the microSD card method above.
 '''
 
 [[block]]

@@ -1,3 +1,7 @@
+---
+description: Install Panda Alarm, pair your printer, configure lights and sounds, and update the firmware.
+---
+
 # Panda Alarm
 
 <div class="div-table">

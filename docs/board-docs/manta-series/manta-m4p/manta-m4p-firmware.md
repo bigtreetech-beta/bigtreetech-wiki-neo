@@ -9,10 +9,7 @@ description: Manta M4P 固件配置
 
 1. 断电安装核心板。使用 CM4 时，按 [CM4 系统写入与外设配置](../manta-core-image-rpi.md) 写入系统并启用 SSH。使用 CB1 时，按 [CB1 系统写入与网络配置](../../iot-series/iot-cb1/iot-cb1-firmware.md) 操作。
 2. 通过 SSH 登录上位机。若系统未预装所需组件，可参考 [Klipper 安装指南](https://www.klipper3d.org/Installation.html)，用 [KIAUH](https://github.com/dw-0/kiauh) 的 `Install` 菜单依次安装 Klipper，Moonraker 和一个网页界面（Mainsail 或 Fluidd）。单台打印机只需一个 Klipper 实例和一个 Moonraker 实例。跳过已安装的组件。
-3. 查看主板上的 MCU 丝印，按芯片型号选择固件。
-
-    - **STM32G0B1**：按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 编译并写入固件。
-    - **STM32G0B0**：在 `make menuconfig` 中将 `Processor model` 设为 `STM32G0B0`。烧录前请核对该硬件版本的引导程序偏移和晶振频率，切勿刷入 STM32G0B1 固件。
+3. 查看主板上的 MCU 丝印，按 [Manta M4P 烧录指南](../manta-m4p-firmware-g0b1.md) 为 `STM32G0B0` 或 `STM32G0B1` 编译并写入对应的固件。
 
 ## 配置主板连接
 

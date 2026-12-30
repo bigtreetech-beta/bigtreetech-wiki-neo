@@ -37,23 +37,21 @@ translate = '''
 '''
 
 [[block]]
-key = "1d2fac3f11471924"
+key = "30f441db9c1c0e97"
 type = "mdxJsxFlowElement"
 origin = '''
-<ImageView src={require('./img/lis2dw-dim-light.png').default} width="65%" className="diagram-light"/>
+<ImageView
+    src={require('./img/lis2dw-dim-light.png').default}
+    darkSrc={require('./img/lis2dw-dim-dark.png').default}
+    width="65%"
+/>
 '''
 translate = '''
-<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-light.png').default} width="65%" className="diagram-light"/>
-'''
-
-[[block]]
-key = "6d6e77f064597979"
-type = "mdxJsxFlowElement"
-origin = '''
-<ImageView src={require('./img/lis2dw-dim-dark.png').default} width="65%" className="diagram-dark"/>
-'''
-translate = '''
-<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-dark.png').default} width="65%" className="diagram-dark"/>
+<ImageView
+    src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-light.png').default}
+    darkSrc={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-dark.png').default}
+    width="65%"
+/>
 '''
 
 [[block]]

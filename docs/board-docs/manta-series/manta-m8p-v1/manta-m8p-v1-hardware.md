@@ -1,5 +1,6 @@
 ---
 sidebar_position: 2
+description: Manta M8P V1.0 和 V1.1 的引脚图，驱动跳线设置，风扇与传感器接线
 ---
 
 # Manta M8P V1 硬件功能

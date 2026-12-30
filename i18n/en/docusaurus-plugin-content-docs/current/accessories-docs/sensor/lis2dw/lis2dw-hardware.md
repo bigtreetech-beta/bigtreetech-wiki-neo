@@ -7,8 +7,11 @@ description: LIS2DW module dimensions, pinout and USB wiring
 
 ## Dimensions
 
-<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-light.png').default} width="65%" className="diagram-light"/>
-<ImageView src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-dark.png').default} width="65%" className="diagram-dark"/>
+<ImageView
+    src={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-light.png').default}
+    darkSrc={require('@site/docs/accessories-docs/sensor/lis2dw/img/lis2dw-dim-dark.png').default}
+    width="65%"
+/>
 
 ## Pinout
 

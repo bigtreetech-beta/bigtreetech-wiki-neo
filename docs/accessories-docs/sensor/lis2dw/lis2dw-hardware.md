@@ -7,8 +7,11 @@ description: LIS2DW 模块尺寸，引脚和 USB 接线
 
 ## 外观尺寸
 
-<ImageView src={require('./img/lis2dw-dim-light.png').default} width="65%" className="diagram-light"/>
-<ImageView src={require('./img/lis2dw-dim-dark.png').default} width="65%" className="diagram-dark"/>
+<ImageView
+    src={require('./img/lis2dw-dim-light.png').default}
+    darkSrc={require('./img/lis2dw-dim-dark.png').default}
+    width="65%"
+/>
 
 ## Pinout
 

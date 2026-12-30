@@ -1,3 +1,7 @@
+---
+description: Panda Alarm 安装，打印机绑定，灯效和声效设置及固件更新
+---
+
 # Panda Alarm
 
 <div class="div-table">
