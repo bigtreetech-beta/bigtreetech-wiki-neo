@@ -567,6 +567,11 @@ Panda Knomi V2 与 Panda Knomi 共用[同一套固件](https://github.com/bigtre
 
 #### OTA
 
+在设置页面查看当前固件版本，按版本选择 OTA 应用固件。
+
+- **当前为 V1.0.1 或 V1.0.2**：打开 [panda_knomi_v1.0.4.bin](https://github.com/bigtreetech/PandaKnomi/blob/master/Firmware/v1.0.4/panda_knomi_v1.0.4.bin)，点击 Download raw file 下载。先按下方步骤升级至 V1.0.4，再按需进行常规升级。
+- **常规升级**：从[固件发布页](https://github.com/bigtreetech/PandaKnomi/releases)下载带版本号的应用固件，例如 `panda_knomi_v1.1.5.bin`。
+
 1. 访问 Web UI 配置界面。
 
     :::tip
@@ -598,7 +603,7 @@ Panda Knomi V2 与 Panda Knomi 共用[同一套固件](https://github.com/bigtre
 
         2. 连接上 AP 后，理应有 `已连接（需登录/认证）` 的提示，并且点击会进入 Web UI 配置界面。有时因为网络原因，需要等待 10~20 秒, 如果等待后仍然无法进入 Web UI 配置界面, 当使用 `V1.0.4.1` 及其之后版本的固件, 可以在浏览器中手动输入 [192.168.254.1](http://192.168.254.1) (之前的版本请使用 [192.168.4.1](http://192.168.4.1)) 访问 Web UI 配置界面。
 
-2. 在 Web UI 配置界面中，进入 1 `设置` 界面, 点击 2 `选择 .bin 文件`, 然后选择要更新的固件, 更新完成后设备会自动重启。
+2. 在 Web UI 中打开 `设置`，点击 `选择 .bin 文件`，选择刚下载的应用固件。请勿选择 `panda_knomi_bootloader.bin` 或 `panda_knomi_partitions.bin`。保持供电，等待设备自动重启。
 
     <ImageView src={require("./img/panda-knomi-v2-firmware.webp").default} alt="" width="45%" />
 
@@ -606,7 +611,7 @@ Panda Knomi V2 与 Panda Knomi 共用[同一套固件](https://github.com/bigtre
 
 :::warning
 
-Panda Knomi V2 理应可以自由的 OTA，此步骤仅在无法 OTA 时使用。
+仅在无法通过 OTA 更新时使用此方法。写入 IMG 文件会覆盖当前主题。如需保留自定义主题，请在烧录前导出 IMG 文件。
 
 :::
 

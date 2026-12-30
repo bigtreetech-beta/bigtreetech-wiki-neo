@@ -503,9 +503,9 @@ To request new features for future firmware, please submit them to the Panda Ala
 
 #### Flash Download Tool (Type-C Flash)
 
-:::note
+:::warning
 
-Panda Alarm supports OTA updates. Use this method only if you cannot update the firmware via OTA.
+Use this method only if OTA updates are unavailable. The steps below write the audio file `panda_alarm_v1.0.0.img`, which overwrites your custom voice recordings.
 
 :::
 

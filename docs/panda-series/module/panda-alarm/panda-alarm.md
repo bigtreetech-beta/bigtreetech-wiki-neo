@@ -474,9 +474,9 @@ Panda Alarm 恢复出厂设置会清空所有的配置，包括语言，连接�
 
 #### flash_download_tool (Type-C 线刷)
 
-:::note
+:::warning
 
-Panda Alarm 支持 OTA 更新。仅在无法通过 OTA 更新时使用此方法。
+仅在无法通过 OTA 更新时使用此方法。以下步骤会写入音频文件 `panda_alarm_v1.0.0.img`，覆盖设备中的自定义语音。
 
 :::
 

@@ -266,7 +266,7 @@ description: Panda Bamboo Feeder 固件配置
 
 ### OTA更新
 
-- [下载](./panda-bamboo-feeder-release.md)最新的固件
+- 从[固件发布记录](./panda-bamboo-feeder-release.md)下载最新的 OTA 应用固件，例如 `panda_bambu_feeder-01.00.00.01.bin`。请勿选择 USB 恢复固件 `panda_bamboo_feeder_flash.bin`。
 
 - 使用手机或者电脑打开浏览器访问设备的WEB UI
 
@@ -298,7 +298,7 @@ Panda Bamboo Feeder 理应可以自由的OTA，此步骤仅在无法OTA时使用
 
     <ImageView src={require('./img/download_esp_tool.webp').default} width="70%"/>
 
-- 下载 [Panda Bamboo Feeder 可烧录固件](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash)
+- 从 [USB 恢复固件目录](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash)下载 `panda_bamboo_feeder_flash.bin`。请勿使用 OTA 应用固件。
 
 - 通过 `Type-C` 将 Panda Bamboo Feeder 插到电脑上，电脑的设备管理器中理应识别出一个新的 COM 端口
 

@@ -266,7 +266,7 @@ If you have feature requests for future Panda Bamboo Feeder firmware releases, p
 
 ### OTA (Over-The-Air)
 
-- [Download](./panda-bamboo-feeder-release.md) the Latest Firmware
+- Download the latest OTA application firmware from the [firmware release history](./panda-bamboo-feeder-release.md), for example `panda_bambu_feeder-01.00.00.01.bin`. Do not select the USB recovery file `panda_bamboo_feeder_flash.bin`.
 
 - Access via Smartphone or Computer Browser
 
@@ -298,7 +298,7 @@ The Panda Bamboo Feeder is designed for OTA updates. This step should only be us
 
     <ImageView src={require('./img/download_esp_tool.webp').default} width="70%"/>
 
-- Download the [Panda Bamboo Feeder Flashable Firmware](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash)
+- Download `panda_bamboo_feeder_flash.bin` from the [USB recovery firmware folder](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash). Do not use the OTA application firmware.
 
 - Connect the Panda Bamboo Feeder to your computer via `Type-C`. A new COM port should appear in the Device Manager.
 
