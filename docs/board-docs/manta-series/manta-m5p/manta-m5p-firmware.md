@@ -39,6 +39,11 @@ ip link show can0
 
 ## Klipper 配置参考
 
-先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
+先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
 
 [generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
+
+### 首次归零前检查
+
+1. 使用机械限位时，执行 `QUERY_ENDSTOPS`，逐个按下并松开开关，每次都重新查询。确认只有对应限位从 `open` 变为 `TRIGGERED`，松开后恢复。使用无感归零的轴需单独配置虚拟限位并调试灵敏度。
+2. 将各轴移到有活动余量的位置。执行 `STEPPER_BUZZ STEPPER=stepper_x`，确认该电机先按预期方向转动再返回。CoreXY 机型单独测试一台 XY 电机时，工具头会沿对角线移动。替换电机名称，逐个检查其余运动轴电机。双 Z 机型还需确认两侧升降方向一致。确认限位和方向正确后再归零。

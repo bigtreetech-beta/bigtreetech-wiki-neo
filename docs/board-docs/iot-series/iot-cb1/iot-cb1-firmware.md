@@ -74,7 +74,7 @@ import TabItem from '@theme/TabItem';
 
                     :::
 
-                4. Linux 无需额外驱动。Windows 需要安装 [FEL 驱动](https://linux-sunxi.org/FEL/USBBoot)。
+                4. Linux 无需额外驱动。Windows 用户请按以下步骤使用 Zadig 安装 FEL 驱动。
 
                     1. 下载[Zadig](https://zadig.akeo.ie/)
 

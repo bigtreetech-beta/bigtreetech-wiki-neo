@@ -255,7 +255,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         :::note
 
-        **Preview Mode** closes automatically if you exit the interface or log out.
+        **Preview Mode** turns off automatically when you switch to another screen or close all Web UI sessions.
 
         :::
 
@@ -341,7 +341,7 @@ The following **7 printer statuses** share light effects and default **colors** 
 
         :::note
 
-        Custom sounds are only available when **User Custom Voice** is selected. Only **MP3 files** under **288KB** are supported.
+        Custom sounds are only available when **User Custom Voice** is selected. Upload an **MP3 file** no larger than **288 KB**.
 
         :::
 

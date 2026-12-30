@@ -13,13 +13,13 @@ description: Pad5 V2 硬件功能配置
 
 ### 功能概要
 
-搭配各个核心板对应拥有的功能如下图所示，`√`代表支持，`×`代表不支持。
+下表列出各核心板支持的功能。勾号表示支持，叉号表示不支持。
 
 <ImageView src={require('./img/functional.webp').default} width="60%"/>
 
 ## 功能介绍
 
-### 40 Pin GPIO
+### GPIO 引脚（40 针） {/* #40-pin-gpio */}
 
 搭配各个核心板对应的 40Pin GPIO 如下图:
 
@@ -75,8 +75,8 @@ CSI线材：
 
 BK+: 增加背光亮度，范围为0~100%，每次点击增加1%，长按按钮可快速调整亮度
 
-Rotate: 显示方向旋转180°
+Rotate 键可将显示画面旋转 $180^{\circ}$。
 
 BK-: 降低背光亮度，范围为0~100%，每次点击降低1%，长按按钮可快速调整亮度
 
-ON/OFF: 电源开关按键（仅支持搭配Raspberry Pi CM5时使用）
+ON/OFF 键用于开关电源，仅支持 Raspberry Pi CM5。

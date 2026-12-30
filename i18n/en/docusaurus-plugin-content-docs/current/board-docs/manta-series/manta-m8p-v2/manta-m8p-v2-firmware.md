@@ -39,6 +39,11 @@ Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard U
 
 ## Klipper configuration examples
 
-Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
 
 [generic-bigtreetech-manta-m8p-V2_0.cfg](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Firmware/generic-bigtreetech-manta-m8p-V2_0.cfg)
+
+### Checks before the first homing move
+
+1. For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+2. Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. On dual Z printers, check that both sides move in the same direction. Home the printer only after verifying the endstops and motor directions.

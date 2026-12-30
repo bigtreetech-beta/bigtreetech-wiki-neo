@@ -44,7 +44,12 @@ If the board is missing, check that the MCU has started and the firmware was bui
 
     Check `full_steps_per_rotation` in `[extruder]` against the step angle of the extruder motor. For a 1.8-degree motor, you can leave the line commented out to use the default of `200`. For a 0.9-degree motor, remove the leading `#` and change the line to `full_steps_per_rotation: 400`.
 
-5. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
+5. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
+
+### Checks before the first homing move
+
+1. For mechanical endstops, run `QUERY_ENDSTOPS`. Press and release each switch in turn, repeating the query while the switch is pressed and again after releasing it. Only the corresponding endstop should change from `open` to `TRIGGERED` and back. For axes that use sensorless homing, configure the virtual endstop and tune the sensitivity separately.
+2. Leave room for each axis to move in both directions. Run `STEPPER_BUZZ STEPPER=stepper_x`. Check that the motor turns in the expected direction first and then returns. On a CoreXY printer, testing one XY motor at a time moves the toolhead diagonally. Repeat for the other motion motors using their respective names. On dual Z printers, check that both sides move in the same direction. Home the printer only after verifying the endstops and motor directions.
 
 ### ADXL345
 

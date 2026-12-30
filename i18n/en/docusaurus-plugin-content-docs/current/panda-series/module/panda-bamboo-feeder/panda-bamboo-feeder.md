@@ -38,8 +38,8 @@ Tailor-made for the Bambu Lab ecosystem, this unit offers exclusive optimization
 |---------|---------|
 | Compatible Models | Most FDM 3D Printers on the market; for Bambu Lab X1/P1/P2/A1 Series (optimized) |
 | Main Control Chip | ESP32-S3-WROOM-1-N16R8 |
-| Display | 1.3" OLED, 128×64 px, Active area 29.42 × 14.7 mm |
-| Power Input | DC5.5 × 2.1mm: 24V 3A |
+| Display | 1.3" OLED, 128 $\times$ 64 px, active area 29.42 $\times$ 14.7 mm |
+| Power Input | DC 5.5 $\times$ 2.1 mm, 24 V, 3 A |
 | Logic Voltage | 3.3V |
 | Runout Detection | XH2.54 3P |
 | Standby Current | 0.05A |
