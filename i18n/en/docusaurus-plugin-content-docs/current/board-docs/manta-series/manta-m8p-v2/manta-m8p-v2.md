@@ -31,6 +31,8 @@ V2.0 uses an STM32H723 and requires different firmware and pin assignments from 
 | Bed supply | 12 V / 24 V DC |
 | Maximum bed current | 10 A (10.5 A peak) |
 | Maximum hotend heater current | 5.5 A (6 A peak) |
+| Maximum current per fan port | 1 A (1.1 A peak) |
+| Combined current for heater cartridges, motor drivers, and fans | Less than 12 A |
 
 </div>
 

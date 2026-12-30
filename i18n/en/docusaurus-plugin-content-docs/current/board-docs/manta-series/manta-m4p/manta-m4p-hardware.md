@@ -71,7 +71,7 @@ Fit the DIAG jumper for each axis that uses sensorless homing. Remove it for any
 
 :::warning
 
-For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+Before using a separate 48 V supply, verify that the drivers support 48 V and set the jumpers as shown. Connect the 48 V supply only to the dedicated motor power input. Never connect it to the main power input or the heated bed output.
 
 :::
 
@@ -138,6 +138,10 @@ On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, resp
 ### SPI Display
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_SPI_Display_Wiring.webp').default} width="100%"/>
+
+## Fan Voltage Selection
+
+`FAN0` through `FAN2` share one voltage selection jumper and cannot be set independently. With the power off, select 5 V or the board input voltage (DCIN). Check that all fans connected to these ports support the selected voltage.
 
 ## Sensor
 

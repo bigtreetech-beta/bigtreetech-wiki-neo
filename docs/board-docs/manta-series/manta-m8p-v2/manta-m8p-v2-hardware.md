@@ -142,11 +142,11 @@ M8P V2.0 主板设有两个用途不同的 microSD 卡槽。下图使用 V2.0 �
 
 ### 风扇电压选择
 
-使用跳线帽配置输出电压
+根据风扇的额定电压设置跳线帽。
 
 :::warning
 
-在选择电压之前，请确认风扇的工作电压
+`FAN6` 与接近开关共用供电电压。调整 `FAN6` 的电压前，请确认风扇和接近开关均支持所选电压。
 
 :::
 
@@ -177,6 +177,8 @@ TH0–TH3 接 $100\,\mathrm{k}\Omega$ NTC 热敏电阻时，移除对应的 PT �
 <ImageView src={require('./img/m8p_v2_0_bltouch.png').default} width="100%"/>
 
 ### 接近开关接线
+
+接近开关的供电电压由 `FAN6` 的电压跳线决定。接线前，请确认所选电压符合接近开关的供电要求。
 
 <Tabs groupId="m8p-v2-proximity">
     <TabItem value="m8p-v2-proximity-npn" label="NPN 接近开关" default>

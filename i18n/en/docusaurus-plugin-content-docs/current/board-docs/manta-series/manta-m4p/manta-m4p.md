@@ -32,7 +32,6 @@ Check the marking on the MCU before compiling firmware.
 | Maximum hotend current | 5 A |
 | Maximum bed output current | 10 A |
 | Maximum current per fan port | 1 A |
-| Maximum total fan current | 2.5 A |
 
 </div>
 

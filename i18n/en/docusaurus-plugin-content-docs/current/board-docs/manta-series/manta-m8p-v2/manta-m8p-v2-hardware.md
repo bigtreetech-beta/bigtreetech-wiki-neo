@@ -142,11 +142,11 @@ On the CM4, the DSI and CSI ports on the board correspond to DSI1 and CSI1, resp
 
 ### Fan Voltage Selection
 
-Use jumper caps to configure the output voltage.
+Set the jumpers to match the fans' rated voltages.
 
 :::warning
 
-Check the fan's operating voltage before selecting the supply voltage.
+`FAN6` and the proximity switch share the same supply voltage. Before changing the voltage for `FAN6`, check that both the fan and the proximity switch support the selected voltage.
 
 :::
 
@@ -177,6 +177,8 @@ This connection is less accurate than a MAX31865 module.
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p_v2_0_bltouch.png').default} width="100%"/>
 
 ### Proximity Switch Wiring
+
+The `FAN6` voltage jumper also sets the supply voltage for the proximity switch. Before connecting the switch, check that it supports the selected voltage.
 
 <Tabs groupId="m8p-v2-proximity">
     <TabItem value="m8p-v2-proximity-npn" label="NPN Proximity Switch" default>

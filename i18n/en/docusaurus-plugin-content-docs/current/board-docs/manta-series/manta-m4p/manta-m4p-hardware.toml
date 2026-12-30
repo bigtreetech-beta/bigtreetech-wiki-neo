@@ -364,32 +364,32 @@ translate = '''
 '''
 
 [[block]]
-key = "0d27e34a5de34052"
+key = "c40425a613b5f940"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+{{c40425a613b5f940-377cbdec9a5f8679}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{0d27e34a5de34052-7dfbb764b2a6b66e}}
+{{c40425a613b5f940-377cbdec9a5f8679}}
 
 :::
 '''
 
 [[block]]
-key = "0d27e34a5de34052-7dfbb764b2a6b66e"
+key = "c40425a613b5f940-377cbdec9a5f8679"
 type = "paragraph"
 origin = '''
-使用 48 V 独立供电时，请先确认驱动模块支持该电压，按图设置跳线，并将电源接到驱动专用输入端。切勿将 48 V 接到主板或热床电源输入端。
+使用 48 V 独立供电时，请先确认驱动模块支持该电压，再按图设置跳线。48 V 电源只能接到驱动专用电源输入端，切勿接到主板电源输入端或热床输出端。
 '''
 translate = '''
-For a separate 48 V supply, verify the driver rating, set the jumpers as shown and connect the supply to the dedicated motor power input. Never connect 48 V to the board or bed power input.
+Before using a separate 48 V supply, verify that the drivers support 48 V and set the jumpers as shown. Connect the 48 V supply only to the dedicated motor power input. Never connect it to the main power input or the heated bed output.
 '''
 
 [[block]]
@@ -735,6 +735,26 @@ origin = '''
 '''
 translate = '''
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_SPI_Display_Wiring.webp').default} width="100%"/>
+'''
+
+[[block]]
+key = "7fd1b95aa92ce86b"
+type = "heading"
+origin = '''
+## 风扇电压选择
+'''
+translate = '''
+## Fan Voltage Selection
+'''
+
+[[block]]
+key = "12aaabcef764d04a"
+type = "paragraph"
+origin = '''
+`FAN0` 至 `FAN2` 共用一个电压选择跳线，不能单独设置电压。断电后，选择 5 V 或主板输入电压（DCIN）。请确认这三个端口上连接的风扇均支持所选电压。
+'''
+translate = '''
+`FAN0` through `FAN2` share one voltage selection jumper and cannot be set independently. With the power off, select 5 V or the board input voltage (DCIN). Check that all fans connected to these ports support the selected voltage.
 '''
 
 [[block]]

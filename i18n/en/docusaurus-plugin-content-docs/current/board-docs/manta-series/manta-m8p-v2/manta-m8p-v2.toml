@@ -57,46 +57,46 @@ translate = '''
 '''
 
 [[block]]
-key = "6272a2221a5828c8"
+key = "dd24885b985e75af"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <div class="div-table">
 
-{{6272a2221a5828c8-08c418a22d92e5d0}}
+{{dd24885b985e75af-08c418a22d92e5d0}}
 
-{{6272a2221a5828c8-94e9f5a2e7bc4b1c}}
+{{dd24885b985e75af-94e9f5a2e7bc4b1c}}
 
-{{6272a2221a5828c8-230d5cd355b2a0df}}
+{{dd24885b985e75af-230d5cd355b2a0df}}
 
-{{6272a2221a5828c8-1b9df207ee68a3c5}}
+{{dd24885b985e75af-1b9df207ee68a3c5}}
 
-{{6272a2221a5828c8-5fc491bb7eb1f1f0}}
+{{dd24885b985e75af-5fc491bb7eb1f1f0}}
 
-{{6272a2221a5828c8-011b6d092f769926}}
+{{dd24885b985e75af-a0f01c5260660329}}
 
 </div>
 '''
 translate = '''
 <div class="div-table">
 
-{{6272a2221a5828c8-08c418a22d92e5d0}}
+{{dd24885b985e75af-08c418a22d92e5d0}}
 
-{{6272a2221a5828c8-94e9f5a2e7bc4b1c}}
+{{dd24885b985e75af-94e9f5a2e7bc4b1c}}
 
-{{6272a2221a5828c8-230d5cd355b2a0df}}
+{{dd24885b985e75af-230d5cd355b2a0df}}
 
-{{6272a2221a5828c8-1b9df207ee68a3c5}}
+{{dd24885b985e75af-1b9df207ee68a3c5}}
 
-{{6272a2221a5828c8-5fc491bb7eb1f1f0}}
+{{dd24885b985e75af-5fc491bb7eb1f1f0}}
 
-{{6272a2221a5828c8-011b6d092f769926}}
+{{dd24885b985e75af-a0f01c5260660329}}
 
 </div>
 '''
 
 [[block]]
-key = "6272a2221a5828c8-08c418a22d92e5d0"
+key = "dd24885b985e75af-08c418a22d92e5d0"
 type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/m8p-v2-main.png').default} width="45%" class="right-image"/>
@@ -106,7 +106,7 @@ translate = '''
 '''
 
 [[block]]
-key = "6272a2221a5828c8-94e9f5a2e7bc4b1c"
+key = "dd24885b985e75af-94e9f5a2e7bc4b1c"
 type = "heading"
 origin = '''
 ## 简介
@@ -116,7 +116,7 @@ translate = '''
 '''
 
 [[block]]
-key = "6272a2221a5828c8-230d5cd355b2a0df"
+key = "dd24885b985e75af-230d5cd355b2a0df"
 type = "paragraph"
 origin = '''
 Manta M8P V2 集成了 8 个步进电机驱动插槽，可直接安装 CB1 或 Raspberry Pi CM4 作为 Klipper 上位机，简化接线。
@@ -126,7 +126,7 @@ The Manta M8P V2 has 8 stepper driver sockets. A CB1 or Raspberry Pi CM4 mounts 
 '''
 
 [[block]]
-key = "6272a2221a5828c8-1b9df207ee68a3c5"
+key = "dd24885b985e75af-1b9df207ee68a3c5"
 type = "paragraph"
 origin = '''
 V2.0 使用 STM32H723，固件和引脚配置与 V1 不同。
@@ -136,7 +136,7 @@ V2.0 uses an STM32H723 and requires different firmware and pin assignments from 
 '''
 
 [[block]]
-key = "6272a2221a5828c8-5fc491bb7eb1f1f0"
+key = "dd24885b985e75af-5fc491bb7eb1f1f0"
 type = "heading"
 origin = '''
 ## 硬件规格
@@ -146,7 +146,7 @@ translate = '''
 '''
 
 [[block]]
-key = "6272a2221a5828c8-011b6d092f769926"
+key = "dd24885b985e75af-a0f01c5260660329"
 type = "table"
 origin = '''
 | 项目 | Manta M8P V2 |
@@ -157,6 +157,8 @@ origin = '''
 | 热床供电 | 12 V / 24 V DC |
 | 热床最大电流 | 10 A (峰值 10.5 A) |
 | 热端加热最大电流 | 5.5 A (峰值 6 A) |
+| 单个风扇端口最大电流 | 1 A (峰值 1.1 A) |
+| 加热棒 + 驱动 + 风扇 | 总电流小于 12 A |
 '''
 translate = '''
 | Specification | Manta M8P V2 |
@@ -167,6 +169,8 @@ translate = '''
 | Bed supply | 12 V / 24 V DC |
 | Maximum bed current | 10 A (10.5 A peak) |
 | Maximum hotend heater current | 5.5 A (6 A peak) |
+| Maximum current per fan port | 1 A (1.1 A peak) |
+| Combined current for heater cartridges, motor drivers, and fans | Less than 12 A |
 '''
 
 [[block]]

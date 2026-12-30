@@ -256,7 +256,7 @@ import TabItem from '@theme/TabItem';
 
 <Tabs groupId="core-board" queryString="core-board">
     <TabItem value="rpi" label="Raspberry Pi" default>
-        1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效。这里以0v5647型号的摄像头为例，如果使用其他的型号请配置为实际使用的型号。
+        1. 在 `/boot/firmware/config.txt` 文件里面修改如下配置，然后重启设备生效。这里以 OV5647 型号的摄像头为例，如果使用其他的型号请配置为实际使用的型号。
 
             <Tabs groupId="core-rpi" queryString="pi-model">
                 <TabItem value="cm5" label="CM5" default>

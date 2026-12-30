@@ -163,11 +163,11 @@ Updating firmware through the MCU-Card requires the factory-installed bootloader
 
 ### Fan Voltage Selection
 
-Use jumper caps to configure the output voltage.
+Set the jumpers to match the fans' rated voltages.
 
 :::warning
 
-Check the fan's operating voltage before selecting the supply voltage.
+`FAN6` and the proximity switch share the same supply voltage. Before changing the voltage for `FAN6`, check that both the fan and the proximity switch support the selected voltage.
 
 :::
 
@@ -196,6 +196,8 @@ This connection is less accurate than a MAX31865 module.
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v1/img/M8P_BLTouch.png').default} width="80%"/>
 
 ### Proximity Switch Wiring
+
+The `FAN6` voltage jumper also sets the supply voltage for the proximity switch. Before connecting the switch, check that it supports the selected voltage.
 
 <Tabs groupId="m8p-proximity">
     <TabItem value="m8p-proximity-npn" label="NPN Proximity Switch" default>

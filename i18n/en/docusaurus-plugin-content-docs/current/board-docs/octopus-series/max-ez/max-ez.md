@@ -31,5 +31,7 @@ Octopus Max EZ is a 32-bit 3D printer mainboard with ten EZ stepper driver socke
 | Bed power | DC 12 V - 24 V |
 | Bed current limit | 10 A (12 A peak) |
 | Hotend current limit | 5.5 A (6 A peak) |
+| Maximum current per fan port | 1 A (1.5 A peak) |
+| Combined current for heater cartridges, motor drivers, and fans | Less than 12 A |
 
 <DocCardList />

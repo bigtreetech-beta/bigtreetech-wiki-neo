@@ -753,42 +753,42 @@ translate = '''
 '''
 
 [[block]]
-key = "71001b00965591db"
+key = "c910bea63b4de2db"
 type = "paragraph"
 origin = '''
-使用跳线帽配置输出电压
+根据风扇的额定电压设置跳线帽。
 '''
 translate = '''
-Use jumper caps to configure the output voltage.
+Set the jumpers to match the fans' rated voltages.
 '''
 
 [[block]]
-key = "c1021d11f369b6ad"
+key = "9a49a22326edb12b"
 type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-{{c1021d11f369b6ad-e2c51e4b794de4e4}}
+{{9a49a22326edb12b-f717c742fa1b7a32}}
 
 :::
 '''
 translate = '''
 :::warning
 
-{{c1021d11f369b6ad-e2c51e4b794de4e4}}
+{{9a49a22326edb12b-f717c742fa1b7a32}}
 
 :::
 '''
 
 [[block]]
-key = "c1021d11f369b6ad-e2c51e4b794de4e4"
+key = "9a49a22326edb12b-f717c742fa1b7a32"
 type = "paragraph"
 origin = '''
-在选择电压之前，请确认风扇的工作电压
+`FAN6` 与接近开关共用供电电压。调整 `FAN6` 的电压前，请确认风扇和接近开关均支持所选电压。
 '''
 translate = '''
-Check the fan's operating voltage before selecting the supply voltage.
+`FAN6` and the proximity switch share the same supply voltage. Before changing the voltage for `FAN6`, check that both the fan and the proximity switch support the selected voltage.
 '''
 
 [[block]]
@@ -936,6 +936,16 @@ origin = '''
 '''
 translate = '''
 ### Proximity Switch Wiring
+'''
+
+[[block]]
+key = "e5ebe79d13e44e4b"
+type = "paragraph"
+origin = '''
+接近开关的供电电压由 `FAN6` 的电压跳线决定。接线前，请确认所选电压符合接近开关的供电要求。
+'''
+translate = '''
+The `FAN6` voltage jumper also sets the supply voltage for the proximity switch. Before connecting the switch, check that it supports the selected voltage.
 '''
 
 [[block]]
