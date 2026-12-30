@@ -48,6 +48,12 @@ ip link show can0
 
 先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且室温读数正常，再测试加热和运动。
 
+若两台 Z 轴电机分别接在 MOTOR3 和 MOTOR4 且共用限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。若两台电机共用一个驱动，请保留 `stepper_z1` 相关配置的注释。
+
+示例中两台电机型号相同，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请按实际电机的额定电流和驱动器的限制调整。首次归零前，确认两侧升降方向一致。
+
+`[extruder1]` 至 `[extruder3]` 仅列出引脚。使用额外的挤出机时，请按实际硬件补齐电机参数，喷嘴和耗材直径，温度传感器类型，温控参数及温度限制。
+
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
@@ -106,16 +112,14 @@ ip link show can0
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -147,7 +151,6 @@ ip link show can0
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ; End-Stop 6
         ;[filament_switch_sensor material_1]
@@ -160,7 +163,6 @@ ip link show can0
         ;enable_pin: !PD15
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -169,7 +171,6 @@ ip link show can0
         ;enable_pin: !PC7
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -245,7 +246,7 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -304,11 +305,11 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -436,16 +437,14 @@ ip link show can0
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -476,7 +475,6 @@ ip link show can0
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ;[filament_switch_sensor material_1]
         ;switch_pin: PC2
@@ -488,7 +486,6 @@ ip link show can0
         ;enable_pin: !PD14
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -497,7 +494,6 @@ ip link show can0
         ;enable_pin: !PD9
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -574,7 +570,7 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -633,11 +629,11 @@ ip link show can0
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5

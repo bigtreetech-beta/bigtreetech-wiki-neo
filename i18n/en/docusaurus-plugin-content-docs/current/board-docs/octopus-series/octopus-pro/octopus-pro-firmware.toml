@@ -258,6 +258,36 @@ Use these pin assignments as examples. Merge only the sections you need without 
 '''
 
 [[block]]
+key = "ec6c7e35514bd8d8"
+type = "paragraph"
+origin = '''
+若两台 Z 轴电机分别接在 MOTOR2 和 MOTOR3 且共用限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。若两台电机共用一个驱动，请保留 `stepper_z1` 相关配置的注释。
+'''
+translate = '''
+If your Z motors use separate drivers on MOTOR2 and MOTOR3 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC sections for your drivers. If both motors share one driver, leave all `stepper_z1` sections commented out.
+'''
+
+[[block]]
+key = "59b1d6d8f1763047"
+type = "paragraph"
+origin = '''
+示例中两台电机型号相同，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请按实际电机的额定电流和驱动器的限制调整。首次归零前，确认两侧升降方向一致。
+'''
+translate = '''
+The example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver. Before homing for the first time, check that both sides move in the same direction.
+'''
+
+[[block]]
+key = "0c5b94839fae8723"
+type = "paragraph"
+origin = '''
+`[extruder1]` 至 `[extruder3]` 仅列出引脚。使用额外的挤出机时，请按实际硬件补齐电机参数，喷嘴和耗材直径，温度传感器类型，温控参数及温度限制。
+'''
+translate = '''
+The `[extruder1]` through `[extruder3]` sections list pin assignments only. For each additional extruder, specify the motor settings, nozzle and filament diameters, sensor type, temperature control settings and temperature limits for your hardware.
+'''
+
+[[block]]
 key = "21fa1fc39c6d131e"
 type = "heading"
 origin = '''
@@ -268,43 +298,43 @@ translate = '''
 '''
 
 [[block]]
-key = "9c416d77e9f4575d"
+key = "0d8433e1e81fff22"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="octopus-pro-board" queryString="board">
-    {{9c416d77e9f4575d-9b05d8d960ec423e}}
-    {{9c416d77e9f4575d-40eb4d0c561419b3}}
+    {{0d8433e1e81fff22-9a673925624b7a2f}}
+    {{0d8433e1e81fff22-f2b0b3c04f793510}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="octopus-pro-board" queryString="board">
-    {{9c416d77e9f4575d-9b05d8d960ec423e}}
-    {{9c416d77e9f4575d-40eb4d0c561419b3}}
+    {{0d8433e1e81fff22-9a673925624b7a2f}}
+    {{0d8433e1e81fff22-f2b0b3c04f793510}}
 </Tabs>
 '''
 
 [[block]]
-key = "9c416d77e9f4575d-9b05d8d960ec423e"
+key = "0d8433e1e81fff22-9a673925624b7a2f"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-    {{9c416d77e9f4575d-9b05d8d960ec423e-e8d3ec016ca6aa57}}
+    {{0d8433e1e81fff22-9a673925624b7a2f-deb4a679fdba75a9}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-0" label="V1.0 / V1.0.1" default>
 
-    {{9c416d77e9f4575d-9b05d8d960ec423e-e8d3ec016ca6aa57}}
+    {{0d8433e1e81fff22-9a673925624b7a2f-deb4a679fdba75a9}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "9c416d77e9f4575d-9b05d8d960ec423e-e8d3ec016ca6aa57"
+key = "0d8433e1e81fff22-9a673925624b7a2f-deb4a679fdba75a9"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -343,16 +373,14 @@ endstop_pin: PG10
 position_endstop: 0.5
 position_max: 200
 
-; Driver3
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-;[stepper_]
+; Driver3 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PG4
 ;dir_pin: PC1
 ;enable_pin: !PA0
-;endstop_pin: PG11
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Driver4
 [extruder]
@@ -380,7 +408,6 @@ max_temp: 250
 ;enable_pin: !PF1
 ;heater_pin: PA3 # HE1
 ;sensor_pin: PF5 # T1
-;...
 
 ; Driver6
 ;[extruder2]
@@ -389,7 +416,6 @@ max_temp: 250
 ;enable_pin: !PD4
 ;heater_pin: PB10 # HE2
 ;sensor_pin: PF6 # T2
-;...
 
 ; Driver7
 ;[extruder3]
@@ -398,7 +424,6 @@ max_temp: 250
 ;enable_pin: !PE0
 ;heater_pin: PB11 # HE3
 ;sensor_pin: PF7 # T3
-;...
 
 ;[neopixel my_neopixel]
 ;pin: PB0
@@ -441,16 +466,14 @@ endstop_pin: PG10
 position_endstop: 0.5
 position_max: 200
 
-; Driver3
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-;[stepper_]
+; Driver3 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PG4
 ;dir_pin: PC1
 ;enable_pin: !PA0
-;endstop_pin: PG11
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Driver4
 [extruder]
@@ -478,7 +501,6 @@ max_temp: 250
 ;enable_pin: !PF1
 ;heater_pin: PA3 # HE1
 ;sensor_pin: PF5 # T1
-;...
 
 ; Driver6
 ;[extruder2]
@@ -487,7 +509,6 @@ max_temp: 250
 ;enable_pin: !PD4
 ;heater_pin: PB10 # HE2
 ;sensor_pin: PF6 # T2
-;...
 
 ; Driver7
 ;[extruder3]
@@ -496,7 +517,6 @@ max_temp: 250
 ;enable_pin: !PE0
 ;heater_pin: PB11 # HE3
 ;sensor_pin: PF7 # T3
-;...
 
 ;[neopixel my_neopixel]
 ;pin: PB0
@@ -504,26 +524,26 @@ max_temp: 250
 '''
 
 [[block]]
-key = "9c416d77e9f4575d-40eb4d0c561419b3"
+key = "0d8433e1e81fff22-f2b0b3c04f793510"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{9c416d77e9f4575d-40eb4d0c561419b3-354c2a33f2ce49ee}}
+    {{0d8433e1e81fff22-f2b0b3c04f793510-2a3b1bac87ea49b2}}
 
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-1" label="V1.1">
 
-    {{9c416d77e9f4575d-40eb4d0c561419b3-354c2a33f2ce49ee}}
+    {{0d8433e1e81fff22-f2b0b3c04f793510-2a3b1bac87ea49b2}}
 
 </TabItem>
 '''
 
 [[block]]
-key = "9c416d77e9f4575d-40eb4d0c561419b3-354c2a33f2ce49ee"
+key = "0d8433e1e81fff22-f2b0b3c04f793510-2a3b1bac87ea49b2"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -562,16 +582,14 @@ endstop_pin: PG10
 position_endstop: 0.5
 position_max: 200
 
-; Driver3
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-;[stepper_]
+; Driver3 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PG4
 ;dir_pin: PC1
 ;enable_pin: !PA2
-;endstop_pin: PG11
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Driver4
 [extruder]
@@ -599,7 +617,6 @@ max_temp: 250
 ;enable_pin: !PF1
 ;heater_pin: PA3 # HE1
 ;sensor_pin: PF5 # T1
-;...
 
 ; Driver6
 ;[extruder2]
@@ -608,7 +625,6 @@ max_temp: 250
 ;enable_pin: !PD4
 ;heater_pin: PB0 # HE2
 ;sensor_pin: PF6 # T2
-;...
 
 ; Driver7
 ;[extruder3]
@@ -617,7 +633,6 @@ max_temp: 250
 ;enable_pin: !PE0
 ;heater_pin: PB11 # HE3
 ;sensor_pin: PF7 # T3
-;...
 
 ;[neopixel my_neopixel]
 ;pin: PB10
@@ -660,16 +675,14 @@ endstop_pin: PG10
 position_endstop: 0.5
 position_max: 200
 
-; Driver3
-; The Octopus only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accessory such as an MMU
-;[stepper_]
+; Driver3 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PG4
 ;dir_pin: PC1
 ;enable_pin: !PA2
-;endstop_pin: PG11
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Driver4
 [extruder]
@@ -697,7 +710,6 @@ max_temp: 250
 ;enable_pin: !PF1
 ;heater_pin: PA3 # HE1
 ;sensor_pin: PF5 # T1
-;...
 
 ; Driver6
 ;[extruder2]
@@ -706,7 +718,6 @@ max_temp: 250
 ;enable_pin: !PD4
 ;heater_pin: PB0 # HE2
 ;sensor_pin: PF6 # T2
-;...
 
 ; Driver7
 ;[extruder3]
@@ -715,7 +726,6 @@ max_temp: 250
 ;enable_pin: !PE0
 ;heater_pin: PB11 # HE3
 ;sensor_pin: PF7 # T3
-;...
 
 ;[neopixel my_neopixel]
 ;pin: PB10
@@ -869,7 +879,7 @@ translate = '''
 '''
 
 [[block]]
-key = "ed8535e3dff17306"
+key = "f07ccaf93230cf30"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -891,7 +901,7 @@ origin = '''
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PC7
 ;#diag_pin: PG11
 ;run_current: 0.650
@@ -942,11 +952,11 @@ origin = '''
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PC7
 ;spi_bus: spi1
 ;#diag1_pin: PG11
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ;[tmc2130 extruder]
@@ -994,7 +1004,7 @@ translate = '''
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PC7
 ;#diag_pin: PG11
 ;run_current: 0.650
@@ -1045,11 +1055,11 @@ translate = '''
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PC7
 ;spi_bus: spi1
 ;#diag1_pin: PG11
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ;[tmc2130 extruder]

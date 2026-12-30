@@ -264,53 +264,83 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
 '''
 
 [[block]]
-key = "572235729eb712b9"
+key = "3f23642544046dce"
+type = "paragraph"
+origin = '''
+若两台 Z 轴电机分别接在 MOTOR3 和 MOTOR4 且共用限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。若两台电机共用一个驱动，请保留 `stepper_z1` 相关配置的注释。
+'''
+translate = '''
+If your Z motors use separate drivers on MOTOR3 and MOTOR4 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC sections for your drivers. If both motors share one driver, leave all `stepper_z1` sections commented out.
+'''
+
+[[block]]
+key = "59b1d6d8f1763047"
+type = "paragraph"
+origin = '''
+示例中两台电机型号相同，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请按实际电机的额定电流和驱动器的限制调整。首次归零前，确认两侧升降方向一致。
+'''
+translate = '''
+The example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver. Before homing for the first time, check that both sides move in the same direction.
+'''
+
+[[block]]
+key = "0c5b94839fae8723"
+type = "paragraph"
+origin = '''
+`[extruder1]` 至 `[extruder3]` 仅列出引脚。使用额外的挤出机时，请按实际硬件补齐电机参数，喷嘴和耗材直径，温度传感器类型，温控参数及温度限制。
+'''
+translate = '''
+The `[extruder1]` through `[extruder3]` sections list pin assignments only. For each additional extruder, specify the motor settings, nozzle and filament diameters, sensor type, temperature control settings and temperature limits for your hardware.
+'''
+
+[[block]]
+key = "44f7ea8111027c12"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="m8p-v1-board" queryString="board">
-    {{572235729eb712b9-3ec8809bdc3c43e7}}
-    {{572235729eb712b9-049982544aa9f422}}
+    {{44f7ea8111027c12-9a2a95edce087b16}}
+    {{44f7ea8111027c12-4795a7bd1c753964}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v1-board" queryString="board">
-    {{572235729eb712b9-3ec8809bdc3c43e7}}
-    {{572235729eb712b9-049982544aa9f422}}
+    {{44f7ea8111027c12-9a2a95edce087b16}}
+    {{44f7ea8111027c12-4795a7bd1c753964}}
 </Tabs>
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7"
+key = "44f7ea8111027c12-9a2a95edce087b16"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-bbe5d49e102263da}}
+    {{44f7ea8111027c12-9a2a95edce087b16-bbe5d49e102263da}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-a2bc33af4f1b8485}}
+    {{44f7ea8111027c12-9a2a95edce087b16-a2bc33af4f1b8485}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-9ab7db4b267e9aea}}
+    {{44f7ea8111027c12-9a2a95edce087b16-9ab7db4b267e9aea}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166}}
+    {{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-bbe5d49e102263da}}
+    {{44f7ea8111027c12-9a2a95edce087b16-bbe5d49e102263da}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-a2bc33af4f1b8485}}
+    {{44f7ea8111027c12-9a2a95edce087b16-a2bc33af4f1b8485}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-9ab7db4b267e9aea}}
+    {{44f7ea8111027c12-9a2a95edce087b16-9ab7db4b267e9aea}}
 
-    {{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166}}
+    {{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179}}
 </TabItem>
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-bbe5d49e102263da"
+key = "44f7ea8111027c12-9a2a95edce087b16-bbe5d49e102263da"
 type = "paragraph"
 origin = '''
 [下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
@@ -320,7 +350,7 @@ translate = '''
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-a2bc33af4f1b8485"
+key = "44f7ea8111027c12-9a2a95edce087b16-a2bc33af4f1b8485"
 type = "paragraph"
 origin = '''
 V1.1 的 `FAN4` 是两线接口。在下载的配置文件中启用 `[heater_fan fan4]` 时，使用 `pin: PE4`，不要启用 `tachometer_pin: PC13`。
@@ -330,7 +360,7 @@ On V1.1, `FAN4` is a two-pin connector. When enabling `[heater_fan fan4]` in the
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-9ab7db4b267e9aea"
+key = "44f7ea8111027c12-9a2a95edce087b16-9ab7db4b267e9aea"
 type = "paragraph"
 origin = '''
 若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
@@ -340,28 +370,28 @@ If your browser displays the file as text, save it with the `.cfg` extension.
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166"
+key = "44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <details>
-    {{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-f120f7d3ac5c85fd}}
+    {{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-f120f7d3ac5c85fd}}
 
-{{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-3ee8fa9396cf4a5f}}
+{{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-5de4acee2db2f2e2}}
 
 </details>
 '''
 translate = '''
 <details>
-    {{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-f120f7d3ac5c85fd}}
+    {{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-f120f7d3ac5c85fd}}
 
-{{572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-3ee8fa9396cf4a5f}}
+{{44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-5de4acee2db2f2e2}}
 
 </details>
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-f120f7d3ac5c85fd"
+key = "44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-f120f7d3ac5c85fd"
 type = "paragraph"
 origin = '''
 <summary>查看完整的 printer.cfg 示例</summary>
@@ -371,7 +401,7 @@ translate = '''
 '''
 
 [[block]]
-key = "572235729eb712b9-3ec8809bdc3c43e7-c8b0ec9620b55166-3ee8fa9396cf4a5f"
+key = "44f7ea8111027c12-9a2a95edce087b16-75a78c8065a6e179-5de4acee2db2f2e2"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -420,16 +450,14 @@ homing_speed: 8
 second_homing_speed: 3
 homing_retract_dist: 3
 
-; Motor4
-; The M8P only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accesory such as an MMU
-;[stepper_]
+; Motor4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PD3
 ;dir_pin: PD2
 ;enable_pin: !PD5
-;endstop_pin: ^PC0
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Motor5
 [extruder]
@@ -461,7 +489,6 @@ max_temp: 250
 ;enable_pin: !PA15
 ;heater_pin: PB5 # HE1
 ;sensor_pin: PA2 # T1
-;...
 
 ; End-Stop 6
 ;[filament_switch_sensor material_1]
@@ -474,7 +501,6 @@ max_temp: 250
 ;enable_pin: !PD15
 ;heater_pin: PB6 # HE2
 ;sensor_pin: PA3 # T2
-;...
 
 ; Motor8
 ;[extruder3]
@@ -483,7 +509,6 @@ max_temp: 250
 ;enable_pin: !PC7
 ;heater_pin: PE1 # HE3
 ;sensor_pin: PA4 # T3
-;...
 
 [heater_bed]
 heater_pin: PB7
@@ -559,7 +584,7 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PD4
 ;#diag_pin: PC0
 ;run_current: 0.650
@@ -618,11 +643,11 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PD4
 ;spi_bus: spi1
 ;#diag1_pin: PC0
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ; Motor5
@@ -740,16 +765,14 @@ homing_speed: 8
 second_homing_speed: 3
 homing_retract_dist: 3
 
-; Motor4
-; The M8P only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accesory such as an MMU
-;[stepper_]
+; Motor4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PD3
 ;dir_pin: PD2
 ;enable_pin: !PD5
-;endstop_pin: ^PC0
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Motor5
 [extruder]
@@ -781,7 +804,6 @@ max_temp: 250
 ;enable_pin: !PA15
 ;heater_pin: PB5 # HE1
 ;sensor_pin: PA2 # T1
-;...
 
 ; End-Stop 6
 ;[filament_switch_sensor material_1]
@@ -794,7 +816,6 @@ max_temp: 250
 ;enable_pin: !PD15
 ;heater_pin: PB6 # HE2
 ;sensor_pin: PA3 # T2
-;...
 
 ; Motor8
 ;[extruder3]
@@ -803,7 +824,6 @@ max_temp: 250
 ;enable_pin: !PC7
 ;heater_pin: PE1 # HE3
 ;sensor_pin: PA4 # T3
-;...
 
 [heater_bed]
 heater_pin: PB7
@@ -879,7 +899,7 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PD4
 ;#diag_pin: PC0
 ;run_current: 0.650
@@ -938,11 +958,11 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PD4
 ;spi_bus: spi1
 ;#diag1_pin: PC0
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ; Motor5
@@ -1015,32 +1035,32 @@ aliases:
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422"
+key = "44f7ea8111027c12-4795a7bd1c753964"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-0" label="Manta M8P V1.0">
 
-    {{572235729eb712b9-049982544aa9f422-b5464d676e5135a5}}
+    {{44f7ea8111027c12-4795a7bd1c753964-b5464d676e5135a5}}
 
-    {{572235729eb712b9-049982544aa9f422-9ab7db4b267e9aea}}
+    {{44f7ea8111027c12-4795a7bd1c753964-9ab7db4b267e9aea}}
 
-    {{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9}}
+    {{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-0" label="Manta M8P V1.0">
 
-    {{572235729eb712b9-049982544aa9f422-b5464d676e5135a5}}
+    {{44f7ea8111027c12-4795a7bd1c753964-b5464d676e5135a5}}
 
-    {{572235729eb712b9-049982544aa9f422-9ab7db4b267e9aea}}
+    {{44f7ea8111027c12-4795a7bd1c753964-9ab7db4b267e9aea}}
 
-    {{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9}}
+    {{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661}}
 </TabItem>
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422-b5464d676e5135a5"
+key = "44f7ea8111027c12-4795a7bd1c753964-b5464d676e5135a5"
 type = "paragraph"
 origin = '''
 [下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
@@ -1050,7 +1070,7 @@ translate = '''
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422-9ab7db4b267e9aea"
+key = "44f7ea8111027c12-4795a7bd1c753964-9ab7db4b267e9aea"
 type = "paragraph"
 origin = '''
 若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
@@ -1060,28 +1080,28 @@ If your browser displays the file as text, save it with the `.cfg` extension.
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9"
+key = "44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <details>
-    {{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-f120f7d3ac5c85fd}}
+    {{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-f120f7d3ac5c85fd}}
 
-{{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-babd605659734ed3}}
+{{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-42460dbf4bf7e414}}
 
 </details>
 '''
 translate = '''
 <details>
-    {{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-f120f7d3ac5c85fd}}
+    {{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-f120f7d3ac5c85fd}}
 
-{{572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-babd605659734ed3}}
+{{44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-42460dbf4bf7e414}}
 
 </details>
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-f120f7d3ac5c85fd"
+key = "44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-f120f7d3ac5c85fd"
 type = "paragraph"
 origin = '''
 <summary>查看完整的 printer.cfg 示例</summary>
@@ -1091,7 +1111,7 @@ translate = '''
 '''
 
 [[block]]
-key = "572235729eb712b9-049982544aa9f422-c358aa5cbfb295b9-babd605659734ed3"
+key = "44f7ea8111027c12-4795a7bd1c753964-4237c5e80ed05661-42460dbf4bf7e414"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -1140,16 +1160,14 @@ homing_speed: 8
 second_homing_speed: 3
 homing_retract_dist: 3
 
-; Motor4
-; The M8P only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accesory such as an MMU
-;[stepper_]
+; Motor4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PD3
 ;dir_pin: PD2
 ;enable_pin: !PD5
-;endstop_pin: ^PC0
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Motor5
 [extruder]
@@ -1180,7 +1198,6 @@ max_temp: 250
 ;enable_pin: !PA15
 ;heater_pin: PB5 # HE1
 ;sensor_pin: PA2 # T1
-;...
 
 ;[filament_switch_sensor material_1]
 ;switch_pin: PC2
@@ -1192,7 +1209,6 @@ max_temp: 250
 ;enable_pin: !PD14
 ;heater_pin: PB6 # HE2
 ;sensor_pin: PA3 # T2
-;...
 
 ; Motor8
 ;[extruder3]
@@ -1201,7 +1217,6 @@ max_temp: 250
 ;enable_pin: !PD9
 ;heater_pin: PE1 # HE3
 ;sensor_pin: PA4 # T3
-;...
 
 [heater_bed]
 heater_pin: PB7
@@ -1278,7 +1293,7 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PD4
 ;#diag_pin: PC0
 ;run_current: 0.650
@@ -1337,11 +1352,11 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PD4
 ;spi_bus: spi1
 ;#diag1_pin: PC0
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ; Motor5
@@ -1459,16 +1474,14 @@ homing_speed: 8
 second_homing_speed: 3
 homing_retract_dist: 3
 
-; Motor4
-; The M8P only has 4 heater outputs which leaves an extra stepper
-; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-; or other accesory such as an MMU
-;[stepper_]
+; Motor4 (optional second Z motor, shared Z endstop)
+; Other uses include a dual carriage, a second extruder motor or an MMU.
+;[stepper_z1]
 ;step_pin: PD3
 ;dir_pin: PD2
 ;enable_pin: !PD5
-;endstop_pin: ^PC0
-;...
+;microsteps: 16
+;rotation_distance: 8
 
 ; Motor5
 [extruder]
@@ -1499,7 +1512,6 @@ max_temp: 250
 ;enable_pin: !PA15
 ;heater_pin: PB5 # HE1
 ;sensor_pin: PA2 # T1
-;...
 
 ;[filament_switch_sensor material_1]
 ;switch_pin: PC2
@@ -1511,7 +1523,6 @@ max_temp: 250
 ;enable_pin: !PD14
 ;heater_pin: PB6 # HE2
 ;sensor_pin: PA3 # T2
-;...
 
 ; Motor8
 ;[extruder3]
@@ -1520,7 +1531,6 @@ max_temp: 250
 ;enable_pin: !PD9
 ;heater_pin: PE1 # HE3
 ;sensor_pin: PA4 # T3
-;...
 
 [heater_bed]
 heater_pin: PB7
@@ -1597,7 +1607,7 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PD4
 ;#diag_pin: PC0
 ;run_current: 0.650
@@ -1656,11 +1666,11 @@ max_z_accel: 100
 ;stealthchop_threshold: 999999
 
 ; Motor4
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PD4
 ;spi_bus: spi1
 ;#diag1_pin: PC0
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ; Motor5

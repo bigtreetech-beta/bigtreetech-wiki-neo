@@ -48,6 +48,12 @@ Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard U
 
 Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Verify that Klipper is ready and the sensors read room temperature before testing heaters or motion.
 
+If your Z motors use separate drivers on MOTOR3 and MOTOR4 and share one endstop, uncomment the `[stepper_z1]` section and enable the TMC sections for your drivers. If both motors share one driver, leave all `stepper_z1` sections commented out.
+
+The example uses two identical motors with `run_current` set to `0.650` (0.650 A RMS) for each driver. Adjust these values based on the rated current of each motor and the limits of its driver. Before homing for the first time, check that both sides move in the same direction.
+
+The `[extruder1]` through `[extruder3]` sections list pin assignments only. For each additional extruder, specify the motor settings, nozzle and filament diameters, sensor type, temperature control settings and temperature limits for your hardware.
+
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
@@ -106,16 +112,14 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -147,7 +151,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ; End-Stop 6
         ;[filament_switch_sensor material_1]
@@ -160,7 +163,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD15
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -169,7 +171,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PC7
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -245,7 +246,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -304,11 +305,11 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5
@@ -436,16 +437,14 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         second_homing_speed: 3
         homing_retract_dist: 3
 
-        ; Motor4
-        ; The M8P only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accesory such as an MMU
-        ;[stepper_]
+        ; Motor4 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PD3
         ;dir_pin: PD2
         ;enable_pin: !PD5
-        ;endstop_pin: ^PC0
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Motor5
         [extruder]
@@ -476,7 +475,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PA15
         ;heater_pin: PB5 # HE1
         ;sensor_pin: PA2 # T1
-        ;...
 
         ;[filament_switch_sensor material_1]
         ;switch_pin: PC2
@@ -488,7 +486,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD14
         ;heater_pin: PB6 # HE2
         ;sensor_pin: PA3 # T2
-        ;...
 
         ; Motor8
         ;[extruder3]
@@ -497,7 +494,6 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;enable_pin: !PD9
         ;heater_pin: PE1 # HE3
         ;sensor_pin: PA4 # T3
-        ;...
 
         [heater_bed]
         heater_pin: PB7
@@ -574,7 +570,7 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2209 stepper_]
+        ;[tmc2209 stepper_z1]
         ;uart_pin: PD4
         ;#diag_pin: PC0
         ;run_current: 0.650
@@ -633,11 +629,11 @@ Back up `printer.cfg`. Check pin assignments against your board revision and wir
         ;stealthchop_threshold: 999999
 
         ; Motor4
-        ;[tmc2130 stepper_]
+        ;[tmc2130 stepper_z1]
         ;cs_pin: PD4
         ;spi_bus: spi1
         ;#diag1_pin: PC0
-        ;run_current: 0.800
+        ;run_current: 0.650
         ;stealthchop_threshold: 999999
 
         ; Motor5

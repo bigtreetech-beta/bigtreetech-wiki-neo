@@ -42,6 +42,12 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
 
 以下为引脚示例。只合并实际接线所需的配置段，不要重复添加已有配置段。按打印机实际结构核对运动范围，电机方向和电流，温度传感器型号，PID 参数及温度限制。
 
+若两台 Z 轴电机分别接在 MOTOR2 和 MOTOR3 且共用限位开关，请取消 `[stepper_z1]` 段的注释，按驱动型号启用对应的 TMC 配置段。若两台电机共用一个驱动，请保留 `stepper_z1` 相关配置的注释。
+
+示例中两台电机型号相同，两路 `run_current` 均设为 `0.650`（0.650 A 有效值）。请按实际电机的额定电流和驱动器的限制调整。首次归零前，确认两侧升降方向一致。
+
+`[extruder1]` 至 `[extruder3]` 仅列出引脚。使用额外的挤出机时，请按实际硬件补齐电机参数，喷嘴和耗材直径，温度传感器类型，温控参数及温度限制。
+
 #### 基本配置
 
 <Tabs groupId="octopus-pro-board" queryString="board">
@@ -83,16 +89,14 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         position_endstop: 0.5
         position_max: 200
 
-        ; Driver3
-        ; The Octopus only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accessory such as an MMU
-        ;[stepper_]
+        ; Driver3 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PG4
         ;dir_pin: PC1
         ;enable_pin: !PA0
-        ;endstop_pin: PG11
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Driver4
         [extruder]
@@ -120,7 +124,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PF1
         ;heater_pin: PA3 # HE1
         ;sensor_pin: PF5 # T1
-        ;...
 
         ; Driver6
         ;[extruder2]
@@ -129,7 +132,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PD4
         ;heater_pin: PB10 # HE2
         ;sensor_pin: PF6 # T2
-        ;...
 
         ; Driver7
         ;[extruder3]
@@ -138,7 +140,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PE0
         ;heater_pin: PB11 # HE3
         ;sensor_pin: PF7 # T3
-        ;...
 
         ;[neopixel my_neopixel]
         ;pin: PB0
@@ -183,16 +184,14 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         position_endstop: 0.5
         position_max: 200
 
-        ; Driver3
-        ; The Octopus only has 4 heater outputs which leaves an extra stepper
-        ; This can be used for a second Z stepper, dual_carriage, extruder co-stepper,
-        ; or other accessory such as an MMU
-        ;[stepper_]
+        ; Driver3 (optional second Z motor, shared Z endstop)
+        ; Other uses include a dual carriage, a second extruder motor or an MMU.
+        ;[stepper_z1]
         ;step_pin: PG4
         ;dir_pin: PC1
         ;enable_pin: !PA2
-        ;endstop_pin: PG11
-        ;...
+        ;microsteps: 16
+        ;rotation_distance: 8
 
         ; Driver4
         [extruder]
@@ -220,7 +219,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PF1
         ;heater_pin: PA3 # HE1
         ;sensor_pin: PF5 # T1
-        ;...
 
         ; Driver6
         ;[extruder2]
@@ -229,7 +227,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PD4
         ;heater_pin: PB0 # HE2
         ;sensor_pin: PF6 # T2
-        ;...
 
         ; Driver7
         ;[extruder3]
@@ -238,7 +235,6 @@ V1.0 / V1.0.1 与 V1.1 的加热引脚不同。混用配置可能导致热端意
         ;enable_pin: !PE0
         ;heater_pin: PB11 # HE3
         ;sensor_pin: PF7 # T3
-        ;...
 
         ;[neopixel my_neopixel]
         ;pin: PB10
@@ -318,7 +314,7 @@ pin: PA8
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2209 stepper_]
+;[tmc2209 stepper_z1]
 ;uart_pin: PC7
 ;#diag_pin: PG11
 ;run_current: 0.650
@@ -369,11 +365,11 @@ pin: PA8
 ;run_current: 0.650
 ;stealthchop_threshold: 999999
 
-;[tmc2130 stepper_]
+;[tmc2130 stepper_z1]
 ;cs_pin: PC7
 ;spi_bus: spi1
 ;#diag1_pin: PG11
-;run_current: 0.800
+;run_current: 0.650
 ;stealthchop_threshold: 999999
 
 ;[tmc2130 extruder]
