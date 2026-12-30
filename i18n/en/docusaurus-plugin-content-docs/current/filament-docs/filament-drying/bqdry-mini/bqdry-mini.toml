@@ -2,6 +2,7 @@
 
 [[block]]
 key = "a3fce07b3516013c"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 1
@@ -17,6 +18,7 @@ description: BIQU BQDry Mini
 
 [[block]]
 key = "0d0ab2d4bc4a2061"
+type = "heading"
 origin = '''
 # BQDry Mini
 '''
@@ -26,54 +28,107 @@ translate = '''
 
 [[block]]
 key = "a9ce3fb1797135b1"
+type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <div class="div-table">
 
-<ImageView src={require('./img/bqdry-mini-title.webp').default}  width="45%" class="right-image"/>
+{{a9ce3fb1797135b1-3f123dcadd26e128}}
 
-## 产品简介
+{{a9ce3fb1797135b1-9c3aaedc83e362c7}}
 
-BQDry Mini 是一款面向 3D 打印耗材管理场景的模块化加热与烘干系统，当前以 **Bambu Lab AMS（第一代）** 为主要官方适配对象。产品由控制模块与两个加热输出模块组成，可安装在 AMS 内部，为原本没有主动加热能力的 AMS 增加主动烘干功能。
+{{a9ce3fb1797135b1-322e59b9cd699c2c}}
 
-BQDry Mini 采用独立 24V 供电，在 AMS 正常供料和打印过程中也可持续工作；同时支持实体按键和 Web UI 控制，可设置烘干温度/时间，并支持与打印任务联动，实现打印开始时自动启动烘干/打印结束时自动停止。
+{{a9ce3fb1797135b1-c9ff62fccfa02749}}
 
 </div>
 '''
 translate = '''
 <div class="div-table">
 
-<ImageView src={require('@site/docs/filament-docs/filament-drying/bqdry-mini/img/bqdry-mini-title.webp').default}  width="45%" class="right-image"/>
+{{a9ce3fb1797135b1-3f123dcadd26e128}}
 
-## Product Overview
+{{a9ce3fb1797135b1-9c3aaedc83e362c7}}
 
-BQDry Mini is a modular heating and drying system designed specifically for 3D printing filament management, with the first-generation Bambu Lab AMS as its primary officially supported platform. The system consists of a control module and two heating output modules. It can be installed directly inside the AMS to add active drying capabilities to a system that originally lacked active heating.
+{{a9ce3fb1797135b1-322e59b9cd699c2c}}
 
-Powered by an independent 24V power supply, the BQDry Mini can operate continuously during normal AMS feeding and printing processes. It supports both physical buttons and a Web UI for control, allowing users to configure drying temperatures and duration. Additionally, it features print job linkage, which automatically starts drying when a print begins and stops it when the print finishes.
+{{a9ce3fb1797135b1-c9ff62fccfa02749}}
 
 </div>
+'''
+
+[[block]]
+key = "a9ce3fb1797135b1-3f123dcadd26e128"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/bqdry-mini-title.webp').default}  width="45%" class="right-image"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/filament-docs/filament-drying/bqdry-mini/img/bqdry-mini-title.webp').default}  width="45%" class="right-image"/>
+'''
+
+[[block]]
+key = "a9ce3fb1797135b1-9c3aaedc83e362c7"
+type = "heading"
+origin = '''
+## 产品简介
+'''
+translate = '''
+## Product Overview
+'''
+
+[[block]]
+key = "a9ce3fb1797135b1-322e59b9cd699c2c"
+type = "paragraph"
+origin = '''
+BQDry Mini 是一款面向 3D 打印耗材管理场景的模块化加热与烘干系统，当前以 **Bambu Lab AMS（第一代）** 为主要官方适配对象。产品由控制模块与两个加热输出模块组成，可安装在 AMS 内部，为原本没有主动加热能力的 AMS 增加主动烘干功能。
+'''
+translate = '''
+BQDry Mini is a modular heating and drying system designed specifically for 3D printing filament management, with the first-generation Bambu Lab AMS as its primary officially supported platform. The system consists of a control module and two heating output modules. It can be installed directly inside the AMS to add active drying capabilities to a system that originally lacked active heating.
+'''
+
+[[block]]
+key = "a9ce3fb1797135b1-c9ff62fccfa02749"
+type = "paragraph"
+origin = '''
+BQDry Mini 采用独立 24V 供电，在 AMS 正常供料和打印过程中也可持续工作；同时支持实体按键和 Web UI 控制，可设置烘干温度/时间，并支持与打印任务联动，实现打印开始时自动启动烘干/打印结束时自动停止。
+'''
+translate = '''
+Powered by an independent 24V power supply, the BQDry Mini can operate continuously during normal AMS feeding and printing processes. It supports both physical buttons and a Web UI for control, allowing users to configure drying temperatures and duration. Additionally, it features print job linkage, which automatically starts drying when a print begins and stops it when the print finishes.
 '''
 
 [[block]]
 key = "c1b670e675831ab7"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-BQDry Mini 当前官方安装方案适用于 **Bambu Lab AMS（第一代）**，不适用于 AMS 2 Pro。其他封闭加热场景需要根据实际空间/布线/供电与热安全条件单独评估，本 Wiki 不提供通用安装保证。
+{{c1b670e675831ab7-e66bbbe1701a7aae}}
 
 :::
 '''
 translate = '''
 :::warning
 
-The official installation guide for BQDry Mini currently applies only to the first-generation Bambu Lab AMS and is not compatible with the AMS 2 Pro. For any other enclosed heating applications, a separate evaluation regarding physical space, wiring, power supply, and thermal safety requirements is necessary. This Wiki does not provide a universal installation guarantee for other setups.
+{{c1b670e675831ab7-e66bbbe1701a7aae}}
 
 :::
 '''
 
 [[block]]
+key = "c1b670e675831ab7-e66bbbe1701a7aae"
+type = "paragraph"
+origin = '''
+BQDry Mini 当前官方安装方案适用于 **Bambu Lab AMS（第一代）**，不适用于 AMS 2 Pro。其他封闭加热场景需要根据实际空间/布线/供电与热安全条件单独评估，本 Wiki 不提供通用安装保证。
+'''
+translate = '''
+The official installation guide for BQDry Mini currently applies only to the first-generation Bambu Lab AMS and is not compatible with the AMS 2 Pro. For any other enclosed heating applications, a separate evaluation regarding physical space, wiring, power supply, and thermal safety requirements is necessary. This Wiki does not provide a universal installation guarantee for other setups.
+'''
+
+[[block]]
 key = "c63454864ae0c430"
+type = "heading"
 origin = '''
 ## 产品特点
 '''
@@ -83,30 +138,200 @@ translate = '''
 
 [[block]]
 key = "5c048ffa16cbee94"
+type = "list"
 composite = true
 origin = '''
-- **AMS 内嵌式升级**：控制模块与输出模块安装在 AMS 内部，尽可能保持原有设备外观与使用方式。
-- **无损安装**：无需对 AMS 外壳进行不可恢复的打孔或切割改造。
-- **边烘边打**：BQDry Mini 采用独立电源，可在 AMS 正常供料和打印过程中持续烘干耗材。
-- **35–60$^{\circ}\mathrm{C}$ 温度控制**：支持 35$^{\circ}\mathrm{C}$～60$^{\circ}\mathrm{C}$ 加热温度设置。
-- **快捷实体控制**：支持一键启动 / 暂停 / 恢复 / 停止，并提供 4H / 8H / 12H / 24H / 不限时五档快捷时间选择。
-- **Web UI 控制**：可通过浏览器完成网络配置/烘干参数设置/设备状态查看和打印机绑定。
-- **可调排湿**：通过 AMS 替换把手形成可调排湿通道，帮助烘干过程中释放湿气并降低凝露风险。
-- **打印任务联动**：绑定兼容打印机后，可开启"打印时启动"，在打印任务开始时自动烘干，并在打印结束后停止加热。
+{{5c048ffa16cbee94-c8f5863f793873b6}}
+{{5c048ffa16cbee94-57ac34a5cbb258c3}}
+{{5c048ffa16cbee94-eda219400995a642}}
+{{5c048ffa16cbee94-b68a8f35a54aedc7}}
+{{5c048ffa16cbee94-2dd0364f57c1ded4}}
+{{5c048ffa16cbee94-e96ecca7d49139b8}}
+{{5c048ffa16cbee94-0786732f5a90441b}}
+{{5c048ffa16cbee94-c502a4924874d807}}
 '''
 translate = '''
-- **AMS-Embedded Upgrade**: The control module and output modules are installed inside the AMS to maintain the original device appearance and usage as much as possible.
-- **Non-Destructive Installation**: No irreversible drilling, cutting, or modifications to the AMS shell are required.
-- **Dry While Printing**: Powered by an independent power supply, BQDry Mini can dry filaments continuously during normal AMS feeding and printing processes.
-- **35–60$^{\circ}\mathrm{C}$ Temperature Control**: Supports heating temperature settings from 35$^{\circ}\mathrm{C}$ to 60$^{\circ}\mathrm{C}$.
-- **Quick Physical Control**: Supports one-button start/pause/resume/stop, and provides five quick-select timer options: 4H, 8H, 12H, 24H, or continuous.
-- **Web UI Control**: Allows users to configure network settings, adjust drying parameters, view device status, and bind printers via a web browser.
-- **Adjustable Dehumidification**: Uses a replacement AMS handle to create an adjustable dehumidification channel, helping release moisture during the drying process and reducing condensation risks.
-- **Print Job Linkage**: After binding with a compatible printer, the "Auto-Dry During Print" feature can be enabled to automatically start drying when a print job begins and stop heating when it ends.
+{{5c048ffa16cbee94-c8f5863f793873b6}}
+{{5c048ffa16cbee94-57ac34a5cbb258c3}}
+{{5c048ffa16cbee94-eda219400995a642}}
+{{5c048ffa16cbee94-b68a8f35a54aedc7}}
+{{5c048ffa16cbee94-2dd0364f57c1ded4}}
+{{5c048ffa16cbee94-e96ecca7d49139b8}}
+{{5c048ffa16cbee94-0786732f5a90441b}}
+{{5c048ffa16cbee94-c502a4924874d807}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-c8f5863f793873b6"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-c8f5863f793873b6-469a0791c3950dd0}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-c8f5863f793873b6-469a0791c3950dd0}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-c8f5863f793873b6-469a0791c3950dd0"
+type = "paragraph"
+origin = '''
+**AMS 内嵌式升级**：控制模块与输出模块安装在 AMS 内部，尽可能保持原有设备外观与使用方式。
+'''
+translate = '''
+**AMS-Embedded Upgrade**: The control module and output modules are installed inside the AMS to maintain the original device appearance and usage as much as possible.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-57ac34a5cbb258c3"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-57ac34a5cbb258c3-3ae840dea77a2e86}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-57ac34a5cbb258c3-3ae840dea77a2e86}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-57ac34a5cbb258c3-3ae840dea77a2e86"
+type = "paragraph"
+origin = '''
+**无损安装**：无需对 AMS 外壳进行不可恢复的打孔或切割改造。
+'''
+translate = '''
+**Non-Destructive Installation**: No irreversible drilling, cutting, or modifications to the AMS shell are required.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-eda219400995a642"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-eda219400995a642-78aac7528fc0f29e}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-eda219400995a642-78aac7528fc0f29e}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-eda219400995a642-78aac7528fc0f29e"
+type = "paragraph"
+origin = '''
+**边烘边打**：BQDry Mini 采用独立电源，可在 AMS 正常供料和打印过程中持续烘干耗材。
+'''
+translate = '''
+**Dry While Printing**: Powered by an independent power supply, BQDry Mini can dry filaments continuously during normal AMS feeding and printing processes.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-b68a8f35a54aedc7"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-b68a8f35a54aedc7-4b50f29cbe2d8a93}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-b68a8f35a54aedc7-4b50f29cbe2d8a93}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-b68a8f35a54aedc7-4b50f29cbe2d8a93"
+type = "paragraph"
+origin = '''
+**35–60$^{\circ}\mathrm{C}$ 温度控制**：支持 35$^{\circ}\mathrm{C}$～60$^{\circ}\mathrm{C}$ 加热温度设置。
+'''
+translate = '''
+**35–60$^{\circ}\mathrm{C}$ Temperature Control**: Supports heating temperature settings from 35$^{\circ}\mathrm{C}$ to 60$^{\circ}\mathrm{C}$.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-2dd0364f57c1ded4"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-2dd0364f57c1ded4-8c04c365586b9028}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-2dd0364f57c1ded4-8c04c365586b9028}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-2dd0364f57c1ded4-8c04c365586b9028"
+type = "paragraph"
+origin = '''
+**快捷实体控制**：支持一键启动 / 暂停 / 恢复 / 停止，并提供 4H / 8H / 12H / 24H / 不限时五档快捷时间选择。
+'''
+translate = '''
+**Quick Physical Control**: Supports one-button start/pause/resume/stop, and provides five quick-select timer options: 4H, 8H, 12H, 24H, or continuous.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-e96ecca7d49139b8"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-e96ecca7d49139b8-98e210664730c7b6}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-e96ecca7d49139b8-98e210664730c7b6}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-e96ecca7d49139b8-98e210664730c7b6"
+type = "paragraph"
+origin = '''
+**Web UI 控制**：可通过浏览器完成网络配置/烘干参数设置/设备状态查看和打印机绑定。
+'''
+translate = '''
+**Web UI Control**: Allows users to configure network settings, adjust drying parameters, view device status, and bind printers via a web browser.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-0786732f5a90441b"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-0786732f5a90441b-bfe1c77e702c8c39}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-0786732f5a90441b-bfe1c77e702c8c39}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-0786732f5a90441b-bfe1c77e702c8c39"
+type = "paragraph"
+origin = '''
+**可调排湿**：通过 AMS 替换把手形成可调排湿通道，帮助烘干过程中释放湿气并降低凝露风险。
+'''
+translate = '''
+**Adjustable Dehumidification**: Uses a replacement AMS handle to create an adjustable dehumidification channel, helping release moisture during the drying process and reducing condensation risks.
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-c502a4924874d807"
+type = "listItem"
+composite = true
+origin = '''
+- {{5c048ffa16cbee94-c502a4924874d807-25ba7b8debd4b899}}
+'''
+translate = '''
+- {{5c048ffa16cbee94-c502a4924874d807-25ba7b8debd4b899}}
+'''
+
+[[block]]
+key = "5c048ffa16cbee94-c502a4924874d807-25ba7b8debd4b899"
+type = "paragraph"
+origin = '''
+**打印任务联动**：绑定兼容打印机后，可开启"打印时启动"，在打印任务开始时自动烘干，并在打印结束后停止加热。
+'''
+translate = '''
+**Print Job Linkage**: After binding with a compatible printer, the "Auto-Dry During Print" feature can be enabled to automatically start drying when a print job begins and stop heating when it ends.
 '''
 
 [[block]]
 key = "7554d0bfb86d8e33"
+type = "heading"
 origin = '''
 ## 产品参数
 '''
@@ -116,6 +341,7 @@ translate = '''
 
 [[block]]
 key = "c9fd8360b58f634b"
+type = "table"
 origin = '''
 | 项目 | 参数 |
 | :--- | :--- |
@@ -149,6 +375,7 @@ translate = '''
 
 [[block]]
 key = "6f1f9a92e55df19e"
+type = "heading"
 origin = '''
 ## 包装清单
 '''
@@ -158,6 +385,7 @@ translate = '''
 
 [[block]]
 key = "560b6df55fc1e200"
+type = "table"
 origin = '''
 | 名称 | 数量 |
 | :--- | :---: |
@@ -189,6 +417,7 @@ translate = '''
 
 [[block]]
 key = "8fc1d1b763531d42"
+type = "heading"
 origin = '''
 ## AMS 安装指南
 '''
@@ -198,32 +427,150 @@ translate = '''
 
 [[block]]
 key = "0b1febe8875b48e8"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-1. 关闭打印机并断开 AMS 与打印机之间的连接线。
-2. 拔下 AMS 的 PTFE 管，并将 AMS 内耗材取出。
-3. 安装过程中请勿强拉 AMS 内部连接线。
-4. 所有供电线和连接线必须避开 AMS 齿轮组/滚轮和线轴活动区域。
-5. 建议保留拆下的 AMS 原装电源主板，以便后续恢复原始状态。
+{{0b1febe8875b48e8-3e1a7f678db127ec}}
 
 :::
 '''
 translate = '''
 :::warning
 
-1. Power Off: Turn off the printer and disconnect the connecting cable between the AMS and the printer.
-2. Clear Filament & Tubes: Disconnect the AMS PTFE tube and remove all filaments from inside the AMS.
-3. Handle with Care: Do not pull or strain the internal wiring of the AMS during the installation process.
-4. Cable Clearance: All power cords and connecting wires must be kept clear of the AMS gears, rollers, and spool moving areas to avoid interference.
-5. Keep Original Parts: It is highly recommended to keep the original AMS power motherboard after removal, in case you need to restore the device to its original factory state in the future.
+{{0b1febe8875b48e8-3e1a7f678db127ec}}
 
 :::
 '''
 
 [[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec"
+type = "list"
+composite = true
+origin = '''
+{{0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785}}
+'''
+translate = '''
+{{0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db}}
+{{0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c-089b7b4d5dd8e060}}
+'''
+translate = '''
+1. {{0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c-089b7b4d5dd8e060}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-15947a808b93943c-089b7b4d5dd8e060"
+type = "paragraph"
+origin = '''
+关闭打印机并断开 AMS 与打印机之间的连接线。
+'''
+translate = '''
+Power Off: Turn off the printer and disconnect the connecting cable between the AMS and the printer.
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f-4398c28c97e7540b}}
+'''
+translate = '''
+2. {{0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f-4398c28c97e7540b}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-c35f563be085993f-4398c28c97e7540b"
+type = "paragraph"
+origin = '''
+拔下 AMS 的 PTFE 管，并将 AMS 内耗材取出。
+'''
+translate = '''
+Clear Filament & Tubes: Disconnect the AMS PTFE tube and remove all filaments from inside the AMS.
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af-b8bfe91de3aef13f}}
+'''
+translate = '''
+3. {{0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af-b8bfe91de3aef13f}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-ec7275a4b997e5af-b8bfe91de3aef13f"
+type = "paragraph"
+origin = '''
+安装过程中请勿强拉 AMS 内部连接线。
+'''
+translate = '''
+Handle with Care: Do not pull or strain the internal wiring of the AMS during the installation process.
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db"
+type = "listItem"
+composite = true
+origin = '''
+4. {{0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db-922f2769c8dca391}}
+'''
+translate = '''
+4. {{0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db-922f2769c8dca391}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-381fa171aaf9d7db-922f2769c8dca391"
+type = "paragraph"
+origin = '''
+所有供电线和连接线必须避开 AMS 齿轮组/滚轮和线轴活动区域。
+'''
+translate = '''
+Cable Clearance: All power cords and connecting wires must be kept clear of the AMS gears, rollers, and spool moving areas to avoid interference.
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785"
+type = "listItem"
+composite = true
+origin = '''
+5. {{0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785-d3031e433e611d61}}
+'''
+translate = '''
+5. {{0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785-d3031e433e611d61}}
+'''
+
+[[block]]
+key = "0b1febe8875b48e8-3e1a7f678db127ec-beee17813d371785-d3031e433e611d61"
+type = "paragraph"
+origin = '''
+建议保留拆下的 AMS 原装电源主板，以便后续恢复原始状态。
+'''
+translate = '''
+Keep Original Parts: It is highly recommended to keep the original AMS power motherboard after removal, in case you need to restore the device to its original factory state in the future.
+'''
+
+[[block]]
 key = "ada34b22ecc8b1b0"
+type = "heading"
 origin = '''
 ### 拆除 AMS 主框架
 '''
@@ -233,6 +580,7 @@ translate = '''
 
 [[block]]
 key = "88316f8999d3b37a"
+type = "paragraph"
 origin = '''
 打开 AMS 上盖，按住内部 PTFE 管释放装置，将 AMS 后方 PTFE 管拔出。
 '''
@@ -242,6 +590,7 @@ Open the AMS top cover, press and hold the internal PTFE tube release mechanism 
 
 [[block]]
 key = "ba7f36f8e8c3ebb9"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install01-ptfe-release.webp').default} width="35%" />
 '''
@@ -251,6 +600,7 @@ translate = '''
 
 [[block]]
 key = "f9c7bebead829137"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install02-ptfe-out.webp').default}  width="30%" />
 '''
@@ -260,6 +610,7 @@ translate = '''
 
 [[block]]
 key = "1ea02ad2315dd635"
+type = "paragraph"
 origin = '''
 拆下 AMS 主框架上的 2 颗固定螺丝。
 '''
@@ -269,6 +620,7 @@ Remove the 2 securing screws on the AMS main frame.
 
 [[block]]
 key = "1504f8181ee4d3b8"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install03-frame-screws.webp').default} width="45%" />
 '''
@@ -278,6 +630,7 @@ translate = '''
 
 [[block]]
 key = "04ba73e924a1347e"
+type = "paragraph"
 origin = '''
 按压五通组件上的释放按钮，将主框架后部缓慢抬起。注意内部仍有线缆连接，请勿用力拉扯。
 '''
@@ -287,6 +640,7 @@ Press the release button on the hub assembly (multi-way connector) and slowly li
 
 [[block]]
 key = "b1efeddb1b784437"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install04-release-button.webp').default} width="30%" />
 '''
@@ -296,6 +650,7 @@ translate = '''
 
 [[block]]
 key = "23031407594b4af2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install05-lift-frame.webp').default}  width="30%" />
 '''
@@ -305,6 +660,7 @@ translate = '''
 
 [[block]]
 key = "6a242b3d0b712df8"
+type = "paragraph"
 origin = '''
 断开 485 连接线与电源连接线，随后取出 AMS 主框架组件。
 '''
@@ -314,6 +670,7 @@ Disconnect the RS485 cable and the power cable, then completely remove the AMS m
 
 [[block]]
 key = "d0ef5e753208927c"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install06-disconnect-cables.webp').default}  width="50%" />
 '''
@@ -323,6 +680,7 @@ translate = '''
 
 [[block]]
 key = "5355fa7407691a6c"
+type = "heading"
 origin = '''
 ### 安装 AMS 替换主板
 '''
@@ -332,6 +690,7 @@ translate = '''
 
 [[block]]
 key = "bf5b9bdd8d6f46ea"
+type = "paragraph"
 origin = '''
 拆下原厂 AMS 电源主板，安装包装内的 **AMS 替换主板**。固定替换主板时，请在螺帽一侧加入尼龙垫片，避免过度拧紧导致主板损伤。
 '''
@@ -341,6 +700,7 @@ Remove the stock AMS power motherboard and install the Replacement AMS Motherboa
 
 [[block]]
 key = "816d116ed29df2f5"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install07-original-board.webp').default}  width="32%" />
 '''
@@ -350,6 +710,7 @@ translate = '''
 
 [[block]]
 key = "61bc5fea86b93943"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install08-replacement-board.webp').default}  width="32%" />
 '''
@@ -359,6 +720,7 @@ translate = '''
 
 [[block]]
 key = "a8799438fad5e5e8"
+type = "paragraph"
 origin = '''
 将原厂主板放回防静电袋妥善保管。
 '''
@@ -368,6 +730,7 @@ Place the stock motherboard back into the anti-static bag for safe keeping.
 
 [[block]]
 key = "a796a65efb78067b"
+type = "heading"
 origin = '''
 ### 布置控制模块供电线
 '''
@@ -377,6 +740,7 @@ translate = '''
 
 [[block]]
 key = "e10d9656559447fb"
+type = "paragraph"
 origin = '''
 将供电线插到控制模块上并压入背部的理线槽中，使用1片双面胶贴在模块的中下位置。
 '''
@@ -386,6 +750,7 @@ Plug the power cable into the control module and press it into the cable managem
 
 [[block]]
 key = "64c76f5a0dbd36a8"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install09.webp').default} width="50%" />
 '''
@@ -395,6 +760,7 @@ translate = '''
 
 [[block]]
 key = "000ef2b826c1d3a2"
+type = "paragraph"
 origin = '''
 撕下双面胶离型纸，将供电线从滚轴下方位置穿过，并将控制模块通过双面胶临时固定在 AMS 中间的凹槽中。
 '''
@@ -404,6 +770,7 @@ Peel off the protective backing of the double-sided tape, route the power cable 
 
 [[block]]
 key = "d8c884d295c58f97"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install09-2.webp').default} width="50%" />
 '''
@@ -413,6 +780,7 @@ translate = '''
 
 [[block]]
 key = "796ae34357e930da"
+type = "paragraph"
 origin = '''
 将供电线从中间的孔中穿过 AMS，并使用醋酸布胶带将凸起的线路贴紧 AMS 壳体，以避免影响到滚轴的转动
 '''
@@ -422,6 +790,7 @@ Route the power cable through the center hole into the AMS. Use acetate cloth ta
 
 [[block]]
 key = "9577a3e11e2b765e"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install09-3.webp').default} width="50%" />
 '''
@@ -431,6 +800,7 @@ translate = '''
 
 [[block]]
 key = "8f6a99e621fc4157"
+type = "paragraph"
 origin = '''
 参考图示位置在壳体背面中下位置使用布线扣或者醋酸布固定供电线
 '''
@@ -440,6 +810,7 @@ Secure the power cable to the lower-middle section on the back of the shell usin
 
 [[block]]
 key = "f4b4186fab61464a"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install09-4.webp').default} width="50%" />
 '''
@@ -449,24 +820,36 @@ translate = '''
 
 [[block]]
 key = "43d99cca18212a37"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-走线不得侵入 AMS 齿轮组或其他运动部件区域，避免使用过程中发生夹线/磨线或拉扯。
+{{43d99cca18212a37-3ab97526dcc33ec8}}
 
 :::
 '''
 translate = '''
 :::warning
 
-Cable Routing Clearance: Wires must not enter the area of the AMS gear sets or any other moving parts to prevent them from being pinched, frayed, or strained during operation.
+{{43d99cca18212a37-3ab97526dcc33ec8}}
 
 :::
 '''
 
 [[block]]
+key = "43d99cca18212a37-3ab97526dcc33ec8"
+type = "paragraph"
+origin = '''
+走线不得侵入 AMS 齿轮组或其他运动部件区域，避免使用过程中发生夹线/磨线或拉扯。
+'''
+translate = '''
+Cable Routing Clearance: Wires must not enter the area of the AMS gear sets or any other moving parts to prevent them from being pinched, frayed, or strained during operation.
+'''
+
+[[block]]
 key = "2ea6c86c505e4204"
+type = "heading"
 origin = '''
 ### 安装控制模块与输出模块
 '''
@@ -476,6 +859,7 @@ translate = '''
 
 [[block]]
 key = "be16de9f2c9d36eb"
+type = "paragraph"
 origin = '''
 在两个输出模块背面的中下部位贴上双面胶。
 '''
@@ -485,6 +869,7 @@ Apply double-sided tape to the lower-middle section on the back of both output m
 
 [[block]]
 key = "b663d1c3b7e6831d"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install13-adhesive.webp').default}  width="50%" />
 '''
@@ -494,6 +879,7 @@ translate = '''
 
 [[block]]
 key = "cb41e0226f7369b8"
+type = "paragraph"
 origin = '''
 重新扣下控制模块，如图所示将两个输出模块连接到控制模块上。
 '''
@@ -503,6 +889,7 @@ Re-snap the control module into place, then connect both output modules to the c
 
 [[block]]
 key = "f6b0e947b019ef83"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install14-module-connect.webp').default}  width="50%" />
 '''
@@ -512,24 +899,36 @@ translate = '''
 
 [[block]]
 key = "9721d616e3a5e29d"
+type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-控制模块上的 3 个输出接口功能一致，选择其中任意两个即可。
+{{9721d616e3a5e29d-6fd90757ae0efaec}}
 
 :::
 '''
 translate = '''
 :::tip
 
-The 3 output ports on the control module function identically; you can choose any two of them to connect the modules.
+{{9721d616e3a5e29d-6fd90757ae0efaec}}
 
 :::
 '''
 
 [[block]]
+key = "9721d616e3a5e29d-6fd90757ae0efaec"
+type = "paragraph"
+origin = '''
+控制模块上的 3 个输出接口功能一致，选择其中任意两个即可。
+'''
+translate = '''
+The 3 output ports on the control module function identically; you can choose any two of them to connect the modules.
+'''
+
+[[block]]
 key = "17ad2243255ef793"
+type = "paragraph"
 origin = '''
 撕开双面胶离型膜，将控制模块与两个输出模块固定在 AMS 主框架对应位置
 '''
@@ -539,6 +938,7 @@ Peel off the protective backing of the double-sided tape, then secure the contro
 
 [[block]]
 key = "5b87c0c13c15d878"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install15-module-position.webp').default} width="50%" />
 '''
@@ -548,6 +948,7 @@ translate = '''
 
 [[block]]
 key = "16f8742dcfb98429"
+type = "heading"
 origin = '''
 ### 复原 AMS
 '''
@@ -557,6 +958,7 @@ translate = '''
 
 [[block]]
 key = "3f45c6bb672a55e6"
+type = "paragraph"
 origin = '''
 将 AMS 中框放到如图大概位置，重新连接 485 连接线/电源连接线，并将 **控制模块供电线** 接入替换主板。
 '''
@@ -566,6 +968,7 @@ Place the AMS middle frame roughly in the position shown in the diagram. Reconne
 
 [[block]]
 key = "20fef36b7da8c3e1"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install16.webp').default} width="28%" />
 '''
@@ -575,6 +978,7 @@ translate = '''
 
 [[block]]
 key = "616439554afb961a"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install17.webp').default}  width="45%" />
 '''
@@ -584,6 +988,7 @@ translate = '''
 
 [[block]]
 key = "028b4f4196a6191b"
+type = "paragraph"
 origin = '''
 将 AMS 中框架按照倾斜的方式重新装回 AMS 外壳。
 '''
@@ -593,6 +998,7 @@ Tilt the AMS main frame and carefully reinstall it back into the AMS shell.
 
 [[block]]
 key = "56b9af2379931ac3"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install19-reinstall-frame.webp').default}  width="50%" />
 '''
@@ -602,6 +1008,7 @@ translate = '''
 
 [[block]]
 key = "d5fffe488af91953"
+type = "paragraph"
 origin = '''
 重新装回此前拆下的两颗固定螺丝和 PTFE 管。
 '''
@@ -611,6 +1018,7 @@ Reinstall the two securing screws and the PTFE tube that were removed earlier.
 
 [[block]]
 key = "a2c982a6c3ec531f"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install20-frame-screws.webp').default}  width="42%" />
 '''
@@ -620,6 +1028,7 @@ translate = '''
 
 [[block]]
 key = "13da798a07f803f2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install21-ptfe.webp').default}  width="30%" />
 '''
@@ -629,6 +1038,7 @@ translate = '''
 
 [[block]]
 key = "3eeb645bd7d66c4a"
+type = "heading"
 origin = '''
 ### 连接外部供电
 '''
@@ -638,6 +1048,7 @@ translate = '''
 
 [[block]]
 key = "5791f8f075c72080"
+type = "paragraph"
 origin = '''
 连接 **Y 形线** 与 **DC 接口转接线**。
 '''
@@ -647,18 +1058,62 @@ Connect the Y-splitter cable to the DC interface adapter cable.
 
 [[block]]
 key = "9b9d04b8bdf4c932"
+type = "list"
 composite = true
 origin = '''
-- Y 形线用于保留 AMS 原有级联使用能力；如没有级联 AMS 的需求，可不连接 Y 形线。
-- DC 接口转接线用于连接 24V DC 电源，为 BQDry Mini 独立供电。
+{{9b9d04b8bdf4c932-eca5d6470df42c60}}
+{{9b9d04b8bdf4c932-b546b5067350a3b0}}
 '''
 translate = '''
-- The Y-splitter cable is used to retain the original cascading capabilities of the AMS. If you do not need to cascade multiple AMS units, you may skip the Y-splitter cable.
-- The DC interface adapter cable is used to connect the 24V DC power adapter, providing an independent power supply for the BQDry Mini.
+{{9b9d04b8bdf4c932-eca5d6470df42c60}}
+{{9b9d04b8bdf4c932-b546b5067350a3b0}}
+'''
+
+[[block]]
+key = "9b9d04b8bdf4c932-eca5d6470df42c60"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b9d04b8bdf4c932-eca5d6470df42c60-7729bc51b7f5d83b}}
+'''
+translate = '''
+- {{9b9d04b8bdf4c932-eca5d6470df42c60-7729bc51b7f5d83b}}
+'''
+
+[[block]]
+key = "9b9d04b8bdf4c932-eca5d6470df42c60-7729bc51b7f5d83b"
+type = "paragraph"
+origin = '''
+Y 形线用于保留 AMS 原有级联使用能力；如没有级联 AMS 的需求，可不连接 Y 形线。
+'''
+translate = '''
+The Y-splitter cable is used to retain the original cascading capabilities of the AMS. If you do not need to cascade multiple AMS units, you may skip the Y-splitter cable.
+'''
+
+[[block]]
+key = "9b9d04b8bdf4c932-b546b5067350a3b0"
+type = "listItem"
+composite = true
+origin = '''
+- {{9b9d04b8bdf4c932-b546b5067350a3b0-c7bd6de0199562e5}}
+'''
+translate = '''
+- {{9b9d04b8bdf4c932-b546b5067350a3b0-c7bd6de0199562e5}}
+'''
+
+[[block]]
+key = "9b9d04b8bdf4c932-b546b5067350a3b0-c7bd6de0199562e5"
+type = "paragraph"
+origin = '''
+DC 接口转接线用于连接 24V DC 电源，为 BQDry Mini 独立供电。
+'''
+translate = '''
+The DC interface adapter cable is used to connect the 24V DC power adapter, providing an independent power supply for the BQDry Mini.
 '''
 
 [[block]]
 key = "d225f316b3554eb3"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install22-y-cable.webp').default}  width="40%" />
 '''
@@ -668,24 +1123,36 @@ translate = '''
 
 [[block]]
 key = "bf5c91675522c977"
+type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-BQDry Mini 的加热供电与 AMS 原有供电相互独立。即使不连接 BQDry Mini 的 24V DC 电源，AMS 仍应通过打印机原有供电正常工作。
+{{bf5c91675522c977-687910fca57ebbd9}}
 
 :::
 '''
 translate = '''
 :::tip
 
-The heating power supply of the BQDry Mini operates independently from the original AMS power supply. Even if the BQDry Mini's 24V DC power adapter is not connected, the AMS will still function normally through the printer's original power source.
+{{bf5c91675522c977-687910fca57ebbd9}}
 
 :::
 '''
 
 [[block]]
+key = "bf5c91675522c977-687910fca57ebbd9"
+type = "paragraph"
+origin = '''
+BQDry Mini 的加热供电与 AMS 原有供电相互独立。即使不连接 BQDry Mini 的 24V DC 电源，AMS 仍应通过打印机原有供电正常工作。
+'''
+translate = '''
+The heating power supply of the BQDry Mini operates independently from the original AMS power supply. Even if the BQDry Mini's 24V DC power adapter is not connected, the AMS will still function normally through the printer's original power source.
+'''
+
+[[block]]
 key = "621d84ccff7ef077"
+type = "heading"
 origin = '''
 ### 安装可调排湿把手
 '''
@@ -695,6 +1162,7 @@ translate = '''
 
 [[block]]
 key = "3845af886c931e5e"
+type = "paragraph"
 origin = '''
 使用随附的 1.5mm L 型内六角扳手拆下 AMS 原把手并安装 BQDry Mini 替换把手。
 '''
@@ -704,6 +1172,7 @@ Use the included 1.5mm L-shaped Allen key to remove the stock AMS handle, then i
 
 [[block]]
 key = "3451fc8d2a594769"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install23-handle-mount.webp').default}  width="35%" />
 '''
@@ -713,6 +1182,7 @@ translate = '''
 
 [[block]]
 key = "b944eb48d366c040"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install24-handle.webp').default}  width="30%" />
 '''
@@ -722,6 +1192,7 @@ translate = '''
 
 [[block]]
 key = "07fd522c2d23bdcf"
+type = "paragraph"
 origin = '''
 替换把手可以切换到支撑方式，为烘干过程提供排湿通道。
 '''
@@ -731,6 +1202,7 @@ The replacement handle can be moved into a support position, creating a venting 
 
 [[block]]
 key = "c28f0335e11bdc29"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/install25-gap.webp').default} width="50%" />
 '''
@@ -740,24 +1212,36 @@ translate = '''
 
 [[block]]
 key = "1fbe4fccb4862b5c"
+type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-烘干时建议打开排湿通道，帮助湿气排出并减少内部凝露；烘干结束后，可根据存储需要恢复较密闭状态。
+{{1fbe4fccb4862b5c-9d3d72baa5e46187}}
 
 :::
 '''
 translate = '''
 :::tip
 
-It is recommended to open the venting path during drying to help release moisture and reduce internal condensation. After drying, you can return it to a more enclosed state as needed for storage.
+{{1fbe4fccb4862b5c-9d3d72baa5e46187}}
 
 :::
 '''
 
 [[block]]
+key = "1fbe4fccb4862b5c-9d3d72baa5e46187"
+type = "paragraph"
+origin = '''
+烘干时建议打开排湿通道，帮助湿气排出并减少内部凝露；烘干结束后，可根据存储需要恢复较密闭状态。
+'''
+translate = '''
+It is recommended to open the venting path during drying to help release moisture and reduce internal condensation. After drying, you can return it to a more enclosed state as needed for storage.
+'''
+
+[[block]]
 key = "a299218f25581fe1"
+type = "paragraph"
 origin = '''
 至此，BQDry Mini 安装完成，可连接电源开始使用。
 '''
@@ -767,6 +1251,7 @@ This completes the installation of the BQDry Mini. You may now connect the power
 
 [[block]]
 key = "1ac24aa60a40afe3"
+type = "heading"
 origin = '''
 ## 按键与显示
 '''
@@ -776,6 +1261,7 @@ translate = '''
 
 [[block]]
 key = "76f41d4d29260f9a"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/control-module.webp').default}  width="100%" />
 '''
@@ -785,6 +1271,7 @@ translate = '''
 
 [[block]]
 key = "a4e47e5ec7ccd0d8"
+type = "paragraph"
 origin = '''
 控制模块顶部设有两个实体按键：
 '''
@@ -794,6 +1281,7 @@ There are two physical buttons located on the top of the control module:
 
 [[block]]
 key = "27286db5a8b5cc7f"
+type = "table"
 origin = '''
 | 按键 / 显示 | 功能 |
 | :--- | :--- |
@@ -817,6 +1305,7 @@ translate = '''
 
 [[block]]
 key = "1dd376a1bdc74faf"
+type = "heading"
 origin = '''
 ### 一键启动
 '''
@@ -826,6 +1315,7 @@ translate = '''
 
 [[block]]
 key = "3c355d39fd901dd8"
+type = "paragraph"
 origin = '''
 在未选择快捷时间档位时，按下 **启动 / 暂停** 按钮，设备按照上一次 Web UI 保存的温度和时间开始加热；倒计时结束后自动停止。
 '''
@@ -835,6 +1325,7 @@ When no quick-select timer stage is chosen, pressing the Start / Pause button wi
 
 [[block]]
 key = "b3942ab5bd19fb85"
+type = "paragraph"
 origin = '''
 加热过程中：
 '''
@@ -844,18 +1335,62 @@ During the heating process:
 
 [[block]]
 key = "2d9ba68795fedf0d"
+type = "list"
 composite = true
 origin = '''
-- 短按 **启动 / 暂停**：暂停或恢复加热，倒计时同步暂停 / 恢复。
-- 长按 **启动 / 暂停**：停止本次加热。
+{{2d9ba68795fedf0d-99e0e8aa14251fd3}}
+{{2d9ba68795fedf0d-319184be57f9fc08}}
 '''
 translate = '''
-- Short Press **Start / Pause**: Pause or resume heating; the countdown timer will pause or resume simultaneously.
-- Long Press **Start / Pause**: Stop the current heating session.
+{{2d9ba68795fedf0d-99e0e8aa14251fd3}}
+{{2d9ba68795fedf0d-319184be57f9fc08}}
+'''
+
+[[block]]
+key = "2d9ba68795fedf0d-99e0e8aa14251fd3"
+type = "listItem"
+composite = true
+origin = '''
+- {{2d9ba68795fedf0d-99e0e8aa14251fd3-fb4733a60091083d}}
+'''
+translate = '''
+- {{2d9ba68795fedf0d-99e0e8aa14251fd3-fb4733a60091083d}}
+'''
+
+[[block]]
+key = "2d9ba68795fedf0d-99e0e8aa14251fd3-fb4733a60091083d"
+type = "paragraph"
+origin = '''
+短按 **启动 / 暂停**：暂停或恢复加热，倒计时同步暂停 / 恢复。
+'''
+translate = '''
+Short Press **Start / Pause**: Pause or resume heating; the countdown timer will pause or resume simultaneously.
+'''
+
+[[block]]
+key = "2d9ba68795fedf0d-319184be57f9fc08"
+type = "listItem"
+composite = true
+origin = '''
+- {{2d9ba68795fedf0d-319184be57f9fc08-4ac0e435d14b0113}}
+'''
+translate = '''
+- {{2d9ba68795fedf0d-319184be57f9fc08-4ac0e435d14b0113}}
+'''
+
+[[block]]
+key = "2d9ba68795fedf0d-319184be57f9fc08-4ac0e435d14b0113"
+type = "paragraph"
+origin = '''
+长按 **启动 / 暂停**：停止本次加热。
+'''
+translate = '''
+Long Press **Start / Pause**: Stop the current heating session.
 '''
 
 [[block]]
 key = "afb316c6ee107f49"
+type = "heading"
 origin = '''
 ### 快捷定时烘干
 '''
@@ -865,6 +1400,7 @@ translate = '''
 
 [[block]]
 key = "f8a0216b2b482bf9"
+type = "paragraph"
 origin = '''
 待机状态下按 **时间选择** 按钮，可在以下五档间循环切换：
 '''
@@ -874,6 +1410,7 @@ In standby mode, press the **Timer Selection** button to cycle through the follo
 
 [[block]]
 key = "cf660b8a06b8584a"
+type = "paragraph"
 origin = '''
 `4H → 8H → 12H → 24H → 不限时`
 '''
@@ -883,6 +1420,7 @@ translate = '''
 
 [[block]]
 key = "fc6deedab2996839"
+type = "paragraph"
 origin = '''
 选中时间后按 **启动 / 暂停**，设备按照 Web UI 中设定的目标温度和当前快捷时间启动加热。
 '''
@@ -892,6 +1430,7 @@ After selecting a duration, press the Start / Pause button. The device will begi
 
 [[block]]
 key = "4f6a1df17c5ae985"
+type = "heading"
 origin = '''
 ## 湿度档位说明
 '''
@@ -901,6 +1440,7 @@ translate = '''
 
 [[block]]
 key = "643d467341f30a9a"
+type = "paragraph"
 origin = '''
 BQDry Mini 使用 **H1～H5** 表示当前环境的湿度状态。档位越高，表示环境越潮湿。
 '''
@@ -910,6 +1450,7 @@ BQDry Mini uses H1 to H5 to indicate the current ambient humidity status. A high
 
 [[block]]
 key = "00218918edc3cdd0"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/humidity-level-guide.webp').default}  width="75%" />
 '''
@@ -919,6 +1460,7 @@ translate = '''
 
 [[block]]
 key = "fa6fbf37cbbceabb"
+type = "table"
 origin = '''
 | 湿度档位 | 环境状态 | 使用建议 |
 | :---: | :--- | :--- |
@@ -940,42 +1482,65 @@ translate = '''
 
 [[block]]
 key = "90dde0ef48bac0b9"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-湿度档位仅在已绑定拓竹打印机且连接 AMS 时生效
+{{90dde0ef48bac0b9-d51b49f6372d80a5}}
 
 :::
 '''
 translate = '''
 :::warning
 
-Humidity Level Availability: The humidity level readings are only functional when a compatible Bambu Lab printer is bound and the AMS is connected.
+{{90dde0ef48bac0b9-d51b49f6372d80a5}}
 
 :::
+'''
+
+[[block]]
+key = "90dde0ef48bac0b9-d51b49f6372d80a5"
+type = "paragraph"
+origin = '''
+湿度档位仅在已绑定拓竹打印机且连接 AMS 时生效
+'''
+translate = '''
+Humidity Level Availability: The humidity level readings are only functional when a compatible Bambu Lab printer is bound and the AMS is connected.
 '''
 
 [[block]]
 key = "9898d4816fb2cb99"
+type = "admonition"
 composite = true
 origin = '''
 :::info
 
-湿度档位用于反映当前环境的干湿趋势，并非精确的相对湿度百分比，也不直接代表耗材内部的实际含水量。当显示 **H3/H4 或 H5** 时，建议启动 BQDry Mini 对耗材进行烘干。
+{{9898d4816fb2cb99-3616cdba12034782}}
 
 :::
 '''
 translate = '''
 :::info
 
-Humidity Level Reference: The humidity levels reflect the general wetting or drying trend of the current environment. They do not represent precise relative humidity percentages (%) or the actual moisture content inside the filament. When H3, H4, or H5 is displayed, it is highly recommended to start a drying session with the BQDry Mini.
+{{9898d4816fb2cb99-3616cdba12034782}}
 
 :::
 '''
 
 [[block]]
+key = "9898d4816fb2cb99-3616cdba12034782"
+type = "paragraph"
+origin = '''
+湿度档位用于反映当前环境的干湿趋势，并非精确的相对湿度百分比，也不直接代表耗材内部的实际含水量。当显示 **H3/H4 或 H5** 时，建议启动 BQDry Mini 对耗材进行烘干。
+'''
+translate = '''
+Humidity Level Reference: The humidity levels reflect the general wetting or drying trend of the current environment. They do not represent precise relative humidity percentages (%) or the actual moisture content inside the filament. When H3, H4, or H5 is displayed, it is highly recommended to start a drying session with the BQDry Mini.
+'''
+
+[[block]]
 key = "ee85e86be6dcc666"
+type = "heading"
 origin = '''
 ## Web UI 首次连接指南
 '''
@@ -985,6 +1550,7 @@ translate = '''
 
 [[block]]
 key = "f4778f8d0646918a"
+type = "heading"
 origin = '''
 ### 连接设备 AP 热点
 '''
@@ -994,6 +1560,7 @@ translate = '''
 
 [[block]]
 key = "e37f4b16b8b24023"
+type = "paragraph"
 origin = '''
 设备上电后，在手机或电脑的 Wi-Fi 列表中连接 BQDry Mini 发出的 AP 热点：
 '''
@@ -1003,18 +1570,62 @@ After powering on the device, open the Wi-Fi settings on your phone or computer 
 
 [[block]]
 key = "88c01879cd618b9f"
+type = "list"
 composite = true
 origin = '''
-- 热点名称：`BQDry_Mini_XXXXXXXXXX`
-- 默认密码：`987654321`
+{{88c01879cd618b9f-1498b7744422b533}}
+{{88c01879cd618b9f-26f9c7bccb05e73d}}
 '''
 translate = '''
-- Hot spot Name (SSID): `BQDry_Mini_XXXXXXXXXX`
-- Default Password: `987654321`
+{{88c01879cd618b9f-1498b7744422b533}}
+{{88c01879cd618b9f-26f9c7bccb05e73d}}
+'''
+
+[[block]]
+key = "88c01879cd618b9f-1498b7744422b533"
+type = "listItem"
+composite = true
+origin = '''
+- {{88c01879cd618b9f-1498b7744422b533-1d392a37c43da406}}
+'''
+translate = '''
+- {{88c01879cd618b9f-1498b7744422b533-1d392a37c43da406}}
+'''
+
+[[block]]
+key = "88c01879cd618b9f-1498b7744422b533-1d392a37c43da406"
+type = "paragraph"
+origin = '''
+热点名称：`BQDry_Mini_XXXXXXXXXX`
+'''
+translate = '''
+Hot spot Name (SSID): `BQDry_Mini_XXXXXXXXXX`
+'''
+
+[[block]]
+key = "88c01879cd618b9f-26f9c7bccb05e73d"
+type = "listItem"
+composite = true
+origin = '''
+- {{88c01879cd618b9f-26f9c7bccb05e73d-5403a2187ee525d2}}
+'''
+translate = '''
+- {{88c01879cd618b9f-26f9c7bccb05e73d-5403a2187ee525d2}}
+'''
+
+[[block]]
+key = "88c01879cd618b9f-26f9c7bccb05e73d-5403a2187ee525d2"
+type = "paragraph"
+origin = '''
+默认密码：`987654321`
+'''
+translate = '''
+Default Password: `987654321`
 '''
 
 [[block]]
 key = "4d53cb6cb4050af0"
+type = "heading"
 origin = '''
 ### 访问 Web UI
 '''
@@ -1024,6 +1635,7 @@ translate = '''
 
 [[block]]
 key = "fcae1236ce5ba143"
+type = "paragraph"
 origin = '''
 连接 AP 后：
 '''
@@ -1033,36 +1645,91 @@ Once connected to the AP hotspot:
 
 [[block]]
 key = "edf5f28d8262191f"
+type = "list"
 composite = true
 origin = '''
-- 手机端可能会自动弹出 BQDry Mini Web UI；
-- 也可以在浏览器中输入默认 IP：`192.168.254.1`。
+{{edf5f28d8262191f-b907c14b848283f3}}
+{{edf5f28d8262191f-668c26d4caa25ea2}}
 '''
 translate = '''
-- Mobile Devices: The BQDry Mini Web UI may automatically pop up via a captive portal.
-- Manual Access: Alternatively, you can open a web browser and input the default IP address: `192.168.254.1`.
+{{edf5f28d8262191f-b907c14b848283f3}}
+{{edf5f28d8262191f-668c26d4caa25ea2}}
+'''
+
+[[block]]
+key = "edf5f28d8262191f-b907c14b848283f3"
+type = "listItem"
+composite = true
+origin = '''
+- {{edf5f28d8262191f-b907c14b848283f3-29ce726c23d896c6}}
+'''
+translate = '''
+- {{edf5f28d8262191f-b907c14b848283f3-29ce726c23d896c6}}
+'''
+
+[[block]]
+key = "edf5f28d8262191f-b907c14b848283f3-29ce726c23d896c6"
+type = "paragraph"
+origin = '''
+手机端可能会自动弹出 BQDry Mini Web UI；
+'''
+translate = '''
+Mobile Devices: The BQDry Mini Web UI may automatically pop up via a captive portal.
+'''
+
+[[block]]
+key = "edf5f28d8262191f-668c26d4caa25ea2"
+type = "listItem"
+composite = true
+origin = '''
+- {{edf5f28d8262191f-668c26d4caa25ea2-332fb44d0a8a116f}}
+'''
+translate = '''
+- {{edf5f28d8262191f-668c26d4caa25ea2-332fb44d0a8a116f}}
+'''
+
+[[block]]
+key = "edf5f28d8262191f-668c26d4caa25ea2-332fb44d0a8a116f"
+type = "paragraph"
+origin = '''
+也可以在浏览器中输入默认 IP：`192.168.254.1`。
+'''
+translate = '''
+Manual Access: Alternatively, you can open a web browser and input the default IP address: `192.168.254.1`.
 '''
 
 [[block]]
 key = "3a2458e3feb2c31e"
+type = "admonition"
 composite = true
 origin = '''
 :::info
 
-热点IP(默认的热点 IP 为: 192.168.254.1, 如果您自己路由器的 IP 号段也为 192.168.254.xxx, BQDry Mini与路由器的 IP 号段相同就会产生冲突, 并且导致 BQDry Mini无法正常绑定到打印机, 请手动修改 BQDry Mini 的热点 IP 使其与路由器使用不同的 IP 号段)
+{{3a2458e3feb2c31e-72c6e6c29e23a5f2}}
 
 :::
 '''
 translate = '''
 :::info
 
-Default Hotspot IP: 192.168.254.1, if your home router also uses the IP range 192.168.254.xxx, a subnet conflict will occur because the BQDry Mini shares the same network segment. This conflict will prevent the BQDry Mini from successfully binding to your printer. To resolve this, please manually modify the Hotspot IP of the BQDry Mini to a different subnet range (e.g., changing it to 192.168.253.1) so that it does not overlap with your router's network settings.
+{{3a2458e3feb2c31e-72c6e6c29e23a5f2}}
 
 :::
 '''
 
 [[block]]
+key = "3a2458e3feb2c31e-72c6e6c29e23a5f2"
+type = "paragraph"
+origin = '''
+热点IP(默认的热点 IP 为: 192.168.254.1, 如果您自己路由器的 IP 号段也为 192.168.254.xxx, BQDry Mini与路由器的 IP 号段相同就会产生冲突, 并且导致 BQDry Mini无法正常绑定到打印机, 请手动修改 BQDry Mini 的热点 IP 使其与路由器使用不同的 IP 号段)
+'''
+translate = '''
+Default Hotspot IP: 192.168.254.1, if your home router also uses the IP range 192.168.254.xxx, a subnet conflict will occur because the BQDry Mini shares the same network segment. This conflict will prevent the BQDry Mini from successfully binding to your printer. To resolve this, please manually modify the Hotspot IP of the BQDry Mini to a different subnet range (e.g., changing it to 192.168.253.1) so that it does not overlap with your router's network settings.
+'''
+
+[[block]]
 key = "3ebb0631eb9d7c8b"
+type = "heading"
 origin = '''
 ### 配置 Wi-Fi
 '''
@@ -1072,6 +1739,7 @@ translate = '''
 
 [[block]]
 key = "fc615c1bdac40b6b"
+type = "paragraph"
 origin = '''
 首次出厂或恢复出厂设置后，进入 Wi-Fi 配置页面会自动扫描周围网络，也可手动重新扫描。
 '''
@@ -1081,24 +1749,36 @@ Upon first boot from the factory or after a factory reset, entering the Wi-Fi co
 
 [[block]]
 key = "789df5083f8a86f2"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-设备仅支持2.4GHz WiFi
+{{789df5083f8a86f2-c8a257a14aeebdff}}
 
 :::
 '''
 translate = '''
 :::warning
 
-Wi-Fi Compatibility: The device only supports 2.4GHz Wi-Fi networks. 5GHz Wi-Fi networks are not supported.
+{{789df5083f8a86f2-c8a257a14aeebdff}}
 
 :::
 '''
 
 [[block]]
+key = "789df5083f8a86f2-c8a257a14aeebdff"
+type = "paragraph"
+origin = '''
+设备仅支持2.4GHz WiFi
+'''
+translate = '''
+Wi-Fi Compatibility: The device only supports 2.4GHz Wi-Fi networks. 5GHz Wi-Fi networks are not supported.
+'''
+
+[[block]]
 key = "99c82330edde6ffd"
+type = "paragraph"
 origin = '''
 选择需要连接的 Wi-Fi，并输入密码。
 '''
@@ -1108,6 +1788,7 @@ Select the Wi-Fi network you want to join, and input the password.
 
 [[block]]
 key = "df76f07127ec1021"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/wifi-scan.webp').default}  width="25%" />
 '''
@@ -1117,6 +1798,7 @@ translate = '''
 
 [[block]]
 key = "a388489008eadecb"
+type = "paragraph"
 origin = '''
 点击连接后，页面会显示 Wi-Fi 连接状态。
 '''
@@ -1126,6 +1808,7 @@ After clicking Connect, the page will display the current Wi-Fi connection statu
 
 [[block]]
 key = "4e3b892ca4320b3d"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/wifi-connecting.webp').default}  width="25%" />
 '''
@@ -1135,6 +1818,7 @@ translate = '''
 
 [[block]]
 key = "d9d6af1d04d025de"
+type = "paragraph"
 origin = '''
 连接成功后，可在 Web UI 中使用烘干控制/打印机绑定等功能。
 '''
@@ -1144,6 +1828,7 @@ Once successfully connected, you can access features such as drying control and 
 
 [[block]]
 key = "aa9c0f360959b62d"
+type = "heading"
 origin = '''
 ## Web UI 烘干控制
 '''
@@ -1153,6 +1838,7 @@ translate = '''
 
 [[block]]
 key = "ef52f8b7171b5ac6"
+type = "paragraph"
 origin = '''
 在控制面板中，可选择耗材烘干配置，也可自定义目标温度与烘干时间。
 '''
@@ -1162,6 +1848,7 @@ In the dashboard panel, you can either select a pre-configured filament drying p
 
 [[block]]
 key = "bbd63f1205087489"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/control-panel.webp').default}  width="28%" />
 '''
@@ -1171,6 +1858,7 @@ translate = '''
 
 [[block]]
 key = "a84748f79f3c87c9"
+type = "paragraph"
 origin = '''
 主要功能包括：
 '''
@@ -1180,44 +1868,183 @@ The main features include:
 
 [[block]]
 key = "5251f99b4fe8fb34"
+type = "list"
 composite = true
 origin = '''
-- 查看当前设备状态；
-- 选择耗材烘干配置；
-- 设置目标温度；
-- 设置烘干时间；
-- 启动 / 停止烘干；
-- 开启打印任务联动。
+{{5251f99b4fe8fb34-c5af3465ebf01bcc}}
+{{5251f99b4fe8fb34-e976a746e7da54b7}}
+{{5251f99b4fe8fb34-9c982a54a6890c01}}
+{{5251f99b4fe8fb34-c72e6f60e07bacd8}}
+{{5251f99b4fe8fb34-116524b6806be53b}}
+{{5251f99b4fe8fb34-b1ff6d3dde4946c5}}
 '''
 translate = '''
-- View current device status
-- Select filament drying profiles
-- Set target temperature
-- Set drying duration
-- Start / Stop drying
-- Enable print job linkage
+{{5251f99b4fe8fb34-c5af3465ebf01bcc}}
+{{5251f99b4fe8fb34-e976a746e7da54b7}}
+{{5251f99b4fe8fb34-9c982a54a6890c01}}
+{{5251f99b4fe8fb34-c72e6f60e07bacd8}}
+{{5251f99b4fe8fb34-116524b6806be53b}}
+{{5251f99b4fe8fb34-b1ff6d3dde4946c5}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-c5af3465ebf01bcc"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-c5af3465ebf01bcc-46bd2408e8126c21}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-c5af3465ebf01bcc-46bd2408e8126c21}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-c5af3465ebf01bcc-46bd2408e8126c21"
+type = "paragraph"
+origin = '''
+查看当前设备状态；
+'''
+translate = '''
+View current device status
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-e976a746e7da54b7"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-e976a746e7da54b7-94b9a2b3c9fd6cdb}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-e976a746e7da54b7-94b9a2b3c9fd6cdb}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-e976a746e7da54b7-94b9a2b3c9fd6cdb"
+type = "paragraph"
+origin = '''
+选择耗材烘干配置；
+'''
+translate = '''
+Select filament drying profiles
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-9c982a54a6890c01"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-9c982a54a6890c01-f678c2b1fc72128e}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-9c982a54a6890c01-f678c2b1fc72128e}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-9c982a54a6890c01-f678c2b1fc72128e"
+type = "paragraph"
+origin = '''
+设置目标温度；
+'''
+translate = '''
+Set target temperature
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-c72e6f60e07bacd8"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-c72e6f60e07bacd8-8c20fead31b66aa3}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-c72e6f60e07bacd8-8c20fead31b66aa3}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-c72e6f60e07bacd8-8c20fead31b66aa3"
+type = "paragraph"
+origin = '''
+设置烘干时间；
+'''
+translate = '''
+Set drying duration
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-116524b6806be53b"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-116524b6806be53b-ca8e8ae7590a49b0}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-116524b6806be53b-ca8e8ae7590a49b0}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-116524b6806be53b-ca8e8ae7590a49b0"
+type = "paragraph"
+origin = '''
+启动 / 停止烘干；
+'''
+translate = '''
+Start / Stop drying
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-b1ff6d3dde4946c5"
+type = "listItem"
+composite = true
+origin = '''
+- {{5251f99b4fe8fb34-b1ff6d3dde4946c5-861f5f9afa3060c7}}
+'''
+translate = '''
+- {{5251f99b4fe8fb34-b1ff6d3dde4946c5-861f5f9afa3060c7}}
+'''
+
+[[block]]
+key = "5251f99b4fe8fb34-b1ff6d3dde4946c5-861f5f9afa3060c7"
+type = "paragraph"
+origin = '''
+开启打印任务联动。
+'''
+translate = '''
+Enable print job linkage
 '''
 
 [[block]]
 key = "ea3f97e51a3a6a06"
+type = "admonition"
 composite = true
 origin = '''
 :::tip
 
-实体快捷时间档位与 Web UI 设置相互配合：选择实体时间档位后，设备使用 Web UI 中保存的目标温度，并以实体按键选择的时间启动。
+{{ea3f97e51a3a6a06-a9c75c39549aae6a}}
 
 :::
 '''
 translate = '''
 :::tip
 
-Physical Timers & Web UI Integration: The physical quick-timer stages work seamlessly with the Web UI settings. When a physical timer stage is selected on the device, it will initiate the drying process using the target temperature saved in the Web UI combined with the duration selected via the physical button.
+{{ea3f97e51a3a6a06-a9c75c39549aae6a}}
 
 :::
 '''
 
 [[block]]
+key = "ea3f97e51a3a6a06-a9c75c39549aae6a"
+type = "paragraph"
+origin = '''
+实体快捷时间档位与 Web UI 设置相互配合：选择实体时间档位后，设备使用 Web UI 中保存的目标温度，并以实体按键选择的时间启动。
+'''
+translate = '''
+Physical Timers & Web UI Integration: The physical quick-timer stages work seamlessly with the Web UI settings. When a physical timer stage is selected on the device, it will initiate the drying process using the target temperature saved in the Web UI combined with the duration selected via the physical button.
+'''
+
+[[block]]
 key = "f7585682a9364020"
+type = "heading"
 origin = '''
 ## 打印时自动启动
 '''
@@ -1227,6 +2054,7 @@ translate = '''
 
 [[block]]
 key = "6322c0434f61d487"
+type = "paragraph"
 origin = '''
 BQDry Mini 支持绑定兼容打印机。完成绑定并打开 **打印时启动** 后，BQDry Mini 会在下一次打印任务开始时自动启动加热，并在打印结束后自动停止。
 '''
@@ -1236,6 +2064,7 @@ BQDry Mini supports binding with compatible printers. Once successfully bound an
 
 [[block]]
 key = "75b435630fcacc44"
+type = "heading"
 origin = '''
 ### 绑定打印机
 '''
@@ -1245,6 +2074,7 @@ translate = '''
 
 [[block]]
 key = "b89a7849729ea9a3"
+type = "paragraph"
 origin = '''
 进入 Web UI 的打印机页面：
 '''
@@ -1254,6 +2084,7 @@ Navigate to the Printer page within the Web UI:
 
 [[block]]
 key = "82f6863b325ae1d2"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/printer.webp').default}  width="28%" />
 '''
@@ -1263,24 +2094,131 @@ translate = '''
 
 [[block]]
 key = "79ac72ef2c0c7ae7"
+type = "list"
 composite = true
 origin = '''
-1. 扫描同一局域网内的打印机。
-2. 选择扫描到的打印机。
-3. 确认打印机 SN 与 IP。
-4. 输入打印机访问码 / 配对码。
-5. 点击绑定。
+{{79ac72ef2c0c7ae7-f6c167aa86d6b77f}}
+{{79ac72ef2c0c7ae7-13574eff0367313e}}
+{{79ac72ef2c0c7ae7-39bfea49c629addb}}
+{{79ac72ef2c0c7ae7-40b59cb7ebe0d36b}}
+{{79ac72ef2c0c7ae7-8be57a2d56dcd533}}
 '''
 translate = '''
-1. Scan for printers within the same local area network (LAN).
-2. Select the discovered printer from the scanned list.
-3. Verify the printer's Serial Number (SN) and IP address to ensure accuracy.
-4. Input the printer's Access Code / Pairing Code.
-5. Click Bind to complete the connection.
+{{79ac72ef2c0c7ae7-f6c167aa86d6b77f}}
+{{79ac72ef2c0c7ae7-13574eff0367313e}}
+{{79ac72ef2c0c7ae7-39bfea49c629addb}}
+{{79ac72ef2c0c7ae7-40b59cb7ebe0d36b}}
+{{79ac72ef2c0c7ae7-8be57a2d56dcd533}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-f6c167aa86d6b77f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{79ac72ef2c0c7ae7-f6c167aa86d6b77f-4890906ae224aea7}}
+'''
+translate = '''
+1. {{79ac72ef2c0c7ae7-f6c167aa86d6b77f-4890906ae224aea7}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-f6c167aa86d6b77f-4890906ae224aea7"
+type = "paragraph"
+origin = '''
+扫描同一局域网内的打印机。
+'''
+translate = '''
+Scan for printers within the same local area network (LAN).
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-13574eff0367313e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{79ac72ef2c0c7ae7-13574eff0367313e-4c744aaf159e752a}}
+'''
+translate = '''
+2. {{79ac72ef2c0c7ae7-13574eff0367313e-4c744aaf159e752a}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-13574eff0367313e-4c744aaf159e752a"
+type = "paragraph"
+origin = '''
+选择扫描到的打印机。
+'''
+translate = '''
+Select the discovered printer from the scanned list.
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-39bfea49c629addb"
+type = "listItem"
+composite = true
+origin = '''
+3. {{79ac72ef2c0c7ae7-39bfea49c629addb-a386e9dc5d027b20}}
+'''
+translate = '''
+3. {{79ac72ef2c0c7ae7-39bfea49c629addb-a386e9dc5d027b20}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-39bfea49c629addb-a386e9dc5d027b20"
+type = "paragraph"
+origin = '''
+确认打印机 SN 与 IP。
+'''
+translate = '''
+Verify the printer's Serial Number (SN) and IP address to ensure accuracy.
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-40b59cb7ebe0d36b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{79ac72ef2c0c7ae7-40b59cb7ebe0d36b-8a2bbdc1567c8e40}}
+'''
+translate = '''
+4. {{79ac72ef2c0c7ae7-40b59cb7ebe0d36b-8a2bbdc1567c8e40}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-40b59cb7ebe0d36b-8a2bbdc1567c8e40"
+type = "paragraph"
+origin = '''
+输入打印机访问码 / 配对码。
+'''
+translate = '''
+Input the printer's Access Code / Pairing Code.
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-8be57a2d56dcd533"
+type = "listItem"
+composite = true
+origin = '''
+5. {{79ac72ef2c0c7ae7-8be57a2d56dcd533-6ff71be8c0b42a4f}}
+'''
+translate = '''
+5. {{79ac72ef2c0c7ae7-8be57a2d56dcd533-6ff71be8c0b42a4f}}
+'''
+
+[[block]]
+key = "79ac72ef2c0c7ae7-8be57a2d56dcd533-6ff71be8c0b42a4f"
+type = "paragraph"
+origin = '''
+点击绑定。
+'''
+translate = '''
+Click Bind to complete the connection.
 '''
 
 [[block]]
 key = "dedba05831231af7"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/printer-list.webp').default}  width="28%" />
 '''
@@ -1290,6 +2228,7 @@ translate = '''
 
 [[block]]
 key = "915a445e4af5bfba"
+type = "paragraph"
 origin = '''
 以 Bambu Lab P1 系列为例，可在打印机界面中查找配对码：
 '''
@@ -1299,6 +2238,7 @@ Taking the Bambu Lab P1 Series as an example, you can find the access code on th
 
 [[block]]
 key = "d1f237c723d330f5"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/printer-code-1.webp').default}  width="38%" />
 '''
@@ -1308,6 +2248,7 @@ translate = '''
 
 [[block]]
 key = "ed7852ce15d3804d"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/printer-code-2.webp').default}  width="38%" />
 '''
@@ -1317,6 +2258,7 @@ translate = '''
 
 [[block]]
 key = "8e779f27ea5a9514"
+type = "paragraph"
 origin = '''
 将配对码输入访问码栏并完成绑定。
 '''
@@ -1326,6 +2268,7 @@ Input the pairing code into the Access Code field and complete the binding proce
 
 [[block]]
 key = "c3d9bc7504120199"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/printer-bind-form.webp').default}  width="28%" />
 '''
@@ -1335,6 +2278,7 @@ translate = '''
 
 [[block]]
 key = "89c9e054592541f3"
+type = "paragraph"
 origin = '''
 绑定完成后开启 **打印时启动**：
 '''
@@ -1344,6 +2288,7 @@ Once the binding is complete, enable the Auto-Dry During Print feature:
 
 [[block]]
 key = "8b0a4f635167f1a3"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView src={require('./img/auto-dry.webp').default} width="28%" />
 '''
@@ -1353,6 +2298,7 @@ translate = '''
 
 [[block]]
 key = "3f7d029fcc4ddbea"
+type = "heading"
 origin = '''
 ## 固件升级
 '''
@@ -1372,24 +2318,36 @@ BQDry Mini supports firmware updates through the Web UI. When a new version is r
 
 [[block]]
 key = "c50999996b5703f6"
+type = "admonition"
 composite = true
 origin = '''
 :::warning
 
-升级固件过程中请保持设备持续供电，不要关闭页面或断开电源或强制重启设备。
+{{c50999996b5703f6-2c29ae2744dd916c}}
 
 :::
 '''
 translate = '''
 :::warning
 
-Firmware Update Safety: Please ensure the device remains continuously powered during the firmware update process. Do not close the browser page, disconnect the power supply, or force restart the device.
+{{c50999996b5703f6-2c29ae2744dd916c}}
 
 :::
 '''
 
 [[block]]
+key = "c50999996b5703f6-2c29ae2744dd916c"
+type = "paragraph"
+origin = '''
+升级固件过程中请保持设备持续供电，不要关闭页面或断开电源或强制重启设备。
+'''
+translate = '''
+Firmware Update Safety: Please ensure the device remains continuously powered during the firmware update process. Do not close the browser page, disconnect the power supply, or force restart the device.
+'''
+
+[[block]]
 key = "998f2a1d897d7ceb"
+type = "heading"
 origin = '''
 ## 恢复出厂设置
 '''
@@ -1399,6 +2357,7 @@ translate = '''
 
 [[block]]
 key = "58194f4fe502806c"
+type = "paragraph"
 origin = '''
 同时长按控制模块上的两个实体按键 **5 秒以上**，可触发恢复出厂设置。
 '''
@@ -1408,6 +2367,7 @@ Press and hold both physical buttons on the control module simultaneously for **
 
 [[block]]
 key = "f11ab3b44d2b1a96"
+type = "paragraph"
 origin = '''
 恢复出厂设置后将清除或恢复以下内容：
 '''
@@ -1417,20 +2377,85 @@ A factory reset will clear or restore the following:
 
 [[block]]
 key = "7fcbb4303296a390"
+type = "list"
 composite = true
 origin = '''
-- Wi-Fi 网络连接信息；
-- 已绑定的打印机；
-- 相关设备参数和 Web UI 设置。
+{{7fcbb4303296a390-8690dfa8cec72871}}
+{{7fcbb4303296a390-071599b23d7f1450}}
+{{7fcbb4303296a390-51d329d6c17be089}}
 '''
 translate = '''
-- Wi-Fi network connection information
-- Bound printers
-- Related device parameters and Web UI settings
+{{7fcbb4303296a390-8690dfa8cec72871}}
+{{7fcbb4303296a390-071599b23d7f1450}}
+{{7fcbb4303296a390-51d329d6c17be089}}
+'''
+
+[[block]]
+key = "7fcbb4303296a390-8690dfa8cec72871"
+type = "listItem"
+composite = true
+origin = '''
+- {{7fcbb4303296a390-8690dfa8cec72871-4823b03fe9be7f38}}
+'''
+translate = '''
+- {{7fcbb4303296a390-8690dfa8cec72871-4823b03fe9be7f38}}
+'''
+
+[[block]]
+key = "7fcbb4303296a390-8690dfa8cec72871-4823b03fe9be7f38"
+type = "paragraph"
+origin = '''
+Wi-Fi 网络连接信息；
+'''
+translate = '''
+Wi-Fi network connection information
+'''
+
+[[block]]
+key = "7fcbb4303296a390-071599b23d7f1450"
+type = "listItem"
+composite = true
+origin = '''
+- {{7fcbb4303296a390-071599b23d7f1450-b3d55e070c69cbf1}}
+'''
+translate = '''
+- {{7fcbb4303296a390-071599b23d7f1450-b3d55e070c69cbf1}}
+'''
+
+[[block]]
+key = "7fcbb4303296a390-071599b23d7f1450-b3d55e070c69cbf1"
+type = "paragraph"
+origin = '''
+已绑定的打印机；
+'''
+translate = '''
+Bound printers
+'''
+
+[[block]]
+key = "7fcbb4303296a390-51d329d6c17be089"
+type = "listItem"
+composite = true
+origin = '''
+- {{7fcbb4303296a390-51d329d6c17be089-2b25b699750396cb}}
+'''
+translate = '''
+- {{7fcbb4303296a390-51d329d6c17be089-2b25b699750396cb}}
+'''
+
+[[block]]
+key = "7fcbb4303296a390-51d329d6c17be089-2b25b699750396cb"
+type = "paragraph"
+origin = '''
+相关设备参数和 Web UI 设置。
+'''
+translate = '''
+Related device parameters and Web UI settings
 '''
 
 [[block]]
 key = "cfd5944a69dd4c3e"
+type = "paragraph"
 origin = '''
 恢复完成后，请重新按照 [Web UI 首次连接指南](#web-ui-首次连接指南) 配置设备。
 '''
@@ -1440,6 +2465,7 @@ Once the reset is complete, please reconfigure the device by following the [Web 
 
 [[block]]
 key = "e42a0ec591670eb0"
+type = "heading"
 origin = '''
 ## 特别说明
 '''
@@ -1449,6 +2475,7 @@ translate = '''
 
 [[block]]
 key = "37a33bb1945e0439"
+type = "heading"
 origin = '''
 ### 不限时加热模式
 '''
@@ -1458,6 +2485,7 @@ translate = '''
 
 [[block]]
 key = "a8a3d88f2b01eb1e"
+type = "paragraph"
 origin = '''
 当选择"不限时"档位时，产品仍会执行内部温控保护逻辑，但为确保安全，建议设备仅在 **可观察/可监控的环境** 中运行，避免长时间无人看管。
 '''
@@ -1467,6 +2495,7 @@ When the Continuous (Unlimited) stage is selected, the device will still execute
 
 [[block]]
 key = "74e900f8ce29460b"
+type = "heading"
 origin = '''
 ### 排湿与凝露
 '''
@@ -1476,6 +2505,7 @@ translate = '''
 
 [[block]]
 key = "25bc72322ffbd75a"
+type = "paragraph"
 origin = '''
 加热过程中，耗材中的水分会逐渐释放至空气中。建议根据实际烘干状态使用 AMS 替换把手打开适当排湿通道，帮助湿气排出并降低内部水汽凝结的可能。
 '''
@@ -1485,6 +2515,7 @@ During the heating process, moisture from the filament will gradually be release
 
 [[block]]
 key = "d18282d659701248"
+type = "heading"
 origin = '''
 ### 高温表面
 '''
@@ -1494,6 +2525,7 @@ translate = '''
 
 [[block]]
 key = "cab149e1731cecf9"
+type = "paragraph"
 origin = '''
 设备加热运行期间，输出模块出风口及附近区域可能处于较高温度。请勿遮挡出风口，也不要在工作期间直接触摸高温区域。
 '''
@@ -1503,6 +2535,7 @@ While the heating system is running, the air outlets of the output modules and t
 
 [[block]]
 key = "aacbc9f64fb078e6"
+type = "heading"
 origin = '''
 ### 外壳表面纹理
 '''
@@ -1512,6 +2545,7 @@ translate = '''
 
 [[block]]
 key = "4ebcac9d6e6021ca"
+type = "paragraph"
 origin = '''
 BQDry Mini 外壳采用 **尼龙 + 玻璃纤维（PA-GF）** 复合材料。该材料可能呈现类似细小划痕或纤维的表面纹理，这是材料本身的正常特性，并非产品瑕疵。
 '''
@@ -1521,6 +2555,7 @@ The shell of the BQDry Mini is made of a Nylon + Glass Fiber (PA-GF) composite m
 
 [[block]]
 key = "cb8b9f87f384e245"
+type = "heading"
 origin = '''
 ### FCC 合规声明
 '''
@@ -1530,6 +2565,7 @@ translate = '''
 
 [[block]]
 key = "cbabb58846b181a4"
+type = "paragraph"
 origin = '''
 本设备符合 FCC（美国联邦通信委员会）规则第 15 部分的要求。设备运行须满足以下两个条件：
 '''
@@ -1539,18 +2575,62 @@ This device complies with Part 15 of the FCC Rules. Operation is subject to the 
 
 [[block]]
 key = "92dde3728f0bbd4c"
+type = "list"
 composite = true
 origin = '''
-1. 本设备不得产生有害干扰。
-2. 本设备必须能够承受接收到的任何干扰，包括可能导致设备异常运行的干扰。
+{{92dde3728f0bbd4c-768760e1339d9a21}}
+{{92dde3728f0bbd4c-e15595ba350bdb48}}
 '''
 translate = '''
-1. This device may not cause harmful interference.
-2. This device must accept any interference received, including interference that may cause undesired operation.
+{{92dde3728f0bbd4c-768760e1339d9a21}}
+{{92dde3728f0bbd4c-e15595ba350bdb48}}
+'''
+
+[[block]]
+key = "92dde3728f0bbd4c-768760e1339d9a21"
+type = "listItem"
+composite = true
+origin = '''
+1. {{92dde3728f0bbd4c-768760e1339d9a21-6445da35bb2823d4}}
+'''
+translate = '''
+1. {{92dde3728f0bbd4c-768760e1339d9a21-6445da35bb2823d4}}
+'''
+
+[[block]]
+key = "92dde3728f0bbd4c-768760e1339d9a21-6445da35bb2823d4"
+type = "paragraph"
+origin = '''
+本设备不得产生有害干扰。
+'''
+translate = '''
+This device may not cause harmful interference.
+'''
+
+[[block]]
+key = "92dde3728f0bbd4c-e15595ba350bdb48"
+type = "listItem"
+composite = true
+origin = '''
+2. {{92dde3728f0bbd4c-e15595ba350bdb48-ebc62cce95834422}}
+'''
+translate = '''
+2. {{92dde3728f0bbd4c-e15595ba350bdb48-ebc62cce95834422}}
+'''
+
+[[block]]
+key = "92dde3728f0bbd4c-e15595ba350bdb48-ebc62cce95834422"
+type = "paragraph"
+origin = '''
+本设备必须能够承受接收到的任何干扰，包括可能导致设备异常运行的干扰。
+'''
+translate = '''
+This device must accept any interference received, including interference that may cause undesired operation.
 '''
 
 [[block]]
 key = "dd979f5d98bb0c6a"
+type = "paragraph"
 origin = '''
 **警告：** 未经合规责任方明确批准而对本设备进行更改或改装，可能导致用户失去操作本设备的授权。
 '''
@@ -1560,6 +2640,7 @@ translate = '''
 
 [[block]]
 key = "0822fe247de4d558"
+type = "heading"
 origin = '''
 ## 重要声明
 '''
@@ -1569,18 +2650,124 @@ translate = '''
 
 [[block]]
 key = "9ad836e5c4601973"
+type = "list"
 composite = true
 origin = '''
-- 请仅使用符合产品规格要求的 24V DC 电源及配件。
-- 安装和走线必须避开 AMS 内部运动机构。
-- 请勿堵塞输出模块进风 / 出风位置。
-- 不限时加热模式下，请确保设备处于可观察/可监控环境。
-- 如因错误安装/错误供电/私自改装或未按说明使用导致设备损坏，可能影响产品保修。
+{{9ad836e5c4601973-9e54a0c7c27534c2}}
+{{9ad836e5c4601973-7deb8b18ce8e364a}}
+{{9ad836e5c4601973-035e9c33fb241e76}}
+{{9ad836e5c4601973-6e6759ca67e7400b}}
+{{9ad836e5c4601973-818b552d1db2d028}}
 '''
 translate = '''
-- Power Compatibility: Please only use 24V DC power adapters and accessories that comply with the product specifications.
-- Mechanism Clearance: Cable routing and module installation must be kept completely clear of the internal moving mechanisms of the AMS.
-- Airflow Obstruction: Do not block or obstruct the air inlet or outlet positions of the output modules.
-- Monitored Operation: Under the Continuous (Unlimited) heating mode, always ensure the device is operated in an observable and monitored environment.
-- Warranty Disclaimer: Damage to the equipment caused by improper installation, incorrect power supply, unauthorized modifications, or failure to follow the instruction manual may void the product warranty.
+{{9ad836e5c4601973-9e54a0c7c27534c2}}
+{{9ad836e5c4601973-7deb8b18ce8e364a}}
+{{9ad836e5c4601973-035e9c33fb241e76}}
+{{9ad836e5c4601973-6e6759ca67e7400b}}
+{{9ad836e5c4601973-818b552d1db2d028}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-9e54a0c7c27534c2"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ad836e5c4601973-9e54a0c7c27534c2-2a8f10d942281e61}}
+'''
+translate = '''
+- {{9ad836e5c4601973-9e54a0c7c27534c2-2a8f10d942281e61}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-9e54a0c7c27534c2-2a8f10d942281e61"
+type = "paragraph"
+origin = '''
+请仅使用符合产品规格要求的 24V DC 电源及配件。
+'''
+translate = '''
+Power Compatibility: Please only use 24V DC power adapters and accessories that comply with the product specifications.
+'''
+
+[[block]]
+key = "9ad836e5c4601973-7deb8b18ce8e364a"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ad836e5c4601973-7deb8b18ce8e364a-ff6fe38a470a1cda}}
+'''
+translate = '''
+- {{9ad836e5c4601973-7deb8b18ce8e364a-ff6fe38a470a1cda}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-7deb8b18ce8e364a-ff6fe38a470a1cda"
+type = "paragraph"
+origin = '''
+安装和走线必须避开 AMS 内部运动机构。
+'''
+translate = '''
+Mechanism Clearance: Cable routing and module installation must be kept completely clear of the internal moving mechanisms of the AMS.
+'''
+
+[[block]]
+key = "9ad836e5c4601973-035e9c33fb241e76"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ad836e5c4601973-035e9c33fb241e76-4438ccde414600da}}
+'''
+translate = '''
+- {{9ad836e5c4601973-035e9c33fb241e76-4438ccde414600da}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-035e9c33fb241e76-4438ccde414600da"
+type = "paragraph"
+origin = '''
+请勿堵塞输出模块进风 / 出风位置。
+'''
+translate = '''
+Airflow Obstruction: Do not block or obstruct the air inlet or outlet positions of the output modules.
+'''
+
+[[block]]
+key = "9ad836e5c4601973-6e6759ca67e7400b"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ad836e5c4601973-6e6759ca67e7400b-965188108b64b73e}}
+'''
+translate = '''
+- {{9ad836e5c4601973-6e6759ca67e7400b-965188108b64b73e}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-6e6759ca67e7400b-965188108b64b73e"
+type = "paragraph"
+origin = '''
+不限时加热模式下，请确保设备处于可观察/可监控环境。
+'''
+translate = '''
+Monitored Operation: Under the Continuous (Unlimited) heating mode, always ensure the device is operated in an observable and monitored environment.
+'''
+
+[[block]]
+key = "9ad836e5c4601973-818b552d1db2d028"
+type = "listItem"
+composite = true
+origin = '''
+- {{9ad836e5c4601973-818b552d1db2d028-61683348fc1ffa5a}}
+'''
+translate = '''
+- {{9ad836e5c4601973-818b552d1db2d028-61683348fc1ffa5a}}
+'''
+
+[[block]]
+key = "9ad836e5c4601973-818b552d1db2d028-61683348fc1ffa5a"
+type = "paragraph"
+origin = '''
+如因错误安装/错误供电/私自改装或未按说明使用导致设备损坏，可能影响产品保修。
+'''
+translate = '''
+Warranty Disclaimer: Damage to the equipment caused by improper installation, incorrect power supply, unauthorized modifications, or failure to follow the instruction manual may void the product warranty.
 '''
