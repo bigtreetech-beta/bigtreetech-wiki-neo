@@ -203,15 +203,31 @@ description: Panda Bamboo Feeder 固件配置
 
 ## Klipper 配置
 
-通过自定义宏可以在Klipper打印机上实现自动加载和卸载耗材
+在 Klipper 打印机上，可使用 [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg) 中的宏自动进料和退料。下载文件后，先备份现有配置。
 
-- 下载配置文件 [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg)
+:::warning[使用前检查]
 
-- 上传并添加到printer.cfg.
+- 进退料宏中的 `M104 S220` 将喷嘴目标温度设为 $220\,^\circ\mathrm{C}$，喷嘴温度达到 $200\,^\circ\mathrm{C}$ 时就满足 `TEMPERATURE_WAIT` 的条件。请确认这两个温度适合当前热端和耗材。宏结束后不会自动恢复原目标温度，操作后请检查加热状态。
+- 两个宏都会执行 `M82`，切换到绝对挤出模式。若打印文件使用相对挤出，请在恢复打印前确认挤出模式与打印文件一致。
+
+:::
+
+1. 确认打印机支持 `PAUSE`。若已有 `LOAD_FILAMENT` 或 `UNLOAD_FILAMENT` 宏，请先合并同名宏的逻辑，每个宏只保留一份定义。
+2. Klipper 默认将单次独立挤出距离限制为 50 mm。若 `feeder.cfg` 的 `LOAD_FILAMENT` 中有 `G1 E60 F300`，将其替换为连续两行 `G1 E30 F300`，保留后面的 `G1 E30 F150`。修改后的三行如下，缩进与宏中的其他指令保持一致。
+
+    ```gcode
+    G1 E30 F300
+    G1 E30 F300
+    G1 E30 F150
+    ```
+
+3. 将修改后的 `feeder.cfg` 上传到 `printer.cfg` 所在目录，在 `printer.cfg` 中添加以下引用。已有该引用时无需重复添加。
 
     ```klipper_cfg title="printer.cfg"
     [include feeder.cfg]
     ```
+
+4. 在打印机空闲时保存配置并执行 `RESTART`，确认 Klipper 就绪后再测试进退料。
 
 ## 故障排除
 

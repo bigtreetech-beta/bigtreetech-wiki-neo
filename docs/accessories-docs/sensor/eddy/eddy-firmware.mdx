@@ -260,6 +260,8 @@ horizontal_move_z: 2
 
 Eddy Coil 通过工具板通信，无需单独配置探头 MCU 或温度补偿。下例使用 EBB36 V1.2 或 EBB42 V1.2 的 I2C 接口。如果工具板的配置段为 `[mcu EBBCan]`，则 `i2c_mcu` 填写 `EBBCan`。
 
+在 EBB36 V1.2 或 EBB42 V1.2 上，`i2c3_PB3_PB4` 会占用 `PB3` 和 `PB4`。若断料开关或耗材运动传感器已使用其中任一引脚，请先断电，将传感器改接到其他可用的输入引脚，并更新对应的 `switch_pin`。
+
 ```klipper_cfg
 [probe_eddy_current btt_eddy]
 sensor_type: ldc1612

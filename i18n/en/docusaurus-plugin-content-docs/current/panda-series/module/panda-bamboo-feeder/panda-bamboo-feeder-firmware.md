@@ -203,15 +203,31 @@ Excessive pressure may cause brittle materials to break in the filament path or 
 
 ## Klipper Configuration
 
-Automatic Loading or Unloading Filament via Custom Macros
+On Klipper printers, use the macros in [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg) to load and unload filament automatically. Download the file and back up your existing configuration.
 
-- Download the configuration file [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg)
+:::warning[Before using the macros]
 
-- Upload and add it to printer.cfg.
+- In both macros, `M104 S220` sets the nozzle target to $220\,^\circ\mathrm{C}$, but `TEMPERATURE_WAIT` allows extrusion to start once the nozzle reaches $200\,^\circ\mathrm{C}$. Check that both temperatures suit your hotend and filament. The macros do not restore the previous target temperature. Check the heater status after use.
+- Both macros run `M82` to switch to absolute extrusion. If your print file uses relative extrusion, make sure the extrusion mode matches the file before resuming the print.
+
+:::
+
+1. Make sure the printer supports `PAUSE`. If you already have a `LOAD_FILAMENT` or `UNLOAD_FILAMENT` macro, merge the logic and keep only one definition of each macro.
+2. Klipper limits each extrude-only move to 50 mm by default. If `LOAD_FILAMENT` in `feeder.cfg` contains `G1 E60 F300`, replace it with two consecutive `G1 E30 F300` lines. Keep the following `G1 E30 F150` line. The three lines should look like this. Match the indentation of the other commands in the macro.
+
+    ```gcode
+    G1 E30 F300
+    G1 E30 F300
+    G1 E30 F150
+    ```
+
+3. Upload the edited `feeder.cfg` to the folder containing `printer.cfg`. Add the following line to `printer.cfg` if it is not already present.
 
     ```klipper_cfg title="printer.cfg"
     [include feeder.cfg]
     ```
+
+4. With the printer idle, save the configuration and run `RESTART`. Wait for Klipper to report that it is ready before testing loading and unloading.
 
 ## Troubleshooting
 

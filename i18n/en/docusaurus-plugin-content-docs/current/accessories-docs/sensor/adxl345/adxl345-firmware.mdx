@@ -83,6 +83,8 @@ Add the following line to `printer.cfg`. If you downloaded the sample, use the n
 [include adxl345.cfg]
 ```
 
+If a file included by `printer.cfg` already sets `shaper_type_x`, `shaper_freq_x`, `shaper_type_y`, or `shaper_freq_y`, move those settings to the `[input_shaper]` section of `printer.cfg` before calibration. Otherwise, conflicting settings may prevent `SAVE_CONFIG` from saving the calibration results.
+
 Save the file and run `RESTART`.
 
 ## Verify the Connection

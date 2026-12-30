@@ -27,6 +27,7 @@ For firmware that uses steps per millimeter, the manual gives a starting value o
 
     ```gcode
     SAVE_GCODE_STATE NAME=extruder_test
+    M221 S100
     M83
     G1 E50 F60
     M400

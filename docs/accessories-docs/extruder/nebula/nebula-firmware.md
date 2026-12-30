@@ -28,6 +28,7 @@ max_extrude_only_distance: 200.0
 
     ```gcode
     SAVE_GCODE_STATE NAME=extruder_test
+    M221 S100
     M83
     G1 E50 F60
     M400
@@ -48,6 +49,8 @@ max_extrude_only_distance: 200.0
 | RGB | `EBBCan:PD3` | 灯光数据输入 |
 | GB | `^!EBBCan:PB4` | 按下按钮时为低电平 |
 | FS | `^EBBCan:PB3` | 有料时为低电平，无料时为高电平 |
+
+如果 EBB36 V1.2 或 EBB42 V1.2 已通过 `i2c3_PB3_PB4` 连接 Eddy Coil，`PB3` 和 `PB4` 就不能再用于 FS 和 GB。请断电后将这两根信号线改接到其他可用的输入引脚，并同步修改下方两个 `[gcode_button]` 配置段中的 `pin`。
 
 ### NeoPixel 灯光
 
