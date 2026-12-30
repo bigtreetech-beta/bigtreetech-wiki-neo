@@ -6,8 +6,8 @@
 
 ## Product Overview
 
-Panda Alarm is a wireless monitoring system that synchronizes your 3D printing farm. It provides immediate, at-a-glance status updates for P-series printers through synchronized RGB lighting and customizable audio alerts.
-The plug-and-play device sends real-time notifications for print completion, failure, and filament depletion. Manage all alerts remotely via the web interface or mobile app for streamlined farm operation. Panda Alarm transforms monitoring into a seamless, easy-to-understand experience, keeping you informed of your printer's status at all times.
+Panda Alarm is a wireless monitoring system that synchronizes your 3D printing farm. It provides immediate, at-a-glance status updates for Bambu Lab P1P and P1S printers through synchronized RGB lighting and customizable audio alerts.
+The plug-and-play device sends real-time notifications for print completion, failure, and filament depletion. Manage all alerts remotely via the Web UI for streamlined farm operation. Panda Alarm transforms monitoring into a seamless, easy-to-understand experience, keeping you informed of your printer's status at all times.
 
 ## Product Features
 
@@ -19,9 +19,7 @@ The plug-and-play device sends real-time notifications for print completion, fai
 
 - **Customizable Alarms**: Customize sound alarms and lighting effects via the Web UI
 
-- **Remote Control**: Control alarms and settings via a mobile app (launching soon)
-
-- **Compatibility**: Specifically designed for P-series printers
+- **Compatibility**: Specifically designed for Bambu Lab P1P and P1S printers
 
 ## Specifications
 

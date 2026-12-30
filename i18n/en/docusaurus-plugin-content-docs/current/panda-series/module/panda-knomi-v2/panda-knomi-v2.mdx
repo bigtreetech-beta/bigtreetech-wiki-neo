@@ -563,6 +563,8 @@ To suggest features for a future Panda Knomi V2 firmware release, submit a reque
 
 ### Update the Firmware
 
+Panda Knomi V2 and Panda Knomi use the [same firmware package](https://github.com/bigtreetech/PandaKnomi/releases).
+
 #### OTA
 
 1. Access the Web UI.
@@ -614,7 +616,7 @@ Panda Knomi V2 normally supports OTA updates. Use this procedure only if OTA upd
 
     <ImageView src={require("./img/panda-knomi-v2-download-esp-tool-en.webp").default} alt="" width="45%" />
 
-3. Download the [Panda Knomi V2 firmware](https://github.com/bigtreetech/PandaKnomi).
+3. Download all four files listed in step 6 from the same release. This example uses [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5).
 
 4. Press and hold the `Boot` button on Panda Knomi V2 while connecting it to your computer through the `Type-C` port. A new COM port should appear in Windows Device Manager.
 
@@ -628,21 +630,25 @@ Panda Knomi V2 normally supports OTA updates. Use this procedure only if OTA upd
 
     <ImageView src={require("@site/docs/panda-series/module/panda-knomi-v2/img/panda-knomi-v2-set-esp-tool.webp").default} alt="" width="45%" />
 
-    1. Set the flash addresses for the .bin files and select each checkbox.
+    1. Select the four files you downloaded, enter the addresses below, and check all four boxes. The screenshot shows filenames from an earlier release.
 
         1. Flash `panda_knomi_bootloader.bin` at `0x1000`.
 
         2. Flash `panda_knomi_partitions.bin` at `0x8000`.
 
-        3. Flash `panda_knomi_v1.0.0.bin` at `0x10000`.
+        3. Flash `panda_knomi_v1.1.5.bin` at `0x10000`.
 
-        4. Flash `panda_knomi_v1.0.0.img` at `0x910000`.
+        4. Flash `panda_knomi_v1.1.5.img` at `0x910000`.
 
     2. Select the COM port used by Panda Knomi V2 (see `Device Manager` -> `Ports` on your computer), then set a suitable baud rate. We recommend `460800`.
 
     3. Click `START` to flash the firmware. Once flashing is complete, disconnect power and restart the device.
 
 ### Firmware History
+
+#### [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5)
+
+Improved the dual-nozzle heating animation for X2D and H2D printers and added a new GIF style.
 
 #### [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0)
 

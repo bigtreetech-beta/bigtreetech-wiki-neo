@@ -563,6 +563,8 @@ Panda Knomi V2 恢复出厂设置会清空所有的配置，包括语言，连�
 
 ### 如何更新固件
 
+Panda Knomi V2 与 Panda Knomi 共用[同一套固件](https://github.com/bigtreetech/PandaKnomi/releases)。
+
 #### OTA
 
 1. 访问 Web UI 配置界面。
@@ -614,7 +616,7 @@ Panda Knomi V2 理应可以自由的 OTA，此步骤仅在无法 OTA 时使用�
 
     <ImageView src={require("./img/panda-knomi-v2-download-esp-tool.webp").default} alt="" width="45%" />
 
-3. 下载 [Panda Knomi V2 的固件](https://github.com/bigtreetech/PandaKnomi)
+3. 从同一版本的发布页下载第 6 步列出的四个文件。以下以 [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5) 为例。
 
 4. 按住 Panda Knomi V2 上的 `Boot` 按键, 然后通过 `Type-C` 插到电脑上，电脑的设备管理器中理应识别出一个新的 COM 端口
 
@@ -628,21 +630,25 @@ Panda Knomi V2 理应可以自由的 OTA，此步骤仅在无法 OTA 时使用�
 
     <ImageView src={require("./img/panda-knomi-v2-set-esp-tool.webp").default} alt="" width="45%" />
 
-    1. 设置.bin 文件的烧录地址, 并且前面的复选框都勾选上
+    1. 选择下载的四个文件，按以下地址设置并勾选每一项。截图中的文件名以旧版本为例。
 
         1. `panda_knomi_bootloader.bin` 写入到 `0x1000`
 
         2. `panda_knomi_partitions.bin` 写入到 `0x8000`
 
-        3. `panda_knomi_v1.0.0.bin` 写入到 `0x10000`
+        3. `panda_knomi_v1.1.5.bin` 写入到 `0x10000`
 
-        4. `panda_knomi_v1.0.0.img` 写入到 `0x910000`
+        4. `panda_knomi_v1.1.5.img` 写入到 `0x910000`
 
     2. 设置 COM 端口为 Panda Knomi V2 实际的端口（可在电脑的 `设备管理器`->`端口` 中查看）, 并且设置一个合适的波特率, 我们推荐使用 `460800`
 
     3. 点击 `START` 开始烧录，等待烧录完成, 断电重启即可。
 
 ### 固件历史记录
+
+#### [V1.1.5](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.5)
+
+优化 X2D 和 H2D 双喷嘴加热动画，新增 GIF 风格。
 
 #### [V1.1.0](https://github.com/bigtreetech/PandaKnomi/releases/tag/V1.1.0)
 
