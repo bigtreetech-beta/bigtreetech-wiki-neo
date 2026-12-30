@@ -32,6 +32,8 @@ canbus_uuid: 11aa22bb33cc
 
 The examples below show pin assignments. Merge settings into existing sections without duplicating section names. Keep your printer's extruder gearing, nozzle diameter, temperature control and temperature limits. Set `run_current` for your motor and verify its direction.
 
+In this example, `[heater_fan hotend_fan]` controls the hotend fan on FAN1 (`PA0`), and `[fan]` controls the part cooling fan on FAN2 (`PA1`). If the fans are wired the other way around, swap the `pin` values in these two sections.
+
 The thermistor example is for an EPCOS 100K B57560G104F only. For another sensor, follow the hardware page and the instructions below before starting Klipper.
 
 ```klipper_cfg

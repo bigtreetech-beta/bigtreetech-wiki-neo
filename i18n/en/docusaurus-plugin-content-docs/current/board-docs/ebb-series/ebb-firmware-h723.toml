@@ -1,20 +1,24 @@
 [metadata]
 
 [[block]]
-key = "69f06ea5d1bfac29"
+key = "e9da48f9127aea05"
+type = "yaml"
 origin = '''
 ---
 sidebar_position: 10
+description: 为 EBB PRO R1 编译 STM32H723 固件，通过 USB 直接写入或使用 Katapult 更新
 ---
 '''
 translate = '''
 ---
 sidebar_position: 10
+description: Build STM32H723 firmware for EBB PRO R1 and flash it over USB or update it with Katapult
 ---
 '''
 
 [[block]]
 key = "6b5f8e1dc796b637"
+type = "heading"
 origin = '''
 # EBB 系列固件 (STM32H723)
 '''
@@ -23,104 +27,147 @@ translate = '''
 '''
 
 [[block]]
-key = "011ff8a2103b1a5a"
+key = "3d10ffd24956545e"
+type = "heading"
 origin = '''
-使用 `STM32H723` MCU 的 EBB
+## 编译 Klipper 固件
 '''
 translate = '''
-EBB with `STM32H723` MCU
+## Build Klipper Firmware
 '''
 
 [[block]]
-key = "5a72024383e0747b"
+key = "761d5caba4346ee5"
+type = "admonition"
+composite = true
 origin = '''
-## 构建固件
+:::warning
+
+{{761d5caba4346ee5-b2b6d5106ed3e7e0}}
+
+:::
 '''
 translate = '''
-## Build Firmware
+:::warning
+
+{{761d5caba4346ee5-b2b6d5106ed3e7e0}}
+
+:::
 '''
 
 [[block]]
-key = "1b4a9a91ac4d0d89"
+key = "761d5caba4346ee5-b2b6d5106ed3e7e0"
+type = "paragraph"
 origin = '''
-使用 ssh 连接到 Klipper Host. 然后使用以下命令进入 Klipper 目录。并且使用 `make menuconfig` 配置固件。
+通过 DFU 直接写入 `No bootloader` 固件会覆盖已有的 Katapult。若要保留 Katapult，请先确认安装时的应用程序偏移量，编译后通过 CAN 更新。
 '''
 translate = '''
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+Flashing firmware built with `No bootloader` directly via DFU overwrites Katapult. To keep Katapult, check the application offset used when it was installed, then build the firmware and update it over CAN.
 '''
 
 [[block]]
-key = "a18bfc19c771a8e5"
+key = "f8341c1bf404fc68"
+type = "paragraph"
 origin = '''
-``` shell
+通过 SSH 登录上位机，执行以下命令。
+'''
+translate = '''
+Connect to the host over SSH and run the following commands.
+'''
+
+[[block]]
+key = "99621ed34a99aec7"
+type = "code"
+origin = '''
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 translate = '''
-``` shell
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 '''
 
 [[block]]
-key = "74e062f5cbfd5776"
+key = "41b2d4f388ea76a2"
+type = "paragraph"
 origin = '''
-然后按照以下选项构建使用 `STM32H723` 为 `MCU` 的 `EBB` 固件
+启用 `Enable extra low-level configuration options`。EBB PRO R1 的设置如下。
 '''
 translate = '''
-Then, build the `EBB` firmware using the `STM32H723` as the `MCU` according to the following options
+Select `Enable extra low-level configuration options` and use the following settings for EBB PRO R1.
 '''
 
 [[block]]
-key = "57b9847f64d4b4df"
+key = "56e4c6c7ac8565bb"
+type = "table"
+origin = '''
+| 选项 | 设置 |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | DFU 直刷选 `No bootloader`。保留 Katapult 时按实际偏移量选择，官方示例为 `128KiB bootloader` |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | CAN bus (on PD0/PD1) |
+| CAN bus speed | 新建总线设为 `1000000`，已有总线保持所有节点速率一致 |
+'''
+translate = '''
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | Select `No bootloader` for direct DFU flashing. To keep Katapult, match its installed offset. The official example uses `128KiB bootloader` |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | CAN bus (on PD0/PD1) |
+| CAN bus speed | Use `1000000` for a new bus. On an existing bus, match the speed of all other nodes |
+'''
+
+[[block]]
+key = "a44d1684035f190f"
+type = "paragraph"
+origin = '''
+下图为 DFU 直刷的编译设置。
+'''
+translate = '''
+The screenshot shows the build settings for direct DFU flashing.
+'''
+
+[[block]]
+key = "15dba55b9124f223"
+type = "mdxJsxFlowElement"
 origin = '''
 <ImageView
     src={require('./img/ebb-h723-make-can.webp').default}
     alt="EBB with H723 build config"
+    width="85%"
 />
 '''
 translate = '''
 <ImageView
     src={require('@site/docs/board-docs/ebb-series/img/ebb-h723-make-can.webp').default}
     alt="EBB with H723 build config"
+    width="85%"
 />
 '''
 
 [[block]]
-key = "0dfc9894b0cc8781"
+key = "127f9f9ac0bf5ad2"
+type = "paragraph"
 origin = '''
-当配置完成使用 `q` 来退出。使用 `y` 来保存编译选项。
+按 `Q` 退出，按 `Y` 保存，执行 `make`。
 '''
 translate = '''
-When finished configuring, use `q` to exit. Use `y` to save the compilation options.
-'''
-
-[[block]]
-key = "50157bdc559de387"
-origin = '''
-然后使用 `make` 命令来开始编译 Klipper 固件
-'''
-translate = '''
-Then use the `make` command to start compiling the Klipper firmware
-'''
-
-[[block]]
-key = "06b3664e30aa8376"
-origin = '''
-``` shell
-make
-```
-'''
-translate = '''
-``` shell
-make
-```
+Press `Q` to exit and `Y` to save, then run `make`.
 '''
 
 [[block]]
 key = "eb6604a4391e6abd"
+type = "heading"
 origin = '''
 ## 写入固件
 '''
@@ -129,67 +176,143 @@ translate = '''
 '''
 
 [[block]]
-key = "bc1ed08d287177c3"
+key = "5d70888ad10e06a1"
+type = "paragraph"
 origin = '''
-:::info[供电架构限制]
-
-当使用 `EBB PRO R1` 的时候需要正常接入 `24V` 电源进行供电。
-
-:::
+EBB PRO R1 需要外接 24 V 电源，不能仅靠 USB 供电。以下两种方式任选一种。
 '''
 translate = '''
-:::info[Power Architecture Limitations]
-
-When using the `EBB PRO R1`, it must be properly connected to a `24V` power source for power.
-
-:::
+EBB PRO R1 requires an external 24 V supply. USB power alone is insufficient. Choose one of the following methods.
 '''
 
 [[block]]
-key = "6678b67b107074df"
+key = "57c146d73a2aba7f"
+type = "heading"
 origin = '''
-当使用 Klipper 固件编译完成后。使用 USB Type-C 连接线连接到 Klipper Host 上。
+### 保留 Katapult
 '''
 translate = '''
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
+### Keep Katapult
 '''
 
 [[block]]
-key = "29ba124ead023fc4"
+key = "6bf8897957142936"
+type = "paragraph"
 origin = '''
-然后按住 `EBB` 的 `boot` 按钮。然后按一下 `reset` 然后松开 `boot` 按钮进入 `DFU` 模式。
+按 [通过 CAN 更新固件](./ebb-can.mdx#katapult) 中的更新步骤写入 Klipper。跳过首次安装和下方的 DFU 直刷步骤。
 '''
 translate = '''
-Then press and hold the `boot` button on the `EBB`. Press the `reset` button once, then release the `boot` button to enter `DFU` mode.
+Follow the Klipper update steps in [Update Firmware over CAN](./ebb-can.mdx#katapult). Skip the initial installation instructions and the direct DFU procedure below.
 '''
 
 [[block]]
-key = "917f644316a9a90b"
+key = "d881c8feedd2d1d4"
+type = "heading"
 origin = '''
-然后可以使用 `lsusb` 命令来确认 `EBB` 是否在 `DFU` 模式中。
+### 通过 USB 直接写入
 '''
 translate = '''
-Then use the `lsusb` command to verify whether the `EBB` is in `DFU` mode.
+### Flash Directly over USB
 '''
 
 [[block]]
-key = "80a0155176dddb67"
+key = "bf5a68a6ae05a3cd"
+type = "list"
+composite = true
 origin = '''
-当确认 EBB 在 DFU 模式中后。可以使用以下命令来写入固件。
+{{bf5a68a6ae05a3cd-70582994fc99dc1f}}
+{{bf5a68a6ae05a3cd-52357610c59bee3d}}
+{{bf5a68a6ae05a3cd-8dd93ca22d427bad}}
 '''
 translate = '''
-Once confirmed that the EBB is in DFU mode, you can use the following command to flash the firmware.
+{{bf5a68a6ae05a3cd-70582994fc99dc1f}}
+{{bf5a68a6ae05a3cd-52357610c59bee3d}}
+{{bf5a68a6ae05a3cd-8dd93ca22d427bad}}
 '''
 
 [[block]]
-key = "468a92c419bb8844"
+key = "bf5a68a6ae05a3cd-70582994fc99dc1f"
+type = "listItem"
+composite = true
 origin = '''
-``` shell
+1. {{bf5a68a6ae05a3cd-70582994fc99dc1f-7c40cf5a9c44062c}}
+'''
+translate = '''
+1. {{bf5a68a6ae05a3cd-70582994fc99dc1f-7c40cf5a9c44062c}}
+'''
+
+[[block]]
+key = "bf5a68a6ae05a3cd-70582994fc99dc1f-7c40cf5a9c44062c"
+type = "paragraph"
+origin = '''
+确认编译时已选择 `No bootloader`。关闭加热，断电后断开加热棒，用 USB Type-C 数据线连接上位机，再接通 24 V 电源。
+'''
+translate = '''
+Confirm that you selected `No bootloader` when building the firmware. Turn off the heaters, power down the printer and disconnect the heater cartridge. Connect the board to the host with a USB Type-C data cable, then turn on the 24 V supply.
+'''
+
+[[block]]
+key = "bf5a68a6ae05a3cd-52357610c59bee3d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bf5a68a6ae05a3cd-52357610c59bee3d-f375d001e22f8df4}}
+'''
+translate = '''
+2. {{bf5a68a6ae05a3cd-52357610c59bee3d-f375d001e22f8df4}}
+'''
+
+[[block]]
+key = "bf5a68a6ae05a3cd-52357610c59bee3d-f375d001e22f8df4"
+type = "paragraph"
+origin = '''
+按住 BOOT，按下并松开 RESET，再松开 BOOT。执行 `lsusb`，确认只有目标板显示为 `0483:df11`。
+'''
+translate = '''
+Hold BOOT, press and release RESET, then release BOOT. Run `lsusb` and confirm that only the target board appears as `0483:df11`.
+'''
+
+[[block]]
+key = "bf5a68a6ae05a3cd-8dd93ca22d427bad"
+type = "listItem"
+composite = true
+origin = '''
+3. {{bf5a68a6ae05a3cd-8dd93ca22d427bad-9d877b634ac9baf1}}
+'''
+translate = '''
+3. {{bf5a68a6ae05a3cd-8dd93ca22d427bad-9d877b634ac9baf1}}
+'''
+
+[[block]]
+key = "bf5a68a6ae05a3cd-8dd93ca22d427bad-9d877b634ac9baf1"
+type = "paragraph"
+origin = '''
+在 Klipper 目录中执行以下命令。
+'''
+translate = '''
+Run the following command in the Klipper directory.
+'''
+
+[[block]]
+key = "8318a90d06f6ca4e"
+type = "code"
+origin = '''
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
 '''
 translate = '''
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
+'''
+
+[[block]]
+key = "f56cef66e0fd9d3d"
+type = "paragraph"
+origin = '''
+写入完成后断电，断开 USB，接好 CAN 总线，再恢复 24 V 供电。按 [CAN 总线配置](./ebb-can.mdx#uuid) 查询工具板 UUID。使用 EBB PRO R1 官方配置时，将 UUID 填入 `[mcu ebbpro]`，无需另建 `[mcu EBBCan]`。
+'''
+translate = '''
+After flashing, power off, disconnect USB, connect the CAN bus and restore the 24 V supply. Follow the [CAN bus instructions](./ebb-can.mdx#uuid) to find the toolboard UUID. If you use the official EBB PRO R1 configuration, enter the UUID in `[mcu ebbpro]`. Do not add a separate `[mcu EBBCan]` section.
 '''

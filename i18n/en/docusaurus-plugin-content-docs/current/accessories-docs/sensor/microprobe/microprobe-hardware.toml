@@ -1,0 +1,167 @@
+[metadata]
+
+[[block]]
+key = "909b20b82d8c459f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+description: MicroProbe 硬件
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+description: MicroProbe hardware
+---
+'''
+
+[[block]]
+key = "c186a875d63c8a9b"
+type = "heading"
+origin = '''
+# MicroProbe 硬件
+'''
+translate = '''
+# MicroProbe Hardware
+'''
+
+[[block]]
+key = "e80410299dbd0b81"
+type = "heading"
+origin = '''
+## 模型与安装支架
+'''
+translate = '''
+## Models and Mounting Brackets
+'''
+
+[[block]]
+key = "551bbd03b9c0032f"
+type = "admonition"
+composite = true
+origin = '''
+:::info[STEP 模型]
+
+{{551bbd03b9c0032f-e6ef581a1bb0fe94}}
+
+:::
+'''
+translate = '''
+:::info[STEP model]
+
+{{551bbd03b9c0032f-e6ef581a1bb0fe94}}
+
+:::
+'''
+
+[[block]]
+key = "551bbd03b9c0032f-e6ef581a1bb0fe94"
+type = "paragraph"
+origin = '''
+MicroProbe STEP 模型 [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
+'''
+translate = '''
+MicroProbe STEP model [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
+'''
+
+[[block]]
+key = "2f167db44f75901a"
+type = "admonition"
+composite = true
+origin = '''
+:::info[打印机适配件]
+
+{{2f167db44f75901a-b23eab0e6a7acb8c}}
+
+{{2f167db44f75901a-a0c694337da63f5b}}
+
+{{2f167db44f75901a-3013a59292a8f4a8}}
+
+{{2f167db44f75901a-3967db54e2c363b0}}
+
+:::
+'''
+translate = '''
+:::info[Mounting brackets]
+
+{{2f167db44f75901a-b23eab0e6a7acb8c}}
+
+{{2f167db44f75901a-a0c694337da63f5b}}
+
+{{2f167db44f75901a-3013a59292a8f4a8}}
+
+{{2f167db44f75901a-3967db54e2c363b0}}
+
+:::
+'''
+
+[[block]]
+key = "2f167db44f75901a-b23eab0e6a7acb8c"
+type = "paragraph"
+origin = '''
+EVA 工具头 [MicroProbe Bracket for EVA](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20Bracket%20for%20EVA)
+'''
+translate = '''
+EVA toolhead [MicroProbe Bracket for EVA](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20Bracket%20for%20EVA)
+'''
+
+[[block]]
+key = "2f167db44f75901a-a0c694337da63f5b"
+type = "paragraph"
+origin = '''
+EVA 3 工具头 [MicroProbe V2 Bracket for EVA 3](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20EVA%203)
+'''
+translate = '''
+EVA 3 toolhead [MicroProbe V2 Bracket for EVA 3](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20EVA%203)
+'''
+
+[[block]]
+key = "2f167db44f75901a-3013a59292a8f4a8"
+type = "paragraph"
+origin = '''
+Voron Stealthburner 工具头 [MicroProbe V2 Bracket for Stealthburner](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20Stealthburner)
+'''
+translate = '''
+Voron Stealthburner toolhead [MicroProbe V2 Bracket for Stealthburner](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20Stealthburner)
+'''
+
+[[block]]
+key = "2f167db44f75901a-3967db54e2c363b0"
+type = "paragraph"
+origin = '''
+Terminator 工具头 [Microprobe Bracket for Terminator](https://github.com/bigtreetech/MicroProbe/tree/master/Microprobe%20Bracket%20for%20Terminator)
+'''
+translate = '''
+Terminator toolhead [Microprobe Bracket for Terminator](https://github.com/bigtreetech/MicroProbe/tree/master/Microprobe%20Bracket%20for%20Terminator)
+'''
+
+[[block]]
+key = "15fae059f2d94988"
+type = "heading"
+origin = '''
+## 硬件连接
+'''
+translate = '''
+## Wiring
+'''
+
+[[block]]
+key = "bbabcf1f04fec172"
+type = "paragraph"
+origin = '''
+下图以 SKR 3 为例。断电后，将控制线接到 SERVOS（`PE5`），检测线接到 Z-STOP（`PC0`）。按图核对 5 V 和 GND 的位置。MicroProbe V2 需要较强的上拉，建议使用带外部上拉电阻的 Z-STOP 接口。
+'''
+translate = '''
+The diagram shows an SKR 3. With the power off, connect the control wire to SERVOS (`PE5`) and the signal wire to Z-STOP (`PC0`). Check the 5 V and GND connections against the diagram. MicroProbe V2 needs a strong pull-up. We recommend using the Z-STOP port with an external pull-up resistor.
+'''
+
+[[block]]
+key = "039f5ccb47ddc23e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/microprobe-connect.png').default} width="50%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/accessories-docs/sensor/microprobe/img/microprobe-connect.png').default} width="50%"/>
+'''

@@ -13,11 +13,21 @@ import { ConfigFileCard } from "@neko_vecter/component-cards";
 
 ## Flash Klipper Firmware
 
-Flash Klipper Firmware reference [EBB Series Firmware (STM32H723)](../ebb-firmware-h723.mdx)
+Follow the [STM32H723 firmware guide](../ebb-firmware-h723.mdx) to build and flash Klipper.
 
 ## Configuration File Reference
+
+:::warning
+
+The example sets `min_extrude_temp: 0`, which allows cold extrusion. Do not copy the example temperature limits directly. Keep cold extrusion protection enabled and check `min_temp` and `max_temp` against the specifications of your hotend and temperature sensor.
+
+:::
+
+Replace `canbus_uuid` in `[mcu ebbpro]` with the actual toolboard UUID. The example uses an LGX Lite extruder and a PT1000 connected to the MAX31865. Merge only the settings that match your hardware.
 
 <ConfigFileCard
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
+
+Before heating, check the heater pin and temperature limits and confirm that the hotend reads close to room temperature. If you disconnected the heater cartridge for flashing, power off before reconnecting it. Monitor the temperature in person during the first heat-up.

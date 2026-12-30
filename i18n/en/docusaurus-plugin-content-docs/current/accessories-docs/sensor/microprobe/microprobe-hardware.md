@@ -1,37 +1,32 @@
 ---
 sidebar_position: 2
-description: Microprobe 硬件
+description: MicroProbe hardware
 ---
 
-# Microprobe 硬件
+# MicroProbe Hardware
 
-{/* import lib start */}
+## Models and Mounting Brackets
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+:::info[STEP model]
 
-{/* import lib end */}
-
-## 3D 模型
-
-:::info[STEP 模型]
-
-Microprobe STEP 模型 [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
+MicroProbe STEP model [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
 
 :::
 
-:::info[打印机适配件]
+:::info[Mounting brackets]
 
-EVA 工具头 [MicroProbe Bracket for EVA](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20Bracket%20for%20EVA)
+EVA toolhead [MicroProbe Bracket for EVA](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20Bracket%20for%20EVA)
 
-EVA 3 工具头 [MicroProbe V2 Bracket for EVA 3](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20EVA%203)
+EVA 3 toolhead [MicroProbe V2 Bracket for EVA 3](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20EVA%203)
 
-Voron Stealthburner 工具头 [MicroProbe V2 Bracket for Stealthburner](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20Stealthburner)
+Voron Stealthburner toolhead [MicroProbe V2 Bracket for Stealthburner](https://github.com/bigtreetech/MicroProbe/tree/master/MicroProbe%20V2%20Bracket%20for%20Stealthburner)
 
-Terminator 工具头 [Microprobe Bracket for Terminator](https://github.com/bigtreetech/MicroProbe/tree/master/Microprobe%20Bracket%20for%20Terminator)
+Terminator toolhead [Microprobe Bracket for Terminator](https://github.com/bigtreetech/MicroProbe/tree/master/Microprobe%20Bracket%20for%20Terminator)
 
 :::
 
-## 硬件连接
+## Wiring
+
+The diagram shows an SKR 3. With the power off, connect the control wire to SERVOS (`PE5`) and the signal wire to Z-STOP (`PC0`). Check the 5 V and GND connections against the diagram. MicroProbe V2 needs a strong pull-up. We recommend using the Z-STOP port with an external pull-up resistor.
 
 <ImageView src={require('@site/docs/accessories-docs/sensor/microprobe/img/microprobe-connect.png').default} width="50%"/>

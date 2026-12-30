@@ -190,6 +190,16 @@ The examples below show pin assignments. Merge settings into existing sections w
 '''
 
 [[block]]
+key = "688bd914c9def1ab"
+type = "paragraph"
+origin = '''
+本例中，`[heater_fan hotend_fan]` 控制 FAN1（`PA0`）上的热端散热风扇，`[fan]` 控制 FAN2（`PA1`）上的模型冷却风扇。若接线相反，请对调这两个配置段的 `pin`。
+'''
+translate = '''
+In this example, `[heater_fan hotend_fan]` controls the hotend fan on FAN1 (`PA0`), and `[fan]` controls the part cooling fan on FAN2 (`PA1`). If the fans are wired the other way around, swap the `pin` values in these two sections.
+'''
+
+[[block]]
 key = "6d5818e390907f10"
 type = "paragraph"
 origin = '''

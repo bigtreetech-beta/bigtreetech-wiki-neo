@@ -1,31 +1,29 @@
 ---
 sidebar_position: 1
-description: LIS2DW 加速度传感器
+description: LIS2DW 加速度传感器的规格，接线与 Klipper 配置
 ---
 
 # LIS2DW
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<div class="div-table">
+<div className="div-table sensor-specs">
 
-<ImageView 
-    src={require('./img/lis2dw-main.png').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('./img/lis2dw-main.png').default} width="45%" className="right-image"/>
 
 ## 硬件规格
 
-|LIS2DW|Specification|
-|-|-|
-|MCU|RP2040 Dual ARM Cortex-M0+ @ 133MHz|
-|尺寸|$33.25mm \times 15.5mm$|
-|传感器|LIS2DW|
-|传感器连接方式|4line SPI|
+| 参数 | LIS2DW |
+| --- | --- |
+| MCU | RP2040，双核 Arm Cortex-M0+，133 MHz |
+| 尺寸 | $33.25 \times 15.5\,\mathrm{mm}$ |
+| 传感器 | LIS2DW |
+| 传感器连接方式 | 4 线 SPI |
 
 </div>
+
+<DocCardList />

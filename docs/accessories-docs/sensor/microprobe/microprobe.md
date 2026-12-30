@@ -1,34 +1,33 @@
 ---
 sidebar_position: 3
-description: Microprobe 探针简介
+description: MicroProbe 探针的规格，接线与 Klipper 配置
 ---
 
-# Microprobe
+# MicroProbe
 
 {/* import lib start */}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
-<div class="div-table">
+<div className="div-table sensor-specs">
 
-<ImageView 
-    src={require('./img/microprobe-main.png').default} 
-    width="45%" class="right-image"
-/>
+<ImageView src={require('./img/microprobe-main.png').default} width="45%" className="right-image"/>
 
-## Specification
+## 硬件规格
 
-| Specification | Microprobe                                                      |
-| ------------- | --------------------------------------------------------------- |
-| 重量          | 6g                                                              |
-| 电压          | DC 5V                                                           |
-| 静态电流      | 19 mA                                                           |
-| 工作电流      | 350 mA                                                          |
-| 连接端口      | 5P MX 1.25                                                      |
-| 工作温度      | $0 \degree C$ - $60 \degree C$                                  |
-| 误差          | +/- 0.001 mm @$25 \degree C$ <br/> +/- 0.002 mm @$60 \degree C$ |
+| 参数 | MicroProbe |
+| --- | --- |
+| 重量 | 6 g |
+| 电压 | DC 5 V |
+| 静态电流 | 19 mA |
+| 工作电流 | 350 mA |
+| 连接端口 | 5P MX 1.25 |
+| 工作温度 | $0\,^\circ\mathrm{C}$ 至 $60\,^\circ\mathrm{C}$ |
+| 误差（$25\,^\circ\mathrm{C}$） | $\pm 0.001\,\mathrm{mm}$ |
+| 误差（$60\,^\circ\mathrm{C}$） | $\pm 0.002\,\mathrm{mm}$ |
 
 </div>
+
+<DocCardList />

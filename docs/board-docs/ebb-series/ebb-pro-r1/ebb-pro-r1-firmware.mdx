@@ -13,11 +13,21 @@ import { ConfigFileCard } from "@neko_vecter/component-cards";
 
 ## 写入 Klipper 固件
 
-写入 Klipper 固件参考 [EBB 系列固件 (STM32H723)](../ebb-firmware-h723.mdx)
+按 [STM32H723 固件教程](../ebb-firmware-h723.mdx) 编译并写入 Klipper。
 
 ## 配置文件参考
+
+:::warning
+
+示例中的 `min_extrude_temp: 0` 允许冷挤出。不要直接套用示例的温度限制。请保留本机的冷挤出保护，按热端和温度传感器规格核对 `min_temp` 和 `max_temp`。
+
+:::
+
+将 `[mcu ebbpro]` 中的 `canbus_uuid` 替换为工具板的实际 UUID。示例使用 LGX Lite 挤出机和接入 MAX31865 的 PT1000。按实际硬件合并所需配置。
 
 <ConfigFileCard
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
+
+首次加热前，核对加热引脚和温度保护设置，确认热端温度读数接近室温。若刷写时已断开加热棒，请断电后再接回。首次加热时请在现场观察温度变化。

@@ -1,52 +1,63 @@
 ---
 sidebar_position: 10
+description: Build STM32H723 firmware for EBB PRO R1 and flash it over USB or update it with Katapult
 ---
 
 # EBB Series Firmware (STM32H723)
 
-EBB with `STM32H723` MCU
+## Build Klipper Firmware
 
-## Build Firmware
+:::warning
 
-Connect to the Klipper Host via SSH. Then use the following command to navigate to the Klipper directory. Use `make menuconfig` to configure the firmware.
+Flashing firmware built with `No bootloader` directly via DFU overwrites Katapult. To keep Katapult, check the application offset used when it was installed, then build the firmware and update it over CAN.
 
-``` shell
+:::
+
+Connect to the host over SSH and run the following commands.
+
+```bash
 cd ~/klipper
-make menuconfig 
+make clean
+make menuconfig
 ```
 
-Then, build the `EBB` firmware using the `STM32H723` as the `MCU` according to the following options
+Select `Enable extra low-level configuration options` and use the following settings for EBB PRO R1.
+
+| Option | Setting |
+| --- | --- |
+| Micro-controller Architecture | STMicroelectronics STM32 |
+| Processor model | STM32H723 |
+| Bootloader offset | Select `No bootloader` for direct DFU flashing. To keep Katapult, match its installed offset. The official example uses `128KiB bootloader` |
+| Clock Reference | 25 MHz crystal |
+| Communication interface | CAN bus (on PD0/PD1) |
+| CAN bus speed | Use `1000000` for a new bus. On an existing bus, match the speed of all other nodes |
+
+The screenshot shows the build settings for direct DFU flashing.
 
 <ImageView
     src={require('@site/docs/board-docs/ebb-series/img/ebb-h723-make-can.webp').default}
     alt="EBB with H723 build config"
+    width="85%"
 />
 
-When finished configuring, use `q` to exit. Use `y` to save the compilation options.
-
-Then use the `make` command to start compiling the Klipper firmware
-
-``` shell
-make
-```
+Press `Q` to exit and `Y` to save, then run `make`.
 
 ## Flash Firmware
 
-:::info[Power Architecture Limitations]
+EBB PRO R1 requires an external 24 V supply. USB power alone is insufficient. Choose one of the following methods.
 
-When using the `EBB PRO R1`, it must be properly connected to a `24V` power source for power.
+### Keep Katapult
 
-:::
+Follow the Klipper update steps in [Update Firmware over CAN](./ebb-can.mdx#katapult). Skip the initial installation instructions and the direct DFU procedure below.
 
-Once the Klipper firmware has finished compiling, connect it to the Klipper Host using a USB Type-C cable.
+### Flash Directly over USB
 
-Then press and hold the `boot` button on the `EBB`. Press the `reset` button once, then release the `boot` button to enter `DFU` mode.
+1. Confirm that you selected `No bootloader` when building the firmware. Turn off the heaters, power down the printer and disconnect the heater cartridge. Connect the board to the host with a USB Type-C data cable, then turn on the 24 V supply.
+2. Hold BOOT, press and release RESET, then release BOOT. Run `lsusb` and confirm that only the target board appears as `0483:df11`.
+3. Run the following command in the Klipper directory.
 
-Then use the `lsusb` command to verify whether the `EBB` is in `DFU` mode.
-
-Once confirmed that the EBB is in DFU mode, you can use the following command to flash the firmware.
-
-``` shell
+```bash
 make flash FLASH_DEVICE=0483:df11
 ```
 
+After flashing, power off, disconnect USB, connect the CAN bus and restore the 24 V supply. Follow the [CAN bus instructions](./ebb-can.mdx#uuid) to find the toolboard UUID. If you use the official EBB PRO R1 configuration, enter the UUID in `[mcu ebbpro]`. Do not add a separate `[mcu EBBCan]` section.

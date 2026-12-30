@@ -1,22 +1,15 @@
 ---
 sidebar_position: 2
-description: Microprobe 硬件
+description: MicroProbe 硬件
 ---
 
-# Microprobe 硬件
+# MicroProbe 硬件
 
-{/* import lib start */}
-
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-{/* import lib end */}
-
-## 3D 模型
+## 模型与安装支架
 
 :::info[STEP 模型]
 
-Microprobe STEP 模型 [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
+MicroProbe STEP 模型 [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
 
 :::
 
@@ -33,5 +26,7 @@ Terminator 工具头 [Microprobe Bracket for Terminator](https://github.com/bigt
 :::
 
 ## 硬件连接
+
+下图以 SKR 3 为例。断电后，将控制线接到 SERVOS（`PE5`），检测线接到 Z-STOP（`PC0`）。按图核对 5 V 和 GND 的位置。MicroProbe V2 需要较强的上拉，建议使用带外部上拉电阻的 Z-STOP 接口。
 
 <ImageView src={require('./img/microprobe-connect.png').default} width="50%"/>

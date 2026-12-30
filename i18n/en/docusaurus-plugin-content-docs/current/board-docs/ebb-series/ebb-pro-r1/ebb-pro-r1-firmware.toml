@@ -67,13 +67,13 @@ translate = '''
 '''
 
 [[block]]
-key = "b31067a9fbf85f98"
+key = "aedad173b531a73b"
 type = "paragraph"
 origin = '''
-写入 Klipper 固件参考 [EBB 系列固件 (STM32H723)](../ebb-firmware-h723.mdx)
+按 [STM32H723 固件教程](../ebb-firmware-h723.mdx) 编译并写入 Klipper。
 '''
 translate = '''
-Flash Klipper Firmware reference [EBB Series Firmware (STM32H723)](../ebb-firmware-h723.mdx)
+Follow the [STM32H723 firmware guide](../ebb-firmware-h723.mdx) to build and flash Klipper.
 '''
 
 [[block]]
@@ -84,6 +84,45 @@ origin = '''
 '''
 translate = '''
 ## Configuration File Reference
+'''
+
+[[block]]
+key = "08560103bba21474"
+type = "admonition"
+composite = true
+origin = '''
+:::warning
+
+{{08560103bba21474-6c2081643a0b59cd}}
+
+:::
+'''
+translate = '''
+:::warning
+
+{{08560103bba21474-6c2081643a0b59cd}}
+
+:::
+'''
+
+[[block]]
+key = "08560103bba21474-6c2081643a0b59cd"
+type = "paragraph"
+origin = '''
+示例中的 `min_extrude_temp: 0` 允许冷挤出。不要直接套用示例的温度限制。请保留本机的冷挤出保护，按热端和温度传感器规格核对 `min_temp` 和 `max_temp`。
+'''
+translate = '''
+The example sets `min_extrude_temp: 0`, which allows cold extrusion. Do not copy the example temperature limits directly. Keep cold extrusion protection enabled and check `min_temp` and `max_temp` against the specifications of your hotend and temperature sensor.
+'''
+
+[[block]]
+key = "6430f0e1e7d17d55"
+type = "paragraph"
+origin = '''
+将 `[mcu ebbpro]` 中的 `canbus_uuid` 替换为工具板的实际 UUID。示例使用 LGX Lite 挤出机和接入 MAX31865 的 PT1000。按实际硬件合并所需配置。
+'''
+translate = '''
+Replace `canbus_uuid` in `[mcu ebbpro]` with the actual toolboard UUID. The example uses an LGX Lite extruder and a PT1000 connected to the MAX31865. Merge only the settings that match your hardware.
 '''
 
 [[block]]
@@ -100,4 +139,14 @@ translate = '''
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
+'''
+
+[[block]]
+key = "63eb28f6c6601d13"
+type = "paragraph"
+origin = '''
+首次加热前，核对加热引脚和温度保护设置，确认热端温度读数接近室温。若刷写时已断开加热棒，请断电后再接回。首次加热时请在现场观察温度变化。
+'''
+translate = '''
+Before heating, check the heater pin and temperature limits and confirm that the hotend reads close to room temperature. If you disconnected the heater cartridge for flashing, power off before reconnecting it. Monitor the temperature in person during the first heat-up.
 '''
