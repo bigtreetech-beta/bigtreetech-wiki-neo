@@ -1,0 +1,2964 @@
+[metadata]
+
+[[block]]
+key = "1cd3292aae90395f"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 3
+description: Panda Bamboo Feeder 固件配置
+---
+'''
+translate = '''
+---
+sidebar_position: 3
+description: Panda Bamboo Feeder Firmware
+---
+'''
+
+[[block]]
+key = "7bcdb8ea006d66f3"
+type = "heading"
+origin = '''
+# Panda Bamboo Feeder 软件设置
+'''
+translate = '''
+# Panda Bamboo Feeder Firmware Config
+'''
+
+[[block]]
+key = "ba806baa0644738f"
+type = "heading"
+origin = '''
+## 首次使用
+'''
+translate = '''
+## Initial Setup
+'''
+
+[[block]]
+key = "4210598ce7416978"
+type = "admonition"
+composite = true
+origin = '''
+:::info[注意]
+
+{{4210598ce7416978-35221a178ac478dd}}
+
+:::
+'''
+translate = '''
+:::info[Note]
+
+{{4210598ce7416978-35221a178ac478dd}}
+
+:::
+'''
+
+[[block]]
+key = "4210598ce7416978-35221a178ac478dd"
+type = "paragraph"
+origin = '''
+从机或者主机模式下，只需要给主机绑定打印机，在绑定之前需要先给主机配网并且绑定打印机
+'''
+translate = '''
+In Follower or Leader mode, you only need to bind the printer to the Leader unit. Before binding, ensure the Leader has completed its network setup.
+'''
+
+[[block]]
+key = "13d7c9bbaa952a61"
+type = "heading"
+origin = '''
+### 配网
+'''
+translate = '''
+### Network Configuration
+'''
+
+[[block]]
+key = "1711218599b1b4dc"
+type = "list"
+composite = true
+origin = '''
+{{1711218599b1b4dc-ae0f5ebce2d063c7}}
+
+{{1711218599b1b4dc-1792740b9991cbd8}}
+
+{{1711218599b1b4dc-ff06f476229ae930}}
+
+{{1711218599b1b4dc-cfb3d0d268f5d47e}}
+
+{{1711218599b1b4dc-7d8af515914ff8d3}}
+'''
+translate = '''
+{{1711218599b1b4dc-ae0f5ebce2d063c7}}
+
+{{1711218599b1b4dc-1792740b9991cbd8}}
+
+{{1711218599b1b4dc-ff06f476229ae930}}
+
+{{1711218599b1b4dc-cfb3d0d268f5d47e}}
+
+{{1711218599b1b4dc-7d8af515914ff8d3}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-ae0f5ebce2d063c7"
+type = "listItem"
+composite = true
+origin = '''
+- {{1711218599b1b4dc-ae0f5ebce2d063c7-e3b652fbb8de1d45}}
+
+    {{1711218599b1b4dc-ae0f5ebce2d063c7-3f7e3d9cb2c4e872}}
+'''
+translate = '''
+- {{1711218599b1b4dc-ae0f5ebce2d063c7-e3b652fbb8de1d45}}
+
+    {{1711218599b1b4dc-ae0f5ebce2d063c7-3f7e3d9cb2c4e872}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-ae0f5ebce2d063c7-e3b652fbb8de1d45"
+type = "paragraph"
+origin = '''
+没有配置网络时，显示屏会显示热点名称"XXXXXXXXXXXXPanda_Bamboo_Feeder"
+'''
+translate = '''
+When the network is not configured, the screen will display the Hotspot name "XXXXXXXXXXXXPanda_Bamboo_Feeder"
+'''
+
+[[block]]
+key = "1711218599b1b4dc-ae0f5ebce2d063c7-3f7e3d9cb2c4e872"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ap-name.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/ap-name.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "1711218599b1b4dc-1792740b9991cbd8"
+type = "listItem"
+composite = true
+origin = '''
+- {{1711218599b1b4dc-1792740b9991cbd8-32fbfa7d42ba3db5}}
+
+    {{1711218599b1b4dc-1792740b9991cbd8-edef908da4cf65b7}}
+'''
+translate = '''
+- {{1711218599b1b4dc-1792740b9991cbd8-32fbfa7d42ba3db5}}
+
+    {{1711218599b1b4dc-1792740b9991cbd8-edef908da4cf65b7}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-1792740b9991cbd8-32fbfa7d42ba3db5"
+type = "paragraph"
+origin = '''
+使用手机或者电脑连接该热点，密码默认是 `987654321`
+'''
+translate = '''
+Connect to this Hotspot using a smartphone or computer. Default password: `987654321`
+'''
+
+[[block]]
+key = "1711218599b1b4dc-1792740b9991cbd8-edef908da4cf65b7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ap-select.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/ap-select.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "1711218599b1b4dc-ff06f476229ae930"
+type = "listItem"
+composite = true
+origin = '''
+- {{1711218599b1b4dc-ff06f476229ae930-f76565ea7442078a}}
+'''
+translate = '''
+- {{1711218599b1b4dc-ff06f476229ae930-f76565ea7442078a}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-ff06f476229ae930-f76565ea7442078a"
+type = "paragraph"
+origin = '''
+连接热点后如果没有自动跳转到WEB UI，需要在浏览器手动输入: `http://192.168.254.1/`
+'''
+translate = '''
+If the Web UI does not open automatically after connecting, manually enter `http://192.168.254.1/` in your browser.
+'''
+
+[[block]]
+key = "1711218599b1b4dc-cfb3d0d268f5d47e"
+type = "listItem"
+composite = true
+origin = '''
+- {{1711218599b1b4dc-cfb3d0d268f5d47e-b90a8ac9c488ce46}}
+
+    {{1711218599b1b4dc-cfb3d0d268f5d47e-76690c8f5bf7d19d}}
+'''
+translate = '''
+- {{1711218599b1b4dc-cfb3d0d268f5d47e-b90a8ac9c488ce46}}
+
+    {{1711218599b1b4dc-cfb3d0d268f5d47e-76690c8f5bf7d19d}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-cfb3d0d268f5d47e-b90a8ac9c488ce46"
+type = "paragraph"
+origin = '''
+选择语言
+'''
+translate = '''
+Select Language.
+'''
+
+[[block]]
+key = "1711218599b1b4dc-cfb3d0d268f5d47e-76690c8f5bf7d19d"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/select-lang.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/select-lang.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "1711218599b1b4dc-7d8af515914ff8d3"
+type = "listItem"
+composite = true
+origin = '''
+- {{1711218599b1b4dc-7d8af515914ff8d3-c951ee74cb18923d}}
+
+    {{1711218599b1b4dc-7d8af515914ff8d3-2abd514aaa8bd8cc}}
+'''
+translate = '''
+- {{1711218599b1b4dc-7d8af515914ff8d3-c951ee74cb18923d}}
+
+    {{1711218599b1b4dc-7d8af515914ff8d3-2abd514aaa8bd8cc}}
+'''
+
+[[block]]
+key = "1711218599b1b4dc-7d8af515914ff8d3-c951ee74cb18923d"
+type = "paragraph"
+origin = '''
+扫描WiFi后，选择需要连接的WiFi名称，输入wifi密码后点击连接
+'''
+translate = '''
+After scanning for WiFi, select the desired network, enter the WiFi password, and tap Connect.
+'''
+
+[[block]]
+key = "1711218599b1b4dc-7d8af515914ff8d3-2abd514aaa8bd8cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ap-connect.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/ap-connect.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "75b435630fcacc44"
+type = "heading"
+origin = '''
+### 绑定打印机
+'''
+translate = '''
+### Binding the Printer
+'''
+
+[[block]]
+key = "3142ddaef1a50915"
+type = "list"
+composite = true
+origin = '''
+{{3142ddaef1a50915-e3611ef1a99f5182}}
+
+{{3142ddaef1a50915-53e239df9d18b0d8}}
+'''
+translate = '''
+{{3142ddaef1a50915-e3611ef1a99f5182}}
+
+{{3142ddaef1a50915-53e239df9d18b0d8}}
+'''
+
+[[block]]
+key = "3142ddaef1a50915-e3611ef1a99f5182"
+type = "listItem"
+composite = true
+origin = '''
+- {{3142ddaef1a50915-e3611ef1a99f5182-3698ee7df97b249d}}
+
+    {{3142ddaef1a50915-e3611ef1a99f5182-b8e372034604e252}}
+'''
+translate = '''
+- {{3142ddaef1a50915-e3611ef1a99f5182-3698ee7df97b249d}}
+
+    {{3142ddaef1a50915-e3611ef1a99f5182-b8e372034604e252}}
+'''
+
+[[block]]
+key = "3142ddaef1a50915-e3611ef1a99f5182-3698ee7df97b249d"
+type = "paragraph"
+origin = '''
+点击扫描打印机,输入访问码后点击连接
+'''
+translate = '''
+Tap Scan, enter the Access Code, and tap Bind.
+'''
+
+[[block]]
+key = "3142ddaef1a50915-e3611ef1a99f5182-b8e372034604e252"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/bind-printer.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/bind-printer.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "3142ddaef1a50915-53e239df9d18b0d8"
+type = "listItem"
+composite = true
+origin = '''
+- {{3142ddaef1a50915-53e239df9d18b0d8-b7d219a23edce8b6}}
+
+    {{3142ddaef1a50915-53e239df9d18b0d8-2d351538df33ffb5}}
+'''
+translate = '''
+- {{3142ddaef1a50915-53e239df9d18b0d8-b7d219a23edce8b6}}
+
+    {{3142ddaef1a50915-53e239df9d18b0d8-2d351538df33ffb5}}
+'''
+
+[[block]]
+key = "3142ddaef1a50915-53e239df9d18b0d8-b7d219a23edce8b6"
+type = "paragraph"
+origin = '''
+绑定成功后，显示屏会显示打印机名称
+'''
+translate = '''
+Once bound successfully, the printer name will appear on the display.
+'''
+
+[[block]]
+key = "3142ddaef1a50915-53e239df9d18b0d8-2d351538df33ffb5"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/printer-name.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/printer-name.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "c3410b9468a4b901"
+type = "heading"
+origin = '''
+## 工作模式
+'''
+translate = '''
+## Operation Modes
+'''
+
+[[block]]
+key = "56f7b9017f57030f"
+type = "paragraph"
+origin = '''
+长按退料键进入选择模式界面，使用退料键切换选项，使用进料键确认
+'''
+translate = '''
+Long-press the Retract button to enter the mode selection interface. Use the Retract button to toggle options and the Load button to confirm.
+'''
+
+[[block]]
+key = "931219ee5c7e6e02"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/select-mode.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/select-mode.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "e9e3f4629ae16793"
+type = "heading"
+origin = '''
+### 独立模式
+'''
+translate = '''
+### Independent Mode
+'''
+
+[[block]]
+key = "5575af43f7bbcd7a"
+type = "paragraph"
+origin = '''
+在此模式下，使用1台喂竹器与外挂料盘搭配使用。
+'''
+translate = '''
+In this mode, a single Panda Bamboo Feeder is used with an additional spool connected through the "Ext" labeled inlet on the filament hub.
+'''
+
+[[block]]
+key = "c231233244d1a379"
+type = "heading"
+origin = '''
+### 联动模式
+'''
+translate = '''
+### Follower/Leader Mode
+'''
+
+[[block]]
+key = "0f0bcc6aefcec0ff"
+type = "heading"
+origin = '''
+#### 从机
+'''
+translate = '''
+#### Follower
+'''
+
+[[block]]
+key = "272517e2a39b9821"
+type = "paragraph"
+origin = '''
+在此模式下，与1台主机模式的喂竹器使用，由主机绑定打印机
+'''
+translate = '''
+In this mode, the unit works with a unit set to "Leader" mode. The Leader unit manages the printer binding.
+'''
+
+[[block]]
+key = "5117b7f8af1c071d"
+type = "heading"
+origin = '''
+#### 主机
+'''
+translate = '''
+#### Leader
+'''
+
+[[block]]
+key = "9489ca17634f5944"
+type = "paragraph"
+origin = '''
+在此模式下，与1台或者2台从机模式的喂竹器绑定使用，主机绑定打印机
+'''
+translate = '''
+In this mode, the unit works in conjunction with one or two Follower units. The Leader unit is responsible for binding with the printer.
+'''
+
+[[block]]
+key = "fd834e1b22661506"
+type = "heading"
+origin = '''
+## 主从机绑定
+'''
+translate = '''
+## Leader Follower Binding
+'''
+
+[[block]]
+key = "3a3d9f9ecfed5547"
+type = "heading"
+origin = '''
+### 如何绑定主机
+'''
+translate = '''
+### How to Bind to a Leader
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923"
+type = "list"
+composite = true
+origin = '''
+{{3c7f9b2d31fe5923-f3ab335ad18f282c}}
+
+{{3c7f9b2d31fe5923-c509efb31e07f467}}
+
+{{3c7f9b2d31fe5923-f5361f28f8691b76}}
+'''
+translate = '''
+{{3c7f9b2d31fe5923-f3ab335ad18f282c}}
+
+{{3c7f9b2d31fe5923-c509efb31e07f467}}
+
+{{3c7f9b2d31fe5923-f5361f28f8691b76}}
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-f3ab335ad18f282c"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c7f9b2d31fe5923-f3ab335ad18f282c-74e62059cb08fe2e}}
+'''
+translate = '''
+- {{3c7f9b2d31fe5923-f3ab335ad18f282c-74e62059cb08fe2e}}
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-f3ab335ad18f282c-74e62059cb08fe2e"
+type = "paragraph"
+origin = '''
+使用至少2台喂竹器，将一台设置为主机，另一台为从机
+'''
+translate = '''
+Using at least two Panda Bamboo Feeders, set one as Leader and the other as Follower.
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-c509efb31e07f467"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c7f9b2d31fe5923-c509efb31e07f467-32933220bcfdda8b}}
+
+    {{3c7f9b2d31fe5923-c509efb31e07f467-4aac11ccae05f089}}
+'''
+translate = '''
+- {{3c7f9b2d31fe5923-c509efb31e07f467-32933220bcfdda8b}}
+
+    {{3c7f9b2d31fe5923-c509efb31e07f467-4aac11ccae05f089}}
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-c509efb31e07f467-32933220bcfdda8b"
+type = "paragraph"
+origin = '''
+从机长按进料键进入绑定状态
+'''
+translate = '''
+On the Follower unit, long-press the Load button to enter Binding state.
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-c509efb31e07f467-4aac11ccae05f089"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/follower-binding.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/follower-binding.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-f5361f28f8691b76"
+type = "listItem"
+composite = true
+origin = '''
+- {{3c7f9b2d31fe5923-f5361f28f8691b76-64c096e96213b196}}
+
+    {{3c7f9b2d31fe5923-f5361f28f8691b76-b1b1a247284957ba}}
+'''
+translate = '''
+- {{3c7f9b2d31fe5923-f5361f28f8691b76-64c096e96213b196}}
+
+    {{3c7f9b2d31fe5923-f5361f28f8691b76-b1b1a247284957ba}}
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-f5361f28f8691b76-64c096e96213b196"
+type = "paragraph"
+origin = '''
+主机端收到绑定请求后，按下确认
+'''
+translate = '''
+When the Leader unit receives the binding request, press Yes.
+'''
+
+[[block]]
+key = "3c7f9b2d31fe5923-f5361f28f8691b76-b1b1a247284957ba"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/leader-bind-remind.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/leader-bind-remind.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "ffba42251e28bfe6"
+type = "heading"
+origin = '''
+### 解除绑定
+'''
+translate = '''
+### Unbinding
+'''
+
+[[block]]
+key = "5117b7f8af1c071d"
+type = "heading"
+origin = '''
+#### 主机
+'''
+translate = '''
+#### Leader
+'''
+
+[[block]]
+key = "5cb687b22ef6930d"
+type = "list"
+composite = true
+origin = '''
+{{5cb687b22ef6930d-e45a56a8c27dea1d}}
+
+{{5cb687b22ef6930d-1a956f6b43740a05}}
+'''
+translate = '''
+{{5cb687b22ef6930d-e45a56a8c27dea1d}}
+
+{{5cb687b22ef6930d-1a956f6b43740a05}}
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-e45a56a8c27dea1d"
+type = "listItem"
+composite = true
+origin = '''
+- {{5cb687b22ef6930d-e45a56a8c27dea1d-b3ca34d38c942176}}
+
+    {{5cb687b22ef6930d-e45a56a8c27dea1d-1aa8a0c38fb6d3a9}}
+'''
+translate = '''
+- {{5cb687b22ef6930d-e45a56a8c27dea1d-b3ca34d38c942176}}
+
+    {{5cb687b22ef6930d-e45a56a8c27dea1d-1aa8a0c38fb6d3a9}}
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-e45a56a8c27dea1d-b3ca34d38c942176"
+type = "paragraph"
+origin = '''
+长按进料键后进入解绑界面，选择需要解除绑定的从机
+'''
+translate = '''
+Long-press the Load button to enter the unbinding interface, then select the Follower you wish to unbind.
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-e45a56a8c27dea1d-1aa8a0c38fb6d3a9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/unbind-follower-step1.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/unbind-follower-step1.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-1a956f6b43740a05"
+type = "listItem"
+composite = true
+origin = '''
+- {{5cb687b22ef6930d-1a956f6b43740a05-6aca679856126fa5}}
+
+    {{5cb687b22ef6930d-1a956f6b43740a05-68d28ca3188ca92f}}
+'''
+translate = '''
+- {{5cb687b22ef6930d-1a956f6b43740a05-6aca679856126fa5}}
+
+    {{5cb687b22ef6930d-1a956f6b43740a05-68d28ca3188ca92f}}
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-1a956f6b43740a05-6aca679856126fa5"
+type = "paragraph"
+origin = '''
+确认解除绑定
+'''
+translate = '''
+Confirm unbinding.
+'''
+
+[[block]]
+key = "5cb687b22ef6930d-1a956f6b43740a05-68d28ca3188ca92f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/unbind-follower-step2.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/unbind-follower-step2.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "0f0bcc6aefcec0ff"
+type = "heading"
+origin = '''
+#### 从机
+'''
+translate = '''
+#### Follower
+'''
+
+[[block]]
+key = "0f71d33ef000a200"
+type = "list"
+composite = true
+origin = '''
+{{0f71d33ef000a200-0f71d33ef000a200}}
+'''
+translate = '''
+{{0f71d33ef000a200-0f71d33ef000a200}}
+'''
+
+[[block]]
+key = "0f71d33ef000a200-0f71d33ef000a200"
+type = "listItem"
+composite = true
+origin = '''
+- {{0f71d33ef000a200-0f71d33ef000a200-2f9a613aa6fddb04}}
+
+    {{0f71d33ef000a200-0f71d33ef000a200-30ecaeef47d9422a}}
+'''
+translate = '''
+- {{0f71d33ef000a200-0f71d33ef000a200-2f9a613aa6fddb04}}
+
+    {{0f71d33ef000a200-0f71d33ef000a200-30ecaeef47d9422a}}
+'''
+
+[[block]]
+key = "0f71d33ef000a200-0f71d33ef000a200-2f9a613aa6fddb04"
+type = "paragraph"
+origin = '''
+长按进料键后进入解绑界面，确认解除绑定
+'''
+translate = '''
+Long-press the Load button to enter the unbinding interface and confirm unbinding.
+'''
+
+[[block]]
+key = "0f71d33ef000a200-0f71d33ef000a200-30ecaeef47d9422a"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/unbind-leader.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/unbind-leader.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "998f2a1d897d7ceb"
+type = "heading"
+origin = '''
+## 恢复出厂设置
+'''
+translate = '''
+## Factory Reset
+'''
+
+[[block]]
+key = "9531ac5a2d0de836"
+type = "list"
+composite = true
+origin = '''
+{{9531ac5a2d0de836-9531ac5a2d0de836}}
+'''
+translate = '''
+{{9531ac5a2d0de836-9531ac5a2d0de836}}
+'''
+
+[[block]]
+key = "9531ac5a2d0de836-9531ac5a2d0de836"
+type = "listItem"
+composite = true
+origin = '''
+- {{9531ac5a2d0de836-9531ac5a2d0de836-65702a439a52f2be}}
+
+    {{9531ac5a2d0de836-9531ac5a2d0de836-435524535fd9fa3f}}
+'''
+translate = '''
+- {{9531ac5a2d0de836-9531ac5a2d0de836-65702a439a52f2be}}
+
+    {{9531ac5a2d0de836-9531ac5a2d0de836-435524535fd9fa3f}}
+'''
+
+[[block]]
+key = "9531ac5a2d0de836-9531ac5a2d0de836-65702a439a52f2be"
+type = "paragraph"
+origin = '''
+长按退料键8秒左右恢复出厂设置
+'''
+translate = '''
+Long-press the Retract button for approximately 8 seconds to perform a factory reset.
+'''
+
+[[block]]
+key = "9531ac5a2d0de836-9531ac5a2d0de836-435524535fd9fa3f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/factory.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/factory.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "9ccbc4a2e62681d9"
+type = "heading"
+origin = '''
+## 状态显示
+'''
+translate = '''
+## Status Display
+'''
+
+[[block]]
+key = "c513b6576643dd99"
+type = "heading"
+origin = '''
+### 传感器状态
+'''
+translate = '''
+### Sensor Status
+'''
+
+[[block]]
+key = "1773db7a52893206"
+type = "paragraph"
+origin = '''
+显示屏的右侧有几个圆圈用于指示各个传感器的触发状态
+'''
+translate = '''
+The display features on-screen status circles on the right side that indicate the trigger status of each sensor.
+'''
+
+[[block]]
+key = "d802b6779977343e"
+type = "list"
+composite = true
+origin = '''
+{{d802b6779977343e-ff4a26b10eb20dd7}}
+
+{{d802b6779977343e-1405b5f84b74c5f3}}
+
+{{d802b6779977343e-edbaee3e453df90a}}
+
+{{d802b6779977343e-d8d311b25a744e7b}}
+
+{{d802b6779977343e-b50f36346a8e49a7}}
+'''
+translate = '''
+{{d802b6779977343e-ff4a26b10eb20dd7}}
+
+{{d802b6779977343e-1405b5f84b74c5f3}}
+
+{{d802b6779977343e-edbaee3e453df90a}}
+
+{{d802b6779977343e-d8d311b25a744e7b}}
+
+{{d802b6779977343e-b50f36346a8e49a7}}
+'''
+
+[[block]]
+key = "d802b6779977343e-ff4a26b10eb20dd7"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-ff4a26b10eb20dd7-7e33d836538af01a}}
+
+    {{d802b6779977343e-ff4a26b10eb20dd7-85634510b398732f}}
+'''
+translate = '''
+- {{d802b6779977343e-ff4a26b10eb20dd7-7e33d836538af01a}}
+
+    {{d802b6779977343e-ff4a26b10eb20dd7-85634510b398732f}}
+'''
+
+[[block]]
+key = "d802b6779977343e-ff4a26b10eb20dd7-7e33d836538af01a"
+type = "paragraph"
+origin = '''
+5通耗材传感器
+'''
+translate = '''
+Filament Hub Sensor
+'''
+
+[[block]]
+key = "d802b6779977343e-ff4a26b10eb20dd7-85634510b398732f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor-5way.webp').default} width="70"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/sensor-5way.webp').default} width="70"/>
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-1405b5f84b74c5f3-f0cfe000b41e26e1}}
+
+    {{d802b6779977343e-1405b5f84b74c5f3-b347cd4d1f6a0f42}}
+
+    {{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085}}
+'''
+translate = '''
+- {{d802b6779977343e-1405b5f84b74c5f3-f0cfe000b41e26e1}}
+
+    {{d802b6779977343e-1405b5f84b74c5f3-b347cd4d1f6a0f42}}
+
+    {{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085}}
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3-f0cfe000b41e26e1"
+type = "paragraph"
+origin = '''
+出口2
+'''
+translate = '''
+Outlet 2
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3-b347cd4d1f6a0f42"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor-out2.webp').default} width="70"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/sensor-out2.webp').default} width="70"/>
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3-fdec306750232085"
+type = "list"
+composite = true
+origin = '''
+{{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085}}
+'''
+translate = '''
+{{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085}}
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085-139e36155d7b3437}}
+'''
+translate = '''
+- {{d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085-139e36155d7b3437}}
+'''
+
+[[block]]
+key = "d802b6779977343e-1405b5f84b74c5f3-fdec306750232085-fdec306750232085-139e36155d7b3437"
+type = "paragraph"
+origin = '''
+当缓存满时，此传感器被触发
+'''
+translate = '''
+Triggered when the buffer is full.
+'''
+
+[[block]]
+key = "d802b6779977343e-edbaee3e453df90a"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-edbaee3e453df90a-bea59e30475071a4}}
+
+    {{d802b6779977343e-edbaee3e453df90a-7a13e733d41f0906}}
+'''
+translate = '''
+- {{d802b6779977343e-edbaee3e453df90a-bea59e30475071a4}}
+
+    {{d802b6779977343e-edbaee3e453df90a-7a13e733d41f0906}}
+'''
+
+[[block]]
+key = "d802b6779977343e-edbaee3e453df90a-bea59e30475071a4"
+type = "paragraph"
+origin = '''
+出口1
+'''
+translate = '''
+Outlet 1
+'''
+
+[[block]]
+key = "d802b6779977343e-edbaee3e453df90a-7a13e733d41f0906"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor-out1.webp').default} width="70"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/sensor-out1.webp').default} width="70"/>
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-d8d311b25a744e7b-bc37b2f861ba6e5a}}
+
+    {{d802b6779977343e-d8d311b25a744e7b-8dd969969834934b}}
+
+    {{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc}}
+'''
+translate = '''
+- {{d802b6779977343e-d8d311b25a744e7b-bc37b2f861ba6e5a}}
+
+    {{d802b6779977343e-d8d311b25a744e7b-8dd969969834934b}}
+
+    {{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc}}
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b-bc37b2f861ba6e5a"
+type = "paragraph"
+origin = '''
+入口2
+'''
+translate = '''
+Inlet 2
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b-8dd969969834934b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor-in2.webp').default} width="70"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/sensor-in2.webp').default} width="70"/>
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc"
+type = "list"
+composite = true
+origin = '''
+{{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc}}
+'''
+translate = '''
+{{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc}}
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc-ec7384546241352a}}
+'''
+translate = '''
+- {{d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc-ec7384546241352a}}
+'''
+
+[[block]]
+key = "d802b6779977343e-d8d311b25a744e7b-03042ab59bc62bdc-03042ab59bc62bdc-ec7384546241352a"
+type = "paragraph"
+origin = '''
+处于waiting状态下，走到此传感器触发后停
+'''
+translate = '''
+In "Waiting" status, feeding stops when this sensor is triggered.
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-b50f36346a8e49a7-db3b9c54189e5440}}
+
+    {{d802b6779977343e-b50f36346a8e49a7-294612a1bb41f690}}
+
+    {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2}}
+'''
+translate = '''
+- {{d802b6779977343e-b50f36346a8e49a7-db3b9c54189e5440}}
+
+    {{d802b6779977343e-b50f36346a8e49a7-294612a1bb41f690}}
+
+    {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2}}
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-db3b9c54189e5440"
+type = "paragraph"
+origin = '''
+入口1
+'''
+translate = '''
+Inlet 1
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-294612a1bb41f690"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/sensor-in1.webp').default} width="70"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/sensor-in1.webp').default} width="70"/>
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2"
+type = "list"
+composite = true
+origin = '''
+{{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8}}
+
+{{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59}}
+'''
+translate = '''
+{{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8}}
+
+{{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59}}
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8-ca57455c24c07e9a}}
+'''
+translate = '''
+- {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8-ca57455c24c07e9a}}
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-396db4a2394a98a8-ca57455c24c07e9a"
+type = "paragraph"
+origin = '''
+此传感器由触发变为不触发时，进入断料状态
+'''
+translate = '''
+When this sensor changes from triggered to untriggered, the system enters "Filament Runout" status.
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59"
+type = "listItem"
+composite = true
+origin = '''
+- {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59-0f859a5fbdf307a7}}
+'''
+translate = '''
+- {{d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59-0f859a5fbdf307a7}}
+'''
+
+[[block]]
+key = "d802b6779977343e-b50f36346a8e49a7-3b2bf4f0589ccfb2-30a89b985e207f59-0f859a5fbdf307a7"
+type = "paragraph"
+origin = '''
+此传感器由不触发变为触发时，进入等待或者进料状态
+'''
+translate = '''
+When it changes from untriggered to triggered, the system enters "Waiting" or "Loading" status.
+'''
+
+[[block]]
+key = "7110ec3d09bb64ce"
+type = "heading"
+origin = '''
+### 运行状态或告警信息
+'''
+translate = '''
+### Operation Status or Alerts
+'''
+
+[[block]]
+key = "cdf900701af31dcf"
+type = "paragraph"
+origin = '''
+显示当前的运行状态(如进料,退料,等待,断料等)，和告警信息
+'''
+translate = '''
+Displays current operation status such as Loading, Unloading, Waiting, Filament Runout, etc., as well as alert messages when applicable.
+'''
+
+[[block]]
+key = "a85f7dbf5b27e6e1"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/running-status.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/running-status.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "092d4d6a7cebeb54"
+type = "heading"
+origin = '''
+### 工作状态或模式
+'''
+translate = '''
+### Working Status or Mode
+'''
+
+[[block]]
+key = "801ee6dfefd66066"
+type = "paragraph"
+origin = '''
+显示当前工作设备的状态或者工作模式
+'''
+translate = '''
+Displays the current device status or active work mode.
+'''
+
+[[block]]
+key = "783c92891397d62b"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/work-follower.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/work-follower.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "ec68fca2f04f7993"
+type = "heading"
+origin = '''
+## 参数配置
+'''
+translate = '''
+## Parameter Configuration
+'''
+
+[[block]]
+key = "5b204d902c2fe15d"
+type = "list"
+composite = true
+origin = '''
+{{5b204d902c2fe15d-433adee115502525}}
+
+{{5b204d902c2fe15d-0b29c9c5285b60b7}}
+
+{{5b204d902c2fe15d-3edd461a70d3be05}}
+
+{{5b204d902c2fe15d-646281be946df4b0}}
+
+{{5b204d902c2fe15d-e615a4fa19346918}}
+'''
+translate = '''
+{{5b204d902c2fe15d-433adee115502525}}
+
+{{5b204d902c2fe15d-0b29c9c5285b60b7}}
+
+{{5b204d902c2fe15d-3edd461a70d3be05}}
+
+{{5b204d902c2fe15d-646281be946df4b0}}
+
+{{5b204d902c2fe15d-e615a4fa19346918}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-433adee115502525"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b204d902c2fe15d-433adee115502525-5068f55ad7c6678a}}
+
+    {{5b204d902c2fe15d-433adee115502525-6fc760cc359c1f5e}}
+'''
+translate = '''
+- {{5b204d902c2fe15d-433adee115502525-5068f55ad7c6678a}}
+
+    {{5b204d902c2fe15d-433adee115502525-6fc760cc359c1f5e}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-433adee115502525-5068f55ad7c6678a"
+type = "paragraph"
+origin = '''
+打印机类型
+'''
+translate = '''
+Printer Type
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-433adee115502525-6fc760cc359c1f5e"
+type = "paragraph"
+origin = '''
+可以选择拓竹,klipper打印机
+'''
+translate = '''
+Select between Bambu Lab or Klipper printers.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-0b29c9c5285b60b7"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b204d902c2fe15d-0b29c9c5285b60b7-0a1997e81c7e9524}}
+
+    {{5b204d902c2fe15d-0b29c9c5285b60b7-c3425a4b4ea2c9aa}}
+'''
+translate = '''
+- {{5b204d902c2fe15d-0b29c9c5285b60b7-0a1997e81c7e9524}}
+
+    {{5b204d902c2fe15d-0b29c9c5285b60b7-c3425a4b4ea2c9aa}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-0b29c9c5285b60b7-0a1997e81c7e9524"
+type = "paragraph"
+origin = '''
+蜂鸣器开关
+'''
+translate = '''
+Buzzer Switch
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-0b29c9c5285b60b7-c3425a4b4ea2c9aa"
+type = "paragraph"
+origin = '''
+关闭后，告警时蜂鸣器不响
+'''
+translate = '''
+When disabled, the buzzer will not sound during alerts.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-3edd461a70d3be05"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b204d902c2fe15d-3edd461a70d3be05-6ae0461f40464fcf}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-525e9a9ec279b78c}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-a59dd22386503096}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-4bdbdb0669494323}}
+'''
+translate = '''
+- {{5b204d902c2fe15d-3edd461a70d3be05-6ae0461f40464fcf}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-525e9a9ec279b78c}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-a59dd22386503096}}
+
+    {{5b204d902c2fe15d-3edd461a70d3be05-4bdbdb0669494323}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-3edd461a70d3be05-6ae0461f40464fcf"
+type = "paragraph"
+origin = '''
+压力级别
+'''
+translate = '''
+Pressure Level
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-3edd461a70d3be05-525e9a9ec279b78c"
+type = "paragraph"
+origin = '''
+进料压力值决定了智能缓冲系统对耗材施加的正压。使用"自动校准"按钮自动校准适当的进料压力，如果自动校准值不足以实现可靠的耗材再填充，则手动调整到更高的压力值
+'''
+translate = '''
+The feeding pressure value determines the positive pressure applied by the Panda Bamboo Feeder to the filament. Use the "Auto-Calibration" button to automatically determine the appropriate level. If the auto-calibrated value is insufficient for reliable filament refilling, manually adjust to a higher pressure.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-3edd461a70d3be05-a59dd22386503096"
+type = "paragraph"
+origin = '''
+如打印较软耗材如TPU等，建议重新校准压力级别或手动调整降低压力级别
+'''
+translate = '''
+When printing softer materials like TPU, we recommend recalibrating the Pressure Level or manually decreasing the pressure value.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-3edd461a70d3be05-4bdbdb0669494323"
+type = "paragraph"
+origin = '''
+最低支持60ATPU耗材打印，可改善软料打印耗材卡顿断料问题，实际可使用的TPU硬度视最终耗材路径决定，耗材路径越复杂，软料打印成功率越低
+'''
+translate = '''
+The system supports TPU with a shore hardness as low as 60A, which helps mitigate jamming and breakage issues common with flexible filaments. Please note that the actual compatible hardness depends on your specific filament path; the more complex the routing, the lower the success rate for ultra-soft materials.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-646281be946df4b0"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b204d902c2fe15d-646281be946df4b0-2db533557011ec53}}
+
+    {{5b204d902c2fe15d-646281be946df4b0-1c9b989d27b5a34d}}
+'''
+translate = '''
+- {{5b204d902c2fe15d-646281be946df4b0-2db533557011ec53}}
+
+    {{5b204d902c2fe15d-646281be946df4b0-1c9b989d27b5a34d}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-646281be946df4b0-2db533557011ec53"
+type = "paragraph"
+origin = '''
+Hostname
+'''
+translate = '''
+Hostname
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-646281be946df4b0-1c9b989d27b5a34d"
+type = "paragraph"
+origin = '''
+在浏览器输入 `http://pandabamboofeeder.local` 可以打开WEB UI
+'''
+translate = '''
+Enter `http://pandabamboofeeder.local` in your browser to access the Web UI.
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-e615a4fa19346918"
+type = "listItem"
+composite = true
+origin = '''
+- {{5b204d902c2fe15d-e615a4fa19346918-11ba7fec22c7e7ce}}
+
+    {{5b204d902c2fe15d-e615a4fa19346918-e6dbfe00d9987039}}
+'''
+translate = '''
+- {{5b204d902c2fe15d-e615a4fa19346918-11ba7fec22c7e7ce}}
+
+    {{5b204d902c2fe15d-e615a4fa19346918-e6dbfe00d9987039}}
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-e615a4fa19346918-11ba7fec22c7e7ce"
+type = "paragraph"
+origin = '''
+热点名称
+'''
+translate = '''
+Hotspot Name
+'''
+
+[[block]]
+key = "5b204d902c2fe15d-e615a4fa19346918-e6dbfe00d9987039"
+type = "paragraph"
+origin = '''
+在WEB UI可以修改热点名称
+'''
+translate = '''
+The hotspot name can be modified via the Web UI.
+'''
+
+[[block]]
+key = "e03e9bf6cf898af1"
+type = "heading"
+origin = '''
+## 校准
+'''
+translate = '''
+## Calibration
+'''
+
+[[block]]
+key = "c5e7c49c8bde2bb2"
+type = "paragraph"
+origin = '''
+在耗材进料的通道内会有一定的阻力，如果阻力大于当前设置的校准级别，耗材可能会被卡住无法继续进料，在更换不同的耗材,铁氟龙管后，需要进行一次校准。
+'''
+translate = '''
+Resistance exists within the filament feeding path. If this resistance exceeds the currently set calibration level, the filament may jam. Calibration should be performed whenever switching filaments or replacing PTFE tubes.
+'''
+
+[[block]]
+key = "4d912c7dcae560c2"
+type = "admonition"
+composite = true
+origin = '''
+:::info[注意]
+
+{{4d912c7dcae560c2-147fadfbc1acbc44}}
+
+:::
+'''
+translate = '''
+:::info[Note]
+
+{{4d912c7dcae560c2-147fadfbc1acbc44}}
+
+:::
+'''
+
+[[block]]
+key = "4d912c7dcae560c2-147fadfbc1acbc44"
+type = "paragraph"
+origin = '''
+太大的压力可能会导致脆性材料在长丝路径中断裂，也可能导致柔软材料在长丝通道中弯曲，请谨慎手动设置进料压力值
+'''
+translate = '''
+Excessive pressure may cause brittle materials to break in the filament path or cause soft materials to buckle. Please exercise caution when manually setting feeding pressure values.
+'''
+
+[[block]]
+key = "5b5d4f0f9f478449"
+type = "heading"
+origin = '''
+### 校准模式
+'''
+translate = '''
+### Calibration Modes
+'''
+
+[[block]]
+key = "86467312e273d66a"
+type = "list"
+composite = true
+origin = '''
+{{86467312e273d66a-0a0d93ff753a3de9}}
+
+{{86467312e273d66a-63e6d4e5137f1533}}
+'''
+translate = '''
+{{86467312e273d66a-0a0d93ff753a3de9}}
+
+{{86467312e273d66a-63e6d4e5137f1533}}
+'''
+
+[[block]]
+key = "86467312e273d66a-0a0d93ff753a3de9"
+type = "listItem"
+composite = true
+origin = '''
+- {{86467312e273d66a-0a0d93ff753a3de9-6664a28021421efb}}
+'''
+translate = '''
+- {{86467312e273d66a-0a0d93ff753a3de9-6664a28021421efb}}
+'''
+
+[[block]]
+key = "86467312e273d66a-0a0d93ff753a3de9-6664a28021421efb"
+type = "paragraph"
+origin = '''
+快速校准: 由主机进行校准，完成校准后，压力级别都设置为同一个值
+'''
+translate = '''
+Quick Calibration: Performed by the Leader unit. Upon completion, all pressure levels are set to the same value.
+'''
+
+[[block]]
+key = "86467312e273d66a-63e6d4e5137f1533"
+type = "listItem"
+composite = true
+origin = '''
+- {{86467312e273d66a-63e6d4e5137f1533-fcc374708c6f3466}}
+'''
+translate = '''
+- {{86467312e273d66a-63e6d4e5137f1533-fcc374708c6f3466}}
+'''
+
+[[block]]
+key = "86467312e273d66a-63e6d4e5137f1533-fcc374708c6f3466"
+type = "paragraph"
+origin = '''
+全部校准: 主机和从机分开校准，完成校准后，压力级别相互独立
+'''
+translate = '''
+Calibrate All: The Leader and Follower units are calibrated separately. Upon completion, pressure levels are independent of each other.
+'''
+
+[[block]]
+key = "3d144cdc8b103d9f"
+type = "heading"
+origin = '''
+### 开始校准
+'''
+translate = '''
+### Starting Calibration
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d"
+type = "list"
+composite = true
+origin = '''
+{{9d1f1f90cad69f5d-bba2c1850042c595}}
+
+{{9d1f1f90cad69f5d-8d6ca2ef1afb07f5}}
+
+{{9d1f1f90cad69f5d-03506d5c0d308a8c}}
+'''
+translate = '''
+{{9d1f1f90cad69f5d-bba2c1850042c595}}
+
+{{9d1f1f90cad69f5d-8d6ca2ef1afb07f5}}
+
+{{9d1f1f90cad69f5d-03506d5c0d308a8c}}
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-bba2c1850042c595"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d1f1f90cad69f5d-bba2c1850042c595-369c4853538a4116}}
+'''
+translate = '''
+- {{9d1f1f90cad69f5d-bba2c1850042c595-369c4853538a4116}}
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-bba2c1850042c595-369c4853538a4116"
+type = "paragraph"
+origin = '''
+打开设置页面
+'''
+translate = '''
+Open the Settings page.
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-8d6ca2ef1afb07f5"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d1f1f90cad69f5d-8d6ca2ef1afb07f5-472edd228adadb8e}}
+
+    {{9d1f1f90cad69f5d-8d6ca2ef1afb07f5-03a85934f754a0cb}}
+'''
+translate = '''
+- {{9d1f1f90cad69f5d-8d6ca2ef1afb07f5-472edd228adadb8e}}
+
+    {{9d1f1f90cad69f5d-8d6ca2ef1afb07f5-03a85934f754a0cb}}
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-8d6ca2ef1afb07f5-472edd228adadb8e"
+type = "paragraph"
+origin = '''
+点击自动校准
+'''
+translate = '''
+Tap Auto-Calibration.
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-8d6ca2ef1afb07f5-03a85934f754a0cb"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/auto-calibration.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/auto-calibration.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-03506d5c0d308a8c"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d1f1f90cad69f5d-03506d5c0d308a8c-750ee04ef08b029f}}
+
+    {{9d1f1f90cad69f5d-03506d5c0d308a8c-1213aa9634a4ff97}}
+'''
+translate = '''
+- {{9d1f1f90cad69f5d-03506d5c0d308a8c-750ee04ef08b029f}}
+
+    {{9d1f1f90cad69f5d-03506d5c0d308a8c-1213aa9634a4ff97}}
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-03506d5c0d308a8c-750ee04ef08b029f"
+type = "paragraph"
+origin = '''
+再点击开始校准
+'''
+translate = '''
+Tap Start Calibration.
+'''
+
+[[block]]
+key = "9d1f1f90cad69f5d-03506d5c0d308a8c-1213aa9634a4ff97"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/start-calibration.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/start-calibration.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "5409cf3297a52a89"
+type = "heading"
+origin = '''
+## Klipper 配置
+'''
+translate = '''
+## Klipper Configuration
+'''
+
+[[block]]
+key = "cb472a4b0423f3df"
+type = "paragraph"
+origin = '''
+在 Klipper 打印机上，可使用 [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg) 中的宏自动进料和退料。下载文件后，先备份现有配置。
+'''
+translate = '''
+On Klipper printers, use the macros in [feeder.cfg](https://github.com/bigtreetech/Panda_Bamboo_Feeder/blob/master/klipper/feeder.cfg) to load and unload filament automatically. Download the file and back up your existing configuration.
+'''
+
+[[block]]
+key = "936fc0a8158689aa"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[使用前检查]
+
+{{936fc0a8158689aa-65d0bd340810f8b0}}
+
+:::
+'''
+translate = '''
+:::warning[Before using the macros]
+
+{{936fc0a8158689aa-65d0bd340810f8b0}}
+
+:::
+'''
+
+[[block]]
+key = "936fc0a8158689aa-65d0bd340810f8b0"
+type = "list"
+composite = true
+origin = '''
+{{936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908}}
+{{936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184}}
+'''
+translate = '''
+{{936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908}}
+{{936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184}}
+'''
+
+[[block]]
+key = "936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908"
+type = "listItem"
+composite = true
+origin = '''
+- {{936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908-f96bc4e3201980f2}}
+'''
+translate = '''
+- {{936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908-f96bc4e3201980f2}}
+'''
+
+[[block]]
+key = "936fc0a8158689aa-65d0bd340810f8b0-a49cd855366f3908-f96bc4e3201980f2"
+type = "paragraph"
+origin = '''
+进退料宏中的 `M104 S220` 将喷嘴目标温度设为 $220\,^\circ\mathrm{C}$，喷嘴温度达到 $200\,^\circ\mathrm{C}$ 时就满足 `TEMPERATURE_WAIT` 的条件。请确认这两个温度适合当前热端和耗材。宏结束后不会自动恢复原目标温度，操作后请检查加热状态。
+'''
+translate = '''
+In both macros, `M104 S220` sets the nozzle target to $220\,^\circ\mathrm{C}$, but `TEMPERATURE_WAIT` allows extrusion to start once the nozzle reaches $200\,^\circ\mathrm{C}$. Check that both temperatures suit your hotend and filament. The macros do not restore the previous target temperature. Check the heater status after use.
+'''
+
+[[block]]
+key = "936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184"
+type = "listItem"
+composite = true
+origin = '''
+- {{936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184-4d91b407ef47bc50}}
+'''
+translate = '''
+- {{936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184-4d91b407ef47bc50}}
+'''
+
+[[block]]
+key = "936fc0a8158689aa-65d0bd340810f8b0-a27ddebb524c6184-4d91b407ef47bc50"
+type = "paragraph"
+origin = '''
+两个宏都会执行 `M82`，切换到绝对挤出模式。若打印文件使用相对挤出，请在恢复打印前确认挤出模式与打印文件一致。
+'''
+translate = '''
+Both macros run `M82` to switch to absolute extrusion. If your print file uses relative extrusion, make sure the extrusion mode matches the file before resuming the print.
+'''
+
+[[block]]
+key = "e8ac40d93af461d1"
+type = "list"
+composite = true
+origin = '''
+{{e8ac40d93af461d1-4d5df69f55fc6e81}}
+{{e8ac40d93af461d1-9cf35300909f277f}}
+
+{{e8ac40d93af461d1-aca780979c40d1f9}}
+
+{{e8ac40d93af461d1-abf5d9678d5b154e}}
+'''
+translate = '''
+{{e8ac40d93af461d1-4d5df69f55fc6e81}}
+{{e8ac40d93af461d1-9cf35300909f277f}}
+
+{{e8ac40d93af461d1-aca780979c40d1f9}}
+
+{{e8ac40d93af461d1-abf5d9678d5b154e}}
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-4d5df69f55fc6e81"
+type = "listItem"
+composite = true
+origin = '''
+1. {{e8ac40d93af461d1-4d5df69f55fc6e81-253ef60acf3c2dd9}}
+'''
+translate = '''
+1. {{e8ac40d93af461d1-4d5df69f55fc6e81-253ef60acf3c2dd9}}
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-4d5df69f55fc6e81-253ef60acf3c2dd9"
+type = "paragraph"
+origin = '''
+确认打印机支持 `PAUSE`。若已有 `LOAD_FILAMENT` 或 `UNLOAD_FILAMENT` 宏，请先合并同名宏的逻辑，每个宏只保留一份定义。
+'''
+translate = '''
+Make sure the printer supports `PAUSE`. If you already have a `LOAD_FILAMENT` or `UNLOAD_FILAMENT` macro, merge the logic and keep only one definition of each macro.
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-9cf35300909f277f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{e8ac40d93af461d1-9cf35300909f277f-e958be267dcee8ac}}
+
+    {{e8ac40d93af461d1-9cf35300909f277f-cc813abdb7293a1b}}
+'''
+translate = '''
+2. {{e8ac40d93af461d1-9cf35300909f277f-e958be267dcee8ac}}
+
+    {{e8ac40d93af461d1-9cf35300909f277f-cc813abdb7293a1b}}
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-9cf35300909f277f-e958be267dcee8ac"
+type = "paragraph"
+origin = '''
+Klipper 默认将单次独立挤出距离限制为 50 mm。若 `feeder.cfg` 的 `LOAD_FILAMENT` 中有 `G1 E60 F300`，将其替换为连续两行 `G1 E30 F300`，保留后面的 `G1 E30 F150`。修改后的三行如下，缩进与宏中的其他指令保持一致。
+'''
+translate = '''
+Klipper limits each extrude-only move to 50 mm by default. If `LOAD_FILAMENT` in `feeder.cfg` contains `G1 E60 F300`, replace it with two consecutive `G1 E30 F300` lines. Keep the following `G1 E30 F150` line. The three lines should look like this. Match the indentation of the other commands in the macro.
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-9cf35300909f277f-cc813abdb7293a1b"
+type = "code"
+origin = '''
+```gcode
+G1 E30 F300
+G1 E30 F300
+G1 E30 F150
+```
+'''
+translate = '''
+```gcode
+G1 E30 F300
+G1 E30 F300
+G1 E30 F150
+```
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-aca780979c40d1f9"
+type = "listItem"
+composite = true
+origin = '''
+3. {{e8ac40d93af461d1-aca780979c40d1f9-a4fb10d56df475ac}}
+
+    {{e8ac40d93af461d1-aca780979c40d1f9-dc847bd744bd5deb}}
+'''
+translate = '''
+3. {{e8ac40d93af461d1-aca780979c40d1f9-a4fb10d56df475ac}}
+
+    {{e8ac40d93af461d1-aca780979c40d1f9-dc847bd744bd5deb}}
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-aca780979c40d1f9-a4fb10d56df475ac"
+type = "paragraph"
+origin = '''
+将修改后的 `feeder.cfg` 上传到 `printer.cfg` 所在目录，在 `printer.cfg` 中添加以下引用。已有该引用时无需重复添加。
+'''
+translate = '''
+Upload the edited `feeder.cfg` to the folder containing `printer.cfg`. Add the following line to `printer.cfg` if it is not already present.
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-aca780979c40d1f9-dc847bd744bd5deb"
+type = "code"
+origin = '''
+```klipper_cfg title="printer.cfg"
+[include feeder.cfg]
+```
+'''
+translate = '''
+```klipper_cfg title="printer.cfg"
+[include feeder.cfg]
+```
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-abf5d9678d5b154e"
+type = "listItem"
+composite = true
+origin = '''
+4. {{e8ac40d93af461d1-abf5d9678d5b154e-89b9371167407b28}}
+'''
+translate = '''
+4. {{e8ac40d93af461d1-abf5d9678d5b154e-89b9371167407b28}}
+'''
+
+[[block]]
+key = "e8ac40d93af461d1-abf5d9678d5b154e-89b9371167407b28"
+type = "paragraph"
+origin = '''
+在打印机空闲时保存配置并执行 `RESTART`，确认 Klipper 就绪后再测试进退料。
+'''
+translate = '''
+With the printer idle, save the configuration and run `RESTART`. Wait for Klipper to report that it is ready before testing loading and unloading.
+'''
+
+[[block]]
+key = "d87a5e845e276d2c"
+type = "heading"
+origin = '''
+## 故障排除
+'''
+translate = '''
+## Troubleshooting
+'''
+
+[[block]]
+key = "3912cfd3ecad0043"
+type = "heading"
+origin = '''
+#### Q: 耗材卡在PTFE管里面，没有到达挤出机
+'''
+translate = '''
+#### Q: Filament jammed in PTFE tube, not reaching the extruder
+'''
+
+[[block]]
+key = "67942126482a8eb9"
+type = "list"
+composite = true
+origin = '''
+{{67942126482a8eb9-e23f7f4f397f3034}}
+
+{{67942126482a8eb9-7ee5d3abebafda4a}}
+'''
+translate = '''
+{{67942126482a8eb9-e23f7f4f397f3034}}
+
+{{67942126482a8eb9-7ee5d3abebafda4a}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034"
+type = "listItem"
+composite = true
+origin = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-b4f894745f490956}}
+
+    {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756}}
+'''
+translate = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-b4f894745f490956}}
+
+    {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-b4f894745f490956"
+type = "paragraph"
+origin = '''
+管内阻力过大
+'''
+translate = '''
+Excessive resistance in the tube.
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756"
+type = "list"
+composite = true
+origin = '''
+{{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c}}
+
+{{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503}}
+'''
+translate = '''
+{{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c}}
+
+{{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c"
+type = "listItem"
+composite = true
+origin = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c-b1a4fcb97c66352d}}
+'''
+translate = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c-b1a4fcb97c66352d}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-987b2fed79647a7c-b1a4fcb97c66352d"
+type = "paragraph"
+origin = '''
+尽量使用机器自带或PFB配送的ptfe管，尽可能的使用更短的管，整个耗材路径曲率应当尽可能平顺没有硬弯或锐角折弯，耗材路径阻力过大可能会导致所需正压超出PBF所能提供最大值
+'''
+translate = '''
+Use the PTFE tubes provided with the machine or by Panda Bamboo Feeder. Keep tubes as short as possible. Ensure the entire filament path has smooth curvature without sharp bends or kinks. Excessive resistance may exceed the maximum positive pressure provided by the Panda Bamboo Feeder.
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503"
+type = "listItem"
+composite = true
+origin = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503-fe7a0c98ced69fdd}}
+'''
+translate = '''
+- {{67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503-fe7a0c98ced69fdd}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-e23f7f4f397f3034-28a81799fa69f756-69d6d5a29068c503-fe7a0c98ced69fdd"
+type = "paragraph"
+origin = '''
+可以利用五通上预留的安装固定五通，但需要确保五通口处的PTFE（连接至打印的这个）切口平整且已完全插入到快接头，尽量不要让PTFE管在靠近快接头处弯折
+'''
+translate = '''
+Use the reserved mounting points on the filament hub to secure it, but ensure the PTFE tube (connecting to the printer) has a clean, flat cut and is fully inserted into the quick connector. Avoid bending the PTFE tube near the connector.
+'''
+
+[[block]]
+key = "67942126482a8eb9-7ee5d3abebafda4a"
+type = "listItem"
+composite = true
+origin = '''
+- {{67942126482a8eb9-7ee5d3abebafda4a-42f99c924ce756a1}}
+'''
+translate = '''
+- {{67942126482a8eb9-7ee5d3abebafda4a-42f99c924ce756a1}}
+'''
+
+[[block]]
+key = "67942126482a8eb9-7ee5d3abebafda4a-42f99c924ce756a1"
+type = "paragraph"
+origin = '''
+尝试手动设置更大一些的压力级别
+'''
+translate = '''
+Attempt to manually set a higher pressure level.
+'''
+
+[[block]]
+key = "597aafe8915fc5ca"
+type = "heading"
+origin = '''
+#### Q: 5通传感器有耗材并且已触发，耗材卡在5通里
+'''
+translate = '''
+#### Q: The filament hub sensor is triggered with filament present, but filament is stuck inside the filament hub
+'''
+
+[[block]]
+key = "604e704bede72f48"
+type = "list"
+composite = true
+origin = '''
+{{604e704bede72f48-581e7a96077d0489}}
+
+{{604e704bede72f48-454ef81c94ec618b}}
+'''
+translate = '''
+{{604e704bede72f48-581e7a96077d0489}}
+
+{{604e704bede72f48-454ef81c94ec618b}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-581e7a96077d0489-ca758223b75cd411}}
+
+    {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764}}
+'''
+translate = '''
+- {{604e704bede72f48-581e7a96077d0489-ca758223b75cd411}}
+
+    {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-ca758223b75cd411"
+type = "paragraph"
+origin = '''
+5通传感器可能损坏了导致误报，检查下面几个状态是否能正常显示
+'''
+translate = '''
+The filament hub sensor may be damaged, leading to false reports. Check the following statuses on the screen:
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764"
+type = "list"
+composite = true
+origin = '''
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0}}
+'''
+translate = '''
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41}}
+
+{{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a-7ab557661fe78e6f}}
+'''
+translate = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a-7ab557661fe78e6f}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-72575745386e103a-7ab557661fe78e6f"
+type = "paragraph"
+origin = '''
+移除5通后，屏幕只显示4个传感器的圆圈
+'''
+translate = '''
+After removing the filament hub, the screen should only show 4 sensor circles.
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1-3e624b4672e637f9}}
+'''
+translate = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1-3e624b4672e637f9}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-6ea998512561d6f1-3e624b4672e637f9"
+type = "paragraph"
+origin = '''
+插上5通后，5通里面没有耗材，屏幕显示5通传感器未触发状态
+'''
+translate = '''
+When the filament hub is connected but empty, the screen should show it as untriggered.
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41-1e6589014e143a54}}
+'''
+translate = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41-1e6589014e143a54}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-41732eecb6f1ad41-1e6589014e143a54"
+type = "paragraph"
+origin = '''
+插上5通后，5通里面有耗材，屏幕显示5通传感器已触发状态
+'''
+translate = '''
+When the filament hub contains filament, the screen should show it as triggered.
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0-7d0180114f6f59af}}
+'''
+translate = '''
+- {{604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0-7d0180114f6f59af}}
+'''
+
+[[block]]
+key = "604e704bede72f48-581e7a96077d0489-00ea0e066b492764-a9b5eac271e841a0-7d0180114f6f59af"
+type = "paragraph"
+origin = '''
+插上5通后，外部通道有耗材，并且已经插到位，屏幕显示外部通道已触发
+'''
+translate = '''
+When the external channel contains filament inserted to the correct depth, the screen should show it as triggered.
+'''
+
+[[block]]
+key = "604e704bede72f48-454ef81c94ec618b"
+type = "listItem"
+composite = true
+origin = '''
+- {{604e704bede72f48-454ef81c94ec618b-d1837e85c9a0c34f}}
+
+    {{604e704bede72f48-454ef81c94ec618b-3346c35551d1257f}}
+'''
+translate = '''
+- {{604e704bede72f48-454ef81c94ec618b-d1837e85c9a0c34f}}
+
+    {{604e704bede72f48-454ef81c94ec618b-3346c35551d1257f}}
+'''
+
+[[block]]
+key = "604e704bede72f48-454ef81c94ec618b-d1837e85c9a0c34f"
+type = "paragraph"
+origin = '''
+五通出口端（打印机自带的PTFE管入口端）可能存在磨损
+'''
+translate = '''
+Possible wear at the outlet end of the filament hub (the inlet end of the printer's own PTFE tube).
+'''
+
+[[block]]
+key = "604e704bede72f48-454ef81c94ec618b-3346c35551d1257f"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/ptfe-broken.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/ptfe-broken.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "1caad5f080ad6273"
+type = "heading"
+origin = '''
+## 固件
+'''
+translate = '''
+## Firmware
+'''
+
+[[block]]
+key = "420059d45eaa585c"
+type = "heading"
+origin = '''
+### 功能请求
+'''
+translate = '''
+### Feature Requests
+'''
+
+[[block]]
+key = "a12778dfec81c6ac"
+type = "paragraph"
+origin = '''
+如果您希望在即将发布的 Panda Bamboo Feeder 固件中增加产品需求，请在官方 [Panda Bamboo Feeder github repo](https://github.com/bigtreetech/Panda_Bamboo_Feeder/issues)上提交请求让我们知道。
+'''
+translate = '''
+If you have feature requests for future Panda Bamboo Feeder firmware releases, please submit a request on the [official Panda Bamboo Feeder GitHub repository](https://github.com/bigtreetech/Panda_Bamboo_Feeder/issues).
+'''
+
+[[block]]
+key = "7ddd8fe822dc8d60"
+type = "heading"
+origin = '''
+### OTA更新
+'''
+translate = '''
+### OTA (Over-The-Air)
+'''
+
+[[block]]
+key = "9d34357f58ca05b2"
+type = "list"
+composite = true
+origin = '''
+{{9d34357f58ca05b2-052bc27ed2be33bb}}
+
+{{9d34357f58ca05b2-59d5cc057d2838b3}}
+
+{{9d34357f58ca05b2-0f5e528443304452}}
+'''
+translate = '''
+{{9d34357f58ca05b2-052bc27ed2be33bb}}
+
+{{9d34357f58ca05b2-59d5cc057d2838b3}}
+
+{{9d34357f58ca05b2-0f5e528443304452}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-052bc27ed2be33bb"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-052bc27ed2be33bb-bb302ed5206211dc}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-052bc27ed2be33bb-bb302ed5206211dc}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-052bc27ed2be33bb-bb302ed5206211dc"
+type = "paragraph"
+origin = '''
+从[固件发布记录](./panda-bamboo-feeder-release.md)下载最新的 OTA 应用固件，例如 `panda_bambu_feeder-01.00.00.01.bin`。请勿选择 USB 恢复固件 `panda_bamboo_feeder_flash.bin`。
+'''
+translate = '''
+Download the latest OTA application firmware from the [firmware release history](./panda-bamboo-feeder-release.md), for example `panda_bambu_feeder-01.00.00.01.bin`. Do not select the USB recovery file `panda_bamboo_feeder_flash.bin`.
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-b0cece33d2a7e79b}}
+
+    {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-b0cece33d2a7e79b}}
+
+    {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-b0cece33d2a7e79b"
+type = "paragraph"
+origin = '''
+使用手机或者电脑打开浏览器访问设备的WEB UI
+'''
+translate = '''
+Access via Smartphone or Computer Browser
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad"
+type = "list"
+composite = true
+origin = '''
+{{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653}}
+
+{{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194}}
+'''
+translate = '''
+{{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653}}
+
+{{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653-8ca865559b2079d5}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653-8ca865559b2079d5}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-2085336b0a40d653-8ca865559b2079d5"
+type = "paragraph"
+origin = '''
+连接喂竹器自身的AP，名称默认为 xxxxxxxxxxxxPanda_Bamboo_Feeder，在浏览器输入地址 `http://192.168.254.1`
+'''
+translate = '''
+Connect to the Panda Bamboo Feeder's AP (Default: xxxxxxxxxxxxPanda_Bamboo_Feeder). Enter the address `http://192.168.254.1` in your browser.
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194-9152cccf08019fc8}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194-9152cccf08019fc8}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-59d5cc057d2838b3-3f4dcbc0b8e1e2ad-272fa39326e7a194-9152cccf08019fc8"
+type = "paragraph"
+origin = '''
+如果喂竹器已经连上路由器（以IP地址 192.168.3.161 为例，在浏览器输入屏幕上显示的IP地址 `http://192.168.3.161`
+'''
+translate = '''
+If the unit is already connected to a router (Example IP: 192.168.3.161). Enter the IP address shown on the screen (e.g., `http://192.168.3.161`) in your browser.
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-0f5e528443304452-31b6038a2e57e3ca}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-0f5e528443304452-31b6038a2e57e3ca}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-31b6038a2e57e3ca"
+type = "paragraph"
+origin = '''
+切换到设置页面
+'''
+translate = '''
+Navigate to the Settings Page
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687"
+type = "list"
+composite = true
+origin = '''
+{{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936}}
+
+{{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac}}
+'''
+translate = '''
+{{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936}}
+
+{{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-11c16ae6550b8b6d}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-1c1935190cbf67d7}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-11c16ae6550b8b6d}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-1c1935190cbf67d7}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-11c16ae6550b8b6d"
+type = "paragraph"
+origin = '''
+点击选择 `.bin` 文件
+'''
+translate = '''
+Tap to select the `.bin` file.
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-d99472d54dce3936-1c1935190cbf67d7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/select-bin.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/select-bin.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac"
+type = "listItem"
+composite = true
+origin = '''
+- {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-7c0d2664869c1939}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-ddfc0231d8c083c7}}
+'''
+translate = '''
+- {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-7c0d2664869c1939}}
+
+    {{9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-ddfc0231d8c083c7}}
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-7c0d2664869c1939"
+type = "paragraph"
+origin = '''
+更新成功
+'''
+translate = '''
+Update Successful.
+'''
+
+[[block]]
+key = "9d34357f58ca05b2-0f5e528443304452-921def424b657687-04b94367de9b3eac-ddfc0231d8c083c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/update_ok.webp').default} width="256"/>
+'''
+translate = '''
+<ImageView src={require('./img/update_ok.webp').default} width="256"/>
+'''
+
+[[block]]
+key = "e2b258b8a4760b88"
+type = "heading"
+origin = '''
+### flash_download_tool (Type-C 线刷)
+'''
+translate = '''
+### flash_download_tool (Type-C Wired Flash)
+'''
+
+[[block]]
+key = "5a6f1afb52ed3626"
+type = "admonition"
+composite = true
+origin = '''
+:::info[注意]
+
+{{5a6f1afb52ed3626-f64802d8e98c79a9}}
+
+:::
+'''
+translate = '''
+:::info[Note]
+
+{{5a6f1afb52ed3626-f64802d8e98c79a9}}
+
+:::
+'''
+
+[[block]]
+key = "5a6f1afb52ed3626-f64802d8e98c79a9"
+type = "paragraph"
+origin = '''
+Panda Bamboo Feeder 理应可以自由的OTA，此步骤仅在无法OTA时使用
+'''
+translate = '''
+The Panda Bamboo Feeder is designed for OTA updates. This step should only be used if OTA is unavailable.
+'''
+
+[[block]]
+key = "8f1ae022fa55384d"
+type = "list"
+composite = true
+origin = '''
+{{8f1ae022fa55384d-a40d48ca12aac16b}}
+
+{{8f1ae022fa55384d-3b6394be3f155156}}
+
+{{8f1ae022fa55384d-4e638c5044ab3f22}}
+
+{{8f1ae022fa55384d-039bedac7bc9b852}}
+
+{{8f1ae022fa55384d-5579ca6486e5ebac}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5}}
+'''
+translate = '''
+{{8f1ae022fa55384d-a40d48ca12aac16b}}
+
+{{8f1ae022fa55384d-3b6394be3f155156}}
+
+{{8f1ae022fa55384d-4e638c5044ab3f22}}
+
+{{8f1ae022fa55384d-039bedac7bc9b852}}
+
+{{8f1ae022fa55384d-5579ca6486e5ebac}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-a40d48ca12aac16b"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-a40d48ca12aac16b-ebdac2e4eb9fd0fe}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-a40d48ca12aac16b-ebdac2e4eb9fd0fe}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-a40d48ca12aac16b-ebdac2e4eb9fd0fe"
+type = "paragraph"
+origin = '''
+如果电脑上没有 CH340 的驱动，请先下载安装驱动 [CH341SER.EXE](https://www.wch.cn/downloads/CH341SER_EXE.html)
+'''
+translate = '''
+If your computer lacks the CH340 driver, please download and install it first: [CH341SER.EXE](https://www.wch-ic.com/downloads/CH341SER_EXE.html)
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-3b6394be3f155156"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-3b6394be3f155156-15d66c2b6d2233df}}
+
+    {{8f1ae022fa55384d-3b6394be3f155156-c98c3fd9a8afe507}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-3b6394be3f155156-15d66c2b6d2233df}}
+
+    {{8f1ae022fa55384d-3b6394be3f155156-c98c3fd9a8afe507}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-3b6394be3f155156-15d66c2b6d2233df"
+type = "paragraph"
+origin = '''
+下载 [Flash 下载工具](https://www.espressif.com/zh-hans/support/download/other-tools)
+'''
+translate = '''
+Download [Flash Download Tool](https://www.espressif.com/en/support/download/other-tools)
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-3b6394be3f155156-c98c3fd9a8afe507"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/download_esp_tool.webp').default} width="70%"/>
+'''
+translate = '''
+<ImageView src={require('./img/download_esp_tool.webp').default} width="70%"/>
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-4e638c5044ab3f22"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-4e638c5044ab3f22-d3f2371141564e8d}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-4e638c5044ab3f22-d3f2371141564e8d}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-4e638c5044ab3f22-d3f2371141564e8d"
+type = "paragraph"
+origin = '''
+从 [USB 恢复固件目录](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash)下载 `panda_bamboo_feeder_flash.bin`。请勿使用 OTA 应用固件。
+'''
+translate = '''
+Download `panda_bamboo_feeder_flash.bin` from the [USB recovery firmware folder](https://github.com/bigtreetech/Panda_Bamboo_Feeder/tree/master/recovery_tool/flash). Do not use the OTA application firmware.
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-039bedac7bc9b852"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-039bedac7bc9b852-e209a7de1925739c}}
+
+    {{8f1ae022fa55384d-039bedac7bc9b852-02b5fde97287b261}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-039bedac7bc9b852-e209a7de1925739c}}
+
+    {{8f1ae022fa55384d-039bedac7bc9b852-02b5fde97287b261}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-039bedac7bc9b852-e209a7de1925739c"
+type = "paragraph"
+origin = '''
+通过 `Type-C` 将 Panda Bamboo Feeder 插到电脑上，电脑的设备管理器中理应识别出一个新的 COM 端口
+'''
+translate = '''
+Connect the Panda Bamboo Feeder to your computer via `Type-C`. A new COM port should appear in the Device Manager.
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-039bedac7bc9b852-02b5fde97287b261"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/typec.webp').default} width="35%"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/typec.webp').default} width="35%"/>
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-5579ca6486e5ebac-35b8030aeb36cb92}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-7fb1344d4374135b}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-d873d52b72de4a5d}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-e89ab818c7a28bd8}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-5218a9474b790f34}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-5579ca6486e5ebac-35b8030aeb36cb92}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-7fb1344d4374135b}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-d873d52b72de4a5d}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-e89ab818c7a28bd8}}
+
+    {{8f1ae022fa55384d-5579ca6486e5ebac-5218a9474b790f34}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac-35b8030aeb36cb92"
+type = "paragraph"
+origin = '''
+打开 `flash_download_tool_3.x.x.exe`, 在弹窗中按照下图配置
+'''
+translate = '''
+Open `flash_download_tool_3.x.x.exe`and configure as follows in the popup:
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac-7fb1344d4374135b"
+type = "paragraph"
+origin = '''
+ChipType: `ESP32-S3`
+'''
+translate = '''
+ChipType: `ESP32-S3`
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac-d873d52b72de4a5d"
+type = "paragraph"
+origin = '''
+WorkMode: `Develop`
+'''
+translate = '''
+WorkMode: `Develop`
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac-e89ab818c7a28bd8"
+type = "paragraph"
+origin = '''
+LoadMode: `UART`
+'''
+translate = '''
+LoadMode: `UART`
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-5579ca6486e5ebac-5218a9474b790f34"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/download.webp').default} width="200"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/download.webp').default} width="200"/>
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-f7f993973338b2c5-ef8875b26c25f92c}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-2c0138bdfdde6f28}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-f7f993973338b2c5-ef8875b26c25f92c}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-2c0138bdfdde6f28}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-ef8875b26c25f92c"
+type = "paragraph"
+origin = '''
+烧录软件的配置如下图
+'''
+translate = '''
+Configure the flashing software as shown below:
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-2c0138bdfdde6f28"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView src={require('./img/esp_tool_config.webp').default} width="400"/>
+'''
+translate = '''
+<ImageView src={require('@site/docs/panda-series/module/panda-bamboo-feeder/img/esp_tool_config.webp').default} width="400"/>
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a"
+type = "list"
+composite = true
+origin = '''
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef}}
+'''
+translate = '''
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038}}
+
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216"
+type = "listItem"
+composite = true
+origin = '''
+1. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-6eb509fbafbca33d}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c}}
+'''
+translate = '''
+1. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-6eb509fbafbca33d}}
+
+    {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-6eb509fbafbca33d"
+type = "paragraph"
+origin = '''
+设置.bin文件的烧录地址, 并且前面的复选框都勾选上
+'''
+translate = '''
+Set the flashing address for the .bin file and ensure the checkbox is ticked:
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c"
+type = "list"
+composite = true
+origin = '''
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c}}
+'''
+translate = '''
+{{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c"
+type = "listItem"
+composite = true
+origin = '''
+- {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c-d6536b16dd393c43}}
+'''
+translate = '''
+- {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c-d6536b16dd393c43}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-117e078e6d746216-df163d616e75767c-df163d616e75767c-d6536b16dd393c43"
+type = "paragraph"
+origin = '''
+`panda_bamboo_feeder_flash.bin` 写入到 `0x0000`
+'''
+translate = '''
+Flash `panda_bamboo_feeder_flash.bin` at address `0x0000`
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038"
+type = "listItem"
+composite = true
+origin = '''
+2. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038-a14287eab56a0493}}
+'''
+translate = '''
+2. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038-a14287eab56a0493}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-502add7aebc91038-a14287eab56a0493"
+type = "paragraph"
+origin = '''
+设置COM端口为实际的端口（可在电脑的`设备管理器`->`端口`中查看）, 并且设置一个合适的波特率, 我们推荐使用 `460800`
+'''
+translate = '''
+Set the COM port to the actual port (check `Device Manager` -> `Ports`). We recommend a Baud rate of `460800`
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef"
+type = "listItem"
+composite = true
+origin = '''
+3. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef-7c8d4161bc0a7296}}
+'''
+translate = '''
+3. {{8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef-7c8d4161bc0a7296}}
+'''
+
+[[block]]
+key = "8f1ae022fa55384d-f7f993973338b2c5-6074d62a71b0ca5a-174533d0414d58ef-7c8d4161bc0a7296"
+type = "paragraph"
+origin = '''
+点击 `START` 开始烧录，等待烧录完成, 断电重启即可。
+'''
+translate = '''
+Click `START` to begin flashing. Once complete, power cycle the device.
+'''
