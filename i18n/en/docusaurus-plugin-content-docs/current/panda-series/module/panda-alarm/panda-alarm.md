@@ -199,7 +199,7 @@ If the access code field is blank, the printer is likely in an unlinked cloud mo
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_3.webp').default} width="600"/>
 
         - `Access Code` and `IP`          
-            - 1	`Settings`-> 2 `LAN` -> 3
+            - 1	`Settings`-> 2 `WLAN` -> 3
 
                 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/en/p1_1_2_3.webp').default} width="600"/>
 

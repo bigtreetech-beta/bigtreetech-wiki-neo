@@ -174,7 +174,9 @@ make menuconfig
 
 在 `[mcu HermitCrab2]` 中，USB 连接只保留 `serial:` 并填入实际路径。CAN 连接只保留 `canbus_uuid:` 并填入实际 UUID。删除或注释未接入的功能段，已在 `printer.cfg` 中定义的功能请合并到原配置，避免重复。
 
-示例中的 `[bltouch]` 只列出了引脚。未使用 BLTouch 时，删除或注释整段。已有 BLTouch 配置时，将 `sensor_pin` 和 `control_pin` 合并到原配置中，保留校准过的 `z_offset`。首次安装时，先在该段中临时设置 `z_offset: 0`。
+不使用 BLTouch 时，删除或注释示例文件中的整个 `[bltouch]` 段。使用 BLTouch 时，将该段移到 `printer.cfg`。若已有 `[bltouch]`，只更新 `sensor_pin` 和 `control_pin`，保留已校准的 `z_offset`，并注释掉示例文件中的整段。
+
+首次安装 BLTouch 时，在 `printer.cfg` 的 `[bltouch]` 中临时设置 `z_offset: 0`。不要在引入的文件中设置 `z_offset`，否则 `SAVE_CONFIG` 无法保存校准结果。
 
 ### 核对工具头引脚
 
@@ -188,7 +190,9 @@ make menuconfig
 | MAX31865 片选 / SPI | `gpio9`，`spi1a` |
 | LIS2DW 片选 / SPI | `gpio1`，`spi0a` |
 
-以上 GPIO 引脚使用 `HermitCrab2:` 前缀，反相符号放在前缀前，例如 `!HermitCrab2:gpio17`。按实际电机和热端设置电流，旋转距离，温度限制及 PID。
+以上 GPIO 引脚使用 `HermitCrab2:` 前缀，反相符号放在前缀前，例如 `!HermitCrab2:gpio17`。
+
+将示例中的 `[extruder]` 移到 `printer.cfg`。若已有该段，将所需引脚合并到原配置中，并注释掉示例文件中的整个 `[extruder]` 段。按实际电机和热端设置电流，旋转距离和温度限制。将 `control` 和适用于该热端的 PID 参数保留在 `printer.cfg` 中，以便 `SAVE_CONFIG` 保存 PID 校准结果。
 
 ### 配置 MAX31865 测温
 

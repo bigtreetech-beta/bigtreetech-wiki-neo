@@ -937,13 +937,23 @@ In `[mcu HermitCrab2]`, keep only `serial:` for USB and enter the actual path. F
 '''
 
 [[block]]
-key = "2ce45c7d441fa258"
+key = "d3bd0feeb90be1e9"
 type = "paragraph"
 origin = '''
-示例中的 `[bltouch]` 只列出了引脚。未使用 BLTouch 时，删除或注释整段。已有 BLTouch 配置时，将 `sensor_pin` 和 `control_pin` 合并到原配置中，保留校准过的 `z_offset`。首次安装时，先在该段中临时设置 `z_offset: 0`。
+不使用 BLTouch 时，删除或注释示例文件中的整个 `[bltouch]` 段。使用 BLTouch 时，将该段移到 `printer.cfg`。若已有 `[bltouch]`，只更新 `sensor_pin` 和 `control_pin`，保留已校准的 `z_offset`，并注释掉示例文件中的整段。
 '''
 translate = '''
-The sample `[bltouch]` section lists only the pins. If you do not use a BLTouch, remove or comment out the entire section. If you already have a BLTouch configuration, merge `sensor_pin` and `control_pin` into your existing `[bltouch]` section and keep your calibrated `z_offset`. For a new installation, temporarily set `z_offset: 0` in that section until you calibrate the probe.
+If you do not use a BLTouch, remove or comment out the entire `[bltouch]` section in the sample file. If you use a BLTouch, move the section to `printer.cfg`. If you already have a `[bltouch]` section, update only `sensor_pin` and `control_pin`, keep the calibrated `z_offset`, and comment out the entire section in the sample file.
+'''
+
+[[block]]
+key = "8fe1b30a831cf389"
+type = "paragraph"
+origin = '''
+首次安装 BLTouch 时，在 `printer.cfg` 的 `[bltouch]` 中临时设置 `z_offset: 0`。不要在引入的文件中设置 `z_offset`，否则 `SAVE_CONFIG` 无法保存校准结果。
+'''
+translate = '''
+For a new BLTouch installation, temporarily set `z_offset: 0` in the `[bltouch]` section of `printer.cfg`. Do not set `z_offset` in an included file, or `SAVE_CONFIG` will fail to save the calibration result.
 '''
 
 [[block]]
@@ -989,13 +999,23 @@ translate = '''
 '''
 
 [[block]]
-key = "c3d8f56d4e5205e9"
+key = "d3c1b7ced98f2406"
 type = "paragraph"
 origin = '''
-以上 GPIO 引脚使用 `HermitCrab2:` 前缀，反相符号放在前缀前，例如 `!HermitCrab2:gpio17`。按实际电机和热端设置电流，旋转距离，温度限制及 PID。
+以上 GPIO 引脚使用 `HermitCrab2:` 前缀，反相符号放在前缀前，例如 `!HermitCrab2:gpio17`。
 '''
 translate = '''
-Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`. Set the current, rotation distance, temperature limits, and PID values for your motor and hotend.
+Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`.
+'''
+
+[[block]]
+key = "9eecb8d7e5de05c7"
+type = "paragraph"
+origin = '''
+将示例中的 `[extruder]` 移到 `printer.cfg`。若已有该段，将所需引脚合并到原配置中，并注释掉示例文件中的整个 `[extruder]` 段。按实际电机和热端设置电流，旋转距离和温度限制。将 `control` 和适用于该热端的 PID 参数保留在 `printer.cfg` 中，以便 `SAVE_CONFIG` 保存 PID 校准结果。
+'''
+translate = '''
+Move the sample `[extruder]` section to `printer.cfg`. If you already have this section, merge the required pins into it and comment out the entire `[extruder]` section in the sample file. Set the current, rotation distance, and temperature limits for your motor and hotend. Keep `control` and the PID values for your hotend in `printer.cfg` so that `SAVE_CONFIG` can save the PID calibration results.
 '''
 
 [[block]]

@@ -174,7 +174,9 @@ Press `Q` to exit and `Y` to save. Run `make` and check the firmware file for th
 
 In `[mcu HermitCrab2]`, keep only `serial:` for USB and enter the actual path. For CAN, keep only `canbus_uuid:` and enter the actual UUID. Remove or comment out sections for hardware you have not connected. Merge any settings already defined in `printer.cfg` into the existing sections to avoid duplicates.
 
-The sample `[bltouch]` section lists only the pins. If you do not use a BLTouch, remove or comment out the entire section. If you already have a BLTouch configuration, merge `sensor_pin` and `control_pin` into your existing `[bltouch]` section and keep your calibrated `z_offset`. For a new installation, temporarily set `z_offset: 0` in that section until you calibrate the probe.
+If you do not use a BLTouch, remove or comment out the entire `[bltouch]` section in the sample file. If you use a BLTouch, move the section to `printer.cfg`. If you already have a `[bltouch]` section, update only `sensor_pin` and `control_pin`, keep the calibrated `z_offset`, and comment out the entire section in the sample file.
+
+For a new BLTouch installation, temporarily set `z_offset: 0` in the `[bltouch]` section of `printer.cfg`. Do not set `z_offset` in an included file, or `SAVE_CONFIG` will fail to save the calibration result.
 
 ### Check the toolhead pin assignments
 
@@ -188,7 +190,9 @@ The sample names the MCU `HermitCrab2` but uses `HC2:gpio26` in the RGB section.
 | MAX31865 chip select / SPI | `gpio9`, `spi1a` |
 | LIS2DW chip select / SPI | `gpio1`, `spi0a` |
 
-Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`. Set the current, rotation distance, temperature limits, and PID values for your motor and hotend.
+Use the `HermitCrab2:` prefix for the GPIO pins above. Place the inversion symbol before the prefix, as in `!HermitCrab2:gpio17`.
+
+Move the sample `[extruder]` section to `printer.cfg`. If you already have this section, merge the required pins into it and comment out the entire `[extruder]` section in the sample file. Set the current, rotation distance, and temperature limits for your motor and hotend. Keep `control` and the PID values for your hotend in `printer.cfg` so that `SAVE_CONFIG` can save the PID calibration results.
 
 ### Configure the MAX31865
 
