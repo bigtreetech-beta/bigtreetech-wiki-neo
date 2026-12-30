@@ -21,19 +21,23 @@ description: CryoGrip Pro 系列打印板产品说明与机型适配指南。
 
 CryoGrip Pro 适配机型
 
-| 打印尺寸          | 适配机型（点击跳转官方选购链接） |
+| 尺寸 | 适配机型 |
 | ---------------- | ----------------------------- |
-| **180mm * 180mm** | [`拓竹 A1 mini`](https://item.taobao.com/item.htm?id=762308243879)                                                                                                                           |
-| **250mm * 210mm** | [`Prusa MK4` `Prusa MK4S` `Prusa MK3` `Prusa MK3S` `Prusa CORE One`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                                                  |
-| **220mm * 220mm** | [`Adventurer 5M` `Ender 3` `Ender V2` `Ender Pro` `Ender 3S` `Ender CR20` `Ender 5` `Sovol SV05`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                     |
-| **250mm * 250mm** | [`Anycubic Kobra 3`](https://item.taobao.com/item.htm?ft=t&id=677074722015)  |
-| **256mm * 256mm** | [`拓竹 A1` `拓竹 P1P` `拓竹 P1S` `拓竹 P2S` `拓竹 X1C` `拓竹 X1E` `拓竹 X2D`](https://item.taobao.com/item.htm?id=762308243879) [`ELEGOO CC/CC2`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
-| **270mm * 270mm** | [`Snapmaker U1`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                                                                                                      |
-| **300mm * 300mm** | [`QIDI plus4` `K1 Max`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                                                                                               |
-| **330mm * 320mm** | [`拓竹 H2C`](https://item.taobao.com/item.htm?id=904243862591)                                                                                                                               |
-| **350mm * 320mm** | [`拓竹 H2D Pro` `拓竹 H2D` `拓竹 H2S`](https://item.taobao.com/item.htm?id=904243862591)                                                                                                      |
-| **350mm * 350mm** | [`Voron 350` `Sovol SV08` `K2 Plus`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                                                                                  |
-| **360mm * 360mm** | [`Prusa XL`](https://item.taobao.com/item.htm?ft=t&id=677074722015)                                                                                                                          |
+| 180 mm $\times$ 180 mm | [`拓竹 A1 mini`](https://item.taobao.com/item.htm?id=762308243879) |
+| 220 mm $\times$ 220 mm | [`Adventurer 5M` `Ender 3` `Ender V2` `Ender Pro` `Ender 3S` `Ender CR20` `Ender 5` `Sovol SV05`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+| 250 mm $\times$ 210 mm | [`Prusa MK4` `Prusa MK4S` `Prusa MK3` `Prusa MK3S` `Prusa CORE One`](https://item.taobao.com/item.htm?ft=t&id=677074722015) `Prusa CORE One+` |
+| 250 mm $\times$ 250 mm | [`Anycubic Kobra 3`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+| 256 mm $\times$ 256 mm | [`拓竹 A1` `拓竹 P1P` `拓竹 P1S` `拓竹 P2S` `拓竹 X1C` `拓竹 X1E` `拓竹 X2D`](https://item.taobao.com/item.htm?id=762308243879) [`ELEGOO CC/CC2`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+| 260 mm $\times$ 260 mm | `Anycubic Kobra X` `Anycubic Kobra S1`（Frostbite） |
+| 270 mm $\times$ 270 mm | [`Snapmaker U1`](https://item.taobao.com/item.htm?ft=t&id=677074722015) `QIDI Q2` |
+| 300 mm $\times$ 300 mm | [`QIDI plus4` `K1 Max`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+| 330 mm $\times$ 320 mm | [`拓竹 H2C`](https://item.taobao.com/item.htm?id=904243862591) `拓竹 A2L` |
+| 330 mm $\times$ 320 mm | `拓竹 H3C`（Glacier 专用款） |
+| 350 mm $\times$ 320 mm | [`拓竹 H2D Pro` `拓竹 H2D` `拓竹 H2S`](https://item.taobao.com/item.htm?id=904243862591) |
+| 350 mm $\times$ 350 mm | [`Voron 350` `Sovol SV08` `K2 Plus`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+| 360 mm $\times$ 360 mm | [`Prusa XL`](https://item.taobao.com/item.htm?ft=t&id=677074722015) |
+
+拓竹 H3C 用户请选择专用款。H2C 款虽然标称尺寸相同，但可能无法安装在部分 H3C 打印机上。
 
 ## 支持耗材对比
 
@@ -58,7 +62,7 @@ CryoGrip Pro 适配机型
 
 ## CryoGrip Pro Glacier | 冰川系列
 
-**CryoGrip Pro Glacier** 表面纹理细腻。它属于对新手十分友好的打印板类型，用户可以在不涂胶水的情况下打印大部分的常见耗材。仅在 45°C 低热床温度下打印 PLA 时就能够牢牢固定模型，PETG 则只需 60°C；这将有效减少翘曲和“炒面”，显著降低大尺寸模型的失败风险。此外，该涂层能显著节能，降低堵头风险，更加环保。
+**CryoGrip Pro Glacier** 表面纹理细腻。它属于对新手十分友好的打印板类型，用户可以在不涂胶水的情况下打印大部分的常见耗材。仅在 $45\,^\circ\mathrm{C}$ 低热床温度下打印 PLA 时就能够牢牢固定模型，PETG 则只需 $60\,^\circ\mathrm{C}$；这将有效减少翘曲和"炒面"，显著降低大尺寸模型的失败风险。此外，该涂层能显著节能，降低堵头风险，更加环保。
 
 - **省电环保**: 使用极低的热床温度即可确保牢固粘附。大幅度节约热床加热所需的能量，降低您的电费账单，对地球环境更加友好。
 
@@ -78,13 +82,13 @@ CryoGrip Pro 适配机型
 
 ## CryoGrip Pro Frostbite | 霜冻系列
 
-**CryoGrip Pro Frostbite** 表面纹理相较于 Glacier 更粗糙。特殊的处理工艺让其在极低温度下拥有超前的表现。仅在 30°C 低热床温度下打印 PLA 时就能够牢牢固定模型，PETG 则只需 50°C；ABS 请按照默认温度设置。Frostbite 专为 PLA/PETG/ABS 设计，不支持其他耗材。
+**CryoGrip Pro Frostbite** 表面纹理相较于 Glacier 更粗糙。特殊的处理工艺让其在极低温度下拥有超前的表现。仅在 $30\,^\circ\mathrm{C}$ 低热床温度下打印 PLA 时就能够牢牢固定模型，PETG 则只需 $50\,^\circ\mathrm{C}$；ABS 请按照默认温度设置。Frostbite 专为 PLA/PETG/ABS 设计，不支持其他耗材。
 
 - **省电环保**: 仅需极低热床温度即可确保牢固粘附。大幅度节约热床加热所需能量，超级省电环保。
 
     <ImageView src={require('./img/f1.webp').default} width="30%"/>
 
-- **超强粘附，放心开打**: 即使在 30°C 的环境下也能紧紧锁住模型。大幅度提升打印成功率，尤其是在打印大面积模型时，您不用担心失败。
+- **超强粘附，放心开打**: 即使在 $30\,^\circ\mathrm{C}$ 的环境下也能紧紧锁住模型。大幅度提升打印成功率，尤其是在打印大面积模型时，您不用担心失败。
 
     <ImageView src={require('./img/f4.webp').default} width="30%"/>
 

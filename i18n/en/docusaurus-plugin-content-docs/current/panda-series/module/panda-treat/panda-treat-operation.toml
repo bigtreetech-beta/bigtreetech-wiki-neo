@@ -26,6 +26,8 @@ translate = '''
 
 [[block]]
 key = "bc491231456ed68e"
+type = "admonition"
+composite = true
 origin = '''
 :::info[Note]
 
@@ -293,6 +295,8 @@ translate = '''
 
 [[block]]
 key = "62d961b2c7b053e9"
+type = "list"
+composite = true
 origin = '''
 1. 在 Safari 或 Chrome 中轻点浏览器的 `共享` 按钮。
 2. 选择 `添加到主屏幕`。
@@ -342,6 +346,8 @@ translate = '''
 
 [[block]]
 key = "b2a08e693daf70ba"
+type = "list"
+composite = true
 origin = '''
 1. 确认 Panda Treat 已开机。
 2. 确认手机或平板电脑与 Panda Treat 连接到同一个 WiFi 网络。
@@ -611,6 +617,8 @@ translate = '''
 
 [[block]]
 key = "cf10e8220e119916"
+type = "list"
+composite = true
 origin = '''
 - 选择 `更改图像`，然后选择此浏览器支持的静态 JPEG，PNG，WebP，HEIC 或 HEIF 图像。不支持 GIF 和动态图像。
 - 拖动图像可调整位置。使用双指捏合，鼠标滚轮或缩放滑块可调整大小。圆形遮罩显示图像在圆形屏幕上的可见范围。
@@ -653,6 +661,8 @@ translate = '''
 
 [[block]]
 key = "daf6c291d904c5a2"
+type = "list"
+composite = true
 origin = '''
 - 选择 `恢复默认值` 可恢复为 `8.40`。
 - 如果深色条带发生重叠，请将数值增加 `0.01`。
@@ -747,21 +757,23 @@ When using the Panda Treat, you will be printing onto items that have specific w
 '''
 
 [[block]]
-key = "28cd1a8b40fba080"
+key = "dea003e943124781"
+type = "paragraph"
 origin = '''
-要测量物体的宽度，长度和/或直径，可以使用简单的尺子，也可以使用游标卡尺等更复杂但更准确的工具。你也可以使用下方链接打印自己的游标卡尺。
+用直尺或游标卡尺测量物品的长宽或直径。也可以下载并打印[游标卡尺模型](https://makerworld.com/en/models/198362-vernier-caliper-ruler-two-lengths)。
 '''
 translate = '''
-To measure the width, length, and/or diameter of an object you can use a simple ruler or a more complex but accurate tool such as vernier callipers. You can also print your own vernier callipers using the link provided below.
+Use a ruler or vernier callipers to measure the length and width or diameter of the item. You can also [download and print a set of vernier callipers](https://makerworld.com/en/models/198362-vernier-caliper-ruler-two-lengths).
 '''
 
 [[block]]
-key = "f0c28ea0bc4d4454"
+key = "bb49d472c533347b"
+type = "paragraph"
 origin = '''
-测量高度时，建议使用下方所示的可打印工具。该工具的摆臂可以扫过你计划打印的物体，从而检查表面一致性，并确保没有可能刮碰的高点。
+测量高度时，从放置物品的平面量到整个物品的最高点。下图右侧的测高工具可用摆臂扫过物品表面，检查是否有可能刮碰打印头的凸起。
 '''
 translate = '''
-To measure the height, we recommend using the printable tool shown below. The arm can swing over the object that you plan to print onto and this allows you to check the consistency of the surface and ensure that there are no high points that may catch.
+Measure from the surface the item rests on to the highest point of the entire item. The height gauge on the right in the image below has a swinging arm that can sweep across the surface to check for raised areas that could catch the printhead.
 '''
 
 [[block]]
@@ -771,17 +783,6 @@ origin = '''
 '''
 translate = '''
 <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/measure-object.webp').default} width="50%"/>
-'''
-
-[[block]]
-key = "543a0956d3803d2e"
-origin = '''
-- Printable height measurement tool with instructions - Coming soon
-- Printable vernier callipers: [vernier-caliper-ruler-two-lengths](https://makerworld.com/en/models/198362-vernier-caliper-ruler-two-lengths)
-'''
-translate = '''
-- Printable height measurement tool with instructions - Coming soon
-- Printable vernier callipers: [vernier-caliper-ruler-two-lengths](https://makerworld.com/en/models/198362-vernier-caliper-ruler-two-lengths)
 '''
 
 [[block]]
@@ -822,6 +823,8 @@ Open the Panda Treat printing interface by scanning the QR code on its display o
 
 [[block]]
 key = "a4b6796195da2f1c"
+type = "admonition"
+composite = true
 origin = '''
 :::info[Note]
 
@@ -884,6 +887,8 @@ Use this flow for cookies, cakes, and other solid items with a printable top sur
 
 [[block]]
 key = "1df3b26ab5e7dd25"
+type = "list"
+composite = true
 origin = '''
 1. 在首页选择 `饼干 / 蛋糕`。
 2. 在 `形状` 中选择 `方形` 或 `圆形`，使其与物品外形匹配。如果是不规则饼干，请使用[自定义形状准备工作流](#自定义形状准备工作流)。
@@ -899,6 +904,8 @@ translate = '''
 
 [[block]]
 key = "acc8559ced07d8dd"
+type = "admonition"
+composite = true
 origin = '''
 :::warning[测量最高点]
 
@@ -916,6 +923,8 @@ An incorrect height can cause the printhead to drag across the item. Add 1 mm to
 
 [[block]]
 key = "53b79eb7513cc267"
+type = "list"
+composite = true
 origin = '''
 5. 在 `图稿` 中点击预览区域或 `更换图片`，选择要打印的图片。拖动图片进行定位，并使用滑块或双指手势调整缩放。红色轮廓表示测量后的物品外形，蓝色内缩线表示可选的内缩边框。
 6. 需要无障碍查看图稿时选择 `隐藏标记`，需要恢复参考线时选择 `显示标记`。`重新居中` 只会清除图片移动量，并保留当前缩放。`全部重置` 会让图片回到中心和 100% 缩放；不会更改形状，网格或尺寸。
@@ -936,6 +945,8 @@ translate = '''
 
 [[block]]
 key = "941fbc050f60969d"
+type = "list"
+composite = true
 origin = '''
 7. 在 `发送` 中选择适合当前任务的打印选项：
     - `草稿模式` 会准备速度更快的预览质量打印。
@@ -1009,6 +1020,8 @@ Use this flow for artwork printed onto a smooth, stable drink surface such as la
 
 [[block]]
 key = "6ea9dacafcd7527c"
+type = "list"
+composite = true
 origin = '''
 1. 在首页选择 `饮品`。
 2. 在 `形状` 中选择 `圆形` 或 `方形`，使其与可用顶部表面匹配。
@@ -1063,6 +1076,8 @@ Start both routes in the same way:
 
 [[block]]
 key = "a312c1af1828fadf"
+type = "list"
+composite = true
 origin = '''
 1. 在打印机成型板范围内铺好食品安全的硅胶烘焙垫或烘焙纸。
 2. 确认操作设备与 Panda Treat 位于同一 WiFi 网络，然后扫描 Panda Treat 显示屏上的 QR code，或打开之前保存的 Panda Treat 页面。
@@ -1105,6 +1120,8 @@ Use this route when the object in your image has one clear, unbroken outside edg
 
 [[block]]
 key = "b15e8d4dcfa7e3db"
+type = "list"
+composite = true
 origin = '''
 1. 选择 `Panda Treat 流程`。
 2. 在 `网格` 步骤选择一次要打印的饼干数量。第一次使用时，建议保留 `1 x 1`。如果要一次打印多块饼干，请增加行数或列数，然后选择 `预览网格` 检查布局。如果 Panda Treat 显示较小的最大值，请使用它允许的值。
@@ -1208,6 +1225,8 @@ translate = '''
 
 [[block]]
 key = "406b956d672a39af"
+type = "list"
+composite = true
 origin = '''
 5. 在 `尺寸` 步骤输入计划制作的饼干宽度或长度。Panda Treat 会根据检测到的形状自动调整另一项尺寸，因此宽度和长度不能分别拉伸。自定义形状不使用内缩边框。
 6. 再次检查网格和尺寸。如果出现尺寸警告，请减少网格数量或缩小饼干，直到警告消失。
@@ -1230,6 +1249,8 @@ If Panda Treat cannot make the cutter, try an image with a simpler outside edge 
 
 [[block]]
 key = "9de45b0471787996"
+type = "admonition"
+composite = true
 origin = '''
 :::tip[此时可以暂停]
 
@@ -1251,6 +1272,8 @@ Close the cutter preview, but keep this Panda Treat tab open. Do not refresh the
 
 [[block]]
 key = "e77fb06aefde4a99"
+type = "list"
+composite = true
 origin = '''
 8. 饼干烘烤并冷却后，返回保持打开的 Panda Treat 页面。测量实际饼干最高点，并在 `点心高度` 中输入该高度。如果表面不平整，请在测量值上增加 1 mm。
 9. 最后检查红色轮廓，尺寸和网格预览，确保它们与已经烤好的饼干一致。
@@ -1280,6 +1303,8 @@ Use this route when the cutter is more complex than the kind of outline Panda Tr
 
 [[block]]
 key = "91efc2155bb6b7cd"
+type = "list"
+composite = true
 origin = '''
 1. 选择 `Cookiecad 流程`，并在 Cookiecad 提示时登录或创建帐户。
 2. 在 Cookiecad 中选择一个现有形状，或上传自己的图片。使用图片时，请尽量选择主要形状清晰，外边缘完整的图案；过小的细节可能很难 3D 打印，也可能无法在面团上清楚成形。
@@ -1321,6 +1346,8 @@ If you select `Back to Panda Treat` before the design is complete, the unfinishe
 
 [[block]]
 key = "db445e7d1c6d0e7a"
+type = "admonition"
+composite = true
 origin = '''
 :::tip[此时可以暂停]
 
@@ -1342,6 +1369,8 @@ Keep the current Panda Treat tab open and do not refresh it or navigate away. Th
 
 [[block]]
 key = "0018d7f5b1503623"
+type = "list"
+composite = true
 origin = '''
 9. 饼干烘烤并冷却后，返回 Panda Treat，测量最高点并填写 `点心高度`。如果表面不平整，请增加 1 mm。
 10. 在 `网格` 步骤选择要同时打印的饼干数量，并选择 `预览网格` 检查布局。Panda Treat 会根据 Cookiecad 返回的模具尺寸限制可用的行数和列数。
@@ -1373,6 +1402,8 @@ The final send steps are the same for both custom routes:
 
 [[block]]
 key = "3802aaf1bde49d27"
+type = "list"
+composite = true
 origin = '''
 1. 确认 `点心高度` 是烘烤后饼干的实际高度，并最后检查网格。
 2. 如果希望以后从打印机再次使用此打印，可以启用 `设为收藏` 并为它命名。
@@ -1407,198 +1438,105 @@ Once the image and optionally the marker files have been prepared and sent to th
 '''
 
 [[block]]
-key = "4ae970a2438e6814"
+key = "3adcc4f75051e60b"
+type = "list"
+composite = true
 origin = '''
 1. 使用墨盒维护和护理部分中提到的方法擦拭墨盒底部。
-'''
-translate = '''
-1. Wipe the bottom of your cartridge using the method mentioned in the cartridge maintenance and care section.
-'''
 
-[[block]]
-key = "b08c11ddbb6ddc1b"
-origin = '''
     <ImageView src={require('./img/wiping-cartridge.webp').default} width="50%"/>
-'''
-translate = '''
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/wiping-cartridge.webp').default} width="50%"/>
-'''
 
-[[block]]
-key = "f463fc4054ea4132"
-origin = '''
 2. 进入打印机的打印菜单，你会看到每张发送图像最多对应三种不同打印文件。
-'''
-translate = '''
-2. Navigate to the print menu of your printer where you will see up to three different prints for each image that you send.
-'''
 
-[[block]]
-key = "7d144394f84296c7"
-origin = '''
     <ImageView src={require('./img/print-files-on-printer.webp').default} width="70%"/>
-'''
-translate = '''
-    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/print-files-on-printer.webp').default} width="70%"/>
-'''
 
-[[block]]
-key = "a3d97a56587fe9f3"
-origin = '''
     - `准备打印`：此文件会让打印机归位，并将热床移动到可以放置物体的位置。如果你在过去 15 分钟内没有准备过打印机，则在执行第一次图像打印之前必须先运行它。
     - `标记打印`：此文件会准备打印机，并在食品安全表面上打印标记，用来指示物体的放置位置。
     - `图像打印`：这是最终打印到物体上的打印文件。只有在打印机已经完成准备后才应运行它。
-'''
-translate = '''
-    - `Preparation print`: This will home the printer and move the bed to a position where you can place the object on it. It is required before you perform the first image print if you have not prepared the printer in the last 15 minutes.
-    - `Marker print`: This will prepare the printer and print markers onto your food-safe surface to show you where to position your object.
-    - `Image print`: This is the print that will ultimately go onto your object. It should only ever be run after you have prepared the printer.
-'''
 
-[[block]]
-key = "fb1c2ff2463368e0"
-origin = '''
     :::info[Note]
 
     运行标记打印时，表面上绝不能放置物体，否则物体会与打印头碰撞。
 
     :::
+
+3. 如果需要打印标记文件，请选择该选项，并确保右侧所有选项都处于禁用状态：选择它们，并确认任何选项周围都没有绿色轮廓。
+
+    <ImageView src={require('./img/disable-options.webp').default} width="70%"/>
+
+4. 如果正在打印标记文件或准备文件，请趁此机会确认打印表面上完全没有任何物体。确认后，选择打印。
+
+    <ImageView src={require('./img/filament-review-screen.webp').default} width="70%"/>
+
+5. 打印机会执行一些准备步骤，然后打印所选文件。如果在准备过程中任何时候听到 Panda Treat 发出响亮蜂鸣声，这是警告你尚未运行所需的准备打印文件。你应立即停止打印，并运行所需的准备文件。如果打印机尚未准备好，你会在 Panda Treat 屏幕上看到提示。
+
+    <ImageView src={require('./img/not-prepared-rounded.webp').default} width="15%"/>
+
+6. 如果文件成功打印，你将得到以下结果之一：
+
+    - 打印表面上的标记。
+    - 处于已准备状态的打印机。
+    - 已打印图像的物体。
+
+7. 如果刚才打印的是标记文件，那么打印表面上会出现如下所示的红色标记。
+
+    <ImageView src={require('./img/marker-outline.webp').default} width="45%"/>
+
+8. 如下图所示，将物体放入轮廓内。
+
+    <ImageView src={require('./img/object-on-plate.webp').default} width="45%"/>
+
+9. 打印图像文件，并观察点心接收打印图案。
+
+    <ImageView src={require('./img/printed-object.webp').default} width="45%"/>
 '''
 translate = '''
+1. Wipe the bottom of your cartridge using the method mentioned in the cartridge maintenance and care section.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/wiping-cartridge.webp').default} width="50%"/>
+
+2. Navigate to the print menu of your printer where you will see up to three different prints for each image that you send.
+
+    <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/print-files-on-printer.webp').default} width="70%"/>
+
+    - `Preparation print`: This will home the printer and move the bed to a position where you can place the object on it. It is required before you perform the first image print if you have not prepared the printer in the last 15 minutes.
+    - `Marker print`: This will prepare the printer and print markers onto your food-safe surface to show you where to position your object.
+    - `Image print`: This is the print that will ultimately go onto your object. It should only ever be run after you have prepared the printer.
+
     :::info[Note]
 
     Never have the object on the surface when you run the marker print as it will collide with the printhead.
 
     :::
-'''
 
-[[block]]
-key = "8b5ea6c1929f7d05"
-origin = '''
-3. 如果需要打印标记文件，请选择该选项，并确保右侧所有选项都处于禁用状态：选择它们，并确认任何选项周围都没有绿色轮廓。
-'''
-translate = '''
 3. If you need to print the marker file, tap that option and make sure that all of the options on the right-hand side are disabled by tapping them and ensuring that there is no green outline around any of them.
-'''
 
-[[block]]
-key = "eeb4ba46d0c0e57a"
-origin = '''
-    <ImageView src={require('./img/disable-options.webp').default} width="70%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/disable-options.webp').default} width="70%"/>
-'''
 
-[[block]]
-key = "9fc985809831d54e"
-origin = '''
-4. 如果正在打印标记文件或准备文件，请趁此机会确认打印表面上完全没有任何物体。确认后，选择打印。
-'''
-translate = '''
 4. If you are printing the marker file or the preparation file, take this chance to make sure that there is no object at all on the print surface. Once you are sure, tap print.
-'''
 
-[[block]]
-key = "b63c7055e7bb99f1"
-origin = '''
-    <ImageView src={require('./img/filament-review-screen.webp').default} width="70%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/filament-review-screen.webp').default} width="70%"/>
-'''
 
-[[block]]
-key = "d22f8896bcac5cf1"
-origin = '''
-5. 打印机会执行一些准备步骤，然后打印所选文件。如果在准备过程中任何时候听到 Panda Treat 发出响亮蜂鸣声，这是警告你尚未运行所需的准备打印文件。你应立即停止打印，并运行所需的准备文件。如果打印机尚未准备好，你会在 Panda Treat 屏幕上看到提示。
-'''
-translate = '''
 5. The printer will perform some preparation steps and then print the desired file. If you hear loud beeping coming from the Panda Treat at any point during the preparation then this is a warning that you have not run the required preparation print file and you should stop the print immediately and run the required preparation file. If the printer has not been prepared, you will see this on the Panda Treat screen.
-'''
 
-[[block]]
-key = "4261740d7fc494e3"
-origin = '''
-    <ImageView src={require('./img/not-prepared-rounded.webp').default} width="15%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/not-prepared-rounded.webp').default} width="15%"/>
-'''
 
-[[block]]
-key = "2f62ffcf3db47727"
-origin = '''
-6. 如果文件成功打印，你将得到以下结果之一：
-'''
-translate = '''
 6. If the file prints successfully, you will either have:
-'''
 
-[[block]]
-key = "03838512ad730c52"
-origin = '''
-    - 打印表面上的标记。
-    - 处于已准备状态的打印机。
-    - 已打印图像的物体。
-'''
-translate = '''
     - A marker on the print surface.
     - A printer in a prepared state.
     - An object with your image printed onto it.
-'''
 
-[[block]]
-key = "25220f824a2f2a87"
-origin = '''
-7. 如果刚才打印的是标记文件，那么打印表面上会出现如下所示的红色标记。
-'''
-translate = '''
 7. Assuming that you simply printed the marker file, you will have a marker in red on your print surface that looks like this.
-'''
 
-[[block]]
-key = "fd3ea746cf2d3dfc"
-origin = '''
-    <ImageView src={require('./img/marker-outline.webp').default} width="45%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/marker-outline.webp').default} width="45%"/>
-'''
 
-[[block]]
-key = "372eda074bd18d88"
-origin = '''
-8. 如下图所示，将物体放入轮廓内。
-'''
-translate = '''
 8. Place the object within the outline as shown below.
-'''
 
-[[block]]
-key = "f31e0f2f427405a9"
-origin = '''
-    <ImageView src={require('./img/object-on-plate.webp').default} width="45%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/object-on-plate.webp').default} width="45%"/>
-'''
 
-[[block]]
-key = "96b1d54c602ca311"
-origin = '''
-9. 打印图像文件，并观察点心接收打印图案。
-'''
-translate = '''
 9. Print the image file and watch as your treat receives the print.
-'''
 
-[[block]]
-key = "3dd0e8454d72b721"
-origin = '''
-    <ImageView src={require('./img/printed-object.webp').default} width="45%"/>
-'''
-translate = '''
     <ImageView src={require('@site/docs/panda-series/module/panda-treat/img/printed-object.webp').default} width="45%"/>
 '''
 
@@ -1675,6 +1613,8 @@ Missing and uneven colour bands are common signs that one or more nozzles are no
 
 [[block]]
 key = "f7311f5567d7932a"
+type = "list"
+composite = true
 origin = '''
 1. 取下墨盒，将干净纸巾折成柔软的垫状。
 2. 使用快速，均匀的动作，从喷头后方向前平稳擦拭。不要左右来回摩擦。
@@ -1725,6 +1665,8 @@ If ordinary wiping does not restore all three colours:
 
 [[block]]
 key = "fa3fb65240f73c29"
+type = "list"
+composite = true
 origin = '''
 1. 将纸巾折好并用水打湿。纸巾只能微湿，不能滴水。
 2. 将墨盒直立放置，让只有喷嘴的部分接触湿纸巾。如有需要，垫高纸巾，使其始终与喷嘴接触。
@@ -1793,6 +1735,8 @@ Regular light gaps and dark bands can indicate that adjacent printed passes are 
 
 [[block]]
 key = "aa474be23ac89385"
+type = "list"
+composite = true
 origin = '''
 1. 确认数值为 `8.40`。如果不是，请选择 `恢复默认值`，保存设置后再次测试。
 2. 如果深色条带发生重叠，请将数值增加 `0.01`，保存后测试。
@@ -1854,6 +1798,8 @@ Cloudy colour around otherwise sharp artwork is a typical sign of overspray.
 
 [[block]]
 key = "d8fdf680e8c69a03"
+type = "list"
+composite = true
 origin = '''
 1. 重新测量最高可打印位置，并确认输入的高度。
 2. 观察打印头经过物品上方时的间隙。打印头距离目标表面不超过 `2 mm`（`0.079 in`）时，Panda Treat 的效果最佳。
@@ -1922,6 +1868,8 @@ Unexpected colours and broken bands can indicate poor electrical contact with th
 
 [[block]]
 key = "666e3f0ceef6e786"
+type = "list"
+composite = true
 origin = '''
 1. 关闭打印机电源并取下墨盒。
 2. 用干净的铅笔橡皮轻轻擦拭墨盒铜触点。
@@ -2019,6 +1967,8 @@ If Panda Treat has internet access:
 
 [[block]]
 key = "36c014fee9981df4"
+type = "list"
+composite = true
 origin = '''
 1. 打开设置站点并进入 `设置和更新`。
 2. 选择 `检查更新`。
@@ -2043,6 +1993,8 @@ If Panda Treat does not have internet access:
 
 [[block]]
 key = "0a0f5532a36c0140"
+type = "list"
+composite = true
 origin = '''
 1. 在其他设备上从 [CMYLabs/PandaTreat releases](https://github.com/CMYLabs/PandaTreat/releases) 下载兼容的 Panda Treat 版本。
 2. 在设置站点中打开 `手动更新`。
@@ -2087,6 +2039,8 @@ If a problem remains after following the relevant topic, record:
 
 [[block]]
 key = "9b7a52d861457ebe"
+type = "list"
+composite = true
 origin = '''
 - 打印瑕疵和墨盒触点区域的清晰照片；
 - 打印机型号；

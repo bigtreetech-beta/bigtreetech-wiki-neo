@@ -21,9 +21,9 @@ Supported Printer Models
 
 | Print Area        | Compatible Models |
 | ----------------- | ----------------- |
-| **180mm × 180mm** | [`Bambu Lab A1 mini（Carbon Fiber & Diamond Surfaces available）`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro)                                                                                  |
-| **256mm × 256mm** | [`Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S` `Bambu Lab P2S` `Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro)                                                            |
-| **350mm × 320mm** | [`Bambu Lab H2D Pro` `Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro) |
+| 180 mm $\times$ 180 mm | `Bambu Lab A1 mini（Carbon Fiber & Diamond Surfaces available）` |
+| 256 mm $\times$ 256 mm | [`Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S`](https://biqu.equipment/products/biqu-panda-buildplate-designer-series) `Bambu Lab P2S` [`Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D`](https://biqu.equipment/products/biqu-panda-buildplate-designer-series) |
+| 350 mm $\times$ 320 mm | `Bambu Lab H2D Pro` [`Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/products/panda-buildplate-designer-for-bambu-lab-h2d-h2s) |
 
 ## Designer Series
 

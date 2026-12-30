@@ -24,6 +24,7 @@ PyroGrip适配机型
 | **180mm * 180mm** | [`拓竹 A1 mini`](https://item.taobao.com/item.htm?id=762308243879&mi_id=0000zwecuv1rQ9eOWiPjx_Si_7rngqz3F4hSublTRDNjwlg&spm=a21xtw.29978518.0.0&xxc=shop&skuId=5490184324471)                                                                                                                     |
 | **256mm * 256mm** | [`拓竹 A1` `拓竹 P1P` `拓竹 P1S` `拓竹 X1C` `拓竹 X1E` `拓竹 X2D`](https://item.taobao.com/item.htm?id=762308243879&mi_id=0000zwecuv1rQ9eOWiPjx_Si_9cRKgbnAQN7Gy1xpiUQe5A&skuId=5456452885654&spm=a21xtw.29978518.0.0&xxc=shop)                                                                              |
 | **330mm * 320mm** | [`拓竹 H2C`](https://item.taobao.com/item.htm?id=904243862591&mi_id=0000nIkSvEFZfMpmnaXNg4nbxu_UNswtTXjtyZ37kXi7Wgs&spm=a21xtw.29978518.0.0&xxc=shop&skuId=6169114175503)                                                                                                                         |
+| 330 mm $\times$ 320 mm | `拓竹 H3C`（专用款） |
 | **350mm * 320mm** | [`拓竹 H2D Pro` `拓竹 H2D` `拓竹 H2S`](https://item.taobao.com/item.htm?abbucket=1&id=904243862591&mi_id=0000SvzfMc652YwytJpq5Im3ZO6nYc9hcJ1P-nMHYMfSouk&ns=1&skuId=6169114175504&spm=a21n57.1.item.1&utparam=%7B%22aplus_abtest%22%3A%226f1761682efd3feaa0ca287e527a3818%22%7D&xxc=taobaoSearch) |
 
 ## PyroGrip | 高温打印板系列

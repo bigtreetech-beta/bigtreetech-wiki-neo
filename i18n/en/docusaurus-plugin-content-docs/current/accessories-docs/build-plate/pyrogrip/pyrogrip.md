@@ -21,10 +21,11 @@ Supported Printer Models
 
 | Print Area        | Compatible Models |
 | ----------------- | ----------------- |
-| **180mm × 180mm** | [`Bambu Lab A1 mini`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro)                                                                                                                     |
-| **256mm × 256mm** | [`Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S` `Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro)                                                                              |
-| **330mm × 320mm** | [`Bambu Lab H2C`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?_pos=3&_sid=e99b2e229&_ss=r&variant=42381362462818)                                                                                                                         |
-| **350mm × 320mm** | [`Bambu Lab H2D Pro` `Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/collections/all-products/products/biqu-panda-buildplate-cryogrip-pro) |
+| 180 mm $\times$ 180 mm | `Bambu Lab A1 mini` |
+| 256 mm $\times$ 256 mm | `Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S` `Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D` |
+| 330 mm $\times$ 320 mm | [`Bambu Lab H2C`](https://biqu.equipment/products/biqu-pyrogrip-build-plate?variant=42381363183714) |
+| 330 mm $\times$ 320 mm | [`Bambu Lab H3C`](https://biqu.equipment/products/biqu-pyrogrip-build-plate?variant=51340334858338) (dedicated H3C plate) |
+| 350 mm $\times$ 320 mm | `Bambu Lab H2D Pro` [`Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/products/biqu-pyrogrip-build-plate?variant=42381363150946) |
 
 ## PyroGrip | Stick It to the Heat.
 
@@ -40,7 +41,7 @@ Supported Printer Models
 
     <ImageView src={require('@site/docs/accessories-docs/build-plate/pyrogrip/img/erweima.webp').default} width="50%"/>
 
-- **50mm Printed Grid**: A 50mm × 50mm grid is printed on the surface to assist with alignment and measurement.
+- **50 mm Printed Grid**: A 50 mm $\times$ 50 mm grid is printed on the surface to assist with alignment and measurement.
 
     <ImageView src={require('./img/wangge.webp').default} width="50%"/>
 

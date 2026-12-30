@@ -21,19 +21,23 @@ The CryoGrip Pro Series is available in two distinct product lines to suit diffe
 
 Supported Printer Models
 
-| Print Area        | Compatible Models |
+| Size | Compatible Models |
 | ----------------- | ----------------- |
-| **180mm × 180mm** | [`Bambu Lab A1 mini`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro)                                                                                                                             |
-| **250mm × 210mm** | [`Prusa MK4` `Prusa MK4S` `Prusa MK3` `Prusa MK3S` `Prusa CORE One`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_sid=ebdac5c2b&_ss=r&variant=41660169945186)                                                                    |
-| **220mm × 220mm** | [`Adventurer 5M` `Ender 3` `Ender V2` `Ender Pro` `Ender 3S` `Ender CR20` `Ender 5` `Sovol SV05`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_sid=ebdac5c2b&_ss=r&variant=41660169945186)                                       |
-| **250mm × 250mm** | [`Anycubic Kobra 3`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=2&_sid=bd90e93a4&_ss=r&variant=41614648737890)                                                                                                                    |
-| **256mm × 256mm** | [`Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S` `Bambu Lab P2S` `Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D` ](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro) [`ELEGOO CC/CC2`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_psq=ELEGOO+CC%2FCC2&_ss=e&_v=1.0&variant=42378471800930) |
-| **270mm × 270mm** | [`Snapmaker U1`](https://biqu.equipment/products/biqu-cryogrip-pro-buildplate-double-sided-7-layer-composite-with-high-magnetic-spring-steel-low-energy-printing-for-snapmaker-u1?_pos=1&_psq=Snapmaker+U1&_ss=e&_v=1.0)                                                                                                                        |
-| **300mm × 300mm** | [`QIDI plus4` `K1 Max`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_psq=QIDI+plus4&_ss=e&_v=1.0&variant=41614648705122)                                                                                                                 |
-| **330mm × 320mm** | [`Bambu Lab H2C`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?_pos=3&_sid=e99b2e229&_ss=r&variant=42381362462818)                                                                                                                                 |
-| **350mm × 320mm** | [`Bambu Lab H2D Pro` `Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?_pos=3&_sid=e99b2e229&_ss=r&variant=42381362462818)                                                                                                       |
-| **350mm × 350mm** | [`Voron 350` `Sovol SV08` `K2 Plus`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_sid=ed15ddb67&_ss=r&variant=41660170010722)                                                                                                    |
-| **360mm × 360mm** | [`Prusa XL`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-buildplate-for-voron-300-anycubic-kobra-3?_pos=1&_psq=Prusa+XL&_ss=e&_v=1.0&variant=42270792908898)                                                                                                                            |
+| 180 mm $\times$ 180 mm | [`Bambu Lab A1 mini`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?variant=41574696190050) |
+| 220 mm $\times$ 220 mm | [`Adventurer 5M` `Ender 3` `Ender V2` `Ender Pro` `Ender 3S` `Ender CR20` `Ender 5` `Sovol SV05`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41660169977954) |
+| 250 mm $\times$ 210 mm | [`Prusa MK4` `Prusa MK4S` `Prusa MK3` `Prusa MK3S` `Prusa CORE One` `Prusa CORE One+`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41660169945186) |
+| 250 mm $\times$ 250 mm | [`Anycubic Kobra 3`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41614648737890) |
+| 256 mm $\times$ 256 mm | [`Bambu Lab A1` `Bambu Lab P1P` `Bambu Lab P1S` `Bambu Lab P2S` `Bambu Lab X1C` `Bambu Lab X1E` `Bambu Lab X2D`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?variant=41446028935266) [`ELEGOO CC/CC2`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=42378471800930) |
+| 260 mm $\times$ 260 mm | [`Anycubic Kobra X` `Anycubic Kobra S1`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=50570871865442) (Frostbite) |
+| 270 mm $\times$ 270 mm | [`Snapmaker U1`](https://biqu.equipment/products/biqu-cryogrip-pro-buildplate-double-sided-7-layer-composite-with-high-magnetic-spring-steel-low-energy-printing-for-snapmaker-u1?_pos=1&_psq=Snapmaker+U1&_ss=e&_v=1.0) [`QIDI Q2`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=50627835330658) |
+| 300 mm $\times$ 300 mm | [`QIDI plus4`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41614648705122) [`K1 Max`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41660169912418) |
+| 330 mm $\times$ 320 mm | [`Bambu Lab H2C` `Bambu Lab A2L`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?variant=42381362462818) |
+| 330 mm $\times$ 320 mm | [`Bambu Lab H3C`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?variant=51594335354978) (Glacier for H3C) |
+| 350 mm $\times$ 320 mm | `Bambu Lab H2D Pro` [`Bambu Lab H2D` `Bambu Lab H2S`](https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro?variant=41997159530594) |
+| 350 mm $\times$ 350 mm | [`Voron 350` `Sovol SV08`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=41660170010722) [`K2 Plus`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=42035575849058) |
+| 360 mm $\times$ 360 mm | [`Prusa XL`](https://biqu.equipment/products/biqu-cryogrip-pro-glacier-build-plate?variant=42270792908898) |
+
+For the Bambu Lab H3C, choose the dedicated H3C plate. The H2C plate has the same nominal dimensions but may not fit every H3C printer.
 
 ## Supported Materials Comparison
 
@@ -58,7 +62,7 @@ Supported Printer Models
 
 ## CryoGrip Pro Glacier Series
 
-The **CryoGrip Pro Glacier** features a refined surface texture designed for effortless, beginner-friendly printing. Most common filaments print cleanly without the need for glue. PLA adheres securely at just **45°C**, while PETG requires only **60°C**—delivering reliable performance with significantly less heat. Lower operating temperatures dramatically reduce warping and "spaghetti" failures, especially on large-format prints. The advanced coating also improves energy efficiency, reduces nozzle clogging risk, and promotes more sustainable, stress-free printing.
+The **CryoGrip Pro Glacier** features a refined surface texture designed for effortless, beginner-friendly printing. Most common filaments print cleanly without the need for glue. PLA adheres securely at just **$45\,^\circ\mathrm{C}$**, while PETG requires only **$60\,^\circ\mathrm{C}$**—delivering reliable performance with significantly less heat. Lower operating temperatures dramatically reduce warping and "spaghetti" failures, especially on large-format prints. The advanced coating also improves energy efficiency, reduces nozzle clogging risk, and promotes more sustainable, stress-free printing.
 
 - **Energy Efficient & Cost Saving**: Achieve ultra-strong adhesion at lower bed temperatures, significantly reducing power consumption and cutting electricity costs—without compromising print stability.
 
@@ -78,13 +82,13 @@ The **CryoGrip Pro Glacier** features a refined surface texture designed for eff
 
 ## CryoGrip Pro Frostbite Cool Plate
 
-The **CryoGrip Pro Frostbite** features a more aggressive textured surface than Glacier, purpose-built for ultra-low-temperature performance. PLA adheres securely at just **30°C**, and PETG at only **50°C**, delivering ultra-strong adhesion with minimal heat. ABS should be printed at standard recommended temperatures. Frostbite is optimized specifically for PLA, PETG, and ABS and is not intended for other materials.
+The **CryoGrip Pro Frostbite** features a more aggressive textured surface than Glacier, purpose-built for ultra-low-temperature performance. PLA adheres securely at just **$30\,^\circ\mathrm{C}$**, and PETG at only **$50\,^\circ\mathrm{C}$**, delivering ultra-strong adhesion with minimal heat. ABS should be printed at standard recommended temperatures. Frostbite is optimized specifically for PLA, PETG, and ABS and is not intended for other materials.
 
 - **Ultra-Low Energy Consumption**: Achieves ultra-strong adhesion at exceptionally low bed temperatures, dramatically reducing power usage without sacrificing stability.
 
     <ImageView src={require('./img/f1.webp').default} width="30%"/>
 
-- **Ultra-Strong Adhesion**: Even at 30°C, parts maintain stable adhesion, reducing detachment risk and improving success rates during large-format printing.
+- **Ultra-Strong Adhesion**: Even at $30\,^\circ\mathrm{C}$, parts maintain stable adhesion, reducing detachment risk and improving success rates during large-format printing.
 
     <ImageView src={require('./img/f4.webp').default} width="30%"/>
 
