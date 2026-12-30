@@ -1,15 +1,21 @@
 ---
 sidebar_position: 10
+description: EZ 系列步进电机驱动引脚图
 ---
 
 # EZ 系列引脚
 
 EZ 驱动的引脚图
 
-import EZPin1 from "./img/ez-pin-1.svg";
+<div className="row">
+    <div className="col col--6">
 
-<EZPin1 class="left-image" width="40%" height="auto"/>
+        ![](./img/ez-pin-1.svg)
 
-import EZPin2 from "./img/ez-pin-2.svg";
+    </div>
+    <div className="col col--6">
 
-<EZPin2 class="right-image" width="40%" height="auto"/>
+        ![](./img/ez-pin-2.svg)
+
+    </div>
+</div>

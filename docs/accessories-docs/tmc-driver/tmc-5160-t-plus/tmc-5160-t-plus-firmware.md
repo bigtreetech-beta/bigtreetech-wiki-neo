@@ -43,6 +43,8 @@ stealthchop_threshold: 0
 
 `run_current` 使用电流有效值，示例中的 0.80 A 等于 800 mA。请根据电机和驱动的额定值以及插座限制调整，切勿填入峰值电流。`sense_resistor` 对应模块的采样电阻，单位为欧姆。
 
+TMC5160T Plus 的最大电流有效值为 10.6 A，但 Klipper 的 `[tmc5160]` 配置段只接受不超过 10 A 的 `run_current`。超过此值时，Klipper 会报配置错误。
+
 `interpolate: False` 关闭内部插值。`stealthchop_threshold: 0` 关闭 stealthChop，使用 spreadCycle。
 
 保存配置，确认供电正常后重启 Klipper。在控制台发送 `DUMP_TMC STEPPER=stepper_x`。如果输出包含 `DRV_STATUS` 等寄存器的值，说明 Klipper 能读取驱动状态。

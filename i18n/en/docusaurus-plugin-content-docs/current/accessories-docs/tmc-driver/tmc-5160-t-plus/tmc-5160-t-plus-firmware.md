@@ -43,6 +43,8 @@ stealthchop_threshold: 0
 
 `run_current` is the RMS current. The example uses 0.80 A, equivalent to 800 mA. Adjust it within the motor, driver and connector ratings. Never enter peak current. `sense_resistor` is the resistance of the sense resistor in ohms.
 
+The TMC5160T Plus supports up to 10.6 A RMS, but Klipper limits `run_current` to 10 A in the `[tmc5160]` section. Higher values cause a configuration error.
+
 `interpolate: False` disables internal interpolation. `stealthchop_threshold: 0` disables stealthChop and selects spreadCycle.
 
 Save the configuration, verify power and restart Klipper. Send `DUMP_TMC STEPPER=stepper_x` in the console. Register values such as `DRV_STATUS` confirm that Klipper can read the driver status.

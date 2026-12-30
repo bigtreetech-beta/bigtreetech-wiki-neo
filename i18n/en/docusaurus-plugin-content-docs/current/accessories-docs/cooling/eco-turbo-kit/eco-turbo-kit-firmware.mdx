@@ -46,8 +46,8 @@ Check the [signal and power wiring](./eco-turbo-kit-hardware.mdx) first. Make su
     <TabItem value="marlin" label="Marlin">
 
         1. Enable `FAN_SOFT_PWM`.
-        2. Set `SOFT_PWM_SCALE` to `5`.
-        3. Recompile and flash the firmware. Use the fan control menu to check that you can change the fan speed and stop the fan.
+        2. Set `SOFT_PWM_SCALE` to `5`. This increases the software PWM frequency for both the fan and the heaters and reduces the control resolution.
+        3. Recompile and flash the firmware. Use the fan control menu to check that you can change the fan speed and stop the fan. Before printing, check that the hotend and bed temperatures stabilize near their respective targets.
 
     </TabItem>
 
