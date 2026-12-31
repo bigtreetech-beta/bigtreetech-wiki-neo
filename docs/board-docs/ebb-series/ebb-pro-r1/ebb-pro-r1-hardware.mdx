@@ -5,25 +5,17 @@ description: EBB PRO R1 硬件功能
 
 # EBB PRO R1 硬件功能
 
-{/* import lib start */}
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
-
-import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
-
-{/* import lib end */}
-
 ## 机械尺寸
 
-<Model3DCard
+<ResourceCard
+    title="工具板三维模型"
     fileType="STEP"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
     fileName="ebb-pro-r1-release.zip"
 />
 
-<Model3DCard
-    fileType="STEP"
+<ResourceCard
+    title="背板模板"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
     fileName="ebb-pro-r1-backplate-template.STEP"
 />
@@ -33,10 +25,10 @@ import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
 
 ## Pinout
 
-<SchematicCard 
-    fileName="ebb-pro-r1-schematic-release.pdf"
+<ResourceCard
+    title="电路原理图"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
-
+    fileName="ebb-pro-r1-schematic-release.pdf"
 />
 
 <ImageView

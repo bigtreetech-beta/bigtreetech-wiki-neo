@@ -5,12 +5,6 @@ description: EBB PRO R1 Firmware Configuration
 
 # EBB PRO R1 Firmware Configuration
 
-{/* import lib start */}
-
-import { ConfigFileCard } from "@neko_vecter/component-cards";
-
-{/* import lib end */}
-
 ## Flash Klipper Firmware
 
 Follow the [STM32H723 firmware guide](../ebb-firmware-h723.mdx) to build and flash Klipper.
@@ -29,7 +23,8 @@ Replace `canbus_uuid` in `[mcu ebbpro]` with the actual toolboard UUID. The exam
 
 If the sensor is connected directly to TH0, remove the three MAX31865 `spi_software_*` lines from `[extruder]`. Set `sensor_type` to match your sensor and use `sensor_pin: ebbpro:PB1` and `pullup_resistor: 2200`.
 
-<ConfigFileCard
+<ResourceCard
+    title="Klipper example"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
