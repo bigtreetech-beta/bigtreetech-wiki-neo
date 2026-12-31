@@ -1,10 +1,14 @@
 # Panda PTFree
 
+<PurchaseCard
+    product="Panda PTFree"
+    store="biqu"
+    href="https://bit.ly/42q5Oc0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/panda_ptfree.webp').default} width="50%" class="right-image"/>
-
-- 产品链接: [点击购买](https://bit.ly/42q5Oc0)
 
 ## 修订历史
 

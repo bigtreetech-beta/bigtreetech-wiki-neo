@@ -1,10 +1,15 @@
 # Panda Lux RGB PX
 
+<PurchaseCard
+    product="Panda Lux RGB PX"
+    store="biqu"
+    href="https://bit.ly/3Iejmk0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/panda_lux_rgb_px_title.webp').default} width="40%" class="right-image"/>
 
-- 产品链接: [点击购买](https://bit.ly/3Iejmk0)
 - GitHub: [固件](https://github.com/bigtreetech/Panda-Lux-RGB)
 - MakerWorld: [前往 MakerWorld 获取打印文件](https://makerworld.com/en/models/1795232-panda-lux-rgb-mounting-shell#profileId-1913824)
 

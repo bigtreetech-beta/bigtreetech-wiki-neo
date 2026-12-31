@@ -1,10 +1,14 @@
 # Panda PTFree
 
+<PurchaseCard
+    product="Panda PTFree"
+    store="biqu"
+    href="https://bit.ly/42q5Oc0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-ptfree/img/en/panda-ptfree.webp').default} width="50%" class="right-image"/>
-
-- **Product Link**: [Click to buy](https://bit.ly/42q5Oc0)
 
 ## <span id="修订历史" style={{scrollMarginTop: "inherit"}} />Revision Log
 
