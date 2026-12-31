@@ -1,10 +1,14 @@
 # Panda Turbo Kit
 
+<PurchaseCard
+    product="Panda Turbo Kit"
+    store="biqu"
+    href="https://bit.ly/4mVyx10"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/panda_turbo_kit_title.webp').default} width="40%" class="right-image"/>
-
-产品链接: https://bit.ly/4mVyx10
 
 GitHub: https://github.com/bigtreetech/Panda-Turbo-Kit
 
@@ -226,9 +230,7 @@ Panda Turbo Kit 支持内循环与外循环两种气流模式，并可通过拨�
 
 <ImageView src={require('./img/panda_turbo_kit_installation31.webp').default} width="60%"/>
 
-## 购买链接
-
-https://bit.ly/4mVyx10
+## 技术支持
 
 如果您在使用产品过程中遇到任何问题，请提交支持工单：
 

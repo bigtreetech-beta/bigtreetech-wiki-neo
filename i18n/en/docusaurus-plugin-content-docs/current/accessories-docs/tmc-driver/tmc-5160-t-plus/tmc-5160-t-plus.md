@@ -5,6 +5,12 @@ description: TMC5160T Plus stepper motor driver specifications and installation
 
 # TMC5160T Plus
 
+<PurchaseCard
+    product="TMC5160T Plus"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160-t-plus/img/tmc-5160-t-plus-title.webp').default} width="35%" class="right-image"/>
@@ -38,7 +44,3 @@ The 8–60 V DC range applies only to HVIN. The mainboard must supply no more th
 
 1. [Installation and wiring](./tmc-5160-t-plus-hardware.md)
 2. [Klipper and Marlin configuration](./tmc-5160-t-plus-firmware.md)
-
-## Where to Buy
-
-[TMC5160T Plus on the BIQU store](<https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322>)

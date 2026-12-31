@@ -1,10 +1,14 @@
 # Panda Turbo Kit
 
+<PurchaseCard
+    product="Panda Turbo Kit"
+    store="biqu"
+    href="https://bit.ly/4mVyx10"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_title.webp').default} width="40%" class="right-image"/>
-
-- [Product link](https://bit.ly/4mVyx10)
 
 - [GitHub repository](https://github.com/bigtreetech/Panda-Turbo-Kit)
 
@@ -240,9 +244,7 @@ Toggle the lever rightward to draw cool external air—reducing heat buildup for
 
 <ImageView src={require('@site/docs/panda-series/module/panda-turbo-kit/img/panda_turbo_kit_installation31.webp').default} width="60%"/>
 
-## <span id="购买链接" style={{scrollMarginTop: "inherit"}} />Product Purchase Link
-
-https://bit.ly/4mVyx10
+## Support
 
 If you have any issues with the product, please submit a support ticket.
 

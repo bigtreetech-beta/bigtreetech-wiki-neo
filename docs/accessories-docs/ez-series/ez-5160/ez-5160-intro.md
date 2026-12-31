@@ -5,6 +5,12 @@ description: EZ5160 Pro 步进电机驱动模块的规格与安装
 
 # EZ5160 Pro
 
+<PurchaseCard
+    product="EZ5160 Pro"
+    store="biqu"
+    href="https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/ez-5160-title.webp').default} width="35%" class="right-image"/>
@@ -36,7 +42,3 @@ EZ 插座最大承受电流为 3 A。供电电压超过 36 V 或电流超过 1.5
 
 1. [硬件安装与接线](./ez-5160-hardware.md)
 2. [Klipper 和 Marlin 配置](./ez-5160-firmware.md)
-
-## 产品购买链接
-
-[EZ5160 Pro 官方购买链接](<https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082>)

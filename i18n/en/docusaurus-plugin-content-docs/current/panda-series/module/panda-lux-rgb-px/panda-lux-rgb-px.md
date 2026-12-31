@@ -1,12 +1,17 @@
 # Panda Lux RGB PX
 
+<PurchaseCard
+    product="Panda Lux RGB PX"
+    store="biqu"
+    href="https://bit.ly/3Iejmk0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-lux-rgb-px/img/panda_lux_rgb_px_title.webp').default} width="40%" class="right-image"/>
 
-* **Product Link**: [Click to Buy](https://bit.ly/3Iejmk0)
-* **GitHub**: [Repository](https://github.com/bigtreetech/Panda-Lux-RGB)
-* **MakerWorld**: [Download Print Files](https://makerworld.com/en/models/1795232-panda-lux-rgb-mounting-shell#profileId-1913824)
+- **GitHub**: [Repository](https://github.com/bigtreetech/Panda-Lux-RGB)
+- **MakerWorld**: [Download Print Files](https://makerworld.com/en/models/1795232-panda-lux-rgb-mounting-shell#profileId-1913824)
 
 ## <span id="修订历史" style={{scrollMarginTop: "inherit"}} />Revision Log
 

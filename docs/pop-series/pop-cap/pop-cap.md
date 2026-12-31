@@ -1,10 +1,14 @@
 # PopCap
 
+<PurchaseCard
+    product="PopCap"
+    store="taobao"
+    href="https://item.taobao.com/item.htm?id=1035587162829"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/pop-popcap-1.webp').default} width="50%" class="right-image"/>
-
-产品购买链接：[PopCap](https://item.taobao.com/item.htm?id=1035587162829)
 
 ## 修订历史
 

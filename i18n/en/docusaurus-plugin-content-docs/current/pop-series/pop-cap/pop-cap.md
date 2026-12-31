@@ -1,10 +1,14 @@
 # PopCap
 
+<PurchaseCard
+    product="PopCap"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-popcap-snapmaker-u1-top-cover"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/pop-series/pop-cap/img/pop-popcap-1.webp').default} width="50%" class="right-image"/>
-
-Product Link: [Buy Here](https://biqu.equipment/products/biqu-popcap-snapmaker-u1-top-cover)
 
 ## Revision History
 

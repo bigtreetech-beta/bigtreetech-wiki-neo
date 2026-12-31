@@ -1,0 +1,109 @@
+.container {
+    container-type: inline-size;
+    margin-bottom: var(--ifm-leading);
+    --shop-accent: #23794f;
+    --shop-hover: #195f3d;
+    --shop-text: white;
+    --shop-tint: #e3f1e9;
+    --shop-border: #bbd7c7;
+    --shop-surface: white;
+}
+
+[data-theme='dark'] .container {
+    --shop-accent: #39d6af;
+    --shop-hover: #6ae6c5;
+    --shop-text: #082f24;
+    --shop-tint: #15362f;
+    --shop-border: #285348;
+    --shop-surface: #171e1c;
+}
+
+.container .card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px 18px;
+    margin: 0;
+    line-height: 1.45;
+    color: var(--ifm-font-color-base);
+    background: var(--shop-surface);
+    border-color: var(--shop-border);
+    text-decoration: none;
+}
+
+.card svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bag {
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+    border-radius: 12px;
+    background: var(--shop-tint);
+    color: var(--shop-accent);
+}
+
+.body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.details {
+    display: grid;
+    gap: 2px;
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+}
+
+.store {
+    color: var(--ifm-color-emphasis-700);
+    font-size: 0.875rem;
+}
+
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 17px;
+    min-height: 46px;
+    border-radius: 9px;
+    font-weight: 650;
+    white-space: nowrap;
+    background: var(--shop-accent);
+    color: var(--shop-text);
+}
+
+.card:is(:hover, :focus-visible) {
+    border-color: var(--shop-accent);
+    outline-color: var(--shop-accent);
+}
+
+.card:is(:hover, :focus-visible) .action {
+    background: var(--shop-hover);
+}
+
+@container (max-width: 560px) {
+    .container .card { gap: 10px; padding: 13px; }
+    .bag { width: 40px; height: 40px; padding: 9px; }
+    .details { font-size: 1rem; }
+    .store { font-size: 0.8125rem; }
+    .action { min-height: 44px; font-size: 0.9375rem; gap: 7px; padding: 10px 14px; }
+}
+
+@container (max-width: 345px) {
+    .card > :first-child { display: none; }
+}
+
+@container (max-width: 275px) {
+    .body { flex-direction: column; align-items: stretch; }
+}

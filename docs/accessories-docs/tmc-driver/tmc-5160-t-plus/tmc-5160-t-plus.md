@@ -5,6 +5,12 @@ description: TMC5160T Plus 步进电机驱动模块的规格与安装
 
 # TMC5160T Plus
 
+<PurchaseCard
+    product="TMC5160T Plus"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/tmc-5160-t-plus-title.webp').default} width="35%" class="right-image"/>
@@ -38,7 +44,3 @@ TMC5160T Plus 是一款外置步进电机驱动模块，采用 8 个功率 MOSFE
 
 1. [硬件安装与接线](./tmc-5160-t-plus-hardware.md)
 2. [Klipper 和 Marlin 配置](./tmc-5160-t-plus-firmware.md)
-
-## 产品购买链接
-
-[TMC5160T Plus 官方购买链接](<https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322>)

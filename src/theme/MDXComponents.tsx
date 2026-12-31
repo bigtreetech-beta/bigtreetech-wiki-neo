@@ -1,6 +1,7 @@
 import React from 'react';
 import MDXComponents from '@theme-original/MDXComponents';
 import { ImageView } from '@site/src/components/ImageView';
+import { PurchaseCard } from '@site/src/components/PurchaseCard';
 import { ResourceCard } from '@site/src/components/ResourceCard';
 import useBoardLink from '@site/src/hooks/useBoardLink';
 
@@ -15,5 +16,6 @@ export default {
     ...MDXComponents,
     a: BoardAwareLink,
     ImageView,
+    PurchaseCard,
     ResourceCard,
 };
