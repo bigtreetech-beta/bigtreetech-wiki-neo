@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="S2DW"
+    store="biqu"
+    href="https://biqu.equipment/products/adxl-345-accelerometer-board-for-36-stepper-motors?variant=40446852759650"
+/>
+
 <div className="div-table sensor-specs">
 
 <ImageView src={require('./img/lis2dw-main.png').default} width="45%" className="right-image"/>

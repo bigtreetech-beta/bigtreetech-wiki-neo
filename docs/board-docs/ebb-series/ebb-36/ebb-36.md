@@ -11,6 +11,8 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+[购买 EBB36 CAN V1.2（不带 MAX31865）](https://biqu.equipment/products/bigtreetech-ebb36-42-can-bus-u2c-v2-1-klipper-board?variant=39760665215074)
+
 <div class="div-table">
 
 <ImageView src={require('./img/ebb_36_title.png').default} width="40%" class="right-image"/>
