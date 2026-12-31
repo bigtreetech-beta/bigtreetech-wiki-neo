@@ -1,0 +1,232 @@
+---
+description: Install the PopCool cooling fan on the Snapmaker U1, connect the power splitter cable and check fan operation.
+---
+
+# PopCool
+
+<PurchaseCard
+    product="PopCool"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-popcool"
+/>
+
+<div class="div-table">
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-title.webp').default}
+    width="40%"
+    class="right-image"
+/>
+
+## Product Overview
+
+PopCool fits behind the right outer panel of the Snapmaker U1 and cools the stepper driver heatsink on the mainboard. A thermal switch attached to the heatsink turns the fan on and off automatically.
+
+</div>
+
+## Specifications
+
+| Item | Specification |
+| --- | --- |
+| Product name | PopCool |
+| Rated voltage | 24 V DC |
+| Power range | 0.1–2.7 W |
+| Fan type | 5015 blower fan |
+| Rated speed | 6000 rpm |
+| Fan starts | When the heatsink temperature rises to 45–50 $^\circ\mathrm{C}$ |
+| Fan stops | When the heatsink temperature drops below 45 $^\circ\mathrm{C}$ |
+| Fan dimensions | 51 $\times$ 51 $\times$ 15 mm |
+| Dimensions with printed housing | 133 $\times$ 102 $\times$ 40 mm |
+
+## Before Installation
+
+### Package Contents
+
+| Item | Quantity |
+| --- | --- |
+| 5015 blower fan with thermal switch | 1 |
+| Power splitter cable | 1 |
+| 2.0 mm hex key | 1 |
+| M3 $\times$ 18 self-tapping screw | 4 |
+| M3 $\times$ 10 self-tapping screw | 4 |
+
+Use two screws of each size for installation. The other two of each size are spares.
+
+The thermal switch comes with pre-applied adhesive.
+
+<ImageView
+    src={require('./img/pop-cool-package-contents.webp').default}
+    width="45%"
+/>
+
+### Print the Housing
+
+Before disassembling the printer, download the [housing model from MakerWorld](https://makerworld.com/en/models/3630361-popcool-housing-mounting-bracket-3d-model?from=search#profileId-4162740) or scan the QR code below. Select your printer in the slicer and print one housing at 100% scale. Remove any remaining support material from the air duct, grille and screw holes.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-printed-housing.webp').default}
+    width="45%"
+/>
+
+<ImageView
+    src={require('./img/pop-cool-model-qr.webp').default}
+    width="31%"
+/>
+
+## Installation Guide
+
+### Step 1: Unload the Right-Side Filament and Disconnect Power
+
+Wait for printing to finish. When you face the front of the printer, the feeder on the right serves channels 3 and 4. On the U1 touchscreen, open the filament unloading screen, select the loaded channels on the right and tap Unload. Once unloading is complete, wind the remaining filament back onto the spools and remove the right-side spools and spool holders.
+
+:::warning[Disconnect Power Before Disassembly]
+
+Turn off the printer and unplug the power cord. Allow the hotends and build plate to cool before disassembling the printer.
+
+:::
+
+Group the original screws by location so you can reinstall them in the correct places.
+
+### Step 2: Remove the Right-Side Feeder
+
+Hold down the clip on the bottom of the feeder and slide the feeder toward the front of the printer until it clears the mounting slot. Support the feeder, press the locking tab on the rear cable connector and pull the plug out by its housing. If the PTFE tubes are in the way, note which tube goes to each channel before pressing the release collars and pulling out the tubes.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-feeder.webp').default}
+    width="100%"
+/>
+
+From left to right, remove the spool holder, press the clip and slide the feeder in the direction of the arrow, then locate the cable on the back.
+
+### Step 3: Disconnect the Toolhead Cables and Loosen the Top Panel
+
+Locate the USB cables for toolheads 1 through 4 along the rear edge of the black top panel. Note the numbered position of each plug. Use a 2.0 mm hex key to remove the two screws on each plug (eight screws in total), then unplug all four cables.
+
+Remove the silicone plugs at the four corners of the top panel and the four screws underneath. Gently lift the right edge of the top panel to expose the upper edge of the right outer panel.
+
+<ImageView
+    src={require('./img/pop-cool-top-cover.webp').default}
+    width="100%"
+/>
+
+The red boxes mark the four corner fasteners on the top panel and the four USB plugs along its rear edge. Two screws secure each plug.
+
+### Step 4: Remove the Three Groups of Side Panel Screws
+
+Keep the right edge of the top panel slightly raised and remove the four screws along the top of the right outer panel.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-panel-upper-screws.webp').default}
+    width="100%"
+/>
+
+The four mounting holes form a horizontal row under the top panel.
+
+From outside the printer, remove one screw from each of the two spool holder holes. From inside the print chamber, remove the two screws on the right inner panel. The three groups contain eight screws in total.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-panel-side-screws.webp').default}
+    width="100%"
+/>
+
+The left image shows the two mounting points inside the spool holder holes. The right image shows the two mounting points inside the print chamber.
+
+### Step 5: Disconnect the Two RFID Cables from the Side Panel
+
+Support the right outer panel and pull it slightly away from the printer. Note where each RFID antenna cable connects. Press the locking tab on each plug and pull it out by its housing. Pass the feeder cable through the panel opening and remove the panel.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-rfid.webp').default}
+    width="100%"
+/>
+
+The red boxes mark the two RFID sockets labeled CH3 and CH4 on the mainboard.
+
+For more illustrations, see the panel removal section of the [Snapmaker U1 main control board replacement guide](https://wiki.snapmaker.com/en/snapmaker_u1/troubleshooting/main_control_board_replacement_guide).
+
+### Step 6: Disconnect the Mainboard Power Cable
+
+Confirm that the printer is unplugged. Facing the mainboard, follow the red and black power wires to the **white power plug at the lower right of the mainboard**. Note the cable routing, press the locking tab and pull the plug out by its housing.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-power-connector.webp').default}
+    width="100%"
+/>
+
+The cyan box marks the mainboard power plug. The right image shows a close-up.
+
+### Step 7: Reconnect Mainboard Power and Leave the Fan Connector Free
+
+The supplied power splitter cable has three connectors. Use the two large connectors to restore the mainboard power connection as shown below. Leave the small connector free for the fan. Align the locking tabs and fully seat each connector.
+
+| Splitter cable connector | Where to connect it |
+| --- | --- |
+| Large connector that mates with the original plug | Connect it to the power plug you removed in Step 6. |
+| Large connector shaped like the original plug | Insert it into the mainboard power socket vacated in Step 6. |
+| Small connector | Leave it near the heatsink. Connect it after installing the fan in the housing. |
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-power-splitter.webp').default}
+    width="100%"
+/>
+
+The left image shows the supplied splitter cable. The right image shows the cable routing after reconnecting the mainboard.
+
+Follow the original cable routing and leave some slack at the connectors. Keep the cables clear of the fan impeller, Z-axis lead screws and guide rods.
+
+### Step 8: Secure the Fan Inside the Printed Housing
+
+Place the housing with its inner side facing up. Align the fan's **round inlet** with the circular opening in the housing. Point the **rectangular outlet** toward the air duct on the grille side. Route the fan cable through the notch.
+
+Align the mounting tabs at both ends of the fan with the screw holes in the housing. Secure the fan with **two long M3 $\times$ 18 self-tapping screws**. Tighten them just enough to keep the fan from moving.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-fan-mount.webp').default}
+    width="100%"
+/>
+
+The right image shows the inside of the housing. The cyan circles mark the fan mounting holes, and the arrow indicates the airflow direction.
+
+### Step 9: Attach the Thermal Switch to the Side of the Heatsink
+
+Locate the silver stepper driver heatsink on the right side of the mainboard. Peel the backing off the adhesive on the thermal switch. Press the sensing end firmly against the flat outside face of the outermost fin. Check that the switch is secure, then connect the fan plug to the small connector you left free in Step 7.
+
+<ImageView
+    src={require('./img/pop-cool-thermal-switch.webp').default}
+    width="100%"
+/>
+
+The left image shows the white thermal switch. The cyan box in the center image marks the driver heatsink. The right image shows where to attach the sensing end to the side of the heatsink.
+
+### Step 10: Secure the Housing
+
+Position the grille over the entire heatsink. Align the upper-left and lower-right mounting holes with the original mounting points. If screws are already installed there, remove and keep them. Check that the underside of the housing clears the mainboard components and cables. Secure the housing with **two short M3 $\times$ 10 self-tapping screws**.
+
+<ImageView
+    src={require('@site/docs/pop-series/pop-cool/img/pop-cool-housing-mount.webp').default}
+    width="100%"
+/>
+
+The images show the two diagonal mounting points and the connected power cable. Before closing the panel, check that the fan opening and grille are unobstructed.
+
+### Step 11: Reassemble the Printer
+
+**Right outer panel**
+
+Pass the feeder cable back through the panel opening and reconnect both RFID cables to their original sockets. Align the panel and check that no cables are pinched along the edges. Reinstall all eight screws (four along the top, two in the spool holder holes and two inside the print chamber).
+
+**Top panel and feeder**
+
+Refit the top panel, reinstall the four corner screws and press the silicone plugs back in. Reconnect the four USB cables to their numbered ports and reinstall the eight retaining screws. Reconnect the right feeder cable and slide the feeder back into its slot. Reconnect the PTFE tubes to their original channels, then reinstall the spool holders and spools.
+
+## Initial Power-On Check
+
+After reassembly, plug in the printer and turn it on. Check that the U1 starts normally and that channels 3 and 4 feed filament correctly. Use the table below to check fan operation during printing.
+
+| Observation | What to check |
+| --- | --- |
+| The fan is off at cold startup | This is normal at low temperatures. The fan starts when the heatsink reaches 45–50 $^\circ\mathrm{C}$ and stops when it cools below 45 $^\circ\mathrm{C}$. |
+| The U1 does not power on | Turn off the printer and unplug the power cord. Check that the two large splitter connectors are firmly connected to the original power plug and the mainboard power socket. |
+| The heatsink is hot but the fan does not run | Confirm that the heatsink has reached the activation temperature. Turn off the printer and unplug the power cord. Check all three splitter connections and make sure the thermal switch is firmly attached to the heatsink. |
+| The fan makes a scraping noise | Turn off the printer and unplug the power cord. Check for cables touching the impeller and make sure the fan and housing are secure. |
+| The right feeder or spool recognition system malfunctions | Turn off the printer and unplug the power cord. For feeding problems, check the feeder connector and PTFE tubes. For spool recognition problems, check that both RFID cables are connected to their original sockets. |
