@@ -4,6 +4,12 @@ sidebar_position: 1
 
 # Panda Claw A1/A1 Mini
 
+<PurchaseCard
+    product="Panda Claw A1/A1 Mini"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-claw-extruder-gear?variant=41425356750946"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/Panda_Claw_A1mini_Title.webp').default} width="40%" class="right-image"/>

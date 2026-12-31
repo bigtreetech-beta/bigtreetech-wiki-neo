@@ -1,5 +1,11 @@
 # Panda Breeze
 
+<PurchaseCard
+    product="Panda Breeze"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-breeze-cross-flow"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-breeze/img/panda_breeze.webp').default} width="40%" class="right-image"/>

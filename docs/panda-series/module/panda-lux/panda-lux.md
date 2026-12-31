@@ -4,6 +4,12 @@ description: 查看 Panda Lux P1 / X1 LED 灯条的规格，了解如何在 Bamb
 
 # Panda Lux P1 / X1
 
+<PurchaseCard
+    product="Panda Lux P1 / X1"
+    store="biqu"
+    href="https://biqu.equipment/products/panda-lux-led-upgrade-kit?variant=41563727626338"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/Panda_Lux_Title.webp').default} width="40%" class="right-image"/>

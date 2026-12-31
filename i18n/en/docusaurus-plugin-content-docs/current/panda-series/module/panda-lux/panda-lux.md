@@ -4,6 +4,12 @@ description: Check the specifications and learn how to install and connect the P
 
 # Panda Lux P1 / X1
 
+<PurchaseCard
+    product="Panda Lux P1 / X1"
+    store="biqu"
+    href="https://biqu.equipment/products/panda-lux-led-upgrade-kit?variant=41563727626338"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-lux/img/Panda_Lux_Title.webp').default} width="40%" class="right-image"/>

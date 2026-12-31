@@ -1,5 +1,11 @@
 # Panda Extruder
 
+<PurchaseCard
+    product="Panda Extruder"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-extruder"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/panda_extruder_title.webp').default} width="50%" class="right-image"/>
