@@ -4,6 +4,12 @@ description: Panda Bamboo Feeder
 
 # Panda Bamboo Feeder
 
+<PurchaseCard
+    product="Panda Bamboo Feeder"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-bamboo-feeder-esp32-controlled-smart-filament?variant=42150662537314"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/01bpf-image.webp').default} width="45%" class="right-image"/>
