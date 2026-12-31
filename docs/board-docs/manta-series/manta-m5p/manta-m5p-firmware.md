@@ -41,7 +41,11 @@ ip link show can0
 
 先备份 `printer.cfg`。按主板版本和实际接线核对引脚，填入实际的 MCU 连接信息，并按打印机参数设置各轴行程和温度传感器类型。保存后执行 `RESTART`，确认 Klipper 就绪且喷嘴和热床读数接近室温，再测试加热和运动。
 
-[generic-bigtreetech-manta-m5p.cfg](https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg)
+<ResourceCard
+    title="Manta M5P Klipper 配置示例"
+    fileUrl="https://github.com/bigtreetech/Manta-M5P/blob/master/Firmware/Klipper/generic-bigtreetech-manta-m5p.cfg"
+    fileName="generic-bigtreetech-manta-m5p.cfg"
+/>
 
 ### 首次归零前检查
 

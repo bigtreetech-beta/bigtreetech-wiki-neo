@@ -20,13 +20,18 @@ Disconnect power and USB before wiring the board, inserting or removing drivers,
 
 ## Hardware Dimensions
 
-:::info[STEP Models]
+<ResourceCard
+    title="Manta M8P V1.0 3D model"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step"
+    fileName="BIGTREETECH MANTA M8P V1.0.step"
+/>
 
-Manta M8P V1.0 Model [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
-
-Manta M8P V1.1 Model [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
-
-:::
+<ResourceCard
+    title="Manta M8P V1.1 3D model"
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip"
+    fileName="BIGTREETECH MANTA M8P V1.1.step.zip"
+/>
 
 <Tabs groupId="m8p-dim">
     <TabItem value="m8p-dim-1" label="Front Dimensions" default>
@@ -39,13 +44,17 @@ Manta M8P V1.1 Model [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bi
 
 ## Pinout
 
-:::info[Schematic]
+<ResourceCard
+    title="Manta M8P V1.0 schematic"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH MANTA M8P V1.0-SCH.pdf"
+/>
 
-Manta M8P V1.0 Schematic [BIGTREETECH MANTA M8P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf>)
-
-Manta M8P V1.1 Schematic [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M8P V1.1 schematic"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf"
+    fileName="BIGTREETECH MANTA M8P V1.1-SCH.pdf"
+/>
 
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>

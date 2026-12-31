@@ -132,6 +132,20 @@ If Klipper reports `Unable to write tmc spi` or Marlin reports `All HIGH` or `Al
 
 ## Downloads and References
 
-- [TMC5160T Pro V1.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/TMC5160T%20Pro%20V1.0%20User%20Manual.pdf>)
-- [TMC5160T Pro schematic (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/Hardware/BIGTREETECH%20TMC5160T_Pro-SCH.pdf>)
-- [TMC5160 Pro V1.1 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/3D/TMC5160_Pro%20V1.1.step>) (V1.1 mechanical reference only)
+<ResourceCard
+    title="TMC5160T Pro V1.0 user manual"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/TMC5160T%20Pro%20V1.0%20User%20Manual.pdf"
+    fileName="TMC5160T Pro V1.0 User Manual.pdf"
+/>
+
+<ResourceCard
+    title="TMC5160T Pro schematic"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/Hardware/BIGTREETECH%20TMC5160T_Pro-SCH.pdf"
+    fileName="BIGTREETECH TMC5160T_Pro-SCH.pdf"
+/>
+
+<ResourceCard
+    title="TMC5160 Pro V1.1 3D model (V1.1 mechanical reference only)"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/3D/TMC5160_Pro%20V1.1.step"
+    fileName="TMC5160_Pro V1.1.step"
+/>

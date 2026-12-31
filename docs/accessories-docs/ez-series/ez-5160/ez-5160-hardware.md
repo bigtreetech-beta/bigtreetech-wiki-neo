@@ -58,5 +58,14 @@ description: EZ5160 Pro 步进电机驱动模块的接线和安装注意事项
 
 ## 模型下载与参考资料 {/* #模型下载 */}
 
-- [EZ5160 Pro V1.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf>)
-- [EZ5160 Pro V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0.step>)
+<ResourceCard
+    title="EZ5160 Pro V1.0 用户手册"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf"
+    fileName="BIGTREETECH EZ5160 V1.0用户手册.pdf"
+/>
+
+<ResourceCard
+    title="EZ5160 Pro V1.0 三维模型"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0.step"
+    fileName="BIGTREETECH EZ5160 V1.0.step"
+/>

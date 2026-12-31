@@ -20,11 +20,12 @@ import TabItem from '@theme/TabItem';
 
 ## 外观尺寸
 
-:::info[STEP 模型]
-
-Manta M5P 模型 [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech/Manta-M5P/blob/master/3D/BIGTREETECH%20MANTA%20M5P-step.rar)
-
-:::
+<ResourceCard
+    title="Manta M5P 三维模型"
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/Manta-M5P/blob/master/3D/BIGTREETECH%20MANTA%20M5P-step.rar"
+    fileName="BIGTREETECH MANTA M5P-step.rar"
+/>
 
 <Tabs groupId="m5p-dim">
     <TabItem value="m5p-dim-1" label="正面尺寸" default>
@@ -37,11 +38,11 @@ Manta M5P 模型 [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech
 
 ## Pinout
 
-:::info[原理图]
-
-Manta M5P 原理图 [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M5P V1.0 原理图"
+    fileUrl="https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH MANTA M5P V1.0-SCH.pdf"
+/>
 
 <ImageView src={require('./img/manta-m5p-pinout.png').default} width="100%"/>
 

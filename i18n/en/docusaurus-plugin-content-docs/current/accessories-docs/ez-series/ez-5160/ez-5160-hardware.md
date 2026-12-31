@@ -58,5 +58,14 @@ With all power disconnected, select one power source for each socket in use. The
 
 ## <span id="模型下载" style={{scrollMarginTop: "inherit"}} />Downloads and References
 
-- [EZ5160 Pro V1.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0%20User%20Manual.pdf>)
-- [EZ5160 Pro V1.0 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0.step>)
+<ResourceCard
+    title="EZ5160 Pro V1.0 user manual"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0%20User%20Manual.pdf"
+    fileName="BIGTREETECH EZ5160 V1.0 User Manual.pdf"
+/>
+
+<ResourceCard
+    title="EZ5160 Pro V1.0 3D model"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-EZ-Driver/blob/main/BIGTREETECH%20EZ5160%20Pro%20V1.0/BIGTREETECH%20EZ5160%20V1.0.step"
+    fileName="BIGTREETECH EZ5160 V1.0.step"
+/>

@@ -20,13 +20,18 @@ import TabItem from '@theme/TabItem';
 
 ## 外观尺寸
 
-:::info[STEP 模型]
+<ResourceCard
+    title="Manta M8P V1.0 三维模型"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step"
+    fileName="BIGTREETECH MANTA M8P V1.0.step"
+/>
 
-Manta M8P V1.0 模型 [BIGTREETECH MANTA M8P V1.0.step](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.0.step)
-
-Manta M8P V1.1 模型 [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip)
-
-:::
+<ResourceCard
+    title="Manta M8P V1.1 三维模型"
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/3D/BIGTREETECH%20MANTA%20M8P%20V1.1.step.zip"
+    fileName="BIGTREETECH MANTA M8P V1.1.step.zip"
+/>
 
 <Tabs groupId="m8p-dim">
     <TabItem value="m8p-dim-1" label="正面尺寸" default>
@@ -39,13 +44,17 @@ Manta M8P V1.1 模型 [BIGTREETECH MANTA M8P V1.1.step.zip](https://github.com/b
 
 ## Pinout
 
-:::info[原理图]
+<ResourceCard
+    title="Manta M8P V1.0 原理图"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH MANTA M8P V1.0-SCH.pdf"
+/>
 
-Manta M8P V1.0 原理图 [BIGTREETECH MANTA M8P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.0-SCH.pdf>)
-
-Manta M8P V1.1 原理图 [BIGTREETECH MANTA M8P V1.1-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M8P V1.1 原理图"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Hardware/BIGTREETECH%20MANTA%20M8P%20V1.1-SCH.pdf"
+    fileName="BIGTREETECH MANTA M8P V1.1-SCH.pdf"
+/>
 
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>

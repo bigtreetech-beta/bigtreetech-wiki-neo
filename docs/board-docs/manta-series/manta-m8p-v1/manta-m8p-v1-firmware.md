@@ -59,11 +59,13 @@ ip link show can0
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-        [下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+        <ResourceCard
+            title="Manta M8P V1.1 官方配置示例"
+            fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg"
+            fileName="generic-bigtreetech-manta-m8p-V1_1.cfg"
+        />
 
         V1.1 的 `FAN4` 是两线接口。在下载的配置文件中启用 `[heater_fan fan4]` 时，使用 `pin: PE4`，不要启用 `tachometer_pin: PC13`。
-
-        若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
 
         <details>
             <summary>查看完整的 printer.cfg 示例</summary>
@@ -386,9 +388,11 @@ ip link show can0
     </TabItem>
     <TabItem value="v1-0" label="Manta M8P V1.0">
 
-        [下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
-
-        若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
+        <ResourceCard
+            title="Manta M8P V1.0 官方配置示例"
+            fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg"
+            fileName="generic-bigtreetech-manta-m8p-V1_0.cfg"
+        />
 
         <details>
             <summary>查看完整的 printer.cfg 示例</summary>

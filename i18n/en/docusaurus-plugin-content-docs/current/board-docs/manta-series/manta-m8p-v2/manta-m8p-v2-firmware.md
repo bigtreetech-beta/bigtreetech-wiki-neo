@@ -41,7 +41,11 @@ Remove `serial:` from `[mcu]` and set `canbus_uuid:` to the verified mainboard U
 
 Back up `printer.cfg`. Check pin assignments against your board revision and wiring. Adjust the MCU connection, axis travel and temperature sensor types in the example. Save and run `RESTART`. Before testing heating or motion, check that Klipper is ready and that the nozzle and bed temperatures are close to room temperature.
 
-[generic-bigtreetech-manta-m8p-V2_0.cfg](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Firmware/generic-bigtreetech-manta-m8p-V2_0.cfg)
+<ResourceCard
+    title="Manta M8P V2.0 Klipper configuration example"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Firmware/generic-bigtreetech-manta-m8p-V2_0.cfg"
+    fileName="generic-bigtreetech-manta-m8p-V2_0.cfg"
+/>
 
 ### Checks before the first homing move
 

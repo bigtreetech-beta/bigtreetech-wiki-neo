@@ -52,8 +52,38 @@ Check HVIN polarity and adapter orientation. Secure the motor wires. Switch on t
 
 ## <span id="模型下载" style={{scrollMarginTop: "inherit"}} />Downloads and References
 
-- [TMC5160T Plus V1.0 User Manual (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/BIGTREETECH%20TMC5160T%20Plus%20User%20Manual.pdf>)
-- [TMC5160T Plus (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/BIGTREETECH%20TMC5160T%20Plus%20V1.0-3D.step>)
-- [EZ Driver Adaptor (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/EZ%20Driver%20Adaptor.step>)
-- [TMC Driver Adaptor (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/TMC%20Driver%20Adaptor.step>)
-- [Schematic (PDF)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/Hardware/BIGTREETECH%20TMC5160T%20Plus%20V1.0-SCH.pdf>)
+### User manual
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 user manual"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/BIGTREETECH%20TMC5160T%20Plus%20User%20Manual.pdf"
+    fileName="BIGTREETECH TMC5160T Plus User Manual.pdf"
+/>
+
+### STEP models
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 3D model"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/BIGTREETECH%20TMC5160T%20Plus%20V1.0-3D.step"
+    fileName="BIGTREETECH TMC5160T Plus V1.0-3D.step"
+/>
+
+<ResourceCard
+    title="EZ Driver Adaptor 3D model"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/EZ%20Driver%20Adaptor.step"
+    fileName="EZ Driver Adaptor.step"
+/>
+
+<ResourceCard
+    title="TMC Driver Adaptor 3D model"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/TMC%20Driver%20Adaptor.step"
+    fileName="TMC Driver Adaptor.step"
+/>
+
+### Schematic
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 schematic"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/Hardware/BIGTREETECH%20TMC5160T%20Plus%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH TMC5160T Plus V1.0-SCH.pdf"
+/>

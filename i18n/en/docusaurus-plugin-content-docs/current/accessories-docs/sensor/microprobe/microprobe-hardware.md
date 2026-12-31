@@ -7,11 +7,11 @@ description: MicroProbe hardware
 
 ## Models and Mounting Brackets
 
-:::info[STEP model]
-
-MicroProbe STEP model [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
-
-:::
+<ResourceCard
+    title="MicroProbe 3D model"
+    fileUrl="https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP"
+    fileName="BIQU microprobe mockup.STEP"
+/>
 
 :::info[Mounting brackets]
 

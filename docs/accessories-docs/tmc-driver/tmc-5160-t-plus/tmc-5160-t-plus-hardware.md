@@ -52,8 +52,38 @@ description: TMC5160T Plus 步进电机驱动模块的接线和安装注意事�
 
 ## 模型下载与参考资料 {/* #模型下载 */}
 
-- [TMC5160T Plus V1.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/BIGTREETECH%20TMC5160T%20Plus%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf>)
-- [TMC5160T Plus (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/BIGTREETECH%20TMC5160T%20Plus%20V1.0-3D.step>)
-- [EZ Driver Adaptor (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/EZ%20Driver%20Adaptor.step>)
-- [TMC Driver Adaptor (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/TMC%20Driver%20Adaptor.step>)
-- [原理图（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/Hardware/BIGTREETECH%20TMC5160T%20Plus%20V1.0-SCH.pdf>)
+### 用户手册
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 用户手册"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/BIGTREETECH%20TMC5160T%20Plus%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf"
+    fileName="BIGTREETECH TMC5160T Plus用户手册.pdf"
+/>
+
+### STEP 模型
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 三维模型"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/BIGTREETECH%20TMC5160T%20Plus%20V1.0-3D.step"
+    fileName="BIGTREETECH TMC5160T Plus V1.0-3D.step"
+/>
+
+<ResourceCard
+    title="EZ 驱动适配器三维模型"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/EZ%20Driver%20Adaptor.step"
+    fileName="EZ Driver Adaptor.step"
+/>
+
+<ResourceCard
+    title="TMC 驱动适配器三维模型"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/3D/TMC%20Driver%20Adaptor.step"
+    fileName="TMC Driver Adaptor.step"
+/>
+
+### 原理图
+
+<ResourceCard
+    title="TMC5160T Plus V1.0 原理图"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160T%20Plus/Hardware/BIGTREETECH%20TMC5160T%20Plus%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH TMC5160T Plus V1.0-SCH.pdf"
+/>
