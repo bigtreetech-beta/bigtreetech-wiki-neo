@@ -1,5 +1,11 @@
 # Panda Hub
 
+<PurchaseCard
+    product="Panda Hub"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-panda-hub-dual-usb?variant=42173373317218"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-hub/img/Panda_Hub_Title.webp').default} width="40%" class="right-image"/>

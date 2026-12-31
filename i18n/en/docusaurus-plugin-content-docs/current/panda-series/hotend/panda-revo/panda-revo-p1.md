@@ -1,5 +1,11 @@
 # Panda Revo P1 Hotend
 
+<PurchaseCard
+    product="Panda Revo P1 Hotend"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-hotend?variant=40675544793186"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/hotend/panda-revo/img/Panda_Revo_P1_Hotend/Panda_Revo_P1_Hotend_Title.webp').default} width="40%" class="right-image"/>

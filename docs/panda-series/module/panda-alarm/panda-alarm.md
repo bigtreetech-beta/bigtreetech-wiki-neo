@@ -4,6 +4,12 @@ description: Panda Alarm 安装，打印机绑定，灯效和声效设置及固�
 
 # Panda Alarm
 
+<PurchaseCard
+    product="Panda Alarm"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-alarm-wireless-audio-visual"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/panda_alarm.jpg').default} width="40%" class="right-image"/>

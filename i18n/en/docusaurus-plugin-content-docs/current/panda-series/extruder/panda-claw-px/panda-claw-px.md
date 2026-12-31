@@ -1,5 +1,11 @@
 # Panda Claw P1/X1
 
+<PurchaseCard
+    product="Panda Claw P1/X1"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-claw-extruder-gear?variant=41425356783714"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/extruder/panda-claw-px/img/Panda_Claw_P1_X1_Title.webp').default} width="40%" class="right-image"/>

@@ -4,6 +4,12 @@ description: Install Panda Alarm, pair your printer, configure lights and sounds
 
 # Panda Alarm
 
+<PurchaseCard
+    product="Panda Alarm"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-alarm-wireless-audio-visual"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-alarm/img/panda_alarm.jpg').default} width="40%" class="right-image"/>

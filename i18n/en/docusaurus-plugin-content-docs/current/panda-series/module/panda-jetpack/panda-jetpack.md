@@ -1,5 +1,11 @@
 # Panda Jetpack
 
+<PurchaseCard
+    product="Panda Jetpack"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-panda-jetpack-lightweight?variant=42172992061538"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-jetpack/img/Panda_Jetpack_title.webp').default} width="40%" class="right-image"/>

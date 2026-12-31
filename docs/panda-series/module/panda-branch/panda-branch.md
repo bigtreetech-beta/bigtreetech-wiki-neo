@@ -1,5 +1,11 @@
 # Panda Branch
 
+<PurchaseCard
+    product="Panda Branch"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-panda-branch?variant=42173374365794"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/PandaBranch_Title.webp').default} width="40%" class="right-image"/>

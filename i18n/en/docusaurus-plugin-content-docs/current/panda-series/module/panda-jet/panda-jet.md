@@ -1,5 +1,11 @@
 # Panda Jet
 
+<PurchaseCard
+    product="Panda Jet"
+    store="biqu"
+    href="https://biqu.equipment/products/panda-jet-cooling-fan-duct?variant=41427499417698"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/panda-series/module/panda-jet/img/Panda_Jet_Title.webp').default} width="40%" class="right-image"/>
