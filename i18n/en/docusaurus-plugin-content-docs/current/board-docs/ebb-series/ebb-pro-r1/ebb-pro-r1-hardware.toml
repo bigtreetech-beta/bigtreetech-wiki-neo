@@ -27,48 +27,6 @@ translate = '''
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
-type = "mdxFlowExpression"
-origin = '''
-{/* import lib start */}
-'''
-translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "89421686ce8b2dba"
-type = "mdxjsEsm"
-origin = '''
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
-'''
-translate = '''
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
-'''
-
-[[block]]
-key = "b20c8e2ca68ababf"
-type = "mdxjsEsm"
-origin = '''
-import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
-'''
-translate = '''
-import { Model3DCard, SchematicCard } from "@neko_vecter/component-cards";
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-type = "mdxFlowExpression"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
-'''
-
-[[block]]
 key = "95d51ef0279f0439"
 type = "heading"
 origin = '''
@@ -79,17 +37,19 @@ translate = '''
 '''
 
 [[block]]
-key = "236ba0206229c2b7"
+key = "aea23472c0420ba0"
 type = "mdxJsxFlowElement"
 origin = '''
-<Model3DCard
+<ResourceCard
+    title="工具板三维模型"
     fileType="STEP"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
     fileName="ebb-pro-r1-release.zip"
 />
 '''
 translate = '''
-<Model3DCard
+<ResourceCard
+    title="Toolboard 3D model"
     fileType="STEP"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-release.zip"
     fileName="ebb-pro-r1-release.zip"
@@ -97,18 +57,18 @@ translate = '''
 '''
 
 [[block]]
-key = "785569569b2d449b"
+key = "f57ad7d2c736bda0"
 type = "mdxJsxFlowElement"
 origin = '''
-<Model3DCard
-    fileType="STEP"
+<ResourceCard
+    title="背板模板"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
     fileName="ebb-pro-r1-backplate-template.STEP"
 />
 '''
 translate = '''
-<Model3DCard
-    fileType="STEP"
+<ResourceCard
+    title="Backplate template"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/step/ebb-pro-r1-backplate-template.STEP"
     fileName="ebb-pro-r1-backplate-template.STEP"
 />
@@ -151,20 +111,20 @@ translate = '''
 '''
 
 [[block]]
-key = "c3aca25bf0db5940"
+key = "aa88e8503b6b172e"
 type = "mdxJsxFlowElement"
 origin = '''
-<SchematicCard 
-    fileName="ebb-pro-r1-schematic-release.pdf"
+<ResourceCard
+    title="电路原理图"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
-
+    fileName="ebb-pro-r1-schematic-release.pdf"
 />
 '''
 translate = '''
-<SchematicCard 
-    fileName="ebb-pro-r1-schematic-release.pdf"
+<ResourceCard
+    title="Schematic"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/hardware/schematic/ebb-pro-r1-schematic-release.pdf"
-
+    fileName="ebb-pro-r1-schematic-release.pdf"
 />
 '''
 

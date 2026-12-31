@@ -27,36 +27,6 @@ translate = '''
 '''
 
 [[block]]
-key = "9e2c16dcc92bf7ce"
-type = "mdxFlowExpression"
-origin = '''
-{/* import lib start */}
-'''
-translate = '''
-{/* import lib start */}
-'''
-
-[[block]]
-key = "d987d8360fa76938"
-type = "mdxjsEsm"
-origin = '''
-import { ConfigFileCard } from "@neko_vecter/component-cards";
-'''
-translate = '''
-import { ConfigFileCard } from "@neko_vecter/component-cards";
-'''
-
-[[block]]
-key = "c012cc6c2fca315b"
-type = "mdxFlowExpression"
-origin = '''
-{/* import lib end */}
-'''
-translate = '''
-{/* import lib end */}
-'''
-
-[[block]]
 key = "279f249460302ebd"
 type = "heading"
 origin = '''
@@ -150,16 +120,18 @@ If the sensor is connected directly to TH0, remove the three MAX31865 `spi_softw
 '''
 
 [[block]]
-key = "28a2e9e24d09855e"
+key = "24a86bb682bfe191"
 type = "mdxJsxFlowElement"
 origin = '''
-<ConfigFileCard
+<ResourceCard
+    title="Klipper 示例配置"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />
 '''
 translate = '''
-<ConfigFileCard
+<ResourceCard
+    title="Klipper example"
     fileUrl="https://github.com/bigtreetech/ebb-pro-r1/blob/master/firmware/ebb-pro-r1-example.cfg"
     fileName="ebb-pro-r1-example.cfg"
 />

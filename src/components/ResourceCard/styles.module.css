@@ -1,0 +1,120 @@
+.container {
+    container-type: inline-size;
+    margin-block: 0.75rem;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    padding: 1rem;
+    min-height: 94px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-surface);
+    color: var(--card-foreground);
+    line-height: 1.4;
+    box-shadow: 0 2px 4px #11182709;
+}
+
+.model, .pdf, .cfg {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.card svg { display: block; }
+.model svg, .pdf svg, .cfg svg { width: 25px; height: 25px; }
+.model { background: #e6f5eb; color: #237448; }
+.pdf { background: #fff0ee; color: #b13d36; }
+.cfg { background: #e9f2fe; color: #265fa9; }
+
+[data-theme='dark'] .model { background: #153b30; color: #66d5ae; }
+[data-theme='dark'] .pdf { background: #492422; color: #ffa098; }
+[data-theme='dark'] .cfg { background: #1e3452; color: #93bcff; }
+
+.details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.format {
+    border-radius: 4px;
+    padding: 2px 6px;
+    background: var(--ifm-color-emphasis-100);
+    font-size: 0.69rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.filename {
+    margin-top: 5px;
+    color: var(--ifm-color-emphasis-700);
+    font-size: 0.82rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions .view, .download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.actions .view {
+    flex-direction: row-reverse;
+    background: transparent;
+    color: var(--ifm-color-primary-dark);
+    text-decoration: none;
+}
+
+/* BaseCard normally stretches its label to fill the available width. */
+.actions .view > * { flex: none; }
+.actions .view:hover { background: var(--ifm-color-emphasis-100); }
+.download { background: #237649; color: white; }
+.download:hover { background: #185d39; }
+.download:disabled { cursor: progress; opacity: 0.8; }
+.error { flex-basis: 100%; color: var(--ifm-color-danger-dark); }
+
+@container (max-width: 500px) {
+    .card {
+        align-items: flex-start;
+        gap: 13px 11px;
+        padding: 14px;
+    }
+    .model, .pdf, .cfg { width: 38px; height: 40px; }
+    .actions { width: 100%; gap: 10px; }
+    .actions .view, .download {
+        flex: 1;
+        min-height: 44px;
+        padding: 0 5px;
+        text-align: center;
+    }
+    .actions .view { border-color: var(--card-border); }
+}
