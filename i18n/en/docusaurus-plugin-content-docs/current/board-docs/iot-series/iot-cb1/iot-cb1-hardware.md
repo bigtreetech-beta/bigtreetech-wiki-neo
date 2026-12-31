@@ -11,7 +11,11 @@ description: CB1 Hardware
 
 ## Schematic {/* #sch */}
 
-[CB1 V2.2 (PDF)](<https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf>)
+<ResourceCard
+    title="CB1 V2.2 schematic"
+    fileUrl="https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf"
+    fileName="BIGTREETECH_CB1_V22_220812_SCH.pdf"
+/>
 
 ## Interface
 

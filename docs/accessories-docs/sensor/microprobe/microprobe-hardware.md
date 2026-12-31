@@ -7,11 +7,11 @@ description: MicroProbe 硬件
 
 ## 模型与安装支架
 
-:::info[STEP 模型]
-
-MicroProbe STEP 模型 [BIQU microprobe mockup.STEP](https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP)
-
-:::
+<ResourceCard
+    title="MicroProbe 三维模型"
+    fileUrl="https://github.com/bigtreetech/MicroProbe/blob/master/BIQU%20microprobe%20mockup.STEP"
+    fileName="BIQU microprobe mockup.STEP"
+/>
 
 :::info[打印机适配件]
 

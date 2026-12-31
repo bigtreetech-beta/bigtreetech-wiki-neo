@@ -62,8 +62,11 @@ sudo systemctl start klipper
 
 仅在 IND 或 FAN 接口用作风扇时启用 `[fan_generic fan3]`。没有连接四线风扇时，省略 `[fan_generic 4W_FAN]`。
 
-官方示例：
-[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+<ResourceCard
+    title="EBB SB2209 USB V1.0 官方配置示例"
+    fileUrl="https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg"
+    fileName="sample-bigtreetech-ebb-sb-usb-v1.0.cfg"
+/>
 
 下列片段只列出引脚和传感器参数。请合并到已有配置段，不要重复添加。按实际热端设置 `sensor_type`，保留本机的挤出机传动参数，温控方式和温度限制。按电机规格设置 `run_current`。
 

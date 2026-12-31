@@ -304,63 +304,67 @@ The `[bltouch]` and `[probe]` examples only specify pins. Choose the section for
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d"
+key = "79926e35784097ab"
 type = "tabs"
 composite = true
 origin = '''
 <Tabs groupId="m8p-v1-board" queryString="board">
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f}}
-    {{ff535c6b5c6ed27d-fea2d462138444cf}}
+    {{79926e35784097ab-a382cea6578c2e7e}}
+    {{79926e35784097ab-eee19d2d9b8f05f1}}
 </Tabs>
 '''
 translate = '''
 <Tabs groupId="m8p-v1-board" queryString="board">
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f}}
-    {{ff535c6b5c6ed27d-fea2d462138444cf}}
+    {{79926e35784097ab-a382cea6578c2e7e}}
+    {{79926e35784097ab-eee19d2d9b8f05f1}}
 </Tabs>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f"
+key = "79926e35784097ab-a382cea6578c2e7e"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-bbe5d49e102263da}}
+    {{79926e35784097ab-a382cea6578c2e7e-6035d9b36d90a56c}}
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-a2bc33af4f1b8485}}
+    {{79926e35784097ab-a382cea6578c2e7e-a2bc33af4f1b8485}}
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-9ab7db4b267e9aea}}
-
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d}}
+    {{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-bbe5d49e102263da}}
+    {{79926e35784097ab-a382cea6578c2e7e-6035d9b36d90a56c}}
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-a2bc33af4f1b8485}}
+    {{79926e35784097ab-a382cea6578c2e7e-a2bc33af4f1b8485}}
 
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-9ab7db4b267e9aea}}
-
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d}}
+    {{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d}}
 </TabItem>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-bbe5d49e102263da"
-type = "paragraph"
+key = "79926e35784097ab-a382cea6578c2e7e-6035d9b36d90a56c"
+type = "mdxJsxFlowElement"
 origin = '''
-[下载 M8P V1.1 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+<ResourceCard
+    title="Manta M8P V1.1 官方配置示例"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg"
+    fileName="generic-bigtreetech-manta-m8p-V1_1.cfg"
+/>
 '''
 translate = '''
-[Download the official M8P V1.1 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+<ResourceCard
+    title="Manta M8P V1.1 official configuration example"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg"
+    fileName="generic-bigtreetech-manta-m8p-V1_1.cfg"
+/>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-a2bc33af4f1b8485"
+key = "79926e35784097ab-a382cea6578c2e7e-a2bc33af4f1b8485"
 type = "paragraph"
 origin = '''
 V1.1 的 `FAN4` 是两线接口。在下载的配置文件中启用 `[heater_fan fan4]` 时，使用 `pin: PE4`，不要启用 `tachometer_pin: PC13`。
@@ -370,38 +374,28 @@ On V1.1, `FAN4` is a two-pin connector. When enabling `[heater_fan fan4]` in the
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-9ab7db4b267e9aea"
-type = "paragraph"
-origin = '''
-若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
-'''
-translate = '''
-If your browser displays the file as text, save it with the `.cfg` extension.
-'''
-
-[[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d"
+key = "79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <details>
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-f120f7d3ac5c85fd}}
+    {{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-f120f7d3ac5c85fd}}
 
-{{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-45756357142a303b}}
+{{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-45756357142a303b}}
 
 </details>
 '''
 translate = '''
 <details>
-    {{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-f120f7d3ac5c85fd}}
+    {{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-f120f7d3ac5c85fd}}
 
-{{ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-45756357142a303b}}
+{{79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-45756357142a303b}}
 
 </details>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-f120f7d3ac5c85fd"
+key = "79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-f120f7d3ac5c85fd"
 type = "paragraph"
 origin = '''
 <summary>查看完整的 printer.cfg 示例</summary>
@@ -411,7 +405,7 @@ translate = '''
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-b82e2364f6c9ea9f-51ed0d997ff8365d-45756357142a303b"
+key = "79926e35784097ab-a382cea6578c2e7e-51ed0d997ff8365d-45756357142a303b"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"
@@ -1045,73 +1039,67 @@ aliases:
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf"
+key = "79926e35784097ab-eee19d2d9b8f05f1"
 type = "tabItem"
 composite = true
 origin = '''
 <TabItem value="v1-0" label="Manta M8P V1.0">
 
-    {{ff535c6b5c6ed27d-fea2d462138444cf-b5464d676e5135a5}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-ddf7e27130814e8a}}
 
-    {{ff535c6b5c6ed27d-fea2d462138444cf-9ab7db4b267e9aea}}
-
-    {{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896}}
 </TabItem>
 '''
 translate = '''
 <TabItem value="v1-0" label="Manta M8P V1.0">
 
-    {{ff535c6b5c6ed27d-fea2d462138444cf-b5464d676e5135a5}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-ddf7e27130814e8a}}
 
-    {{ff535c6b5c6ed27d-fea2d462138444cf-9ab7db4b267e9aea}}
-
-    {{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896}}
 </TabItem>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf-b5464d676e5135a5"
-type = "paragraph"
+key = "79926e35784097ab-eee19d2d9b8f05f1-ddf7e27130814e8a"
+type = "mdxJsxFlowElement"
 origin = '''
-[下载 M8P V1.0 官方配置文件](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
+<ResourceCard
+    title="Manta M8P V1.0 官方配置示例"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg"
+    fileName="generic-bigtreetech-manta-m8p-V1_0.cfg"
+/>
 '''
 translate = '''
-[Download the official M8P V1.0 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
+<ResourceCard
+    title="Manta M8P V1.0 official configuration example"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg"
+    fileName="generic-bigtreetech-manta-m8p-V1_0.cfg"
+/>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf-9ab7db4b267e9aea"
-type = "paragraph"
-origin = '''
-若浏览器显示文件内容，请将其另存为 `.cfg` 文件。
-'''
-translate = '''
-If your browser displays the file as text, save it with the `.cfg` extension.
-'''
-
-[[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896"
+key = "79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896"
 type = "mdxJsxFlowElement"
 composite = true
 origin = '''
 <details>
-    {{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-f120f7d3ac5c85fd}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-f120f7d3ac5c85fd}}
 
-{{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-ffef9952dd714172}}
+{{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-ffef9952dd714172}}
 
 </details>
 '''
 translate = '''
 <details>
-    {{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-f120f7d3ac5c85fd}}
+    {{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-f120f7d3ac5c85fd}}
 
-{{ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-ffef9952dd714172}}
+{{79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-ffef9952dd714172}}
 
 </details>
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-f120f7d3ac5c85fd"
+key = "79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-f120f7d3ac5c85fd"
 type = "paragraph"
 origin = '''
 <summary>查看完整的 printer.cfg 示例</summary>
@@ -1121,7 +1109,7 @@ translate = '''
 '''
 
 [[block]]
-key = "ff535c6b5c6ed27d-fea2d462138444cf-27fa7aab02716896-ffef9952dd714172"
+key = "79926e35784097ab-eee19d2d9b8f05f1-27fa7aab02716896-ffef9952dd714172"
 type = "code"
 origin = '''
 ```klipper_cfg title="printer.cfg"

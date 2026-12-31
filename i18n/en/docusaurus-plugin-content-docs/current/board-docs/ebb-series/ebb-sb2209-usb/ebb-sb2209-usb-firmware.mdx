@@ -62,8 +62,11 @@ After a successful flash, check that Klipper reconnects to the toolboard. If fla
 
 Enable `[fan_generic fan3]` only when the IND or FAN port drives a fan. Omit `[fan_generic 4W_FAN]` if no 4-wire fan is connected.
 
-Official example:
-[sample-bigtreetech-ebb-sb-usb-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg)
+<ResourceCard
+    title="EBB SB2209 USB V1.0 official configuration example"
+    fileUrl="https://github.com/bigtreetech/EBB/blob/master/EBB_SB2209_USB/sample-bigtreetech-ebb-sb-usb-v1.0.cfg"
+    fileName="sample-bigtreetech-ebb-sb-usb-v1.0.cfg"
+/>
 
 The excerpts below cover pins and sensor settings only. Merge them into the existing sections without duplicating them. Set `sensor_type` for the installed hotend sensor. Keep your printer's extrusion settings, temperature control and limits. Set `run_current` to suit the motor.
 

@@ -59,11 +59,13 @@ The `[bltouch]` and `[probe]` examples only specify pins. Choose the section for
 <Tabs groupId="m8p-v1-board" queryString="board">
     <TabItem value="v1-1" label="Manta M8P V1.1" default>
 
-        [Download the official M8P V1.1 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg)
+        <ResourceCard
+            title="Manta M8P V1.1 official configuration example"
+            fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_1.cfg"
+            fileName="generic-bigtreetech-manta-m8p-V1_1.cfg"
+        />
 
         On V1.1, `FAN4` is a two-pin connector. When enabling `[heater_fan fan4]` in the downloaded file, use `pin: PE4` and leave `tachometer_pin: PC13` commented out.
-
-        If your browser displays the file as text, save it with the `.cfg` extension.
 
         <details>
             <summary>View the full printer.cfg example</summary>
@@ -386,9 +388,11 @@ The `[bltouch]` and `[probe]` examples only specify pins. Choose the section for
     </TabItem>
     <TabItem value="v1-0" label="Manta M8P V1.0">
 
-        [Download the official M8P V1.0 configuration](https://raw.githubusercontent.com/bigtreetech/Manta-M8P/refs/heads/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg)
-
-        If your browser displays the file as text, save it with the `.cfg` extension.
+        <ResourceCard
+            title="Manta M8P V1.0 official configuration example"
+            fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V1.0_V1.1/Firmware/Klipper/generic-bigtreetech-manta-m8p-V1_0.cfg"
+            fileName="generic-bigtreetech-manta-m8p-V1_0.cfg"
+        />
 
         <details>
             <summary>View the full printer.cfg example</summary>

@@ -20,21 +20,21 @@ Disconnect power and USB before wiring the board, inserting or removing drivers,
 
 ## Hardware Dimensions
 
-:::info[STEP File]
-
-Manta M4P STEP [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
-
-:::
+<ResourceCard
+    title="Manta M4P V2.1 3D model"
+    fileUrl="https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step"
+    fileName="BIGTREETECH_Manta_M4P_V2.1_220608_3D.step"
+/>
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Size.webp').default} width="100%"/>
 
 ## Pinout
 
-:::info[Schematic]
-
-Manta M4P v2 Schematic [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M4P V2.1 schematic"
+    fileUrl="https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf"
+    fileName="bigtreetech_manta_m4p_v2.1_220608_SCH.pdf"
+/>
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m4p/img/M4P_Pinout.webp').default} width="100%"/>
 

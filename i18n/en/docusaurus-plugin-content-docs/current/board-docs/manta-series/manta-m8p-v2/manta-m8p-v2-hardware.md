@@ -20,21 +20,22 @@ Disconnect power and USB before wiring the board, inserting or removing drivers,
 
 ## Hardware Dimensions
 
-:::info[STEP Models]
-
-Manta M8P V2 Model [BIGTREETECH MANTA M8P V2.0.zip](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip)
-
-:::
+<ResourceCard
+    title="Manta M8P V2.0 3D model"
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/3D/BIGTREETECH%20MANTA%20M8P%20V2.0.zip"
+    fileName="BIGTREETECH MANTA M8P V2.0.zip"
+/>
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p-v2-dimensions.png').default} width="100%"/>
 
 ## Pinout
 
-:::info[Schematic]
-
-Manta M8P V2 Schematic [BIGTREETECH MANTA M8P V2.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M8P V2.0 schematic"
+    fileUrl="https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/Hardware/BIGTREETECH%20MANTA%20M8P%20V2.0-SCH.pdf"
+    fileName="BIGTREETECH MANTA M8P V2.0-SCH.pdf"
+/>
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p-v2-pinout.png').default} width="100%"/>
 

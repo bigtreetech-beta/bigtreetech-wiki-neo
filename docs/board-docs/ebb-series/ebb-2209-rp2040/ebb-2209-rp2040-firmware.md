@@ -61,7 +61,11 @@ uart_pin: EBBCan:gpio20
 run_current: 0.650
 ```
 
-[sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg](https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg)
+<ResourceCard
+    title="EBB SB2209 CAN (RP2040) V1.0 Klipper 配置示例"
+    fileUrl="https://github.com/bigtreetech/EBB/blob/master/EBB%20SB2209%20CAN%20%28RP2040%29/sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg"
+    fileName="sample-bigtreetech-ebb-sb-rp2040-canbus-v1.0.cfg"
+/>
 
 ### 温度传感器
 

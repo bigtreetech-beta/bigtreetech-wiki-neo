@@ -20,11 +20,12 @@ Disconnect power and USB before wiring the board, inserting or removing drivers,
 
 ## Hardware Dimensions
 
-:::info[STEP File]
-
-Manta M5P STEP [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech/Manta-M5P/blob/master/3D/BIGTREETECH%20MANTA%20M5P-step.rar)
-
-:::
+<ResourceCard
+    title="Manta M5P 3D model"
+    fileType="STEP"
+    fileUrl="https://github.com/bigtreetech/Manta-M5P/blob/master/3D/BIGTREETECH%20MANTA%20M5P-step.rar"
+    fileName="BIGTREETECH MANTA M5P-step.rar"
+/>
 
 <Tabs groupId="m5p-dim">
     <TabItem value="m5p-dim-1" label="Front Dimensions" default>
@@ -37,11 +38,11 @@ Manta M5P STEP [BIGTREETECH MANTA M5P-step.rar](https://github.com/bigtreetech/M
 
 ## Pinout
 
-:::info[Schematic]
-
-Manta M5P Schematic [BIGTREETECH MANTA M5P V1.0-SCH.pdf](<https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M5P V1.0 schematic"
+    fileUrl="https://github.com/bigtreetech/Manta-M5P/blob/master/Hardware/BIGTREETECH%20MANTA%20M5P%20V1.0-SCH.pdf"
+    fileName="BIGTREETECH MANTA M5P V1.0-SCH.pdf"
+/>
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m5p/img/manta-m5p-pinout.png').default} width="100%"/>
 

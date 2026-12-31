@@ -20,21 +20,21 @@ import TabItem from '@theme/TabItem';
 
 ## 外观尺寸
 
-:::info[STEP 模型]
-
-Manta M4P 模型 [BIGTREETECH_Manta_M4P_V2.1_220608_3D.step](https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step)
-
-:::
+<ResourceCard
+    title="Manta M4P V2.1 三维模型"
+    fileUrl="https://github.com/bigtreetech/Manta-M4P/blob/master/3D/BIGTREETECH_Manta_M4P_V2.1_220608_3D.step"
+    fileName="BIGTREETECH_Manta_M4P_V2.1_220608_3D.step"
+/>
 
 <ImageView src={require('./img/M4P_Size.webp').default} width="100%"/>
 
 ## Pinout
 
-:::info[原理图]
-
-Manta M4P v2 原理图 [bigtreetech_manta_m4p_v2.1_220608_SCH.pdf](<https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf>)
-
-:::
+<ResourceCard
+    title="Manta M4P V2.1 原理图"
+    fileUrl="https://github.com/bigtreetech/Manta-M4P/blob/master/Hardware/bigtreetech_manta_m4p_v2.1_220608_SCH.pdf"
+    fileName="bigtreetech_manta_m4p_v2.1_220608_SCH.pdf"
+/>
 
 <ImageView src={require('./img/M4P_Pinout.webp').default} width="100%"/>
 

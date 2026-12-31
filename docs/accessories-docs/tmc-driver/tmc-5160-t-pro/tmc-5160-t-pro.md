@@ -132,6 +132,20 @@ TMC5160 的 SPI 模式需要 Marlin 2.0 或更高版本。以下以 Marlin 2.1.x
 
 ## 参考资料
 
-- [TMC5160T Pro V1.0 用户手册（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/TMC5160T%20Pro%20V1.0%20%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf>)
-- [TMC5160T Pro 原理图（PDF）](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/Hardware/BIGTREETECH%20TMC5160T_Pro-SCH.pdf>)
-- [TMC5160 Pro V1.1 (STEP)](<https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/3D/TMC5160_Pro%20V1.1.step>)（仅供 V1.1 结构参考）
+<ResourceCard
+    title="TMC5160T Pro V1.0 用户手册"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/TMC5160T%20Pro%20V1.0%20%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf"
+    fileName="TMC5160T Pro V1.0 用户手册.pdf"
+/>
+
+<ResourceCard
+    title="TMC5160T Pro 原理图"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/Hardware/BIGTREETECH%20TMC5160T_Pro-SCH.pdf"
+    fileName="BIGTREETECH TMC5160T_Pro-SCH.pdf"
+/>
+
+<ResourceCard
+    title="TMC5160 Pro V1.1 三维模型（仅供 V1.1 结构参考）"
+    fileUrl="https://github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/blob/master/TMC5160(T)%20Pro%20V1.1/3D/TMC5160_Pro%20V1.1.step"
+    fileName="TMC5160_Pro V1.1.step"
+/>
