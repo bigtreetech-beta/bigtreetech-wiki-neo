@@ -45,6 +45,8 @@ BIGTREETECH CB2 采用瑞芯微 RK3566，通过两个 100 针 BTB 连接器连�
 
         CB2 配备 2 GB 或 4 GB LPDDR4 内存和板载 eMMC，可从 eMMC 或底板上的 microSD 卡启动。
 
+        [购买 CB2 标准版](https://biqu.equipment/products/bigtreetech-pi-2-cb2?variant=41018191839330)
+
     </TabItem>
 
     <TabItem value="lite" label="CB2 Lite">

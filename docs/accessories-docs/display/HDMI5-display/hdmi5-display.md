@@ -5,6 +5,12 @@ description: HDMI5 接线与树莓派音视频配置
 
 # HDMI5
 
+<PurchaseCard
+    product="HDMI5"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-hdmi5-v1-0-hdmi7-v1-0?variant=39984058105954"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/hdmi5-title.webp').default} width="45%" class="right-image"/>

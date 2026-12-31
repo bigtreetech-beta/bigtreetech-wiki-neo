@@ -11,6 +11,8 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+[购买 CB1（1 GB 内存）](https://biqu.equipment/products/pi4b-adapter-v1-0?variant=40353646051426)
+
 <div class="div-table">
 
 <ImageView src={require('./img/cb1-title.webp').default} width="40%" class="right-image"/>

@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="Manta M8P V2"
+    store="biqu"
+    href="https://biqu.equipment/products/manta-m4p-m8p?variant=40447029379170"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/board-docs/manta-series/manta-m8p-v2/img/m8p-v2-main.png').default} width="45%" class="right-image"/>

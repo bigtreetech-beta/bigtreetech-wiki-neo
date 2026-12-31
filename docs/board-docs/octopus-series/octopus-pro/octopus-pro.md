@@ -11,6 +11,8 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+购买 Octopus Pro [V1.1（H723）](https://biqu.equipment/products/bigtreetech-octopus-pro-v1-0-chip-f446?variant=40144816767074) 或 [V1.0（F446）](https://biqu.equipment/products/bigtreetech-octopus-pro-v1-0-chip-f446?variant=39482177257570)，均不含驱动模块。
+
 <div class="div-table">
 
 <ImageView src={require('./img/octopus-pro-title.webp').default} width="42%" class="right-image"/>

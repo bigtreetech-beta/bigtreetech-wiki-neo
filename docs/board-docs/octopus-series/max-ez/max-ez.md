@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="Octopus Max EZ"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-btt-octopusmax-ez-for-3d-printer?variant=40214298394722"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/max-ez-title.webp').default} width="42%" class="right-image"/>

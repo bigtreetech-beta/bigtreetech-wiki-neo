@@ -11,6 +11,8 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+[Buy MicroProbe V2](https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3?variant=40223870222434)
+
 <div className="div-table sensor-specs">
 
 <ImageView src={require('@site/docs/accessories-docs/sensor/microprobe/img/microprobe-main.png').default} width="45%" className="right-image"/>

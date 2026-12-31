@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="Nebula"
+    store="biqu"
+    href="https://biqu.equipment/products/biqu-nebula"
+/>
+
 <div class="div-table">
 
 <ImageView

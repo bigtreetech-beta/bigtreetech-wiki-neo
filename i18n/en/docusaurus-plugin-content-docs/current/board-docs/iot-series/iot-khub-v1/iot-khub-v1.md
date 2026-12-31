@@ -12,6 +12,12 @@ import TabItem from '@theme/TabItem';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="K HUB"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-k-hub-v1-0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/board-docs/iot-series/iot-khub-v1/img/k-hub-title.webp').default} width="40%" class="right-image"/>

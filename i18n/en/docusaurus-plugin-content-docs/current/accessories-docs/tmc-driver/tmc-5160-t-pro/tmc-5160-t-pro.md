@@ -5,6 +5,12 @@ description: TMC5160T Pro stepper motor driver specifications and installation
 
 # TMC5160T Pro
 
+<PurchaseCard
+    product="TMC5160T Pro"
+    store="biqu"
+    href="https://biqu.equipment/products/tmc5160-pro-v1-0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/accessories-docs/tmc-driver/tmc-5160-t-pro/img/tmc-5160-t-pro-title.webp').default} width="35%" class="right-image"/>

@@ -5,6 +5,12 @@ description: BIGTREETECH Pad5 V2
 
 # BIGTREETECH Pad5 V2
 
+<PurchaseCard
+    product="BIGTREETECH Pad5 V2"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-pad5-v2-0bigtreetech"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/pad5v2.webp').default} width="45%" class="right-image"/>

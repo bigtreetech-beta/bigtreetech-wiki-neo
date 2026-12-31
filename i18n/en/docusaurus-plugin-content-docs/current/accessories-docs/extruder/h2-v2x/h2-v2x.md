@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="H2 V2X"
+    store="biqu"
+    href="https://biqu.equipment/products/h2-v2x"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/accessories-docs/extruder/h2-v2x/img/h2-v2x-title.png').default} width="35%" class="right-image"/>
