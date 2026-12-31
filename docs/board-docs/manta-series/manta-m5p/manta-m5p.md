@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="Manta M5P"
+    store="biqu"
+    href="https://biqu.equipment/products/manta-m4p-m8p?variant=40215552852066"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/M5P_Title.png').default} width="45%" class="right-image"/>

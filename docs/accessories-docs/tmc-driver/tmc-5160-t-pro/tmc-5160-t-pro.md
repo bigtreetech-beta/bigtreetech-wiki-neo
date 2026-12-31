@@ -5,6 +5,12 @@ description: TMC5160T Pro 步进电机驱动模块的规格与安装
 
 # TMC5160T Pro
 
+<PurchaseCard
+    product="TMC5160T Pro"
+    store="biqu"
+    href="https://biqu.equipment/products/tmc5160-pro-v1-0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/tmc-5160-t-pro-title.webp').default} width="35%" class="right-image"/>

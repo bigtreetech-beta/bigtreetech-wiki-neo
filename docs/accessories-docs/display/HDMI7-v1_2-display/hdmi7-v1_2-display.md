@@ -5,6 +5,12 @@ description: HDMI7 V1.2 接线与树莓派音视频配置
 
 # HDMI7 V1.2
 
+<PurchaseCard
+    product="HDMI7 V1.2"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-hdmi5-v1-0-hdmi7-v1-0?variant=39984058138722"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/hdmi7-v1-2-title.webp').default} width="50%" class="right-image"/>

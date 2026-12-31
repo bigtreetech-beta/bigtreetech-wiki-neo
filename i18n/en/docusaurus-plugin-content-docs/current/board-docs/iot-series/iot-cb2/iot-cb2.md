@@ -45,6 +45,8 @@ Select the model shown on the packaging or in your order.
 
         CB2 has 2 GB or 4 GB of LPDDR4 memory and onboard eMMC. It can boot from eMMC or a microSD card on the carrier board.
 
+        [Buy CB2 (standard version)](https://biqu.equipment/products/bigtreetech-pi-2-cb2?variant=41018191839330)
+
     </TabItem>
 
     <TabItem value="lite" label="CB2 Lite">

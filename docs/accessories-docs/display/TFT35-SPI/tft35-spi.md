@@ -5,6 +5,12 @@ description: TFT35 SPI V2.1 接口与 CB1 系统配置
 
 # TFT35 SPI
 
+<PurchaseCard
+    product="TFT35 SPI"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-tft35-spi-v2-1-touchscreen-io2can-module?variant=40214263529570"
+/>
+
 ## 产品简介
 
 TFT35 SPI V2.1 是一款 3.5 英寸的 3D 打印机触摸显示屏。

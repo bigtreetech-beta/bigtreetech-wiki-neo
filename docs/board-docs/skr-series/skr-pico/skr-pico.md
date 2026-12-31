@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="SKR Pico"
+    store="biqu"
+    href="https://biqu.equipment/products/btt-skr-pico-v1-0"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/skr-pico-title.webp').default} width="42%" class="right-image"/>

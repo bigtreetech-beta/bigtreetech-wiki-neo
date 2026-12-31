@@ -5,6 +5,12 @@ description: TFT35 SPI V2.1 interfaces and CB1 setup
 
 # TFT35 SPI
 
+<PurchaseCard
+    product="TFT35 SPI"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-tft35-spi-v2-1-touchscreen-io2can-module?variant=40214263529570"
+/>
+
 ## Product Profile
 
 TFT35 SPI V2.1 is a 3.5-inch touchscreen for 3D printers.
