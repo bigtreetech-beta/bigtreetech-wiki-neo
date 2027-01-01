@@ -5,6 +5,12 @@ description: TFT35 E3 V3.0 wiring, display modes and firmware updates
 
 # TFT35 E3
 
+<PurchaseCard
+    product="TFT35 E3 V3.0.1"
+    store="biqu"
+    href="https://biqu.equipment/products/btt-tft35-e3-v3-0-display-touch-screen-two-working-modes"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/accessories-docs/display/TFT35-E3/img/tft35-e3-title.webp').default} width="45%" class="right-image"/>

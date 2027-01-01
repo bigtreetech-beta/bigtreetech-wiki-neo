@@ -8,7 +8,7 @@ description: EZ5160 Pro 步进电机驱动模块的规格与安装
 <PurchaseCard
     product="EZ5160 Pro"
     store="biqu"
-    href="https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39787467178082"
+    href="https://biqu.equipment/products/ez-drive-easy-driver-ez2209-ez5160-pro-v1-0?variant=39786664165474"
 />
 
 <div class="div-table">

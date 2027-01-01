@@ -11,6 +11,12 @@ import DocCardList from '@theme/DocCardList';
 
 {/* import lib end */}
 
+<PurchaseCard
+    product="Manta M4P"
+    store="biqu"
+    href="https://biqu.equipment/products/manta-m4p-m8p?variant=39847241056354"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/M4P_Title.webp').default} width="45%" class="right-image"/>

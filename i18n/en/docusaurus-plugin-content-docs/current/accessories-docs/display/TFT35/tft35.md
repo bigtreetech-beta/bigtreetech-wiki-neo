@@ -5,6 +5,12 @@ description: TFT35 V3.0 wiring, display modes and firmware updates
 
 # TFT35
 
+<PurchaseCard
+    product="TFT35 V3.0.1"
+    store="biqu"
+    href="https://biqu.equipment/products/bigtreetech-tft35-v3-0-display-two-working-modes"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('@site/docs/accessories-docs/display/TFT35/img/tft35-title.webp').default} width="45%" class="right-image"/>
