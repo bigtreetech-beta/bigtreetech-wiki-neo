@@ -8,7 +8,7 @@ description: TMC5160T Plus stepper motor driver specifications and installation
 <PurchaseCard
     product="TMC5160T Plus"
     store="biqu"
-    href="https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047860322"
+    href="https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40447047991394"
 />
 
 <div class="div-table">
