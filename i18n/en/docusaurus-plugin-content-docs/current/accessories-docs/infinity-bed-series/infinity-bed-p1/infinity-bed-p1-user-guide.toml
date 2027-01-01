@@ -1,0 +1,4963 @@
+[metadata]
+
+[[block]]
+key = "7e59e5d4f03b86de"
+type = "yaml"
+origin = '''
+---
+sidebar_position: 2
+sidebar_label: Infinity Bed P1 使用手册
+description: 配置 Infinity Bed P1，完成配网，校准，连续打印和固件更新。
+---
+'''
+translate = '''
+---
+sidebar_position: 2
+sidebar_label: Infinity Bed P1 User Guide
+description: Set up Wi-Fi, calibrate Infinity Bed P1, run continuous print jobs and update the firmware.
+---
+'''
+
+[[block]]
+key = "ba4fda92ebc1df41"
+type = "heading"
+origin = '''
+# Infinity Bed P1 使用手册
+'''
+translate = '''
+# Infinity Bed P1 User Guide
+'''
+
+[[block]]
+key = "ac0fc9839a63116b"
+type = "heading"
+origin = '''
+## 使用前准备
+'''
+translate = '''
+## Before You Begin
+'''
+
+[[block]]
+key = "e667bbccbc693d5c"
+type = "list"
+composite = true
+origin = '''
+{{e667bbccbc693d5c-efbe68dd9fbe75cb}}
+{{e667bbccbc693d5c-5ab5b39f8839f4bb}}
+{{e667bbccbc693d5c-5c1f4c42ed0bfff3}}
+{{e667bbccbc693d5c-6348415a84e27ba9}}
+'''
+translate = '''
+{{e667bbccbc693d5c-efbe68dd9fbe75cb}}
+{{e667bbccbc693d5c-5ab5b39f8839f4bb}}
+{{e667bbccbc693d5c-5c1f4c42ed0bfff3}}
+{{e667bbccbc693d5c-6348415a84e27ba9}}
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-efbe68dd9fbe75cb"
+type = "listItem"
+composite = true
+origin = '''
+- {{e667bbccbc693d5c-efbe68dd9fbe75cb-ad064302e8cac867}}
+'''
+translate = '''
+- {{e667bbccbc693d5c-efbe68dd9fbe75cb-ad064302e8cac867}}
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-efbe68dd9fbe75cb-ad064302e8cac867"
+type = "paragraph"
+origin = '''
+已完成安装的 Infinity Bed 和对应的打印机。
+'''
+translate = '''
+A compatible printer with Infinity Bed installed.
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-5ab5b39f8839f4bb"
+type = "listItem"
+composite = true
+origin = '''
+- {{e667bbccbc693d5c-5ab5b39f8839f4bb-e8d4cb7cedb1f383}}
+'''
+translate = '''
+- {{e667bbccbc693d5c-5ab5b39f8839f4bb-e8d4cb7cedb1f383}}
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-5ab5b39f8839f4bb-e8d4cb7cedb1f383"
+type = "paragraph"
+origin = '''
+可供设备连接的 2.4 GHz Wi-Fi，以及一台带浏览器的手机或电脑。
+'''
+translate = '''
+A 2.4 GHz Wi-Fi network and a phone or computer with a web browser.
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-5c1f4c42ed0bfff3"
+type = "listItem"
+composite = true
+origin = '''
+- {{e667bbccbc693d5c-5c1f4c42ed0bfff3-8b223ad190e3416c}}
+'''
+translate = '''
+- {{e667bbccbc693d5c-5c1f4c42ed0bfff3-8b223ad190e3416c}}
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-5c1f4c42ed0bfff3-8b223ad190e3416c"
+type = "paragraph"
+origin = '''
+打印机的 IP 地址，序列号和局域网配对码。
+'''
+translate = '''
+The printer's IP address, serial number, and LAN access code.
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-6348415a84e27ba9"
+type = "listItem"
+composite = true
+origin = '''
+- {{e667bbccbc693d5c-6348415a84e27ba9-45d9bc2b37cfacdc}}
+'''
+translate = '''
+- {{e667bbccbc693d5c-6348415a84e27ba9-45d9bc2b37cfacdc}}
+'''
+
+[[block]]
+key = "e667bbccbc693d5c-6348415a84e27ba9-45d9bc2b37cfacdc"
+type = "paragraph"
+origin = '''
+适合当前打印机，打印板及耗材的切片文件。
+'''
+translate = '''
+A file sliced for your printer, build plate, and filament.
+'''
+
+[[block]]
+key = "95e9f4cf5cb01840"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{95e9f4cf5cb01840-ebe2d959b807e1d9}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{95e9f4cf5cb01840-ebe2d959b807e1d9}}
+
+:::
+'''
+
+[[block]]
+key = "95e9f4cf5cb01840-ebe2d959b807e1d9"
+type = "paragraph"
+origin = '''
+当前 Infinity Bed Hub 中局域网打印机扫描列表仅显示 P1 和 P2 系列机型，请选用与你的设备安装匹配的机型，并确保设备处于可互通的局域网环境内。
+'''
+translate = '''
+Infinity Bed Hub, the web interface for configuring and controlling Infinity Bed, currently detects only P1 and P2 series printers during a network scan. Select the printer equipped with Infinity Bed, and make sure both devices are on the same local network.
+'''
+
+[[block]]
+key = "d62d8f8291bfc0a2"
+type = "heading"
+origin = '''
+## 首次使用顺序
+'''
+translate = '''
+## First-Time Setup
+'''
+
+[[block]]
+key = "0ebc2135e00fad71"
+type = "list"
+composite = true
+origin = '''
+{{0ebc2135e00fad71-9e7778325c0af007}}
+{{0ebc2135e00fad71-05b4530b5bfce295}}
+{{0ebc2135e00fad71-3d474d0aa0924fbd}}
+{{0ebc2135e00fad71-d5a5d475a62569cf}}
+{{0ebc2135e00fad71-74ecc7985386a9dd}}
+{{0ebc2135e00fad71-29b15db611225975}}
+{{0ebc2135e00fad71-f64a624ece78ab74}}
+{{0ebc2135e00fad71-2278452997cc0375}}
+'''
+translate = '''
+{{0ebc2135e00fad71-9e7778325c0af007}}
+{{0ebc2135e00fad71-05b4530b5bfce295}}
+{{0ebc2135e00fad71-3d474d0aa0924fbd}}
+{{0ebc2135e00fad71-d5a5d475a62569cf}}
+{{0ebc2135e00fad71-74ecc7985386a9dd}}
+{{0ebc2135e00fad71-29b15db611225975}}
+{{0ebc2135e00fad71-f64a624ece78ab74}}
+{{0ebc2135e00fad71-2278452997cc0375}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-9e7778325c0af007"
+type = "listItem"
+composite = true
+origin = '''
+1. {{0ebc2135e00fad71-9e7778325c0af007-7cf13e09162c1c22}}
+'''
+translate = '''
+1. {{0ebc2135e00fad71-9e7778325c0af007-7cf13e09162c1c22}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-9e7778325c0af007-7cf13e09162c1c22"
+type = "paragraph"
+origin = '''
+检查安装和走线，确认热床及 Z 轴运动无干涉，出件通道畅通。
+'''
+translate = '''
+Check the installation and cable routing. Make sure the bed and Z axis can move freely and the path for ejected prints is clear.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-05b4530b5bfce295"
+type = "listItem"
+composite = true
+origin = '''
+2. {{0ebc2135e00fad71-05b4530b5bfce295-e6330a656afb9d9b}}
+'''
+translate = '''
+2. {{0ebc2135e00fad71-05b4530b5bfce295-e6330a656afb9d9b}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-05b4530b5bfce295-e6330a656afb9d9b"
+type = "paragraph"
+origin = '''
+连接 Infinity Bed 热点，在网页中为 Infinity Bed 配置 Wi-Fi。
+'''
+translate = '''
+Connect to the Infinity Bed hotspot and configure Wi-Fi in the web interface.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-3d474d0aa0924fbd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{0ebc2135e00fad71-3d474d0aa0924fbd-328652c13aeb1bc7}}
+'''
+translate = '''
+3. {{0ebc2135e00fad71-3d474d0aa0924fbd-328652c13aeb1bc7}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-3d474d0aa0924fbd-328652c13aeb1bc7"
+type = "paragraph"
+origin = '''
+进入 Infinity Bed Hub 控制台，绑定打印机，确认在线。
+'''
+translate = '''
+Open Infinity Bed Hub, pair the printer, and verify that it is online.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-d5a5d475a62569cf"
+type = "listItem"
+composite = true
+origin = '''
+4. {{0ebc2135e00fad71-d5a5d475a62569cf-f76a6239a53c37ed}}
+'''
+translate = '''
+4. {{0ebc2135e00fad71-d5a5d475a62569cf-f76a6239a53c37ed}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-d5a5d475a62569cf-f76a6239a53c37ed"
+type = "paragraph"
+origin = '''
+在控制台中校准电机停止延迟，调整热床尾部为平整状态。
+'''
+translate = '''
+Adjust Motor Stop Delay in the Hub until the belt lies flat at the rear of the bed.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-74ecc7985386a9dd"
+type = "listItem"
+composite = true
+origin = '''
+5. {{0ebc2135e00fad71-74ecc7985386a9dd-f6929fb35edbacb4}}
+'''
+translate = '''
+5. {{0ebc2135e00fad71-74ecc7985386a9dd-f6929fb35edbacb4}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-74ecc7985386a9dd-f6929fb35edbacb4"
+type = "paragraph"
+origin = '''
+在控制台中完成模组 Z 位置校准。
+'''
+translate = '''
+Run Module Z-Axis Calibration in the Hub.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-29b15db611225975"
+type = "listItem"
+composite = true
+origin = '''
+6. {{0ebc2135e00fad71-29b15db611225975-a25c973c7faa8802}}
+'''
+translate = '''
+6. {{0ebc2135e00fad71-29b15db611225975-a25c973c7faa8802}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-29b15db611225975-a25c973c7faa8802"
+type = "paragraph"
+origin = '''
+通过控制台或热床侧边的 CLEAN 按钮，发起一次自动清床。
+'''
+translate = '''
+Run one print removal cycle from the Hub or press CLEAN on the side of the bed.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-f64a624ece78ab74"
+type = "listItem"
+composite = true
+origin = '''
+7. {{0ebc2135e00fad71-f64a624ece78ab74-c4ed8d9f0e7e231c}}
+'''
+translate = '''
+7. {{0ebc2135e00fad71-f64a624ece78ab74-c4ed8d9f0e7e231c}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-f64a624ece78ab74-c4ed8d9f0e7e231c"
+type = "paragraph"
+origin = '''
+在打印机屏幕上发起打印机本地校准 / 调平。
+'''
+translate = '''
+Run the printer's calibration or bed leveling from the printer screen.
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-2278452997cc0375"
+type = "listItem"
+composite = true
+origin = '''
+8. {{0ebc2135e00fad71-2278452997cc0375-8b9ef8a2a06b60f4}}
+'''
+translate = '''
+8. {{0ebc2135e00fad71-2278452997cc0375-8b9ef8a2a06b60f4}}
+'''
+
+[[block]]
+key = "0ebc2135e00fad71-2278452997cc0375-8b9ef8a2a06b60f4"
+type = "paragraph"
+origin = '''
+在控制台中为任务队列添加两份 / 两次打印任务，验证连续打印效果。
+'''
+translate = '''
+Queue two prints in the Hub (either two separate jobs or two copies of one job) to verify continuous printing.
+'''
+
+[[block]]
+key = "fec8f8a92ab9dc58"
+type = "paragraph"
+origin = '''
+一切正常后即可开启自动打印之旅！
+'''
+translate = '''
+After both prints and their removal cycles finish successfully, you can begin automatic printing.
+'''
+
+[[block]]
+key = "a78aea22d47d32f5"
+type = "heading"
+origin = '''
+## 硬件与安全
+'''
+translate = '''
+## Hardware and Safety
+'''
+
+[[block]]
+key = "eb79d1a63ec76371"
+type = "heading"
+origin = '''
+### 实体按键
+'''
+translate = '''
+### Physical Buttons
+'''
+
+[[block]]
+key = "3e49ffc2c1f22d0c"
+type = "table"
+origin = '''
+| 按键操作 | 功能 |
+| --- | --- |
+| 清洁 / CLEAN 短按（小于 2 s） | 热床自动清洁 |
+| 清洁 / CLEAN 长按大于 2 s，小于 10 s | 取消本次操作，不启动清洁 |
+| 清洁 / CLEAN 长按至少 10 s，红灯闪烁后松开 | 恢复出厂设置并重启设备 |
+| 停止 / STOP 按钮短按 | 紧急停止平台清洁 |
+'''
+translate = '''
+| Button Action | Function |
+| --- | --- |
+| CLEAN: Press for less than 2 seconds | Start a print removal cycle. |
+| CLEAN: Press and hold for more than 2 seconds but less than 10 seconds | Cancel the button action without starting print removal. |
+| CLEAN: Press and hold for at least 10 seconds; release when the red light flashes | Restore factory settings and restart the device. |
+| STOP: Press briefly | Stop the print removal cycle immediately. |
+'''
+
+[[block]]
+key = "75f4ad7e31adf088"
+type = "heading"
+origin = '''
+### 状态指示灯
+'''
+translate = '''
+### Status Light
+'''
+
+[[block]]
+key = "44702fe7db98efd4"
+type = "table"
+origin = '''
+| 状态灯显示 | 含义 |
+| --- | --- |
+| 红蓝交替闪烁 | 尚未连接 Wi-Fi |
+| 蓝灯闪烁 | Wi-Fi 已连接，未绑定 / 未连接打印机 |
+| 蓝灯常亮 | Wi-Fi 与打印机均已连接 |
+| 长按时红灯闪烁 | 已触发恢复出厂设置 |
+'''
+translate = '''
+| Light Pattern | Meaning |
+| --- | --- |
+| Alternating red and blue | Wi-Fi disconnected. |
+| Flashing blue | Wi-Fi connected; printer not paired or disconnected. |
+| Solid blue | Wi-Fi and printer connected. |
+| Flashing red while holding CLEAN | Factory reset triggered. |
+'''
+
+[[block]]
+key = "89d3a5ac25a57a2e"
+type = "heading"
+origin = '''
+## 首次连接与配网
+'''
+translate = '''
+## Connect to Wi-Fi
+'''
+
+[[block]]
+key = "adb40ce21bed007f"
+type = "heading"
+origin = '''
+### 连接设备热点
+'''
+translate = '''
+### Connect to the Device Hotspot
+'''
+
+[[block]]
+key = "6c231fc326a4ab59"
+type = "list"
+composite = true
+origin = '''
+{{6c231fc326a4ab59-8511873c856ac48e}}
+{{6c231fc326a4ab59-1fcf82b38b49b08d}}
+{{6c231fc326a4ab59-338cd2b1f9632dcd}}
+{{6c231fc326a4ab59-0554fbfe54ae4286}}
+'''
+translate = '''
+{{6c231fc326a4ab59-8511873c856ac48e}}
+{{6c231fc326a4ab59-1fcf82b38b49b08d}}
+{{6c231fc326a4ab59-338cd2b1f9632dcd}}
+{{6c231fc326a4ab59-0554fbfe54ae4286}}
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-8511873c856ac48e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{6c231fc326a4ab59-8511873c856ac48e-ebcb9f8a7b382fff}}
+'''
+translate = '''
+1. {{6c231fc326a4ab59-8511873c856ac48e-ebcb9f8a7b382fff}}
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-8511873c856ac48e-ebcb9f8a7b382fff"
+type = "paragraph"
+origin = '''
+启动打印机，确保 Infinity Bed 已上电，且状态灯处于红蓝交替闪烁状态。
+'''
+translate = '''
+Turn on the printer. Verify that Infinity Bed is receiving power and that its status light alternates between red and blue.
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-1fcf82b38b49b08d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{6c231fc326a4ab59-1fcf82b38b49b08d-9634d2890d4de6e2}}
+'''
+translate = '''
+2. {{6c231fc326a4ab59-1fcf82b38b49b08d-9634d2890d4de6e2}}
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-1fcf82b38b49b08d-9634d2890d4de6e2"
+type = "paragraph"
+origin = '''
+在移动设备上打开 Wi-Fi 列表，选择名称以 `Infinity_Bed_` 开头的热点，例如 `Infinity_Bed_xxxxxxxx`。
+'''
+translate = '''
+On your mobile device, open Wi-Fi settings and select the hotspot whose name starts with `Infinity_Bed_`, for example, `Infinity_Bed_xxxxxxxx`.
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-338cd2b1f9632dcd"
+type = "listItem"
+composite = true
+origin = '''
+3. {{6c231fc326a4ab59-338cd2b1f9632dcd-a784ba20a6aab261}}
+'''
+translate = '''
+3. {{6c231fc326a4ab59-338cd2b1f9632dcd-a784ba20a6aab261}}
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-338cd2b1f9632dcd-a784ba20a6aab261"
+type = "paragraph"
+origin = '''
+输入默认热点密码 `987654321`。如果已修改热点设置，请使用修改后的名称和密码。
+'''
+translate = '''
+Enter the default hotspot password, `987654321`. If you changed the hotspot settings, use the updated name and password.
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-0554fbfe54ae4286"
+type = "listItem"
+composite = true
+origin = '''
+4. {{6c231fc326a4ab59-0554fbfe54ae4286-27d717dd44486701}}
+'''
+translate = '''
+4. {{6c231fc326a4ab59-0554fbfe54ae4286-27d717dd44486701}}
+'''
+
+[[block]]
+key = "6c231fc326a4ab59-0554fbfe54ae4286-27d717dd44486701"
+type = "paragraph"
+origin = '''
+在浏览器中打开 [http://192.168.254.1](http://192.168.254.1)。若设备提示网络无法上网，请选择保持连接。
+'''
+translate = '''
+Open [http://192.168.254.1](http://192.168.254.1) in your browser. If a message says that the network has no internet access, choose to stay connected.
+'''
+
+[[block]]
+key = "92434c11b04a3c04"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{92434c11b04a3c04-d0ea8d7c4a88caaf}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{92434c11b04a3c04-d0ea8d7c4a88caaf}}
+
+:::
+'''
+
+[[block]]
+key = "92434c11b04a3c04-d0ea8d7c4a88caaf"
+type = "paragraph"
+origin = '''
+设备热点用于首次配置。配网成功后，可将手机或电脑切回打印机所在的同一局域网，再通过 Infinity Bed 的局域网 IP 访问网页。192.168.254.1 是默认热点地址，不是打印机的 IP 地址。
+'''
+translate = '''
+Use the hotspot for initial setup. Once Wi-Fi is configured, reconnect your phone or computer to the printer's local network and open the Infinity Bed LAN IP address in your browser. The address 192.168.254.1 is the default hotspot IP address, not the printer's IP address.
+'''
+
+[[block]]
+key = "3ebb0631eb9d7c8b"
+type = "heading"
+origin = '''
+### 配置 Wi-Fi
+'''
+translate = '''
+### Configure Wi-Fi
+'''
+
+[[block]]
+key = "037c53a750459484"
+type = "list"
+composite = true
+origin = '''
+{{037c53a750459484-be5ecf0a2cbea3f6}}
+
+{{037c53a750459484-22a6bd706e2ecf01}}
+
+{{037c53a750459484-4855828159e9f133}}
+
+{{037c53a750459484-df52a3eb0b5fbf7b}}
+
+{{037c53a750459484-13fc58c133ee61c9}}
+
+{{037c53a750459484-174538e1c456b7bf}}
+'''
+translate = '''
+{{037c53a750459484-be5ecf0a2cbea3f6}}
+
+{{037c53a750459484-22a6bd706e2ecf01}}
+
+{{037c53a750459484-4855828159e9f133}}
+
+{{037c53a750459484-df52a3eb0b5fbf7b}}
+
+{{037c53a750459484-13fc58c133ee61c9}}
+
+{{037c53a750459484-174538e1c456b7bf}}
+'''
+
+[[block]]
+key = "037c53a750459484-be5ecf0a2cbea3f6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{037c53a750459484-be5ecf0a2cbea3f6-3b39d77228ee95c5}}
+'''
+translate = '''
+1. {{037c53a750459484-be5ecf0a2cbea3f6-3b39d77228ee95c5}}
+'''
+
+[[block]]
+key = "037c53a750459484-be5ecf0a2cbea3f6-3b39d77228ee95c5"
+type = "paragraph"
+origin = '''
+选择语言后，进入 Wi-Fi 配置流程。
+'''
+translate = '''
+Select your language to begin Wi-Fi setup.
+'''
+
+[[block]]
+key = "037c53a750459484-22a6bd706e2ecf01"
+type = "listItem"
+composite = true
+origin = '''
+2. {{037c53a750459484-22a6bd706e2ecf01-57f158cc5e7308de}}
+'''
+translate = '''
+2. {{037c53a750459484-22a6bd706e2ecf01-57f158cc5e7308de}}
+'''
+
+[[block]]
+key = "037c53a750459484-22a6bd706e2ecf01-57f158cc5e7308de"
+type = "paragraph"
+origin = '''
+点击 Wi-Fi 选择框下的 `刷新`，等待网络列表更新。
+'''
+translate = '''
+Click Refresh below the Wi-Fi selector and wait for the network list to update.
+'''
+
+[[block]]
+key = "037c53a750459484-4855828159e9f133"
+type = "listItem"
+composite = true
+origin = '''
+3. {{037c53a750459484-4855828159e9f133-18c07ba159850bb7}}
+'''
+translate = '''
+3. {{037c53a750459484-4855828159e9f133-18c07ba159850bb7}}
+'''
+
+[[block]]
+key = "037c53a750459484-4855828159e9f133-18c07ba159850bb7"
+type = "paragraph"
+origin = '''
+选择打印机所在局域网的 2.4 GHz Wi-Fi，输入密码，点击 `保存并连接`。
+'''
+translate = '''
+Select a 2.4 GHz Wi-Fi network on the same LAN as the printer, enter the network password and click Save and Connect.
+'''
+
+[[block]]
+key = "037c53a750459484-df52a3eb0b5fbf7b"
+type = "listItem"
+composite = true
+origin = '''
+4. {{037c53a750459484-df52a3eb0b5fbf7b-3cc7dd39e2b03045}}
+
+    {{037c53a750459484-df52a3eb0b5fbf7b-0a644ce1313eba02}}
+'''
+translate = '''
+4. {{037c53a750459484-df52a3eb0b5fbf7b-3cc7dd39e2b03045}}
+
+    {{037c53a750459484-df52a3eb0b5fbf7b-0a644ce1313eba02}}
+'''
+
+[[block]]
+key = "037c53a750459484-df52a3eb0b5fbf7b-3cc7dd39e2b03045"
+type = "paragraph"
+origin = '''
+Wi-Fi 连接成功后记下页面显示的 IP 地址。
+'''
+translate = '''
+Once connected, record the IP address shown on the page.
+'''
+
+[[block]]
+key = "037c53a750459484-df52a3eb0b5fbf7b-0a644ce1313eba02"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-wifi-setup.webp').default}
+    alt=""
+    width="35%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-wifi-setup.webp').default}
+    alt=""
+    width="35%"
+/>
+'''
+
+[[block]]
+key = "037c53a750459484-13fc58c133ee61c9"
+type = "listItem"
+composite = true
+origin = '''
+5. {{037c53a750459484-13fc58c133ee61c9-6fb3d6f4b6468cc6}}
+'''
+translate = '''
+5. {{037c53a750459484-13fc58c133ee61c9-6fb3d6f4b6468cc6}}
+'''
+
+[[block]]
+key = "037c53a750459484-13fc58c133ee61c9-6fb3d6f4b6468cc6"
+type = "paragraph"
+origin = '''
+按页面提示重启 Infinity Bed，并将手机或电脑连接回同一局域网。设备重新连接网络可能需要约 2 分钟。
+'''
+translate = '''
+Follow the prompt to restart Infinity Bed. Then reconnect your phone or computer to the same local network. Reconnection may take about 2 minutes.
+'''
+
+[[block]]
+key = "037c53a750459484-174538e1c456b7bf"
+type = "listItem"
+composite = true
+origin = '''
+6. {{037c53a750459484-174538e1c456b7bf-6fe5974889e5cbc8}}
+'''
+translate = '''
+6. {{037c53a750459484-174538e1c456b7bf-6fe5974889e5cbc8}}
+'''
+
+[[block]]
+key = "037c53a750459484-174538e1c456b7bf-6fe5974889e5cbc8"
+type = "paragraph"
+origin = '''
+在浏览器中输入刚记录的 IP 地址。如果网络支持主机名解析，也可尝试使用默认地址 [http://BIQUInfinityBed.local](http://BIQUInfinityBed.local)。
+'''
+translate = '''
+Enter the recorded IP address in your browser. If your network supports hostname resolution, you can also use [http://BIQUInfinityBed.local](http://BIQUInfinityBed.local).
+'''
+
+[[block]]
+key = "5b9cd2b653c96e88"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[如何确认连接成功]
+
+{{5b9cd2b653c96e88-2eca07852abde0da}}
+
+:::
+'''
+translate = '''
+:::tip[Verify the Connection]
+
+{{5b9cd2b653c96e88-2eca07852abde0da}}
+
+:::
+'''
+
+[[block]]
+key = "5b9cd2b653c96e88-2eca07852abde0da"
+type = "paragraph"
+origin = '''
+打开 `系统设置 → 系统配置 → STA 配置`，确认状态为 `已连接`，且 `当前 IP` 显示有效地址。
+'''
+translate = '''
+Open System Settings > System > STA Config. Verify that the status is Connected and that Current IP displays a valid address.
+'''
+
+[[block]]
+key = "b33b37734086171e"
+type = "heading"
+origin = '''
+### 已配网设备更换 Wi-Fi
+'''
+translate = '''
+### Change Wi-Fi Networks
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f"
+type = "list"
+composite = true
+origin = '''
+{{2aa2b85b31013b6f-cf9db1ee8f79e1d6}}
+{{2aa2b85b31013b6f-2556ff3903092778}}
+{{2aa2b85b31013b6f-c39cbea9adc8ff32}}
+{{2aa2b85b31013b6f-d20990b1ad3fd633}}
+'''
+translate = '''
+{{2aa2b85b31013b6f-cf9db1ee8f79e1d6}}
+{{2aa2b85b31013b6f-2556ff3903092778}}
+{{2aa2b85b31013b6f-c39cbea9adc8ff32}}
+{{2aa2b85b31013b6f-d20990b1ad3fd633}}
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-cf9db1ee8f79e1d6"
+type = "listItem"
+composite = true
+origin = '''
+1. {{2aa2b85b31013b6f-cf9db1ee8f79e1d6-8af72283b981e55b}}
+'''
+translate = '''
+1. {{2aa2b85b31013b6f-cf9db1ee8f79e1d6-8af72283b981e55b}}
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-cf9db1ee8f79e1d6-8af72283b981e55b"
+type = "paragraph"
+origin = '''
+打开 `系统设置 → 系统配置`。
+'''
+translate = '''
+Open System Settings > System.
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-2556ff3903092778"
+type = "listItem"
+composite = true
+origin = '''
+2. {{2aa2b85b31013b6f-2556ff3903092778-a8a0223f9c94acf2}}
+'''
+translate = '''
+2. {{2aa2b85b31013b6f-2556ff3903092778-a8a0223f9c94acf2}}
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-2556ff3903092778-a8a0223f9c94acf2"
+type = "paragraph"
+origin = '''
+展开 `STA 配置`，点击 `刷新`。
+'''
+translate = '''
+Expand STA Config and click Refresh.
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-c39cbea9adc8ff32"
+type = "listItem"
+composite = true
+origin = '''
+3. {{2aa2b85b31013b6f-c39cbea9adc8ff32-7d15b5590b9dda6f}}
+'''
+translate = '''
+3. {{2aa2b85b31013b6f-c39cbea9adc8ff32-7d15b5590b9dda6f}}
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-c39cbea9adc8ff32-7d15b5590b9dda6f"
+type = "paragraph"
+origin = '''
+选择新 Wi-Fi，输入密码，点击该区域的 `连接`。
+'''
+translate = '''
+Select the new Wi-Fi network, enter its password, and click Connect.
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-d20990b1ad3fd633"
+type = "listItem"
+composite = true
+origin = '''
+4. {{2aa2b85b31013b6f-d20990b1ad3fd633-ed20d19025386bf8}}
+'''
+translate = '''
+4. {{2aa2b85b31013b6f-d20990b1ad3fd633-ed20d19025386bf8}}
+'''
+
+[[block]]
+key = "2aa2b85b31013b6f-d20990b1ad3fd633-ed20d19025386bf8"
+type = "paragraph"
+origin = '''
+等待状态和 `当前 IP` 更新，再用新的 IP 地址访问网页。
+'''
+translate = '''
+Wait for the status and Current IP to update, then enter the new IP address in your browser.
+'''
+
+[[block]]
+key = "435a18dc63988956"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{435a18dc63988956-aa2d62827812bc65}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{435a18dc63988956-aa2d62827812bc65}}
+
+:::
+'''
+
+[[block]]
+key = "435a18dc63988956-aa2d62827812bc65"
+type = "paragraph"
+origin = '''
+切换网络后，原来的网页连接会断开。请让 Infinity Bed，打印机和访问网页的移动设备处于可以相互通信的同一局域网。
+'''
+translate = '''
+Switching networks disconnects the current browser session. Make sure Infinity Bed, the printer, and your phone or computer can communicate on the same local network.
+'''
+
+[[block]]
+key = "1a42c37e3c398148"
+type = "heading"
+origin = '''
+## 网页导航
+'''
+translate = '''
+## Web Interface
+'''
+
+[[block]]
+key = "5d1523fa9f049383"
+type = "paragraph"
+origin = '''
+网页主要分为三个入口：
+'''
+translate = '''
+The web interface has three main sections:
+'''
+
+[[block]]
+key = "f20c4cb0780964f6"
+type = "table"
+origin = '''
+| 入口 | 用途 |
+| --- | --- |
+| 设备控制 | 查看打印机状态，温度和进度，操作当前打印，管理任务列表，清理热床。 |
+| 文件管理 | 查看打印机文件，设置打印参数并添加任务，删除不再需要的文件。 |
+| 系统设置 | 绑定打印机，配置网络与登录信息，调整清理热床参数，校准和更新固件等。 |
+'''
+translate = '''
+| Section | Purpose |
+| --- | --- |
+| Device Control | Monitor printer status, temperatures, and print progress. Control the current print, manage the queue, and start a print removal cycle. |
+| File Management | Browse files on the printer, configure print options, add jobs to the queue, and delete files. |
+| System Settings | Pair the printer, configure network and login settings, adjust print removal settings, run calibration, and update firmware. |
+'''
+
+[[block]]
+key = "b4333f563ca915c7"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-navigation.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-navigation.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "39525b3568d88fd9"
+type = "heading"
+origin = '''
+## 绑定打印机
+'''
+translate = '''
+## Pair the Printer
+'''
+
+[[block]]
+key = "0f08af2538bc3d83"
+type = "heading"
+origin = '''
+### 扫描与配对
+'''
+translate = '''
+### Scan and Pair
+'''
+
+[[block]]
+key = "9a5487884b7c71a3"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[注意]
+
+{{9a5487884b7c71a3-05bb577a751c98e2}}
+
+:::
+'''
+translate = '''
+:::warning[Note]
+
+{{9a5487884b7c71a3-05bb577a751c98e2}}
+
+:::
+'''
+
+[[block]]
+key = "9a5487884b7c71a3-05bb577a751c98e2"
+type = "paragraph"
+origin = '''
+请确保打印机与 Infinity Bed 处于同一局域网。请根据[打印机固件与云服务要求](#对于打印机固件与云服务要求)确认是否需要启用 LAN Only 模式和 Developer Mode（开发者模式）。未按固件要求设置时，Infinity Bed 将无法扫描并绑定打印机。
+'''
+translate = '''
+Make sure the printer and Infinity Bed are on the same local network. Check the [printer firmware requirements](#which-printer-firmware-supports-cloud-services) to see whether you need to enable LAN Only Mode and Developer Mode. If the required settings are not enabled, Infinity Bed cannot detect or pair with the printer.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87"
+type = "list"
+composite = true
+origin = '''
+{{14a3492ecdec3c87-3ac15dc24fd3e73c}}
+
+{{14a3492ecdec3c87-0018aa7f61a8f63d}}
+
+{{14a3492ecdec3c87-e0b75ab87df2a80d}}
+
+{{14a3492ecdec3c87-b78bc3f5feefefcc}}
+
+{{14a3492ecdec3c87-db6eb4754d351ea9}}
+
+{{14a3492ecdec3c87-dc79b95578975965}}
+
+{{14a3492ecdec3c87-1363e3e25dc5dc5f}}
+'''
+translate = '''
+{{14a3492ecdec3c87-3ac15dc24fd3e73c}}
+
+{{14a3492ecdec3c87-0018aa7f61a8f63d}}
+
+{{14a3492ecdec3c87-e0b75ab87df2a80d}}
+
+{{14a3492ecdec3c87-b78bc3f5feefefcc}}
+
+{{14a3492ecdec3c87-db6eb4754d351ea9}}
+
+{{14a3492ecdec3c87-dc79b95578975965}}
+
+{{14a3492ecdec3c87-1363e3e25dc5dc5f}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-3ac15dc24fd3e73c"
+type = "listItem"
+composite = true
+origin = '''
+1. {{14a3492ecdec3c87-3ac15dc24fd3e73c-a7f7f7aa9a60f09d}}
+'''
+translate = '''
+1. {{14a3492ecdec3c87-3ac15dc24fd3e73c-a7f7f7aa9a60f09d}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-3ac15dc24fd3e73c-a7f7f7aa9a60f09d"
+type = "paragraph"
+origin = '''
+确认打印机已开机，并与 Infinity Bed 连接到同一局域网。
+'''
+translate = '''
+Turn on the printer and make sure it is connected to the same local network as Infinity Bed.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-0018aa7f61a8f63d"
+type = "listItem"
+composite = true
+origin = '''
+2. {{14a3492ecdec3c87-0018aa7f61a8f63d-3b42a3d0dd2bbf0b}}
+
+    {{14a3492ecdec3c87-0018aa7f61a8f63d-66d6be52bb2f9a15}}
+'''
+translate = '''
+2. {{14a3492ecdec3c87-0018aa7f61a8f63d-3b42a3d0dd2bbf0b}}
+
+    {{14a3492ecdec3c87-0018aa7f61a8f63d-66d6be52bb2f9a15}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-0018aa7f61a8f63d-3b42a3d0dd2bbf0b"
+type = "paragraph"
+origin = '''
+在 `设备控制` 中点击 `绑定打印机`，或打开 `系统设置 → 设备配置`。
+'''
+translate = '''
+In Device Control, click Bind Printer, or open System Settings > Device.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-0018aa7f61a8f63d-66d6be52bb2f9a15"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-bind-printer.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-bind-printer.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-e0b75ab87df2a80d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{14a3492ecdec3c87-e0b75ab87df2a80d-824903a4e0f93af7}}
+
+    {{14a3492ecdec3c87-e0b75ab87df2a80d-3aef051277c0f7c3}}
+'''
+translate = '''
+3. {{14a3492ecdec3c87-e0b75ab87df2a80d-824903a4e0f93af7}}
+
+    {{14a3492ecdec3c87-e0b75ab87df2a80d-3aef051277c0f7c3}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-e0b75ab87df2a80d-824903a4e0f93af7"
+type = "paragraph"
+origin = '''
+在 `绑定打印机` 区域点击 `扫描`，等待打印机选择卡片出现。
+'''
+translate = '''
+Under Bind Printer, click Scan and wait for the printer cards to appear.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-e0b75ab87df2a80d-3aef051277c0f7c3"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-scan-printers.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-scan-printers.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-b78bc3f5feefefcc"
+type = "listItem"
+composite = true
+origin = '''
+4. {{14a3492ecdec3c87-b78bc3f5feefefcc-09a68344e6935511}}
+'''
+translate = '''
+4. {{14a3492ecdec3c87-b78bc3f5feefefcc-09a68344e6935511}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-b78bc3f5feefefcc-09a68344e6935511"
+type = "paragraph"
+origin = '''
+核对目标打印机的名称，序列号和 IP 地址，点击卡片上的 `绑定设备`。
+'''
+translate = '''
+Check the printer name, serial number, and IP address. Then click Bind Device on the matching card.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-db6eb4754d351ea9"
+type = "listItem"
+composite = true
+origin = '''
+5. {{14a3492ecdec3c87-db6eb4754d351ea9-d8e0e910559420bf}}
+
+    {{14a3492ecdec3c87-db6eb4754d351ea9-24b7420f3088caaf}}
+'''
+translate = '''
+5. {{14a3492ecdec3c87-db6eb4754d351ea9-d8e0e910559420bf}}
+
+    {{14a3492ecdec3c87-db6eb4754d351ea9-24b7420f3088caaf}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-db6eb4754d351ea9-d8e0e910559420bf"
+type = "paragraph"
+origin = '''
+在打印机屏幕的网络设置中查找配对码或访问码，将实际显示的代码填入弹窗，点击 `配对`。
+'''
+translate = '''
+Find the pairing or access code in the printer screen's network settings. Enter the code in the dialog and click Pair.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-db6eb4754d351ea9-24b7420f3088caaf"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-pairing-dialog.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-pairing-dialog.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-dc79b95578975965"
+type = "listItem"
+composite = true
+origin = '''
+6. {{14a3492ecdec3c87-dc79b95578975965-b477f1192c707096}}
+
+    {{14a3492ecdec3c87-dc79b95578975965-d0a12061d24c19b6}}
+'''
+translate = '''
+6. {{14a3492ecdec3c87-dc79b95578975965-b477f1192c707096}}
+
+    {{14a3492ecdec3c87-dc79b95578975965-d0a12061d24c19b6}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-dc79b95578975965-b477f1192c707096"
+type = "paragraph"
+origin = '''
+在右侧 `我的打印机` 中等待状态变为 `在线`。
+'''
+translate = '''
+Under My Printer on the right, wait for the status to change to Online.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-dc79b95578975965-d0a12061d24c19b6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-paired-printer.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-paired-printer.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-1363e3e25dc5dc5f"
+type = "listItem"
+composite = true
+origin = '''
+7. {{14a3492ecdec3c87-1363e3e25dc5dc5f-a7f42cbf74a0ecb5}}
+
+    {{14a3492ecdec3c87-1363e3e25dc5dc5f-5c8a18b234ddd04e}}
+'''
+translate = '''
+7. {{14a3492ecdec3c87-1363e3e25dc5dc5f-a7f42cbf74a0ecb5}}
+
+    {{14a3492ecdec3c87-1363e3e25dc5dc5f-5c8a18b234ddd04e}}
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-1363e3e25dc5dc5f-a7f42cbf74a0ecb5"
+type = "paragraph"
+origin = '''
+返回 `设备控制`，确认温度和打印机状态等信息能够正常同步。
+'''
+translate = '''
+Return to Device Control and verify that the printer status and temperature readings are updating.
+'''
+
+[[block]]
+key = "14a3492ecdec3c87-1363e3e25dc5dc5f-5c8a18b234ddd04e"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-printer-status.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-printer-status.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "0a2d1aab036aef92"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{0a2d1aab036aef92-1f0855e2050d1fb7}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{0a2d1aab036aef92-1f0855e2050d1fb7}}
+
+:::
+'''
+
+[[block]]
+key = "0a2d1aab036aef92-1f0855e2050d1fb7"
+type = "paragraph"
+origin = '''
+当前扫描列表仅面向 P1P，P1S 和 P2S。请核对实际机型与配套固件，不要直接使用为其他系列机型切片的打印文件。
+'''
+translate = '''
+The scan currently detects the P1P, P1S, and P2S. Verify the printer model and firmware compatibility. Use files sliced for your specific printer; files prepared for a different printer series cannot be used directly.
+'''
+
+[[block]]
+key = "f19cc76556df776f"
+type = "heading"
+origin = '''
+### 修改 IP，配对码或更换绑定打印机
+'''
+translate = '''
+### Manage Printer Pairing
+'''
+
+[[block]]
+key = "64d8deae3d124ba3"
+type = "table"
+origin = '''
+| 情况 | 操作 |
+| --- | --- |
+| 打印机 IP 或配对码已变化 | 在 `我的打印机` 中修改 IP 或配对码，点击 `保存并连接`，等待恢复在线 |
+| 显示重连中或离线 | 查看 `状态` 下方的原因，检查打印机电源，Wi-Fi，IP 和配对码 |
+| 需要更换打印机 | 在没有任务运行时点击 `解绑` 并确认，然后重新扫描，绑定目标打印机 |
+'''
+translate = '''
+| Situation | Action |
+| --- | --- |
+| Printer IP address or access code changed | Update the IP address or access code under My Printer. Click Save & Connect and wait for the printer to come online. |
+| Status shows Reconnecting or Offline | Check the reason under Status. Make sure the printer is powered on and check the Wi-Fi connection, IP address, and access code. |
+| Need to pair a different printer | When no print job is running, click Unbind and confirm. Scan again and pair the new printer. |
+'''
+
+[[block]]
+key = "32f4c43b28325da8"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{32f4c43b28325da8-27cd67213ea169d2}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{32f4c43b28325da8-27cd67213ea169d2}}
+
+:::
+'''
+
+[[block]]
+key = "32f4c43b28325da8-27cd67213ea169d2"
+type = "paragraph"
+origin = '''
+更换打印机后，需要重新完成 Z 位置校准；旧打印机的校准结果不能直接用于新打印机。
+'''
+translate = '''
+Repeat Z-axis calibration after pairing a different printer. Each printer requires its own calibration data.
+'''
+
+[[block]]
+key = "a8c3b7caa431f866"
+type = "heading"
+origin = '''
+## 首次校准与清理热床
+'''
+translate = '''
+## Initial Calibration and Print Removal
+'''
+
+[[block]]
+key = "860b247af60ea1cc"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[操作前确认]
+
+{{860b247af60ea1cc-75e09d9a8d6fdbe5}}
+
+{{860b247af60ea1cc-6c5ec7581514c400}}
+
+:::
+'''
+translate = '''
+:::tip[Before You Start]
+
+{{860b247af60ea1cc-75e09d9a8d6fdbe5}}
+
+{{860b247af60ea1cc-6c5ec7581514c400}}
+
+:::
+'''
+
+[[block]]
+key = "860b247af60ea1cc-75e09d9a8d6fdbe5"
+type = "paragraph"
+origin = '''
+校准和清洁热床会带动平台及热床内部机构运动。开始前确认安装完成，运动区域无障碍物，并让手远离运动区域。打印进行中不能手动启动清理热床或校准，两项操作也不能同时进行。
+'''
+translate = '''
+Calibration and print removal cause the bed and its mechanism to move. Make sure installation is complete, clear the bed's travel area, and keep your hands away from moving parts. Start print removal or calibration only when the printer is idle. Perform only one of these operations at a time.
+'''
+
+[[block]]
+key = "860b247af60ea1cc-6c5ec7581514c400"
+type = "paragraph"
+origin = '''
+执行打印机自动调平前，请务必先在 Infinity Bed Hub 中完成电机停止延迟校准，确保热床尾部平整，否则可能影响调平成功率和质量。
+'''
+translate = '''
+Before running automatic bed leveling on the printer, adjust Motor Stop Delay in Infinity Bed Hub and check that the belt lies flat at the rear of the bed. An uneven belt can reduce leveling accuracy or cause leveling to fail.
+'''
+
+[[block]]
+key = "9dd45d2f5444734a"
+type = "heading"
+origin = '''
+### 电机停止延迟
+'''
+translate = '''
+### Motor Stop Delay
+'''
+
+[[block]]
+key = "ebfa524afc75822c"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[注意]
+
+{{ebfa524afc75822c-951b5c99376a2274}}
+
+:::
+'''
+translate = '''
+:::warning[Note]
+
+{{ebfa524afc75822c-951b5c99376a2274}}
+
+:::
+'''
+
+[[block]]
+key = "ebfa524afc75822c-951b5c99376a2274"
+type = "paragraph"
+origin = '''
+操作前确认打印机在线且空闲，运动区域无障碍。打印进行中不能手动启动清床或校准，两项操作也不能同时进行。
+'''
+translate = '''
+Make sure the printer is online and idle and that the travel area is clear. You cannot start print removal manually or run calibration during a print. Run only one of these operations at a time.
+'''
+
+[[block]]
+key = "ca20e451662772ab"
+type = "list"
+composite = true
+origin = '''
+{{ca20e451662772ab-dd427b40afb29f52}}
+
+{{ca20e451662772ab-8c0e8b73e307143c}}
+
+{{ca20e451662772ab-6228ae5833f29dfe}}
+
+{{ca20e451662772ab-1a8bc9dcd375c1c0}}
+
+{{ca20e451662772ab-ea750540cf8c1030}}
+'''
+translate = '''
+{{ca20e451662772ab-dd427b40afb29f52}}
+
+{{ca20e451662772ab-8c0e8b73e307143c}}
+
+{{ca20e451662772ab-6228ae5833f29dfe}}
+
+{{ca20e451662772ab-1a8bc9dcd375c1c0}}
+
+{{ca20e451662772ab-ea750540cf8c1030}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-dd427b40afb29f52"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ca20e451662772ab-dd427b40afb29f52-c87cfb589d05f02d}}
+
+    {{ca20e451662772ab-dd427b40afb29f52-d25bfc338a511c04}}
+'''
+translate = '''
+1. {{ca20e451662772ab-dd427b40afb29f52-c87cfb589d05f02d}}
+
+    {{ca20e451662772ab-dd427b40afb29f52-d25bfc338a511c04}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-dd427b40afb29f52-c87cfb589d05f02d"
+type = "paragraph"
+origin = '''
+进入 `系统设置 → 指令配置`，找到 `电机停止延迟`。
+'''
+translate = '''
+In the Hub, open System Settings > Command and locate Motor Stop Delay.
+'''
+
+[[block]]
+key = "ca20e451662772ab-dd427b40afb29f52-d25bfc338a511c04"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-motor-stop-delay.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-motor-stop-delay.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "ca20e451662772ab-8c0e8b73e307143c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ca20e451662772ab-8c0e8b73e307143c-e8155ef360af22fa}}
+'''
+translate = '''
+2. {{ca20e451662772ab-8c0e8b73e307143c-e8155ef360af22fa}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-8c0e8b73e307143c-e8155ef360af22fa"
+type = "paragraph"
+origin = '''
+输入整数，建议设为 100–500 ms，点击 `测试`。
+'''
+translate = '''
+Enter a whole number in milliseconds (recommended range: 100–500 ms), then click Test.
+'''
+
+[[block]]
+key = "ca20e451662772ab-6228ae5833f29dfe"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ca20e451662772ab-6228ae5833f29dfe-be5d57f820b7d2e1}}
+
+    {{ca20e451662772ab-6228ae5833f29dfe-525a48df07f6bf49}}
+'''
+translate = '''
+3. {{ca20e451662772ab-6228ae5833f29dfe-be5d57f820b7d2e1}}
+
+    {{ca20e451662772ab-6228ae5833f29dfe-525a48df07f6bf49}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-6228ae5833f29dfe-be5d57f820b7d2e1"
+type = "paragraph"
+origin = '''
+等待传送带停止后，观察热床尾部是否平整，可用钢尺辅助检查。
+'''
+translate = '''
+Once the belt stops, check that it lies flat at the rear of the bed. Use a steel ruler to check its flatness if needed.
+'''
+
+[[block]]
+key = "ca20e451662772ab-6228ae5833f29dfe-525a48df07f6bf49"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-belt-flatness.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('@site/docs/accessories-docs/infinity-bed-series/infinity-bed-p1/img/infinity-bed-p1-belt-flatness.webp').default}
+    alt=""
+    width="60%"
+/>
+'''
+
+[[block]]
+key = "ca20e451662772ab-1a8bc9dcd375c1c0"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ca20e451662772ab-1a8bc9dcd375c1c0-fb59cfcf24445df5}}
+'''
+translate = '''
+4. {{ca20e451662772ab-1a8bc9dcd375c1c0-fb59cfcf24445df5}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-1a8bc9dcd375c1c0-fb59cfcf24445df5"
+type = "paragraph"
+origin = '''
+若不平整，需微调参数进行多次测试。
+'''
+translate = '''
+If the belt is uneven, adjust the value in small increments and repeat the test.
+'''
+
+[[block]]
+key = "ca20e451662772ab-ea750540cf8c1030"
+type = "listItem"
+composite = true
+origin = '''
+5. {{ca20e451662772ab-ea750540cf8c1030-eaa64d599a17f4e3}}
+'''
+translate = '''
+5. {{ca20e451662772ab-ea750540cf8c1030-eaa64d599a17f4e3}}
+'''
+
+[[block]]
+key = "ca20e451662772ab-ea750540cf8c1030-eaa64d599a17f4e3"
+type = "paragraph"
+origin = '''
+热床尾部平整后，点击 `保存`，完成电机停止延迟校准。
+'''
+translate = '''
+When the belt lies flat at the rear of the bed, click Save to finish adjusting Motor Stop Delay.
+'''
+
+[[block]]
+key = "baa94d2d677dbd7e"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{baa94d2d677dbd7e-3e3468c5b323b050}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{baa94d2d677dbd7e-3e3468c5b323b050}}
+
+:::
+'''
+
+[[block]]
+key = "baa94d2d677dbd7e-3e3468c5b323b050"
+type = "paragraph"
+origin = '''
+`保存` 用于保存参数，`测试` 用于验证参数。点击 `测试` 会驱动热床传送电机，请先确认运动区域安全。不要把 `测试` 当作 `保存` 使用。
+'''
+translate = '''
+Test runs the conveyor motor to check the setting. Clear the travel area before testing. To store the value, click Save.
+'''
+
+[[block]]
+key = "fae5c0670215ae54"
+type = "heading"
+origin = '''
+### 执行 Z 位置校准
+'''
+translate = '''
+### Calibrate the Z-Axis
+'''
+
+[[block]]
+key = "ead2052c06397b26"
+type = "list"
+composite = true
+origin = '''
+{{ead2052c06397b26-f044ea882126e54f}}
+
+{{ead2052c06397b26-1d64eae65881714f}}
+
+{{ead2052c06397b26-4d8ede3e4e64464c}}
+
+{{ead2052c06397b26-0b0ab9fef5058352}}
+'''
+translate = '''
+{{ead2052c06397b26-f044ea882126e54f}}
+
+{{ead2052c06397b26-1d64eae65881714f}}
+
+{{ead2052c06397b26-4d8ede3e4e64464c}}
+
+{{ead2052c06397b26-0b0ab9fef5058352}}
+'''
+
+[[block]]
+key = "ead2052c06397b26-f044ea882126e54f"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ead2052c06397b26-f044ea882126e54f-4cffbd3ce6e87f1f}}
+'''
+translate = '''
+1. {{ead2052c06397b26-f044ea882126e54f-4cffbd3ce6e87f1f}}
+'''
+
+[[block]]
+key = "ead2052c06397b26-f044ea882126e54f-4cffbd3ce6e87f1f"
+type = "paragraph"
+origin = '''
+确认打印机在线且空闲。
+'''
+translate = '''
+Make sure the printer is online and idle.
+'''
+
+[[block]]
+key = "ead2052c06397b26-1d64eae65881714f"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ead2052c06397b26-1d64eae65881714f-db4e31f8bf7870f7}}
+
+    {{ead2052c06397b26-1d64eae65881714f-8331463e5121a4cc}}
+'''
+translate = '''
+2. {{ead2052c06397b26-1d64eae65881714f-db4e31f8bf7870f7}}
+
+    {{ead2052c06397b26-1d64eae65881714f-8331463e5121a4cc}}
+'''
+
+[[block]]
+key = "ead2052c06397b26-1d64eae65881714f-db4e31f8bf7870f7"
+type = "paragraph"
+origin = '''
+打开 `系统设置 → 指令配置`，找到 `模组 Z 位置校准`。
+'''
+translate = '''
+Open System Settings > Command and locate Module Z-Axis Calibration.
+'''
+
+[[block]]
+key = "ead2052c06397b26-1d64eae65881714f-8331463e5121a4cc"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "ead2052c06397b26-4d8ede3e4e64464c"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ead2052c06397b26-4d8ede3e4e64464c-84133bc074cab845}}
+
+    {{ead2052c06397b26-4d8ede3e4e64464c-fbea40f63c80a415}}
+'''
+translate = '''
+3. {{ead2052c06397b26-4d8ede3e4e64464c-84133bc074cab845}}
+
+    {{ead2052c06397b26-4d8ede3e4e64464c-fbea40f63c80a415}}
+'''
+
+[[block]]
+key = "ead2052c06397b26-4d8ede3e4e64464c-84133bc074cab845"
+type = "paragraph"
+origin = '''
+点击 `校准`，观察 `Z 位置映射校准` 弹窗并等待校准完成。若需中止，点击弹窗中的 `停止`，等待热床停止运动。中止或失败后，应重新校准成功后再使用 Infinity Bed。
+'''
+translate = '''
+Click Calibrate and wait for calibration to finish in the Module Z-Axis Calibration dialog. To interrupt calibration, click Stop in the dialog and wait for the bed to stop. If calibration is interrupted or fails, run it again and make sure it completes successfully before using Infinity Bed.
+'''
+
+[[block]]
+key = "ead2052c06397b26-4d8ede3e4e64464c-fbea40f63c80a415"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration-progress.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration-progress.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "ead2052c06397b26-0b0ab9fef5058352"
+type = "listItem"
+composite = true
+origin = '''
+4. {{ead2052c06397b26-0b0ab9fef5058352-0ffb981b5aa53d88}}
+
+    {{ead2052c06397b26-0b0ab9fef5058352-c6003c74f45de9f2}}
+'''
+translate = '''
+4. {{ead2052c06397b26-0b0ab9fef5058352-0ffb981b5aa53d88}}
+
+    {{ead2052c06397b26-0b0ab9fef5058352-c6003c74f45de9f2}}
+'''
+
+[[block]]
+key = "ead2052c06397b26-0b0ab9fef5058352-0ffb981b5aa53d88"
+type = "paragraph"
+origin = '''
+校准成功后，`模组 Z 位置校准` 区域将显示本次校准时间。
+'''
+translate = '''
+Once calibration is complete, the calibration timestamp appears under Module Z-Axis Calibration.
+'''
+
+[[block]]
+key = "ead2052c06397b26-0b0ab9fef5058352-c6003c74f45de9f2"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration-complete.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-z-calibration-complete.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "5228597962ee19c2"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{5228597962ee19c2-4fc0da91d6f2bca9}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{5228597962ee19c2-4fc0da91d6f2bca9}}
+
+:::
+'''
+
+[[block]]
+key = "5228597962ee19c2-4fc0da91d6f2bca9"
+type = "paragraph"
+origin = '''
+首次使用，更换绑定打印机或调整影响平台高度检测的安装位置后，应重新校准。
+'''
+translate = '''
+Calibrate before first use, after pairing a different printer, or after changing a mounting position that affects bed height detection.
+'''
+
+[[block]]
+key = "552830e7959c1787"
+type = "heading"
+origin = '''
+### 手动清理热床
+'''
+translate = '''
+### Start a Print Removal Cycle Manually
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905"
+type = "list"
+composite = true
+origin = '''
+{{ac5e742ee4e0b905-d2b8470c5e75a045}}
+
+{{ac5e742ee4e0b905-b4748d9bd6a57d8c}}
+
+{{ac5e742ee4e0b905-ab12bc48dd9a87d5}}
+'''
+translate = '''
+{{ac5e742ee4e0b905-d2b8470c5e75a045}}
+
+{{ac5e742ee4e0b905-b4748d9bd6a57d8c}}
+
+{{ac5e742ee4e0b905-ab12bc48dd9a87d5}}
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-d2b8470c5e75a045"
+type = "listItem"
+composite = true
+origin = '''
+1. {{ac5e742ee4e0b905-d2b8470c5e75a045-b62035fd6d748656}}
+'''
+translate = '''
+1. {{ac5e742ee4e0b905-d2b8470c5e75a045-b62035fd6d748656}}
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-d2b8470c5e75a045-b62035fd6d748656"
+type = "paragraph"
+origin = '''
+返回 `设备控制`，确认打印机在线，空闲且已完成校准。清空出件通道。如果打印机带有玻璃门且未安装自动开门器，请先手动打开前门。
+'''
+translate = '''
+Return to Device Control. Make sure the printer is online and idle, and that Module Z-Axis Calibration is complete. Clear the path for ejected prints. If the printer has a glass door and no automatic opener, open the front door manually.
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-b4748d9bd6a57d8c"
+type = "listItem"
+composite = true
+origin = '''
+2. {{ac5e742ee4e0b905-b4748d9bd6a57d8c-aa2962a1e78940a2}}
+
+    {{ac5e742ee4e0b905-b4748d9bd6a57d8c-906df4f2aca19389}}
+'''
+translate = '''
+2. {{ac5e742ee4e0b905-b4748d9bd6a57d8c-aa2962a1e78940a2}}
+
+    {{ac5e742ee4e0b905-b4748d9bd6a57d8c-906df4f2aca19389}}
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-b4748d9bd6a57d8c-aa2962a1e78940a2"
+type = "paragraph"
+origin = '''
+点击 `清理热床`，阅读提示并确认。
+'''
+translate = '''
+Click Clean Bed, read the prompt, and confirm.
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-b4748d9bd6a57d8c-906df4f2aca19389"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-clean-bed.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-clean-bed.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-ab12bc48dd9a87d5"
+type = "listItem"
+composite = true
+origin = '''
+3. {{ac5e742ee4e0b905-ab12bc48dd9a87d5-4149972b94d57eae}}
+
+    {{ac5e742ee4e0b905-ab12bc48dd9a87d5-57e791960afe1e45}}
+'''
+translate = '''
+3. {{ac5e742ee4e0b905-ab12bc48dd9a87d5-4149972b94d57eae}}
+
+    {{ac5e742ee4e0b905-ab12bc48dd9a87d5-57e791960afe1e45}}
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-ab12bc48dd9a87d5-4149972b94d57eae"
+type = "paragraph"
+origin = '''
+在 `平台清洁` 弹窗中查看执行步骤。需要中止时，点击 `紧急停止` 或使用热床侧边的停止按钮。
+'''
+translate = '''
+Monitor the Bed Cleaning dialog. To stop print removal, click Emergency Stop or press STOP on the side of the bed.
+'''
+
+[[block]]
+key = "ac5e742ee4e0b905-ab12bc48dd9a87d5-57e791960afe1e45"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-cleaning-progress.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-cleaning-progress.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "19e3437c94895b41"
+type = "table"
+origin = '''
+| 步骤 | 应观察的结果 |
+| --- | --- |
+| 降低热床至清洁位置 | 平台移动到清床高度 |
+| 等待降温 ≤ 40 $^\circ\mathrm{C}$ | 弹窗显示当前热床温度，等待降至 40 $^\circ\mathrm{C}$ 或以下 |
+| 执行清洁程序 | 热床运动机构开始工作 |
+| 热床复位 / 完成 | 平台复位，页面提示清洁完成 |
+'''
+translate = '''
+| Step | Expected Result |
+| --- | --- |
+| Move Bed to Cleaning Position | The bed moves to the calibrated print removal height. |
+| Wait for Bed ≤ 40 $^\circ\mathrm{C}$ | The dialog displays the bed temperature as it drops to 40 $^\circ\mathrm{C}$ or below. |
+| Execute Cleaning Program | The conveyor belt moves to carry finished prints off the bed. |
+| Move Bed to Safe Position | The bed returns to its starting position, and the dialog reports that print removal is complete. |
+'''
+
+[[block]]
+key = "60c941a5f387c4f9"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{60c941a5f387c4f9-791e4c4c93c84134}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{60c941a5f387c4f9-791e4c4c93c84134}}
+
+:::
+'''
+
+[[block]]
+key = "60c941a5f387c4f9-791e4c4c93c84134"
+type = "paragraph"
+origin = '''
+后续自动开门器上线后，页面可能会提供蓝牙门控控制模块，流程中可能还显示 `打开仓门`。没有这一入口的版本，按页面实际显示的清洁步骤操作即可。
+'''
+translate = '''
+When the automatic door opener kit becomes available, the interface may include Bluetooth door controls and an Open Chamber Door step. Follow the steps shown in your firmware version.
+'''
+
+[[block]]
+key = "7da16dec59804178"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[清理热床前需等待降温]
+
+{{7da16dec59804178-13fe44ba404630f9}}
+
+:::
+'''
+translate = '''
+:::tip[Allow the Bed to Cool]
+
+{{7da16dec59804178-13fe44ba404630f9}}
+
+:::
+'''
+
+[[block]]
+key = "7da16dec59804178-13fe44ba404630f9"
+type = "paragraph"
+origin = '''
+热床运动机构需要等待热床降温至 40 $^\circ\mathrm{C}$ 或以下才开始清洁热床，此段时间并不是程序卡顿。热床较热时，先观察弹窗中的温度变化，不要反复点击清理热床。
+'''
+translate = '''
+The conveyor belt will not start until the bed reaches 40 $^\circ\mathrm{C}$ or below. Monitor the temperature in the dialog while the bed cools. Do not click Clean Bed repeatedly.
+'''
+
+[[block]]
+key = "18e89796d91c8fde"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{18e89796d91c8fde-3993c62b0ff8bb0b}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{18e89796d91c8fde-3993c62b0ff8bb0b}}
+
+:::
+'''
+
+[[block]]
+key = "18e89796d91c8fde-3993c62b0ff8bb0b"
+type = "paragraph"
+origin = '''
+需要停止清洁热床时，点击清洁弹窗中的 `紧急停止`，或使用热床侧边的停止按钮。该操作仅用于中断自动清洁热床程序，不能代替打印机自身的急停或断电处理。若有报错，请先排除报错原因，再重新发起清洁热床。
+'''
+translate = '''
+To stop automatic print removal, click Emergency Stop in the dialog or press STOP on the side of the bed. These controls interrupt only the automatic print removal cycle. They do not replace the printer's own emergency stop or the need to disconnect power in an emergency. Resolve any reported errors before restarting print removal.
+'''
+
+[[block]]
+key = "376bd494b232b6c1"
+type = "heading"
+origin = '''
+## 文件管理
+'''
+translate = '''
+## File Management
+'''
+
+[[block]]
+key = "646d2cd4d8784353"
+type = "heading"
+origin = '''
+### 查看与刷新文件
+'''
+translate = '''
+### View and Refresh Files
+'''
+
+[[block]]
+key = "9a822eae7404af27"
+type = "paragraph"
+origin = '''
+打开 `文件管理`。打印机在线时，首次进入会尝试读取文件列表。需要更新列表时，点击右上角的刷新图标。
+'''
+translate = '''
+Open File Management. If the printer is online, the Hub requests the file list when you first open the page. Click the refresh icon in the upper-right corner to update the list.
+'''
+
+[[block]]
+key = "3b07b56131d451d6"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-file-list.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-file-list.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "cb3de385c8f0c87f"
+type = "paragraph"
+origin = '''
+Infinity Bed Hub 仅读取打印机 microSD 卡中的打印文件，无法读取打印机内置存储中的文件。
+'''
+translate = '''
+Infinity Bed Hub reads print files only from the printer's microSD card. It cannot read files from the printer's built-in storage.
+'''
+
+[[block]]
+key = "ddfa3d039f01a08b"
+type = "paragraph"
+origin = '''
+若文件列表持续获取失败，请检查以下三项：
+'''
+translate = '''
+If the file list repeatedly fails to load, check the following:
+'''
+
+[[block]]
+key = "68616bb813b0137c"
+type = "list"
+composite = true
+origin = '''
+{{68616bb813b0137c-c49867de2cb75a93}}
+{{68616bb813b0137c-2c0e56da1dc4c262}}
+{{68616bb813b0137c-c2e70c279a23f7f8}}
+'''
+translate = '''
+{{68616bb813b0137c-c49867de2cb75a93}}
+{{68616bb813b0137c-2c0e56da1dc4c262}}
+{{68616bb813b0137c-c2e70c279a23f7f8}}
+'''
+
+[[block]]
+key = "68616bb813b0137c-c49867de2cb75a93"
+type = "listItem"
+composite = true
+origin = '''
+1. {{68616bb813b0137c-c49867de2cb75a93-633cb63721f9aebd}}
+'''
+translate = '''
+1. {{68616bb813b0137c-c49867de2cb75a93-633cb63721f9aebd}}
+'''
+
+[[block]]
+key = "68616bb813b0137c-c49867de2cb75a93-633cb63721f9aebd"
+type = "paragraph"
+origin = '''
+microSD 卡是否已正确插入打印机。
+'''
+translate = '''
+Is the microSD card properly inserted in the printer?
+'''
+
+[[block]]
+key = "68616bb813b0137c-2c0e56da1dc4c262"
+type = "listItem"
+composite = true
+origin = '''
+2. {{68616bb813b0137c-2c0e56da1dc4c262-856086cdf3d4484b}}
+'''
+translate = '''
+2. {{68616bb813b0137c-2c0e56da1dc4c262-856086cdf3d4484b}}
+'''
+
+[[block]]
+key = "68616bb813b0137c-2c0e56da1dc4c262-856086cdf3d4484b"
+type = "paragraph"
+origin = '''
+打印机能否正常识别 microSD 卡。
+'''
+translate = '''
+Does the printer recognize the microSD card?
+'''
+
+[[block]]
+key = "68616bb813b0137c-c2e70c279a23f7f8"
+type = "listItem"
+composite = true
+origin = '''
+3. {{68616bb813b0137c-c2e70c279a23f7f8-fd9085c89940075a}}
+'''
+translate = '''
+3. {{68616bb813b0137c-c2e70c279a23f7f8-fd9085c89940075a}}
+'''
+
+[[block]]
+key = "68616bb813b0137c-c2e70c279a23f7f8-fd9085c89940075a"
+type = "paragraph"
+origin = '''
+microSD 卡中是否有有效的打印文件。
+'''
+translate = '''
+Does the microSD card contain valid print files?
+'''
+
+[[block]]
+key = "d776d5cdd8fe70bc"
+type = "paragraph"
+origin = '''
+文件较多时，可用底部的 `上一页` 和 `下一页` 翻页。当前列表最多处理 50 个文件。找不到新文件时，先刷新并检查 microSD 卡中的文件数量。
+'''
+translate = '''
+Use Previous and Next at the bottom of the page to browse the list, which currently supports up to 50 files. If a new file does not appear, refresh the list and check the number of files on the microSD card.
+'''
+
+[[block]]
+key = "98227e44ea4f0da3"
+type = "heading"
+origin = '''
+### 准备切片文件
+'''
+translate = '''
+### Prepare a Sliced File
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6"
+type = "list"
+composite = true
+origin = '''
+{{3d387fd9f3f471c6-4dee7e1dd85dc644}}
+
+{{3d387fd9f3f471c6-d8b8e3c30a8bdec3}}
+
+{{3d387fd9f3f471c6-f5c1e7c3822b63a3}}
+
+{{3d387fd9f3f471c6-2f39d44cace05f59}}
+'''
+translate = '''
+{{3d387fd9f3f471c6-4dee7e1dd85dc644}}
+
+{{3d387fd9f3f471c6-d8b8e3c30a8bdec3}}
+
+{{3d387fd9f3f471c6-f5c1e7c3822b63a3}}
+
+{{3d387fd9f3f471c6-2f39d44cace05f59}}
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-4dee7e1dd85dc644"
+type = "listItem"
+composite = true
+origin = '''
+1. {{3d387fd9f3f471c6-4dee7e1dd85dc644-917c2a3c9ea407b3}}
+'''
+translate = '''
+1. {{3d387fd9f3f471c6-4dee7e1dd85dc644-917c2a3c9ea407b3}}
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-4dee7e1dd85dc644-917c2a3c9ea407b3"
+type = "paragraph"
+origin = '''
+在切片软件中为当前打印机，打印板和耗材完成切片操作，导出单盘的 `.gcode.3mf` 文件。
+'''
+translate = '''
+In your slicer, select the correct printer, build plate, and filament. Slice the model and export a single-plate `.gcode.3mf` file.
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-d8b8e3c30a8bdec3"
+type = "listItem"
+composite = true
+origin = '''
+2. {{3d387fd9f3f471c6-d8b8e3c30a8bdec3-c4ee9f45fd60e906}}
+'''
+translate = '''
+2. {{3d387fd9f3f471c6-d8b8e3c30a8bdec3-c4ee9f45fd60e906}}
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-d8b8e3c30a8bdec3-c4ee9f45fd60e906"
+type = "paragraph"
+origin = '''
+通过切片软件或打印机支持的存储方式，将切片文件保存到打印机的 microSD 卡中。
+'''
+translate = '''
+Use your slicer or another transfer method supported by the printer to save the sliced file to the printer's microSD card.
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-f5c1e7c3822b63a3"
+type = "listItem"
+composite = true
+origin = '''
+3. {{3d387fd9f3f471c6-f5c1e7c3822b63a3-2607db9d4e296850}}
+'''
+translate = '''
+3. {{3d387fd9f3f471c6-f5c1e7c3822b63a3-2607db9d4e296850}}
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-f5c1e7c3822b63a3-2607db9d4e296850"
+type = "paragraph"
+origin = '''
+回到 Infinity Bed Hub 的 `文件管理`，点击右上角刷新图标。
+'''
+translate = '''
+Return to File Management in Infinity Bed Hub and click the refresh icon in the upper-right corner.
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-2f39d44cace05f59"
+type = "listItem"
+composite = true
+origin = '''
+4. {{3d387fd9f3f471c6-2f39d44cace05f59-c4e8416d051bfae6}}
+'''
+translate = '''
+4. {{3d387fd9f3f471c6-2f39d44cace05f59-c4e8416d051bfae6}}
+'''
+
+[[block]]
+key = "3d387fd9f3f471c6-2f39d44cace05f59-c4e8416d051bfae6"
+type = "paragraph"
+origin = '''
+确认列表中出现目标文件，再进行打印设置。
+'''
+translate = '''
+Verify that the file appears in the list before configuring the print job.
+'''
+
+[[block]]
+key = "e7a5f410283e9228"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[提示]
+
+{{e7a5f410283e9228-0c7375b0c806292a}}
+
+{{e7a5f410283e9228-0902f8015a7dc664}}
+
+:::
+'''
+translate = '''
+:::tip[Note]
+
+{{e7a5f410283e9228-0c7375b0c806292a}}
+
+{{e7a5f410283e9228-0902f8015a7dc664}}
+
+:::
+'''
+
+[[block]]
+key = "e7a5f410283e9228-0c7375b0c806292a"
+type = "paragraph"
+origin = '''
+用于连续打印的文件应是已经切片的单盘 `.gcode.3mf` 文件，盘号为 1。只有模型且尚未切片的 `.3mf` 文件不能代替可打印的切片文件。
+'''
+translate = '''
+Continuous printing requires a sliced, single-plate `.gcode.3mf` file with plate number 1. You cannot print directly from a `.3mf` file that contains only an unsliced model.
+'''
+
+[[block]]
+key = "e7a5f410283e9228-0902f8015a7dc664"
+type = "paragraph"
+origin = '''
+当前网页不支持将文件上传至打印机的 microSD 卡。请先将打印文件保存到卡中，再刷新列表。
+'''
+translate = '''
+The web interface does not support uploading files to the printer's microSD card. Save the print file to the card first, then refresh the list.
+'''
+
+[[block]]
+key = "37e64a8556d5ceb6"
+type = "heading"
+origin = '''
+### 删除文件
+'''
+translate = '''
+### Delete a File
+'''
+
+[[block]]
+key = "0e9c2a57b6534e2d"
+type = "paragraph"
+origin = '''
+在文件行右侧点击 `删除`，核对弹窗中的文件后再次确认。此操作会删除打印机 microSD 卡中的文件。删除前请确认它没有正在打印，也没有被后续队列任务使用。
+'''
+translate = '''
+Click Delete next to the file. Check the filename in the dialog before confirming. This removes the file from the printer's microSD card. Before deleting the file, make sure it is not needed for the current print or any queued job.
+'''
+
+[[block]]
+key = "fabb881808dfcaa6"
+type = "heading"
+origin = '''
+## 添加打印任务
+'''
+translate = '''
+## Add a Print Job
+'''
+
+[[block]]
+key = "7528c9e824614187"
+type = "paragraph"
+origin = '''
+添加任务后，打印机在线，空闲且任务队列打开时，设备会自动执行清理热床和打印。
+'''
+translate = '''
+After you add a job, Infinity Bed automatically starts the conveyor cycle and printing when the printer is online and idle and the queue is enabled.
+'''
+
+[[block]]
+key = "aef1c676170bf790"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-queue-enabled.webp').default}
+    alt=""
+    width="97%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-queue-enabled.webp').default}
+    alt=""
+    width="97%"
+/>
+'''
+
+[[block]]
+key = "3b5b4a5858dd67c5"
+type = "heading"
+origin = '''
+### 选择文件和打印参数
+'''
+translate = '''
+### Select a File and Print Options
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc"
+type = "list"
+composite = true
+origin = '''
+{{1b20b71cb9a91ffc-2d74fdd61d825ea9}}
+
+{{1b20b71cb9a91ffc-23aabb86ef0a3e0b}}
+
+{{1b20b71cb9a91ffc-770ce53e6313a40d}}
+'''
+translate = '''
+{{1b20b71cb9a91ffc-2d74fdd61d825ea9}}
+
+{{1b20b71cb9a91ffc-23aabb86ef0a3e0b}}
+
+{{1b20b71cb9a91ffc-770ce53e6313a40d}}
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-2d74fdd61d825ea9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{1b20b71cb9a91ffc-2d74fdd61d825ea9-b2c4ffae9288a2ab}}
+'''
+translate = '''
+1. {{1b20b71cb9a91ffc-2d74fdd61d825ea9-b2c4ffae9288a2ab}}
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-2d74fdd61d825ea9-b2c4ffae9288a2ab"
+type = "paragraph"
+origin = '''
+在 `文件管理` 找到目标文件，点击文件行的 `打印`。也可以从 `设备控制 → 添加打印` 进入文件列表。
+'''
+translate = '''
+In File Management, click Print next to the file. You can also open the file list from Device Control > Add Print.
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-23aabb86ef0a3e0b"
+type = "listItem"
+composite = true
+origin = '''
+2. {{1b20b71cb9a91ffc-23aabb86ef0a3e0b-a5c9a483d76982b1}}
+'''
+translate = '''
+2. {{1b20b71cb9a91ffc-23aabb86ef0a3e0b-a5c9a483d76982b1}}
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-23aabb86ef0a3e0b-a5c9a483d76982b1"
+type = "paragraph"
+origin = '''
+等待 `正在读取料盘相关信息` 完成。
+'''
+translate = '''
+Wait for the Hub to finish reading the filament slot information.
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-770ce53e6313a40d"
+type = "listItem"
+composite = true
+origin = '''
+3. {{1b20b71cb9a91ffc-770ce53e6313a40d-d8b40201c2d965c3}}
+'''
+translate = '''
+3. {{1b20b71cb9a91ffc-770ce53e6313a40d-d8b40201c2d965c3}}
+'''
+
+[[block]]
+key = "1b20b71cb9a91ffc-770ce53e6313a40d-d8b40201c2d965c3"
+type = "paragraph"
+origin = '''
+在 `请确认打印机任务` 弹窗中核对文件名，数量和选项。
+'''
+translate = '''
+In the Confirm Print Task dialog, check the filename, quantity, and print options:
+'''
+
+[[block]]
+key = "e7db04524ed27bf4"
+type = "table"
+origin = '''
+| 选项 | 使用说明 |
+| --- | --- |
+| 打印数量 | 使用加减键或输入框设置，每个任务可设置 1–10 份 |
+| 延时摄影 | 按是否需要拍摄打印过程来决定是否开启 |
+| 自动调平 | 按当前打印板与打印准备情况选择 |
+| 使用 AMS | 使用 AMS 时开启此项，并核对耗材索引对应的料槽。使用外置料架时关闭 |
+| 流量校准 | 根据实际打印情况和耗材需求选择 |
+'''
+translate = '''
+| Option | Description |
+| --- | --- |
+| Print Quantity | Use the plus and minus buttons or enter a quantity. Each job supports 1–10 copies. |
+| Time-Lapse | Enable this option to record a time-lapse of the print. |
+| Auto Leveling | Select as needed for your build plate and print setup. |
+| Use AMS | Enable this option for AMS printing and verify the slot assigned to each filament index. Disable it when using the external spool holder. |
+| Flow Calibration | Select as needed for the print and filament. |
+'''
+
+[[block]]
+key = "b18623ff99793426"
+type = "heading"
+origin = '''
+### 设置 AMS 料槽映射
+'''
+translate = '''
+### Set Up AMS Filament Mapping
+'''
+
+[[block]]
+key = "99584524e5268cbe"
+type = "paragraph"
+origin = '''
+映射的含义：把切片文件中的某个耗材编号，指定到 AMS 的某个实际料槽。
+'''
+translate = '''
+Filament mapping assigns each filament used in the sliced file to a specific AMS slot.
+'''
+
+[[block]]
+key = "73381e599b005088"
+type = "list"
+composite = true
+origin = '''
+{{73381e599b005088-d03f85c7354a44f9}}
+
+{{73381e599b005088-a3384390d2697f3e}}
+
+{{73381e599b005088-319371ecb2379321}}
+
+{{73381e599b005088-f365357055f0891d}}
+'''
+translate = '''
+{{73381e599b005088-d03f85c7354a44f9}}
+
+{{73381e599b005088-a3384390d2697f3e}}
+
+{{73381e599b005088-319371ecb2379321}}
+
+{{73381e599b005088-f365357055f0891d}}
+'''
+
+[[block]]
+key = "73381e599b005088-d03f85c7354a44f9"
+type = "listItem"
+composite = true
+origin = '''
+1. {{73381e599b005088-d03f85c7354a44f9-0d80f6e7fdb689cc}}
+'''
+translate = '''
+1. {{73381e599b005088-d03f85c7354a44f9-0d80f6e7fdb689cc}}
+'''
+
+[[block]]
+key = "73381e599b005088-d03f85c7354a44f9-0d80f6e7fdb689cc"
+type = "paragraph"
+origin = '''
+保持 `使用 AMS` 开启。
+'''
+translate = '''
+Make sure Use AMS is enabled.
+'''
+
+[[block]]
+key = "73381e599b005088-a3384390d2697f3e"
+type = "listItem"
+composite = true
+origin = '''
+2. {{73381e599b005088-a3384390d2697f3e-1e27b625b2f1f936}}
+'''
+translate = '''
+2. {{73381e599b005088-a3384390d2697f3e-1e27b625b2f1f936}}
+'''
+
+[[block]]
+key = "73381e599b005088-a3384390d2697f3e-1e27b625b2f1f936"
+type = "paragraph"
+origin = '''
+核对每一项 `耗材映射`。映射顺序应与切片软件中该文件的耗材顺序一致。
+'''
+translate = '''
+Check the filament order (Filament 1, Filament 2, etc.). The order must match the filament order in the slicer for the selected file.
+'''
+
+[[block]]
+key = "73381e599b005088-319371ecb2379321"
+type = "listItem"
+composite = true
+origin = '''
+3. {{73381e599b005088-319371ecb2379321-2d40a2423cc73b8d}}
+'''
+translate = '''
+3. {{73381e599b005088-319371ecb2379321-2d40a2423cc73b8d}}
+'''
+
+[[block]]
+key = "73381e599b005088-319371ecb2379321-2d40a2423cc73b8d"
+type = "paragraph"
+origin = '''
+点击料槽选择框，根据槽号，材质和颜色选择实际使用的料槽。
+'''
+translate = '''
+Select a filament entry, then choose the corresponding AMS slot based on its slot number, material type, and color.
+'''
+
+[[block]]
+key = "73381e599b005088-f365357055f0891d"
+type = "listItem"
+composite = true
+origin = '''
+4. {{73381e599b005088-f365357055f0891d-82152fe9560091a9}}
+'''
+translate = '''
+4. {{73381e599b005088-f365357055f0891d-82152fe9560091a9}}
+'''
+
+[[block]]
+key = "73381e599b005088-f365357055f0891d-82152fe9560091a9"
+type = "paragraph"
+origin = '''
+若文件使用多种耗材，点击 `添加耗材`，逐行设置，删除未使用的映射行。
+'''
+translate = '''
+If the file uses multiple filaments, click + Add filament and assign a slot to each filament. Remove any unused filament entries.
+'''
+
+[[block]]
+key = "9252aa184eba902a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[注意]
+
+{{9252aa184eba902a-adb68a51fe9ce6bf}}
+
+:::
+'''
+translate = '''
+:::warning[Note]
+
+{{9252aa184eba902a-adb68a51fe9ce6bf}}
+
+:::
+'''
+
+[[block]]
+key = "9252aa184eba902a-adb68a51fe9ce6bf"
+type = "paragraph"
+origin = '''
+例如：切片设置中耗材 1 是白色 PLA，耗材 2 是蓝色 PLA，而白色和蓝色耗材分别装在槽 1 与槽 3，则将这两行分别设为槽 1，槽 3。不要只按示例中的颜色选择，请核对实际装料。
+'''
+translate = '''
+For example, if Filament 1 is white PLA and Filament 2 is blue PLA, and they are loaded in slots A1 and A3 respectively, assign Filament 1 to A1 and Filament 2 to A3. Always check the actual filaments loaded in your AMS rather than relying on the colors in the example.
+'''
+
+[[block]]
+key = "7073096e78788a47"
+type = "admonition"
+composite = true
+origin = '''
+:::tip[打印文件限制规则]
+
+{{7073096e78788a47-9cb2f665bb32a9ad}}
+
+:::
+'''
+translate = '''
+:::tip[Filament Mapping Rules]
+
+{{7073096e78788a47-9cb2f665bb32a9ad}}
+
+:::
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad"
+type = "list"
+composite = true
+origin = '''
+{{7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206}}
+'''
+translate = '''
+{{7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa}}
+
+{{7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3-439be17e35be6c3b}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3-439be17e35be6c3b}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-dd35ce83d8b427e3-439be17e35be6c3b"
+type = "paragraph"
+origin = '''
+当前流程仅面向单盘文件，且最多支持 4 色打印。
+'''
+translate = '''
+Only single-plate files with up to four colors are supported.
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88-839af8f1d1665083}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88-839af8f1d1665083}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-e0f85fcaab23db88-839af8f1d1665083"
+type = "paragraph"
+origin = '''
+使用 AMS 时，切片文件中设置的每种耗材都必须指定一个可用料槽。不同耗材不能重复使用同一个 AMS 料槽。
+'''
+translate = '''
+When using AMS, assign each filament configured in the slicer to an available AMS slot. Do not assign different filaments to the same slot.
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a-06f8a9f2cf6ef643}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a-06f8a9f2cf6ef643}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-15f64567d49b961a-06f8a9f2cf6ef643"
+type = "paragraph"
+origin = '''
+当前一次任务仅支持使用一台四槽 AMS；请核对面板显示的 AMS 编号，不允许跨多台 AMS 的任务配置。
+'''
+translate = '''
+Each print task supports only one four-slot AMS unit. Check the AMS number displayed on the page. Using multiple AMS units in a single print task is not supported.
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc-aff45e848084ded5}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc-aff45e848084ded5}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-fe4b1ba52abe28cc-aff45e848084ded5"
+type = "paragraph"
+origin = '''
+页面色块和材质均来自打印机上报的料槽信息。更换耗材后，先更新打印机中的耗材信息，再重新读取料槽映射。
+'''
+translate = '''
+Slot colors and materials come from the printer. After changing filament, update the filament information on the printer, then reload the AMS slot mapping.
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa-c3b7528b03b9a0a8}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa-c3b7528b03b9a0a8}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-c13845656e4828fa-c3b7528b03b9a0a8"
+type = "paragraph"
+origin = '''
+如果打印机存储中存在该文件对应的有效 `.bbl` 映射，页面会预填料槽并提示 `已填入料槽，请核对`，但仍需逐行核对。
+'''
+translate = '''
+If a valid `.bbl` mapping for the selected file is available in the printer's storage, the slots will be automatically selected, and a message will prompt you to verify the mapping. Make sure to check each filament assignment.
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206"
+type = "listItem"
+composite = true
+origin = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206-86c5b67aab2d11ef}}
+'''
+translate = '''
+- {{7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206-86c5b67aab2d11ef}}
+'''
+
+[[block]]
+key = "7073096e78788a47-9cb2f665bb32a9ad-85c9aa3928491206-86c5b67aab2d11ef"
+type = "paragraph"
+origin = '''
+没有可用映射时，按切片结果手动设置。页面出现的映射行数量，不代表已经确认了文件实际使用的耗材数量。
+'''
+translate = '''
+If no valid mapping is available, manually assign the slots according to the filament order in the slicer. The number of filament entries displayed does not necessarily reflect the actual number of filaments used in the file.
+'''
+
+[[block]]
+key = "ffcfbe1152ab462b"
+type = "heading"
+origin = '''
+### 使用外置料架
+'''
+translate = '''
+### Use the External Spool Holder
+'''
+
+[[block]]
+key = "6dd053f0a6bce7c6"
+type = "paragraph"
+origin = '''
+关闭 `使用 AMS` 后，面板切换为外置料架提示，不需要填写 AMS 映射。确认外置料架已装好正确耗材，且切片文件适合外置供料，再提交任务。
+'''
+translate = '''
+Disable Use AMS to switch to external spool mode and skip AMS slot mapping. Before submitting the job, verify that the correct filament is loaded and that the file supports external feeding.
+'''
+
+[[block]]
+key = "c10bd5fe57255172"
+type = "heading"
+origin = '''
+### 完成提交
+'''
+translate = '''
+### Submit the Job
+'''
+
+[[block]]
+key = "9cd75d921785b2e7"
+type = "list"
+composite = true
+origin = '''
+{{9cd75d921785b2e7-5549d359c5e1a9a3}}
+
+{{9cd75d921785b2e7-6e863716051a6d85}}
+
+{{9cd75d921785b2e7-295f22973fe0777f}}
+'''
+translate = '''
+{{9cd75d921785b2e7-5549d359c5e1a9a3}}
+
+{{9cd75d921785b2e7-6e863716051a6d85}}
+
+{{9cd75d921785b2e7-295f22973fe0777f}}
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-5549d359c5e1a9a3"
+type = "listItem"
+composite = true
+origin = '''
+1. {{9cd75d921785b2e7-5549d359c5e1a9a3-cfa0e3ee6060d0fb}}
+'''
+translate = '''
+1. {{9cd75d921785b2e7-5549d359c5e1a9a3-cfa0e3ee6060d0fb}}
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-5549d359c5e1a9a3-cfa0e3ee6060d0fb"
+type = "paragraph"
+origin = '''
+核对数量，耗材映射及单盘文件要求后，点击 `确认`。
+'''
+translate = '''
+Check the quantity and filament mapping. Make sure the file meets the single-plate requirements, then click Confirm.
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-6e863716051a6d85"
+type = "listItem"
+composite = true
+origin = '''
+2. {{9cd75d921785b2e7-6e863716051a6d85-66a7c1b67c366848}}
+'''
+translate = '''
+2. {{9cd75d921785b2e7-6e863716051a6d85-66a7c1b67c366848}}
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-6e863716051a6d85-66a7c1b67c366848"
+type = "paragraph"
+origin = '''
+等待添加成功提示，返回 `设备控制` 查看任务列表和当前状态。
+'''
+translate = '''
+Wait for confirmation, then return to Device Control to check the queue and printer status.
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-295f22973fe0777f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{9cd75d921785b2e7-295f22973fe0777f-aa0629817e6a9cd7}}
+'''
+translate = '''
+3. {{9cd75d921785b2e7-295f22973fe0777f-aa0629817e6a9cd7}}
+'''
+
+[[block]]
+key = "9cd75d921785b2e7-295f22973fe0777f-aa0629817e6a9cd7"
+type = "paragraph"
+origin = '''
+首次使用请观察一份任务从清理热床，打印到打印后清理热床的完整过程，确认正确后再增加数量。
+'''
+translate = '''
+For the first job, monitor one full cycle, from the initial conveyor cycle through printing and removal of the finished print. Increase the quantity only after the cycle has been verified.
+'''
+
+[[block]]
+key = "be580e08116fa17d"
+type = "paragraph"
+origin = '''
+读取料盘信息时，可点击 `取消读取` 中止读取。若提交后提示超时或结果不确定，请先检查任务列表及打印机当前状态，再决定是否重试，以免重复添加。
+'''
+translate = '''
+To stop reading slot information, click Cancel Read. If submission times out or the result is unclear, check the queue and printer status before retrying to avoid adding duplicate jobs.
+'''
+
+[[block]]
+key = "f73e0303989fac5a"
+type = "heading"
+origin = '''
+## 连续打印与任务管理
+'''
+translate = '''
+## Continuous Printing and Queue Management
+'''
+
+[[block]]
+key = "a3cedd56a16ec962"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-print-queue.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-print-queue.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "caeb54706f2429a6"
+type = "heading"
+origin = '''
+### 队列如何执行
+'''
+translate = '''
+### How the Queue Works
+'''
+
+[[block]]
+key = "6f0d5d2ded8214e1"
+type = "paragraph"
+origin = '''
+设备按任务列表顺序进行连续打印。第一份通常先执行清理热床，每一份由 Infinity Bed Hub 的任务队列发起的打印正常完成后会再次清理热床，包括最后一份。上一次打印后的清理热床成功后，下一份任务发起时将不会再执行一次打印前清理热床。
+'''
+translate = '''
+The Hub prints jobs in the order they appear in the list. The conveyor normally runs before the first copy and after every queued copy that finishes successfully, including the last. After print removal succeeds, the next copy starts without an additional conveyor cycle.
+'''
+
+[[block]]
+key = "a3cc55ca78694762"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[V1.1.0 自动清床]
+
+{{a3cc55ca78694762-f428c880df62ff8c}}
+
+:::
+'''
+translate = '''
+:::warning[Automatic Print Removal in V1.1.0]
+
+{{a3cc55ca78694762-f428c880df62ff8c}}
+
+:::
+'''
+
+[[block]]
+key = "a3cc55ca78694762-f428c880df62ff8c"
+type = "paragraph"
+origin = '''
+队列已启用且有待执行任务时，从打印机本地发起的打印正常结束后，Infinity Bed 也可能自动清床并启动队列中的第一项任务。请提前确认出件通道畅通。
+'''
+translate = '''
+If the queue is enabled and jobs are waiting, Infinity Bed may automatically clear the bed after a print started on the printer finishes normally and then start the first queued job. Make sure the path for ejected prints is clear beforehand.
+'''
+
+[[block]]
+key = "d0c3e0683fff3537"
+type = "paragraph"
+origin = '''
+目前任务队列最多包含 20 个任务项，每项可包含多份打印。列表中的数量表示待下发的份数；当前份数可能在打印完成前就已扣减，因此不能把数量减少当作已完成打印的成品数量。
+'''
+translate = '''
+The queue holds up to 20 jobs, each with one or more copies. The displayed quantity indicates how many copies have yet to be sent to the printer. This number may decrease before a print finishes. Check the print status to determine whether a copy has finished.
+'''
+
+[[block]]
+key = "8e0d67f1e8e18993"
+type = "heading"
+origin = '''
+### 启用或禁用自动队列
+'''
+translate = '''
+### Enable or Disable the Queue
+'''
+
+[[block]]
+key = "08ad1acdebf8ae70"
+type = "paragraph"
+origin = '''
+任务列表顶部提供队列开关。显示 `已启用队列` 时，设备会在满足运行条件后自动执行后续任务。点击开关可切换为 `已禁用队列`，保留列表但停止下发新的打印任务。
+'''
+translate = '''
+Use the switch at the top of the job list. When Queue Enabled is active, the Hub sends the next job once the required conditions are met. Select Queue Disabled to stop scheduling new prints without clearing the queue.
+'''
+
+[[block]]
+key = "c17a780f6663a234"
+type = "paragraph"
+origin = '''
+关闭队列开关不会停止当前已经开始的打印任务。若要停止当前打印，使用左侧的 `停止`。手动禁用后需要继续安排打印任务时，请再次打开队列开关。因故障暂停时，请先排除故障，再根据页面提示点击 `继续队列`。
+'''
+translate = '''
+Disabling the queue does not stop the current print. To stop it, click Stop on the left. To resume scheduling after disabling the queue manually, turn the switch back on. If an error paused the queue, resolve the issue first, then click Resume Queue when prompted.
+'''
+
+[[block]]
+key = "62b119e0f8ef0862"
+type = "heading"
+origin = '''
+### 修改或删除任务
+'''
+translate = '''
+### Edit or Remove Jobs
+'''
+
+[[block]]
+key = "a7f4803b980d8bf2"
+type = "table"
+origin = '''
+| 操作位置 | 操作效果 |
+| --- | --- |
+| 任务队列行内的编辑 | 打开该组任务的参数窗口，用于修改数量，打印选项和 AMS 映射 |
+| 任务队列行内的删除 | 移除该组待打印任务，不用于停止当前正在打印的任务 |
+| 添加打印 | 跳转文件管理页，由用户选择新的文件并配置，为任务队列添加任务 |
+'''
+translate = '''
+| Control | Action |
+| --- | --- |
+| Edit in a queue row | Open the job settings to change the quantity, print options, and AMS slot mapping. |
+| Delete in a queue row | Remove all remaining copies of the job from the queue. The current print continues. |
+| Add Print | Open File Management to select a file, configure the print options, and add the job to the queue. |
+'''
+
+[[block]]
+key = "0327d1c7f25f3e7c"
+type = "paragraph"
+origin = '''
+同一任务项的多份打印共用该项设置。修改后会影响未被设备执行打印的后续打印份数；已经开始执行的打印任务不会因此而切换打印参数和配置。
+'''
+translate = '''
+All copies of a job share the same settings. Changes apply only to copies that have not yet started; the current print retains its original settings.
+'''
+
+[[block]]
+key = "7627b9c9aadba3ad"
+type = "heading"
+origin = '''
+### 暂停，继续和停止
+'''
+translate = '''
+### Pause, Resume, and Stop
+'''
+
+[[block]]
+key = "6f8f02a184b16bd1"
+type = "table"
+origin = '''
+| 按钮 | 何时使用 |
+| --- | --- |
+| 暂停 | 暂停当前打印任务，先确认弹窗，再等待打印机状态更新 |
+| 继续 | 当前打印处于暂停状态时，确认设备状态后恢复当前打印任务 |
+| 停止 | 停止打印任务，需要确认；后续任务队列中的任务可能因此暂停 |
+| 继续队列 | 队列因停止或故障关闭后，在排除问题并确认设备状态后恢复任务队列的执行 |
+| 清洁弹窗中的紧急停止 | 停止平台清洁过程 |
+'''
+translate = '''
+| Button | When to Use It |
+| --- | --- |
+| Pause | Pause the current print. Confirm in the dialog and wait for the printer status to update. |
+| Resume | Check the printer and resume the paused print. |
+| Stop | Stop the current print after confirmation. Scheduling of subsequent queued jobs may also pause. |
+| Resume Queue | If a stop or error disables the queue, resolve the issue and check the printer and Infinity Bed before resuming. |
+| Emergency Stop (in the Bed Cleaning dialog) | Stop the print removal cycle. |
+'''
+
+[[block]]
+key = "952f82cc0866bb2b"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[故障后的恢复]
+
+{{952f82cc0866bb2b-37796bc78a2be188}}
+
+:::
+'''
+translate = '''
+:::warning[Recover After a Fault]
+
+{{952f82cc0866bb2b-37796bc78a2be188}}
+
+:::
+'''
+
+[[block]]
+key = "952f82cc0866bb2b-37796bc78a2be188"
+type = "paragraph"
+origin = '''
+清理热床失败，停止或超时，以及打印异常，都可能阻止队列继续。先处理页面和打印机上的故障，检查平台是否仍有模型，耗材是否就绪，再点击继续队列。如果打印机自身仍处于暂停状态，还需要按实际情况处理当前打印任务。
+'''
+translate = '''
+A failed, interrupted, or timed-out print removal cycle, or a printing error, can prevent the queue from continuing. Resolve any errors reported by the Hub or printer, check for parts left on the bed, and verify the filament supply. Then click Resume Queue. If the printer is still paused, address the current print separately.
+'''
+
+[[block]]
+key = "f616016996ed8374"
+type = "heading"
+origin = '''
+## 系统设置
+'''
+translate = '''
+## System Settings
+'''
+
+[[block]]
+key = "9cbfd42e792fb88e"
+type = "heading"
+origin = '''
+### 语言和登录
+'''
+translate = '''
+### Language and Login
+'''
+
+[[block]]
+key = "ef8848fbab91d274"
+type = "paragraph"
+origin = '''
+在 `系统设置 → 系统配置` 的 `语言` 区域选择 `简体中文` 或 `English`。
+'''
+translate = '''
+Under System Settings > System > Language, select Simplified Chinese or English.
+'''
+
+[[block]]
+key = "3c15fa28d2595953"
+type = "paragraph"
+origin = '''
+需要网页登录时：
+'''
+translate = '''
+To require a login for the web interface:
+'''
+
+[[block]]
+key = "21e451243f3dc01b"
+type = "list"
+composite = true
+origin = '''
+{{21e451243f3dc01b-cb4fe9588b41742b}}
+
+{{21e451243f3dc01b-1f30e091eead5276}}
+
+{{21e451243f3dc01b-5632511aff33467f}}
+
+{{21e451243f3dc01b-e1edfa805897c18c}}
+'''
+translate = '''
+{{21e451243f3dc01b-cb4fe9588b41742b}}
+
+{{21e451243f3dc01b-1f30e091eead5276}}
+
+{{21e451243f3dc01b-5632511aff33467f}}
+
+{{21e451243f3dc01b-e1edfa805897c18c}}
+'''
+
+[[block]]
+key = "21e451243f3dc01b-cb4fe9588b41742b"
+type = "listItem"
+composite = true
+origin = '''
+1. {{21e451243f3dc01b-cb4fe9588b41742b-1e47e559fdb2b837}}
+'''
+translate = '''
+1. {{21e451243f3dc01b-cb4fe9588b41742b-1e47e559fdb2b837}}
+'''
+
+[[block]]
+key = "21e451243f3dc01b-cb4fe9588b41742b-1e47e559fdb2b837"
+type = "paragraph"
+origin = '''
+打开 `启用登录功能`。
+'''
+translate = '''
+Enable the Enable Login option.
+'''
+
+[[block]]
+key = "21e451243f3dc01b-1f30e091eead5276"
+type = "listItem"
+composite = true
+origin = '''
+2. {{21e451243f3dc01b-1f30e091eead5276-18580bb2cee043c3}}
+'''
+translate = '''
+2. {{21e451243f3dc01b-1f30e091eead5276-18580bb2cee043c3}}
+'''
+
+[[block]]
+key = "21e451243f3dc01b-1f30e091eead5276-18580bb2cee043c3"
+type = "paragraph"
+origin = '''
+在展开的区域填写登录用户名和密码，并按页面要求确认密码。
+'''
+translate = '''
+Enter a username and password in the expanded section, then confirm the password when prompted.
+'''
+
+[[block]]
+key = "21e451243f3dc01b-5632511aff33467f"
+type = "listItem"
+composite = true
+origin = '''
+3. {{21e451243f3dc01b-5632511aff33467f-8174819f5fd4f60e}}
+'''
+translate = '''
+3. {{21e451243f3dc01b-5632511aff33467f-8174819f5fd4f60e}}
+'''
+
+[[block]]
+key = "21e451243f3dc01b-5632511aff33467f-8174819f5fd4f60e"
+type = "paragraph"
+origin = '''
+点击 `保存配置`，记好自己设置的账号信息。
+'''
+translate = '''
+Click Save Configuration and record your login credentials.
+'''
+
+[[block]]
+key = "21e451243f3dc01b-e1edfa805897c18c"
+type = "listItem"
+composite = true
+origin = '''
+4. {{21e451243f3dc01b-e1edfa805897c18c-56180876a20a2137}}
+'''
+translate = '''
+4. {{21e451243f3dc01b-e1edfa805897c18c-56180876a20a2137}}
+'''
+
+[[block]]
+key = "21e451243f3dc01b-e1edfa805897c18c-56180876a20a2137"
+type = "paragraph"
+origin = '''
+再次打开网页出现登录页时，输入上述账号密码进行登录。
+'''
+translate = '''
+When the login page next appears, enter your username and password.
+'''
+
+[[block]]
+key = "63786b1d921558f1"
+type = "paragraph"
+origin = '''
+网页登录账号，Wi-Fi 密码和打印机配对码是三组不同的信息，建议不要混用。
+'''
+translate = '''
+The web interface login, Wi-Fi password, and printer access code are separate credentials.
+'''
+
+[[block]]
+key = "7e37e8d85b5f4270"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-login-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-login-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "2923c14bf1e5e4dc"
+type = "heading"
+origin = '''
+### AP 热点与 STA 网络
+'''
+translate = '''
+### AP Hotspot and STA Network
+'''
+
+[[block]]
+key = "24c6e9259d708bab"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-network-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-network-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "8040b031ea69e8d6"
+type = "table"
+origin = '''
+| 配置区域 | 使用说明 |
+| --- | --- |
+| AP 热点设置 | 设置 Infinity Bed 自身发出的热点名称，密码和热点 IP |
+| 保持开启 | 设置设备正常联网后是否仍保持热点；按页面提示在重启后生效 |
+| STA 配置 | 设置 Infinity Bed 要连接的路由器 Wi-Fi，并查看联网状态及当前 IP |
+'''
+translate = '''
+| Configuration Area | Description |
+| --- | --- |
+| Infinity Bed AP | Set the name, password, and IP address of the Infinity Bed hotspot. |
+| Always ON | Choose whether the hotspot remains active after Infinity Bed connects to Wi-Fi. Restart as prompted to apply the setting. |
+| STA Config | Select the Wi-Fi network for Infinity Bed and view the connection status and current IP address. |
+'''
+
+[[block]]
+key = "dfe846ebfb560632"
+type = "paragraph"
+origin = '''
+修改 AP 名称，密码或 IP 后，点击该区域的保存。页面提示保存请求已提交后，等待数秒让设备完成保存，再自行重启，修改才会生效。重启后请用新的热点名称，密码和地址重新连接。
+'''
+translate = '''
+After changing the AP name, password, or IP address, click Save in that section. When the page confirms that the save request was submitted, wait a few seconds for Infinity Bed to store the settings, then restart it manually. Reconnect using the updated hotspot name, password, and IP address.
+'''
+
+[[block]]
+key = "d55845635b886e1a"
+type = "paragraph"
+origin = '''
+若路由器局域网也使用 192.168.254.x 网段，请把 AP 热点 IP 改为不冲突的私有网段地址，并记住新地址。
+'''
+translate = '''
+If your router also uses the 192.168.254.x subnet, set the hotspot IP address to a private address on a different subnet and record the new address.
+'''
+
+[[block]]
+key = "b233e238c4967111"
+type = "paragraph"
+origin = '''
+`保持开启` 仅控制设备正常联网后是否继续提供 AP 热点。即使关闭此选项，设备在未配网或连接失败时仍可能开启临时热点，用于重新配网。
+'''
+translate = '''
+`Always ON` only controls whether Infinity Bed keeps its hotspot active after connecting to Wi-Fi. Even with this option turned off, Infinity Bed may still start a temporary hotspot for Wi-Fi setup if Wi-Fi is not configured or the connection fails.
+'''
+
+[[block]]
+key = "463f3896f00fcf93"
+type = "heading"
+origin = '''
+### IPv6 连接与网页端口
+'''
+translate = '''
+### IPv6 and the Web Port
+'''
+
+[[block]]
+key = "12351a202780b5c0"
+type = "paragraph"
+origin = '''
+普通局域网使用无需修改此项。需要使用时，在系统配置中开启 IPv6 连接，按提示重启，再查看设备显示的地址。
+'''
+translate = '''
+For most local networks, you can use the default settings. If IPv6 is required, enable IPv6 Connection in System, restart as prompted, and check the address displayed on the device.
+'''
+
+[[block]]
+key = "5731617457892385"
+type = "paragraph"
+origin = '''
+保存 `IPv6 外网映射端口` 后，设备将在重启后使用该端口提供网页服务。默认端口为 80。例如改为 8080 后，通过 IPv4 访问时也要使用 `http://<device-IP>:8080`，将 `<device-IP>` 替换为设备的实际 IP 地址。路由器相关规则需要单独配置，网页不会自动修改路由器设置。
+'''
+translate = '''
+After a restart, the saved IPv6 External Port Mapping value becomes the web server port (default 80). For example, if you select 8080, use `http://<device-IP>:8080` for IPv4 access as well. Replace `<device-IP>` with the actual IP address of Infinity Bed. Configure any required rules separately on your router. The web interface does not change your router settings automatically.
+'''
+
+[[block]]
+key = "5c532515ee163978"
+type = "heading"
+origin = '''
+## 指令配置
+'''
+translate = '''
+## Command Configuration
+'''
+
+[[block]]
+key = "2c4b3845e39802f6"
+type = "heading"
+origin = '''
+### 热床冷却时间
+'''
+translate = '''
+### Bed Cooldown Time
+'''
+
+[[block]]
+key = "e61f7bf4e8fac8fa"
+type = "paragraph"
+origin = '''
+进入 `系统设置 → 指令配置 → 热床冷却时间`，输入 0–60 的整数，单位为分钟，点击 `保存`。
+'''
+translate = '''
+Open System Settings > Command > Bed Cooldown Time. Enter a whole number from 0 to 60 minutes and click Save.
+'''
+
+[[block]]
+key = "bda0da7bc9e8aad5"
+type = "table"
+origin = '''
+| 设置值 | 含义 |
+| --- | --- |
+| 0 | 打印完成后开始降温，并进入清理热床流程 |
+| 1–60 | 根据打印机报告的剩余时间，在预计结束前相应分钟数关闭热床加热 |
+'''
+translate = '''
+| Value | Effect |
+| --- | --- |
+| 0 | When printing finishes, the bed starts to cool and the print removal sequence begins. |
+| 1–60 | Turn off bed heating the specified number of minutes before the estimated print completion time, based on the remaining time reported by the printer. |
+'''
+
+[[block]]
+key = "251be0c03287d3e7"
+type = "paragraph"
+origin = '''
+这不是清理热床的电机运行时间，也不是固定等待计时。无论设置为多少，清理热床电机都需要等待热床温度降低至 40 $^\circ\mathrm{C}$ 及以下。提前降温可能会影响模型黏附，请先用单份打印任务验证适合当前模型和打印板的热床冷却时间设置。
+'''
+translate = '''
+This setting determines when bed heating stops. It does not control how long the motor runs or how long the bed takes to cool. At any setting, the conveyor motor waits until the bed reaches 40 $^\circ\mathrm{C}$ or below. Early cooldown can affect adhesion; test the setting on one copy of the model using the intended build plate.
+'''
+
+[[block]]
+key = "98da7764f2d0e086"
+type = "heading"
+origin = '''
+### G-code 测试与自定义按钮
+'''
+translate = '''
+### G-code Test and Custom Button Config
+'''
+
+[[block]]
+key = "6ff5947b8db7151f"
+type = "paragraph"
+origin = '''
+这两项适合需要调试或设置常用动作的用户。
+'''
+translate = '''
+These features are intended for users who need to test G-code commands or configure shortcuts for frequently used printer actions.
+'''
+
+[[block]]
+key = "300d67213c5d7cb5"
+type = "table"
+origin = '''
+| 功能 | 操作 |
+| --- | --- |
+| G-code 测试 | 输入已确认适用于当前打印机的指令，点击测试指令发送至打印机执行 |
+| 自定义按钮 | 选择按钮序号，填写名称和指令，打开启用开关并点击保存。回到首页后即可看到已配置且开启的自定义按钮，点击后将给打印机发送预设好的指令。 |
+'''
+translate = '''
+| Function | Operation |
+| --- | --- |
+| G-code Test | Enter a G-code command verified for your printer. Click Test Command to send the command to the printer for execution. |
+| Custom Button Config | Select a button number, enter a name and command, enable the button, and click Save. Click the configured button on the home page to send the command to the printer. |
+'''
+
+[[block]]
+key = "4dda3d8ce55d9520"
+type = "paragraph"
+origin = '''
+最多可配置 5 个自定义按钮。名称使用短文字，纯中文建议不超过 5 个字；指令内容最多 127 个字符。启用并保存后，按钮会出现在设备控制的自定义功能区域，点击便会发送对应指令。
+'''
+translate = '''
+You can configure up to five custom buttons. Use a short name (five characters or fewer is recommended for names written entirely in Chinese). Commands can contain up to 127 characters. Enabled and saved buttons appear in the custom controls area of Device Control. Clicking a button sends its command to the printer.
+'''
+
+[[block]]
+key = "852477ff37c57268"
+type = "heading"
+origin = '''
+## 固件更新与恢复出厂设置
+'''
+translate = '''
+## Firmware Updates and Factory Reset
+'''
+
+[[block]]
+key = "c061f3e5bff75243"
+type = "mdxJsxFlowElement"
+origin = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-firmware-update.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+translate = '''
+<ImageView
+    src={require('./img/infinity-bed-p1-firmware-update.webp').default}
+    alt=""
+    width="100%"
+/>
+'''
+
+[[block]]
+key = "7cb033115d5d4911"
+type = "heading"
+origin = '''
+### 更新 Infinity Bed 固件
+'''
+translate = '''
+### Update Infinity Bed Firmware
+'''
+
+[[block]]
+key = "95d84c08548ef6a8"
+type = "list"
+composite = true
+origin = '''
+{{95d84c08548ef6a8-c05ed4ace2d6c349}}
+
+{{95d84c08548ef6a8-fd9023354b6a8149}}
+
+{{95d84c08548ef6a8-efe032da3b53ac8a}}
+
+{{95d84c08548ef6a8-73cfb0fa0d76cdf7}}
+
+{{95d84c08548ef6a8-b209e0f05d02e63b}}
+
+{{95d84c08548ef6a8-067b19ee9734b4c1}}
+'''
+translate = '''
+{{95d84c08548ef6a8-c05ed4ace2d6c349}}
+
+{{95d84c08548ef6a8-fd9023354b6a8149}}
+
+{{95d84c08548ef6a8-efe032da3b53ac8a}}
+
+{{95d84c08548ef6a8-73cfb0fa0d76cdf7}}
+
+{{95d84c08548ef6a8-b209e0f05d02e63b}}
+
+{{95d84c08548ef6a8-067b19ee9734b4c1}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-c05ed4ace2d6c349"
+type = "listItem"
+composite = true
+origin = '''
+1. {{95d84c08548ef6a8-c05ed4ace2d6c349-22e0eac5e61af3cf}}
+'''
+translate = '''
+1. {{95d84c08548ef6a8-c05ed4ace2d6c349-22e0eac5e61af3cf}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-c05ed4ace2d6c349-22e0eac5e61af3cf"
+type = "paragraph"
+origin = '''
+确保打印机和 Infinity Bed 均处于空闲状态，供电和网络稳定。
+'''
+translate = '''
+Make sure the printer and Infinity Bed are idle and the power supply and network connection are stable.
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-fd9023354b6a8149"
+type = "listItem"
+composite = true
+origin = '''
+2. {{95d84c08548ef6a8-fd9023354b6a8149-2997f4d5ff9e1125}}
+'''
+translate = '''
+2. {{95d84c08548ef6a8-fd9023354b6a8149-2997f4d5ff9e1125}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-fd9023354b6a8149-2997f4d5ff9e1125"
+type = "paragraph"
+origin = '''
+从[固件历史记录](#固件历史记录)下载适用于目标热床的 OTA 固件。
+'''
+translate = '''
+Download the OTA firmware for your Infinity Bed model from [Firmware Update History](#firmware-update-history).
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-efe032da3b53ac8a"
+type = "listItem"
+composite = true
+origin = '''
+3. {{95d84c08548ef6a8-efe032da3b53ac8a-eeeba9594e5dff90}}
+'''
+translate = '''
+3. {{95d84c08548ef6a8-efe032da3b53ac8a-eeeba9594e5dff90}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-efe032da3b53ac8a-eeeba9594e5dff90"
+type = "paragraph"
+origin = '''
+打开 `系统设置 → OTA 升级`，记录当前固件版本。
+'''
+translate = '''
+Open System Settings > OTA and record the current firmware version.
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-73cfb0fa0d76cdf7"
+type = "listItem"
+composite = true
+origin = '''
+4. {{95d84c08548ef6a8-73cfb0fa0d76cdf7-bafc02b893025b9e}}
+'''
+translate = '''
+4. {{95d84c08548ef6a8-73cfb0fa0d76cdf7-bafc02b893025b9e}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-73cfb0fa0d76cdf7-bafc02b893025b9e"
+type = "paragraph"
+origin = '''
+点击 `选择 .bin 文件`，选择正确的固件。选择后即开始上传更新。
+'''
+translate = '''
+Click Select .bin file and choose the firmware file. The upload starts automatically.
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-b209e0f05d02e63b"
+type = "listItem"
+composite = true
+origin = '''
+5. {{95d84c08548ef6a8-b209e0f05d02e63b-f393a522f6c05d47}}
+'''
+translate = '''
+5. {{95d84c08548ef6a8-b209e0f05d02e63b-f393a522f6c05d47}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-b209e0f05d02e63b-f393a522f6c05d47"
+type = "paragraph"
+origin = '''
+等待进度完成以及更新成功提示。升级期间保持供电，不要关闭页面。
+'''
+translate = '''
+Wait for the progress indicator to reach completion and the success message to appear. Keep Infinity Bed powered on and the web page open throughout the update.
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-067b19ee9734b4c1"
+type = "listItem"
+composite = true
+origin = '''
+6. {{95d84c08548ef6a8-067b19ee9734b4c1-b885d82f62e9acf2}}
+'''
+translate = '''
+6. {{95d84c08548ef6a8-067b19ee9734b4c1-b885d82f62e9acf2}}
+'''
+
+[[block]]
+key = "95d84c08548ef6a8-067b19ee9734b4c1-b885d82f62e9acf2"
+type = "paragraph"
+origin = '''
+等待设备重启，重新连接网页，并检查当前固件版本是否有更新。
+'''
+translate = '''
+Wait for Infinity Bed to restart, reconnect to the web interface, and verify the new firmware version.
+'''
+
+[[block]]
+key = "ecc7d7f7c49d181a"
+type = "admonition"
+composite = true
+origin = '''
+:::warning[从 V1.0.0 升级到 V1.1.0]
+
+{{ecc7d7f7c49d181a-43651d2bc18c7ef3}}
+
+:::
+'''
+translate = '''
+:::warning[Upgrading from V1.0.0 to V1.1.0]
+
+{{ecc7d7f7c49d181a-43651d2bc18c7ef3}}
+
+:::
+'''
+
+[[block]]
+key = "ecc7d7f7c49d181a-43651d2bc18c7ef3"
+type = "paragraph"
+origin = '''
+首次清床前，请清空热床，打印机腔体和热床下方的空间。检查打印机绑定状态，进入 `系统设置 → 指令配置`，重新执行 `模组 Z 位置校准`。请全程在场观察，确认校准成功后再清床。
+'''
+translate = '''
+Before the first print removal cycle, clear the bed, the printer chamber and the space below the bed. Check printer pairing, then go to System Settings > Command and run Module Z-Axis Calibration again. Stay with the printer until calibration finishes successfully.
+'''
+
+[[block]]
+key = "c6ffa7833d169ed8"
+type = "heading"
+origin = '''
+### 恢复出厂设置
+'''
+translate = '''
+### Restore Factory Settings
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8"
+type = "list"
+composite = true
+origin = '''
+{{bc1d68b200dda4a8-8b90294020fb958e}}
+
+{{bc1d68b200dda4a8-27cf0e80af293a55}}
+
+{{bc1d68b200dda4a8-b939833423527410}}
+
+{{bc1d68b200dda4a8-c4cc25c3b84079ab}}
+'''
+translate = '''
+{{bc1d68b200dda4a8-8b90294020fb958e}}
+
+{{bc1d68b200dda4a8-27cf0e80af293a55}}
+
+{{bc1d68b200dda4a8-b939833423527410}}
+
+{{bc1d68b200dda4a8-c4cc25c3b84079ab}}
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-8b90294020fb958e"
+type = "listItem"
+composite = true
+origin = '''
+1. {{bc1d68b200dda4a8-8b90294020fb958e-43c25886c3d813b9}}
+'''
+translate = '''
+1. {{bc1d68b200dda4a8-8b90294020fb958e-43c25886c3d813b9}}
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-8b90294020fb958e-43c25886c3d813b9"
+type = "paragraph"
+origin = '''
+在设备空闲时打开 `系统设置 → OTA 升级`。
+'''
+translate = '''
+Make sure Infinity Bed is idle, then open System Settings > OTA.
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-27cf0e80af293a55"
+type = "listItem"
+composite = true
+origin = '''
+2. {{bc1d68b200dda4a8-27cf0e80af293a55-5dca629ec063c7ee}}
+'''
+translate = '''
+2. {{bc1d68b200dda4a8-27cf0e80af293a55-5dca629ec063c7ee}}
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-27cf0e80af293a55-5dca629ec063c7ee"
+type = "paragraph"
+origin = '''
+点击 `恢复出厂设置`，阅读提示并确认。
+'''
+translate = '''
+Click Factory Reset, read the prompt, and confirm.
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-b939833423527410"
+type = "listItem"
+composite = true
+origin = '''
+3. {{bc1d68b200dda4a8-b939833423527410-bb9ba63d1b2c4b31}}
+'''
+translate = '''
+3. {{bc1d68b200dda4a8-b939833423527410-bb9ba63d1b2c4b31}}
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-b939833423527410-bb9ba63d1b2c4b31"
+type = "paragraph"
+origin = '''
+等待设备清除配置并重启。
+'''
+translate = '''
+Wait for Infinity Bed to clear its configuration and restart.
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-c4cc25c3b84079ab"
+type = "listItem"
+composite = true
+origin = '''
+4. {{bc1d68b200dda4a8-c4cc25c3b84079ab-1ded6a8debeeca03}}
+'''
+translate = '''
+4. {{bc1d68b200dda4a8-c4cc25c3b84079ab-1ded6a8debeeca03}}
+'''
+
+[[block]]
+key = "bc1d68b200dda4a8-c4cc25c3b84079ab-1ded6a8debeeca03"
+type = "paragraph"
+origin = '''
+重新连接默认热点，按[首次连接与配网](#首次连接与配网)完成配网，然后重新绑定打印机并校准。
+'''
+translate = '''
+Reconnect to the default hotspot and follow [Connect to Wi-Fi](#connect-to-wi-fi). Pair the printer again and repeat calibration.
+'''
+
+[[block]]
+key = "49e13011693ba3db"
+type = "heading"
+origin = '''
+## 固件历史记录
+'''
+translate = '''
+## Firmware Update History
+'''
+
+[[block]]
+key = "d0820c64a524b760"
+type = "paragraph"
+origin = '''
+[bigtreetech/Infinity_Bed](https://github.com/bigtreetech/Infinity_Bed)
+'''
+translate = '''
+[bigtreetech/Infinity_Bed](https://github.com/bigtreetech/Infinity_Bed)
+'''
+
+[[block]]
+key = "9536c9cc0e63f334"
+type = "heading"
+origin = '''
+### V1.0.0
+'''
+translate = '''
+### V1.0.0
+'''
+
+[[block]]
+key = "f4312fc2fbb20bd9"
+type = "list"
+composite = true
+origin = '''
+{{f4312fc2fbb20bd9-f4312fc2fbb20bd9}}
+'''
+translate = '''
+{{f4312fc2fbb20bd9-f4312fc2fbb20bd9}}
+'''
+
+[[block]]
+key = "f4312fc2fbb20bd9-f4312fc2fbb20bd9"
+type = "listItem"
+composite = true
+origin = '''
+- {{f4312fc2fbb20bd9-f4312fc2fbb20bd9-f0394621ee423f2f}}
+'''
+translate = '''
+- {{f4312fc2fbb20bd9-f4312fc2fbb20bd9-f0394621ee423f2f}}
+'''
+
+[[block]]
+key = "f4312fc2fbb20bd9-f4312fc2fbb20bd9-f0394621ee423f2f"
+type = "paragraph"
+origin = '''
+首次发布的出厂固件
+'''
+translate = '''
+Initial factory firmware release.
+'''
+
+[[block]]
+key = "458d2a3e2aa5c5d9"
+type = "mdxJsxFlowElement"
+origin = '''
+<ResourceCard
+    title="Infinity Bed V1.0.0 OTA 固件"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.0.0/infinity_bed_v1.0.0.bin"
+    fileName="infinity_bed_v1.0.0.bin"
+/>
+'''
+translate = '''
+<ResourceCard
+    title="Infinity Bed V1.0.0 OTA Firmware"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.0.0/infinity_bed_v1.0.0.bin"
+    fileName="infinity_bed_v1.0.0.bin"
+/>
+'''
+
+[[block]]
+key = "83c936b72af50c9a"
+type = "heading"
+origin = '''
+### V1.1.0
+'''
+translate = '''
+### V1.1.0
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e"
+type = "list"
+composite = true
+origin = '''
+{{9e9bc8fb38c1393e-d04f195671601ac5}}
+{{9e9bc8fb38c1393e-2ff53769bf451c5a}}
+{{9e9bc8fb38c1393e-c651232354693d4c}}
+{{9e9bc8fb38c1393e-6d7dba018537f0ec}}
+'''
+translate = '''
+{{9e9bc8fb38c1393e-d04f195671601ac5}}
+{{9e9bc8fb38c1393e-2ff53769bf451c5a}}
+{{9e9bc8fb38c1393e-c651232354693d4c}}
+{{9e9bc8fb38c1393e-6d7dba018537f0ec}}
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-d04f195671601ac5"
+type = "listItem"
+composite = true
+origin = '''
+- {{9e9bc8fb38c1393e-d04f195671601ac5-5b081435780d7e21}}
+'''
+translate = '''
+- {{9e9bc8fb38c1393e-d04f195671601ac5-5b081435780d7e21}}
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-d04f195671601ac5-5b081435780d7e21"
+type = "paragraph"
+origin = '''
+优化 AMS 映射逻辑
+'''
+translate = '''
+Improved AMS filament mapping logic.
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-2ff53769bf451c5a"
+type = "listItem"
+composite = true
+origin = '''
+- {{9e9bc8fb38c1393e-2ff53769bf451c5a-9d24ff9495f70baf}}
+'''
+translate = '''
+- {{9e9bc8fb38c1393e-2ff53769bf451c5a-9d24ff9495f70baf}}
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-2ff53769bf451c5a-9d24ff9495f70baf"
+type = "paragraph"
+origin = '''
+优化连续打印过程中的清洁热床逻辑
+'''
+translate = '''
+Improved print removal logic during continuous printing.
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-c651232354693d4c"
+type = "listItem"
+composite = true
+origin = '''
+- {{9e9bc8fb38c1393e-c651232354693d4c-bd17ae0991553632}}
+'''
+translate = '''
+- {{9e9bc8fb38c1393e-c651232354693d4c-bd17ae0991553632}}
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-c651232354693d4c-bd17ae0991553632"
+type = "paragraph"
+origin = '''
+优化未知热床位置时单独发起清洁热床逻辑
+'''
+translate = '''
+Improved standalone print removal logic when the heatbed position is unknown.
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-6d7dba018537f0ec"
+type = "listItem"
+composite = true
+origin = '''
+- {{9e9bc8fb38c1393e-6d7dba018537f0ec-03802c1bea9a72ad}}
+'''
+translate = '''
+- {{9e9bc8fb38c1393e-6d7dba018537f0ec-03802c1bea9a72ad}}
+'''
+
+[[block]]
+key = "9e9bc8fb38c1393e-6d7dba018537f0ec-03802c1bea9a72ad"
+type = "paragraph"
+origin = '''
+优化发生故障时的报错提示，提供了更具体的校准和清理失败消息。
+'''
+translate = '''
+Improved error messages to provide more specific information about calibration and print removal failures.
+'''
+
+[[block]]
+key = "0c6ce0075f6f54a0"
+type = "mdxJsxFlowElement"
+origin = '''
+<ResourceCard
+    title="Infinity Bed V1.1.0 OTA 固件"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.1.0/infinity_bed_v1.1.0.bin"
+    fileName="infinity_bed_v1.1.0.bin"
+/>
+'''
+translate = '''
+<ResourceCard
+    title="Infinity Bed V1.1.0 OTA Firmware"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.1.0/infinity_bed_v1.1.0.bin"
+    fileName="infinity_bed_v1.1.0.bin"
+/>
+'''
+
+[[block]]
+key = "3b30b685be5af364"
+type = "heading"
+origin = '''
+## 常见问题
+'''
+translate = '''
+## Frequently Asked Questions
+'''
+
+[[block]]
+key = "feaf9299c28decb7"
+type = "heading"
+origin = '''
+### 打不开 192.168.254.1
+'''
+translate = '''
+### Why can't I open 192.168.254.1?
+'''
+
+[[block]]
+key = "b92aadaf4cd1dd5a"
+type = "paragraph"
+origin = '''
+确认手机或电脑连接的是 Infinity Bed 热点；若热点 IP 已修改，请使用新地址；若已连接路由器，请改用设备当前的局域网 IP。
+'''
+translate = '''
+Connect your phone or computer to the Infinity Bed hotspot. If you changed the hotspot IP address, use the new address. If you are connected through your router, use the current Infinity Bed LAN IP address instead.
+'''
+
+[[block]]
+key = "10e262193457cf1b"
+type = "heading"
+origin = '''
+### BIQUInfinityBed.local 无法访问
+'''
+translate = '''
+### Why can't I open BIQUInfinityBed.local?
+'''
+
+[[block]]
+key = "283ea9e1a9df401f"
+type = "paragraph"
+origin = '''
+在 STA 配置或路由器设备列表中查找 Infinity Bed 的实际 IP，直接访问该 IP。
+'''
+translate = '''
+Find the Infinity Bed IP address in STA Config or your router's device list, then enter that address directly in your browser.
+'''
+
+[[block]]
+key = "261d309913476e64"
+type = "heading"
+origin = '''
+### 能打开网页却扫描不到打印机
+'''
+translate = '''
+### Why does the web interface open but the scan finds no printers?
+'''
+
+[[block]]
+key = "ba30ff2044db6378"
+type = "paragraph"
+origin = '''
+确认打印机已开机，双方处于可互通的同一局域网，并检查是否使用的是受支持机型。目前仅支持 P1P，P1S，P2S。
+'''
+translate = '''
+Make sure the printer is powered on and that the printer and Infinity Bed can communicate on the same local network. The scan currently supports the P1P, P1S, and P2S.
+'''
+
+[[block]]
+key = "589808d023bc9643"
+type = "heading"
+origin = '''
+### 已绑定打印机但显示离线
+'''
+translate = '''
+### Why does my paired printer appear offline?
+'''
+
+[[block]]
+key = "e80e9ecc2b107ca0"
+type = "paragraph"
+origin = '''
+查看我的打印机中的原因，核对 IP 与配对码，修改后点击保存并连接。
+'''
+translate = '''
+Check the reason under My Printer and verify the printer's IP address and access code. After correcting either value, click Save & Connect.
+'''
+
+[[block]]
+key = "274a45c44899e870"
+type = "heading"
+origin = '''
+### 文件列表为空或没有新文件
+'''
+translate = '''
+### Why is the file list empty or missing new files?
+'''
+
+[[block]]
+key = "33d3529b92dedac8"
+type = "paragraph"
+origin = '''
+文件列表读取打印机 microSD 卡中的文件。请确认打印机在线，已识别 microSD 卡，且目标文件已放入卡中，然后刷新文件列表。
+'''
+translate = '''
+The list shows files on the printer's microSD card. Verify that the printer is online, recognizes the card and has the target files on the card. Then refresh the list.
+'''
+
+[[block]]
+key = "6bf7a56f1a15e5f2"
+type = "heading"
+origin = '''
+### 读取料盘信息失败
+'''
+translate = '''
+### Why did the filament slot information fail to load?
+'''
+
+[[block]]
+key = "92663cf50db9fed2"
+type = "paragraph"
+origin = '''
+检查打印机的连接和配对码，等待其他文件操作结束，再重新读取料槽映射。
+'''
+translate = '''
+Check the printer connection and access code. Wait for other file operations to finish, then reload the AMS slot mapping.
+'''
+
+[[block]]
+key = "9b0cb96022855881"
+type = "heading"
+origin = '''
+### 无 AMS 选项或按钮不可点击
+'''
+translate = '''
+### Why are AMS options missing or disabled?
+'''
+
+[[block]]
+key = "6f86f8916909a878"
+type = "paragraph"
+origin = '''
+检查切片文件中的耗材预设信息（槽位，颜色，材质）是否与打印机上的 AMS 料槽设置信息一致。目前固件最多支持 4 色打印。
+'''
+translate = '''
+Check that the filament presets in the sliced file (slot, color, and material) match the AMS slot settings on the printer. The current firmware supports print files with up to four colors.
+'''
+
+[[block]]
+key = "406ceaddefc9ef94"
+type = "heading"
+origin = '''
+### 热床已经下降，但清洁电机却没有转
+'''
+translate = '''
+### Why has the bed lowered but the conveyor motor hasn't started?
+'''
+
+[[block]]
+key = "b1885bbf7282c56c"
+type = "paragraph"
+origin = '''
+查看是否正在等待降温，清洁步骤需要热床温度降低至 40 $^\circ\mathrm{C}$ 后才会开始执行清洁程序。
+'''
+translate = '''
+Check the bed temperature. The conveyor belt remains stationary until the bed reaches 40 $^\circ\mathrm{C}$ or below.
+'''
+
+[[block]]
+key = "7e815134a8edf32c"
+type = "heading"
+origin = '''
+### 发起清洁热床后，提示没有 Z 轴校准数据
+'''
+translate = '''
+### Why does the Hub report missing Z position calibration data when I start print removal?
+'''
+
+[[block]]
+key = "fa7bd4b86d4883ed"
+type = "paragraph"
+origin = '''
+对当前绑定打印机重新执行模组 Z 位置校准，校准成功后再验证清洁热床功能。
+'''
+translate = '''
+Run Module Z-Axis Calibration for the paired printer. Once calibration succeeds, start another print removal cycle.
+'''
+
+[[block]]
+key = "11f22360a7554c2e"
+type = "heading"
+origin = '''
+### 提示光电传感器异常或热床移动超时
+'''
+translate = '''
+### Why does the Hub report an optical sensor error or a bed movement timeout?
+'''
+
+[[block]]
+key = "4c8a02869a71157a"
+type = "paragraph"
+origin = '''
+停止操作，检查热床下降是否受阻，以及环境光照是否有变化。执行热床清洁时热床下降过程中的环境光照不可与模组 Z 轴校准时的环境差异太大，会影响热床位置映射。若光照环境变化比较大，需重新发起模组 Z 轴校准。
+'''
+translate = '''
+Stop the operation. Check for obstructions below the bed and changes in ambient lighting. During bed descent, lighting should match the conditions under which Z position calibration was performed. If the lighting has changed substantially, repeat Module Z-Axis Calibration.
+'''
+
+[[block]]
+key = "195e80f645430794"
+type = "heading"
+origin = '''
+### 清理热床或打印出错后没有执行下一份打印任务
+'''
+translate = '''
+### Why didn't the next job start after a print removal or printing error?
+'''
+
+[[block]]
+key = "1254d7d73797a8f2"
+type = "paragraph"
+origin = '''
+排查打印机报错信息，核对当前打印机状态以及热床状态，以及任务队列的打印文件是否正常。排查结束后点击继续队列发起后续任务的打印。
+'''
+translate = '''
+Check for printer errors, verify the printer and bed status, and check the files in the queue. Resolve any issues, then click Resume Queue to start subsequent jobs.
+'''
+
+[[block]]
+key = "69c627a4f5291f6b"
+type = "heading"
+origin = '''
+### 功能按钮置灰或其他终端正在执行
+'''
+translate = '''
+### Why is a control disabled or reported as in use by another device?
+'''
+
+[[block]]
+key = "550f45c975efd867"
+type = "paragraph"
+origin = '''
+等待正在进行的打印，清理热床工作，Z 轴校准工作，以及文件请求结束，避免多个页面同时发起操作。
+'''
+translate = '''
+Wait for any active print, print removal cycle, Module Z-Axis Calibration, or file request to finish. Do not start operations from multiple browser sessions at the same time.
+'''
+
+[[block]]
+key = "fb75fc202d3057df"
+type = "heading"
+origin = '''
+### 对于打印机固件与云服务要求
+'''
+translate = '''
+### Which printer firmware supports cloud services?
+'''
+
+[[block]]
+key = "1e13b4434833bbc7"
+type = "paragraph"
+origin = '''
+对于 Bambu Lab P1 系列，如果希望使用我们的模组，同时保留 Bambu Lab 官方云服务，打印机固件需要低于 1.09 版本。如果使用更高版本的固件，则需要启用 LAN Only 模式和 Developer Mode（开发者模式），才能与我们的主控建立局域网通信。这意味着将无法继续使用 Bambu Lab 官方云服务，包括远程监控，视频查看和远程控制。
+'''
+translate = '''
+To use Infinity Bed with Bambu Lab cloud services on a Bambu Lab P1 series printer, the printer must run firmware earlier than version 1.09. Newer firmware requires LAN Only Mode and Developer Mode for local communication with the controller. Bambu Lab cloud services, including remote monitoring, live video, and remote control, are unavailable in this configuration.
+'''
+
+[[block]]
+key = "e210b630a7bf84cd"
+type = "heading"
+origin = '''
+### 特定耗材的兼容性
+'''
+translate = '''
+### Which filaments have been tested?
+'''
+
+[[block]]
+key = "2cb69fd8b89b2093"
+type = "paragraph"
+origin = '''
+目前，我们已经在特定打印条件下成功测试了 PLA，PETG 和 TPU。
+'''
+translate = '''
+PLA, PETG, and TPU have been tested under specific printing conditions.
+'''
+
+[[block]]
+key = "7a306023b38161d7"
+type = "paragraph"
+origin = '''
+其中，TPU 的成功测试条件如下：
+'''
+translate = '''
+TPU was tested using the following settings:
+'''
+
+[[block]]
+key = "e4dfa88749609a06"
+type = "list"
+composite = true
+origin = '''
+{{e4dfa88749609a06-533bdf24647623d7}}
+{{e4dfa88749609a06-3b23f96374d11c69}}
+{{e4dfa88749609a06-c3c7c4fdc4669cc6}}
+{{e4dfa88749609a06-890d599ca6729dd8}}
+'''
+translate = '''
+{{e4dfa88749609a06-533bdf24647623d7}}
+{{e4dfa88749609a06-3b23f96374d11c69}}
+{{e4dfa88749609a06-c3c7c4fdc4669cc6}}
+{{e4dfa88749609a06-890d599ca6729dd8}}
+'''
+
+[[block]]
+key = "e4dfa88749609a06-533bdf24647623d7"
+type = "listItem"
+composite = true
+origin = '''
+- {{e4dfa88749609a06-533bdf24647623d7-d35e5db4a936413d}}
+'''
+translate = '''
+- {{e4dfa88749609a06-533bdf24647623d7-d35e5db4a936413d}}
+'''
+
+[[block]]
+key = "e4dfa88749609a06-533bdf24647623d7-d35e5db4a936413d"
+type = "paragraph"
+origin = '''
+喷嘴直径：0.4 mm
+'''
+translate = '''
+Nozzle diameter: 0.4 mm
+'''
+
+[[block]]
+key = "e4dfa88749609a06-3b23f96374d11c69"
+type = "listItem"
+composite = true
+origin = '''
+- {{e4dfa88749609a06-3b23f96374d11c69-dbdd84314b04d313}}
+'''
+translate = '''
+- {{e4dfa88749609a06-3b23f96374d11c69-dbdd84314b04d313}}
+'''
+
+[[block]]
+key = "e4dfa88749609a06-3b23f96374d11c69-dbdd84314b04d313"
+type = "paragraph"
+origin = '''
+首层高度：0.35 mm
+'''
+translate = '''
+First layer height: 0.35 mm
+'''
+
+[[block]]
+key = "e4dfa88749609a06-c3c7c4fdc4669cc6"
+type = "listItem"
+composite = true
+origin = '''
+- {{e4dfa88749609a06-c3c7c4fdc4669cc6-350d6a29b869361b}}
+'''
+translate = '''
+- {{e4dfa88749609a06-c3c7c4fdc4669cc6-350d6a29b869361b}}
+'''
+
+[[block]]
+key = "e4dfa88749609a06-c3c7c4fdc4669cc6-350d6a29b869361b"
+type = "paragraph"
+origin = '''
+首层填充率：10%
+'''
+translate = '''
+First layer infill density: 10%
+'''
+
+[[block]]
+key = "e4dfa88749609a06-890d599ca6729dd8"
+type = "listItem"
+composite = true
+origin = '''
+- {{e4dfa88749609a06-890d599ca6729dd8-fbc7e4c4d19fd056}}
+'''
+translate = '''
+- {{e4dfa88749609a06-890d599ca6729dd8-fbc7e4c4d19fd056}}
+'''
+
+[[block]]
+key = "e4dfa88749609a06-890d599ca6729dd8-fbc7e4c4d19fd056"
+type = "paragraph"
+origin = '''
+零件最小尺寸：约 30 $\times$ 50 $\times$ 10 mm（X $\times$ Y $\times$ Z）
+'''
+translate = '''
+Minimum part dimensions: approximately 30 $\times$ 50 $\times$ 10 mm (X $\times$ Y $\times$ Z)
+'''
+
+[[block]]
+key = "5c18ab6cb76be1a4"
+type = "paragraph"
+origin = '''
+需要说明的是，这些测试结果并不意味着所有材料和所有零件形状都能获得相同的效果。
+'''
+translate = '''
+Results may vary with other materials and part geometries.
+'''
+
+[[block]]
+key = "dd1bf9af964aea54"
+type = "heading"
+origin = '''
+### 对于支撑，标定线去除效果问题
+'''
+translate = '''
+### What if supports or calibration lines remain on the belt?
+'''
+
+[[block]]
+key = "36cc9298d9682e01"
+type = "paragraph"
+origin = '''
+我们在测试中也遇到过类似情况。部分排废线，支撑残留或 Brim 边缘材料可能会与传送带表面粘附得过于牢固，或者留下较薄的残留物，导致底部刮刀无法稳定清除。
+'''
+translate = '''
+Some purge lines, support remnants, and brim edges can stick firmly to the belt or leave thin residue that the lower scraper cannot consistently remove.
+'''
+
+[[block]]
+key = "835f2d8bb1e2af89"
+type = "paragraph"
+origin = '''
+这种情况通常更容易出现在以下场景：
+'''
+translate = '''
+Residue is more likely in the following situations:
+'''
+
+[[block]]
+key = "7f37ec405c77cd29"
+type = "list"
+composite = true
+origin = '''
+{{7f37ec405c77cd29-54a62116ab910f3d}}
+{{7f37ec405c77cd29-7826ce6238fcdc08}}
+{{7f37ec405c77cd29-321fa8ed3208c72f}}
+'''
+translate = '''
+{{7f37ec405c77cd29-54a62116ab910f3d}}
+{{7f37ec405c77cd29-7826ce6238fcdc08}}
+{{7f37ec405c77cd29-321fa8ed3208c72f}}
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-54a62116ab910f3d"
+type = "listItem"
+composite = true
+origin = '''
+- {{7f37ec405c77cd29-54a62116ab910f3d-d1ce0317bc0db8d8}}
+'''
+translate = '''
+- {{7f37ec405c77cd29-54a62116ab910f3d-d1ce0317bc0db8d8}}
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-54a62116ab910f3d-d1ce0317bc0db8d8"
+type = "paragraph"
+origin = '''
+支撑材料形成较高或不规则的废料堆积。
+'''
+translate = '''
+Support material forms tall or irregular piles.
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-7826ce6238fcdc08"
+type = "listItem"
+composite = true
+origin = '''
+- {{7f37ec405c77cd29-7826ce6238fcdc08-680a149eacfc7ed0}}
+'''
+translate = '''
+- {{7f37ec405c77cd29-7826ce6238fcdc08-680a149eacfc7ed0}}
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-7826ce6238fcdc08-680a149eacfc7ed0"
+type = "paragraph"
+origin = '''
+首层过薄，导致材料与传送带粘附过强。
+'''
+translate = '''
+The first layer is too thin and sticks too firmly to the belt.
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-321fa8ed3208c72f"
+type = "listItem"
+composite = true
+origin = '''
+- {{7f37ec405c77cd29-321fa8ed3208c72f-af732f100cb5b899}}
+'''
+translate = '''
+- {{7f37ec405c77cd29-321fa8ed3208c72f-af732f100cb5b899}}
+'''
+
+[[block]]
+key = "7f37ec405c77cd29-321fa8ed3208c72f-af732f100cb5b899"
+type = "paragraph"
+origin = '''
+主体零件移除后，仍有细小碎片或薄片状废料附着在传送带上。
+'''
+translate = '''
+Small fragments or thin scraps remain on the belt after the main part is removed.
+'''
+
+[[block]]
+key = "707bfef505274a13"
+type = "paragraph"
+origin = '''
+为了改善清洁效果，我们建议先尝试以下切片参数调整：
+'''
+translate = '''
+Try the following slicer settings as a starting point:
+'''
+
+[[block]]
+key = "0a01cd1298a71243"
+type = "list"
+composite = true
+origin = '''
+{{0a01cd1298a71243-3c0a3a4024f4ef97}}
+{{0a01cd1298a71243-68c4d522201b7762}}
+{{0a01cd1298a71243-501ea0063cf07de8}}
+'''
+translate = '''
+{{0a01cd1298a71243-3c0a3a4024f4ef97}}
+{{0a01cd1298a71243-68c4d522201b7762}}
+{{0a01cd1298a71243-501ea0063cf07de8}}
+'''
+
+[[block]]
+key = "0a01cd1298a71243-3c0a3a4024f4ef97"
+type = "listItem"
+composite = true
+origin = '''
+- {{0a01cd1298a71243-3c0a3a4024f4ef97-3c728b0f25631117}}
+'''
+translate = '''
+- {{0a01cd1298a71243-3c0a3a4024f4ef97-3c728b0f25631117}}
+'''
+
+[[block]]
+key = "0a01cd1298a71243-3c0a3a4024f4ef97-3c728b0f25631117"
+type = "paragraph"
+origin = '''
+首层高度：对于常规材料，可以尝试将首层高度调整至约 0.25 mm。
+'''
+translate = '''
+First layer height: approximately 0.25 mm for common materials.
+'''
+
+[[block]]
+key = "0a01cd1298a71243-68c4d522201b7762"
+type = "listItem"
+composite = true
+origin = '''
+- {{0a01cd1298a71243-68c4d522201b7762-1dbfae23dae64c3e}}
+'''
+translate = '''
+- {{0a01cd1298a71243-68c4d522201b7762-1dbfae23dae64c3e}}
+'''
+
+[[block]]
+key = "0a01cd1298a71243-68c4d522201b7762-1dbfae23dae64c3e"
+type = "paragraph"
+origin = '''
+Brim：优化 Brim 参数，避免材料粘附过强，同时减少难以清除的薄片状残留。
+'''
+translate = '''
+Brim: adjust the settings to limit adhesion and reduce thin residue.
+'''
+
+[[block]]
+key = "0a01cd1298a71243-501ea0063cf07de8"
+type = "listItem"
+composite = true
+origin = '''
+- {{0a01cd1298a71243-501ea0063cf07de8-4fbfee21eded38f1}}
+'''
+translate = '''
+- {{0a01cd1298a71243-501ea0063cf07de8-4fbfee21eded38f1}}
+'''
+
+[[block]]
+key = "0a01cd1298a71243-501ea0063cf07de8-4fbfee21eded38f1"
+type = "paragraph"
+origin = '''
+Skirt：如果启用了 Brim，也建议同时启用 Skirt。可以先尝试将 Skirt 圈数设置为常规值的约 2 倍，Skirt 高度设置为 5 层，Skirt 与模型的距离设置为 0 mm。
+'''
+translate = '''
+Skirt: if using a brim, try enabling a skirt with approximately twice the usual number of loops, a height of 5 layers, and a skirt-to-model distance of 0 mm.
+'''
+
+[[block]]
+key = "922da7c61364c397"
+type = "paragraph"
+origin = '''
+这些只是建议的起始参数，并非适用于所有材料的通用设置。实际效果还会受到耗材类型，支撑材料和模型几何形状的影响。因此建议先使用几个小型模型进行测试，再考虑将其用于无人值守的连续生产。
+'''
+translate = '''
+These are recommended starting values, not universal settings for all materials. Actual results may vary depending on the filament type, support material, and model geometry. We recommend testing with a few small models before using these settings for unattended continuous printing.
+'''
+
+[[block]]
+key = "e9fe3c986f2ea631"
+type = "heading"
+origin = '''
+### 是否需要拆除玻璃门
+'''
+translate = '''
+### Do I need to remove the glass door?
+'''
+
+[[block]]
+key = "50606fb58fb9e956"
+type = "paragraph"
+origin = '''
+不需要。我们已经完成了适用于 P1/P2 系列外壳结构的自动前门开关机构开发。在零件移除过程中，系统可以自动打开前门，不需要拆除玻璃门。
+'''
+translate = '''
+No. We have developed an automatic front-door mechanism for P1 and P2 series enclosures. It can open the front door automatically during print removal, so you can leave the glass door installed.
+'''
+
+[[block]]
+key = "545994897671aab2"
+type = "paragraph"
+origin = '''
+我们计划在近期推出相应的配件包。需要说明的是，部分外部塑料结构件需要用户自行 3D 打印，配件包会提供所需的五金和其他配件。
+'''
+translate = '''
+We plan to release an accessory kit soon. You will need to 3D print some of the external plastic parts. The kit will include the necessary hardware and other accessories.
+'''
+
+[[block]]
+key = "aa808203436ec150"
+type = "heading"
+origin = '''
+### 是否需要修改 G-code 才能启动传送带
+'''
+translate = '''
+### Do I need to modify G-code to start the conveyor?
+'''
+
+[[block]]
+key = "1ab5cbfa085fb9b8"
+type = "paragraph"
+origin = '''
+不需要。基本的传送带运动和零件移除流程不需要专门修改 G-code。内置主控会监控打印机状态，并在打印完成后自动协调相关动作。
+'''
+translate = '''
+No. The built-in controller monitors the printer and coordinates belt movement and print removal after printing.
+'''
+
+[[block]]
+key = "6620ad6591160703"
+type = "paragraph"
+origin = '''
+不过，我们仍然建议优化切片软件中的排废线（Purge/Wipe Line）和首层参数，以提高自动清洁的可靠性，尤其是在打印容易产生粘性排废物或支撑残留的材料时。
+'''
+translate = '''
+For materials that leave sticky residue, adjusting the purge/wipe line and first-layer slicer settings is still recommended.
+'''

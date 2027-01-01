@@ -1,0 +1,728 @@
+---
+sidebar_position: 2
+sidebar_label: Infinity Bed P1 User Guide
+description: Set up Wi-Fi, calibrate Infinity Bed P1, run continuous print jobs and update the firmware.
+---
+
+# Infinity Bed P1 User Guide
+
+## Before You Begin
+
+- A compatible printer with Infinity Bed installed.
+- A 2.4 GHz Wi-Fi network and a phone or computer with a web browser.
+- The printer's IP address, serial number, and LAN access code.
+- A file sliced for your printer, build plate, and filament.
+
+:::tip[Note]
+
+Infinity Bed Hub, the web interface for configuring and controlling Infinity Bed, currently detects only P1 and P2 series printers during a network scan. Select the printer equipped with Infinity Bed, and make sure both devices are on the same local network.
+
+:::
+
+## First-Time Setup
+
+1. Check the installation and cable routing. Make sure the bed and Z axis can move freely and the path for ejected prints is clear.
+2. Connect to the Infinity Bed hotspot and configure Wi-Fi in the web interface.
+3. Open Infinity Bed Hub, pair the printer, and verify that it is online.
+4. Adjust Motor Stop Delay in the Hub until the belt lies flat at the rear of the bed.
+5. Run Module Z-Axis Calibration in the Hub.
+6. Run one print removal cycle from the Hub or press CLEAN on the side of the bed.
+7. Run the printer's calibration or bed leveling from the printer screen.
+8. Queue two prints in the Hub (either two separate jobs or two copies of one job) to verify continuous printing.
+
+After both prints and their removal cycles finish successfully, you can begin automatic printing.
+
+## Hardware and Safety
+
+### Physical Buttons
+
+| Button Action | Function |
+| --- | --- |
+| CLEAN: Press for less than 2 seconds | Start a print removal cycle. |
+| CLEAN: Press and hold for more than 2 seconds but less than 10 seconds | Cancel the button action without starting print removal. |
+| CLEAN: Press and hold for at least 10 seconds; release when the red light flashes | Restore factory settings and restart the device. |
+| STOP: Press briefly | Stop the print removal cycle immediately. |
+
+### Status Light
+
+| Light Pattern | Meaning |
+| --- | --- |
+| Alternating red and blue | Wi-Fi disconnected. |
+| Flashing blue | Wi-Fi connected; printer not paired or disconnected. |
+| Solid blue | Wi-Fi and printer connected. |
+| Flashing red while holding CLEAN | Factory reset triggered. |
+
+## Connect to Wi-Fi
+
+### Connect to the Device Hotspot
+
+1. Turn on the printer. Verify that Infinity Bed is receiving power and that its status light alternates between red and blue.
+2. On your mobile device, open Wi-Fi settings and select the hotspot whose name starts with `Infinity_Bed_`, for example, `Infinity_Bed_xxxxxxxx`.
+3. Enter the default hotspot password, `987654321`. If you changed the hotspot settings, use the updated name and password.
+4. Open [http://192.168.254.1](http://192.168.254.1) in your browser. If a message says that the network has no internet access, choose to stay connected.
+
+:::tip[Note]
+
+Use the hotspot for initial setup. Once Wi-Fi is configured, reconnect your phone or computer to the printer's local network and open the Infinity Bed LAN IP address in your browser. The address 192.168.254.1 is the default hotspot IP address, not the printer's IP address.
+
+:::
+
+### Configure Wi-Fi
+
+1. Select your language to begin Wi-Fi setup.
+
+2. Click Refresh below the Wi-Fi selector and wait for the network list to update.
+
+3. Select a 2.4 GHz Wi-Fi network on the same LAN as the printer, enter the network password and click Save and Connect.
+
+4. Once connected, record the IP address shown on the page.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-wifi-setup.webp').default}
+        alt=""
+        width="35%"
+    />
+
+5. Follow the prompt to restart Infinity Bed. Then reconnect your phone or computer to the same local network. Reconnection may take about 2 minutes.
+
+6. Enter the recorded IP address in your browser. If your network supports hostname resolution, you can also use [http://BIQUInfinityBed.local](http://BIQUInfinityBed.local).
+
+:::tip[Verify the Connection]
+
+Open System Settings > System > STA Config. Verify that the status is Connected and that Current IP displays a valid address.
+
+:::
+
+### Change Wi-Fi Networks
+
+1. Open System Settings > System.
+2. Expand STA Config and click Refresh.
+3. Select the new Wi-Fi network, enter its password, and click Connect.
+4. Wait for the status and Current IP to update, then enter the new IP address in your browser.
+
+:::tip[Note]
+
+Switching networks disconnects the current browser session. Make sure Infinity Bed, the printer, and your phone or computer can communicate on the same local network.
+
+:::
+
+## Web Interface
+
+The web interface has three main sections:
+
+| Section | Purpose |
+| --- | --- |
+| Device Control | Monitor printer status, temperatures, and print progress. Control the current print, manage the queue, and start a print removal cycle. |
+| File Management | Browse files on the printer, configure print options, add jobs to the queue, and delete files. |
+| System Settings | Pair the printer, configure network and login settings, adjust print removal settings, run calibration, and update firmware. |
+
+<ImageView
+    src={require('./img/infinity-bed-p1-navigation.webp').default}
+    alt=""
+    width="100%"
+/>
+
+## Pair the Printer
+
+### Scan and Pair
+
+:::warning[Note]
+
+Make sure the printer and Infinity Bed are on the same local network. Check the [printer firmware requirements](#which-printer-firmware-supports-cloud-services) to see whether you need to enable LAN Only Mode and Developer Mode. If the required settings are not enabled, Infinity Bed cannot detect or pair with the printer.
+
+:::
+
+1. Turn on the printer and make sure it is connected to the same local network as Infinity Bed.
+
+2. In Device Control, click Bind Printer, or open System Settings > Device.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-bind-printer.webp').default}
+        alt=""
+        width="100%"
+    />
+
+3. Under Bind Printer, click Scan and wait for the printer cards to appear.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-scan-printers.webp').default}
+        alt=""
+        width="100%"
+    />
+
+4. Check the printer name, serial number, and IP address. Then click Bind Device on the matching card.
+
+5. Find the pairing or access code in the printer screen's network settings. Enter the code in the dialog and click Pair.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-pairing-dialog.webp').default}
+        alt=""
+        width="100%"
+    />
+
+6. Under My Printer on the right, wait for the status to change to Online.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-paired-printer.webp').default}
+        alt=""
+        width="100%"
+    />
+
+7. Return to Device Control and verify that the printer status and temperature readings are updating.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-printer-status.webp').default}
+        alt=""
+        width="100%"
+    />
+
+:::tip[Note]
+
+The scan currently detects the P1P, P1S, and P2S. Verify the printer model and firmware compatibility. Use files sliced for your specific printer; files prepared for a different printer series cannot be used directly.
+
+:::
+
+### Manage Printer Pairing
+
+| Situation | Action |
+| --- | --- |
+| Printer IP address or access code changed | Update the IP address or access code under My Printer. Click Save & Connect and wait for the printer to come online. |
+| Status shows Reconnecting or Offline | Check the reason under Status. Make sure the printer is powered on and check the Wi-Fi connection, IP address, and access code. |
+| Need to pair a different printer | When no print job is running, click Unbind and confirm. Scan again and pair the new printer. |
+
+:::tip[Note]
+
+Repeat Z-axis calibration after pairing a different printer. Each printer requires its own calibration data.
+
+:::
+
+## Initial Calibration and Print Removal
+
+:::tip[Before You Start]
+
+Calibration and print removal cause the bed and its mechanism to move. Make sure installation is complete, clear the bed's travel area, and keep your hands away from moving parts. Start print removal or calibration only when the printer is idle. Perform only one of these operations at a time.
+
+Before running automatic bed leveling on the printer, adjust Motor Stop Delay in Infinity Bed Hub and check that the belt lies flat at the rear of the bed. An uneven belt can reduce leveling accuracy or cause leveling to fail.
+
+:::
+
+### Motor Stop Delay
+
+:::warning[Note]
+
+Make sure the printer is online and idle and that the travel area is clear. You cannot start print removal manually or run calibration during a print. Run only one of these operations at a time.
+
+:::
+
+1. In the Hub, open System Settings > Command and locate Motor Stop Delay.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-motor-stop-delay.webp').default}
+        alt=""
+        width="100%"
+    />
+
+2. Enter a whole number in milliseconds (recommended range: 100–500 ms), then click Test.
+
+3. Once the belt stops, check that it lies flat at the rear of the bed. Use a steel ruler to check its flatness if needed.
+
+    <ImageView
+        src={require('@site/docs/accessories-docs/infinity-bed-series/infinity-bed-p1/img/infinity-bed-p1-belt-flatness.webp').default}
+        alt=""
+        width="60%"
+    />
+
+4. If the belt is uneven, adjust the value in small increments and repeat the test.
+
+5. When the belt lies flat at the rear of the bed, click Save to finish adjusting Motor Stop Delay.
+
+:::tip[Note]
+
+Test runs the conveyor motor to check the setting. Clear the travel area before testing. To store the value, click Save.
+
+:::
+
+### Calibrate the Z-Axis
+
+1. Make sure the printer is online and idle.
+
+2. Open System Settings > Command and locate Module Z-Axis Calibration.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-z-calibration.webp').default}
+        alt=""
+        width="100%"
+    />
+
+3. Click Calibrate and wait for calibration to finish in the Module Z-Axis Calibration dialog. To interrupt calibration, click Stop in the dialog and wait for the bed to stop. If calibration is interrupted or fails, run it again and make sure it completes successfully before using Infinity Bed.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-z-calibration-progress.webp').default}
+        alt=""
+        width="100%"
+    />
+
+4. Once calibration is complete, the calibration timestamp appears under Module Z-Axis Calibration.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-z-calibration-complete.webp').default}
+        alt=""
+        width="100%"
+    />
+
+:::tip[Note]
+
+Calibrate before first use, after pairing a different printer, or after changing a mounting position that affects bed height detection.
+
+:::
+
+### Start a Print Removal Cycle Manually
+
+1. Return to Device Control. Make sure the printer is online and idle, and that Module Z-Axis Calibration is complete. Clear the path for ejected prints. If the printer has a glass door and no automatic opener, open the front door manually.
+
+2. Click Clean Bed, read the prompt, and confirm.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-clean-bed.webp').default}
+        alt=""
+        width="100%"
+    />
+
+3. Monitor the Bed Cleaning dialog. To stop print removal, click Emergency Stop or press STOP on the side of the bed.
+
+    <ImageView
+        src={require('./img/infinity-bed-p1-cleaning-progress.webp').default}
+        alt=""
+        width="100%"
+    />
+
+| Step | Expected Result |
+| --- | --- |
+| Move Bed to Cleaning Position | The bed moves to the calibrated print removal height. |
+| Wait for Bed ≤ 40 $^\circ\mathrm{C}$ | The dialog displays the bed temperature as it drops to 40 $^\circ\mathrm{C}$ or below. |
+| Execute Cleaning Program | The conveyor belt moves to carry finished prints off the bed. |
+| Move Bed to Safe Position | The bed returns to its starting position, and the dialog reports that print removal is complete. |
+
+:::tip[Note]
+
+When the automatic door opener kit becomes available, the interface may include Bluetooth door controls and an Open Chamber Door step. Follow the steps shown in your firmware version.
+
+:::
+
+:::tip[Allow the Bed to Cool]
+
+The conveyor belt will not start until the bed reaches 40 $^\circ\mathrm{C}$ or below. Monitor the temperature in the dialog while the bed cools. Do not click Clean Bed repeatedly.
+
+:::
+
+:::tip[Note]
+
+To stop automatic print removal, click Emergency Stop in the dialog or press STOP on the side of the bed. These controls interrupt only the automatic print removal cycle. They do not replace the printer's own emergency stop or the need to disconnect power in an emergency. Resolve any reported errors before restarting print removal.
+
+:::
+
+## File Management
+
+### View and Refresh Files
+
+Open File Management. If the printer is online, the Hub requests the file list when you first open the page. Click the refresh icon in the upper-right corner to update the list.
+
+<ImageView
+    src={require('./img/infinity-bed-p1-file-list.webp').default}
+    alt=""
+    width="100%"
+/>
+
+Infinity Bed Hub reads print files only from the printer's microSD card. It cannot read files from the printer's built-in storage.
+
+If the file list repeatedly fails to load, check the following:
+
+1. Is the microSD card properly inserted in the printer?
+2. Does the printer recognize the microSD card?
+3. Does the microSD card contain valid print files?
+
+Use Previous and Next at the bottom of the page to browse the list, which currently supports up to 50 files. If a new file does not appear, refresh the list and check the number of files on the microSD card.
+
+### Prepare a Sliced File
+
+1. In your slicer, select the correct printer, build plate, and filament. Slice the model and export a single-plate `.gcode.3mf` file.
+
+2. Use your slicer or another transfer method supported by the printer to save the sliced file to the printer's microSD card.
+
+3. Return to File Management in Infinity Bed Hub and click the refresh icon in the upper-right corner.
+
+4. Verify that the file appears in the list before configuring the print job.
+
+:::tip[Note]
+
+Continuous printing requires a sliced, single-plate `.gcode.3mf` file with plate number 1. You cannot print directly from a `.3mf` file that contains only an unsliced model.
+
+The web interface does not support uploading files to the printer's microSD card. Save the print file to the card first, then refresh the list.
+
+:::
+
+### Delete a File
+
+Click Delete next to the file. Check the filename in the dialog before confirming. This removes the file from the printer's microSD card. Before deleting the file, make sure it is not needed for the current print or any queued job.
+
+## Add a Print Job
+
+After you add a job, Infinity Bed automatically starts the conveyor cycle and printing when the printer is online and idle and the queue is enabled.
+
+<ImageView
+    src={require('./img/infinity-bed-p1-queue-enabled.webp').default}
+    alt=""
+    width="97%"
+/>
+
+### Select a File and Print Options
+
+1. In File Management, click Print next to the file. You can also open the file list from Device Control > Add Print.
+
+2. Wait for the Hub to finish reading the filament slot information.
+
+3. In the Confirm Print Task dialog, check the filename, quantity, and print options:
+
+| Option | Description |
+| --- | --- |
+| Print Quantity | Use the plus and minus buttons or enter a quantity. Each job supports 1–10 copies. |
+| Time-Lapse | Enable this option to record a time-lapse of the print. |
+| Auto Leveling | Select as needed for your build plate and print setup. |
+| Use AMS | Enable this option for AMS printing and verify the slot assigned to each filament index. Disable it when using the external spool holder. |
+| Flow Calibration | Select as needed for the print and filament. |
+
+### Set Up AMS Filament Mapping
+
+Filament mapping assigns each filament used in the sliced file to a specific AMS slot.
+
+1. Make sure Use AMS is enabled.
+
+2. Check the filament order (Filament 1, Filament 2, etc.). The order must match the filament order in the slicer for the selected file.
+
+3. Select a filament entry, then choose the corresponding AMS slot based on its slot number, material type, and color.
+
+4. If the file uses multiple filaments, click + Add filament and assign a slot to each filament. Remove any unused filament entries.
+
+:::warning[Note]
+
+For example, if Filament 1 is white PLA and Filament 2 is blue PLA, and they are loaded in slots A1 and A3 respectively, assign Filament 1 to A1 and Filament 2 to A3. Always check the actual filaments loaded in your AMS rather than relying on the colors in the example.
+
+:::
+
+:::tip[Filament Mapping Rules]
+
+- Only single-plate files with up to four colors are supported.
+
+- When using AMS, assign each filament configured in the slicer to an available AMS slot. Do not assign different filaments to the same slot.
+
+- Each print task supports only one four-slot AMS unit. Check the AMS number displayed on the page. Using multiple AMS units in a single print task is not supported.
+
+- Slot colors and materials come from the printer. After changing filament, update the filament information on the printer, then reload the AMS slot mapping.
+
+- If a valid `.bbl` mapping for the selected file is available in the printer's storage, the slots will be automatically selected, and a message will prompt you to verify the mapping. Make sure to check each filament assignment.
+
+- If no valid mapping is available, manually assign the slots according to the filament order in the slicer. The number of filament entries displayed does not necessarily reflect the actual number of filaments used in the file.
+
+:::
+
+### Use the External Spool Holder
+
+Disable Use AMS to switch to external spool mode and skip AMS slot mapping. Before submitting the job, verify that the correct filament is loaded and that the file supports external feeding.
+
+### Submit the Job
+
+1. Check the quantity and filament mapping. Make sure the file meets the single-plate requirements, then click Confirm.
+
+2. Wait for confirmation, then return to Device Control to check the queue and printer status.
+
+3. For the first job, monitor one full cycle, from the initial conveyor cycle through printing and removal of the finished print. Increase the quantity only after the cycle has been verified.
+
+To stop reading slot information, click Cancel Read. If submission times out or the result is unclear, check the queue and printer status before retrying to avoid adding duplicate jobs.
+
+## Continuous Printing and Queue Management
+
+<ImageView
+    src={require('./img/infinity-bed-p1-print-queue.webp').default}
+    alt=""
+    width="100%"
+/>
+
+### How the Queue Works
+
+The Hub prints jobs in the order they appear in the list. The conveyor normally runs before the first copy and after every queued copy that finishes successfully, including the last. After print removal succeeds, the next copy starts without an additional conveyor cycle.
+
+:::warning[Automatic Print Removal in V1.1.0]
+
+If the queue is enabled and jobs are waiting, Infinity Bed may automatically clear the bed after a print started on the printer finishes normally and then start the first queued job. Make sure the path for ejected prints is clear beforehand.
+
+:::
+
+The queue holds up to 20 jobs, each with one or more copies. The displayed quantity indicates how many copies have yet to be sent to the printer. This number may decrease before a print finishes. Check the print status to determine whether a copy has finished.
+
+### Enable or Disable the Queue
+
+Use the switch at the top of the job list. When Queue Enabled is active, the Hub sends the next job once the required conditions are met. Select Queue Disabled to stop scheduling new prints without clearing the queue.
+
+Disabling the queue does not stop the current print. To stop it, click Stop on the left. To resume scheduling after disabling the queue manually, turn the switch back on. If an error paused the queue, resolve the issue first, then click Resume Queue when prompted.
+
+### Edit or Remove Jobs
+
+| Control | Action |
+| --- | --- |
+| Edit in a queue row | Open the job settings to change the quantity, print options, and AMS slot mapping. |
+| Delete in a queue row | Remove all remaining copies of the job from the queue. The current print continues. |
+| Add Print | Open File Management to select a file, configure the print options, and add the job to the queue. |
+
+All copies of a job share the same settings. Changes apply only to copies that have not yet started; the current print retains its original settings.
+
+### Pause, Resume, and Stop
+
+| Button | When to Use It |
+| --- | --- |
+| Pause | Pause the current print. Confirm in the dialog and wait for the printer status to update. |
+| Resume | Check the printer and resume the paused print. |
+| Stop | Stop the current print after confirmation. Scheduling of subsequent queued jobs may also pause. |
+| Resume Queue | If a stop or error disables the queue, resolve the issue and check the printer and Infinity Bed before resuming. |
+| Emergency Stop (in the Bed Cleaning dialog) | Stop the print removal cycle. |
+
+:::warning[Recover After a Fault]
+
+A failed, interrupted, or timed-out print removal cycle, or a printing error, can prevent the queue from continuing. Resolve any errors reported by the Hub or printer, check for parts left on the bed, and verify the filament supply. Then click Resume Queue. If the printer is still paused, address the current print separately.
+
+:::
+
+## System Settings
+
+### Language and Login
+
+Under System Settings > System > Language, select Simplified Chinese or English.
+
+To require a login for the web interface:
+
+1. Enable the Enable Login option.
+
+2. Enter a username and password in the expanded section, then confirm the password when prompted.
+
+3. Click Save Configuration and record your login credentials.
+
+4. When the login page next appears, enter your username and password.
+
+The web interface login, Wi-Fi password, and printer access code are separate credentials.
+
+<ImageView
+    src={require('./img/infinity-bed-p1-login-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+
+### AP Hotspot and STA Network
+
+<ImageView
+    src={require('./img/infinity-bed-p1-network-settings.webp').default}
+    alt=""
+    width="100%"
+/>
+
+| Configuration Area | Description |
+| --- | --- |
+| Infinity Bed AP | Set the name, password, and IP address of the Infinity Bed hotspot. |
+| Always ON | Choose whether the hotspot remains active after Infinity Bed connects to Wi-Fi. Restart as prompted to apply the setting. |
+| STA Config | Select the Wi-Fi network for Infinity Bed and view the connection status and current IP address. |
+
+After changing the AP name, password, or IP address, click Save in that section. When the page confirms that the save request was submitted, wait a few seconds for Infinity Bed to store the settings, then restart it manually. Reconnect using the updated hotspot name, password, and IP address.
+
+If your router also uses the 192.168.254.x subnet, set the hotspot IP address to a private address on a different subnet and record the new address.
+
+`Always ON` only controls whether Infinity Bed keeps its hotspot active after connecting to Wi-Fi. Even with this option turned off, Infinity Bed may still start a temporary hotspot for Wi-Fi setup if Wi-Fi is not configured or the connection fails.
+
+### IPv6 and the Web Port
+
+For most local networks, you can use the default settings. If IPv6 is required, enable IPv6 Connection in System, restart as prompted, and check the address displayed on the device.
+
+After a restart, the saved IPv6 External Port Mapping value becomes the web server port (default 80). For example, if you select 8080, use `http://<device-IP>:8080` for IPv4 access as well. Replace `<device-IP>` with the actual IP address of Infinity Bed. Configure any required rules separately on your router. The web interface does not change your router settings automatically.
+
+## Command Configuration
+
+### Bed Cooldown Time
+
+Open System Settings > Command > Bed Cooldown Time. Enter a whole number from 0 to 60 minutes and click Save.
+
+| Value | Effect |
+| --- | --- |
+| 0 | When printing finishes, the bed starts to cool and the print removal sequence begins. |
+| 1–60 | Turn off bed heating the specified number of minutes before the estimated print completion time, based on the remaining time reported by the printer. |
+
+This setting determines when bed heating stops. It does not control how long the motor runs or how long the bed takes to cool. At any setting, the conveyor motor waits until the bed reaches 40 $^\circ\mathrm{C}$ or below. Early cooldown can affect adhesion; test the setting on one copy of the model using the intended build plate.
+
+### G-code Test and Custom Button Config
+
+These features are intended for users who need to test G-code commands or configure shortcuts for frequently used printer actions.
+
+| Function | Operation |
+| --- | --- |
+| G-code Test | Enter a G-code command verified for your printer. Click Test Command to send the command to the printer for execution. |
+| Custom Button Config | Select a button number, enter a name and command, enable the button, and click Save. Click the configured button on the home page to send the command to the printer. |
+
+You can configure up to five custom buttons. Use a short name (five characters or fewer is recommended for names written entirely in Chinese). Commands can contain up to 127 characters. Enabled and saved buttons appear in the custom controls area of Device Control. Clicking a button sends its command to the printer.
+
+## Firmware Updates and Factory Reset
+
+<ImageView
+    src={require('./img/infinity-bed-p1-firmware-update.webp').default}
+    alt=""
+    width="100%"
+/>
+
+### Update Infinity Bed Firmware
+
+1. Make sure the printer and Infinity Bed are idle and the power supply and network connection are stable.
+
+2. Download the OTA firmware for your Infinity Bed model from [Firmware Update History](#firmware-update-history).
+
+3. Open System Settings > OTA and record the current firmware version.
+
+4. Click Select .bin file and choose the firmware file. The upload starts automatically.
+
+5. Wait for the progress indicator to reach completion and the success message to appear. Keep Infinity Bed powered on and the web page open throughout the update.
+
+6. Wait for Infinity Bed to restart, reconnect to the web interface, and verify the new firmware version.
+
+:::warning[Upgrading from V1.0.0 to V1.1.0]
+
+Before the first print removal cycle, clear the bed, the printer chamber and the space below the bed. Check printer pairing, then go to System Settings > Command and run Module Z-Axis Calibration again. Stay with the printer until calibration finishes successfully.
+
+:::
+
+### Restore Factory Settings
+
+1. Make sure Infinity Bed is idle, then open System Settings > OTA.
+
+2. Click Factory Reset, read the prompt, and confirm.
+
+3. Wait for Infinity Bed to clear its configuration and restart.
+
+4. Reconnect to the default hotspot and follow [Connect to Wi-Fi](#connect-to-wi-fi). Pair the printer again and repeat calibration.
+
+## Firmware Update History
+
+[bigtreetech/Infinity_Bed](https://github.com/bigtreetech/Infinity_Bed)
+
+### V1.0.0
+
+- Initial factory firmware release.
+
+<ResourceCard
+    title="Infinity Bed V1.0.0 OTA Firmware"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.0.0/infinity_bed_v1.0.0.bin"
+    fileName="infinity_bed_v1.0.0.bin"
+/>
+
+### V1.1.0
+
+- Improved AMS filament mapping logic.
+- Improved print removal logic during continuous printing.
+- Improved standalone print removal logic when the heatbed position is unknown.
+- Improved error messages to provide more specific information about calibration and print removal failures.
+
+<ResourceCard
+    title="Infinity Bed V1.1.0 OTA Firmware"
+    fileUrl="https://github.com/bigtreetech/Infinity_Bed/blob/master/Firmware/v1.1.0/infinity_bed_v1.1.0.bin"
+    fileName="infinity_bed_v1.1.0.bin"
+/>
+
+## Frequently Asked Questions
+
+### Why can't I open 192.168.254.1?
+
+Connect your phone or computer to the Infinity Bed hotspot. If you changed the hotspot IP address, use the new address. If you are connected through your router, use the current Infinity Bed LAN IP address instead.
+
+### Why can't I open BIQUInfinityBed.local?
+
+Find the Infinity Bed IP address in STA Config or your router's device list, then enter that address directly in your browser.
+
+### Why does the web interface open but the scan finds no printers?
+
+Make sure the printer is powered on and that the printer and Infinity Bed can communicate on the same local network. The scan currently supports the P1P, P1S, and P2S.
+
+### Why does my paired printer appear offline?
+
+Check the reason under My Printer and verify the printer's IP address and access code. After correcting either value, click Save & Connect.
+
+### Why is the file list empty or missing new files?
+
+The list shows files on the printer's microSD card. Verify that the printer is online, recognizes the card and has the target files on the card. Then refresh the list.
+
+### Why did the filament slot information fail to load?
+
+Check the printer connection and access code. Wait for other file operations to finish, then reload the AMS slot mapping.
+
+### Why are AMS options missing or disabled?
+
+Check that the filament presets in the sliced file (slot, color, and material) match the AMS slot settings on the printer. The current firmware supports print files with up to four colors.
+
+### Why has the bed lowered but the conveyor motor hasn't started?
+
+Check the bed temperature. The conveyor belt remains stationary until the bed reaches 40 $^\circ\mathrm{C}$ or below.
+
+### Why does the Hub report missing Z position calibration data when I start print removal?
+
+Run Module Z-Axis Calibration for the paired printer. Once calibration succeeds, start another print removal cycle.
+
+### Why does the Hub report an optical sensor error or a bed movement timeout?
+
+Stop the operation. Check for obstructions below the bed and changes in ambient lighting. During bed descent, lighting should match the conditions under which Z position calibration was performed. If the lighting has changed substantially, repeat Module Z-Axis Calibration.
+
+### Why didn't the next job start after a print removal or printing error?
+
+Check for printer errors, verify the printer and bed status, and check the files in the queue. Resolve any issues, then click Resume Queue to start subsequent jobs.
+
+### Why is a control disabled or reported as in use by another device?
+
+Wait for any active print, print removal cycle, Module Z-Axis Calibration, or file request to finish. Do not start operations from multiple browser sessions at the same time.
+
+### Which printer firmware supports cloud services?
+
+To use Infinity Bed with Bambu Lab cloud services on a Bambu Lab P1 series printer, the printer must run firmware earlier than version 1.09. Newer firmware requires LAN Only Mode and Developer Mode for local communication with the controller. Bambu Lab cloud services, including remote monitoring, live video, and remote control, are unavailable in this configuration.
+
+### Which filaments have been tested?
+
+PLA, PETG, and TPU have been tested under specific printing conditions.
+
+TPU was tested using the following settings:
+
+- Nozzle diameter: 0.4 mm
+- First layer height: 0.35 mm
+- First layer infill density: 10%
+- Minimum part dimensions: approximately 30 $\times$ 50 $\times$ 10 mm (X $\times$ Y $\times$ Z)
+
+Results may vary with other materials and part geometries.
+
+### What if supports or calibration lines remain on the belt?
+
+Some purge lines, support remnants, and brim edges can stick firmly to the belt or leave thin residue that the lower scraper cannot consistently remove.
+
+Residue is more likely in the following situations:
+
+- Support material forms tall or irregular piles.
+- The first layer is too thin and sticks too firmly to the belt.
+- Small fragments or thin scraps remain on the belt after the main part is removed.
+
+Try the following slicer settings as a starting point:
+
+- First layer height: approximately 0.25 mm for common materials.
+- Brim: adjust the settings to limit adhesion and reduce thin residue.
+- Skirt: if using a brim, try enabling a skirt with approximately twice the usual number of loops, a height of 5 layers, and a skirt-to-model distance of 0 mm.
+
+These are recommended starting values, not universal settings for all materials. Actual results may vary depending on the filament type, support material, and model geometry. We recommend testing with a few small models before using these settings for unattended continuous printing.
+
+### Do I need to remove the glass door?
+
+No. We have developed an automatic front-door mechanism for P1 and P2 series enclosures. It can open the front door automatically during print removal, so you can leave the glass door installed.
+
+We plan to release an accessory kit soon. You will need to 3D print some of the external plastic parts. The kit will include the necessary hardware and other accessories.
+
+### Do I need to modify G-code to start the conveyor?
+
+No. The built-in controller monitors the printer and coordinates belt movement and print removal after printing.
+
+For materials that leave sticky residue, adjusting the purge/wipe line and first-layer slicer settings is still recommended.

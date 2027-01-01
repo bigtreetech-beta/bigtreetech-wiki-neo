@@ -1,0 +1,70 @@
+---
+sidebar_position: 1
+sidebar_label: Infinity Bed P1
+description: 了解 BIQU X FOXLT Infinity Bed P1 的技术规格，自动清床和连续打印功能。
+---
+
+# BIQU X FOXLT Infinity Bed P1
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<PurchaseCard
+    product="BIQU X FOXLT Infinity Bed P1"
+    store="biqu"
+    href="https://biqu.equipment/products/foxlt-infinity-bed"
+/>
+
+<div class="div-table">
+
+<ImageView
+    src={require('./img/infinity-bed-p1-title.webp').default}
+    alt="产品主图"
+    width="37%"
+    class="right-image"
+/>
+
+## 产品简介
+
+BIQU X FOXLT Infinity Bed P1 是一款针对拓竹 P1 系列机型的热床深度改装产品，支持自动清床与连续打印。它通过局域网连接拓竹打印机，让你从浏览器查看状态，管理打印文件，安排任务，并在每份打印完成后执行清床。首次使用，请先完成校准并验证一份打印与清床流程。
+
+</div>
+
+## 技术规格
+
+| BIQU X FOXLT Infinity Bed P1 | 规格 |
+| --- | --- |
+| MCU | ESP32-S3 |
+| 输入电压 | 交流 110–240 V，50 Hz |
+| 输入电流 | 2–4.5 A |
+| 功率 | 200–1000 W |
+| 打印面板 | 履带式纹理 PEI 打印面板 |
+| 热床支持最高温度 | 100–110 $^\circ\mathrm{C}$ |
+| 建议打印尺寸（XYZ） | 254 $\times$ 235 $\times$ 235 mm |
+| 最大打印尺寸（XYZ） | 254 $\times$ 245 $\times$ 235 mm |
+| 产品尺寸 | 276 $\times$ 304 $\times$ 33 mm |
+
+## 核心功能
+
+| 功能 | 使用说明 |
+| --- | --- |
+| 网页控制（Web UI） | 使用浏览器访问设备，完成配网，打印机绑定和日常打印操作 |
+| 状态查看 | 查看打印机连接状态，打印进度，温度及平台清洁进度 |
+| 文件管理 | 查看打印机 microSD 卡中的文件，选择文件添加打印任务，或删除不再需要的文件 |
+| 打印队列 | 添加多个打印任务，为每个任务设置连续打印的次数和打印参数 |
+| AMS 槽位设置 | 为任务选择耗材来源，核对并设置 AMS 槽位对应关系 |
+| 自动清洁热床 | 由 Infinity Bed Hub 任务队列发起的打印任务正常完成后，自动清洁热床，包括最后一份任务 |
+| 提前降温 | 按设定的时间，提前关闭热床加热并开启辅助冷却风扇 |
+| 模组 Z 位置校准 | 为当前绑定的打印机建立平台清洁所需的高度数据 |
+| OTA 升级 | 在平台中发起对热床的固件更新 |
+
+:::warning[打印机连接模式]
+
+如果希望使用 Infinity Bed，同时保留 Bambu Lab 官方云服务，打印机固件需要低于 1.09 版本。如果使用更高版本的固件，则需要启用 LAN Only 模式和 Developer Mode（开发者模式），才能与我们的主控建立局域网通信。这意味着将无法继续使用 Bambu Lab 官方云服务，包括远程监控，视频查看和远程控制。
+
+:::
+
+<DocCardList />
