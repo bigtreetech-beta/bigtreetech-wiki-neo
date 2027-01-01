@@ -5,6 +5,12 @@ description: TFT35 E3 V3.0 双模式接线与固件升级
 
 # TFT35 E3
 
+<PurchaseCard
+    product="TFT35 E3 V3.0.1"
+    store="biqu"
+    href="https://biqu.equipment/products/btt-tft35-e3-v3-0-display-touch-screen-two-working-modes"
+/>
+
 <div class="div-table">
 
 <ImageView src={require('./img/tft35-e3-title.webp').default} width="45%" class="right-image"/>
