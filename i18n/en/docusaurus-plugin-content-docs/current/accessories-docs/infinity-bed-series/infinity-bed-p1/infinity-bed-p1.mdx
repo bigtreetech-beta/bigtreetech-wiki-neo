@@ -1,0 +1,69 @@
+---
+sidebar_position: 1
+sidebar_label: Infinity Bed P1
+description: Explore BIQU X FOXLT Infinity Bed P1 specifications, automatic print removal and continuous printing.
+---
+
+# BIQU X FOXLT Infinity Bed P1
+
+{/* import lib start */}
+
+import DocCardList from '@theme/DocCardList';
+
+{/* import lib end */}
+
+<PurchaseCard
+    product="BIQU X FOXLT Infinity Bed P1"
+    store="biqu"
+    href="https://biqu.equipment/products/foxlt-infinity-bed"
+/>
+
+<div class="div-table">
+
+<ImageView
+    src={require('@site/docs/accessories-docs/infinity-bed-series/infinity-bed-p1/img/infinity-bed-p1-title.webp').default}
+    width="37%"
+    class="right-image"
+/>
+
+## Product Overview
+
+The BIQU X FOXLT Infinity Bed P1 is a conveyor-style heated bed upgrade for Bambu Lab P1 series printers. It supports automatic print removal and continuous printing. From a browser on your local network, you can monitor the printer, manage print files and queue jobs. Before starting your first batch, complete calibration and verify one full printing and print-removal cycle.
+
+</div>
+
+## Technical Specifications
+
+| Specification | Value |
+| --- | --- |
+| Microcontroller (MCU) | ESP32-S3 |
+| Input Voltage | 110–240 V AC, 50 Hz |
+| Input Current | 2–4.5 A |
+| Power | 200–1000 W |
+| Build Surface | Textured PEI conveyor belt |
+| Maximum Bed Temperature | 100–110 $^\circ\mathrm{C}$ |
+| Recommended Build Volume (X $\times$ Y $\times$ Z) | 254 $\times$ 235 $\times$ 235 mm |
+| Maximum Build Volume (X $\times$ Y $\times$ Z) | 254 $\times$ 245 $\times$ 235 mm |
+| Product Dimensions | 276 $\times$ 304 $\times$ 33 mm |
+
+## Key Features
+
+| Feature | Description |
+| --- | --- |
+| Web Interface | Configure Wi-Fi, pair a printer, and manage print jobs from a web browser. |
+| Status Monitoring | Monitor the printer connection, print progress, temperatures, and automatic print removal. |
+| File Management | Browse files on the printer's microSD card, add files to the print queue, or delete files. |
+| Print Queue | Add multiple jobs and set the number of copies and print options for each job. |
+| AMS Slot Mapping | Select the filament source for each job and verify the AMS slot assignments. |
+| Automatic Print Removal | The conveyor removes each queued print after it finishes normally, including the final copy. |
+| Early Cooldown | Turn off bed heating and start the auxiliary cooling fan at a preset time before a print finishes. |
+| Module Z Position Calibration | Record the bed heights needed for print removal on the paired printer. |
+| OTA Updates | Update the bed firmware from the web interface. |
+
+:::warning[Printer Connection Mode]
+
+To use Infinity Bed with Bambu Lab cloud services, the printer must run firmware earlier than version 1.09. Newer firmware requires LAN Only Mode and Developer Mode for local communication with the Infinity Bed controller. Bambu Lab cloud services, including remote monitoring, live video, and remote control, are unavailable in this configuration.
+
+:::
+
+<DocCardList />
